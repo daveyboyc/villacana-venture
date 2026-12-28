@@ -37,6 +37,8 @@ The [Afterlight integration](PILOT.md#north-pool-integration-on-afterlight) brin
 
 - [#563 · South pool](coverage/areas/south-pool/README.md) — The pool is missing from the Jorge approach until the next area loads. The crossing works in both directions with a change in ground height.
 
+- [#594 · Coverage inputs after #593](reviews/coverage-594/README.md) — The refreshed inventory, travel and view reports apply to the runtime at 4c5d650c. Earlier area captures remain historical evidence.
+
 ## Being worked on
 
 | Piece | Area | Where | State |

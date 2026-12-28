@@ -47,6 +47,12 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 28 December 2026 · Coverage evidence after the North Pool integration
+
+- **Review** — [#595](https://github.com/daveyboyc/villacana-venture/pull/595) refreshes the [coverage inputs](reviews/coverage-594/README.md) invalidated by #593. [Independent review](reviews/coverage-594/independent/README.md) at 133b0a1f. See the PR for integrated checks.
+- **Possible lesson** — The #561 coordinator found stale dependencies during integration. Try running the combined check before dispatch after a runtime merge. Record whether the next wave catches a stale dependency before browser work starts. The reviewer also found a flat H9 image at a correct pose. Check pixel variation alongside pose and record the longest stall alongside p95.
+- **Next** — Use the new evidence for #561. Keep all unresolved access and finish findings open. No area decisions or runtime edits.
+
 ### 28 December 2026 · Coordinator handover
 
 - **TLDR** · #596 updates the startup prompt, PR checkpoint and agent completion format for #549. Documentation only.
