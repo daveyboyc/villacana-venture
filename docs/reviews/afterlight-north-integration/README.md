@@ -21,3 +21,15 @@ The first integration lost the pilot’s curved leaves and bark. Deep shade also
 | hedge | ![IMG_3170](../../../public/photos-ref/IMG_3170.jpg) | ![First hedge](initial-hedge.jpg) | ![Revised hedge](revised-hedge.jpg) |
 | yucca | ![IMG_3169](../../../public/photos-ref/IMG_3169.jpg) | ![First yucca](initial-yucca.jpg) | ![Revised yucca](revised-yucca.jpg) |
 | NP7 | ![IMG_3170](../../../public/photos-ref/IMG_3170.jpg) | ![First NP7](initial-NP7.jpg) | ![Revised NP7](revised-NP7.jpg) |
+
+
+## Gate paving and planter
+
+At 87c1176 the apron used a different stone finish from the path beneath it. The change crossed individual stones. A branch also projected through the planter in the portrait stair view. The final pass uses one stone pattern at the join and moves the hedge stems inside the mapped bed. The finish and the extent of the contact shading remain provisional. These comparisons use Performance at midday.
+
+| View | Reference | Before repair | After repair |
+|---|---|---|---|
+| stair | ![IMG_3170](../../../public/photos-ref/IMG_3170.jpg) | ![Prior stair](prior-stair.jpg) | ![Final stair](final-stair.jpg) |
+| H10floor | ![IMG_3169](../../../public/photos-ref/IMG_3169.jpg) | ![Prior H10floor](prior-H10floor.jpg) | ![Final H10floor](final-H10floor.jpg) |
+| NP6 | ![IMG_3170](../../../public/photos-ref/IMG_3170.jpg) | ![Prior NP6](prior-NP6.jpg) | ![Final NP6](final-NP6.jpg) |
+| H10 | ![IMG_3165](../../../public/photos-ref/IMG_3165.jpg) | ![Prior H10](prior-H10.jpg) | ![Final H10](final-H10.jpg) |
