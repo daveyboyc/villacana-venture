@@ -134,6 +134,59 @@ function addLeafDistanceRange(mesh: THREE.InstancedMesh, distant: number[]) {
   };
 }
 
+// Only for opaque, stationary geometry. Group whole pieces by their centre,
+// retaining insertion order within each cell and bounding every vertex.
+function staticRanges(parts: THREE.BufferGeometry[]) {
+  const cells = new Map<number, { box: THREE.Box3; pieces: THREE.BufferGeometry[] }>();
+  const box = new THREE.Box3(), centre = new THREE.Vector3();
+  for (const part of parts) {
+    box.setFromBufferAttribute(part.getAttribute("position") as THREE.BufferAttribute);
+    box.getCenter(centre);
+    // Sort west to east, then north to south within each 8 m strip.
+    const key = Math.floor(centre.x/8)*1024 + Math.floor(centre.z/8);
+    let cell = cells.get(key);
+    if (!cell) {
+      cell = { box: new THREE.Box3(), pieces: [] };
+      cells.set(key,cell);
+    }
+    cell.box.union(box);
+    cell.pieces.push(part);
+  }
+  parts.length = 0;
+  let end = 0;
+  return [...cells.keys()].sort((a,b) => a-b).map(key => {
+    const { box, pieces } = cells.get(key)!;
+    const start = end;
+    for (const piece of pieces) {
+      parts.push(piece);
+      end += (piece.index ?? piece.getAttribute("position")).count;
+    }
+    return { start, end, box: box.expandByScalar(.001) };
+  });
+}
+
+function addStaticRanges(mesh: THREE.Mesh, ranges: ReturnType<typeof staticRanges>) {
+  const geo = mesh.geometry;
+  const restore = () => geo.setDrawRange(0,geo.index!.count);
+  restore();
+  mesh.onBeforeShadow = restore;
+  mesh.onAfterRender = restore;
+  mesh.onBeforeRender = (_r, _scene, camera) => {
+    leafClip.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse).multiply(mesh.matrixWorld);
+    leafFrustum.setFromProjectionMatrix(leafClip);
+    // Trim only the ends. Including gaps keeps the batch at one draw.
+    let first = 0, last = ranges.length-1;
+    while (first<=last && !leafFrustum.intersectsBox(ranges[first].box)) first++;
+    if (first>last) {
+      geo.setDrawRange(0,0);
+      return;
+    }
+    while (last>first && !leafFrustum.intersectsBox(ranges[last].box)) last--;
+    const start = ranges[first].start;
+    geo.setDrawRange(start,ranges[last].end-start);
+  };
+}
+
 // The two pool patches extend the garden batch's sphere across the pool.
 // Keep one draw when both are visible, but only submit the visible ranges.
 function addSoilRanges(mesh: THREE.Mesh, poolVertex: number, poolIndex: number) {
@@ -5497,8 +5550,10 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   for (const m of out) if (m) group.add(m);
   const mergeAdd = (list: THREE.BufferGeometry[], mat: THREE.Material, name: string) => {
     if (!list.length) return;
+    const ranges = mobile && (list === trunks || list === cores) ? staticRanges(list) : undefined;
     const merged = mergeGeoms(list);
     const mesh = new THREE.Mesh(merged, mat);
+    if (ranges) addStaticRanges(mesh,ranges);
     mesh.castShadow = true;
     mesh.receiveShadow = true;
     mesh.name = name;
