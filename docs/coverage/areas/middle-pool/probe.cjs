@@ -222,7 +222,7 @@ async function network(){
     await page.goto(url+'/map/skeleton.json')
     previous.surround={revision:report.revision,browser:browser.version(),timestamp:report.timestamp,
       ...await page.evaluate(async()=>{
-        const {Scene}=await import('/node_modules/three/build/three.module.js')
+        const {Scene,Raycaster,Vector3}=await import('/node_modules/three/build/three.module.js')
         const {Player}=await import('/src/pilot/camera/player.ts')
         const {PRESETS}=await import('/src/pilot/config.ts')
         const {buildWorld}=await import('/src/pilot/scene/world.ts')
@@ -232,6 +232,12 @@ async function network(){
         const world=await buildWorld(new Scene(),()=>{},PRESETS.performance)
         const player=new Player(world)
         const round=x=>+x.toFixed(4)
+        world.group.updateMatrixWorld(true)
+        // Same support meshes as the MP1 patrol. A miss remains unknown,
+        // as a fitting or a separate rendered group may cover the ground.
+        const surfaces=['ground','cervantes-upper-lane','painted','terra','W2-clay','Eva-stone']
+          .map(name=>world.group.getObjectByName(name)).filter(Boolean)
+        const ray=new Raycaster(new Vector3(),new Vector3(0,-1,0),0,.2)
         const meshes={}
         world.group.traverse(o=>{
           if(!o.isMesh)return
@@ -296,6 +302,19 @@ async function network(){
         run('north deck',[[-132.4,85.55],[-132.4,86.9],[-128.57,86.9],[-125,86.5],[-121.6,86.95]])
         run('west deck',[[-136.5,93],[-135.6,91],[-134,88.4],[-132.4,86.9]])
         run('west to water',[[-136.5,93],[-135.55,91],[-128.57,91.95]])
+        run('north spur end',[[-125.65,83],[-125.65,81.2],[-125.65,79]])
+        run('west verge',[[-137.2,87],[-139.4,87]])
+        run('ramp flank',[[-135.25,100.5],[-134.3,102.2]])
+        run('south gate',[[-129.61,98.73],[-126.48,103.85],[-122.2679,110.7394]])
+        for(const log of runs){
+          const pts=log.trace.concat(log.retreat)
+          log.worst=pts.reduce((m,p,i)=>i?Math.max(m,Math.abs(pts[i-1][2]-p[2])):m,0)
+          log.support=pts.map(([x,z,y])=>{
+            ray.ray.origin.set(x,y+.1,z)
+            const hit=ray.intersectObjects(surfaces,false)[0]
+            return hit?[hit.object.name,round(hit.point.y)]:null
+          })
+        }
         const hedgeEnds=northHedges.flatMap(h=>[h.from,h.to]).map(p=>({at:p.map(round),open:world.walkable(...p)}))
         return {spans,runs,hedgeEnds,meshes}
       })}
@@ -343,7 +362,10 @@ async function check(){
     assert.equal(t.regions.elena.find(r=>r.name===name&&r.direction==='out').reached,false)
   }
   assert.equal(t.surround.spans.length,2)
-  assert.equal(t.surround.runs.length,14)
+  assert.equal(t.surround.runs.length,22)
+  const south=t.surround.runs.find(r=>r.name==="south stone"&&r.direction==="out")
+  assert.ok(!south.completed&&south.returned)
+  assert.ok(t.surround.runs.filter(r=>r.name==="west to south gate").every(r=>r.completed&&r.returned))
   console.log('Middle pool inventory, sources, captures and route controls checked. Browser findings:',t.findings)
 }
 
