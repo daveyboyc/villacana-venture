@@ -1,0 +1,36 @@
+{
+  "id": "walk:promenade",
+  "replay": "/afterlight?cam=P2F&pose=29.465419026111793,97.34806908275011,293,-34&hud=1&autostart=1&q=performance&t=midday",
+  "requested": [
+    29.465419026111793,
+    97.34806908275011,
+    293,
+    -34
+  ],
+  "viewport": {
+    "width": 800,
+    "height": 450
+  },
+  "touch": false,
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "shots": [
+    {
+      "file": "promenade-low-coast.jpg",
+      "region": "coast",
+      "position": [
+        29.465419026111793,
+        -0.8842484410435062,
+        97.34806908275011
+      ],
+      "yaw": 293,
+      "pitch": -34.1009952293128,
+      "fov": 62,
+      "quality": "performance",
+      "time": "midday",
+      "ground": -1.9350526251961,
+      "walkable": true
+    }
+  ],
+  "legs": []
+}

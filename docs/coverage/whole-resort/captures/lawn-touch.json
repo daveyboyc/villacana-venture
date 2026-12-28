@@ -1,0 +1,493 @@
+{
+  "id": "walk:lawn",
+  "replay": "/afterlight?cam=J2A&pose=-104.20851,175.24653,149.92816,-12.00000&hud=1&autostart=1&q=performance&t=midday",
+  "requested": [
+    -104.20851,
+    175.24653,
+    149.92816,
+    -12
+  ],
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "touch": true,
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "shots": [
+    {
+      "file": "lawn-touch-out.jpg",
+      "region": "jorge",
+      "position": [
+        -104.20851,
+        2.34084560533268,
+        175.24653
+      ],
+      "yaw": 149.92816,
+      "pitch": -12.09624846049393,
+      "fov": 78,
+      "quality": "performance",
+      "time": "midday",
+      "ground": 0.7173280543784857,
+      "walkable": true
+    },
+    {
+      "file": "lawn-touch-across.jpg",
+      "region": "coast",
+      "position": [
+        -103.22537968680008,
+        2.044405096776956,
+        176.94444156512998
+      ],
+      "yaw": 149.92816,
+      "pitch": -11.942414180765947,
+      "fov": 78,
+      "quality": "performance",
+      "time": "midday",
+      "ground": 0.42762596746195014,
+      "walkable": true
+    },
+    {
+      "file": "lawn-touch-back.jpg",
+      "region": "coast",
+      "position": [
+        -103.22537968680008,
+        2.043811032458251,
+        176.94444156512998
+      ],
+      "yaw": 329.92816,
+      "pitch": -11.969440440381453,
+      "fov": 78,
+      "quality": "performance",
+      "time": "midday",
+      "ground": 0.42762596746195014,
+      "walkable": true
+    },
+    {
+      "file": "lawn-touch-home.jpg",
+      "region": "jorge",
+      "position": [
+        -103.81145266229589,
+        2.3370862661960556,
+        175.9322707918059
+      ],
+      "yaw": 149.92816,
+      "pitch": -11.902575917428361,
+      "fov": 78,
+      "quality": "performance",
+      "time": "midday",
+      "ground": 0.7173280524019334,
+      "walkable": true
+    },
+    {
+      "file": "lawn-touch-returned.jpg",
+      "region": "jorge",
+      "position": [
+        -103.81145139798716,
+        2.3382261712280688,
+        175.93226858758695
+      ],
+      "yaw": 329.92816,
+      "pitch": -11.96995256154329,
+      "fov": 78,
+      "quality": "performance",
+      "time": "midday",
+      "ground": 0.7173280524019379,
+      "walkable": true
+    }
+  ],
+  "legs": [
+    {
+      "to": "coast",
+      "samples": [
+        {
+          "ms": 0,
+          "frame": 10,
+          "x": -104.20851,
+          "z": 175.24653,
+          "region": "jorge",
+          "ground": 0.7173280543784857,
+          "walkable": true
+        },
+        {
+          "ms": 435,
+          "frame": 11,
+          "x": -104.20851,
+          "z": 175.24653,
+          "region": "jorge",
+          "ground": 0.7173280543784857,
+          "walkable": true
+        },
+        {
+          "ms": 625,
+          "frame": 12,
+          "x": -104.20851,
+          "z": 175.24653,
+          "region": "jorge",
+          "ground": 0.7173280543784857,
+          "walkable": true
+        },
+        {
+          "ms": 933,
+          "frame": 13,
+          "x": -104.16431423363203,
+          "z": 175.3228581345702,
+          "region": "jorge",
+          "ground": 0.7173280541584801,
+          "walkable": true
+        },
+        {
+          "ms": 1188,
+          "frame": 14,
+          "x": -104.10685973735367,
+          "z": 175.42208470951147,
+          "region": "jorge",
+          "ground": 0.7173280538724743,
+          "walkable": true
+        },
+        {
+          "ms": 1629,
+          "frame": 15,
+          "x": -104.0454276221022,
+          "z": 175.52818081656403,
+          "region": "jorge",
+          "ground": 0.7173280535666665,
+          "walkable": true
+        },
+        {
+          "ms": 2534,
+          "frame": 16,
+          "x": -103.98280222115879,
+          "z": 175.63633778324999,
+          "region": "jorge",
+          "ground": 0.7173280532549196,
+          "walkable": true
+        },
+        {
+          "ms": 3188,
+          "frame": 17,
+          "x": -103.91981883450781,
+          "z": 175.74511300782598,
+          "region": "jorge",
+          "ground": 0.7173280529413911,
+          "walkable": true
+        },
+        {
+          "ms": 3618,
+          "frame": 18,
+          "x": -103.85672805214453,
+          "z": 175.85407370976895,
+          "region": "jorge",
+          "ground": 0.7173280526273262,
+          "walkable": true
+        },
+        {
+          "ms": 4032,
+          "frame": 19,
+          "x": -103.79360505106759,
+          "z": 175.96309005492202,
+          "region": "jorge",
+          "ground": 0.7173280523131009,
+          "walkable": true
+        },
+        {
+          "ms": 4426,
+          "frame": 20,
+          "x": -103.73047238437654,
+          "z": 176.07212309303816,
+          "region": "jorge",
+          "ground": 0.7173280519988295,
+          "walkable": true
+        },
+        {
+          "ms": 4822,
+          "frame": 21,
+          "x": -103.66733681800126,
+          "z": 176.18116113904318,
+          "region": "jorge",
+          "ground": 0.7173280516845423,
+          "walkable": true
+        },
+        {
+          "ms": 5044,
+          "frame": 22,
+          "x": -103.6042003817207,
+          "z": 176.29020068741488,
+          "region": "jorge",
+          "ground": 0.7173280513702506,
+          "walkable": true
+        },
+        {
+          "ms": 5238,
+          "frame": 23,
+          "x": -103.54106368446857,
+          "z": 176.39924068649657,
+          "region": "jorge",
+          "ground": 0.7173280510559576,
+          "walkable": true
+        },
+        {
+          "ms": 5641,
+          "frame": 24,
+          "x": -103.47792690892494,
+          "z": 176.5082808207913,
+          "region": "jorge",
+          "ground": 0.7173280507416642,
+          "walkable": true
+        },
+        {
+          "ms": 6005,
+          "frame": 25,
+          "x": -103.41479010989387,
+          "z": 176.6173209956499,
+          "region": "jorge",
+          "ground": 0.717328050427369,
+          "walkable": true
+        },
+        {
+          "ms": 6516,
+          "frame": 26,
+          "x": -103.35165330381658,
+          "z": 176.7263611826777,
+          "region": "jorge",
+          "ground": 0.7173280501130761,
+          "walkable": true
+        },
+        {
+          "ms": 6887,
+          "frame": 27,
+          "x": -103.28851649562542,
+          "z": 176.8354013733562,
+          "region": "jorge",
+          "ground": 0.7173280497987821,
+          "walkable": true
+        },
+        {
+          "ms": 7245,
+          "frame": 28,
+          "x": -103.22537968680008,
+          "z": 176.94444156512998,
+          "region": "jorge",
+          "ground": 0.7173280494844886,
+          "walkable": true
+        },
+        {
+          "ms": 19402,
+          "frame": 28,
+          "x": -103.22537968680008,
+          "z": 176.94444156512998,
+          "region": "coast",
+          "ground": 0.42762596746195014,
+          "walkable": true
+        },
+        {
+          "ms": 22621,
+          "frame": 29,
+          "x": -103.22537968680008,
+          "z": 176.94444156512998,
+          "region": "coast",
+          "ground": 0.42762596746195014,
+          "walkable": true
+        },
+        {
+          "ms": 22640,
+          "frame": 30,
+          "x": -103.22537968680008,
+          "z": 176.94444156512998,
+          "region": "coast",
+          "ground": 0.42762596746195014,
+          "walkable": true
+        },
+        {
+          "ms": 22661,
+          "frame": 31,
+          "x": -103.22537968680008,
+          "z": 176.94444156512998,
+          "region": "coast",
+          "ground": 0.42762596746195014,
+          "walkable": true
+        },
+        {
+          "ms": 22694,
+          "frame": 32,
+          "x": -103.22537968680008,
+          "z": 176.94444156512998,
+          "region": "coast",
+          "ground": 0.42762596746195014,
+          "walkable": true
+        }
+      ],
+      "veil": [
+        {
+          "ms": 7245,
+          "on": true,
+          "label": "Opening the Paseo"
+        },
+        {
+          "ms": 20688,
+          "on": false,
+          "label": "Opening the Paseo"
+        }
+      ]
+    },
+    {
+      "to": "jorge",
+      "samples": [
+        {
+          "ms": 0,
+          "frame": 46,
+          "x": -103.22537968680008,
+          "z": 176.94444156512998,
+          "region": "coast",
+          "ground": 0.42762596746195014,
+          "walkable": true
+        },
+        {
+          "ms": 762,
+          "frame": 47,
+          "x": -103.22537968680008,
+          "z": 176.94444156512998,
+          "region": "coast",
+          "ground": 0.42762596746195014,
+          "walkable": true
+        },
+        {
+          "ms": 2042,
+          "frame": 48,
+          "x": -103.22537968680008,
+          "z": 176.94444156512998,
+          "region": "coast",
+          "ground": 0.42762596746195014,
+          "walkable": true
+        },
+        {
+          "ms": 3142,
+          "frame": 49,
+          "x": -103.26957545316806,
+          "z": 176.8681134305598,
+          "region": "coast",
+          "ground": 0.4206160626410974,
+          "walkable": true
+        },
+        {
+          "ms": 4211,
+          "frame": 50,
+          "x": -103.32702994944641,
+          "z": 176.76888685561852,
+          "region": "coast",
+          "ground": 0.41150318637398553,
+          "walkable": true
+        },
+        {
+          "ms": 5024,
+          "frame": 51,
+          "x": -103.38846206469789,
+          "z": 176.66279074856595,
+          "region": "coast",
+          "ground": 0.4017594186729997,
+          "walkable": true
+        },
+        {
+          "ms": 6055,
+          "frame": 52,
+          "x": -103.4510874656413,
+          "z": 176.55463378188,
+          "region": "coast",
+          "ground": 0.3918263835418523,
+          "walkable": true
+        },
+        {
+          "ms": 6920,
+          "frame": 53,
+          "x": -103.51407085229228,
+          "z": 176.445858557304,
+          "region": "coast",
+          "ground": 0.3812355093255954,
+          "walkable": true
+        },
+        {
+          "ms": 7652,
+          "frame": 54,
+          "x": -103.57716163465555,
+          "z": 176.33689785536103,
+          "region": "coast",
+          "ground": 0.3705406111029902,
+          "walkable": true
+        },
+        {
+          "ms": 8400,
+          "frame": 55,
+          "x": -103.6402846357325,
+          "z": 176.22788151020796,
+          "region": "coast",
+          "ground": 0.35984025129232206,
+          "walkable": true
+        },
+        {
+          "ms": 9461,
+          "frame": 56,
+          "x": -103.70341730242355,
+          "z": 176.11884847209183,
+          "region": "coast",
+          "ground": 0.3491382530052317,
+          "walkable": true
+        },
+        {
+          "ms": 10765,
+          "frame": 57,
+          "x": -103.74761306879152,
+          "z": 176.04252033752164,
+          "region": "jorge",
+          "ground": 0.7173280520841514,
+          "walkable": true
+        },
+        {
+          "ms": 11644,
+          "frame": 58,
+          "x": -103.80506756506988,
+          "z": 175.94329376258037,
+          "region": "jorge",
+          "ground": 0.7173280523701572,
+          "walkable": true
+        },
+        {
+          "ms": 12593,
+          "frame": 59,
+          "x": -103.81081301469771,
+          "z": 175.93337110508625,
+          "region": "jorge",
+          "ground": 0.7173280523987585,
+          "walkable": true
+        },
+        {
+          "ms": 13279,
+          "frame": 60,
+          "x": -103.8113875596605,
+          "z": 175.93237883933685,
+          "region": "jorge",
+          "ground": 0.7173280524016192,
+          "walkable": true
+        }
+      ],
+      "veil": [
+        {
+          "ms": 9461,
+          "on": true,
+          "label": ""
+        },
+        {
+          "ms": 9788,
+          "on": false,
+          "label": ""
+        }
+      ]
+    }
+  ],
+  "control": {
+    "water": [
+      -89.74,
+      188.06
+    ],
+    "walkable": false
+  }
+}

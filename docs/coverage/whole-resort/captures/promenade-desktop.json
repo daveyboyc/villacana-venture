@@ -1,0 +1,367 @@
+{
+  "id": "walk:promenade",
+  "replay": "/afterlight?cam=MP2R&pose=27.54970,95.03938,140.31455,-12.00000&hud=1&autostart=1&q=performance&t=midday",
+  "requested": [
+    27.5497,
+    95.03938,
+    140.31455,
+    -12
+  ],
+  "viewport": {
+    "width": 800,
+    "height": 450
+  },
+  "touch": false,
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "shots": [
+    {
+      "file": "promenade-desktop-out.jpg",
+      "region": "elena",
+      "position": [
+        27.5497,
+        -0.8891630396798438,
+        95.03938
+      ],
+      "yaw": 140.31455,
+      "pitch": -12.07829640135763,
+      "fov": 62,
+      "quality": "performance",
+      "time": "midday",
+      "ground": -2.5127389999999994,
+      "walkable": true
+    },
+    {
+      "file": "promenade-desktop-across.jpg",
+      "region": "coast",
+      "position": [
+        28.83323088635529,
+        -0.3267546450529728,
+        96.58619951117936
+      ],
+      "yaw": 140.31455,
+      "pitch": -11.887821658207548,
+      "fov": 62,
+      "quality": "performance",
+      "time": "midday",
+      "ground": -1.9428273554679159,
+      "walkable": true
+    },
+    {
+      "file": "promenade-desktop-back.jpg",
+      "region": "coast",
+      "position": [
+        28.83323088635529,
+        -0.3206229972033048,
+        96.58619951117936
+      ],
+      "yaw": 320.31455,
+      "pitch": -12.069662078188596,
+      "fov": 62,
+      "quality": "performance",
+      "time": "midday",
+      "ground": -1.9428273554679159,
+      "walkable": true
+    },
+    {
+      "file": "promenade-desktop-home.jpg",
+      "region": "elena",
+      "position": [
+        28.220061715587786,
+        -0.9078271379186011,
+        95.84725193533248
+      ],
+      "yaw": 140.31455,
+      "pitch": -11.901179720384354,
+      "fov": 62,
+      "quality": "performance",
+      "time": "midday",
+      "ground": -2.523980681227434,
+      "walkable": true
+    },
+    {
+      "file": "promenade-desktop-returned.jpg",
+      "region": "elena",
+      "position": [
+        28.220061715587786,
+        -0.900386860495681,
+        95.84725193533248
+      ],
+      "yaw": 320.31455,
+      "pitch": -11.982024758629695,
+      "fov": 62,
+      "quality": "performance",
+      "time": "midday",
+      "ground": -2.523980681227434,
+      "walkable": true
+    }
+  ],
+  "legs": [
+    {
+      "to": "coast",
+      "samples": [
+        {
+          "ms": 0,
+          "frame": 10,
+          "x": 27.5497,
+          "z": 95.03938,
+          "region": "elena",
+          "ground": -2.5127389999999994,
+          "walkable": true
+        },
+        {
+          "ms": 246,
+          "frame": 11,
+          "x": 27.643570144481487,
+          "z": 95.15250557613123,
+          "region": "elena",
+          "ground": -2.5141590872360586,
+          "walkable": true
+        },
+        {
+          "ms": 540,
+          "frame": 12,
+          "x": 27.76560133230742,
+          "z": 95.29956882510186,
+          "region": "elena",
+          "ground": -2.516005200642935,
+          "walkable": true
+        },
+        {
+          "ms": 790,
+          "frame": 13,
+          "x": 27.89608083313668,
+          "z": 95.4568133759243,
+          "region": "elena",
+          "ground": -2.5179791219010568,
+          "walkable": true
+        },
+        {
+          "ms": 1107,
+          "frame": 14,
+          "x": 28.029094827866942,
+          "z": 95.61711231730226,
+          "region": "elena",
+          "ground": -2.5201368596538867,
+          "walkable": true
+        },
+        {
+          "ms": 1327,
+          "frame": 15,
+          "x": 28.162869170767507,
+          "z": 95.77832757584687,
+          "region": "elena",
+          "ground": -2.522829497688497,
+          "walkable": true
+        },
+        {
+          "ms": 1645,
+          "frame": 16,
+          "x": 28.296871618119166,
+          "z": 95.9398177295415,
+          "region": "elena",
+          "ground": -2.5255267270573465,
+          "walkable": true
+        },
+        {
+          "ms": 1922,
+          "frame": 17,
+          "x": 28.430942496806143,
+          "z": 96.10139035178115,
+          "region": "elena",
+          "ground": -2.5282253338264677,
+          "walkable": true
+        },
+        {
+          "ms": 2137,
+          "frame": 18,
+          "x": 28.56503390489372,
+          "z": 96.26298771458427,
+          "region": "elena",
+          "ground": -2.5309243538156694,
+          "walkable": true
+        },
+        {
+          "ms": 2353,
+          "frame": 19,
+          "x": 28.699131471801483,
+          "z": 96.42459249955647,
+          "region": "elena",
+          "ground": -2.533623497770897,
+          "walkable": true
+        },
+        {
+          "ms": 2578,
+          "frame": 20,
+          "x": 28.83323088635529,
+          "z": 96.58619951117936,
+          "region": "elena",
+          "ground": -2.5363226789159308,
+          "walkable": true
+        },
+        {
+          "ms": 11376,
+          "frame": 20,
+          "x": 28.83323088635529,
+          "z": 96.58619951117936,
+          "region": "coast",
+          "ground": -1.9428273554679159,
+          "walkable": true
+        },
+        {
+          "ms": 22396,
+          "frame": 21,
+          "x": 28.83323088635529,
+          "z": 96.58619951117936,
+          "region": "coast",
+          "ground": -1.9428273554679159,
+          "walkable": true
+        },
+        {
+          "ms": 22439,
+          "frame": 22,
+          "x": 28.83323088635529,
+          "z": 96.58619951117936,
+          "region": "coast",
+          "ground": -1.9428273554679159,
+          "walkable": true
+        },
+        {
+          "ms": 23047,
+          "frame": 23,
+          "x": 28.83323088635529,
+          "z": 96.58619951117936,
+          "region": "coast",
+          "ground": -1.9428273554679159,
+          "walkable": true
+        },
+        {
+          "ms": 23172,
+          "frame": 24,
+          "x": 28.83323088635529,
+          "z": 96.58619951117936,
+          "region": "coast",
+          "ground": -1.9428273554679159,
+          "walkable": true
+        }
+      ],
+      "veil": [
+        {
+          "ms": 2578,
+          "on": true,
+          "label": "Opening the Paseo"
+        },
+        {
+          "ms": 15878,
+          "on": false,
+          "label": "Opening the Paseo"
+        }
+      ]
+    },
+    {
+      "to": "elena",
+      "samples": [
+        {
+          "ms": 0,
+          "frame": 39,
+          "x": 28.83323088635529,
+          "z": 96.58619951117936,
+          "region": "coast",
+          "ground": -1.9428273554679159,
+          "walkable": true
+        },
+        {
+          "ms": 331,
+          "frame": 40,
+          "x": 28.739360741873806,
+          "z": 96.47307393504812,
+          "region": "coast",
+          "ground": -1.9433636247778878,
+          "walkable": true
+        },
+        {
+          "ms": 654,
+          "frame": 41,
+          "x": 28.617329554047874,
+          "z": 96.3260106860775,
+          "region": "coast",
+          "ground": -1.9440607748808496,
+          "walkable": true
+        },
+        {
+          "ms": 1002,
+          "frame": 42,
+          "x": 28.486850053218614,
+          "z": 96.16876613525505,
+          "region": "coast",
+          "ground": -1.9448061892217083,
+          "walkable": true
+        },
+        {
+          "ms": 1373,
+          "frame": 43,
+          "x": 28.35383605848835,
+          "z": 96.0084671938771,
+          "region": "coast",
+          "ground": -1.9455660828339347,
+          "walkable": true
+        },
+        {
+          "ms": 1637,
+          "frame": 44,
+          "x": 28.220061715587786,
+          "z": 95.84725193533248,
+          "region": "coast",
+          "ground": -1.9457876236792764,
+          "walkable": true
+        },
+        {
+          "ms": 1916,
+          "frame": 45,
+          "x": 28.220061715587786,
+          "z": 95.84725193533248,
+          "region": "elena",
+          "ground": -2.523980681227434,
+          "walkable": true
+        },
+        {
+          "ms": 2192,
+          "frame": 46,
+          "x": 28.220061715587786,
+          "z": 95.84725193533248,
+          "region": "elena",
+          "ground": -2.523980681227434,
+          "walkable": true
+        },
+        {
+          "ms": 2458,
+          "frame": 47,
+          "x": 28.220061715587786,
+          "z": 95.84725193533248,
+          "region": "elena",
+          "ground": -2.523980681227434,
+          "walkable": true
+        }
+      ],
+      "veil": [
+        {
+          "ms": 1637,
+          "on": true,
+          "label": ""
+        },
+        {
+          "ms": 1849,
+          "on": false,
+          "label": ""
+        }
+      ]
+    }
+  ],
+  "control": {
+    "bollard": [
+      26.9,
+      96.25
+    ],
+    "walkable": false
+  }
+}
