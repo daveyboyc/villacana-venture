@@ -247,8 +247,18 @@ export async function buildEva(
       ) =>
         box(name, s, z, across ? l : w, height, across ? w : l, base, mat, r);
       part("planter", step + 0.01, 0.66, h + 0.16, -0.16);
-      part("soil", step, 0.51, 0.035, h - 0.026, soil);
-      part("hedge", step + 0.08, 0.49, 0.73, h - 0.05, greens[1], 0.11);
+      // IMG_2727/2732. The white return rounds away at the top. Keep the
+      // soil and hedge 35 mm inside each open end. Internal joints retain
+      // their original overlap and all three parts share the same grade.
+      const start = i === 0 ? 1 : 0;
+      const end = i === count - 1 ? 1 : 0;
+      const along = across ? "z" : "x";
+      const inset = 0.03;
+      const trim = inset + 0.04; // The hedge overlaps its neighbour by 8 cm.
+      const dirt = part("soil", step - inset * (start + end), 0.51, 0.035, h - 0.026, soil);
+      const core = part("hedge", step + 0.08 - trim * (start + end), 0.49, 0.73, h - 0.05, greens[1], 0.11);
+      dirt.position[along] += inset * (start - end) / 2;
+      core.position[along] += trim * (start - end) / 2;
       for (let j = 0; j < 3; j++) {
         const t = ((j - 1) * step) / 3;
         crown(
