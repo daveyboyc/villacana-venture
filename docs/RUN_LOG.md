@@ -47,6 +47,18 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 28 December 2026 · South pool
+
+- **Audit** — [#592](https://github.com/daveyboyc/villacana-venture/pull/592) includes [the #563 inventory and repair proposals](coverage/areas/south-pool/README.md). The pool is missing from the Jorge approach until the next area loads. The crossing works in both directions with a change in ground height.
+The 983 records include 88 Base features. Compare IMG_2349 and IMG_2645 with L3N and L3W. Check the Jorge handover with #555 and the south arcade threshold with #558 before changing levels or public access.
+- **Checks** — [Independent desktop and touch review](coverage/areas/south-pool/independent/README.md) of a2634144. See the PR for integrated checks. The runtime is unchanged. Keep unresolved access, placement and finish findings open for #568.
+
+### 28 December 2026 · Middle pool
+
+- **Audit** — [#591](https://github.com/daveyboyc/villacana-venture/pull/591) includes [the #562 inventory and repair proposals](coverage/areas/middle-pool/README.md). The south stone path stops after about 60 cm. The deck detour reaches the gate approach both ways. The double gate and two planting beds are missing.
+The 1,490 records include 75 Base features. Compare MP2 with IMG_2334 and H20 with IMG_2333. The MP1 west steps pass all 1,143 samples. Reconcile the east gate sightline with #559.
+- **Checks** — [Independent desktop and touch review](coverage/areas/middle-pool/independent/README.md) of c7791821. See the PR for integrated checks. The runtime is unchanged. Keep unresolved access, placement and finish findings open for #568.
+
 ### 28 December 2026 · Miguel de Cervantes
 
 - **Audit** — [#588](https://github.com/daveyboyc/villacana-venture/pull/588) includes [the #560 inventory and repair proposals](coverage/areas/cervantes/README.md). All 13 mapped Cervantes segments work in both directions. The north turn at Alberto stalls and the identity of the signed Miguel passage remains open.
