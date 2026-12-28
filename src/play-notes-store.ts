@@ -79,6 +79,8 @@ export type StoredPlayNote = {
   annotatedDataUrl: string;
   cleanDataUrl: string;
   syncState: SyncState;
+  /** Kept on-device. Older local-only notes need consent before public upload. */
+  publishToInbox?: boolean;
   syncError?: string;
   githubPath?: string;
   githubUrl?: string;
@@ -196,13 +198,20 @@ export function bootstrapRelayFromUrl(): GitHubSyncConfig {
     url.searchParams.delete("relay");
     window.history.replaceState(null, "", url);
   }
-  if (key && /^[a-f0-9]{64}$/.test(key) && BUILD_RELAY_URL) {
+  if (key && /^[a-f0-9]{64}$/.test(key) && BUILD_RELAY_URL && !usesPublicRelay(DEFAULT_GITHUB_CONFIG)) {
     return saveGitHubConfig({ ...DEFAULT_GITHUB_CONFIG, passcode: key });
   }
   return loadGitHubConfig();
 }
 
+// Only the hosted Villacana inbox can accept notes without a credential.
+const PUBLIC_RELAY = "https://villacana-play-notes.daveyboyc.workers.dev";
+export function usesPublicRelay(config: GitHubSyncConfig): boolean {
+  return normalizeRelayUrl(BUILD_RELAY_URL) === PUBLIC_RELAY && normalizeRelayUrl(config.relayUrl) === PUBLIC_RELAY;
+}
+
 export function isRelayConfigured(config: GitHubSyncConfig): boolean {
+  if (usesPublicRelay(config)) return true;
   return Boolean(normalizeRelayUrl(config.relayUrl) && config.passcode);
 }
 
@@ -436,7 +445,7 @@ export async function testRelayConnection(
   }
   try {
     const headers: Record<string, string> = {};
-    if (config.passcode) headers["X-Play-Notes-Passcode"] = config.passcode;
+    if (!usesPublicRelay(config) && config.passcode) headers["X-Play-Notes-Passcode"] = config.passcode;
     const res = await fetchImpl(`${relayUrl}/health?check=1`, { headers, redirect: "error", signal: AbortSignal.timeout(15000) });
     const data = (await res.json().catch(() => ({}))) as {
       ok?: boolean;
@@ -512,7 +521,7 @@ async function runRelayUpload(
   const relayUrl = normalizeRelayUrl(config.relayUrl);
   if (!relayUrl) throw new Error("Relay URL is not configured.");
   const headers: Record<string, string> = { "Content-Type": "application/json" };
-  if (config.passcode) headers["X-Play-Notes-Passcode"] = config.passcode;
+  if (!usesPublicRelay(config) && config.passcode) headers["X-Play-Notes-Passcode"] = config.passcode;
 
   const endpoint = `${relayUrl}/api/notes?id=${encodeURIComponent(note.id)}`;
   let res = await fetchImpl(endpoint, {
