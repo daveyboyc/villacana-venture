@@ -11,6 +11,8 @@ The [Afterlight integration](PILOT.md#north-pool-integration-on-afterlight) brin
 
 ## Whole-resort coverage
 
+**[North Pool #564](coverage/areas/north-pool/README.md)** · [Draft #597](https://github.com/daveyboyc/villacana-venture/pull/597) confirms a missing east shower. Its mapped position intersects the pump. The 26-leg perimeter and corrected 32-leg approach passed. Combined inventory awaits #594 and a fresh review. No placement or area approval.
+
 [Tracker #549](https://github.com/daveyboyc/villacana-venture/issues/549) · [PRD](resort-coverage/PRD.md) · [Queue](resort-coverage/BACKLOG.md). These are read-only audits. No area has been certified by the tools alone.
 
 - [#551 · Base feature inventory](reviews/coverage-551/README.md) — See #575 for the browser export and its unresolved records.

@@ -47,6 +47,13 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 28 December 2026 · North Pool audit checkpoint
+
+- **TLDR** · #564 in [PR #597](https://github.com/daveyboyc/villacana-venture/pull/597) documents the omitted east shower and overlap with the pump on the mapped footprint. No scene edits.
+- **Evidence** · [Builder captures](coverage/areas/north-pool/README.md) at `d744b1ef` and [independent checks](coverage/areas/north-pool/independent/README.md) through `26ac8376`. All 32 original photo hashes matched. Desktop and emulated touch reproduced 18 segment probes. The independent keyboard replay was stopped. The initial combined report rejected stale inputs.
+- **Next** · After #595 lands, the coordinator integrates main and the builder reruns the north-pool report, refreshes the inventory and requests renewed independent review before final gates.
+- **Lesson** · The verifier found two identical consecutive waypoints counted as successful legs. The builder added a duplicate-target check and reproduced 32 approach legs and 26 perimeter legs. Trial the same check in other area patrols before reporting route counts.
+
 ### 28 December 2026 · Coordinator handover
 
 - **TLDR** · #596 updates the startup prompt, PR checkpoint and agent completion format for #549. Documentation only.
