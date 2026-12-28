@@ -1823,11 +1823,20 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
           const ox = range(rng, -1, 1) * cr;
           const oy = range(rng, -1, 0.6) * cr;
           const oz = range(rng, -0.4, 1) * cr;
-          const x = c.p[0] + ux * (s0 + t + ox) + c.n[0] * (cOut + oz);
+          let x = c.p[0] + ux * (s0 + t + ox) + c.n[0] * (cOut + oz);
           const y = cy + oy;
-          const z = c.p[1] + uz * (s0 + t + ox) + c.n[1] * (cOut + oz);
+          let z = c.p[1] + uz * (s0 + t + ox) + c.n[1] * (cOut + oz);
           if (y < 0.15) continue;
           if (isWalkable(x, z, -0.05) && y < 2.0) continue;
+          // Cervantes: up to 12 cm of blade plus 1 cm of projecting
+          // coping. Ease the lower sprays outward after the walk test
+          // so the cascade over the top and the random stream survive.
+          if (c.copingTop !== undefined && y < c.copingTop + .13) {
+            const d = cOut + oz - .15;
+            const shift = (Math.hypot(d, .05) - d) / 2;
+            x += c.n[0] * shift;
+            z += c.n[1] * shift;
+          }
           // The generic climber would grow through the lamp. Consume
           // its usual stream and train this end from the bed below.
           const trim=patio && toLocal(SOUTH,x,z)[0]<1.99
