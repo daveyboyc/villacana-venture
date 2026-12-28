@@ -21,7 +21,7 @@
     "audit:resort": "node scripts/run_roam_patrol.mjs --all",
     "audit:roam": "node scripts/run_roam_patrol.mjs",
     "dashboard": "node scripts/dashboard.mjs",
-    "check:dashboard": "node scripts/dashboard.mjs --check"
+    "check:dashboard": "node scripts/dashboard.mjs --check && node scripts/dashboard-test.mjs"
   },
   "dependencies": {
     "fflate": "^0.8.3",
