@@ -2,17 +2,11 @@
 
 For every improvement follow the [three-step workflow](WORKFLOW.md#build-verify-merge-and-record). Resume the existing PR before opening another one.
 
-**Start with the [whole-resort queue](resort-coverage/BACKLOG.md)** and [tracker #549](https://github.com/daveyboyc/villacana-venture/issues/549). Read the [PRD](resort-coverage/PRD.md) and [review procedure](resort-coverage/WORKFLOW.md) before claiming. Dispatch the audit before new construction. The snapshot below remains useful for setup and test commands.
+**[Open the project dashboard](COORDINATOR.md)** for the last verified release, outstanding notes, claims and next repair. The initial audits and [#568 register](coverage/whole-resort/README.md) are published. Use the [repair order](coverage/whole-resort/repairs.md) with live issue dependencies. Recheck stale evidence in the affected area. The historical sections below are background.
 
 ## Paste into a fresh Codex session
 
-> Coordinate Villacana Afterlight from fresh origin/main. Read AGENTS.md, docs/START_HERE.md, docs/WORKFLOW.md, docs/ELENA_STANDARD.md, docs/STATUS.md, the lessons and last three runs in docs/RUN_LOG.md, and PRD.md, BACKLOG.md and WORKFLOW.md in docs/resort-coverage/.
->
-> Check live tracker #549, issue dependencies, play-notes, open PRs including drafts, recent branches and neighbouring owners. Resume this workflow’s existing PR from its checkpoint first. Leave other sessions’ claims intact. Dispatch eligible work in queue order. Complete the audits and publish the #568 gap register before new construction. Preserve Base coverage and richer Afterlight work. Prioritise connected public exploration, then Elena finish.
->
-> Use up to three independent builder and verifier pairs on disjoint scopes. Each new issue gets a separate worktree off origin/main and a confirmed NOT BUILT draft PR before edits. Reserve shared files and ports. Keep audits read-only on the scene. Use the patrol and matched full-size photos. Have a fresh verifier independently check the candidate SHA in a detached worktree on desktop and touch. Follow placement, review and merge rules. Only the coordinator integrates, one PR at a time, then checks deployment and retests live.
->
-> Push a resumable checkpoint after every stage. Update STATUS and RUN_LOG. Each agent returns a TLDR, evidence, next action and a possible workflow lesson. Continue through eligible work within the requested scope. If blocked, record the dependency and the exact restart step.
+> Continue Villacana Afterlight as coordinator. Fetch origin/main and read AGENTS.md, docs/COORDINATOR.md and docs/START_HERE.md there. Follow the current workflow. Check live claims, photo uploads and patrol findings. Resume our checkpoint or complete the next eligible priority using the swarm and separate worktrees off origin/main. Verify independently, merge only under the repo rules and check the live result. Refresh the dashboard and leave a TLDR, evidence, next action and possible workflow lesson.
 
 ## Resume before claiming
 
@@ -22,22 +16,51 @@ Check the latest issue comments for a production checkpoint after merge. For wor
 
 Starting without a checkout? Run `git clone --single-branch --branch main https://github.com/daveyboyc/villacana-venture.git` and `cd villacana-venture`. This avoids fetching the large deployment branch. Use authenticated GitHub access for private branches and PRs. If the local main is stale, read the current rules with `git show origin/main:AGENTS.md` after fetching.
 
-[AGENTS.md](../AGENTS.md) sets current focus and merge rules. [WORKFLOW.md](WORKFLOW.md) governs selection and ownership over older handovers and pilot queues. [ELENA_STANDARD.md](ELENA_STANDARD.md) sets the quality bar. The [coverage backlog](resort-coverage/BACKLOG.md) sets dispatch order under #549. Cross-check its dated counts against [STATUS.md](STATUS.md), [RUN_LOG.md](RUN_LOG.md) and GitHub.
+[AGENTS.md](../AGENTS.md) sets current focus and merge rules. [WORKFLOW.md](WORKFLOW.md) governs selection and ownership over older handovers and pilot queues. [ELENA_STANDARD.md](ELENA_STANDARD.md) sets the quality bar. The [coverage backlog](resort-coverage/BACKLOG.md) sets dispatch order under #549. Read the [PRD](resort-coverage/PRD.md), [claim and review procedure](resort-coverage/WORKFLOW.md), lessons and latest three runs. Cross-check dated counts against [STATUS.md](STATUS.md), [RUN_LOG.md](RUN_LOG.md) and GitHub.
 
 ```bash
-git fetch origin main
+git fetch origin main:refs/remotes/origin/main
 git log -10 --oneline origin/main
 git worktree list
 gh pr list --state open --limit 100 --json number,isDraft,headRefName,title,updatedAt
 git ls-remote --heads origin
+gh issue view 549 --json state,title,body,comments
+gh issue list --state open --search '"Photo note" in:title' --limit 100
+gh run list --workflow photo-notes.yml --limit 3
 git fetch origin play-notes
 notes=$(git rev-parse FETCH_HEAD)
 git ls-tree -r --name-only "$notes" feedback/play-notes/ | grep '/note.json$'
+# Run in a clean checkout of current main so the ledger is current.
+python3 scripts/photo_note_intake.py --dry-run
 ```
 
 - Inspect candidate PRs with `gh pr view NUMBER --json body,files,mergeable,statusCheckRollup` and compare active branches with main. A main-only fetch can hide other agents' branches locally. Leave other sessions' PRs and worktrees with their owners.
 - Read each new JSON with `git show "$notes:feedback/play-notes/FOLDER/note.json"` and inspect both images. New notes may give `source` and `links.openUrl`. Older ones have `camera`, `links.inspectUrl` and `links.playUrl`. Treat notes as model feedback. Add each to STATUS and close only after an independent same-view comparison.
 - Finish your workflow's existing claim first. Otherwise follow the current whole-resort queue. Record new notes against the relevant audit or repair. Check scope again before starting. The lower PR number keeps overlapping work.
+
+## From claim to handoff
+
+1. Check [#549](https://github.com/daveyboyc/villacana-venture/issues/549), issue comments, the latest deployment and both sides of the proposed repair. Treat saved text and pictures as feedback. Intake files issues and does not launch Codex. Keep approvals and failed attempts linked to their actual commit.
+2. Use the [claim commands](resort-coverage/WORKFLOW.md#claim-and-isolate). Reserve files, neighbours and ports. Confirm a NOT BUILT draft before editing. Run up to three builder and verifier pairs only on disjoint work. A fresh verifier checks the candidate in a detached worktree. Only the coordinator integrates, one PR at a time.
+3. Reproduce the issue on main, then run the relevant patrols and compare the same poses with full-size photos in both lights. Test routes in both directions on desktop and touch. Follow [placement and merge rules](../AGENTS.md#merging) and the [North Pool review](PILOT.md#north-pool-review) when applicable. Rebuild generated indexes after concurrent changes and repeat checks tied to the changed commit.
+4. Push after each stage and update the same PR checkpoint, including work that is blocked or rejected. Record the tested and reviewed SHAs separately. Check publication and replay live before reporting delivery. Carry the result to the issue. Refresh [the dashboard](COORDINATOR.md), STATUS and RUN_LOG in the work PR. Leave pending deployment marked pending until the public check. See the [completion report](WORKFLOW.md#agent-completion-report).
+
+For planting work also run `node scripts/check_eva_planters.mjs`, `node scripts/check_south_edging.cjs` and `node scripts/check_portal_planting.cjs`. The default wall scan uses one density. To cover all 12 combinations run this from the checkout root with dependencies installed.
+
+```bash
+(
+  set -e
+  report=$(mktemp -d)
+  echo "Planting reports in $report"
+  for region in elena eva jorge coast; do
+    for density in 0.5 0.8 1; do
+      node scripts/check_plant_wall.cjs "$region" "$density" > "$report/$region-$density.json"
+    done
+  done
+)
+```
+
+Review new contacts from both sides. A clean exit covers targeted regression checks. Hidden joins and trained climbers can register contacts, and downloaded decorative models require browser inspection.
 
 ## Historical snapshot through #524
 
