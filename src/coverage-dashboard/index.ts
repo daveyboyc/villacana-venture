@@ -82,8 +82,15 @@ function ratings(record: Area | Route) {
 if (window.parent !== window) {
   el("visit").remove();
   el("return").hidden = false;
-  el("return").onclick = () =>
+  const close = () =>
     parent.postMessage({ type: "coverage-close" }, location.origin);
+  el("return").onclick = close;
+  window.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      close();
+    }
+  });
 }
 el("audit").innerHTML =
   `${current ? "Audit" : "<strong>Stale evidence</strong>"} · ${__COVERAGE_DATE__} ·

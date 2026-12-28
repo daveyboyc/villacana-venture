@@ -1,0 +1,18 @@
+stale false Elena
+Stale evidence
+Access ? Unverified
+Finish ? Unverified
+568 320 false {"overlaps":[["btn-run","pn-open-drawer"]],"misses":[["btn-run",0.25]],"buttons":[["btn-run",460,160,52,52],["pn-open-drawer",446.546875,142,89.453125,44],["btn-crouch",460,224,52,52],["stick",58,148,128,128],["pn-capture",472,70,64,64],["btn-pause",482,14,40,40],["btn-torch",434,14,40,40]]}
+568 320 true {"overlaps":[],"misses":[],"buttons":[["btn-run",396,224,52,52],["pn-open-drawer",446.546875,142,89.453125,44],["btn-crouch",460,224,52,52],["stick",58,148,128,128],["area-access",47,42.234375,153,44],["area-finish",200,42.234375,153,44],["pn-capture",472,70,64,64],["btn-pause",482,14,40,40],["btn-torch",434,14,40,40]]}
+640 360 false {"overlaps":[],"misses":[]}
+640 360 true {"overlaps":[],"misses":[]}
+812 375 false {"overlaps":[],"misses":[]}
+812 375 true {"overlaps":[],"misses":[]}
+844 390 false {"overlaps":[],"misses":[]}
+844 390 true {"overlaps":[],"misses":[]}
+480 320 false {"overlaps":[["btn-run","pn-open-drawer"]],"misses":[]}
+480 320 true {"overlaps":[],"misses":[]}
+390 844 false {"overlaps":[],"misses":[]}
+390 844 true {"overlaps":[],"misses":[]}
+320 568 false {"overlaps":[],"misses":[]}
+320 568 true {"overlaps":[],"misses":[]}

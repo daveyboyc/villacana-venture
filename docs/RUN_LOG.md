@@ -54,6 +54,13 @@ From run 1 (25 December 2026):
 - **Next** · Compare any higher leaf density from the same seven Eva and Teodoro poses. Keep a close downward view as well as the length of the lane.
 - **Possible lesson** · Measure submitted triangles as well as the total mesh size. Grouping leaves by row added 32,278 triangles in one downward phone view. Splitting the rows into stretches of at most 2.8 m cut that increase to 7,634 with all 14 portrait images unchanged.
 
+### 28 December 2026 · Optional area status
+
+- **TLDR** · [#705](https://github.com/daveyboyc/villacana-venture/pull/705) adds two map links to the walk when enabled. Stale evidence stays unverified. The four-metre grid gives approximate area boundaries.
+- **Evidence** · [Photos, traces and independent checks](reviews/coverage-571/README.md). Reviewed 1a76b3ad and 4030663d. Integrated #702 and #704 and repeated on 7a80ae2e against 55c0489a. Photo loops, wall audits, typecheck, build, placement, geometry (six known source failures and no worse scene faults), 21 layout routes in both directions and seven Afterlight patrols passed. The first return harness overshot after collision slide. A rapid layer change stalled before the closing frame detached. The revised H15 runs passed. Short portrait Note overlap fixed. On short landscape screens Hurry moves beside Crouch when enabled. The earlier disabled layout still overlaps Saved Notes at 568 × 320. Real phone performance remains unverified.
+- **Next** · Check the merged revision on Pages and retain the separate physical-device work. No access or placement decisions here.
+- **Possible lesson** · The independent reviewer found the overlap by testing button quarters as well as centres. Repeat those hit checks after any touch layout change.
+
 ### 28 December 2026 · Resort planting and edging
 
 - **TLDR** · [#704](https://github.com/daveyboyc/villacana-venture/pull/704) joins the Elena south edging and fits planting at the north grilles, Miguel, Cervantes, west garden, Eva, Teodoro, Jorge, Picasso and the coastal gate.

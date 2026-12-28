@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import "./ui/pilot.css";
+import { mountCoverage } from "./ui/coverage";
 import { HEROES, findHero, type HeroCam } from "./area";
 import { IS_TOUCH, PRESETS, readParams, type Quality, type Settings } from "./config";
 import { G } from "./render/globals";
@@ -285,7 +286,7 @@ async function boot(): Promise<void> {
   $("loader").hidden = true;
 
   // ---------- state, input ----------
-  type Mode = "title" | "play" | "pause";
+  type Mode = "title" | "play" | "pause" | "map";
   let mode: Mode = params.autostart || !params.hud ? "play" : "title";
   const fixedCam = !!hero && (!params.hud || params.autostart);
   let frozen = fixedCam && !params.hud;
@@ -378,7 +379,7 @@ async function boot(): Promise<void> {
     if (mode === "play" && !document.pointerLockElement) lock();
   });
   window.addEventListener("keydown", (e) => {
-    if (notes?.isBusy()) return;
+    if (mode === "map" || notes?.isBusy()) return;
     if (!e.repeat) unlockSound();
     keys.add(e.code);
     if (e.code === "Escape") {
@@ -523,7 +524,7 @@ async function boot(): Promise<void> {
     store.set("time", timeSel.value as Settings["time"]);
     applyTime();
   });
-  const toggles: [string, keyof Settings][] = [["t-bounce", "bounce"], ["t-shafts", "shafts"], ["t-reflections", "reflections"], ["t-flashlight", "flashlight"], ["t-sound", "sound"], ["t-grain", "grain"]];
+  const toggles: [string, keyof Settings][] = [["t-bounce", "bounce"], ["t-shafts", "shafts"], ["t-reflections", "reflections"], ["t-flashlight", "flashlight"], ["t-sound", "sound"], ["t-coverage", "coverage"], ["t-grain", "grain"]];
   for (const [id, k] of toggles) {
     const el = $<HTMLInputElement>(id);
     el.checked = !!store.value[k];
@@ -565,6 +566,26 @@ async function boot(): Promise<void> {
     showToast("Still saved");
   };
   $("btn-save").addEventListener("click", saveStill);
+  const resetInput = () => {
+    keys.clear();
+    dragging = false;
+    stick.id = look.id = -1;
+    stick.x = stick.y = inp.lookDX = inp.lookDY = 0;
+    knob.style.transform = "";
+  };
+  const coverage = params.hud && mountCoverage(() => {
+    if (moving || notes?.isBusy() || (mode !== "play" && mode !== "pause")) return;
+    const previous = mode;
+    resetInput();
+    // Stop residual walking velocity without rounding the pose through URL coordinates.
+    if (player.speed) {
+      const { x, y, z, yaw, pitch } = player;
+      player.teleport(x, z, 0, 0);
+      Object.assign(player, { y, yaw, pitch, speed: 0 });
+    }
+    setMode("map");
+    return () => setMode(previous);
+  });
   if (params.hud) {
     notes = mountNotes({
       source: "afterlight",
@@ -577,12 +598,7 @@ async function boot(): Promise<void> {
         openUrl: new URL(afterlightHref(player, hero?.id ?? null), location.href).href,
         inspectUrl: new URL(baseHref(player, hero?.id ?? null), location.href).href,
       }),
-      resetInput: () => {
-        keys.clear();
-        dragging = false;
-        stick.id = look.id = -1;
-        stick.x = stick.y = 0;
-      },
+      resetInput,
       draw: () => pipeline.render(scene, camera, { time: performance.now() / 1000, dt: 1 / 60 }),
       // Give the mouse back while a note is being marked and written.
       onBusyChange: (busy) => { if (busy && document.pointerLockElement) document.exitPointerLock(); },
@@ -672,7 +688,7 @@ async function boot(): Promise<void> {
   const loop = (now: number): void => {
     const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
-    if (moving && veil.classList.contains("on") && now - veilAt > 200) {
+    if (mode === "map" || (moving && veil.classList.contains("on") && now - veilAt > 200)) {
       requestAnimationFrame(loop);
       return;
     }
@@ -703,6 +719,7 @@ async function boot(): Promise<void> {
     updateSections();
     sky.follow(camera);
     sound.update(camera.position.x, camera.position.y, camera.position.z, player.yaw, world.coverAt(player.x, player.z), t);
+    if (coverage) coverage(s.coverage === true && mode !== "title", player.x, player.z);
     if (mode === "play" && params.hud) {
       const pn = REGIONS[region].place ?? placeName(player.x, player.z);
       if (pn !== lastPlace) {
