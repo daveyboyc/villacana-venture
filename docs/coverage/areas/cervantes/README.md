@@ -153,3 +153,6 @@ node docs/coverage/areas/cervantes/capture.cjs --check
 ```
 
 Unset `CERVANTES_OUTPUT` to use `--check` on the committed evidence. The check reproduces the current north-turn defect and protects the parallel crossing and planter. It is a baseline assertion, so revise it with any reviewed fix.
+
+
+[Independent photo and browser review](independent/README.md)

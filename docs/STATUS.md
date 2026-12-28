@@ -26,6 +26,8 @@ Updated 27 December 2026. The coordinator is not scheduled yet.
 
 - [#558 · Pintor Dalí](coverage/areas/dali/README.md) — Both parking loops work, but the road continues past walkable ground. The ground changes by about 27 cm where the south arcade meets the turning area.
 
+- [#560 · Miguel de Cervantes](coverage/areas/cervantes/README.md) — All 13 mapped Cervantes segments work in both directions. The north turn at Alberto stalls and the identity of the signed Miguel passage remains open.
+
 ## Being worked on
 
 | Piece | Area | Where | State |
