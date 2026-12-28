@@ -10,6 +10,7 @@ function emptyProbe(): THREE.Data3DTexture {
 }
 
 export const G = {
+  uMaterialReview: { value: false },
   uTime: { value: 0 },
   uSunDir: { value: new THREE.Vector3(0, 1, 0) },
   uSunColor: { value: new THREE.Color(1, 1, 1) },

@@ -1,5 +1,7 @@
 # Villacana Afterlight · handover for Codex
 
+**Current priority** · Follow [Structure first in Afterlight](STRUCTURE_FIRST.md) where earlier sequencing differs. The 13 area audits are reconciled. Resume active work, then restore missing Base features and public routes before cosmetic refinement. Require a clay check before new detailing. Preserve richer work, private boundaries and independent review.
+
 For every improvement follow the [three-step workflow](WORKFLOW.md#build-verify-merge-and-record). Resume the existing PR before opening another one.
 
 **Start with the [whole-resort queue](resort-coverage/BACKLOG.md)** and [tracker #549](https://github.com/daveyboyc/villacana-venture/issues/549). Read the [PRD](resort-coverage/PRD.md) and [review procedure](resort-coverage/WORKFLOW.md) before claiming. Dispatch the audit before new construction. The snapshot below remains useful for setup and test commands.

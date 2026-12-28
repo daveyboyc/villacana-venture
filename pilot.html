@@ -51,6 +51,9 @@
 <aside id="panel" hidden>
   <header><h2>Camera &amp; light</h2><button id="panel-close" aria-label="Close">&times;</button></header>
   <section>
+    <label>View
+      <select id="s-view"><option value="finished">Afterlight</option><option value="clay">Clay</option><option value="material">Material</option></select></label>
+    <a href="./coverage.html" target="_blank" rel="noopener">Resort coverage ↗</a>
     <label>Exposure <output id="o-exposure"></output><input id="s-exposure" type="range" min="-2" max="2" step="0.05"></label>
     <label>Bodycam lens <output id="o-bodycam"></output><input id="s-bodycam" type="range" min="0" max="1" step="0.01"></label>
     <label>Body movement <output id="o-motion"></output><input id="s-motion" type="range" min="0" max="1" step="0.01"></label>

@@ -32,6 +32,7 @@ uniform float uFlash;
 uniform vec4 uCoverA[4];
 uniform vec4 uCoverB[4];
 uniform vec3 uGroundBounce;
+uniform bool uMaterialReview;
 uniform float uSkyWarm;
 #define PILOT_RECEIVER
 float g_sunVis = 1.0;
@@ -1347,6 +1348,7 @@ export function pilotMaterial(o: MaterialOpts): THREE.MeshStandardMaterial {
   const m = o.physical ? new THREE.MeshPhysicalMaterial({ ...base, clearcoat: 1 }) : new THREE.MeshStandardMaterial(base);
   m.shadowSide = THREE.DoubleSide;
   m.onBeforeCompile = (shader) => {
+    shader.uniforms.uMaterialReview = G.uMaterialReview;
     shader.uniforms.uTime = G.uTime;
     shader.uniforms.uWind = G.uWind;
     shader.uniforms.uSunDir = G.uSunDir;
@@ -1471,6 +1473,7 @@ export function pilotMaterial(o: MaterialOpts): THREE.MeshStandardMaterial {
           outgoingLight = mix(outgoingLight,daylight,adapted*scatter);
         }
       }
+      if (uMaterialReview) outgoingLight = diffuseColor.rgb;
       #include <opaque_fragment>`);
 
     f = f.replace(

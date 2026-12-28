@@ -7,6 +7,7 @@ import { ExposurePass } from "./post/exposure";
 import { makePass, runPass } from "./post/fullscreen";
 import { ShaftPass, type AirBox } from "./post/shafts";
 import { SSRPass } from "./post/ssr";
+import { inspectionPass } from "./inspection";
 import { G } from "./globals";
 
 export interface FrameParams {
@@ -67,6 +68,8 @@ export class Pipeline {
     return s.time === "midday" && s.tone === "filmic" && this.fixedExposure === null;
   }
   preRender: Array<(r: THREE.WebGLRenderer, scene: THREE.Scene, cam: THREE.PerspectiveCamera) => void> = [];
+  view: "finished" | "clay" | "material" = "finished";
+  private inspection = inspectionPass();
   debug: string | null = null;
   fixedExposure: number | null = null;
   /** per-view exposure bias (EV) added to the user's setting */
@@ -184,7 +187,12 @@ export class Pipeline {
     r.setRenderTarget(this.sceneRT);
     r.setClearColor(0x000000, 1);
     r.clear(true, true, true);
-    r.render(scene, camera);
+    G.uMaterialReview.value = this.view === "material";
+    try {
+      r.render(scene, camera);
+    } finally {
+      G.uMaterialReview.value = false;
+    }
 
     const depth = this.sceneRT.depthTexture as THREE.Texture;
     const hdr = this.sceneRT.textures[0];
@@ -194,6 +202,17 @@ export class Pipeline {
     if (this.ao && s.ao) {
       this.ao.render(r, camera, depth, gbuf);
       aoTex = this.ao.rt.texture;
+    }
+    if (this.view !== "finished") {
+      const u = this.inspection.uniforms;
+      u.tSurface.value = hdr;
+      u.tNormal.value = gbuf;
+      u.tDepth.value = depth;
+      u.tAO.value = aoTex;
+      u.hasAO.value = !!aoTex;
+      u.clay.value = this.view === "clay";
+      runPass(r, this.inspection, null);
+      return;
     }
     let shaftTex: THREE.Texture | null = null;
     if (this.shafts && s.shafts && this.sun) {

@@ -1,8 +1,8 @@
 import * as T from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { canvasTexture } from "../../../materials";
+import { canvasTexture } from "../../materials";
 
-/** Joinery, mouldings, ironwork and tiles for the south pool fronts. Every part is placed in a wall's own
+/** Joinery, mouldings, ironwork and tiles in local wall coordinates. Every part is placed in a wall's own
  * axes: x along the wall, y up, z out of the wall. */
 export type Range = [number, number];
 export type Opening = {

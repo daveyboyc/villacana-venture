@@ -4,8 +4,8 @@ import plan from "../../../../data/south_pool_fronts.json";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { pointInRing } from "../../../geom";
 import type { Skeleton, SkeletonBuilding, Vec2 } from "../../../types";
-import * as K from "./frontKit";
-import type { FrontKit, Opening, Range } from "./frontKit";
+import * as K from "../../kit/front";
+import type { FrontKit, Opening, Range } from "../../kit/front";
 
 /**
  * The houses round the south pool as photographed (data/south_pool_fronts.json): walls with real

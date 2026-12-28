@@ -1,5 +1,7 @@
 # Coverage delivery queue
 
+**Current priority** · Follow [Structure first in Afterlight](../STRUCTURE_FIRST.md) where earlier sequencing differs. The 13 area audits are reconciled. Resume active work, then restore missing Base features and public routes before cosmetic refinement. Require a clay check before new detailing. Preserve richer work, private boundaries and independent review.
+
 [Live tracker](https://github.com/daveyboyc/villacana-venture/issues/549) · [Requirements](PRD.md) · [Claim, verify and merge](WORKFLOW.md)
 
 **First wave** — After #548, dispatch A, B and C in separate worktrees. Each produces a read-only tool, a reproducible fixture and a demonstrated result. They can read the same model but must only edit their own paths. Agree the [record format](PRD.md#coverage-records) before merging. D owns the combined command.
