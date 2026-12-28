@@ -1,0 +1,48 @@
+[
+  {
+    "x": -123.46,
+    "z": 232.6,
+    "yaw": 244,
+    "walkable": true,
+    "dest": [
+      -124.98956682702541,
+      233.34537224612885
+    ],
+    "arrivable": true
+  },
+  {
+    "x": -124.54,
+    "z": 233.13,
+    "yaw": 64,
+    "walkable": true,
+    "dest": [
+      -123.01043317297459,
+      232.38462775387117
+    ],
+    "arrivable": true
+  },
+  {
+    "x": -123.46,
+    "z": 232.6,
+    "yaw": 64,
+    "walkable": true,
+    "dest": null,
+    "arrivable": null
+  },
+  {
+    "x": -4.59,
+    "z": 133.84,
+    "yaw": 315,
+    "walkable": true,
+    "dest": null,
+    "arrivable": null
+  },
+  {
+    "x": -5.02,
+    "z": 133.41,
+    "yaw": 135,
+    "walkable": false,
+    "dest": null,
+    "arrivable": null
+  }
+]
