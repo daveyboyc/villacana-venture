@@ -47,6 +47,15 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 28 December 2026 · Clean white paint on walls and ceilings (all areas)
+- **Asked for:** Dave's standing rule that walls stay clean and white, as in the photos.
+- **Evidence:** IMG_2203, 2520, 3163 and 3165 show clean white tunnel, gate and garden walls. IMG_3170 shows the soil line on the curved planter, which stays.
+- **Built:** the scuff is removed from `paintedWhite()`; #714. #517 had cleaned `stucco()` only.
+- **Verifier:** one round, approved. It found no stain left on white walls or ceilings, and the photographed step wear is kept.
+- **Checks:** the full 120-picture North Pool set, plus GitHub's checks. Not checked: a real phone or graphics card, High quality, moving cameras.
+- **Went wrong:** #707 and #712 merged while the checks ran, so the generated files conflicted and the checks had to run again.
+- **Left open:** white glints on the right-hand garden wall at midday (H10), pale close pier in Performance (H6pilot), and angular pool-edge corners in the ladder close-ups (`eastTreads`). All three were there before.
+
 ### 28 December 2026 · Coordinator restart after #709
 
 - **TLDR** · [#712](https://github.com/daveyboyc/villacana-venture/pull/712) links the [dashboard](COORDINATOR.md) and a short prompt from the repo entry points. No scene changes.
