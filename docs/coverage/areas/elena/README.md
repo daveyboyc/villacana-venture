@@ -56,6 +56,13 @@ Use the [last delivery](../../../reviews/elena-543/README.md#photo-based-placeme
 * 3 (−160.0161, 23.6264) and sync test 4 (−157.44931, 26.60137) both failed the current player walkable check. No fallback render substituted. Preserve [#523's earlier view](../../../reviews/afterlight-gateway-patio/note-3-after.jpg), enclosed patio and floor-level doors. The western return still needs `north-pool-gateway-patio-west`. With #564, locate a safe reverse station for the next comparison. The [lawn return](images/return-midday.jpg) at (−160.1, 26.5) shows both iron leaves and no repeat of the paper notice. It faces the lane.
 * [West arch](images/west-midday.jpg) looking back resolves the pendant, mat, paired side sills, arches and the garden opposite. [Low stair view](images/sill-midday.jpg) separates the aggregate and clay at the foot. [Pier](images/pier-midday.jpg) shows how a small camera change hides the grille. [H21](images/H21-midday.jpg) and [H22](images/H22-midday.jpg) separate the lawn rim and drain from the public steps. [H14](images/H14-midday.jpg) shows the two lawn doors, and [H15](images/H15-midday.jpg) opens on the fork and pool. Keep both branches and the planted side flight in the [MP1 audit](../middle-pool/README.md).
 
+## What Base retains
+
+* [H1 Layout](images/H1-layout.jpg), [Details](images/H1-details.jpg) and [Inspect lighting](images/H1-lighting.jpg) resolve the patterned hall, mat and gate. Details adds the pendant and pots. H2 has a much clearer studded surface in [Base](images/H2-details.jpg). The step split and lengths differ. The [H9 Layout](images/H9-layout.jpg) and [Details](images/H9-details.jpg) cameras reached the requested pose yet **403,142 of 403,200 pixels** in each are RGB (241, 242, 244). Count this as an unusable view. Investigate whether the bay overlaps the camera before blaming missing doors. H1 and [west](images/west-details.jpg) provide controls.
+* [North Layout](images/north-layout.jpg) separates two beds, the spur between them, the west boxes and the pergola. [Details](images/north-details.jpg) adds the distinct hedged beds and branching trees. Compare the uninterrupted screen in [Afterlight](images/north-midday.jpg). The blue route marks in Layout are aids. Keep the physical spur and stepped edges in scope.
+* [H7 Details](images/H7-details.jpg) has an extra arched louvred opening left of the grille where Afterlight shows plaster. Check the generated opening against a wider square view of 6265201UF1366N_part4 before transferring it. The white box is distinct in Base. The [note 6](images/note6-details.jpg) bracket and underplanting are simpler. [H10](images/H10-details.jpg) shows a plain opening with no comparable iron scrollwork or paper. Preserve Afterlight’s richer gate.
+* [H12](images/H12-details.jpg) keeps sign, lantern and corner foliage. [H11](images/H11-details.jpg) keeps grate, adjacent lawn, stepped tile strips and retaining edge. Preserve the additional grey nosings and covers in Afterlight. [H14](images/H14-details.jpg) and [H15](images/H15-details.jpg) confirm the lawn corridor and the divided pool approaches. Rear rooms, roof levels and the unregistered passage remain unverified.
+
 ## Movement and support
 
 [Travel](travel.json) records actual Afterlight Player updates in Chromium, on the loaded Elena world. Each start is checked independently, then the player steers every 50 ms to within 0.11 m. `forward` goes from A to B, `back` turns at the reached point or obstruction without a reset, `reverse` starts anew at B. Samples are X, Z, ground in metres, X east and Z south. `worst` is the largest consecutive ground change, separate from eye smoothing. No sample moves more than 0.106 m horizontally. These are per-leg tests. They do not establish an uninterrupted resort journey.
@@ -83,3 +90,20 @@ Order by confirmed public impact after reconciliation. Each reservation is for a
 3. **Resolve both tunnel candidates.** From [H2](https://daveyboyc.github.io/villacana-venture/afterlight?cam=H2) take either side to the west court, return via H1. With Dalí reserve `data/elena_walkway.json`, `data/elena_gated_entry.json` and `scene/site.ts` for `elena-register-tunnel-portals`. Seek both portals tied to ground corners, square reverse views of part2, `elena-walkway-east-bays` and `elena-walkway-west-gates`. Reconcile the Base 2.27 m, photo 2.48–2.50 m and Afterlight 2.65 m ceilings. Gate station 13 m versus photo estimates around 16.5 m needs depth evidence. Keep 36/34 closed and test the new profile across both ramps, landing and thresholds.
 4. **Finish door 22.** After bay registration, reserve only the passage fittings in `scene/architecture.ts` and the matching Base reader `src/elena-walkway.ts` for `elena-walkway-wall-details`. From [H9](https://daveyboyc.github.io/villacana-venture/afterlight?cam=H9) look across each raised sill and return to H2. Compare 2537, 2691 and 2522–23. Require the number, hatch and mat in the correct bay without adding another opening or exposing private interiors. Coordinate the separate flat H9 comparison investigation with C before treating it as parity evidence.
 5. **Calibrate #543 and the pool edge.** From [H6](https://daveyboyc.github.io/villacana-venture/afterlight?cam=H6) pass H10, turn on the stone path and return. With #564 reserve `data/elena_portal_fittings.json`, the gateway in `data/elena_north.json` and the gate section of `scene/architecture.ts` after the distinct hall work. Repeat IMG_2974 from the ramp mouth and one tile towards the doors with the stair foot, lamp pier, all three columns, grille and gate in both. Compare 2806, 3169 and 3170. Check both leaf edges, the lane-only notice, hedge clearance, estimated apron width, yucca, private patio and centre headroom. Keep the lamp, trunk and pier fixed pending evidence.
+
+## Replay
+
+Use the [D procedure](../../report/README.md) for a full current A export, or supply its validated pinned equivalent. In a separate shell run `npm run dev -- --port 4567 --strictPort`. Run these from the repository root. Keep the output outside the committed folder.
+
+~~~bash
+python3 scripts/photo_loop.py --area elena
+python3 scripts/audit_wall_candidates.py --area elena
+npm run audit:coverage -- --base layout-checks.local/coverage/base.json --area elena
+probe=docs/coverage/areas/elena/capture.cjs
+node "$probe" --check
+export ELENA_OUTPUT=$(mktemp -d)
+node "$probe"
+node "$probe" --check
+~~~
+
+The first check reads the saved captures. For a fresh run the script uses local Vite, Playwright and optional `PLAYWRIGHT_CHROMIUM_EXECUTABLE`. It checks the observed failure list, image hashes, cameras, routes, known stops and ground support. The expected stops are regression controls for this audit, not instructions to keep a broken approach. Reassess them after a reviewed repair. No physical phone, production deployment, performance budget or independent sign-off is claimed here.

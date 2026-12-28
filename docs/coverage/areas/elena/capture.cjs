@@ -276,6 +276,8 @@ async function main(){
     for(const {x,z,hits,ground} of runtime.supports)
       assert(hits.some(([,height])=>Math.abs(height-ground)<.025),x+','+z)
 
+    assert(views.views.find(v=>v.id==='H1').captures.some(c=>c.mode==='lighting'&&c.camera.light==='afterlight'))
+    assert(views.touch?.legs?.length===2,'touch replay missing')
     assert(views.touch.legs[0][2]>39.21 && views.touch.legs[1][2]<39)
     return
   }
