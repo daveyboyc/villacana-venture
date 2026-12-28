@@ -47,6 +47,13 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 28 December 2026 · Dalí gate stop and return (#675)
+
+- **TLDR** · [#717](https://github.com/daveyboyc/villacana-venture/pull/717) removes the transfer through the closed gate from both approaches. [Production checkpoint](https://github.com/daveyboyc/villacana-venture/issues/675) follows deployment.
+- **Evidence** · [Before, after and independent review](reviews/gate-675/README.md). The original patrol required a jump. Ten directional joins and two stops retain 116,369 connected samples. Local layout timed out waiting for a pin, then passed on Mesa with 21 routes and 482 segments. The extra SwiftShader recording ended before export.
+- **Next** · Check #644 and the Silvia crossing owners. Keep operation unverified pending permission, both faces in use, latch and sill detail and a reverse from the promenade.
+- **Possible lesson** · Test the actual frame loop and local collision separately. Save each leg immediately so an interrupted return cannot erase the outward trace.
+
 ### 28 December 2026 · Picasso lowered entry arm (#661)
 
 - **Asked for** · Stop walking through the lowered barrier without losing the exit, booth or local paths.
