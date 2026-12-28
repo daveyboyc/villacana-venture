@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "revision": "b30ef3808987f6e4e31813e5354e5c8ed06e6e72",
-  "inputHash": "26629146f524cca512c0c230cc19923bf958c5fcb8f9bd888610eacb014c3892",
+  "revision": "a3943f8c97dbbb294888bf296b571fbec31c318e",
+  "inputHash": "f83d8e79c25e61d98be972ac43202c9ae5d44735f859fd9f8da4ebc263c1b203",
   "browser": "156.0.8078.79",
-  "recordedAt": "2026-12-28T13:15:09.113Z",
+  "recordedAt": "2026-12-28T14:07:54.498Z",
   "captureDir": "../../reviews/coverage-605/captures",
   "viewport": {
     "width": 800,
@@ -76,7 +76,7 @@
             "walkable": true
           },
           "file": "H1-midday.jpg",
-          "sha256": "5c1a491b83aa805cfb1a67201f27198339579c5ca207a3d98d8ca6975e9e2d63",
+          "sha256": "0f2199b7c72a799b9bae6aad08ee41877a2392e82809831c8b5c26379023f22a",
           "flat": false
         },
         {
@@ -96,7 +96,7 @@
             "walkable": true
           },
           "file": "H1-golden.jpg",
-          "sha256": "5eb54e0231c601c80794235486da0d04ab81f6f92931879468678ff8f5ddc5f2",
+          "sha256": "b5910a376893bda6fd9485f9b1fe393fdb7b4a46fce5420abafc0d0dfc1f665d",
           "flat": false
         },
         {
@@ -180,7 +180,7 @@
             "walkable": true
           },
           "file": "H9-midday.jpg",
-          "sha256": "869a3f560ae7b20d458f4ae837c692a64000e7f48c18006d74723774c3e6fe86",
+          "sha256": "ffdd96d1cf800b02da0309872885df7cb923f50af52046024c03b86d99f1c103",
           "flat": false
         },
         {
@@ -200,7 +200,7 @@
             "walkable": true
           },
           "file": "H9-golden.jpg",
-          "sha256": "a316d314b599aab4ac0a8352e62e9bfa78ced5340e684ecc7d420fe1fefc5485",
+          "sha256": "dc72e840ed9ba916988ac16fb8e801ecbe724e7cbebfd00203596eec95986208",
           "flat": false
         },
         {
@@ -284,7 +284,7 @@
             "walkable": true
           },
           "file": "H2-midday.jpg",
-          "sha256": "be5a9b057b1964ee26e259154755af04318baae925c938a235499a77205f6a3c",
+          "sha256": "783ee1f991f10f9001b86b4e77199a52ac81d8749b940df55cb9a2bf97b80101",
           "flat": false
         },
         {
@@ -304,7 +304,7 @@
             "walkable": true
           },
           "file": "H2-golden.jpg",
-          "sha256": "7b5ac0c8acda371f27abca8e4cd661f65db2900ec5502e6f64c7618d2ce9ecac",
+          "sha256": "9fb4ce29a41b025b18d6cd71b218e60986eee68ccfcc23fb60c3b338669eef17",
           "flat": false
         },
         {
@@ -387,7 +387,7 @@
             "walkable": true
           },
           "file": "H12-midday.jpg",
-          "sha256": "82616aef73112ffb85ace86d079d46217f1231dae2fbc8172e832e4a3f838fa6",
+          "sha256": "98fed7caae44540fb04cccfe7847665a82d1964779363fb411120f4178008210",
           "flat": false
         },
         {
@@ -407,7 +407,7 @@
             "walkable": true
           },
           "file": "H12-golden.jpg",
-          "sha256": "f83a59bd61f41f721ee43a7eee1a610571cb190a44cbb77a769cccd5ac292959",
+          "sha256": "58e3b61aeff8f64a9e5e065e0d950af7f0da730eb1c66b2fed4af43220fe4e3a",
           "flat": false
         },
         {
@@ -490,7 +490,7 @@
             "walkable": true
           },
           "file": "H11-midday.jpg",
-          "sha256": "661ed002b8594ec06059a3f42dee4d9195ce75dd6ce55c9ccd46324dd2a8a171",
+          "sha256": "b6de98065c1c747aa52d3854511902fbdf0251ec69eca8ba6c7b34b24849f322",
           "flat": false
         },
         {
@@ -510,7 +510,7 @@
             "walkable": true
           },
           "file": "H11-golden.jpg",
-          "sha256": "cf81213953d2ef1545bdf5d5d2c3938f81b9d8e0a95dadc389e3925c7d8d4fb1",
+          "sha256": "9972bade5c6cad775a18c896c7abfd90f8c6ed161d5b918ffc9cdca3095be88e",
           "flat": false
         },
         {
@@ -592,7 +592,7 @@
             "walkable": true
           },
           "file": "H6-midday.jpg",
-          "sha256": "5b3b45ea376931f1cd2c019a3896b5648f6ee6f420e6ab7b446f88b525ea5f2f",
+          "sha256": "ccc0cb3ab107f86352cbd070df16492732ba890618d568ba294afa693ece83b0",
           "flat": false
         },
         {
@@ -612,7 +612,7 @@
             "walkable": true
           },
           "file": "H6-golden.jpg",
-          "sha256": "eb2a58aee86fc8a89ae4e493e8c29ace08dad365df563f17a044f963a72e0fef",
+          "sha256": "1ba04e60785d76444923bf514763b35e4a135f0071ff03e3de6389f1a731d4d8",
           "flat": false
         },
         {
@@ -695,7 +695,7 @@
             "walkable": true
           },
           "file": "X3A-midday.jpg",
-          "sha256": "6dfacb297a93c120185e997bec68d1455cdcfe0910ebfd5f87b3e564410940bd",
+          "sha256": "5c49551c73cb9a09cdd68d38f91be9756b0618220809d2f8859433aca5a8f2b1",
           "flat": false
         },
         {
@@ -715,7 +715,7 @@
             "walkable": true
           },
           "file": "X3A-golden.jpg",
-          "sha256": "58457763fba126f1fe177a13b1b15f8c10129e38d59dd495002031d4c25f9f53",
+          "sha256": "472c816bef4868f77b45b0dbf9e7cbc80e3144e7ba3fc040840fed7056961e16",
           "flat": false
         },
         {
@@ -798,7 +798,7 @@
             "walkable": true
           },
           "file": "X3B-midday.jpg",
-          "sha256": "81f476f9204636da288673ffeb4e2f528c629ba970fec645bbda48716d62f897",
+          "sha256": "3ce6ab44fdafa73090ac16d6c3c031069af52acc26dbbb6042a4263c9ce51e7e",
           "flat": false
         },
         {
@@ -818,7 +818,7 @@
             "walkable": true
           },
           "file": "X3B-golden.jpg",
-          "sha256": "b311b8421b3630efc2a3f712739979df2ac1492a2922a90f78a6582987f0a7d0",
+          "sha256": "65bc3f26a1c28bef6f128e9374f60cb33f1c612306f5179a8da7ab4b8c36918a",
           "flat": false
         },
         {
@@ -900,7 +900,7 @@
             "walkable": true
           },
           "file": "E2-midday.jpg",
-          "sha256": "ce91ab481de848b3f3b46ab3378e0791888702bc17f0dc49ef56bfdf55ba1a8f",
+          "sha256": "3bd0986930efd96b50c247db1078762fc0e5b6242e37dc9c480d2096a5fdd36e",
           "flat": false
         },
         {
@@ -920,7 +920,7 @@
             "walkable": true
           },
           "file": "E2-golden.jpg",
-          "sha256": "216389d7f7307ef58117ee817daea6e2c7eb6666ba5f665ccb79e048ee78bfdd",
+          "sha256": "43b94853a0cb05fa696d3628b8a127af7cbe3994c790a28f7f787f81fe344f45",
           "flat": false
         },
         {
@@ -1003,7 +1003,7 @@
             "walkable": true
           },
           "file": "E2A-midday.jpg",
-          "sha256": "4b137e309e030c6d326f51b17d108a3ff34b7dab03d259004758619e16edc32a",
+          "sha256": "447c7d47b13d925b7225227bd7feccc3091bb25ebc955560e3bc139b33889f8a",
           "flat": false
         },
         {
@@ -1023,7 +1023,7 @@
             "walkable": true
           },
           "file": "E2A-golden.jpg",
-          "sha256": "54c1e66796f07123c7cffb6df0e1c857c2d4b7bb79cd9b30ba0f1999ca99d604",
+          "sha256": "5fee9f28776fa36111d44630b55ab4a9cb626713f35ebad7739505e1553cf69b",
           "flat": false
         },
         {
@@ -1041,7 +1041,7 @@
             "details": "off"
           },
           "file": "E2A-layout.jpg",
-          "sha256": "765a45666bf40dbc97739c051d2386f60cf93c026d6756b728f364fa0dc3c4c8",
+          "sha256": "f8f1d416eaa75e234155c7e61f7a38a6d2e0898ea4a594073a3a991962a68cd1",
           "flat": false
         },
         {
@@ -1059,7 +1059,7 @@
             "details": "done"
           },
           "file": "E2A-details.jpg",
-          "sha256": "03439748eb98776bea10d8ecff6fc20b8012439c76cb21c4b7f7875dcb9fdddd",
+          "sha256": "0b6655dcc003d6ab0a2208762cdd3393003531ffa579b5761311a45ea027403c",
           "flat": false
         }
       ]
@@ -1074,15 +1074,15 @@
         "width": 800,
         "height": 450
       },
-      "coldLoadMs": 26909,
+      "coldLoadMs": 22011,
       "start": {
         "position": [
           -114.4797,
-          1.6766,
+          1.6778,
           82.7765
         ],
         "yaw": 239.63,
-        "pitch": -10.0936,
+        "pitch": -9.9093,
         "fov": 62,
         "light": "midday",
         "quality": "performance",
@@ -1096,12 +1096,12 @@
               "to": "elena",
               "end": {
                 "position": [
-                  -115.5179,
-                  1.6187,
-                  83.3849
+                  -115.519,
+                  1.624,
+                  83.3855
                 ],
                 "yaw": 239.63,
-                "pitch": -9.8878,
+                "pitch": -9.8899,
                 "fov": 62,
                 "light": "midday",
                 "quality": "performance",
@@ -1109,32 +1109,32 @@
                 "walkable": true
               },
               "framesMs": [
-                530.5,
-                9.4,
-                758.5,
-                656.9,
-                858.3,
-                477.8,
-                191422.5,
-                9820.8,
-                16.6,
-                49.1
+                451,
+                486,
+                9,
+                340.4,
+                238,
+                302.1,
+                123531,
+                7660.9,
+                30,
+                27.8
               ],
               "veilMs": [
-                74921
+                45004
               ],
-              "jsHeapBytes": 282496780
+              "jsHeapBytes": 283079037
             },
             {
               "to": "eva",
               "end": {
                 "position": [
-                  -114.6894,
-                  1.6822,
-                  82.8994
+                  -114.6905,
+                  1.6765,
+                  82.9
                 ],
                 "yaw": 239.63,
-                "pitch": -10.0757,
+                "pitch": -9.8934,
                 "fov": 62,
                 "light": "midday",
                 "quality": "performance",
@@ -1142,25 +1142,25 @@
                 "walkable": true
               },
               "framesMs": [
-                6957.6,
-                7302.2,
-                26987,
-                16.5,
-                23.6,
-                2968.6,
-                6324.7,
-                504.5
+                4980.7,
+                4237.4,
+                13709,
+                13.1,
+                15.2,
+                1702,
+                4398.5,
+                22.8
               ],
               "veilMs": [
-                294
+                248
               ],
-              "jsHeapBytes": 284106520
+              "jsHeapBytes": 283916273
             }
           ],
           "count": 18,
-          "medianMs": 656.9,
-          "p95Ms": 191422.5,
-          "maxMs": 191422.5
+          "medianMs": 340.4,
+          "p95Ms": 123531,
+          "maxMs": 123531
         },
         {
           "legs": [
@@ -1168,12 +1168,12 @@
               "to": "elena",
               "end": {
                 "position": [
-                  -115.5179,
-                  1.616,
-                  83.3849
+                  -115.519,
+                  1.6219,
+                  83.3855
                 ],
                 "yaw": 239.63,
-                "pitch": -9.9235,
+                "pitch": -9.8983,
                 "fov": 62,
                 "light": "midday",
                 "quality": "performance",
@@ -1181,29 +1181,29 @@
                 "walkable": true
               },
               "framesMs": [
-                393.6,
-                384.5,
-                1277.2,
-                260.9,
-                345.3,
-                227.6,
-                279.7
+                262,
+                355.2,
+                332.2,
+                260.2,
+                305.9,
+                315.2,
+                247.7
               ],
               "veilMs": [
-                272
+                221
               ],
-              "jsHeapBytes": 285254596
+              "jsHeapBytes": 285167433
             },
             {
               "to": "eva",
               "end": {
                 "position": [
-                  -114.6894,
-                  1.6837,
-                  82.8994
+                  -114.6905,
+                  1.684,
+                  82.9
                 ],
                 "yaw": 239.63,
-                "pitch": -9.8915,
+                "pitch": -9.9058,
                 "fov": 62,
                 "light": "midday",
                 "quality": "performance",
@@ -1211,24 +1211,24 @@
                 "walkable": true
               },
               "framesMs": [
-                6938,
-                5401,
-                6069,
-                5150,
-                6707.3,
-                6132.8,
-                8753.7
+                3414.9,
+                4585.3,
+                4267.8,
+                4571.8,
+                4098.2,
+                4444.6,
+                4194.2
               ],
               "veilMs": [
-                236
+                253
               ],
-              "jsHeapBytes": 285214348
+              "jsHeapBytes": 284425221
             }
           ],
           "count": 14,
-          "medianMs": 1277.2,
-          "p95Ms": 8753.7,
-          "maxMs": 8753.7
+          "medianMs": 355.2,
+          "p95Ms": 4585.3,
+          "maxMs": 4585.3
         },
         {
           "legs": [
@@ -1236,12 +1236,12 @@
               "to": "elena",
               "end": {
                 "position": [
-                  -115.5179,
-                  1.6166,
-                  83.3849
+                  -115.519,
+                  1.6219,
+                  83.3855
                 ],
                 "yaw": 239.63,
-                "pitch": -9.9036,
+                "pitch": -10.0714,
                 "fov": 62,
                 "light": "midday",
                 "quality": "performance",
@@ -1249,29 +1249,29 @@
                 "walkable": true
               },
               "framesMs": [
-                885.3,
-                563.7,
-                693.9,
-                644,
-                839.6,
-                495.6,
-                404.2
+                338.7,
+                320.6,
+                303.7,
+                258.8,
+                298.2,
+                306.5,
+                528.3
               ],
               "veilMs": [
-                425
+                223
               ],
-              "jsHeapBytes": 285564648
+              "jsHeapBytes": 284830005
             },
             {
               "to": "eva",
               "end": {
                 "position": [
-                  -114.6894,
-                  1.6769,
-                  82.8994
+                  -114.6905,
+                  1.6838,
+                  82.9
                 ],
                 "yaw": 239.63,
-                "pitch": -10.0537,
+                "pitch": -9.8991,
                 "fov": 62,
                 "light": "midday",
                 "quality": "performance",
@@ -1279,27 +1279,27 @@
                 "walkable": true
               },
               "framesMs": [
-                6458.7,
-                6169.8,
-                6003.3,
-                6788.4,
-                6207.2,
-                6617.8,
-                6090.1
+                3448.5,
+                3734.8,
+                3767.8,
+                3515.1,
+                3772.2,
+                4233.6,
+                3513.6
               ],
               "veilMs": [
-                244
+                315
               ],
-              "jsHeapBytes": 285406468
+              "jsHeapBytes": 285510437
             }
           ],
           "count": 14,
-          "medianMs": 885.3,
-          "p95Ms": 6788.4,
-          "maxMs": 6788.4
+          "medianMs": 528.3,
+          "p95Ms": 4233.6,
+          "maxMs": 4233.6
         }
       ],
-      "longestVeilMs": 74921,
+      "longestVeilMs": 45004,
       "look": [
         239.63,
         239.63
@@ -1319,7 +1319,7 @@
             34.84
           ],
           "yaw": 179.4,
-          "pitch": -5.8975,
+          "pitch": -5.8912,
           "fov": 62,
           "light": "midday",
           "quality": "performance",
@@ -1330,26 +1330,26 @@
       "captures": [
         {
           "file": "desktop-eva.jpg",
-          "sha256": "c07f2a4b8c86f1cb1b9628cf9eda64f887876313deefd5afd9e3409e0c1c45ea"
+          "sha256": "7761c3c6b2a8db74805043d206918fe21da7cea897e4162d3cf22e7e517e9dbc"
         },
         {
           "file": "desktop-pool.jpg",
-          "sha256": "7d0212de939148044bc554bfd764faeba915249fbd32b5f3a3f9d128f752936c"
+          "sha256": "0e844b76c7b23b3dd659925b0f84386ad8abc1c154ad5373d79f7d5a3a06509d"
         },
         {
           "file": "desktop-note.jpg",
-          "sha256": "9789b1271d80df3f712ca65234d1b2449199cce2efaa30a490733d4acf064252"
+          "sha256": "2bf1ee2408a54796d271246e034c3cdf1faa81f5e3337377126e5cb52c08cf20"
         }
       ],
       "heldTurn": {
         "before": {
           "position": [
             -114.4797,
-            1.6834,
+            1.6816,
             82.7765
           ],
           "yaw": 239.63,
-          "pitch": -9.959,
+          "pitch": -10.0468,
           "fov": 62,
           "light": "midday",
           "quality": "performance",
@@ -1359,11 +1359,11 @@
         "after": {
           "position": [
             -114.4797,
-            1.6765,
+            1.6811,
             82.7765
           ],
-          "yaw": 249.9432,
-          "pitch": -10.1124,
+          "yaw": 246.5192,
+          "pitch": -10.0404,
           "fov": 62,
           "light": "midday",
           "quality": "performance",
@@ -1371,7 +1371,7 @@
           "walkable": true
         },
         "frames": 1,
-        "elapsedMs": 1938
+        "elapsedMs": 118
       }
     },
     {
@@ -1382,15 +1382,15 @@
         "width": 390,
         "height": 844
       },
-      "coldLoadMs": 18428,
+      "coldLoadMs": 10725,
       "start": {
         "position": [
           -114.4797,
-          1.6763,
+          1.676,
           82.7765
         ],
         "yaw": 239.63,
-        "pitch": -10.0873,
+        "pitch": -10.0249,
         "fov": 78,
         "light": "midday",
         "quality": "performance",
@@ -1405,11 +1405,11 @@
               "end": {
                 "position": [
                   -115.4798,
-                  1.6167,
+                  1.6171,
                   83.3626
                 ],
                 "yaw": 239.63,
-                "pitch": -10.1116,
+                "pitch": -10.1027,
                 "fov": 78,
                 "light": "midday",
                 "quality": "performance",
@@ -1417,33 +1417,35 @@
                 "walkable": true
               },
               "framesMs": [
-                534.6,
-                502.8,
-                1067.6,
-                674.2,
-                721.7,
-                833.9,
-                600.3,
-                788.6,
-                208187.1,
-                5743.8,
-                28.5
+                133.8,
+                280.3,
+                248.2,
+                199.7,
+                219.8,
+                699.7,
+                216.5,
+                163,
+                182.7,
+                91858.3,
+                2045.8,
+                33,
+                20.6
               ],
               "veilMs": [
-                75544
+                37448
               ],
-              "jsHeapBytes": 282776790
+              "jsHeapBytes": 283035103
             },
             {
               "to": "eva",
               "end": {
                 "position": [
-                  -114.327,
-                  1.6789,
-                  82.687
+                  -114.3393,
+                  1.6842,
+                  82.6938
                 ],
                 "yaw": 239.63,
-                "pitch": -10.1146,
+                "pitch": -10.0602,
                 "fov": 78,
                 "light": "midday",
                 "quality": "performance",
@@ -1451,193 +1453,193 @@
                 "walkable": true
               },
               "framesMs": [
-                3140.3,
-                3096.2,
-                4355.5,
-                4301.1,
-                4611.8,
-                14020.2,
-                18.6,
-                49.1,
-                3940.8,
-                3700.4,
-                12.2,
+                2457,
+                3412.2,
+                1836,
+                3834.3,
+                2700.1,
+                8988,
                 8.8,
-                33.2,
-                4617.6,
-                1408.4
+                10.3,
+                2421.6,
+                2256.4,
+                10.1,
+                21,
+                103.2,
+                19.7
               ],
               "veilMs": [
-                245
+                242
               ],
-              "jsHeapBytes": 284402758
+              "jsHeapBytes": 284497939
+            }
+          ],
+          "count": 27,
+          "medianMs": 219.8,
+          "p95Ms": 8988,
+          "maxMs": 91858.3
+        },
+        {
+          "legs": [
+            {
+              "to": "elena",
+              "end": {
+                "position": [
+                  -115.6084,
+                  1.6197,
+                  83.4397
+                ],
+                "yaw": 239.63,
+                "pitch": -10.1145,
+                "fov": 78,
+                "light": "midday",
+                "quality": "performance",
+                "region": "elena",
+                "walkable": true
+              },
+              "framesMs": [
+                215.8,
+                210.1,
+                172.7,
+                198.8,
+                200.9,
+                164.5,
+                196.4,
+                194.5,
+                177.4,
+                195.9,
+                512.6,
+                209,
+                12
+              ],
+              "veilMs": [
+                227
+              ],
+              "jsHeapBytes": 285844671
+            },
+            {
+              "to": "eva",
+              "end": {
+                "position": [
+                  -114.3511,
+                  1.6838,
+                  82.7008
+                ],
+                "yaw": 239.63,
+                "pitch": -10.0088,
+                "fov": 78,
+                "light": "midday",
+                "quality": "performance",
+                "region": "eva",
+                "walkable": true
+              },
+              "framesMs": [
+                1857.2,
+                1738.9,
+                1609.7,
+                1569.6,
+                1650.3,
+                1582.4,
+                1877.6,
+                1592.8,
+                2060.1,
+                2883.5,
+                1969.1,
+                413.8
+              ],
+              "veilMs": [
+                412
+              ],
+              "jsHeapBytes": 284984443
+            }
+          ],
+          "count": 25,
+          "medianMs": 413.8,
+          "p95Ms": 2060.1,
+          "maxMs": 2883.5
+        },
+        {
+          "legs": [
+            {
+              "to": "elena",
+              "end": {
+                "position": [
+                  -115.7633,
+                  1.6164,
+                  83.5289
+                ],
+                "yaw": 239.63,
+                "pitch": -10.0759,
+                "fov": 78,
+                "light": "midday",
+                "quality": "performance",
+                "region": "elena",
+                "walkable": true
+              },
+              "framesMs": [
+                228.4,
+                222.9,
+                228.6,
+                200.9,
+                251.9,
+                417.2,
+                228.1,
+                224.5,
+                231.8,
+                245,
+                264.6,
+                202.3,
+                6371.8
+              ],
+              "veilMs": [
+                228
+              ],
+              "jsHeapBytes": 285548635
+            },
+            {
+              "to": "eva",
+              "end": {
+                "position": [
+                  -114.3508,
+                  1.6817,
+                  82.7012
+                ],
+                "yaw": 239.63,
+                "pitch": -9.9564,
+                "fov": 78,
+                "light": "midday",
+                "quality": "performance",
+                "region": "eva",
+                "walkable": true
+              },
+              "framesMs": [
+                5842.7,
+                3474.9,
+                2801.5,
+                3041.7,
+                1657.9,
+                3100.2,
+                3352.9,
+                3048,
+                3032.2,
+                6231.1,
+                3184.5,
+                2572,
+                582.1
+              ],
+              "veilMs": [
+                456
+              ],
+              "jsHeapBytes": 285443595
             }
           ],
           "count": 26,
-          "medianMs": 833.9,
-          "p95Ms": 14020.2,
-          "maxMs": 208187.1
-        },
-        {
-          "legs": [
-            {
-              "to": "elena",
-              "end": {
-                "position": [
-                  -115.7393,
-                  1.6218,
-                  83.515
-                ],
-                "yaw": 239.63,
-                "pitch": -10.0421,
-                "fov": 78,
-                "light": "midday",
-                "quality": "performance",
-                "region": "elena",
-                "walkable": true
-              },
-              "framesMs": [
-                451.9,
-                364.4,
-                415.8,
-                1298,
-                597.3,
-                552.2,
-                530.5,
-                1210.4,
-                311.6,
-                478.9,
-                504.1,
-                379.5,
-                7922.4
-              ],
-              "veilMs": [
-                255
-              ],
-              "jsHeapBytes": 285218914
-            },
-            {
-              "to": "eva",
-              "end": {
-                "position": [
-                  -114.3272,
-                  1.6776,
-                  82.6869
-                ],
-                "yaw": 239.63,
-                "pitch": -9.9319,
-                "fov": 78,
-                "light": "midday",
-                "quality": "performance",
-                "region": "eva",
-                "walkable": true
-              },
-              "framesMs": [
-                3384.5,
-                2896.9,
-                2360.1,
-                2961.7,
-                3048.9,
-                3204.6,
-                3824.6,
-                2081.3,
-                2502.6,
-                2184.5,
-                2939.9,
-                720.1
-              ],
-              "veilMs": [
-                325
-              ],
-              "jsHeapBytes": 285113266
-            }
-          ],
-          "count": 25,
-          "medianMs": 1298,
-          "p95Ms": 3824.6,
-          "maxMs": 7922.4
-        },
-        {
-          "legs": [
-            {
-              "to": "elena",
-              "end": {
-                "position": [
-                  -115.5976,
-                  1.6233,
-                  83.4316
-                ],
-                "yaw": 239.63,
-                "pitch": -9.8928,
-                "fov": 78,
-                "light": "midday",
-                "quality": "performance",
-                "region": "elena",
-                "walkable": true
-              },
-              "framesMs": [
-                453.2,
-                626.7,
-                678.3,
-                379.7,
-                419.9,
-                466.6,
-                540.9,
-                1160.6,
-                536.8,
-                585,
-                506.1,
-                916,
-                7451.7
-              ],
-              "veilMs": [
-                248
-              ],
-              "jsHeapBytes": 286558594
-            },
-            {
-              "to": "eva",
-              "end": {
-                "position": [
-                  -114.4791,
-                  1.6817,
-                  82.7762
-                ],
-                "yaw": 239.63,
-                "pitch": -9.908,
-                "fov": 78,
-                "light": "midday",
-                "quality": "performance",
-                "region": "eva",
-                "walkable": true
-              },
-              "framesMs": [
-                3897.3,
-                5022.4,
-                2985.5,
-                2977,
-                4626.3,
-                2515,
-                4309.8,
-                2985.1,
-                3598.5,
-                4894.3,
-                3905.2,
-                1804.5
-              ],
-              "veilMs": [
-                250
-              ],
-              "jsHeapBytes": 285580982
-            }
-          ],
-          "count": 25,
-          "medianMs": 1804.5,
-          "p95Ms": 5022.4,
-          "maxMs": 7451.7
+          "medianMs": 582.1,
+          "p95Ms": 6231.1,
+          "maxMs": 6371.8
         }
       ],
-      "longestVeilMs": 75544,
+      "longestVeilMs": 37448,
       "look": [
         239.63,
         253.381
@@ -1653,11 +1655,11 @@
         "reopen": {
           "position": [
             -155.195,
-            1.6228,
+            1.6175,
             34.84
           ],
           "yaw": 179.4,
-          "pitch": -5.9953,
+          "pitch": -6.0643,
           "fov": 78,
           "light": "midday",
           "quality": "performance",
@@ -1668,15 +1670,15 @@
       "captures": [
         {
           "file": "touch-emulation-eva.jpg",
-          "sha256": "9241a23a066f7d04baa545d8aa34a5c85ea6322997660fa0a50f534ad226df4e"
+          "sha256": "984bac3db3836f05d6cdf603c79310d76e699d0592e86830cc2d379ae00f3979"
         },
         {
           "file": "touch-emulation-pool.jpg",
-          "sha256": "a0cfadcd625af2794847f18fa894e0f58995e1d2c6dd871747e983db5ade2c06"
+          "sha256": "44d6c54ab481f20a9f9dc62b6462199abe82f11d2d87791e0dc36dab3caaf687"
         },
         {
           "file": "touch-emulation-note.jpg",
-          "sha256": "3f7529682d2a94dd7f3f29b644fd203ecf4ac634edc84daa7d6220793097d651"
+          "sha256": "7dad70068608d7a7e66349b517f4543bd2e4b2af22c7fef512dcbd7d2e4409bf"
         }
       ]
     }
