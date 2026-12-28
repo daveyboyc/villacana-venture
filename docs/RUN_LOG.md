@@ -47,6 +47,13 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 28 December 2026 · Whole-resort audit and repair order
+
+- **TLDR** · [#610](https://github.com/daveyboyc/villacana-venture/pull/610) reconciles 13 inventories into [19,319 unique records](coverage/whole-resort/README.md). The 11,482 findings and 85 scopes include unresolved evidence. No construction or access approval.
+- **Evidence** · [Independent browser and photo checks](coverage/whole-resort/independent/README.md) on 1f9703a41453c348f970191cb62c0f2a090fa548. [Crossing replays](coverage/whole-resort/review.md) and deletion tests cover missing endpoints. See the PR for local and CI checks. Mobile emulation leaves physical testing open.
+- **Next** · [Dispatch order](coverage/whole-resort/repairs.md) starts with #569. Keep safety and access separate from finish. Preserve the #452 hold.
+- **Possible lesson** · Rechecking after #608 and #609 caught stale inputs before reconciliation. Compare IDs within each loader state before counting a model change. Require the corresponding negative tests on the next export and keep both ends of every crossing.
+
 ### 28 December 2026 · Paseo
 
 - **Audit** — [#600](https://github.com/daveyboyc/villacana-venture/pull/600) includes [the #566 inventory and repair proposals](coverage/areas/paseo/README.md). The coast route works both ways, but both ends of the promenade block movement on visible paving. Guillermo’s private-zone sign loses its lettering.

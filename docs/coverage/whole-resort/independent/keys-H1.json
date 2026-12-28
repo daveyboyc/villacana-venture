@@ -1,0 +1,29 @@
+{
+ "method": "open",
+ "path": "/afterlight?cam=H1&autostart=1&q=performance&t=midday",
+ "viewport": {
+  "width": 768,
+  "height": 432
+ },
+ "touch": false,
+ "browser": "156.0.8078.79",
+ "errors": [],
+ "shots": {
+  "start": {
+   "frames": 9,
+   "region": "elena",
+   "x": -155.33,
+   "y": 0.13333333333333333,
+   "z": 38.82,
+   "eye": [
+    -155.33,
+    1.753027958805655,
+    38.82
+   ],
+   "yaw": 240.29000000000002,
+   "pitch": -10,
+   "fov": 62
+  }
+ },
+ "traces": []
+}
