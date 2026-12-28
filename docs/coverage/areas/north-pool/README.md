@@ -65,3 +65,13 @@ On desktop the actual `/afterlight?cam=H8&q=performance&t=midday` page reproduce
 [Emulated touch at H17](captures/H17-touch.jpg) used Chromium landscape at 384 × 234, midday Performance. Touch events on the visible thumbstick moved the camera 0.98 m towards the water and back to within 0.05 m of the starting point. All three recorded positions were walkable, and the water centre remained blocked. The same 18 player segment probes in this touch context returned identical samples to the desktop and preflight checks. Only the H17 thumbstick round trip used touch events. This does not measure physical phone performance.
 
 For a new Afterlight-only pass on unchanged Base, copy the existing `views.json`, `traces.json` and `captures/` into a fresh output directory, then run the last command with `--afterlight`. This preserves the Base captures while refreshing Afterlight on touch and desktop sequentially.
+
+### Matched Afterlight comparison
+
+Fresh 640 × 360 Performance renders from the unchanged scene. The Base and Afterlight captures below share horizontal position, heading, pitch and 62° field of view. The renderers use different floor datums. Each actual eye position is recorded separately in the manifest.
+
+| Base Details | Afterlight at midday | Observed from these poses |
+|---|---|---|
+| [H8](captures/H8-details.jpg) | [West deck](captures/H8-midday.jpg) | The swan neck visible above the east pump in Base is absent in Afterlight. The ladder and mounted ring remain separate. Compare with IMG_2205. |
+| [H17](captures/H17-details.jpg) | [East lawn](captures/H17-midday.jpg) | The two north showers remain on the right. The western stair, handrails, white border and hedge remain visible across the water. |
+| [H10](captures/H10-details.jpg) | [Elena gate](captures/H10-midday.jpg) | The path continues through the opening in both. Retain Afterlight's gate frame, sign, planted bed and the bollard beside the path. |
