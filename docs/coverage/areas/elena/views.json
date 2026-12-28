@@ -8,6 +8,8 @@
   "dpr": 1,
   "errors": [
     "note3 unavailable",
+    "note4 unavailable",
+    "note3 unavailable",
     "note4 unavailable"
   ],
   "views": [
@@ -39,6 +41,25 @@
           },
           "file": "H1-midday.jpg",
           "sha256": "2a9451d2a2234ef10d3afff30c26255868e424153b0093b2f3c6976f2e9e137d"
+        },
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -155.33,
+              1.7514977531700064,
+              38.82
+            ],
+            "yaw": 240.29000000000002,
+            "pitch": -9.90039766261108,
+            "fov": 62,
+            "light": "golden",
+            "tier": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "H1-golden.jpg",
+          "sha256": "e8ce7f8c96510ede92c5294343f65fa1735779e425a2aabef3cf7a10666c12bf"
         }
       ]
     },
@@ -70,6 +91,25 @@
           },
           "file": "H9-midday.jpg",
           "sha256": "e12aedf316a52ef1a9b96f5a3df02d3d6503dcc503f4f27a014b638da7dcc678"
+        },
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -158.1,
+              2.1030032548248383,
+              42.68
+            ],
+            "yaw": 330.29,
+            "pitch": -12.991358690417043,
+            "fov": 62,
+            "light": "golden",
+            "tier": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "H9-golden.jpg",
+          "sha256": "dde46d1635360cc65c3f54b6b2b526f718e49da42c030d87e20fddae6959d32f"
         }
       ]
     },
@@ -101,6 +141,25 @@
           },
           "file": "H2-midday.jpg",
           "sha256": "b634c660e0769d6b4db3bb9098792dfc7fd51534fc2486049b6ca508e203f29c"
+        },
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -153.56,
+              1.6211281289841313,
+              38.15
+            ],
+            "yaw": 240.29000000000002,
+            "pitch": -20.902519588427058,
+            "fov": 62,
+            "light": "golden",
+            "tier": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "H2-golden.jpg",
+          "sha256": "d045bf1c88a5402b7c1af0145f165e0d0ac10c07ce4d377aebea8e56703f5277"
         }
       ]
     },
@@ -132,6 +191,25 @@
           },
           "file": "H12-midday.jpg",
           "sha256": "3de92a1ca695afc5d8ab7fd83bcfb34c149e507eab130a1593aa711092cc6ed8"
+        },
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -145.35,
+              1.6162473159774984,
+              52.76
+            ],
+            "yaw": 308.00000000000006,
+            "pitch": -4.101194784801444,
+            "fov": 62,
+            "light": "golden",
+            "tier": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "H12-golden.jpg",
+          "sha256": "743f80d57f93e641333c398b10279598c0b8be2a3a901b7b66518e7cf7473175"
         }
       ]
     },
@@ -163,6 +241,25 @@
           },
           "file": "H11-midday.jpg",
           "sha256": "db7d9c1cc8b7734834edcf0fe64b3017e9a4d9f5a30453197e852ce04457bf0a"
+        },
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -151.8,
+              1.6184662607818807,
+              56.7
+            ],
+            "yaw": 238.99999999999997,
+            "pitch": -10.95880798873685,
+            "fov": 62,
+            "light": "golden",
+            "tier": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "H11-golden.jpg",
+          "sha256": "62e01cb4889237b10675d6454db81dd5ea66c0f20862169153904f7b784508a4"
         }
       ]
     },
@@ -194,6 +291,25 @@
           },
           "file": "H6-midday.jpg",
           "sha256": "bdc6ebf6c2071a6cf5df574339e049f443ce5d26d65200cbf24ec70e8a4ae4ef"
+        },
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -153.77,
+              1.6172158134944525,
+              38.905
+            ],
+            "yaw": 325,
+            "pitch": -7.902229633890952,
+            "fov": 62,
+            "light": "golden",
+            "tier": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "H6-golden.jpg",
+          "sha256": "a0c81e3996abad607ca6672598963c3a157e6a00a5bf0d4f1acddf5e85676a3e"
         }
       ]
     },
@@ -225,6 +341,25 @@
           },
           "file": "H7-midday.jpg",
           "sha256": "3d956222435ec33f95bde1e6f0438455b4daf3f43036e66bf1edb451db2eed76"
+        },
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -149.75,
+              1.6237384527874468,
+              43.65
+            ],
+            "yaw": 238,
+            "pitch": -2.1093811668210405,
+            "fov": 62,
+            "light": "golden",
+            "tier": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "H7-golden.jpg",
+          "sha256": "50eaa0ff91b8b1c94b95eda28edb429d59b161eab507e982244f0ec66c3ce8c5"
         }
       ]
     },
@@ -256,6 +391,25 @@
           },
           "file": "H10-midday.jpg",
           "sha256": "d60460a979aa725fe4abdae9741c675539a069cf12b430fdc62c02619c8bab66"
+        },
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -157.55,
+              1.623630358060427,
+              31.29
+            ],
+            "yaw": 329.99999999999994,
+            "pitch": -6.941256477051882,
+            "fov": 62,
+            "light": "golden",
+            "tier": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "H10-golden.jpg",
+          "sha256": "f217fd0247d395697c48aa7de9954bca7a0d8e04e4fa40be8f267ce42aa44cc3"
         }
       ]
     },
@@ -287,6 +441,25 @@
           },
           "file": "H14-midday.jpg",
           "sha256": "0d1b35dd190ff9f38e6623adbb81eaef123218d777e49ab346cab2e09f2cc788"
+        },
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -153.55,
+              1.6233076173141323,
+              58.01
+            ],
+            "yaw": 148,
+            "pitch": -6.888632112269471,
+            "fov": 62,
+            "light": "golden",
+            "tier": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "H14-golden.jpg",
+          "sha256": "e0f94e6d844c6cdcb8a4186bb9920adee7e451d5f948d03df45d970b9c9911aa"
         }
       ]
     },
@@ -318,6 +491,25 @@
           },
           "file": "H15-midday.jpg",
           "sha256": "2d6bbd582553c960da5c3152c65dc70b84a4917d1abe3120d5756057fbd3809d"
+        },
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -138.37,
+              1.6163198257341969,
+              82.54
+            ],
+            "yaw": 145,
+            "pitch": -5.891394056595714,
+            "fov": 62,
+            "light": "golden",
+            "tier": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "H15-golden.jpg",
+          "sha256": "7cd02b23799b3b15a6c99c8a5355e8d678a31c82b80e51ea1cf15293d8ef4c04"
         }
       ]
     },
@@ -349,6 +541,25 @@
           },
           "file": "H21-midday.jpg",
           "sha256": "389e840a368238c87deb61e9ad16b74b1016f0b3038be6157bb11596335b5028"
+        },
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -152.46,
+              1.61825496842601,
+              58.47
+            ],
+            "yaw": 228.99999999999997,
+            "pitch": -47.10316957012555,
+            "fov": 62,
+            "light": "golden",
+            "tier": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "H21-golden.jpg",
+          "sha256": "5efdda4c34bf09fcec73c58afe6c4df56c4472af4f5171b9e8751c2f625dbe8b"
         }
       ]
     },
@@ -380,6 +591,25 @@
           },
           "file": "H22-midday.jpg",
           "sha256": "57b71e91a047a8de0274eae9565d6bffe1aba42c8aa5a4514d6ffa53eed1e6a3"
+        },
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -152.11,
+              1.6229318657354783,
+              57.02
+            ],
+            "yaw": 238.99999999999997,
+            "pitch": -21.885689510117555,
+            "fov": 62,
+            "light": "golden",
+            "tier": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "H22-golden.jpg",
+          "sha256": "cd21e19c96d6d20f66dca5ba7d582eb44303e87d273e456bf012b1030f3f6a0b"
         }
       ]
     },
@@ -411,6 +641,25 @@
           },
           "file": "pier-midday.jpg",
           "sha256": "4f3b4be3524d43c1c5d19eebbb0257703431be516db86786c324f1bea5835c99"
+        },
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -154.115,
+              1.6167213916078151,
+              39.102
+            ],
+            "yaw": 339,
+            "pitch": -4.111171043098641,
+            "fov": 62,
+            "light": "golden",
+            "tier": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "pier-golden.jpg",
+          "sha256": "6a2a4f52d28b6c7b24ecf3a291c7a8c3e7dacc3c943fe760ed16fd043e00317d"
         }
       ]
     },
@@ -442,6 +691,25 @@
           },
           "file": "north-midday.jpg",
           "sha256": "c4a260c06cff13fc4f04d3282eddd000561b6917da6245317876593450a5b206"
+        },
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -146.3,
+              1.6237775030251784,
+              50.6
+            ],
+            "yaw": 329.99999999999994,
+            "pitch": -8.034124270357434,
+            "fov": 62,
+            "light": "golden",
+            "tier": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "north-golden.jpg",
+          "sha256": "a86408e09f11011a86311753ec5acee38585bd3e78ce64558f928d4e4b7b288c"
         }
       ]
     },
@@ -473,6 +741,25 @@
           },
           "file": "west-midday.jpg",
           "sha256": "41c46f96be22f005ada39ef6e04aa6f4b13f8602b0cb2ccb15d151c9b196c292"
+        },
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -162.7,
+              2.019371102772265,
+              43.02
+            ],
+            "yaw": 59.99999999999999,
+            "pitch": -8.034289927463387,
+            "fov": 62,
+            "light": "golden",
+            "tier": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "west-golden.jpg",
+          "sha256": "c5aca3d66dfd0e8577369998310f49a1b4839bcbdad2cd84498556bae2955542"
         }
       ]
     },
@@ -504,6 +791,25 @@
           },
           "file": "sill-midday.jpg",
           "sha256": "38ecb4c3017ffddf0687326e51e01c672ba10bdb76ea19f96481b911570f5673"
+        },
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -153.56,
+              1.6185601216618917,
+              38.15
+            ],
+            "yaw": 239.99999999999997,
+            "pitch": -47.88785787196934,
+            "fov": 62,
+            "light": "golden",
+            "tier": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "sill-golden.jpg",
+          "sha256": "f00d6a48e32d4f5b5f54bdaabd85ce48614b2b701598f99e702e4de22fd4b508"
         }
       ]
     },
@@ -535,6 +841,25 @@
           },
           "file": "return-midday.jpg",
           "sha256": "062cdecb6a29fd1cfc0f7a55087fc2c458201447d7742dc37d8e68b57232991a"
+        },
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -160.1,
+              1.6239986436808078,
+              26.5
+            ],
+            "yaw": 150.00000000000003,
+            "pitch": -8.009560250786432,
+            "fov": 62,
+            "light": "golden",
+            "tier": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "return-golden.jpg",
+          "sha256": "1b9706a129eceaceee1acefd387f1c4cec992e872d315a98bdd43cb4b836e0b9"
         }
       ]
     },
@@ -566,6 +891,25 @@
           },
           "file": "note1-midday.jpg",
           "sha256": "bff4a38f111c7e9cdc064b3719730e18b4157529398fcb536ec3fcaa6ee71b87"
+        },
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -155.556,
+              1.6215340420827487,
+              34.203
+            ],
+            "yaw": 148.25,
+            "pitch": -4.273066142668631,
+            "fov": 62,
+            "light": "golden",
+            "tier": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "note1-golden.jpg",
+          "sha256": "b9551a9adc677130cf2271ce4d8603cb6667f62ac547054572743b8e6e8a1530"
         }
       ]
     },
@@ -597,6 +941,25 @@
           },
           "file": "note2-midday.jpg",
           "sha256": "b08ee63aca4d72b78fd7f3ad485d36a3170fb2f3fb1bba85a76b17d75e128b8d"
+        },
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -153.854,
+              1.6177880190187515,
+              37.157
+            ],
+            "yaw": 148.25,
+            "pitch": -4.395224189940424,
+            "fov": 62,
+            "light": "golden",
+            "tier": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "note2-golden.jpg",
+          "sha256": "25f042c040e4c5e0c449a7750fbcaaceb95d08e033ea2e3061e297a817d0ffca"
         }
       ]
     },
@@ -628,6 +991,25 @@
           },
           "file": "note5-midday.jpg",
           "sha256": "a24a8375c4363a0489e60588f0a0c361a1a413fb1503a326e5087f9a979f3cae"
+        },
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -155.28486,
+              1.6226212520600085,
+              34.68078
+            ],
+            "yaw": 180.58,
+            "pitch": -6.102591942835424,
+            "fov": 62,
+            "light": "golden",
+            "tier": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "note5-golden.jpg",
+          "sha256": "43c9370de64e6f982d7883bbbfd18ef092338765708b02246dae8dd9abd6e632"
         }
       ]
     },
@@ -659,6 +1041,25 @@
           },
           "file": "note6-midday.jpg",
           "sha256": "8319cee2f875d7b3de54e7205a489430008501af068779fbb8c2931d380c3b02"
+        },
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -155.19462,
+              1.6166385076077545,
+              34.83998
+            ],
+            "yaw": 179.4,
+            "pitch": -5.892957681026486,
+            "fov": 62,
+            "light": "golden",
+            "tier": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "note6-golden.jpg",
+          "sha256": "c82a7485a6b8aad8f7422a52bab0691162c77d9a222dfea9d3f99912156e6e47"
         }
       ]
     }

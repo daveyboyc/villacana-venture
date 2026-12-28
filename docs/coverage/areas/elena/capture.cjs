@@ -212,7 +212,7 @@ async function main(){
   if(process.argv.includes('--check')){
     const assert=require('node:assert/strict')
     const load=name=>JSON.parse(fs.readFileSync(path.join(root,name+'.json')))
-    const {edges}=load('travel')
+    const {edges,runtime}=load('travel')
     const views=load('views')
     // Both saved locations fail the pilot's walkable test in both lights.
     // Keep these two known failures explicit. No fallback images allowed.
@@ -257,7 +257,25 @@ async function main(){
       for(const id of ['ramp','steps','red','white'])
         assert.equal(byId(id)[direction].status,'reached',id+' '+direction)
     }
-    assert.equal(byId('private').forward.status,'stopped')
+    for(const e of edges.filter(e=>e.id.startsWith('walk:path-segment:') ||
+      ['gate','junction','tunnel'].includes(e.id))){
+      for(const direction of ['forward','back','reverse'])
+        assert.equal(e[direction].status,'reached',e.id+' '+direction)
+    }
+    for(const id of ['private','water','garden']){
+      assert.equal(byId(id).forward.status,'stopped',id)
+      assert.equal(byId(id).back.status,'reached',id)
+      assert.equal(byId(id).reverse.status,'no start',id)
+    }
+    for(const id of ['tun-001','tun-002']){
+      const e=byId('walk:path-tunnel:'+id)
+      assert.equal(e.forward.status,'unplaced')
+      assert.equal(e.reverse.status,'unplaced')
+    }
+    assert.equal(runtime.supports.length,380)
+    for(const {x,z,hits,ground} of runtime.supports)
+      assert(hits.some(([,height])=>Math.abs(height-ground)<.025),x+','+z)
+
     assert(views.touch.legs[0][2]>39.21 && views.touch.legs[1][2]<39)
     return
   }
