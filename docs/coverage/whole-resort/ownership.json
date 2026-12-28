@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "main": "1210db6fcaf405cfaf8c56519f8d0ce126da63c5",
-  "candidate": "5d22a5c362000002a1af15303bfc6bb7d9ce2e0e",
-  "globalSnapshot": "e5c8ed2b17833cd41a85c2700d66b9f970b1a8fa5f3ff7d5290da9d3d4ac5d3d",
+  "main": "76dd5a67bb0fb0ca1f573b0e65c1547066f8827f",
+  "candidate": "365b6628c2a0ab4b75e8262e2c2ad25d990c584c",
+  "globalSnapshot": "a6d374bca8892271b8e8f37da01bf2c0a49a3b331be7cc4db1a03a944beb6014",
   "areaIssues": {
     "seaward-lanes": 555, "main-pool": 556, "north-lanes": 557, "dali": 558,
     "eva": 559, "cervantes": 560, "picasso": 561, "middle-pool": 562,
