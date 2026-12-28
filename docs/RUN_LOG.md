@@ -380,6 +380,10 @@ Dave adopted the three-step process for all future improvements after the [trial
 
 Integrated the visitor-facing changes from #545, #546, #550, #578, #579, #581, #585 and #589 into Afterlight for #451. Used the production scene as the base to retain the resort joins, shower fittings, ring clearances and existing patios. See [the comparison protocol and estimates](PILOT.md#north-pool-integration-on-afterlight).
 
+## North Pool · #701 · gate soil and held #692
+
+[PR #702](https://github.com/daveyboyc/villacana-venture/pull/702) records the [gate soil comparison](reviews/north-701/README.md), tested revision, independent checks and deployment. [#693](https://github.com/daveyboyc/villacana-venture/pull/693) remains parked. The first low angle scored 7.0 and the second 7.8 despite the standard stair angle passing. The approved hedge is unchanged. The low view caught a bright opening beneath the canopy and implausible stems. Repeat this underside check when the lateral photos arrive. The separate planter material trial retained the same triangle and call counts across twelve matched frames.
+
 ## North Pool · #688 · hedge and mobile rendering
 
 [PR #689](https://github.com/daveyboyc/villacana-venture/pull/689) records the tested head, coverage refresh, independent verdicts and live checks. The [comparison](reviews/north-688/README.md) shows the gate hedge at both lights. The mobile trial narrowed static batch ranges and checked the tradeoff between smaller cells and CPU cost. The first 22 portrait comparisons submitted 54,723,916 triangles against 55,966,808 previously, with 3,376 draws in each run. Measure sustained handset performance under #573. The eastern shower is still parked under #626. Two images from one station gave similar provisional flange estimates but cannot resolve depth. Check camera centres before treating image agreement as independent placement evidence.
