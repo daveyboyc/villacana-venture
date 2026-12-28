@@ -6,11 +6,25 @@ import type { BedSpot } from "./architecture";
 // and spread along the row, fitting their depth around the same roots.
 const moundRadius = .45;
 export function narrowBed(b: BedSpot) {
-  if (b.width >= 2 * moundRadius) return;
+  // Cervantes has wider beds but also larger shrubs and two projecting
+  // gate piers on the south bank. These are route distances from Elena,
+  // opposite to W1's west-to-east stationing.
+  const cervantes = b.lane === "cervantes" && b.s > 34.5 && b.s < 46;
+  if (!cervantes && b.width >= 2 * moundRadius) return;
   const frame = new Matrix4().makeBasis(
     new Vector3(b.nz, 0, -b.nx), new Vector3(0, 1, 0), new Vector3(b.nx, 0, b.nz)
   ).setPosition(b.x, 0, b.z);
   const local = frame.clone().invert();
+  if (cervantes) {
+    // Kerb backs at |o|=.87, posts at 1.697 and north wall at 1.89.
+    // Keep the original along-row spread and move the whole south
+    // cluster toward the centre of its narrower strip by 12 cm.
+    const posts = b.nx > 0 && b.s > 39;
+    if (posts) frame.setPosition(b.x - .12 * b.nx, 0, b.z - .12 * b.nz);
+    const fit = (radius: number) => frame.clone()
+      .scale(new Vector3(1, 1, (posts ? .38 : .455) / radius)).multiply(local);
+    return { cover: fit(.8), fan: fit(1.1) };
+  }
   // At the east return the downpipe shoe projects .16 m into the bed.
   // Reserve that depth on the wall side, keeping the kerb side fixed.
   const shoe = b.lane === "elena-south" && b.nx > 0 && Math.abs(b.s - 27.37) < .05 ? .16 : 0;
