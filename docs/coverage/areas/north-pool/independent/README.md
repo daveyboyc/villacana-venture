@@ -37,3 +37,5 @@ The submitted D report has `valid: false`. Recheck against refreshed #594 inputs
 **Possible lesson.** Require nonzero first-to-last displacement for each leg in future audits. Trial the check on the 34-leg draft (two false successes) and the corrected 32-leg version (none).
 
 [Emulated touch H17](touch-landscape-H17.jpg) · [touch state](touch-landscape.json). Same URL, light, tier, lens and heading, 384 × 234 landscape. Chromium dispatched touch on the visible stick, first at 8% then 92% of its height, horizontally centred, each held for at least four frames. The camera travelled 0.983 m towards the pool and returned to within 0.023 m of its start without reset. All three logged positions remained walkable, the water remained blocked, and no page errors were recorded. This checks a short trip on an emulated screen, with no physical handset performance claim.
+
+[Final review after the #594 refresh](renewed/README.md)

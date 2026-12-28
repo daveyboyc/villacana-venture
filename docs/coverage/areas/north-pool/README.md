@@ -83,3 +83,5 @@ The six midday controls show the finish target. Compare the [tunnel](captures/H1
 At golden hour compare the [deck](captures/H8-golden.jpg), [lawn](captures/H17-golden.jpg) and [gateway](captures/H10-golden.jpg). The missing east post remains apparent at H8. The west front is darker from the lawn, and the gateway remains open to view. These lighting checks describe this capture tier.
 
 The sequential run completed with zero page or HTTP errors. All 22 builder images decoded and matched their hashes. Desktop poses matched the requested horizontal coordinates to 2 cm and heading and pitch to 0.2°. The emulated thumbstick movement is recorded separately. The inventory refresh changes no geometry. The original review predates the refreshed inputs.
+
+[Final independent review](independent/renewed/README.md)
