@@ -47,6 +47,14 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 28 December 2026 · Calle Elena 25, saved camera j5q0 (#722)
+
+- **TLDR** · [PR #726](https://github.com/daveyboyc/villacana-venture/pull/726) locates the likely entrance bay. The arch is still missing in Afterlight. The lane works past the planted wall. [Delivery and live replay](https://github.com/daveyboyc/villacana-venture/issues/722) belong on the open issue.
+- **Evidence** · [Photos, diagram and browser results](reviews/elena-722/README.md) · [Independent review](reviews/elena-722/independent/README.md). IMG_2507 and 2508 identify a second passage. The reviewer checked 45 keyboard and 47 touch samples on the 523ffb5 runtime. The saved ray hits generated stucco at station 16.65 m. The aligned courtyard edge is a survey lead. No measured opening, change to Base, access decision or finish upgrade.
+- **Review** · Keyboard and emulated touch at 521f8df. Independent photo and technical pass through d5ce3df, including the corrected station label and longer diagnostic startup wait. The north planter in cc02023 is outside this bay. Typecheck, build, reference, placement and geometry gates passed on the original runtime with six known source failures. Concurrent browser runs timed out at the first scene and a layout pin. See the PR checkpoint for final retries and CI. No physical handset test.
+- **Next** · #147 needs the two existing Elena 25 requests. Include a shifted street view, both arch feet, scale and the reverse. Preserve the gate until access is established. Coordinate #723 with #615.
+- **Possible lesson** · The replay viewport in j5q0 would select a 62° lens while the saved portrait used 78°. Trial recording the exported image dimensions alongside the viewport and checking the actual lens and centre ray against the next portrait and landscape uploads.
+
 ### 28 December 2026 · West door and white specks on the walls (middle pool, all areas)
 - **Asked for:** clean white walls (Dave), and the west door follow-up in STATUS.
 - **Evidence:** IMG_2245 and IMG_2678 show solid brown shutters and a plain corner. IMG_3165 shows even white render by the garden gate.

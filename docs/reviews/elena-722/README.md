@@ -4,6 +4,8 @@
 
 **A generated garden wall and planting fill the likely entrance bay.** The photo evidence supports a separate passage signed Calle Elena 25. This audit locates a candidate bay for a survey. The wall remains in the game and #722 stays open.
 
+[Independent review and captures](independent/README.md) · [Production checkpoint](https://github.com/daveyboyc/villacana-venture/issues/722)
+
 ## Evidence for the opening
 
 | [IMG_2507](../../../public/photos-ref/IMG_2507.jpg) | [IMG_2508](../../../public/photos-ref/IMG_2508.jpg) |
@@ -53,7 +55,7 @@ The builder ran the [browser diagnostic](../../../scripts/check_elena_722.cjs) w
 
 Start Vite on port 4722. Run `MESA=1 node scripts/check_elena_722.cjs ../elena-722-captures` with Chromium installed. The route starts at the note, turns down the lane to head 148.27° toward H15 and backs up without resetting. After the return, the diagnostic takes separate views three metres either side of the original pose, looking at the wall.
 
-Both views show the same unbroken white kerb, flowers and wall. The ray hit stucco at X −143.7434, Z 71.2500 on both profiles. The original camera hit at height 1.166 m. Breathing varied that height from 1.158 to 1.172 m in the two portrait captures.
+Both views show the same unbroken white kerb, flowers and wall. The architecture-only ray hit stucco at X −143.7434, Z 71.2500 on both profiles. The original camera hit at height 1.166 m. Breathing varied that height from 1.158 to 1.172 m in the two portrait captures.
 
 | Test at 521f8df | Outward X,Z | Return X,Z | Result |
 |---|---|---|---|

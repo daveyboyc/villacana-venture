@@ -2,7 +2,7 @@
 
 [Play Afterlight](https://daveyboyc.github.io/villacana-venture/afterlight) · [Access map](https://daveyboyc.github.io/villacana-venture/coverage.html?layer=access#seaward-lanes) · [Finish map](https://daveyboyc.github.io/villacana-venture/coverage.html?layer=finish#elena) · [Start a new session](START_HERE.md#paste-into-a-fresh-codex-session)
 
-**28 December 2026 · 23:18 UTC.** [West shutters and white paint](https://github.com/daveyboyc/villacana-venture/actions/runs/52401414784) shipped at `523ffb5`. Three new notes bring the inbox to twelve. [Elena 25](#calle-elena-25) has a likely entrance location, but the wall remains. Main Pool still needs the two views below. Check the live claims before starting the next survey.
+**28 December 2026 · 23:39 UTC.** [The north planter return](https://github.com/daveyboyc/villacana-venture/actions/runs/52409731990) was published at `cc02023`. [Check its camera replay](https://github.com/daveyboyc/villacana-venture/issues/721). Three new notes bring the inbox to twelve. [Elena 25](#calle-elena-25) has a likely entrance location, but the wall remains. Main Pool still needs the two views below. Check the live claims before starting the next survey.
 
 **Check live changes** · [Open claims and drafts][claims] · [Open photo notes][notes] · [Upload inbox][inbox] · [Latest deployments][deploy] · [Resort tracker #549][tracker]
 
