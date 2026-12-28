@@ -23,7 +23,7 @@ import { bark } from "../render/materials/surfaces";
 import type { Mats } from "./materials";
 import type { Architecture } from "./architecture";
 import { MeshBuilder } from "../util/mesh";
-import { INNER, INNER_LENGTH, SOUTH, RAMP, GATE, RISE, DECK, MIGUEL, MIGUEL_HW, MIGUEL_LEN, WALK, WALK_FLOOR, WALK_GARDEN, WALK_COURT } from "./site";
+import { INNER, INNER_LENGTH, SOUTH, RAMP, GATE, RISE, DECK, LANES, laneProject, MIGUEL, MIGUEL_HW, MIGUEL_LEN, WALK, WALK_FLOOR, WALK_GARDEN, WALK_COURT } from "./site";
 
 /** Accumulates instance transforms and colours for one geometry, then emits an InstancedMesh. */
 class Scatter {
@@ -49,6 +49,115 @@ class Scatter {
     im.computeBoundingSphere();
     return im;
   }
+
+  // Partition high-count leaf batches once. Three culls each sphere
+  // independently for the main view, reflections and shadow cameras.
+  leafBatches(name: string, cellSize: number, distant?: number[]) {
+    const batches: THREE.InstancedMesh[] = [];
+    if (cellSize) {
+      const cells = new Map<string, number[]>();
+      for (let i = 0; i < this.mats.length; i++) {
+        const m = this.mats[i].elements;
+        const key = Math.floor(m[12] / cellSize) + "," + Math.floor(m[14] / cellSize);
+        let ids = cells.get(key);
+        if (!ids) cells.set(key, ids = []);
+        ids.push(i);
+      }
+      for (const ids of cells.values()) {
+        const geo = this.geo.clone();
+        // Preserve the shader's original gl_InstanceID after regrouping.
+        // Zero means an unpartitioned mesh on this shared leaf material.
+        geo.setAttribute("aSeed", new THREE.InstancedBufferAttribute(Float32Array.from(ids, i => i + 1), 1));
+        const cell = new Scatter(geo, this.mat, this.cast);
+        for (const i of ids) {
+          cell.mats.push(this.mats[i]);
+          cell.cols.push(this.cols[i]);
+        }
+        // Local blades span y=0..1. Bound gust * flex at one. Expand
+        // before computing the object sphere so instance scale applies.
+        geo.computeBoundingSphere();
+        geo.boundingSphere!.radius += .06 * Math.hypot(1, .6, 1);
+        const mesh = cell.build(name)!;
+        if (distant) addLeafDistanceRange(mesh, distant);
+        batches.push(mesh);
+      }
+    } else {
+      const mesh = this.build(name);
+      if (mesh) batches.push(mesh);
+    }
+    return batches;
+  }
+}
+
+// Scratch space shared across cells. Rebuild from the actual camera so
+// a reflection or second view never uses the main camera's clip planes.
+const leafClip = new THREE.Matrix4();
+const leafFrustum = new THREE.Frustum();
+
+// Keep a single vertex/instance buffer. Only change which triangles
+// are submitted. The cached shadow always uses the full silhouette.
+function addLeafDistanceRange(mesh: THREE.InstancedMesh, distant: number[]) {
+  const geo = mesh.geometry;
+  const full = geo.index!.count;
+  geo.setIndex([...geo.index!.array, ...distant]);
+  const near = () => geo.setDrawRange(0, full);
+  near();
+  mesh.onBeforeShadow = near;
+  // Long hedge cells can pass Three's sphere test while entirely offscreen.
+  // Include the maximum local bend before transforming each blade, then
+  // allow a millimetre for rounding. As below, cell space is world space.
+  geo.computeBoundingBox();
+  geo.boundingBox!.expandByScalar(.06);
+  mesh.computeBoundingBox();
+  const box = mesh.boundingBox!.expandByScalar(.001);
+  const count = mesh.count;
+  mesh.onAfterRender = () => { mesh.count = count; };
+  const eye = new THREE.Vector3();
+  mesh.onBeforeRender = (_r, _scene, camera) => {
+    leafClip.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+    leafFrustum.setFromProjectionMatrix(leafClip);
+    if (!leafFrustum.intersectsBox(box)) {
+      // Three skips instanced draws with zero instances. Restore the
+      // count in onAfterRender so shadow passes keep every blade.
+      mesh.count = 0;
+      return;
+    }
+    const sphere = mesh.boundingSphere!;
+    eye.setFromMatrixPosition(camera.matrixWorld);
+    // This group and its parents have identity transforms. Keep the
+    // closest edge of each cell detailed while walking beside the bed.
+    if (eye.distanceToSquared(sphere.center) > (sphere.radius + 4.5) ** 2)
+      geo.setDrawRange(full, distant.length);
+    else near();
+  };
+}
+
+// The two pool patches extend the garden batch's sphere across the pool.
+// Keep one draw when both are visible, but only submit the visible ranges.
+function addSoilRanges(mesh: THREE.Mesh, poolVertex: number, poolIndex: number) {
+  const geo = mesh.geometry;
+  const full = geo.index!.count;
+  const positions = geo.getAttribute("position").array;
+  const bounds = (start: number, end: number) => {
+    // View the merged vertex data without copying it or uploading a second buffer.
+    const part = new THREE.BufferGeometry();
+    part.setAttribute("position", new THREE.BufferAttribute(positions.subarray(start,end),3));
+    part.computeBoundingSphere();
+    return part.boundingSphere!;
+  };
+  const gardens = bounds(0, poolVertex*3);
+  const pool = bounds(poolVertex*3, positions.length);
+  const restore = () => geo.setDrawRange(0,full);
+  restore();
+  mesh.onBeforeShadow = restore;
+  mesh.onAfterRender = restore;
+  mesh.onBeforeRender = (_r, _scene, camera) => {
+    leafClip.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).multiply(mesh.matrixWorld);
+    leafFrustum.setFromProjectionMatrix(leafClip);
+    const start = leafFrustum.intersectsSphere(gardens) ? 0 : poolIndex;
+    const end = leafFrustum.intersectsSphere(pool) ? full : poolIndex;
+    geo.setDrawRange(start,end-start);
+  };
 }
 
 /** Flat leaf blade, base at the origin, tip at +y = 1, in the xy plane. */
@@ -325,6 +434,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   const obstacles: Obstacle[] = [];
   const emitters: Foliage["emitters"] = [];
   const D = Math.max(0.3, density);
+  const mobile = D === .5;
 
   const trunk = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, r0: number, r1: number, list = trunks) => {
     const len = Math.hypot(x1 - x0, y1 - y0, z1 - z0);
@@ -1869,10 +1979,85 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     }
     obstacles.push({ x, z, r: 0.35 * s + 0.2 });
   };
-  const strelitzia = (x: number, z: number, scale = 1) => {
+  // IMG_2204 / 2206. One folded paddle for the two Strelitzia crowns.
+  // Keep the midrib continuous where the margins split. The second UV
+  // band selects the existing waxy leaf veins and stiff attachment.
+  const paddle = new THREE.BufferGeometry();
+  {
+    const pos: number[] = [], uv: number[] = [], index: number[] = [];
+    const rows = [0,.09,.17,.29,.38,.48,.61,.69,.78,.86,.93,.975,1];
+    const widths = [.018,.07,.129,.163,.174,.183,.18,.177,.17,.152,.127,.084,.009];
+    for (const side of [-1,1]) {
+      let previous = -1;
+      for (let i=0; i<rows.length; i++) {
+        const t = rows[i];
+        const split = side<0 ? i===4 || i===8 : i===6 || i===9;
+        for (const seam of split ? [-1,1] : [0]) {
+          const start = pos.length/3;
+          for (const r of [0,.48,1]) {
+            const edge = side*r;
+            const x = edge*widths[i];
+            const lift = t*(1-t);
+            const y = t + lift*r*.18 + seam*r*r*.014;
+            const z = .39*t*t*t + lift*(.23*r*r + .07*edge*Math.sin(19*t))
+              + .014*seam*r*r + .007*(1-r)*t;
+            pos.push(x,y,z);
+            uv.push(2.5+.5*edge,t);
+          }
+          if (previous>=0 && seam!==1) {
+            for (let j=0;j<2;j++) {
+              const a=previous+j, b=start+j;
+              if (side>0) index.push(a,a+1,b, b,a+1,b+1);
+              else index.push(a,b,a+1, b,b+1,a+1);
+            }
+          }
+          previous=start;
+        }
+      }
+    }
+    paddle.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+    paddle.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));
+    paddle.setIndex(index);
+    paddle.computeVertexNormals();
+    paddle.computeBoundingSphere();
+    paddle.boundingSphere!.radius += .06*Math.hypot(1,.6,1);
+  }
+  const poolPaddles = new Scatter(paddle, M.leaves);
+  const poolFeet: P2[] = [];
+  const strelitzia = (x: number, z: number, scale = 1, pool = false) => {
+    if (pool) poolFeet.push([x,z]);
     for (let k = 0; k < 12; k++) {
       const yaw = rng() * 6.3;
       const tilt = range(rng, 0.1, 0.6);
+      if (pool) {
+        // IMG_2204, o7/o8. Broad upright paddles emerge from a close
+        // bundle of sheaths, with shorter leaves peeling out below.
+        // Stalk lengths, folds and olive tints are provisional. Consume
+        // the usual roll, length and colour draws in their original order.
+        const roll = range(rng, -.3, .3);
+        const length = range(rng, .5, .75) * scale;
+        const tint = green(rng, 0);
+        const age = k / 11;
+        const lean = .29 * tilt + .42 * age;
+        const stalk = (.73 - .45 * age + .19 * roll) * scale * (x === -178.87 ? 1 : .77);
+        const reach = Math.sin(lean) * stalk;
+        const tx = x + Math.sin(yaw) * reach;
+        const ty = Math.cos(lean) * stalk;
+        const tz = z + Math.cos(yaw) * reach;
+        trunk(x, 0, z, tx, ty, tz, .012 * scale, .005 * scale);
+        place(bladeS, x, .01, z, lean + .11, yaw, 0, stalk * .75,
+          tint.clone().lerp(new THREE.Color(.18,.13,.045), age).multiplyScalar(.68));
+        // Two spent stalks end in sheaths below the skirt.
+        if (k===7 || k===10) continue;
+        // Arch the older leaves below the crown. Keep the spears at
+        // its centre more upright, with light between successive tiers.
+        _e.set(lean + .65*age*age, yaw + 1.5*roll, roll, "YXZ");
+        _s.set(.49 + .16*age, .69 - .33*age, .19 + .58*age).multiplyScalar(length);
+        const olive = new THREE.Color(.37,.43,.23).lerp(new THREE.Color(.51,.45,.16), age);
+        poolPaddles.add(_m.compose(_p.set(tx,ty,tz), _q.setFromEuler(_e), _s),
+          tint.lerp(olive,.81).multiplyScalar(.87 + roll));
+        continue;
+      }
       trunk(x, 0, z, x + Math.sin(yaw) * Math.sin(tilt) * 0.5 * scale, Math.cos(tilt) * 0.5 * scale, z + Math.cos(yaw) * Math.sin(tilt) * 0.5 * scale, 0.012 * scale, 0.01 * scale);
       place(bladeS, x + Math.sin(yaw) * Math.sin(tilt) * 0.5 * scale, Math.cos(tilt) * 0.5 * scale, z + Math.cos(yaw) * Math.sin(tilt) * 0.5 * scale, -tilt - 0.2, yaw, range(rng, -0.3, 0.3), range(rng, 0.5, 0.75) * scale, green(rng, 0));
     }
@@ -1896,8 +2081,8 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   const underPatio = discardPlant();
   tallPalm(-169.7, 28.4, 4.3);
   underPatio();
-  strelitzia(-178.87, 26.5, 2.4);
-  strelitzia(-178.15, 26.19, 2.1);
+  strelitzia(-178.87, 26.5, 2.4, true);
+  strelitzia(-178.15, 26.19, 2.1, true);
   const onApron = discardPlant();
   strelitzia(-172.2, 28.4);
   onApron();
@@ -2245,11 +2430,14 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       }
     }
   }
+  const turfSeeds: number[] = [];
+  let turfSeed = 0;
   {
     // IMG_2205 and IMG_3169. The east inspection frame is separate
     // from the two path covers. Invert the model's 20° yaw and allow
     // 6 cm of clearance for the tips of leaning blades.
     const angle = 20 * Math.PI / 180, c = Math.cos(angle), s = Math.sin(angle);
+    const link = LANES.find(l => l.id === "pool-link")!;
     const n = Math.round(9000 * D);
     for (let k = 0; k < n; k++) {
       const x = range(rng, DECK.x0 + 0.9, DECK.x1 - 0.3);
@@ -2264,7 +2452,17 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       // IMG_3169. Close-cut turf around the pump and hatch. Keep all
       // roots and the scatter sequence, tapering back to the older lawn.
       const cut = THREE.MathUtils.smoothstep(Math.hypot(x+169,z-20),1.6,3.4);
-      place(tuftS, x, 0, z, rx, ry, rz, size*(.36+.64*cut), g);
+      // IMG_3169. The narrow lawn between the patio and the pool is
+      // also closely mown. Keep the existing scatter further afield.
+      const [a,b]=toLocal(GATE,x,z);
+      const front=THREE.MathUtils.smoothstep(Math.max(a+6.4,-a-10.7,b-15.9,1.7-b),0,1.7);
+      // IMG_2205. Match the ground shader's rounded limestone margin
+      // around the link. Allow for lean, blade curl and wind after mowing.
+      const height = size*Math.min(.36+.64*cut,.13+.87*front);
+      turfSeed++;
+      if (laneProject(link,x,z).d < link.hw + .36 + .70*height) continue;
+      turfSeeds.push(turfSeed);
+      place(tuftS, x, 0, z, rx, ry, rz, height, g);
     }
   }
 
@@ -3884,9 +4082,66 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     }
   }
 
+  // Retain the six-point leaf profile and every other sample on a
+  // petal arc at a distance. All use the original normals and UVs.
+  const simpleLeaf = [0,2,3, 0,3,4, 0,4,5, 0,5,6];
+  const simpleBloom = (petals: number) => {
+    const indices: number[] = [];
+    for (let i=0; i<8*petals; i+=8) indices.push(i,i+1,i+3, i,i+3,i+5, i,i+5,i+7);
+    return indices;
+  };
+  group.add(poolPaddles.build("pool-strelitzia")!);
+  const poolVertex = mounds.reduce((n,g) => n + g.getAttribute("position").count, 0);
+  const poolIndex = mounds.reduce((n,g) => n + (g.index ?? g.getAttribute("position")).count, 0);
+  // IMG_2204 and IMG_2206, o7/o8. Torn straw-coloured sheaths at the
+  // feet of the fans sit in patches of exposed earth. Append to existing
+  // batches to preserve all earlier blade IDs. Extents are provisional.
+  {
+    const roots = mulberry32(22042206);
+    for (const [x,z] of poolFeet) {
+      // IMG_2206. The earth tails off into worn grass between the fans.
+      // Stretch the inner margins along the o7–o8 axis, keeping the side
+      // facing the coping narrow. The provisional crest is 18 mm high.
+      const inward = x===-178.87 ? 1 : -1;
+      const soil = new THREE.SphereGeometry(1,12,3,0,Math.PI*2,0,Math.PI/2);
+      const p = soil.getAttribute("position");
+      for (let i=0; i<p.count; i++) {
+        const u=p.getX(i), v=p.getZ(i), h=p.getY(i);
+        const ripple=.10*Math.sin(9*u+5*v+x)+.06*Math.cos(11*v-4*u);
+        const along=(u*inward>0 ? .335 : .224)*u*(1+ripple);
+        const across=(v<0 ? .157 : .216)*v*(1-ripple);
+        const lift=.023*h*h-.005+.035*ripple*(1-h);
+        p.setXYZ(i,.919*along+.395*across,lift,-.395*along+.919*across);
+      }
+      soil.computeVertexNormals();
+      soil.translate(x,0,z);
+      mounds.push(soil);
+      trunk(x,-.012,z,x+.018,.24,z+.013,.119,.058);
+      // The older outer sheaths peel away below the upright green ones.
+      for (let j=0;j<18;j++) {
+        const a=2.4*j+range(roots,-.18,.18);
+        const age=j/17, radius=.045+.061*age;
+        const tone=new THREE.Color(.16,.21,.071).lerp(new THREE.Color(.58,.36,.18),age);
+        _p.set(x+radius*Math.sin(a),.005,z+radius*Math.cos(a));
+        const peel=.06+age*age*(.93+.37*Math.sin(3*a));
+        _e.set(peel,a,range(roots,-.42,.42),"YXZ");
+        _s.set(range(roots,.32,.60),(.49-.35*age)*range(roots,.79,1.18),.24);
+        // Keep the short dry remnants on o8 clear of the coping in gusts.
+        if (inward<0) _s.multiplyScalar(1+.39*Math.min(0,Math.cos(a)));
+        bladeS.add(_m.compose(_p,_q.setFromEuler(_e),_s),tone.multiplyScalar(range(roots,.62,1.23)));
+      }
+    }
+  }
+  // Restore one-based instance IDs across gaps left by trimmed lawn blades.
+  while (turfSeeds.length < tuftS.mats.length) turfSeeds.push(++turfSeed);
+  tuftS.geo.setAttribute("aSeed",new THREE.InstancedBufferAttribute(Uint16Array.from(turfSeeds),1));
   // 4. Meshes.
   const out = [
-    leafS.build("leaves"), hedgeS.build("hedge-leaves"), bigLeafS.build("big-leaves"), bractS.build("bougainvillea"), flowerS.build("flowers"),
+    ...leafS.leafBatches("leaves", mobile ? 20 : 0, simpleLeaf),
+    ...hedgeS.leafBatches("hedge-leaves", mobile ? 16 : 0, simpleLeaf),
+    bigLeafS.build("big-leaves"),
+    ...bractS.leafBatches("bougainvillea", mobile ? 20 : 0, simpleBloom(3)),
+    ...flowerS.leafBatches("flowers", mobile ? 24 : 0, simpleBloom(5)),
     fanS.build("fan-palms"), featherS.build("feather-palms"), sprayS.build("feathery-trees"), bladeS.build("blades"), tuftS.build("lawn-tufts"),
     petalS.build("fallen-petals"), dryS.build("dry-leaves"), herbS.build("herbs"), straps.build("elena-straps"),
     swords.build("north-garden-yucca"),
@@ -3907,6 +4162,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     mesh.receiveShadow = true;
     mesh.name = name;
     group.add(mesh);
+    return mesh;
   };
   mergeAdd(trunks, M.bark, "trunks");
   if (eastWood.length) mergeAdd(eastWood, bark(new THREE.Color(.064,.055,.046), "elena-east-bark"), "elena-east-wood");
@@ -3916,7 +4172,9 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   mergeAdd(palmTrunks, M.palmBark, "palm-trunks");
   mergeAdd(hedgeCores, M.foliageCore, "hedge-cores");
   mergeAdd(cores, M.foliageCore, "foliage-cores");
-  mergeAdd(mounds, M.soilMound, "soil-mounds");
+  const soil = mergeAdd(mounds, M.soilMound, "soil-mounds");
+  if (soil && poolIndex && poolIndex < soil.geometry.index!.count)
+    addSoilRanges(soil, poolVertex, poolIndex);
   return { group, obstacles, emitters };
 }
 

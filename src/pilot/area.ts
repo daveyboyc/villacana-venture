@@ -87,6 +87,9 @@ export const HEROES: HeroCam[] = [
   { id: "NP2", label: "West terrace", photo: "IMG_2204", x: -182.98, y: 1.62, z: 21.72, yaw: 343, pitch: 6, fov: 62, ev: .3, note: "From the return circuit towards the striped shade and raised garden" },
   { id: "NP3", label: "Patio alley", photo: "IMG_2204", x: -173.77, y: 1.62, z: 14.33, yaw: 316, pitch: 5, fov: 62, ev: .3, note: "Left from the pollard towards the parasol and alley mouth" },
   { id: "NP4", label: "West garden stair", photo: "IMG_2204", x: -182.98, y: 1.62, z: 21.72, yaw: 302, pitch: -2, fov: 62, ev: .3, note: "The tiled private stair from the public apron" },
+  { id: "NP5", label: "Elena front garden", photo: "IMG_3167", x: -174.6, y: 1.62, z: 25.8, yaw: 133, pitch: 5, fov: 48, ev: .3, note: "From the pool path towards the raised private terrace beside Calle Elena" },
+  { id: "NP6", label: "Elena patio steps", photo: "IMG_3170", x: -162.35, y: 1.62, z: 22.56, yaw: 170, pitch: -8, fov: 55, ev: .3, note: "Looking back to the arched gate, curved bed and flight beside the yucca" },
+  { id: "NP7", label: "Gateway flowers", photo: "IMG_3169", x: -165.09, y: 1.62, z: 18.70, yaw: 165, pitch: -4, fov: 60, ev: .3, note: "From the fork towards the yucca, low border and arched entrance to Calle Elena" },
 ];
 
 export function findHero(id: string | null): HeroCam | null {

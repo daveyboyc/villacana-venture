@@ -916,7 +916,9 @@ export function pilotMaterial(o: MaterialOpts): THREE.MeshStandardMaterial {
    vPWorld = (modelMatrix * pw).xyz; vPNormal = normalize(mat3(modelMatrix) * pn); }
  vPUv = uv; vPSeed = aSeed;
  #ifdef USE_INSTANCING
-   vPSeed = fract(float(gl_InstanceID) * 0.6180339 + aSeed);
+   ${o.key === "leaves" || o.key === "bracts"
+     ? "vPSeed = fract((aSeed > 0. ? aSeed - 1. : float(gl_InstanceID)) * 0.6180339);"
+     : "vPSeed = fract(float(gl_InstanceID) * 0.6180339 + aSeed);"}
  #endif`,
       );
 

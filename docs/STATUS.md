@@ -1,5 +1,9 @@
 # Status
 
+## North Pool and Calle Elena · #451
+
+The [Afterlight integration](PILOT.md#north-pool-integration-on-afterlight) brings the shared pilot water, planting, gate finishes and footsteps to the connected resort. Preserve the production area transitions and placement rules.
+
 Kept by the coordinator ([WORKFLOW.md](WORKFLOW.md)). Area progress is in the table in [ELENA_STANDARD.md](ELENA_STANDARD.md).
 See the [Codex handover](START_HERE.md) for the restart checklist and active patrol coverage.
 Updated 27 December 2026. The coordinator is not scheduled yet.

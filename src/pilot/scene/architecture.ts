@@ -1597,6 +1597,7 @@ function fbox(mb: MeshBuilder, f: Frame, a0: number, a1: number, c0: number, c1:
 }
 
 export function buildArchitecture(M: Mats): Architecture {
+  const lawnDoorCentre = -3.182; // Provisional cross-axis station in GATE metres.
   const aggregate = new MeshBuilder();
   const group = new THREE.Group();
   group.name = "architecture";
@@ -2384,6 +2385,65 @@ export function buildArchitecture(M: Mats): Architecture {
       fbox(B.rubber,GATE,a-r+0.011,a+r-0.011,c-r+0.011,c+r-0.011,0.004,0.007);
       fbox(B.ironB,GATE,a-0.016,a+0.016,c-0.04,c+0.04,0.007,0.009);
     }
+    // IMG_2974: pale notice left of the opening when facing the lawn.
+    // Size and height are provisional from the 1.5 m opening. Only the
+    // heading and blocks of print resolve, so leave the wording unspecified.
+    {
+      const centre = hw + .146, face = half + .005;
+      // Cool sheet and dark neutral lines share the non-shadow batches.
+      fbox(B.ceramic,GATE,half-.001,face,centre-.11,centre+.11,1.575,1.935);
+      const band = (y:number,width:number,h:number) => {
+        const [lx,lz] = toWorld(GATE,face+.002,centre+.081);
+        const [rx,rz] = toWorld(GATE,face+.002,centre+.081-width);
+        B.glass.quad([lx,y,lz],[rx,y,rz],[rx,y+h,rz],[lx,y+h,lz]);
+      };
+      band(1.892,.157,.014);
+      for (const [y,w] of [[1.848,.164],[1.791,.151],[1.724,.166],[1.673,.154]]) {
+        band(y,w,.009);
+        band(y-.019,w*.81,.008);
+      }
+      band(1.611,.169,.009);
+    }
+    // IMG_3169 and the left edge of IMG_3170. A narrow private door
+    // sits under its own swept cap. The estimate keeps the registry
+    // corner and east wing intact. All relief projects towards the lawn.
+    {
+      const centre=lawnDoorCentre;
+      const front=(m:MeshBuilder,l:number,r:number,back:number,face:number,b:number,t:number)=>
+        fbox(m,GATE,-face,-back,centre+l,centre+r,b,t);
+      front(B.painted,-.503,.503,.146,.204,0,2.035);
+      front(B.ironB,-.405,.405,.201,.21,.025,1.967);
+      const previousFinish=B.timberDark.seed;
+      B.timberDark.seed=15;
+      front(B.timberDark,-.381,.381,.208,.231,.05,1.928);
+      for(const sign of [-1,1]){
+        const u=sign*.346;
+        front(B.timberDark,u-.034,u+.034,.227,.249,.05,1.93);
+        const jamb=sign*.447;
+        front(B.painted,jamb-.043,jamb+.043,.202,.276,0,2.012);
+      }
+      for(const [bottom,top] of [[.05,.149],[.699,.788],[1.826,1.93]])
+        front(B.timberDark,-.313,.313,.228,.249,bottom,top);
+      B.timberDark.seed=previousFinish;
+      front(B.terra,-.429,.429,.188,.359,.004,.041);
+      front(B.ironB,-.344,-.309,.244,.257,.883,1.014);
+      const [x,z]=toWorld(GATE,-.278,centre-.327);
+      IRON_SMOOTH.push(new THREE.SphereGeometry(.031,10,8).translate(x,.969,z));
+      // Exposed upper curve has two nested white plaster courses.
+      for (const [w,depth,base,h] of [[.523,.309,2.006,.076],[.556,.342,2.081,.047]]) {
+        const band=new THREE.Shape();
+        band.moveTo(-w,base);
+        band.quadraticCurveTo(0,base+.154,w,base);
+        band.lineTo(w,base+h);
+        band.quadraticCurveTo(0,base+h+.154,-w,base+h);
+        band.closePath();
+        const g=new THREE.ExtrudeGeometry(band,{depth:depth+.164,bevelEnabled:false,curveSegments:18});
+        const [u,v]=toWorld(GATE,-depth,centre);
+        g.rotateY(Math.atan2(GATE.ax,GATE.az)).translate(u,0,v);
+        archGeoms.push(g);
+      }
+      front(B.painted,-.452,.452,.152,.24,1.97,2.084);
+    }
     for (const point of gateSpec.points) {
       const edge = toLocal(GATE,point[0],point[1])[1], side = Math.sign(edge);
       const box: Box6 = (m,a,b,c,d,y,h) => fbox(m,GATE,a,b,Math.min(c*side,d*side),Math.max(c*side,d*side),y,h);
@@ -3045,7 +3105,21 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
   add(evaWalls, lime(), true, "eva-whitewash");
   northRoofTanks(B);
   northAlleyCanopy(B);
-  add(northPatios(B), northPatioStone(), true, "north-pool-north-patios");
+  const patioStone = northPatios(B);
+  // IMG_3169, below the narrow door east of the gate. Pale stones sit
+  // separately in the turf. Count, outlines and spacing are provisional.
+  // Use the apron finish and keep the lawn and private threshold intact.
+  patioStone.seed = 3170;
+  for (const [distance,width,depth] of [
+    [.62,.46,.34], [1.10,.42,.32],
+    [1.59,.45,.33], [2.11,.40,.31],
+  ]) {
+    const outline = [[-.46,-.34],[-.21,-.50],[.39,-.46],[.50,.17],
+      [.28,.47],[-.33,.50],[-.50,.17]];
+    patioStone.horizontal(outline.map(([u,v]) =>
+      toWorld(GATE,-distance-v*depth,lawnDoorCentre+u*width)),.005);
+  }
+  add(patioStone, northPatioStone(), true, "north-pool-north-patios");
   // Photo 07 has about 37 pale lines per 239 px of the 250 px front.
   // Use metric UVs around the fold. Average subpixel stripes to their
   // estimated coverage so the rail does not shimmer on the approach.
