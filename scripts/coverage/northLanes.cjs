@@ -10,7 +10,7 @@ const url = process.env.PILOT_BASE || 'http://127.0.0.1:4857'
 
 async function inspect(off) {
   const { world } = window.__pilot
-  const { Raycaster, Vector3, Matrix4 } = await import('/node_modules/.vite/deps/three.js')
+  const { Raycaster, Vector3, Matrix4, PerspectiveCamera, Vector2 } = await import('/node_modules/.vite/deps/three.js')
   const map = (await import('/public/map/skeleton.json')).default
   const check = (ok, message) => { if (!ok) throw Error(message) }
   world.group.updateMatrixWorld(true)
@@ -57,6 +57,19 @@ async function inspect(off) {
     // Plan perimeter of the notched north-lanes footprint, in metres.
     result.exposed = [...edges.values()].reduce((a,b) => a+b,0)
     check(Math.abs(result.exposed-715.009745)<.01, 'ground cracks, exposed edges '+result.exposed)
+
+    // Interior topology alone misses gaps against X3. Recast the two streaks
+    // from the 800 × 600 NLSEAMS frame at the west and north joins.
+    const { northLanesReview } = await import('/src/pilot/areas/X3/views.ts')
+    const pose = northLanesReview('NLSEAMS')
+    const camera = new PerspectiveCamera(pose.fov,4/3)
+    camera.position.set(pose.x,pose.y,pose.z)
+    camera.rotation.y = -pose.yaw*Math.PI/180
+    camera.updateMatrixWorld()
+    for (const [u,v] of [[20,306],[350,307]]) {
+      ray.setFromCamera(new Vector2((u+.5)/400-1,1-(v+.5)/300),camera)
+      check(ray.intersectObjects(surfaces,false).length, 'open X3 seam at '+u+','+v)
+    }
 
     const roots = new Map(), trunks = new Map(), crowns = new Map()
     world.group.traverse(o => {

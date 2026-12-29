@@ -26,6 +26,19 @@ export function buildNorthGround(stage: Scene, terrain: Material) {
   // Clip adjacent triangles to the same grid, including the steep court bank.
   const grid = new MeshBuilder();
   drapedPolygon(grid, ring, 1, northY);
+  // X3's coarser road skirt drops below this bank. Close the four straight
+  // returns at the exact metre vertices of the north grid, facing the road.
+  for (let i = 1; i < x3Edge.length; i++) {
+    const [ax, az] = x3Edge[i - 1], [bx, bz] = x3Edge[i];
+    const steps = Math.hypot(bx - ax, bz - az);
+    const dx = (bx - ax) / steps, dz = (bz - az) / steps;
+    for (let j = 0; j < steps; j++) {
+      const x = ax + j * dx, z = az + j * dz;
+      const y = northY(x, z), next = northY(x + dx, z + dz);
+      grid.quad([x, y, z], [x + dx, next, z + dz],
+        [x + dx, next - 0.45, z + dz], [x, y - 0.45, z]);
+    }
+  }
   const surface = new Mesh(grid.build(), pathFree(terrain));
   surface.name = "north-lanes-ground";
   surface.receiveShadow = true;
@@ -33,9 +46,10 @@ export function buildNorthGround(stage: Scene, terrain: Material) {
 }
 
 const shoulder: P2[] = [[-145, -30], [-185, -30], [-191, -16], [-201, -11.5], [-220, -17], [-245, -12], [-250, -35]];
+const x3Edge: P2[] = [[-49, -86], [-115, -86], [-115, -95], [-145, -95], [-145, -35]];
 const ring: P2[] = [
   [-250, -35], [-250, -76], [-156, -76], [-156, -165], [-49, -165],
-  [-49, -86], [-115, -86], [-115, -95], [-145, -95], [-145, -35], ...shoulder.slice(0, -1),
+  ...x3Edge, ...shoulder.slice(0, -1),
 ];
 
 function northY(x: number, z: number) {
