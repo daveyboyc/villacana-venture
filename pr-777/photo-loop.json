@@ -319,6 +319,41 @@
      "state": "open"
     },
     {
+     "id": "north-pool-elena-gate-notice",
+     "area": "north-pool",
+     "kind": "photo",
+     "ask": "From Calle Elena facing the North Pool, frame both iron gate leaves, both jambs, the sill and the notice on the left. Take a readable close-up of the entire notice. From the pool path repeat the full-width view back down the lane, including the curved planter beside the steps. Leave the gate as found.",
+     "why": "IMG_2974 and IMG_3170 show different leaf positions. The notice is blurred. Its scope and any relation to either patio stair are unknown.",
+     "photoRequest": "north-pool-elena-gate-notice",
+     "features": [
+      "elena_north.json:elena-north-gateway"
+     ],
+     "status": "open",
+     "sources": [
+      "IMG_2974.jpg",
+      "IMG_3170.jpg"
+     ],
+     "state": "open"
+    },
+    {
+     "id": "north-pool-gateway-patio-reverse",
+     "area": "north-pool",
+     "kind": "photo",
+     "ask": "From the pool path show both stair openings beside Calle Elena, full width from paving to landing. At the west gap take two offset photos showing the dark loop, any attachments and the chairs behind it. Include both cheeks and any sign. Only with permission, take reverse views from the raised side above each flight back to the lawn. Confirm separately who may use each stair.",
+     "why": "The main flight is visible in IMG_3170. The west gap is distant in IMG_3167. Neither sightline establishes who may use either opening. The west step measurements are requested separately.",
+     "photoRequest": "north-pool-gateway-patio-reverse",
+     "features": [
+      "raised_terraces.json:north-pool-gateway-patio"
+     ],
+     "status": "open",
+     "sources": [
+      "IMG_3167.jpg",
+      "IMG_3169.jpg",
+      "IMG_3170.jpg"
+     ],
+     "state": "open"
+    },
+    {
      "id": "photo-north-pool-dali-approach",
      "area": "north-pool",
      "kind": "photo",
@@ -10097,6 +10132,41 @@
       "IMG_2286.jpg",
       "IMG_2327.jpg",
       "IMG_2328.jpg"
+     ],
+     "state": "open"
+    },
+    {
+     "id": "north-pool-elena-gate-notice",
+     "area": "north-pool",
+     "kind": "photo",
+     "ask": "From Calle Elena facing the North Pool, frame both iron gate leaves, both jambs, the sill and the notice on the left. Take a readable close-up of the entire notice. From the pool path repeat the full-width view back down the lane, including the curved planter beside the steps. Leave the gate as found.",
+     "why": "IMG_2974 and IMG_3170 show different leaf positions. The notice is blurred. Its scope and any relation to either patio stair are unknown.",
+     "photoRequest": "north-pool-elena-gate-notice",
+     "features": [
+      "elena_north.json:elena-north-gateway"
+     ],
+     "status": "open",
+     "sources": [
+      "IMG_2974.jpg",
+      "IMG_3170.jpg"
+     ],
+     "state": "open"
+    },
+    {
+     "id": "north-pool-gateway-patio-reverse",
+     "area": "north-pool",
+     "kind": "photo",
+     "ask": "From the pool path show both stair openings beside Calle Elena, full width from paving to landing. At the west gap take two offset photos showing the dark loop, any attachments and the chairs behind it. Include both cheeks and any sign. Only with permission, take reverse views from the raised side above each flight back to the lawn. Confirm separately who may use each stair.",
+     "why": "The main flight is visible in IMG_3170. The west gap is distant in IMG_3167. Neither sightline establishes who may use either opening. The west step measurements are requested separately.",
+     "photoRequest": "north-pool-gateway-patio-reverse",
+     "features": [
+      "raised_terraces.json:north-pool-gateway-patio"
+     ],
+     "status": "open",
+     "sources": [
+      "IMG_3167.jpg",
+      "IMG_3169.jpg",
+      "IMG_3170.jpg"
      ],
      "state": "open"
     },
