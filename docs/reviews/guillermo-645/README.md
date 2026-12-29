@@ -2,6 +2,8 @@
 
 **The lane still stops before the turn.** From Jorge you can walk to the last octagons and back. Grass appears where the tiled passage and white planter should continue. A separate gate faces the paseo. It remains closed. The plan, access, geometry and coverage ratings are unchanged.
 
+[Independent replay and verdict](independent/README.md) · [Placement decision and aerial](placement/README.md)
+
 [Field guide](https://daveyboyc.github.io/villacana-venture/guillermo-645.html) · [Jorge start](https://daveyboyc.github.io/villacana-venture/afterlight?cam=J2D&pose=-23.58395,120.58982,149.92816,-12&t=midday&q=performance&autostart=1) · [Paseo](https://daveyboyc.github.io/villacana-venture/afterlight?cam=P2D&pose=-3.99100,134.43263,-45.39553,-12&t=midday&q=performance&autostart=1)
 
 ## Eye level
