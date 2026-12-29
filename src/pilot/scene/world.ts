@@ -2,7 +2,7 @@ import westPatios from "../../../data/juan_gris_west_patios.json";
 import { B0_OFFSET, x3Blocked } from "../areas/X3/plan";
 import { station } from "../areas/W1/plan";
 import { baseLayer } from "../coverage/baseLoader";
-import { eastRow, houseBlockFamilies } from "../coverage/houseBlocks";
+import { eastRow, houseBlockFamilies, southeastRow } from "../coverage/houseBlocks";
 import { pergolaFamily } from "../coverage/juanGris";
 import { westOutline } from "./northPatios";
 import { atElenaCornerBed, atGateFrontage } from "./elenaLaneRepairs";
@@ -152,6 +152,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   group.add(buildE1(M, gmat));
   const base = baseLayer(group.getObjectByName("X3")!, [
     ...houseBlockFamilies(eastRow, gmat),
+    ...houseBlockFamilies(southeastRow, gmat),
     pergolaFamily(M, gmat),
     {
       id: "juan-gris-west-patios", offsetY: B0_OFFSET, standardMaterials: true,

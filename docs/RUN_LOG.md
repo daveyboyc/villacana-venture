@@ -60,6 +60,12 @@ From run 1 (25 December 2026):
 - **Next** · Keep lower Guillermo #645 open for placement evidence. Villacana coordinates missing evidence and independent review. No merge or placement approval.
 - **Possible lesson** · Check a blocked point beside every authored path when adding fallback terrain. A successful trip down the centre missed the planter.
 
+### 29 December 2026 · South-east rows (#757)
+
+- [Draft #797](https://github.com/daveyboyc/villacana-venture/pull/797) inherits parcels 6465541–6465550. [Builder evidence](reviews/southeast-row-757/README.md) includes the sightline from Barraka beach.
+- The first coastal render left the rear houses above the backing. Extended the lawn and checked support in both builds. Build, placement, geometry and Layout passed. Independent review pending.
+- Check visibility from the next public viewpoint when the nearest saved camera faces an obstruction.
+
 ### 29 December 2026 · Juan Gris west patio integration (#754, #756)
 - [#789](https://github.com/daveyboyc/villacana-venture/pull/789) adds a per-region loader and all eight inferred west patios. [Lane and patio comparisons](reviews/juan-gris-754/README.md) include both rollback modes. The independent review passed inheritance on `1953ecfb` and left Elena finish open.
 - Villacana granted the index slot after #742. Merged `e85ed226` into the builder branch. The source patch matches the reviewed patch. Regenerated the three shared indexes. Reference and placement checks passed. The archived #787 scene digest also fails its freshness test on unmodified `e85ed226`.

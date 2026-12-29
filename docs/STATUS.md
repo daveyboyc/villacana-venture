@@ -9,6 +9,10 @@ Updated 29 December 2026. The coordinator is not scheduled yet.
 
 [PR #793](https://github.com/daveyboyc/villacana-venture/pull/793) moves [generated placement evidence](WORKFLOW.md#shared-indexes) to a post-merge workflow. Check the first run on main before confirming delivery.
 
+## South-east rows · #757
+
+[Draft #797](https://github.com/daveyboyc/villacana-venture/pull/797) brings the two rows behind the hotel into X3 and the beach view. [Comparisons](reviews/southeast-row-757/README.md) cover the registry shells and nine patio floors. Generated fronts remain inferred. No new public access. Independent review and deployment pending.
+
 ## Walkable boundary · #783
 
 [Guide and links](WALKABLE_BOUNDARY.md) · [What is inside and blocked](reviews/walkable-boundary/REPORT.md) · [#784](https://github.com/daveyboyc/villacana-venture/pull/784)
