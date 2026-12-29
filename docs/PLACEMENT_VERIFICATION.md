@@ -105,7 +105,7 @@ placement stays `unreviewed`, and an outline, shared value or nested height chan
      the code that sets it.
 3. **The survey needs `reference` spots:** at least three, on unmoved surfaces, spread over 2 m or more. Its zero is not the
    model's, so it is taken from them. Reference and held-out spots lie within 10 m of the change. Use the surface a visitor sees
-   and the feature meets, such as the lane's tiles. A surface with something else drawn 0.03 to 0.6 m above it is refused, for
+   and the feature meets, such as the lane's tiles. A surface with any part of something else drawn 0.03 to 0.6 m above it is refused, for
    feet too, because a visitor does not see it. The ground sheet runs up to 0.3 m under the paving: on the Elena lawn path it made
    a correct height look 0.27 m wrong, and the tiles beside it put it within 0.02 m. Open ground with nothing over it is fine.
 4. A different agent runs `python3 scripts/height_evidence.py check docs/reviews/<task>/heights.json`, opens the full-size
@@ -117,7 +117,8 @@ It passes only when each field is within 0.15 m rms and 0.25 m at every spot, he
 agree within 0.15 m rms, and the new
 height fits at least 0.05 m better than the old. The validator recomputes all of this; stated `residuals` must agree to 5 mm.
 The approval lapses when the feature, a source or a camera changes. A lapsed record stays in the file, approves nothing and holds
-nothing up: later work on the feature needs only its own approval, and a height that changes again needs a new one. A height
+nothing up: later work on the feature needs only its own approval. Each approval covers one pull request's change, so a height that
+changes again, even back to an approved value, needs a new one. A new record that has already lapsed fails the check. A height
 approval cannot resolve a placement report. An open report or stale placement approval on the feature blocks it, it can supersede
 only another height approval, and two of them cannot use the same spots for different heights. Changing a height also
 makes an existing measured approval of that feature stale, so its outline must be measured again.

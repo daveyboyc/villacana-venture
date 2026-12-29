@@ -96,8 +96,8 @@ def differences(stored, fresh):
             x, y = a.get(key), b.get(key)
             same = abs(x-y) <= SAME_M if isinstance(x, (int, float)) and isinstance(y, (int, float)) else x == y
             if not same: found.append(f'{id} {key}: recorded {x}, measured {y}')
-        x, y = dict(a.get('above') or ()), dict(b.get('above') or ())
-        if x.keys() != y.keys() or any(abs(x[k]-y[k]) > SAME_M for k in x): found.append(f'{id} above: recorded {x}, measured {y}')
+        x, y = ({mesh: gaps for mesh, *gaps in part.get('above') or ()} for part in (a, b))
+        if x.keys() != y.keys() or any(abs(p-q) > SAME_M for k in x for p, q in zip(x[k], y[k], strict=True)): found.append(f'{id} above: recorded {x}, measured {y}')
     for a, b in zip(stored['samples'], fresh['samples']):
         compare(a['id'], a, b)
         if 'foot' in a: compare(a['id']+' foot', a['foot'], b['foot'])
@@ -122,7 +122,7 @@ def main():
         for s in result['samples']:
             print(s['id'], s['before'], '->', s['now'], 'survey', s.get('survey'), s['mesh'])
             for part, at in ((s['id'], s), (s['id']+'/foot', s.get('foot') or {})):
-                for mesh, gap in at.get('above') or (): print(f'  {part}: {mesh} is drawn {gap} m above it')
+                for mesh, low, high in at.get('above') or (): print(f'  {part}: {mesh} is drawn {low} to {high} m above it')
         return
     stored = json.loads(args.evidence.read_text())
     keep = lambda s: {k: s[k] for k in ('id', 'at', 'surface')}

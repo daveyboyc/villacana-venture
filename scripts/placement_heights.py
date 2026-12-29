@@ -58,15 +58,15 @@ def off_feature(at, state):
     return best
 
 
-def cover(part):
-    """What the evidence shows drawn over a spot closely enough to hide it, or None. Raises when it was not recorded."""
-    return next((mesh for mesh, gap in part['above'] if COVER_M[0] < gap < COVER_M[1]), None)
+def cover(part, own=None):
+    """What the evidence shows drawn over a spot closely enough to hide it, or None. `own` is the thing being measured there."""
+    return next((mesh for mesh, low, high in part['above'] if mesh != own and low < COVER_M[1] and high > COVER_M[0]), None)
 
 
 def shared_spots(first, second, root):
     """Changed spots of one approval that lie on those of another approval for a different height of the same feature."""
     def spots(review):
-        drawn = {s['id']: s['at'] for s in json.loads(safe_file(root, review['evidence']['path']).read_text())['samples']}
+        drawn = {s['id']: s.get('at') for s in json.loads(safe_file(root, review['evidence']['path']).read_text())['samples']}
         return [(p['field'], drawn[p.get('sample', p['id'])]) for p in review['points'] if p.get('use') == 'changed']
     return [b for f, a in spots(first) for g, b in spots(second) if f != g and math.dist(a, b) < MIN_SPOT_SPACING_M]
 
@@ -104,10 +104,11 @@ def height_review_errors(review, feature, inventory, catalog, tasks, root, all_m
     points, listed = review.get('points'), review.get('sources')
     if not require(isinstance(points, list) and points and all(isinstance(p, dict) and isinstance(p.get('source'), str) for p in points), 'points must be a list of measurements with sources'): return errors, None
     cameras = {p['source'] for p in points}-{SURVEY}
-    if not require(isinstance(listed, list) and all(isinstance(s, str) for s in listed) and cameras <= set(listed) <= set(catalog), 'sources must list every identified photo the review relied on or inspected'): return errors, None
+    if not require(isinstance(listed, list) and all(isinstance(s, str) for s in listed) and cameras <= set(listed), 'sources must list every identified photo the review relied on or inspected'): return errors, None
+    if not set(listed) <= set(catalog): return errors+[LAPSED], None
     try:
         require(review.get('snapshot') == {'feature': inventory['featureDigest'], 'sources': measured_sources(root, set(listed), catalog), 'cameras': camera_snapshot(root, cameras)}, LAPSED)
-    except (ValueError, OSError) as e: errors.append(str(e))
+    except (ValueError, OSError): errors.append(LAPSED)  # a photo or camera it relied on is gone
     files = ('evidence', 'comparison', 'render')
     for name, description in zip(files, ('height evidence', 'source/render comparison', 'current model render')): artifact(review.get(name), description)
     reviewer = review.get('reviewer') if isinstance(review.get('reviewer'), dict) else {}
@@ -164,7 +165,8 @@ def height_review_errors(review, feature, inventory, catalog, tasks, root, all_m
             foot, size = sample.get('foot') or {}, poses[source]['image']
             if not require(point(foot.get('at')) and finite(foot.get('now')) and finite(foot.get('before')) and math.dist(foot['at'], at) <= MAX_OFF_FEATURE_M, label+': a camera height needs a foot beside it in the evidence'): continue
             if not require(isinstance(foot.get('mesh'), str) and isinstance(foot.get('above'), list) and foot['mesh'] == foot.get('meshBefore'), label+': the foot must stand on one surface, with what is drawn above it recorded'): continue
-            require(cover(foot) is None or cover(foot) == sample['mesh'], f'{label}: {cover(foot)} covers its foot; use a foot a visitor sees')
+            hidden = cover(foot, sample['mesh'])
+            require(hidden is None, f'{label}: {hidden} covers its foot; use a foot a visitor sees')
             require(abs(foot['now']-foot['before']) < .01, label+': the foot moved, so it cannot carry the measurement')
             require(sample['now']-foot['now'] >= MIN_UPRIGHT_M, f'{label}: a camera height must stand at least {MIN_UPRIGHT_M} m above its foot')
             pair = [p.get('topPixel'), p.get('footPixel')]

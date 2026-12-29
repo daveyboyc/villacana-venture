@@ -34,4 +34,8 @@ The merged version (`d5f70ce4`) was refused for first use, before any height had
 - One measurement could serve two heights if they were put in separate records. That is refused.
 - A reversed outline passed beside an approved height, and a review `id` that was not text crashed the check.
 
+The third review refused that repair (`534adcaa`) too: putting a corrected height back to its old value revived the old, lapsed
+approval. An approval now covers only the pull request that brings it. A camera foot hidden by paving also passed when the measured
+object itself was listed first, and a thick slab was judged by its underside alone. Both are refused.
+
 Each has a test. `elena-path-trial.json` was written by the first version and lacks the new `above` list, so it would be refused.

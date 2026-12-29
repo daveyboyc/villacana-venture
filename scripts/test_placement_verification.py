@@ -620,13 +620,14 @@ class PlacementPolicy(unittest.TestCase):
         case('repeats or under',again('h0',8),**both)
         case('repeats or under',edit_samples=lambda s:next(p for p in s if p['id']=='h1').update(at=[9.5,9.001]),**both)
         case('different objects',edit_samples=shift('c',mesh='some-wall'),**both)
-        case('tiles covers its foot',edit_samples=foot(mesh='ground sheet',meshBefore='ground sheet',above=[['tiles',.27]]))
+        case('tiles covers its foot',edit_samples=foot(mesh='ground sheet',meshBefore='ground sheet',above=[['paving',.5,.5],['tiles',.27,.27]]))
+        case('slab covers it',edit_samples=shift('r',above=[['slab',.02,.28]]),**both)
         case('does not say what is drawn above',edit_samples=lambda s:s[0].pop('above'),**both)
         case('the foot moved',edit_samples=foot(before=.5))
         case('at least 0.1 m above its foot',edit_samples=shift('h',now=0,before=0))
         case('top and foot pixels',points('held-out',lambda p:p.update(topPixel=p['footPixel'])))
         case('held-out spot of its own',points('held-out',lambda p:p.update(source='P1.jpg')))
-        case('tiles covers it',edit_samples=shift('r',mesh='slab',meshBefore='slab',above=[['tree',3],['tiles',.28]]),**both)
+        case('tiles covers it',edit_samples=shift('r',mesh='slab',meshBefore='slab',above=[['tree',3,5],['tiles',.28,.28]]),**both)
         case('10 m from the change',edit_samples=lambda s:next(p for p in s if p['id']=='r0').update(at=[10,18]),**both)
         case('needs a solved camera',lambda r:(self.write('data/photo_poses.json',{'photos':{'P1.jpg':{},'P2.jpg':{}}}),r['snapshot'].update(cameras=camera_snapshot(self.root,{'P1.jpg','P2.jpg'}))))
 
@@ -655,11 +656,31 @@ class PlacementPolicy(unittest.TestCase):
         self.assertEqual((state['status'],state['lapsedHeights'],errors),('verified',['height-one'],[]));self.assertNotIn('heights',state)
         graph=lambda lift,ring,**placement:self.graph({'lift':lift},ring=ring,placement=placement)
         a,b=[[0,0],[1,0],[1,1]],[[0,0],[2,0],[1,1]];ok=dict(status='verified',method='measured',measuredPoints=b,uninspected=[],lapsedHeights=['h'])
-        self.assertEqual(change_errors(graph(2,a),graph(2,b,**ok),['data/sample.json']),[])
-        self.assertIn('no longer applies: h',change_errors(graph(1,a),graph(2,a,status='unreviewed',lapsedHeights=['h']),['data/sample.json'])[0])
+        merged={'id':'placement-review:h','kind':'placement-review'};gate=lambda x,y,used=(merged,):change_errors({**x,'nodes':[*x['nodes'],*used]},{**y,'nodes':[*y['nodes'],merged]},['data/sample.json'])
+        self.assertEqual(gate(graph(2,a),graph(2,b,**ok)),[])
+        self.assertIn('no longer applies: h',gate(graph(1,a),graph(2,a,status='unreviewed',lapsedHeights=['h']))[0])
+        self.assertIn('measure it again',gate(graph(2,a),graph(2,b,**ok),())[0])
+
+    def test_undoing_a_correction_does_not_bring_back_the_old_height_approval(self):
+        def set_lift(v):self.write('data/sample.json',{'id':'object','ring':self.models[0]['ring'],'lift':v});self.inventory=model_inventory(self.root,self.models)
+        a=self.height(True);set_lift(.1)
+        self.assertEqual(self.run_policy([a])[0]['lapsedHeights'],['height-one'])
+        c=copy.deepcopy(a);c.update(id='correction',supersedes=['height-one']);set_lift(.3)
+        c['snapshot']['feature']='the corrected feature';self.sign(c)
+        state,errors=self.run_policy([a,c]);self.assertNotIn('heights',state);self.assertEqual(errors,[])
+        # Even without the supersession, an approval that is already merged covers no further change.
+        graph=lambda lift,**p:self.graph({'lift':lift},placement=p);old={'id':'placement-review:a','kind':'placement-review'}
+        before,after=graph(.1),graph(.3,status='unreviewed',heights={'lift':{'was':.1,'now':.3,'review':'a','uninspected':[]}});after['nodes'].append(old)
+        self.assertEqual(change_errors(before,after,['data/sample.json']),[])
+        before['nodes'].append(old);self.assertIn('does not cover: lift',change_errors(before,after,['data/sample.json'])[0])
+
+    def test_height_approval_lapses_when_a_photo_it_used_is_gone(self):
+        r=self.height(True);(self.root/next(s['path'] for s in self.catalog if s['id']=='P2.jpg')).unlink()
+        state,errors=self.run_policy([r]);self.assertEqual(state['lapsedHeights'],['height-one']);self.assertFalse(any('height-one' in e for e in errors),errors)
+        self.catalog=[s for s in self.catalog if s['id']!='P2.jpg'];self.assertEqual(self.run_policy([r])[0]['lapsedHeights'],['height-one'])
 
     def test_height_approval_may_use_open_ground_and_sees_past_a_canopy(self):
-        bare=lambda samples:[s.update(mesh='ground sheet',meshBefore='ground sheet',above=[['tree',3],['joints',.01]]) for s in samples if s['id'][0] in 'rh']
+        bare=lambda samples:[s.update(mesh='ground sheet',meshBefore='ground sheet',above=[['tree',3,5],['joints',.01,.01]]) for s in samples if s['id'][0] in 'rh']
         state,errors=self.run_policy([self.height(True,edit_samples=bare)]);self.assertEqual(errors,[]);self.assertIn('heights',state)
 
     def test_two_height_approvals_cannot_share_a_spot(self):

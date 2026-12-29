@@ -721,6 +721,10 @@ def evaluate(root, features, catalog, tasks, checks, inventory, problems):
                 review_errors[id].append(f'invalid supersession {old}')
                 valid.pop(id,None)
             else:superseded.add(old)
+    # A lapsed approval still ends the ones it replaced, or undoing its change would bring them back.
+    for id in [i for ids in lapsed.values() for i in ids]:
+        superseded.update(old for old in (review_by[id].get('supersedes') if isinstance(review_by[id].get('supersedes'),list) else []) if isinstance(old,str)
+                          and review_by.get(old,{}).get('method')=='height' and review_by[old].get('feature')==review_by[id]['feature'])
     current=[r for r in valid.values() if r.get('method')=='height' and r['id'] not in superseded]
     for i,later in enumerate(current):
         for earlier in current[:i]:
