@@ -54,6 +54,14 @@ From run 1 (25 December 2026):
 - After #713 the integrated local build passed 21 two-way Layout routes and eight Afterlight patrols including Middle Pool. The extra North comparison passed at 44360791 with higher draw counts than historical #593. Check physical phone performance separately.
 - Resolve generated conflicts by rebuilding from combined source. Check #549 and the individual PRs for deployment. Keep the other frontages, route permissions, estimates and finish separate from component presence.
 
+### 29 December 2026 · Picasso west tread support (#662)
+
+- **Scope** · Match support to the three existing slabs. Preserve the smooth side, patio boundary and flush crossing.
+- **Evidence** · [Ray checks and replay](reviews/picasso-662/README.md) cover the 192 mm discrepancy. IMG_3202 constrains only the crossing.
+- **Review** · [#743](https://github.com/daveyboyc/villacana-venture/pull/743) holds the independent verdict and exact checked revision. Confirm deployment on [#662](https://github.com/daveyboyc/villacana-venture/issues/662).
+- **Lesson** · Check surface rays on both sides of a split path. A successful walk along the centre missed all three risers.
+- **Open** · Scaled photos of both drops and the rounded path near the foot.
+
 ### 29 December 2026 · Full Base coverage and preservation (#730)
 
 - Dispatched four independent builder and verifier pairs against 77d20fee. Recorded the seven existing draft tips in [the handover](resort-coverage/INHERITANCE.md).

@@ -1,3 +1,4 @@
+import pathSteps from "../../../../data/picasso_path_steps.json";
 import laneEdges from "../../../../data/cervantes_lane_edges.json";
 import carPark from "../../../../data/picasso_car_park.json";
 import carParkDetails from "../../../../data/picasso_car_park_details.json";
@@ -275,6 +276,27 @@ export function x3Y(x: number, z: number): number {
   return y;
 }
 
+// Share the inferred Picasso slabs with ground.ts. IMG_3202 shows flush
+// paving at Cervantes, so the lower Base flight is absent in both consumers.
+export const picassoFlights = pathSteps.flights
+  .filter((flight) => flight.id !== "picasso-path-cervantes-steps")
+  .map(({ foot, toward, end, across, risers }) => {
+    const frame = frameFrom(foot as P2, [toward[0] - foot[0], toward[1] - foot[1]]);
+    const yLow = x3Y(...toWorld(frame, 0, 0));
+    const yHigh = x3Y(...toWorld(frame, end, 0));
+    const totalRise = Math.max(0.05, yHigh - yLow);
+    // The built slab reaches the path edge, beyond the nominal -0.86 m.
+    const c0 = -0.95;
+    const c1 = across[1];
+    const tops = risers.map((_, i) => {
+      if (i + 1 === risers.length) return yHigh + 0.008;
+      const [ex, ez] = toWorld(frame, risers[i + 1], (c0 + c1) * 0.5);
+      const linearTop = yLow + (totalRise * (i + 1)) / risers.length + 0.008;
+      return Math.max(linearTop, x3Y(ex, ez) + 0.008);
+    });
+    return { frame, end, risers, c0, c1, yLow, yHigh, tops };
+  });
+
 /** True when (x, z) lies inside the X3 terrain / walking area east of E1 s123. */
 export function inX3Zone(x: number, z: number): boolean {
   const [cs, co] = cervantesStation(x, z);
@@ -297,6 +319,13 @@ export function inX3Zone(x: number, z: number): boolean {
  */
 export function x3Height(x: number, z: number): number | undefined {
   if (!inX3Zone(x, z)) return undefined;
+  for (const { frame, end, risers, c0, c1, tops } of picassoFlights) {
+    const [along, across] = toLocal(frame, x, z);
+    if (across < c0 || across >= c1 || along >= end) continue;
+    for (let i = risers.length - 1; i >= 0; i--) {
+      if (along >= risers[i]) return tops[i];
+    }
+  }
   let y = x3Y(x, z);
   // Raised kerbed west footway along service frontage including recess and wider south apron
   const [ss, se] = serviceLocal(x, z);
