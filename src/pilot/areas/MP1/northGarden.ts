@@ -1,5 +1,7 @@
 import clipping, { type MultiPolygon } from "polygon-clipping";
 import plan from "../../../../data/ground_plan_middle_pool.json";
+import courtyard from "../../../../data/middle_pool_north.json";
+import { SOUTH_LANE } from "../../scene/site";
 import raised from "../../../../data/raised_terraces.json";
 import { offsetLine, outlineRing, roundCorners, smoothLine } from "../../../smooth-path";
 import { middleDeck } from "../../scene/poolRings";
@@ -23,8 +25,16 @@ const pathSurface = surface("middle-pool-north-path");
 const lines = (pathSurface.lines as P2[][]).map((l) => smoothLine(l));
 const half = pathSurface.width! / 2;
 
+// IMG_2331 and IMG_2714: stone runs through the pergola and forks around
+// the triangular lawn. Follow the existing walkable lane up to the cross
+// path. Its registration and the post locations are provisional (±0.7 m).
+const approach = outlineRing(smoothLine(SOUTH_LANE.pts.slice(2, 6)), SOUTH_LANE.hw);
+const [west, east] = courtyard.pergola.points;
+approach[0] = east as P2;
+approach[approach.length - 1] = west as P2;
+
 /** Its stone, piece by piece; patios.ts joins it to the rest of the circuit. */
-export const northPathRings: P2[][] = lines.map((l) => outlineRing(l, half));
+export const northPathRings: P2[][] = [...lines.map((l) => outlineRing(l, half)), approach];
 export const northLawn = (clipping.difference([closed(outline("middle-pool-north-lawn"))], [closed(middleDeck)]) as MultiPolygon)
   .map((poly) => poly.map((ring) => ring.slice(0, -1) as P2[]));
 export const northGarden = outline("middle-pool-north-garden");
