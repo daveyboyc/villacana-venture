@@ -42,6 +42,20 @@ near right-hand bed start at the new gate instead of 3.2 m earlier.
 3. The scrolls floated between the rails. The leaves now have a middle bar and a lozenge that reaches both rails.
 4. The planter was about half its photographed length: 3.1 m, now 5 m, with the utility box standing in it.
 
+## Owner-approved estimate, 29 December 2026
+
+David approved the gate at the best photo estimate, to be corrected if a photo or tape measurement shows otherwise
+([decision](https://github.com/daveyboyc/villacana-venture/pull/742#issuecomment-8194740704)). **The gate stays where this PR has it, at (-124.981, 106.684).**
+
+- **Along the lane:** IMG_2192 shows about 16 m (15 to 17) from gate to water. That is 15 m here and 12 m at the old position.
+  IMG_2189 lands 0.4 m from here. Only IMG_2666 favours the old position, 3.8 m away.
+- **Across the lane:** IMG_2666 and IMG_2189 both read 0.9 m further west. The gate was not moved there, because the registry
+  house front leaves no room and has not been checked.
+
+The record is `south-gate-617` under `ownerEstimates` in `data/placement_reviews.json`. It covers the 11 features below at their
+present shape and nothing else. They stay unverified, their open reports stay open, and photo request `south-gate-position` stays
+open until the gate is measured.
+
 ## Placement: tried and not proven, 29 December 2026
 
 The lane photos IMG_2666 and IMG_2189 show the gate from outside, with the west house's porch. The porch corners in the registry

@@ -687,6 +687,57 @@ class PlacementPolicy(unittest.TestCase):
         uv,_=photo_pose.project(pose,[1200,1600],[[x,.4,z]])
         self.assertAlmostEqual(uv[0][0],430,places=5);self.assertAlmostEqual(uv[0][1],1310,places=5)
 
+    def owner_estimate(self,was='a'*64,**edit):
+        self.write('data/photo_requests.json',{'requests':[{'id':'gate-photo'}]})
+        return {'id':'gate','decision':{'by':'David (project owner)','date':'2026-12-29','statement':'Fixture decision',
+                'source':'https://github.com/daveyboyc/villacana-venture/pull/1#issuecomment-1'},'author':'builder','basis':'fixture','limitations':'fixture',
+                'status':'awaiting-field-correction','correctionRequest':'gate-photo',
+                'features':{'sample.json:object':{'was':was,'now':self.inventory['sample.json:object']['featureDigest']}},**edit}
+
+    def run_estimate(self,record,reports=None):
+        self.write('data/placement_reviews.json',{'reviews':[],'reports':reports or [],'ownerEstimates':[record]})
+        errors=[];states,_,_=evaluate(self.root,self.features,self.catalog,copy.deepcopy(self.tasks),[],self.inventory,errors)
+        return states,errors
+
+    def test_owner_estimate_never_verifies(self):
+        states,errors=self.run_estimate(self.owner_estimate(),[self.report()])
+        self.assertEqual(errors,[]);self.assertEqual(states['sample.json:object']['status'],'disputed')
+        self.assertEqual(states['sample.json:object']['ownerEstimate']['status'],'awaiting-field-correction')
+        self.assertTrue(all('ownerEstimate' not in s for id,s in states.items() if id!='sample.json:object'))
+        self.assertEqual(self.run_estimate(self.owner_estimate())[0]['sample.json:object']['status'],'unreviewed')
+
+    def test_owner_estimate_needs_the_owners_decision(self):
+        good=self.owner_estimate();decision=good['decision']
+        for edit in ({'decision':None},{'decision':{**decision,'by':'builder'}},{'decision':{**decision,'source':'told me in chat'}},
+                     {'decision':{**decision,'source':'https://github.com/other/repo/pull/1#issuecomment-1'}},{'decision':{**decision,'date':'soon'}},
+                     {'decision':{**decision,'statement':' '}},{'basis':''},{'limitations':None},{'status':'verified'},{'correctionRequest':'none'},
+                     {'features':{}},{'features':{'sample.json:other':good['features']['sample.json:object']}},{'features':{'sample.json:object':{'now':'b'*64}}}):
+            states,errors=self.run_estimate({**good,**edit})
+            self.assertTrue(errors,edit);self.assertNotIn('ownerEstimate',states['sample.json:object'],edit)
+        # A feature edited after the decision is no longer what the owner accepted.
+        states,errors=self.run_estimate(self.owner_estimate(features={'sample.json:object':{'was':'a'*64,'now':'b'*64}}))
+        self.assertEqual(errors,[]);self.assertNotIn('ownerEstimate',states['sample.json:object'])
+
+    def test_gate_accepts_only_the_change_the_owner_estimated(self):
+        def graph(digests,estimate=None):
+            state={id:{'featureDigest':d,'record':{'w':d},'basis':'b','geometry':{}} for id,d in digests.items()}
+            return {'nodes':[{'id':'model:'+id,'kind':'model-feature','featureId':id,'placement':{'status':'disputed',**({'ownerEstimate':estimate} if estimate and id=='s.json:gate' else {})}} for id in state],
+                    'edges':[],'modelState':state,'modelFiles':{},'modelOrder':{}}
+        old={'s.json:gate':'1','s.json:wall':'1'};estimate={'id':'gate','was':'1','now':'2','decision':'url'}
+        gate=lambda new,e=estimate,before=old:change_errors(graph(before),graph(new,e),['data/s.json'])
+        moved={**old,'s.json:gate':'2'}
+        self.assertEqual(gate(moved),[])
+        self.assertTrue(any('OWNER-APPROVED ESTIMATE' in n for n in review_notes(graph(old),graph(moved,estimate),['data/s.json'])))
+        self.assertIn('s.json:gate: changed geometry has no fresh',gate(moved,None)[0])
+        self.assertTrue(gate({**old,'s.json:gate':'3'}))                          # moved again after the decision
+        self.assertTrue(gate(moved,before={**old,'s.json:gate':'0'}))              # main changed underneath it
+        self.assertTrue(gate(moved,before={'s.json:wall':'1'}))                    # a new feature
+        errors=gate({'s.json:gate':'2','s.json:wall':'2'});self.assertEqual(len(errors),1);self.assertIn('s.json:wall',errors[0])
+        node={'id':'owner-estimate:gate','kind':'owner-estimate','status':'awaiting-field-correction'}
+        self.assertTrue(change_errors({'nodes':[node]},{'nodes':[]},[]))
+        self.assertTrue(change_errors({'nodes':[node]},{'nodes':[{**node,'status':'x'}]},[]))
+        self.assertEqual(change_errors({'nodes':[node]},{'nodes':[node]},[]),[])
+
     def test_ci_keeps_history_even_without_geometry_edits(self):
         report={'id':'report:r','kind':'placement-discrepancy','feature':'f'}
         review={'id':'review:a','kind':'placement-review','snapshot':{'model':'original'}}

@@ -29,6 +29,9 @@ OUTLINE_FIELDS = frozenset({'ring', 'points'})
 # Fields that change how a feature looks, not where it stands. PHOTO_LOOP_PRD step 4: these are
 # proved by a second agent's side-by-side judgement instead of a placement measurement.
 LOOKS_FIELDS = frozenset({'planting', 'species', 'material', 'colour', 'color', 'flowerColour'})
+# An owner-approved estimate must point at the owner's decision on this repository's GitHub.
+OWNER = 'David (project owner)'
+OWNER_DECISION = re.compile(r'https://github\.com/daveyboyc/villacana-venture/(?:issues|pull)/\d+#issuecomment-\d+')
 # Frozen historical completions retain their reviews without receiving placement approval.
 EXISTING_COMPLETIONS = frozenset('''elena-garden-door elena-east-patios cervantes-east-south-patios
 cervantes-north-patios cervantes-east-hedge middle-pool-south-gate middle-pool-sw-steps
@@ -667,6 +670,45 @@ def photo_report_id(check):
     return 'photo-discrepancy:'+digest({k:check.get(k) for k in ('task','feature','photo')})[:16]
 
 
+def owner_estimate_errors(record, known, requests):
+    """Why a record is not an owner-approved estimate. It accepts named changes only and never verifies a placement."""
+    errors, text = [], lambda value: isinstance(value, str) and bool(value.strip())
+    decision = record.get('decision')
+    if not isinstance(decision, dict) or decision.get('by') != OWNER or not real_date(decision.get('date')) or not text(decision.get('statement')) \
+       or not isinstance(decision.get('source'), str) or not OWNER_DECISION.fullmatch(decision['source']):
+        errors.append(f'must cite a dated decision by {OWNER}, its words and the GitHub comment that records it')
+    if any(not text(record.get(k)) for k in ('author', 'basis', 'limitations')): errors.append('needs an author, the basis of the estimate and its limitations')
+    if record.get('status') != 'awaiting-field-correction': errors.append('must be marked awaiting-field-correction')
+    if record.get('correctionRequest') not in requests: errors.append('must name the photo request that would correct it')
+    changes = record.get('features')
+    if not isinstance(changes, dict) or not changes: return errors + ['must list each feature it covers']
+    for id, change in changes.items():
+        if id not in known: errors.append(f'unknown feature {id}')
+        if not isinstance(change, dict) or any(not isinstance(change.get(k), str) or not re.fullmatch(r'[0-9a-f]{64}', change[k]) for k in ('was', 'now')) or change['was'] == change['now']:
+            errors.append(f'{id} needs the different digests of the feature before and after the approved change')
+    return errors
+
+
+def owner_estimates(root, spec, inventory, problems):
+    """Valid owner-approved estimates by feature, while the feature still stands exactly as approved."""
+    records, current, seen = spec.get('ownerEstimates', []), {}, set()
+    path = root/'data/photo_requests.json'
+    requests = {r['id'] for r in json.loads(path.read_text())['requests']} if path.is_file() else set()
+    if not isinstance(records, list): problems.append('ownerEstimates must be a list'); return current
+    for record in records:
+        id = record.get('id') if isinstance(record, dict) else None
+        if not isinstance(id, str) or not id or id in seen: problems.append('owner estimates need unique non-empty IDs'); continue
+        seen.add(id)
+        errors = owner_estimate_errors(record, inventory, requests)
+        problems.extend(f'owner estimate {id}: {e}' for e in errors)
+        if errors: continue
+        for feature, change in record['features'].items():
+            if inventory[feature].get('featureDigest') == change['now']:
+                current[feature] = {'id': id, 'was': change['was'], 'now': change['now'], 'status': record['status'],
+                                    'decision': record['decision']['source'], 'correctionRequest': record['correctionRequest']}
+    return current
+
+
 def evaluate(root, features, catalog, tasks, checks, inventory, problems):
     path = root/'data/placement_reviews.json'
     spec = json.loads(path.read_text()) if path.is_file() else {'reviews': [], 'reports': []}
@@ -751,7 +793,7 @@ def evaluate(root, features, catalog, tasks, checks, inventory, problems):
             opened.setdefault(feature,[]).append(id)
             if follow is None or follow.get('status') == 'done':
                 problems.append(f'placement report {id}: unresolved discrepancy needs an open follow-up task')
-    states = {}
+    states, estimates = {}, owner_estimates(root, spec, inventory, problems)
     for feature in features:
         id = feature['id']; candidates = [r for r in valid.values() if r['feature']==id and r.get('method')!='height']
         # A height approval says nothing about where the feature stands, so it never makes a placement verified.
@@ -771,6 +813,7 @@ def evaluate(root, features, catalog, tasks, checks, inventory, problems):
         states[id] = {'status':status, 'scope':'placement only', 'blockers':blockers,
                       'reviewIds':[r['id'] for r in candidates], 'reportIds':opened.get(id,[]),
                       'modelDigest':inventory[id]['modelDigest'], 'contextDigest':inventory[id]['contextDigest']}
+        if id in estimates: states[id]['ownerEstimate'] = estimates[id]  # the status above stays as it is
         if heights:
             states[id]['heights']={name:{'was':None if v['was'] is None else short(v['was']),'now':short(v['now']),'review':r['id'],'uninspected':sorted(set(feature['photos'])-set(r['sources']))}
                                   for r in heights for name,v in r['fields'].items()}

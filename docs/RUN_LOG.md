@@ -55,6 +55,7 @@ From run 1 (25 December 2026):
 - **Possible lesson:** when a new piece and the model disagree, measure one photo with something of known size in it before choosing.
 - **Went wrong:** the old walking corridor was tied to the gate's position, so moving it closed the lawn edge. The circuit test caught it.
 - **Left open:** low border on the left beyond the gate; a solved camera for the gate's exact place.
+- **Owner decision:** David approved the gate at the best photo estimate. Recorded as an [owner-approved estimate](PLACEMENT_VERIFICATION.md#owner-approved-estimate-david-2026-12-29) for 11 features, still unverified. Photo request `south-gate-position` stays open.
 
 ### 29 December 2026 · Eva and Dalí toward Patricia (#676)
 
