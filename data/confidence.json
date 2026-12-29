@@ -733,8 +733,8 @@
       "why": "Paired iron gates, lintel and paving clear in three photos; position about 0.5-1 m."
     },
     "middle_pool_south_gate.json:middle-pool-south-gate": {
-      "level": "photographed",
-      "why": "Gate, bench and planter clear in three photos, measured by perspective from the gate opening."
+      "level": "estimated",
+      "why": "Gate, bench, planter and tile panel are clear in IMG_2334, IMG_2335 and IMG_2192. The position is set from the drain's scale in IMG_2192, good to about 1 m along the lane."
     },
     "middle_pool.json:middle-pool-east-gateway": {
       "level": "photographed",
@@ -1847,6 +1847,7 @@
     }
   },
   "gaps": [
+    {"id": "gap:south-lane-left-border", "name": "Low planted border on the left just beyond the south gate", "at": [-123.6, 107.7], "photos": ["IMG_2334.jpg"], "why": "IMG_2334 shows it, but the mapped street and the registry house leave about 15 cm. It needs a photo from the lane looking at the east house wall by the gate."},
     {
       "id": "gap:south-pool-unphotographed-fronts",
       "name": "South pool row ends and paseo-side fronts still generated",

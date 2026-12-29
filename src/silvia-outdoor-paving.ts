@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import gate from '../data/middle_pool_south_gate.json';
 import data from '../data/middle_pool_lane_frontages.json';
+const gate=data.origin;
 
 /** Plain exterior square tiles, four columns per atlas. No indoor decorated inserts. */
 export function outdoorPavingCanvas(size=512){

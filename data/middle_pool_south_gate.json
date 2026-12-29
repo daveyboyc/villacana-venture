@@ -2,8 +2,8 @@
  "id": "middle-pool-south-gate",
  "name": "Middle pool · south double iron gate, curved head and tiled planter",
  "center": [
-  -126.48,
-  103.85
+  -124.981,
+  106.684
  ],
  "forward": [
   0.5216197630240993,
@@ -70,13 +70,13 @@
    0.15
   ],
   "across": [
-   -1.0,
+   -0.95,
    1.12
   ]
  },
  "drain": {
   "along": -2.65,
-  "across": -0.1,
+  "across": -0.5,
   "length": 0.65,
   "width": 0.65
  },
@@ -100,34 +100,34 @@
   "id": "middle-pool-south-forecourt",
   "name": "Middle pool · bounded crazy-paved south forecourt",
   "along": [
-   -5.0,
+   -8.2,
    0.15
   ],
   "across": [
-   -1.0,
+   -0.95,
    1.12
   ],
   "evidence": [
    "IMG_2334.jpg",
    "IMG_2335.jpg"
   ],
-  "trust": "IMG_2334 shows continuous irregular grey/buff stone between the east hedge and west planter, continuing into the foreground; IMG_2335 confirms stone beside the bench. Draft bounded 5 m by 2.12 m rectangle in the unchanged gate frame; depth, width and straight limits are estimated, not traced enclosure boundaries. Aerial shadow/vegetation hide the exact ends and the Eva junction. Existing mapped route axes and terrain are retained. No surveyed placement approval."
+  "trust": "IMG_2334 shows continuous irregular grey/buff stone between the east hedge and west planter, continuing into the foreground; IMG_2335 confirms stone beside the bench. Draft bounded 8.35 m by 2.07 m rectangle in the gate frame, reaching the pool path as before; depth, width and straight limits are estimated, not traced enclosure boundaries. Aerial shadow/vegetation hide the exact ends and the Eva junction. Existing mapped route axes and terrain are retained. No surveyed placement approval."
  },
  "hedge": {
   "id": "middle-pool-south-east-hedge",
   "name": "Middle pool · visible east hedge fragment",
   "along": [
-   -1.65,
+   -3.15,
    -0.15
   ],
-  "across": -1.5,
+  "across": -1.45,
   "spacing": 0.3,
   "spriteScale": 0.36,
   "heightScale": 3.2,
   "evidence": [
    "IMG_2334.jpg"
   ],
-  "trust": "Tall clipped hedge at photo-left/east in IMG_2334. Only the gate-side fragment is drafted. Width, height and endpoints estimated; its hidden continuation is deliberately unresolved. Fragment stops before the mapped Eva crossing at along -2.99 m; this route clearance is not evidence of an actual gap in the hedge. Details-only cards, no wall or collision."
+  "trust": "Tall clipped hedge at photo-left/east in IMG_2334. IMG_2192 shows it beside the stone along the whole approach. Width, height and endpoints estimated; its hidden continuation is deliberately unresolved. It stops before the mapped Eva crossing, about 6 m from the gate. Details-only cards, no wall or collision."
  },
  "benchPlanting": {
   "evidence": [
@@ -178,5 +178,18 @@
    "IMG_2192.jpg"
   ],
   "trust": "Small pale vented cabinet face observed at courtyard end of the planter in IMG_2192. Appearance/attachment estimated on existing face; utility identity, contents and hidden services unknown. No new opening or walk obstacle."
+ },
+ "positionTrust": "Moved 29 December 2026, 3.2 m into the lane and 0.2 m west, from (-126.48, 103.85). In IMG_2192 the 0.65 m drain fixes eye height and scale: the pool water starts about 16 m from the gate, against 12 m from the old position and 15 m from this one. The bench planter, kerb, hedge and drain then fill the approach between the house corners and the lawn, as photographed. Single-photo scale, so still estimated to about 1 m along the lane and 0.3 m across it. The mapped street line is unchanged.",
+ "returnWall": {
+  "along": [
+   -0.1,
+   0.1
+  ],
+  "across": [
+   1.145,
+   2.28
+  ],
+  "height": 2.15,
+  "trust": "IMG_2334 shows a plain rendered wall carrying on from the right pier behind the first cypress. Drawn to the west house front, which hides its end; length and height estimated."
  }
 }

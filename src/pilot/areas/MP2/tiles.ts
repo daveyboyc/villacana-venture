@@ -1,17 +1,18 @@
-import { axis, paving, sections, doorway } from "./plan";
+import { axis, local, paving, sections, doorway } from "./plan";
 import gate from "../../../../data/middle_pool_south_gate.json";
 import { gl } from "../../render/materials/paving";
 
 // Apply the map sections to the existing ground. No extra ribbon, step,
 // lane uniform or duplicate floor. Interpolate the three internal joints.
 const [entry, afterReturn] = sections;
+const [gateA, gateC] = local(gate.center[0], gate.center[1]);
 export const frontageTiles = `
   vec2 offsetMP=wp.xz-vec2(${gl(axis.ox)},${gl(axis.oz)});
   vec2 mp=vec2(dot(offsetMP,vec2(${gl(axis.ax)},${gl(axis.az)})),
                dot(offsetMP,vec2(${gl(axis.cx)},${gl(axis.cz)})));
   if (wp.y<.01 && abs(mp.y)<2.6) {
-    if(mp.x>=${gl(gate.paving.along[0])} && mp.x<${gl(sections[0].a)} &&
-       mp.y>=${gl(gate.paving.across[0])} && mp.y<=${gl(gate.paving.across[1])}){
+    if(mp.x>=${gl(gateA + gate.paving.along[0])} && mp.x<${gl(sections[0].a)} &&
+       mp.y>=${gl(gateC + gate.paving.across[0])} && mp.y<=${gl(gateC + gate.paving.across[1])}){
       c=brokenStone(p,g_fw,rough,h);
       glaze=0.;
     }

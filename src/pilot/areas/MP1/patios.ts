@@ -215,11 +215,6 @@ export function buildPatios(M: Mats) {
         const t = (i / 24) * Math.PI * 2;
         box(cloth, Math.cos(t) * 0.255, Math.sin(t) * 0.255, 0.035, 0.07, 0.83, 0.875, t);
       }
-    } else if (piece.kind === "drain") {
-      cloth.seed = 5;
-      box(cloth, 0, 0, 0.65, 0.65, 0.022, 0.03);
-      cloth.seed = 4;
-      for (let i = 0; i < 16; i++) box(cloth, 0, -0.29 + i * 0.0387, 0.62, 0.016, 0.03, 0.038);
     } else if (piece.kind === "parasol") {
       cloth.seed = piece.color === "orange" ? 3 : piece.color === "dark" ? 0 : piece.color === "cream" ? 0.7 : 1;
       const n = 8, top = 2.62;
@@ -264,7 +259,7 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 wn){
   vec3 pale=mix(vec3(.60,.52,.38),vec3(.80,.79,.75),smoothstep(.7,1.,vPSeed));
   s.albedo=mix(vec3(.075,.08,.09),mix(vec3(.24,.24,.24),pale,smoothstep(.3,.7,vPSeed)),smoothstep(0.,.3,vPSeed))*(.92+.1*weave);
   if(vPSeed>1.5) s.albedo=(vPSeed>2.5 ? vec3(.62,.19,.05) : vec3(.05,.13,.08))*(.92+.1*weave);
-  if(vPSeed>3.5) s.albedo=vPSeed>4.5 ? vec3(.004) : vec3(.022,.034,.03); // painted iron, and the dark below it
+  if(vPSeed>3.5) s.albedo=vec3(.022,.034,.03); // painted iron
   s.trans=.25*smoothstep(.3,.7,vPSeed)*(1.-step(1.5,vPSeed)*step(vPSeed,2.5)); s.rough=.9;
   return s;
 }`,

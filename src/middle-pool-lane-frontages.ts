@@ -1,19 +1,19 @@
 import * as THREE from "three";
 import data from "../data/middle_pool_lane_frontages.json";
-import gate from "../data/middle_pool_south_gate.json";
 import { plasterMaterial } from "./materials";
 import {refine,siteY} from './terrain';
 import {outdoorPavingMaterial} from './silvia-outdoor-paving';
 import { addSprites, type SpriteKind } from "./sprites";
 import type { Vec2 } from "./types";
 
-/** Same provisional gate frame as the original entrance; no registry/route relocation. */
+const gate = data.origin;
+/** The frame the lane was drawn in; the south gate has its own. */
 export const laneAt = (a: number, c: number): Vec2 => [gate.center[0] + gate.forward[0] * a - gate.forward[1] * c, gate.center[1] + gate.forward[1] * a + gate.forward[0] * c];
 export function laneLocal(x: number, z: number): Vec2 {
   const dx = x - gate.center[0], dz = z - gate.center[1];
   return [dx * gate.forward[0] + dz * gate.forward[1], -dx * gate.forward[1] + dz * gate.forward[0]];
 }
-export const laneBeds = data.beds;
+export const laneBeds = data.beds.filter((b) => !("retired" in b));
 export const laneOpenings = data.openings;
 export const laneDoorway = data.doorway;
 export const lanePaving = data.paving;
@@ -22,7 +22,7 @@ export const lanePavingRing = (): Vec2[] => [
   ...[...data.paving.sections].reverse().map(([a, , right]) => laneAt(a, right)),
 ];
 export const laneBedRing = (bed: typeof data.beds[number]): Vec2[] => bed.outline.map(([a, c]) => laneAt(a, c));
-export const laneFrontageRings = (): Vec2[][] => data.beds.map(laneBedRing);
+export const laneFrontageRings = (): Vec2[][] => laneBeds.map(laneBedRing);
 
 /** Replace the generic tile ribbon and white edging only inside this bounded surface. */
 export function outsideLanePaving(ring: Vec2[]): Vec2[][] {
@@ -205,6 +205,6 @@ function addOpening(scene: THREE.Scene, o: typeof data.openings[number], plaster
 export function addLaneFrontages(scene: THREE.Scene): void {
   addPaving(scene);
   const plaster = plasterMaterial("#fffdf5");
-  for (const bed of data.beds) addBed(scene, bed, plaster);
+  for (const bed of laneBeds) addBed(scene, bed, plaster);
   for (const opening of data.openings) addOpening(scene, opening, plaster);
 }

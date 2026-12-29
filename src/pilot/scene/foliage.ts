@@ -6,6 +6,7 @@ import { southBeds } from "../areas/NP1/planting";
 import { floor as patioFloor, onPatio, patioFront, patioWest } from "../areas/NP1/plan";
 import { checkpoint, replaceBeds, station } from "../areas/W1/plan";
 import { gateHedges, patioHedges, patioShrubs, patioTrees } from "../areas/MP1/patios";
+import { benchPlants } from "../areas/MP2/gate";
 import { poolWestFront, westVines } from "../areas/MP1/westFronts";
 import walls from "../../../data/lane_walls.json";
 import junction from "../../../data/elena_junction_details.json";
@@ -4279,6 +4280,17 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   }
   for (const t of patioTrees) if (t.pollard) tree(...t.at, t.height, t.crown, true); else featheryTree(...t.at, t.height, t.crown, t.lean);
   for (const h of gateHedges) hedgeRow(...h.from, ...h.to, h.height, h.depth);
+  // South gate bench: columnar evergreens and geraniums in the planter (IMG_2334, IMG_2335).
+  for (const { at: [x, z], radius: r, height } of benchPlants.cypresses) {
+    const y0 = benchPlants.soil, tiers = Math.round(height / (r * 0.55));
+    trunk(x, y0, z, x, y0 + height * 0.5, z, 0.05, 0.035);
+    for (let k = 0; k < tiers; k++) {
+      const t = k / (tiers - 1);
+      leafBall(x, y0 + r + (height - r * 1.8) * t, z, r * (0.8 + 0.3 * Math.sin(Math.PI * Math.min(1, t * 0.9 + 0.12))), 420, 0, hedgeS, 0.055);
+    }
+  }
+  for (const { at: [x, z], radius: r } of benchPlants.geraniums)
+    leafBall(x, benchPlants.soil + r * 0.75, z, r, 190, 0, leafS, 0.1);
   // Climbers on the traced west fronts, replacing the generated ones above.
   const vine = mulberry32(2680);
   for (const v of westVines) {

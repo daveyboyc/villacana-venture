@@ -50,6 +50,7 @@ export function middleSouthRings(includeLaneBeds=true):Vec2[][] {
   ...middleSouthPlanterParts().map(ring=>ring.map(([c,a])=>middleSouthAt(a,c))),
   middleSouthRect(s.along[0],s.along[1],s.plinth.across[0],s.seat.across[1]),
   middleSouthRect(...panel.wallAlong as [number,number],panel.across,panel.across+.16),
+  middleSouthRect(...f.returnWall.along as [number,number],...f.returnWall.across as [number,number]),
   ...(includeLaneBeds?laneFrontageRings():[]),
   ...entranceBedRings('pool'),
  ]);
@@ -81,6 +82,7 @@ export function addMiddleSouthGate(scene:THREE.Scene):void {
   const points=Array.from({length:25},(_,i)=>{const x=-w+i*2*w/24;return new THREE.Vector3(x,f.height+.26+f.crownRise*(1-(x/w)**2),a);});
   group.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),24,.014,5,false),iron));
  }
+ const r=f.returnWall;box((r.along[0]+r.along[1])/2,(r.across[0]+r.across[1])/2,r.across[1]-r.across[0],r.height,r.along[1]-r.along[0],0,plaster);
  const b=f.planter,s=f.bench,bm=(s.along[0]+s.along[1])/2,bl=s.along[1]-s.along[0];
  for(const ring of middleSouthPlanterParts())planterBed(group,ring,b.height,b.wall,plaster,'middle-south-bench-planter',0);
  // IMG_2335: a seat-height block recessed into the planter, with a low plinth in front of it.
