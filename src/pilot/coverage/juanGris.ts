@@ -48,9 +48,22 @@ function supportStrip(m: Mats, terrain: Material) {
       const pz = z + dz*t + offset*(a[1]*(1-t)+b[1]*t);
       return [px, x3Y(px,pz) + lift, pz];
     }
+    // Close both cut ends down to the horizon, including the raised tile edge.
+    const h = paving.raise! + 0.055;
+    function end(t: number, left: number, right: number, height: number) {
+      const [a,b] = t === 0 ? [left,right] : [right,left];
+      skirt.quad(at(t,a,-2), at(t,b,-2), at(t,b,height), at(t,a,height));
+    }
+    if (i === 0) {
+      end(0, -1.1, half, h);
+      end(0, half, 1.25, 0);
+    }
+    if (i === line.length - 2) {
+      end(1, -1.1, half, h);
+      end(1, half, 1.25, 0);
+    }
     for (let j=0; j<steps; j++) {
       const a = j/steps, b = (j+1)/steps;
-      const h = paving.raise! + 0.055; // Base square lane surface above the grade.
       tiles.quad(at(a,half,h),at(b,half,h),at(b,-half,h),at(a,-half,h),u);
       tiles.quad(at(a,half),at(b,half),at(b,half,h),at(a,half,h),u);
       soil.quad(at(a,1.25),at(b,1.25),at(b,half),at(a,half),u);
