@@ -10,6 +10,7 @@ import {
   approachBase,
   approachInner,
   approachSurface,
+  DALI_SURFACE,
 } from "../../../door-sills";
 import { photoTexture, surfaceTexture } from "../../../materials";
 import { poolLevelPoint } from "../../../pool-levels";
@@ -44,6 +45,8 @@ const palm: Vec2 = [-109.4, 173.3];
 const HINTERLAND: Vec2[] = [[-132, 128], [-84, 128], [-84, 148], [-70, 148], [-70, 166], [-84, 166], [-84, 181], [-104, 181], [-104, 201], [-132, 201]];
 const HINTERLAND_LANES = ["jorge", "silvia-south"];
 type Height = (x: number, z: number) => number;
+/** The ramp and its floor lap 4 cm onto the asphalt, whose traced edge meets the foot a few millimetres out of square. */
+const FOOT = approach.foot + 0.04;
 
 export function southGarden(map: Skeleton, inland: Height) {
   const pool = map.pools.find((p) => p.id === "south")!;
@@ -74,11 +77,15 @@ export function southGarden(map: Skeleton, inland: Height) {
   });
   const kit = buildPools(makeMats(), [south]);
   const deckY = inland(...south.centre);
-  const west = approachBase() + approach.rise;
+  // The ramp stands on the same visible Dalí surface as the asphalt it meets, as it does in the 3D model (IMG_2985-86).
+  const foot = approachBase() + DALI_SURFACE;
+  const west = foot + approach.rise;
+  // The house block keeps its own level: only the paving through it follows the road.
+  const block = approachBase() + approach.rise;
   const east = inland(...passageAt(L, 0)) + 0.025;
   const arcade = (s: number) =>
     s < 0
-      ? approachBase() + approachSurface(-s)
+      ? foot + approachSurface(-s)
       : T.MathUtils.lerp(west, east, s / L);
   const apronEnd = L + 3.2;
   const apron = (s: number, q: number) =>
@@ -102,7 +109,7 @@ export function southGarden(map: Skeleton, inland: Height) {
     paths.some((p) => distToPolyline(x, z, p) < plan.pathWidth / 2);
   function floor(x: number, z: number) {
     const [s, q] = local(x, z);
-    if (s >= -approach.foot - 0.001 && s <= apronEnd && Math.abs(q) <= 1.25)
+    if (s >= -FOOT && s <= apronEnd && Math.abs(q) <= 1.25)
       return s < L ? arcade(s) : apron(s, q);
     if (south.apron(x, z)) return deckY;
     return inland(x, z) + (atPath(x, z) ? 0.028 : 0);
@@ -111,7 +118,7 @@ export function southGarden(map: Skeleton, inland: Height) {
   function walk(x: number, z: number) {
     if (!near(x, z)) return false;
     const [s, q] = local(x, z);
-    if (s >= -approach.foot - 0.001 && s <= apronEnd && Math.abs(q) < 1.5)
+    if (s >= -FOOT && s <= apronEnd && Math.abs(q) < 1.5)
       return (
         Math.abs(q) <
         (s < 0 ? approachInner(-s, "right") - 0.2 : s < L ? 0.51 : 0.88)
@@ -143,6 +150,8 @@ export function southGarden(map: Skeleton, inland: Height) {
     // Keep the coarse backing clear below the lawns: at equal height its facets showed as pale patches.
     if (lawns.some((r) => pointInPoly(x, z, r))) y -= 0.06;
     const [s, q] = local(x, z);
+    // Outside the arch the ramp stands clear above the garden, so the ground beside its kerbs keeps its own level.
+    if (s < -1 && s > -12 && Math.abs(q) < 3.5) return Math.min(y, arcade(s) - 0.15);
     if (s < apronEnd + 1 && s > -12 && Math.abs(q) < 3.5)
       return Math.min(y, floor(x, z) - 0.24);
     return y;
@@ -199,7 +208,7 @@ export function southGarden(map: Skeleton, inland: Height) {
         part.ring,
         part.holes,
         -1,
-        1 + west + map.floorHeight,
+        1 + block + map.floorHeight,
         plaster,
         "arcade-ground",
       );
@@ -259,12 +268,22 @@ export function southGarden(map: Skeleton, inland: Height) {
       surfaceGeometry([[[...side(1), ...side(-1).reverse()]]], ground, 0, 2),
       flag,
     );
+    // The concrete strip with three grooves between the flagstones and the asphalt.
+    const across = (from: number, to: number, share: number) => {
+      const q = (t: number) => approachInner(t, "right") * share;
+      return [[passageAt(-from, q(from)), passageAt(-to, q(to)), passageAt(-to, -q(to)), passageAt(-from, -q(from))]];
+    };
+    add("dali-ramp-strip", surfaceGeometry([across(approach.slope, FOOT, 1)], ground, 0.006, 0.4),
+      new T.MeshStandardMaterial({ color: 0xcbc4b5, roughness: 0.95 }));
+    const grooves = [0.28, 0.5, 0.72].map((f) => approach.slope + (approach.foot - approach.slope) * f);
+    add("dali-ramp-grooves", surfaceGeometry(grooves.map((t) => across(t - 0.014, t + 0.014, 0.68)), ground, 0.01, 0.4),
+      new T.MeshStandardMaterial({ color: 0x767066, roughness: 0.98 }));
     // A single swept, capped section per run, with rounded shoulders.
-    function edge(line: Vec2[], width: number, height: number, base: Height) {
+    function edge(line: Vec2[], width: number, height: number, base: Height, sunk = 0.23) {
       const outline = outlineRing(line, width / 2, [true, true]);
       const v = outline.map(([x, z]) => new T.Vector2(x, -z));
       const geo = new T.ExtrudeGeometry(new T.Shape(v), {
-        depth: height + 0.23,
+        depth: height + sunk,
         bevelEnabled: true,
         bevelSize: 0.024,
         bevelThickness: 0.024,
@@ -272,7 +291,7 @@ export function southGarden(map: Skeleton, inland: Height) {
       }).rotateX(-Math.PI / 2);
       const pos = geo.getAttribute("position");
       for (let i = 0; i < pos.count; i++)
-        pos.setY(i, pos.getY(i) + base(pos.getX(i), pos.getZ(i)) - 0.23);
+        pos.setY(i, pos.getY(i) + base(pos.getX(i), pos.getZ(i)) - sunk);
       geo.computeVertexNormals();
       add("rounded-return", geo, plaster).castShadow = true;
     }
@@ -284,6 +303,7 @@ export function southGarden(map: Skeleton, inland: Height) {
         0.15,
         0.18,
         ground,
+        0.23 + DALI_SURFACE + 0.1, // down to the garden ground outside
       );
     for (const line of walls) edge(smoothLine(line), 0.63, 0.37, inland);
     for (const line of paths)
@@ -343,7 +363,7 @@ export function southGarden(map: Skeleton, inland: Height) {
         new T.BoxGeometry(width, height, depth),
         material,
       );
-      box.position.set(x, arcade(s) + h, z);
+      box.position.set(x, (s < 0 ? block : arcade(s)) + h, z);
       box.rotation.y = Math.atan2(-approach.outward[0], -approach.outward[1]);
       box.castShadow = true;
     }
@@ -357,13 +377,13 @@ export function southGarden(map: Skeleton, inland: Height) {
       fitting(-0.3, q, 4.23, 0.95, 1.36, 0.09, dark);
     fitting(-0.3, 0, 3.4, 3.34, 0.1, 0.35, plaster);
     for (const s of [2.2, 16.3]) fitting(s, 1.02, 1, 0.09, 2, 0.94, dark);
-    borders(stage, walls, inland, arcade);
+    borders(stage, walls, inland, arcade, (x, z) => backing(x, z, inland(x, z)));
     group.add(...stage.children.slice());
   }
   function basin(group: T.Group) {
     kit.group.position.y = deckY;
     group.add(kit.group);
   }
-  // build() replaces the arcade house's block, so say where its floor is: the ramp's top.
-  return { walk, floor, build, basin, backing, south, host: { id: host.id, floor: west } };
+  // build() replaces the arcade house's block, so say where its floor is.
+  return { walk, floor, build, basin, backing, south, host: { id: host.id, floor: block } };
 }

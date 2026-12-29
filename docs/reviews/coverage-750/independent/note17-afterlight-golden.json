@@ -1,0 +1,32 @@
+{
+  "revision": "aa76032147f559d33949553f5995ceef1056f266",
+  "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+  "browser": "156.0.8078.79",
+  "recordedAt": "2026-12-29T14:43:33.738Z",
+  "rollback": false,
+  "id": "note17",
+  "mode": "afterlight",
+  "light": "golden",
+  "camera": {
+    "position": [
+      -134.60991621283097,
+      1.6229839666318142,
+      86.50981075296126
+    ],
+    "yaw": -8.695586325374913,
+    "pitch": -16.185770508755773,
+    "fov": 78,
+    "aspect": 0.5814671814671815,
+    "light": "golden",
+    "region": "elena",
+    "quality": "performance",
+    "walkable": true
+  },
+  "size": [
+    753,
+    1295
+  ],
+  "dpr": 1,
+  "sha256": "bccf7cab9bc7f7d4a553c16e801340c979afa2e104e7d4790c1745d8b2d9b51a",
+  "findings": []
+}

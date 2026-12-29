@@ -168,6 +168,14 @@ The approach was walkable while one stone branch cut diagonally across tile. [#7
 - **Went wrong:** three camera spots were blocked, so the first pictures showed the pool instead of the door. Read the position the picture tool prints.
 - **Left open:** plain west lanterns, roof tiles and climber; angular pool-edge corners (`eastTreads`).
 
+### 28 December 2026 · Ramp foot at the south pool arch (#674)
+
+- **TLDR** · [#725](https://github.com/daveyboyc/villacana-venture/pull/725) removes the 0.27 m jump between the flagstone ramp and the asphalt and draws the grooved strip.
+- **Evidence** · [Before, after and measurements](reviews/ramp-674/README.md). IMG_2985 and 2986. The extended walk test fails on the old code.
+- **Next** · Parking beside the ramp (#678, #684). Recheck claims first.
+- **Review** · Returned once: a 7 mm slot in the floor at the joint and three floating shrubs, both missed by the first checks.
+- **Possible lesson** · The south pool walk started 20 cm inside the ramp, so it passed over this fault for days. Start a route test on the neighbouring surface. Trial: check the other area walks for the same gap.
+
 ### 28 December 2026 · Dalí gate stop and return (#675)
 
 - **TLDR** · [#717](https://github.com/daveyboyc/villacana-venture/pull/717) removes the transfer through the closed gate from both approaches. [Production checkpoint](https://github.com/daveyboyc/villacana-venture/issues/675) follows deployment.

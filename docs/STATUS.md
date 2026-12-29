@@ -5,6 +5,12 @@ Start with the [coordinator dashboard](COORDINATOR.md) for the release, claims a
 Use the [PR checkpoint](resort-coverage/WORKFLOW.md#resumable-checkpoint) to restart and the [completion report](WORKFLOW.md#agent-completion-report) at handoff.
 Updated 29 December 2026. The coordinator is not scheduled yet.
 
+## Walkable boundary · #783
+
+[Guide and links](WALKABLE_BOUNDARY.md) · [What is inside and blocked](reviews/walkable-boundary/REPORT.md) · [#784](https://github.com/daveyboyc/villacana-venture/pull/784)
+
+David's two marked-up screenshots are now one outline in `data/walkable_boundary.json`. It shows in Afterlight with `?boundary=1` and on the coverage map. Seven of its twelve segments need his confirmation. It changes no walking, collision, access or grade.
+
 ## North Pool patio · #627
 
 [Plan and survey](reviews/np1-627/README.md) · [Independent check](reviews/np1-627/independent/README.md) · [#728](https://github.com/daveyboyc/villacana-venture/pull/728) · [Production checkpoint](https://github.com/daveyboyc/villacana-venture/issues/627)
@@ -26,6 +32,10 @@ The three existing treads now supply player support. The lower drop remains infe
 ## Lower Guillermo · #645
 
 [Survey and controls](reviews/guillermo-645/README.md) · [Field guide](https://daveyboyc.github.io/villacana-venture/guillermo-645.html) · [#729](https://github.com/daveyboyc/villacana-venture/pull/729). The mapped second segment admits 42 of 113 samples in Jorge. The third admits none. The first refusal at (−17.955, 129.850) is a grid sample. The [computed walking limit](reviews/guillermo-645/placement/README.md) falls between samples. The gate is separate and remains restricted. Keep both gaps open in the audit. Use the existing lane and foot requests for overlapping views and scale. No grade, placement or access change.
+
+## Ramp foot at the south pool arch · #674
+
+[Views and measurements](reviews/ramp-674/README.md) · [PR #725](https://github.com/daveyboyc/villacana-venture/pull/725). The ramp meets the asphalt level, with the photographed grooved strip. The passage floor inside the arch is not surveyed. Parking beside the ramp stays with #678 and #684.
 
 ## Silvia across Patricia · #644
 
