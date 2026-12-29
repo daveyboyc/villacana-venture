@@ -2,24 +2,53 @@
 
 [Draft #791](https://github.com/daveyboyc/villacana-venture/pull/791) · [Unfinished phone preview on Calle Loira](https://daveyboyc.github.io/villacana-venture/pr-791/afterlight?cam=H1&pose=-200,-23.4,66,-8&q=performance) · [Report](REPORT.md) · [Reproduce](../../WALKABLE_BOUNDARY.md)
 
+[Unfinished preview from Guillermo](https://daveyboyc.github.io/villacana-venture/pr-791/afterlight?cam=J2D&q=performance&autostart=1) · [Unfinished preview towards Enrique’s](https://daveyboyc.github.io/villacana-venture/pr-791/afterlight?cam=J2C&q=performance&autostart=1)
+
 ## From the entrance
 
-The outline covers 99,360 m² including buildings, water and private land. The grid uses a 25 cm spacing. Both runs start at H1, count each map cell once and follow the four builds' own walking rules. The first run used the normal WebGL boot on a clean checkout. The second used the same world builders with drawing disabled.
+The outline covers 99,360 m² including buildings, water and private land. The grid uses a 25 cm spacing. All runs start at H1, count each map cell once and follow the four builds' own walking rules. The first run used the normal WebGL boot on a clean checkout. Later runs used the same world builders with drawing disabled.
 
-| Measurement | Fresh main `6c6ba822` | Ground `a593f4f0` |
-|---|---:|---:|
-| Inside, connected to entry | 7,285 m² | 73,013 m² |
-| Outside, connected to entry | 14 m² | 0 m² |
-| Joins open | 5 of 5 | 5 of 5 |
-| Mapped routes with gaps | 11 of 25 | 1 of 25 |
+| Measurement | Fresh main `6c6ba822` | First fallback `a593f4f0` | Approaches `8b5d6d98` |
+|---|---:|---:|---:|
+| Inside, connected to entry | 7,285 m² | 73,013 m² | 75,474 m² |
+| Outside, connected to entry | 14 m² | 0 m² | 0 m² |
+| Joins open | 5 of 5 | 5 of 5 | 5 of 5 |
+| Mapped routes with gaps | 11 of 25 | 1 of 25 | 0 of 25 |
 
 The five joins are the Eva gate, Picasso, Teodoro, lawn and promenade. The report checks within 60 cm of join points and 1.5 m of mapped routes. It floods in four directions without testing the player's step height or proving that a transfer works in both directions. Keep these results separate from keyboard walks.
 
-[Whole-resort walk on a593f4f0](https://github.com/daveyboyc/villacana-venture/actions/runs/52592141474/job/162736293552) passed all ten directed join crossings and both approaches to the closed Dalí gate. No camera started across a join. Only P2E, behind the private Guillermo gate, was isolated in the keyboard suite's separate named-view check. The Elena and Eva-to-beach suites, scene, source, validation and preview build also passed on that runtime.
+The follow-up connects another 2,461 m². Both Main Pool destinations are reached. The Guillermo gate remains closed with both sides reachable independently. [Whole-resort walk on 8b5d6d98](https://github.com/daveyboyc/villacana-venture/actions/runs/52601518053/job/162768346338) passed all ten directed join crossings and both approaches to the closed Dalí gate. The other two regional walk suites passed too.
 
-Lower Guillermo still has an 8 m gap near the turn ([#645](https://github.com/daveyboyc/villacana-venture/issues/645)). The Main Pool terrace and lawn have standing ground cut off from H1. Preserve the private doorway and both closed coastal gates. A pin near reachable ground grants no permission to enter a garden.
+## Why the two approaches stopped
 
-A separate diagnostic seeded a four-neighbour flood on Loira at (−200, −23.4) using just the Base-derived dry ground predicate, closed gates and the outline. It reached about 77,489 m², including (−15.13, 117.13) on the isolated component. This omits authored collision and step-height tests. It cannot establish legal access. In particular the [Jorge regression](../../../scripts/pilot_J2.cjs) explicitly treats local (136.16, 5) and (136.16, −25) as private. Do not remove these stops to increase the total.
+The original dry-ground diagnostic from Loira found standing ground behind the cut-offs. That test omitted authored collision and step heights. The [Jorge regression](../../../scripts/pilot_J2.cjs) groups the ends of the isolated paving with private checks. The first handoff mistook that grouping for evidence of two real gates. The original isolated build and its tests still stop at their edges. The combined walkthrough now tests Base support there.
+
+### Lower Guillermo · #645
+
+[IMG_2822](../../../public/photos-ref/IMG_2822.jpg) shows octagons continuing to square tiles, the drain and a turn between white walls. [IMG_2488](../../../public/photos-ref/IMG_2488.jpg) looks back across the same slot. [IMG_2600](../../../public/photos-ref/IMG_2600.jpg) shows a tiled bend **inside** the mesh. [IMG_2602](../../../public/photos-ref/IMG_2602.jpg) shows the separate closed metal gate, keypad and keep-shut notice. There is no opening through the mesh.
+
+At (−17.955, 129.850), Base returned clear ground at −0.426 m. The Jorge build ended at local d = 4.75 m while its exclusion of Base ran to 5.00 m. The resulting 25 cm strip disconnected a much longer mapped stretch. The same inset existed inland. Only the centre of the existing paving can now fall back to Base at the ends. The side margins and the projecting planter stay blocked. The route follows the mapped bend to (−12.2, 137.4), then the inner path and lawn, without crossing the gate.
+
+### Main Pool terrace and lawn
+
+[IMG_2775](../../../public/photos-ref/IMG_2775.jpg) and [IMG_2776](../../../public/photos-ref/IMG_2776.jpg) show the open approach beside the planter, the shop steps and the intermediate landing. [IMG_2777](../../../public/photos-ref/IMG_2777.jpg) looks down the separate flight between white side walls to the deck. [IMG_2764](../../../public/photos-ref/IMG_2764.jpg) shows the deck, stair foot and pink path from the lawn.
+
+The restaurant model generates fall rails on exposed terrace edges. One ran along the street-side entrance and another passed directly through the top of Base’s existing `main-pool-ramp` at (−34.996, 97.510). Afterlight trims the two crossing spans to the existing flight width. The rest of the rails, side walls, buildings and pool exclusions remain. At the foot, the lane overlaps the lower steps in plan. Sampling the lane across the planter lifted a lower tread from −2.349 m to −1.481 m. The Jorge blend now rejects neighbours beyond the allowed step height. The height data, stair geometry and legacy Base movement are unchanged.
+
+The lane width, turn, landing and stair geometry remain estimates. The [placement review](../guillermo-645/placement/README.md) and requests for the lower bend, gate operation and shop frontage remain open. This change uses existing Base surfaces. It does not retrace walls, place new steps, establish public access to rooms or clear any visual or placement review.
+
+### Player checks on `8b5d6d98`
+
+The [approach test](../../../scripts/check_pool_approaches.cjs) uses the real player at 25 ms per update in Chromium. It follows Base data through the existing worlds with drawing disabled and checks the receiving floor at each transfer. Run `node scripts/check_afterlight_walks.cjs main-pool` or use the [dev server instructions](../../WALKABLE_BOUNDARY.md).
+
+| Trip | Out and back | Largest vertical step on either leg |
+|---|---|---:|
+| J2D through the bend and inner path to the deck | Pass | 4.9 cm |
+| Street landing to terrace | Pass | 1.6 cm |
+| Pink path to lawn | Pass | 0.4 cm |
+| Guillermo to the landing and down Enrique’s stairs to the deck | Pass | 17.0 cm |
+
+The player stops against the leaf from both sides and retreats. The test checks the adjoining fence, planter, west paving edge, remaining rails, stair cheeks and both basins. At the west stair foot the upper Jorge floor is more than two metres above the projected lower wall. The test rejects a lateral step between the levels. The terrace walk ends at (−34.85, 92), within the report’s 2 m destination radius. The pin at (−34, 92) itself stays blocked by the rail. The stair flight narrows beside the estimated planter near its foot. The test follows its clear side. Neither these tests nor the flood establish the true width or visual finish.
 
 ## Movement and controls
 
@@ -29,4 +58,4 @@ The player test walked the Loira road and beach in both directions and rejected 
 
 ## Placement hold
 
-The only new placement scope is `walkable_boundary.json:walkable-boundary`. The two marked Apple Maps views, overlays, control errors and seven provisional segments remain as recorded in #783. No ring point moved. The boundary is subject to placement checks again and the task is in progress. The 59 placement tests passed. An existing graph cannot approve this new use. CI requires regenerated evidence. Villacana must coordinate the index slot after #742, #789 and #774 and arrange independent placement and exact-head review.
+The boundary task covers `walkable_boundary.json:walkable-boundary`. The follow-up changes fallback collision beside `jorge_lane.json:jorge-lane-guillermo-paving`, `jorge_lane.json:jorge-lane-guillermo-planter`, `main-pool-ramp` and the generated terrace rails for `6364501UF1366S_part4`. No source footprint, surveyed height, gate or confidence grade changed. The two marked Apple Maps views, overlays, control errors and seven provisional segments remain as recorded in #783. No ring point moved. The boundary is subject to placement checks again and the task is in progress. The 59 placement tests passed. An existing graph cannot approve this new use. CI requires regenerated evidence. Villacana must coordinate the index slot after #742, #789 and #774 and arrange independent placement and exact-head review.

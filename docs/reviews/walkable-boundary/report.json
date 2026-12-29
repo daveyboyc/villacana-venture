@@ -1,9 +1,9 @@
 {
  "issue": 783,
  "boundaryVersion": 1,
- "probedAt": "a593f4f0834473d64dc821bbf189f1e05fd1c50a",
+ "probedAt": "8b5d6d98fa6ae92407a33869e4dafabecf07e019",
  "boundaryArea": 99360,
- "openArea": 73013,
+ "openArea": 75474,
  "openOutside": 0,
  "routes": [
   {
@@ -147,21 +147,8 @@
    "name": "Calle Guillermo",
    "where": "inside",
    "insideShare": 1.0,
-   "openShare": 0.91,
-   "gaps": [
-    {
-     "from": [
-      -17.1,
-      131.2
-     ],
-     "to": [
-      -12.2,
-      137.4
-     ],
-     "metres": 8.0
-    }
-   ],
-   "ticket": 645
+   "openShare": 1.0,
+   "gaps": []
   },
   {
    "id": "path-route:eva-west-footpath",
@@ -272,7 +259,7 @@
    "where": "inside",
    "state": "closed",
    "sides": [
-    "cut off",
+    "reached",
     "reached"
    ],
    "ticket": 645
@@ -346,7 +333,7 @@
     83.0
    ],
    "where": "inside",
-   "state": "cut off"
+   "state": "reached"
   },
   {
    "id": "walk:pool-surround:main",
@@ -355,7 +342,7 @@
     89.9
    ],
    "where": "inside",
-   "state": "cut off"
+   "state": "reached"
   },
   {
    "id": "walk:pool-surround:north",
@@ -400,7 +387,7 @@
     78.3
    ],
    "where": "inside",
-   "state": "cut off"
+   "state": "reached"
   },
   {
    "id": "walk:place:90 Miles",
@@ -598,7 +585,7 @@
     92
    ],
    "where": "inside",
-   "state": "cut off"
+   "state": "reached"
   },
   {
    "id": "place:main-pool-lawn",
@@ -608,29 +595,10 @@
     112
    ],
    "where": "inside",
-   "state": "cut off"
+   "state": "reached"
   }
  ],
  "islands": [
-  {
-   "builds": [
-    "elena",
-    "coast",
-    "jorge",
-    "eva"
-   ],
-   "area": 2306.56,
-   "at": [
-    -15.13,
-    117.13
-   ],
-   "bounds": [
-    -65.38,
-    70.13,
-    23.13,
-    188.13
-   ]
-  },
   {
    "builds": [
     "elena",
@@ -646,22 +614,6 @@
     20.38,
     -67.38,
     61.88
-   ]
-  },
-  {
-   "builds": [
-    "elena"
-   ],
-   "area": 164.5,
-   "at": [
-    -30.63,
-    79.38
-   ],
-   "bounds": [
-    -43.13,
-    58.38,
-    -8.88,
-    97.38
    ]
   },
   {

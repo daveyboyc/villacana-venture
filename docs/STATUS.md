@@ -31,6 +31,8 @@ The three existing treads now supply player support. The lower drop remains infe
 
 ## Lower Guillermo · #645
 
+[Draft #791 follow-up](reviews/walkable-boundary/ground.md#why-the-two-approaches-stopped) · The combined walkthrough now follows Base past the isolated paving ends and inside the mesh to the lawn. The terrace and the flight to the deck also work in both directions. Keep the keypad gate closed and the placement requests open. The following survey describes the earlier isolated builds.
+
 [Survey and controls](reviews/guillermo-645/README.md) · [Field guide](https://daveyboyc.github.io/villacana-venture/guillermo-645.html) · [#729](https://github.com/daveyboyc/villacana-venture/pull/729). The mapped second segment admits 42 of 113 samples in Jorge. The third admits none. The first refusal at (−17.955, 129.850) is a grid sample. The [computed walking limit](reviews/guillermo-645/placement/README.md) falls between samples. The gate is separate and remains restricted. Keep both gaps open in the audit. Use the existing lane and foot requests for overlapping views and scale. No grade, placement or access change.
 
 ## Ramp foot at the south pool arch · #674

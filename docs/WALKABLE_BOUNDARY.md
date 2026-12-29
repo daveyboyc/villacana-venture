@@ -14,6 +14,7 @@ Start `npm run dev -- --port 4792 --strictPort` and run the following from anoth
 
 ```sh
 node scripts/check_boundary_ground.cjs
+node scripts/check_pool_approaches.cjs
 node scripts/probe_walkable_boundary.cjs --geometry
 python3 scripts/check_walkable_boundary.py --write
 python3 scripts/check_walkable_boundary.py
