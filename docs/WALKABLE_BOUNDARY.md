@@ -2,6 +2,12 @@
 
 The area David wants a visitor to be able to walk in, traced from his pen lines on two Apple Maps 3D screenshots ([#783](https://github.com/daveyboyc/villacana-venture/issues/783)). It is a target and a reporting tool. It does not stop or allow walking, and it approves no placement or access.
 
+## Placement checks
+
+`data/walkable_boundary.json` supplies the optional Afterlight overlay, the coverage map and the report. The walk probe reads the existing collision map. At the north entrance the visitor can cross the displayed line and continue to the physical limit.
+
+Any PR that uses this outline to build barriers or control walking or collision must first remove `walkable_boundary.json` from `WORKFLOW_DATA` in `scripts/placement_verification.py`. Restore placement checks in that PR, regenerate the evidence indexes, declare the affected features and obtain independent placement review.
+
 ## See it
 
 Add `boundary=1` to an Afterlight link, or tick **Walkable boundary** on the coverage map (`/coverage?boundary=1`). Teal is sure. Orange needs David's confirmation. While a lookout is open the visitor stands still; press **Walk** to go back to walking.
