@@ -65,9 +65,12 @@ Each picture: photo, round two, round three.
 2. **East gate:** the pool-side hedge turns along the stone for another 1.1 m and the bin stands at its new end. Placed by eye
    from IMG_2678, so good to about 0.5 m.
 3. **East gate, bare soil:** a clipped hedge now stands tight to the kerb on each side of the tiles (IMG_2678).
-4. **South gate, IMG_2192:** a low stone kerb with a hedge directly behind it, running back beside the tiles, replaces the grass.
-   The hedge covers most of the lane's old planter; how far back it runs is inferred.
-5. The bin's lid is a lattice (IMG_2505).
+4. **South gate, IMG_2192 and IMG_2334:** a plain low kerb with a hedge directly behind it replaces the grass. The stone now
+   runs beside them to the house line, where the tiles start, with the drain grille set in it. Earlier rounds said "beside the
+   tiles"; IMG_2334 shows tiles only beyond the gate. The gate line is estimated, 1 to 2 m.
+5. The bin's lid is a dark lattice (IMG_2505): [picture](round3-bin.jpg).
+
+**First look rejected at `cb2df4b7`:** a white lid, and tiles where the photos show stone. Both fixed above.
 
 **Lesson:** when something solid can be walked through, look for an override first. `onJoin` wins over every obstacle.
 

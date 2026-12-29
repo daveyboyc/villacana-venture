@@ -57,12 +57,13 @@ const THRESHOLD = 0.3; // the tiles meet the stone in one straight line, with a 
 const poly = (ring: P2[]): Polygon => [[...ring, ring[0]]];
 /** The inside corner at the south gate, rounded in the photo. */
 const southCorner: P2[] = [[-126.9, 101.6], [-125.0, 100.9], [-125.8, 102.3], [-126.02, 103.8], [-127, 103.4]];
+const southGate = data.sides.find((s) => "gateStone" in s)!;
 /** All the stone round the pool as one surface, so branches flare into each other (IMG_2192). */
 const circuit = clipping.union(clipping.difference(
   smoothUnion([...northPathRings, ...southPaths.map((p) => outlineRing(p.line, p.half)), quad(-0.75, THRESHOLD, 0.86), southCorner], 1.1, 0.2)
     .map((rings) => rings.map((r) => [...r, r[0]])) as MultiPolygon,
   poly(quad(THRESHOLD, 3, 1.8)), poly(middleDeck)),
-  poly([[-1, 3.22], [-0.3, 3.22], [-0.3, 3.5], [-1, 3.7]].map(place(data.sides.find((s) => "kerbs" in s)!)))); // square to the tiles and kerb at the south gate
+  poly(southGate.gateStone!.map(place(southGate))));
 /** The lawn between that stone and the pool deck. Its west edge is read off the December 2020 upstairs view. */
 const poolLawn = clipping.difference(poly([
   [-134.3, 95.15], [-134.05, 97.6], [-133.96, 98.33], [-133.8, 99.06], [-133.24, 99.63], [-132.6, 100.9], [-129.4, 102.1], [-127.6, 102.3],
@@ -80,7 +81,7 @@ export function buildPatios(M: Mats) {
   const group = new Group();
   group.name = "MP1-patios";
   const tiles = new MeshBuilder(), stone = new MeshBuilder(), turf = new MeshBuilder(), soil = new MeshBuilder(), white = new MeshBuilder();
-  const cloth = new MeshBuilder(), frame = new MeshBuilder(), wood = new MeshBuilder(), pebble = new MeshBuilder(), dark = new MeshBuilder();
+  const cloth = new MeshBuilder(), frame = new MeshBuilder(), wood = new MeshBuilder(), pebble = new MeshBuilder(), dark = new MeshBuilder(), kerb = new MeshBuilder();
 
   // North of the pool: lawn, then the tiled patios and the stone path just over it.
   for (const [ring, ...holes] of northLawn) turf.horizontal(ring, 0.012, true, undefined, holes);
@@ -123,7 +124,7 @@ export function buildPatios(M: Mats) {
     if ("path" in side) turf.horizontal(outlineRing(smoothLine(side.path as P2[]).slice(3, -4), 1.6), y - 0.012);
     if ("kerbs" in side) for (const k of side.kerbs!) {
       const [[ax, az], [bx, bz]] = k.line.map(at), l = Math.hypot(bx - ax, bz - az);
-      stone.obox((ax + bx) / 2, (az + bz) / 2, (bx - ax) / l, (bz - az) / l, l, k.width, 0, k.height);
+      kerb.obox((ax + bx) / 2, (az + bz) / 2, (bx - ax) / l, (bz - az) / l, l, k.width, 0, k.height);
     }
     for (const wall of side.walls as { points: number[][]; height: number; thickness: number }[]) {
       const points = wall.points.map(at), half = wall.thickness / 2;
@@ -202,13 +203,23 @@ export function buildPatios(M: Mats) {
         box(dark, Math.cos(t) * 0.24, Math.sin(t) * 0.24, 0.025, 0.07, 0.1, 0.84, t);
       }
       rod(dark, p(0, 0, 0.06), p(0, 0, 0.8), 0.215);
-      rod(dark, p(0, 0, 0.84), p(0, 0, 0.87), 0.27);
-      // the lid is a lattice (IMG_2505)
+      cloth.seed = 4;
+      // the lid is a dark iron lattice in a round rim (IMG_2505)
+      rod(dark, p(0, 0, 0.8), p(0, 0, 0.83), 0.24);
       for (const i of [-0.18, -0.09, 0, 0.09, 0.18]) {
-        const w = 2 * Math.sqrt(0.26 ** 2 - i * i);
-        box(frame, i, 0, 0.022, w, 0.87, 0.885);
-        box(frame, 0, i, w, 0.022, 0.87, 0.885);
+        const w = 2 * Math.sqrt(0.24 ** 2 - i * i);
+        box(cloth, i, 0, 0.03, w, 0.85, 0.87);
+        box(cloth, 0, i, w, 0.03, 0.85, 0.87);
       }
+      for (let i = 0; i < 24; i++) {
+        const t = (i / 24) * Math.PI * 2;
+        box(cloth, Math.cos(t) * 0.255, Math.sin(t) * 0.255, 0.035, 0.07, 0.83, 0.875, t);
+      }
+    } else if (piece.kind === "drain") {
+      cloth.seed = 5;
+      box(cloth, 0, 0, 0.65, 0.65, 0.022, 0.03);
+      cloth.seed = 4;
+      for (let i = 0; i < 16; i++) box(cloth, 0, -0.29 + i * 0.0387, 0.62, 0.016, 0.03, 0.038);
     } else if (piece.kind === "parasol") {
       cloth.seed = piece.color === "orange" ? 3 : piece.color === "dark" ? 0 : piece.color === "cream" ? 0.7 : 1;
       const n = 8, top = 2.62;
@@ -253,7 +264,18 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 wn){
   vec3 pale=mix(vec3(.60,.52,.38),vec3(.80,.79,.75),smoothstep(.7,1.,vPSeed));
   s.albedo=mix(vec3(.075,.08,.09),mix(vec3(.24,.24,.24),pale,smoothstep(.3,.7,vPSeed)),smoothstep(0.,.3,vPSeed))*(.92+.1*weave);
   if(vPSeed>1.5) s.albedo=(vPSeed>2.5 ? vec3(.62,.19,.05) : vec3(.05,.13,.08))*(.92+.1*weave);
+  if(vPSeed>3.5) s.albedo=vPSeed>4.5 ? vec3(.004) : vec3(.022,.034,.03); // painted iron, and the dark below it
   s.trans=.25*smoothstep(.3,.7,vPSeed)*(1.-step(1.5,vPSeed)*step(vPSeed,2.5)); s.rough=.9;
+  return s;
+}`,
+  });
+  const concrete = pilotMaterial({
+    key: "patio-kerb",
+    surface: `
+PS pilotSurface(vec3 wp,vec2 uv,vec3 wn){
+  PS s=newPS();
+  s.albedo=vec3(.47,.44,.37)*(.86+.2*vnoise(wp*9.)+.1*vnoise(wp*70.));
+  s.rough=.92;
   return s;
 }`,
   });
@@ -274,6 +296,7 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 wn){
   add("frames", frame, M.lounger);
   add("wood", wood, M.timber);
   add("bin", dark, M.timberBench);
+  add("kerbs", kerb, concrete);
   add("pebble", pebble, M.junctionStone, false);
   return group;
 }

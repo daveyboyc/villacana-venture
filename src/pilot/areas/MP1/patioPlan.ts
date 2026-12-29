@@ -73,7 +73,7 @@ export default {
    "confidence": "photographed",
    "front": [[-124.08, 106.29], [-105.42, 95.2]],
    "evidence": ["reference/photos/02-pool-from-upper-floor-2020-12.png", "IMG_2193.jpg", "IMG_2194.jpg"],
-   "trust": "Read off the December 2020 view from an upper window across the pool, through its solved camera (pool edge and house corners fit to a few tenths of a metre): a pale slab with a striped mat, a terracotta patio with a covered barbecue, a grey stone patio with a covered table, then terracotta again, with shrubs and a small pollarded tree between them, a big clipped shrub by the lane gate, two low garden lights, a strip of lawn and the stone path. The path line from the south gate to its bend is measured on that view and on the aerial moved onto the pool deck, which agree to about 0.35 m; from the bend to the east gate it follows the aerial alone, between the two hedges. The stone from the south-west ramp to the south gate follows the lawn edge in the upstairs view; its middle is hidden there by the strelitzia. The strip from the pool deck by the shower to the bend is in IMG_2193, IMG_2194 and IMG_2711, placed on the aerial. Inferred: the last patio east of 16.5 m, which is out of the picture. The barbecue and covers are as in 2020. The kerb and the hedge behind it beside the south gate's tiles are in IMG_2192; how far back they run is inferred.",
+   "trust": "Read off the December 2020 view from an upper window across the pool, through its solved camera (pool edge and house corners fit to a few tenths of a metre): a pale slab with a striped mat, a terracotta patio with a covered barbecue, a grey stone patio with a covered table, then terracotta again, with shrubs and a small pollarded tree between them, a big clipped shrub by the lane gate, two low garden lights, a strip of lawn and the stone path. The path line from the south gate to its bend is measured on that view and on the aerial moved onto the pool deck, which agree to about 0.35 m; from the bend to the east gate it follows the aerial alone, between the two hedges. The stone from the south-west ramp to the south gate follows the lawn edge in the upstairs view; its middle is hidden there by the strelitzia. The strip from the pool deck by the shower to the bend is in IMG_2193, IMG_2194 and IMG_2711, placed on the aerial. Inferred: the last patio east of 16.5 m, which is out of the picture. The barbecue and covers are as in 2020. The stone, kerb, hedge and drain grille on the pool side of the south gate are in IMG_2192 and IMG_2334, where the tiles start only at the gate. Estimated (1 to 2 m): the gate line, drawn here at the house fronts.",
    "level": 0.02,
    "mirror": true,
    "patios": [
@@ -92,7 +92,8 @@ export default {
    ],
    "walls": [],
    "hedges": [{"from": [0.35, 3.3], "to": [2.0, 3.55], "height": 1.2, "depth": 1.4}],
-   "gateHedges": [{"from": [0.02, 3.1], "to": [0.02, 0.4], "height": 1.15, "depth": 0.6}],
+   "gateHedges": [{"from": [0.02, 3.3], "to": [0.02, 0.4], "height": 1.15, "depth": 0.6}],
+   "gateStone": [[-0.3, 3.8], [-0.3, 0.1], [-2.45, 0.1], [-2.45, 2.85], [-2.8, 3], [-2.8, 3.25], [-1.7, 3.3], [-1.2, 3.8]],
    "kerbs": [{"line": [[-0.34, 3.3], [-0.34, 0.1]], "width": 0.12, "height": 0.07}],
    "shrubs": [
     {"at": [4.3, 0.75], "radius": 0.52, "height": 1.75},
@@ -106,7 +107,8 @@ export default {
     {"kind": "covered", "at": [6.75, 1.4], "size": [1.15, 0.8, 0.95], "color": "green"},
     {"kind": "covered", "at": [10.35, 1.35], "size": [1.25, 0.95, 0.76], "color": "grey"},
     {"kind": "light", "at": [3.0, 3.35]},
-    {"kind": "light", "at": [9.9, 3.8]}
+    {"kind": "light", "at": [9.9, 3.8]},
+    {"kind": "drain", "at": [-0.9, 1.6]}
    ]
   }
  ]

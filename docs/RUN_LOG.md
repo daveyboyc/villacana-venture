@@ -51,7 +51,8 @@ From run 1 (25 December 2026):
 - **Asked for:** Dave approved a third round after two rejections, to fix the four listed faults.
 - **Evidence:** IMG_2192, IMG_2505 and IMG_2678, with overhead drawings of both gate corners from the running scene.
 - **Built:** solid bin, meter box and hedge ends; hedges tight to the kerb at the east gate; kerb and hedge at the south gate; #713.
-- **Verifier:** see #713 for the round three verdict.
+- **Verifier:** first look rejected for a white bin lid and for tiles where IMG_2192 and IMG_2334 show stone at the south gate; both fixed. See #713 for the final verdict.
+- **Possible lesson:** find a photo taken the other way before trusting an earlier note about where paving changes.
 - **Went wrong before:** the bin could be walked through because the pool to Eva link in `joins.ts` overrides every obstacle.
 - **Left open:** photo of the bin and hedge end from inside the east gate; the bank by the ramp (#618); the pool is not drawn from the Eva side (#572, #616).
 
