@@ -89,10 +89,11 @@ const assert = require("node:assert/strict");
       const paving = ["dali-ramp", "dali-ramp-strip", "dali-coastal-parking-end"];
       for (const q of [-0.4, -0.2, 0, 0.2, 0.4]) {
         let last;
-        for (let s = -9.5; s >= -11; s -= 0.01) {
+        // Half-millimetre steps at the joint itself: a 7 mm slot in the floor once hid between centimetre samples.
+        for (let s = -9.5; s >= -11; s -= s < -10.15 && s > -10.3 ? 0.0005 : 0.01) {
           const [x, z] = passageAt(s, q), h = w.groundY(x, z), seen = hit(x, z);
           if (last !== undefined) footStep = Math.max(footStep, Math.abs(h - last));
-          if (!paving.includes(seen?.object.name) || Math.abs(seen.point.y - h) > 0.02) failures.push(["foot", s, q, seen?.object.name, h]);
+          if (!w.walkable(x, z) || !paving.includes(seen?.object.name) || Math.abs(seen.point.y - h) > 0.02) failures.push(["foot", s, q, seen?.object.name, h]);
           last = h;
         }
       }

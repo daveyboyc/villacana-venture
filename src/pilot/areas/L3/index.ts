@@ -45,6 +45,8 @@ const palm: Vec2 = [-109.4, 173.3];
 const HINTERLAND: Vec2[] = [[-132, 128], [-84, 128], [-84, 148], [-70, 148], [-70, 166], [-84, 166], [-84, 181], [-104, 181], [-104, 201], [-132, 201]];
 const HINTERLAND_LANES = ["jorge", "silvia-south"];
 type Height = (x: number, z: number) => number;
+/** The ramp and its floor lap 4 cm onto the asphalt, whose traced edge meets the foot a few millimetres out of square. */
+const FOOT = approach.foot + 0.04;
 
 export function southGarden(map: Skeleton, inland: Height) {
   const pool = map.pools.find((p) => p.id === "south")!;
@@ -107,7 +109,7 @@ export function southGarden(map: Skeleton, inland: Height) {
     paths.some((p) => distToPolyline(x, z, p) < plan.pathWidth / 2);
   function floor(x: number, z: number) {
     const [s, q] = local(x, z);
-    if (s >= -approach.foot - 0.001 && s <= apronEnd && Math.abs(q) <= 1.25)
+    if (s >= -FOOT && s <= apronEnd && Math.abs(q) <= 1.25)
       return s < L ? arcade(s) : apron(s, q);
     if (south.apron(x, z)) return deckY;
     return inland(x, z) + (atPath(x, z) ? 0.028 : 0);
@@ -116,7 +118,7 @@ export function southGarden(map: Skeleton, inland: Height) {
   function walk(x: number, z: number) {
     if (!near(x, z)) return false;
     const [s, q] = local(x, z);
-    if (s >= -approach.foot - 0.001 && s <= apronEnd && Math.abs(q) < 1.5)
+    if (s >= -FOOT && s <= apronEnd && Math.abs(q) < 1.5)
       return (
         Math.abs(q) <
         (s < 0 ? approachInner(-s, "right") - 0.2 : s < L ? 0.51 : 0.88)
@@ -266,13 +268,12 @@ export function southGarden(map: Skeleton, inland: Height) {
       surfaceGeometry([[[...side(1), ...side(-1).reverse()]]], ground, 0, 2),
       flag,
     );
-    // The concrete strip with three grooves between the flagstones and the asphalt, lapped 4 cm onto the road so no
-    // backing shows along the joint.
+    // The concrete strip with three grooves between the flagstones and the asphalt.
     const across = (from: number, to: number, share: number) => {
       const q = (t: number) => approachInner(t, "right") * share;
       return [[passageAt(-from, q(from)), passageAt(-to, q(to)), passageAt(-to, -q(to)), passageAt(-from, -q(from))]];
     };
-    add("dali-ramp-strip", surfaceGeometry([across(approach.slope, approach.foot + 0.04, 1)], ground, 0.006, 0.4),
+    add("dali-ramp-strip", surfaceGeometry([across(approach.slope, FOOT, 1)], ground, 0.006, 0.4),
       new T.MeshStandardMaterial({ color: 0xcbc4b5, roughness: 0.95 }));
     const grooves = [0.28, 0.5, 0.72].map((f) => approach.slope + (approach.foot - approach.slope) * f);
     add("dali-ramp-grooves", surfaceGeometry(grooves.map((t) => across(t - 0.014, t + 0.014, 0.68)), ground, 0.01, 0.4),
@@ -362,7 +363,7 @@ export function southGarden(map: Skeleton, inland: Height) {
         new T.BoxGeometry(width, height, depth),
         material,
       );
-      box.position.set(x, arcade(s) + h, z);
+      box.position.set(x, (s < 0 ? block : arcade(s)) + h, z);
       box.rotation.y = Math.atan2(-approach.outward[0], -approach.outward[1]);
       box.castShadow = true;
     }
@@ -376,7 +377,7 @@ export function southGarden(map: Skeleton, inland: Height) {
       fitting(-0.3, q, 4.23, 0.95, 1.36, 0.09, dark);
     fitting(-0.3, 0, 3.4, 3.34, 0.1, 0.35, plaster);
     for (const s of [2.2, 16.3]) fitting(s, 1.02, 1, 0.09, 2, 0.94, dark);
-    borders(stage, walls, inland, arcade);
+    borders(stage, walls, inland, arcade, (x, z) => backing(x, z, inland(x, z)));
     group.add(...stage.children.slice());
   }
   function basin(group: T.Group) {
