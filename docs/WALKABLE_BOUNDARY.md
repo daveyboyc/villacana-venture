@@ -19,7 +19,7 @@ An unfinished line stays in that browser. With no signal, a saved line also stay
 |---|---|
 | Save | One Play Note goes through the existing public relay to `play-notes`, with the outline in `note.json` under `boundary`. No pairing, and nothing reaches main. |
 | Issue | The photo note intake files "Photo note · walkable-boundary · ID". |
-| Import | On a branch from main, run `node scripts/walkable_boundary.mjs import ID`. It checks the upload and writes [the data file](../data/walkable_boundary.json). Open a PR for Villacana. |
+| Import | On a branch from main, run `node scripts/walkable_boundary.mjs import ID`. It checks the upload and writes [the data file](../data/walkable_boundary.json). Open a PR for Villacana. The new outline changes the shared index digests, so ask for the [index slot](resort-coverage/WORKFLOW.md#shared-index-queue) before regenerating them. |
 | Confirm | The inbox is public and the name on a note is not proof. Check the marked picture with David before merging. |
 
 `npm run report:boundary` lists every known route, join, gate, stair and destination as inside, outside, across or unplaced. Across gives the coordinates where the line cuts it. Anything within 1 m of the line is flagged for a person to confirm. Add `-- --json` for other tools, or import `report()` from [the script](../scripts/walkable_boundary.mjs). IDs match the walk audit, so #749 can join on them. Stairs come from `data/levels_survey.json` as `level:` rows with approximate positions.
