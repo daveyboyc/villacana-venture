@@ -1,3 +1,5 @@
+import { baseLayer } from "../../coverage/baseLoader";
+import { evaTrees } from "../../coverage/poolFamilies";
 import { addEvaPosts } from "../../scene/streetLanterns";
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
@@ -414,6 +416,7 @@ export async function buildEva(
   scene.add(group);
   return {
     group,
+    base: baseLayer(group, [evaTrees(group)]),
     groundY: (x, z) => grade(...local(x, z)),
     walkable,
     reserved: (x, z) => {

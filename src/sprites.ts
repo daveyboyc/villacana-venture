@@ -135,7 +135,7 @@ const FAR_MODELS: Partial<Record<SpriteKind, string>> = {
   norfolk_pine: "trees/norfolk-pine-far", eucalyptus: "trees/eucalyptus-far",
 };
 const models = new Map<string, Promise<THREE.Object3D | null>>();
-function plantModel(kind: SpriteKind, far = false): Promise<THREE.Object3D | null> {
+export function plantModel(kind: SpriteKind, far = false): Promise<THREE.Object3D | null> {
   const name = (far && FAR_MODELS[kind]) || MODELS[kind]!;
   let model = models.get(name);
   if (!model) {
