@@ -1,53 +1,18 @@
 {
  "issue": 783,
  "boundaryVersion": 1,
- "probedAt": "2fe983e8f4fb1c75a6bdd89b27ad4582293e0152",
+ "probedAt": "a593f4f0834473d64dc821bbf189f1e05fd1c50a",
  "boundaryArea": 99360,
- "openArea": 7285,
- "openOutside": 14,
+ "openArea": 73013,
+ "openOutside": 0,
  "routes": [
   {
    "id": "path-route:dali",
    "name": "Calle Pintor Dalí",
    "where": "inside",
    "insideShare": 1.0,
-   "openShare": 0.3,
-   "gaps": [
-    {
-     "from": [
-      -234.6,
-      -3.3
-     ],
-     "to": [
-      -196.0,
-      79.4
-     ],
-     "metres": 91.4
-    },
-    {
-     "from": [
-      -172.5,
-      126.6
-     ],
-     "to": [
-      -139.3,
-      192.2
-     ],
-     "metres": 73.5
-    },
-    {
-     "from": [
-      -137.6,
-      195.8
-     ],
-     "to": [
-      -130.3,
-      212.7
-     ],
-     "metres": 18.4
-    }
-   ],
-   "ticket": "679, #676, #678"
+   "openShare": 1.0,
+   "gaps": []
   },
   {
    "id": "path-route:cervantes",
@@ -62,21 +27,8 @@
    "name": "Calle Loira",
    "where": "inside",
    "insideShare": 1.0,
-   "openShare": 0.03,
-   "gaps": [
-    {
-     "from": [
-      -234.6,
-      -3.3
-     ],
-     "to": [
-      -111.8,
-      -71.4
-     ],
-     "metres": 141.5
-    }
-   ],
-   "ticket": 656
+   "openShare": 1.0,
+   "gaps": []
   },
   {
    "id": "path-route:bolivia",
@@ -131,105 +83,32 @@
    "name": "Calle Isabel de Oyarzábal",
    "where": "inside",
    "insideShare": 1.0,
-   "openShare": 0.06,
-   "gaps": [
-    {
-     "from": [
-      -165.0,
-      16.5
-     ],
-     "to": [
-      -137.5,
-      -8.0
-     ],
-     "metres": 39.6
-    }
-   ],
-   "ticket": 653
+   "openShare": 1.0,
+   "gaps": []
   },
   {
    "id": "path-route:alberto",
    "name": "Calle Alberto",
    "where": "inside",
    "insideShare": 1.0,
-   "openShare": 0.04,
-   "gaps": [
-    {
-     "from": [
-      -159.1,
-      -43.2
-     ],
-     "to": [
-      -114.1,
-      30.2
-     ],
-     "metres": 86.1
-    }
-   ],
-   "ticket": 652
+   "openShare": 1.0,
+   "gaps": []
   },
   {
    "id": "path-route:eva",
    "name": "Calle Eva",
    "where": "inside",
    "insideShare": 1.0,
-   "openShare": 0.97,
-   "gaps": [
-    {
-     "from": [
-      -171.8,
-      128.0
-     ],
-     "to": [
-      -170.1,
-      125.0
-     ],
-     "metres": 3.4
-    }
-   ]
+   "openShare": 1.0,
+   "gaps": []
   },
   {
    "id": "path-route:patricia",
    "name": "Calle Patricia",
    "where": "inside",
    "insideShare": 1.0,
-   "openShare": 0.05,
-   "gaps": [
-    {
-     "from": [
-      -151.6,
-      154.9
-     ],
-     "to": [
-      -112.4,
-      130.9
-     ],
-     "metres": 46.0
-    },
-    {
-     "from": [
-      -109.5,
-      129.0
-     ],
-     "to": [
-      -80.9,
-      111.5
-     ],
-     "metres": 33.5
-    },
-    {
-     "from": [
-      -77.5,
-      109.4
-     ],
-     "to": [
-      -42.9,
-      89.0
-     ],
-     "metres": 40.3
-    }
-   ],
-   "ticket": 677
+   "openShare": 1.0,
+   "gaps": []
   },
   {
    "id": "path-route:silvia-north",
@@ -244,21 +123,8 @@
    "name": "Calle Silvia",
    "where": "inside",
    "insideShare": 1.0,
-   "openShare": 0.15,
-   "gaps": [
-    {
-     "from": [
-      -114.9,
-      132.4
-     ],
-     "to": [
-      -97.5,
-      162.9
-     ],
-     "metres": 35.1
-    }
-   ],
-   "ticket": 644
+   "openShare": 1.0,
+   "gaps": []
   },
   {
    "id": "path-route:jorge",
@@ -281,19 +147,8 @@
    "name": "Calle Guillermo",
    "where": "inside",
    "insideShare": 1.0,
-   "openShare": 0.35,
+   "openShare": 0.91,
    "gaps": [
-    {
-     "from": [
-      -63.4,
-      55.2
-     ],
-     "to": [
-      -34.4,
-      102.9
-     ],
-     "metres": 55.8
-    },
     {
      "from": [
       -17.1,
@@ -313,60 +168,23 @@
    "name": "Calle Eva",
    "where": "inside",
    "insideShare": 1.0,
-   "openShare": 0.01,
-   "gaps": [
-    {
-     "from": [
-      -169.2,
-      124.3
-     ],
-     "to": [
-      -151.6,
-      154.9
-     ],
-     "metres": 35.3
-    }
-   ],
-   "ticket": 676
+   "openShare": 1.0,
+   "gaps": []
   },
   {
    "id": "path-route:dali-shared-footpath",
    "name": "Dalí house-side footpath",
    "where": "inside",
    "insideShare": 1.0,
-   "openShare": 0.12,
-   "gaps": [
-    {
-     "from": [
-      -193.1,
-      60.7
-     ],
-     "to": [
-      -186.5,
-      74.5
-     ],
-     "metres": 16.6
-    },
-    {
-     "from": [
-      -184.4,
-      78.8
-     ],
-     "to": [
-      -177.4,
-      92.9
-     ],
-     "metres": 15.8
-    }
-   ],
-   "ticket": 680
+   "openShare": 1.0,
+   "gaps": []
   },
   {
    "id": "path-route:paseo-west",
    "name": "Paseo · Senda Litoral",
    "where": "inside",
    "insideShare": 1.0,
-   "openShare": 0.88,
+   "openShare": 1.0,
    "gaps": []
   },
   {
@@ -382,20 +200,8 @@
    "name": "Paseo · Senda Litoral",
    "where": "crosses",
    "insideShare": 1.0,
-   "openShare": 0.27,
-   "gaps": [
-    {
-     "from": [
-      32.3,
-      95.9
-     ],
-     "to": [
-      150.0,
-      -33.9
-     ],
-     "metres": 177.2
-    }
-   ]
+   "openShare": 1.0,
+   "gaps": []
   },
   {
    "id": "path-route:dali-coastal-access",
@@ -475,7 +281,7 @@
    "id": "walk:garden-gate:-167.01,6",
    "name": "Garden gate pin",
    "where": "inside",
-   "state": "not walkable (pin only)"
+   "state": "reached (pin only)"
   },
   {
    "id": "walk:garden-gate:-181.01,11",
@@ -493,31 +299,31 @@
    "id": "walk:garden-gate:-160.01,17",
    "name": "Garden gate pin",
    "where": "inside",
-   "state": "not walkable (pin only)"
+   "state": "reached (pin only)"
   },
   {
    "id": "walk:garden-gate:-192.51,22.25",
    "name": "Garden gate pin",
    "where": "inside",
-   "state": "not walkable (pin only)"
+   "state": "reached (pin only)"
   },
   {
    "id": "walk:garden-gate:-158.76,24.5",
    "name": "Garden gate pin",
    "where": "inside",
-   "state": "not walkable (pin only)"
+   "state": "reached (pin only)"
   },
   {
    "id": "walk:garden-gate:-188.76,27.5",
    "name": "Garden gate pin",
    "where": "inside",
-   "state": "not walkable (pin only)"
+   "state": "reached (pin only)"
   },
   {
    "id": "walk:garden-gate:-184.51,32.5",
    "name": "Garden gate pin",
    "where": "inside",
-   "state": "not walkable (pin only)"
+   "state": "reached (pin only)"
   },
   {
    "id": "walk:garden-gate:-123.01,79",
@@ -540,7 +346,7 @@
     83.0
    ],
    "where": "inside",
-   "state": "not walkable"
+   "state": "cut off"
   },
   {
    "id": "walk:pool-surround:main",
@@ -549,7 +355,7 @@
     89.9
    ],
    "where": "inside",
-   "state": "not walkable"
+   "state": "cut off"
   },
   {
    "id": "walk:pool-surround:north",
@@ -594,7 +400,7 @@
     78.3
    ],
    "where": "inside",
-   "state": "not walkable"
+   "state": "cut off"
   },
   {
    "id": "walk:place:90 Miles",
@@ -622,8 +428,7 @@
     -36
    ],
    "where": "inside",
-   "state": "not walkable",
-   "ticket": 656
+   "state": "reached"
   },
   {
    "id": "place:north-west-corner",
@@ -633,8 +438,7 @@
     -8
    ],
    "where": "inside",
-   "state": "not walkable",
-   "ticket": 656
+   "state": "reached"
   },
   {
    "id": "place:gregorio-junction",
@@ -644,7 +448,7 @@
     -110
    ],
    "where": "inside",
-   "state": "not walkable"
+   "state": "reached"
   },
   {
    "id": "place:dali-north",
@@ -654,8 +458,7 @@
     60
    ],
    "where": "inside",
-   "state": "not walkable",
-   "ticket": 679
+   "state": "reached"
   },
   {
    "id": "place:dali-middle",
@@ -665,8 +468,7 @@
     161
    ],
    "where": "inside",
-   "state": "not walkable",
-   "ticket": 676
+   "state": "reached"
   },
   {
    "id": "place:dali-beach-end",
@@ -686,7 +488,7 @@
     230
    ],
    "where": "inside",
-   "state": "not walkable"
+   "state": "reached"
   },
   {
    "id": "place:dune-boardwalk",
@@ -696,7 +498,7 @@
     259
    ],
    "where": "inside",
-   "state": "not walkable"
+   "state": "reached"
   },
   {
    "id": "place:dune-line",
@@ -706,7 +508,7 @@
     330
    ],
    "where": "inside",
-   "state": "not walkable"
+   "state": "reached"
   },
   {
    "id": "place:beach-west",
@@ -716,7 +518,7 @@
     275
    ],
    "where": "inside",
-   "state": "not walkable"
+   "state": "reached"
   },
   {
    "id": "place:beach-middle",
@@ -726,7 +528,7 @@
     225
    ],
    "where": "inside",
-   "state": "not walkable"
+   "state": "reached"
   },
   {
    "id": "place:beach-barraka",
@@ -736,7 +538,7 @@
     125
    ],
    "where": "inside",
-   "state": "not walkable"
+   "state": "reached"
   },
   {
    "id": "place:beach-east",
@@ -746,7 +548,7 @@
     60
    ],
    "where": "inside",
-   "state": "not walkable"
+   "state": "reached"
   },
   {
    "id": "place:paseo-east",
@@ -756,7 +558,7 @@
     64.5
    ],
    "where": "inside",
-   "state": "not walkable"
+   "state": "reached"
   },
   {
    "id": "place:bridge-end",
@@ -766,7 +568,7 @@
     -32
    ],
    "where": "inside",
-   "state": "not walkable"
+   "state": "reached"
   },
   {
    "id": "place:hotel-road",
@@ -796,7 +598,7 @@
     92
    ],
    "where": "inside",
-   "state": "not walkable"
+   "state": "cut off"
   },
   {
    "id": "place:main-pool-lawn",
@@ -806,10 +608,159 @@
     112
    ],
    "where": "inside",
-   "state": "not walkable"
+   "state": "cut off"
   }
  ],
  "islands": [
+  {
+   "builds": [
+    "elena",
+    "coast",
+    "jorge",
+    "eva"
+   ],
+   "area": 2306.56,
+   "at": [
+    -15.13,
+    117.13
+   ],
+   "bounds": [
+    -65.38,
+    70.13,
+    23.13,
+    188.13
+   ]
+  },
+  {
+   "builds": [
+    "elena",
+    "eva"
+   ],
+   "area": 394.31,
+   "at": [
+    -84.13,
+    41.63
+   ],
+   "bounds": [
+    -100.13,
+    20.38,
+    -67.38,
+    61.88
+   ]
+  },
+  {
+   "builds": [
+    "elena"
+   ],
+   "area": 164.5,
+   "at": [
+    -30.63,
+    79.38
+   ],
+   "bounds": [
+    -43.13,
+    58.38,
+    -8.88,
+    97.38
+   ]
+  },
+  {
+   "builds": [
+    "elena"
+   ],
+   "area": 158.13,
+   "at": [
+    -50.13,
+    118.88
+   ],
+   "bounds": [
+    -58.63,
+    110.38,
+    -41.63,
+    127.13
+   ]
+  },
+  {
+   "builds": [
+    "elena"
+   ],
+   "area": 156.69,
+   "at": [
+    -106.13,
+    4.63
+   ],
+   "bounds": [
+    -114.63,
+    -3.88,
+    -97.88,
+    12.88
+   ]
+  },
+  {
+   "builds": [
+    "elena",
+    "jorge"
+   ],
+   "area": 145.69,
+   "at": [
+    -77.13,
+    154.13
+   ],
+   "bounds": [
+    -94.88,
+    145.13,
+    -59.13,
+    166.63
+   ]
+  },
+  {
+   "builds": [
+    "elena"
+   ],
+   "area": 116.44,
+   "at": [
+    -138.13,
+    127.38
+   ],
+   "bounds": [
+    -152.13,
+    116.63,
+    -120.38,
+    137.13
+   ]
+  },
+  {
+   "builds": [
+    "elena"
+   ],
+   "area": 95.5,
+   "at": [
+    -135.13,
+    108.88
+   ],
+   "bounds": [
+    -143.38,
+    102.63,
+    -127.63,
+    116.38
+   ]
+  },
+  {
+   "builds": [
+    "coast"
+   ],
+   "area": 94.56,
+   "at": [
+    -105.38,
+    221.88
+   ],
+   "bounds": [
+    -115.88,
+    211.88,
+    -90.38,
+    229.63
+   ]
+  },
   {
    "builds": [
     "coast"
@@ -828,18 +779,681 @@
   },
   {
    "builds": [
+    "elena"
+   ],
+   "area": 66.63,
+   "at": [
+    -155.38,
+    70.38
+   ],
+   "bounds": [
+    -161.38,
+    62.88,
+    -149.88,
+    78.38
+   ]
+  },
+  {
+   "builds": [
+    "elena"
+   ],
+   "area": 57.81,
+   "at": [
+    -146.13,
+    38.38
+   ],
+   "bounds": [
+    -151.13,
+    32.13,
+    -141.38,
+    44.63
+   ]
+  },
+  {
+   "builds": [
+    "elena",
+    "eva"
+   ],
+   "area": 57.06,
+   "at": [
+    -99.88,
+    87.38
+   ],
+   "bounds": [
+    -107.38,
+    76.88,
+    -94.63,
+    93.63
+   ]
+  },
+  {
+   "builds": [
+    "elena"
+   ],
+   "area": 54.94,
+   "at": [
+    -151.38,
+    67.63
+   ],
+   "bounds": [
+    -156.63,
+    60.38,
+    -145.88,
+    74.88
+   ]
+  },
+  {
+   "builds": [
+    "elena"
+   ],
+   "area": 53.31,
+   "at": [
+    -176.38,
+    32.88
+   ],
+   "bounds": [
+    -182.63,
+    29.63,
+    -170.63,
+    37.88
+   ]
+  },
+  {
+   "builds": [
     "coast"
+   ],
+   "area": 46.56,
+   "at": [
+    -67.38,
+    167.88
+   ],
+   "bounds": [
+    -74.63,
+    161.63,
+    -59.88,
+    173.38
+   ]
+  },
+  {
+   "builds": [
+    "elena",
+    "jorge"
+   ],
+   "area": 36.06,
+   "at": [
+    -42.38,
+    134.13
+   ],
+   "bounds": [
+    -48.88,
+    129.88,
+    -38.13,
+    140.13
+   ]
+  },
+  {
+   "builds": [
+    "elena"
+   ],
+   "area": 31.69,
+   "at": [
+    -144.38,
+    79.13
+   ],
+   "bounds": [
+    -148.13,
+    74.38,
+    -140.63,
+    83.63
+   ]
+  },
+  {
+   "builds": [
+    "elena"
+   ],
+   "area": 20.81,
+   "at": [
+    -142.13,
+    87.13
+   ],
+   "bounds": [
+    -145.38,
+    83.88,
+    -139.38,
+    89.63
+   ]
+  },
+  {
+   "builds": [
+    "elena"
+   ],
+   "area": 20.56,
+   "at": [
+    -156.63,
+    122.63
+   ],
+   "bounds": [
+    -159.38,
+    119.38,
+    -153.63,
+    125.88
+   ]
+  },
+  {
+   "builds": [
+    "elena"
+   ],
+   "area": 19.56,
+   "at": [
+    -152.88,
+    120.13
+   ],
+   "bounds": [
+    -155.63,
+    116.88,
+    -150.13,
+    123.13
+   ]
+  },
+  {
+   "builds": [
+    "elena"
+   ],
+   "area": 18.38,
+   "at": [
+    -161.13,
+    57.38
+   ],
+   "bounds": [
+    -164.38,
+    53.88,
+    -158.38,
+    60.13
+   ]
+  },
+  {
+   "builds": [
+    "elena"
+   ],
+   "area": 17.31,
+   "at": [
+    -217.38,
+    0.63
+   ],
+   "bounds": [
+    -220.13,
+    -2.38,
+    -214.63,
+    3.63
+   ]
+  },
+  {
+   "builds": [
+    "elena"
+   ],
+   "area": 17.13,
+   "at": [
+    -156.13,
+    54.38
+   ],
+   "bounds": [
+    -159.38,
+    51.88,
+    -153.13,
+    56.88
+   ]
+  },
+  {
+   "builds": [
+    "elena"
+   ],
+   "area": 16.75,
+   "at": [
+    -169.63,
+    2.13
+   ],
+   "bounds": [
+    -173.88,
+    -0.13,
+    -166.13,
+    3.38
+   ]
+  },
+  {
+   "builds": [
+    "elena"
+   ],
+   "area": 16.19,
+   "at": [
+    -141.63,
+    45.88
+   ],
+   "bounds": [
+    -144.38,
+    43.38,
+    -138.63,
+    48.38
+   ]
+  },
+  {
+   "builds": [
+    "elena"
+   ],
+   "area": 15.69,
+   "at": [
+    -213.88,
+    -1.88
+   ],
+   "bounds": [
+    -216.38,
+    -4.38,
+    -211.38,
+    0.63
+   ]
+  },
+  {
+   "builds": [
+    "elena"
+   ],
+   "area": 14.75,
+   "at": [
+    -221.38,
+    2.38
+   ],
+   "bounds": [
+    -223.63,
+    -0.13,
+    -218.88,
+    5.13
+   ]
+  },
+  {
+   "builds": [
+    "elena"
+   ],
+   "area": 14.44,
+   "at": [
+    -209.88,
+    -4.13
+   ],
+   "bounds": [
+    -212.13,
+    -6.63,
+    -207.38,
+    -1.63
+   ]
+  },
+  {
+   "builds": [
+    "elena"
+   ],
+   "area": 14.19,
+   "at": [
+    -205.88,
+    -5.88
+   ],
+   "bounds": [
+    -208.13,
+    -8.63,
+    -203.38,
+    -3.13
+   ]
+  },
+  {
+   "builds": [
+    "elena"
+   ],
+   "area": 14,
+   "at": [
+    -160.13,
+    124.38
+   ],
+   "bounds": [
+    -162.38,
+    121.63,
+    -157.88,
+    127.13
+   ]
+  },
+  {
+   "builds": [
+    "elena"
+   ],
+   "area": 12.5,
+   "at": [
+    -224.63,
+    4.63
+   ],
+   "bounds": [
+    -226.38,
+    1.88,
+    -222.63,
+    7.13
+   ]
+  },
+  {
+   "builds": [
+    "elena"
+   ],
+   "area": 12.38,
+   "at": [
+    -198.38,
+    -10.38
+   ],
+   "bounds": [
+    -200.63,
+    -12.38,
+    -196.13,
+    -8.13
+   ]
+  },
+  {
+   "builds": [
+    "elena"
+   ],
+   "area": 11.94,
+   "at": [
+    -202.38,
+    -8.38
+   ],
+   "bounds": [
+    -204.88,
+    -10.38,
+    -200.38,
+    -6.13
+   ]
+  },
+  {
+   "builds": [
+    "coast"
+   ],
+   "area": 11.88,
+   "at": [
+    -97.38,
+    216.88
+   ],
+   "bounds": [
+    -100.13,
+    214.88,
+    -94.88,
+    218.88
+   ]
+  },
+  {
+   "builds": [
+    "elena"
+   ],
+   "area": 11.31,
+   "at": [
+    -151.13,
+    51.63
+   ],
+   "bounds": [
+    -153.38,
+    49.63,
+    -148.88,
+    53.63
+   ]
+  },
+  {
+   "builds": [
+    "jorge"
+   ],
+   "area": 7.31,
+   "at": [
+    -34.63,
+    131.63
+   ],
+   "bounds": [
+    -37.38,
+    129.63,
+    -32.13,
+    133.38
+   ]
+  },
+  {
+   "builds": [
+    "elena"
+   ],
+   "area": 6.56,
+   "at": [
+    -117.63,
+    1.63
+   ],
+   "bounds": [
+    -119.38,
+    0.13,
+    -116.13,
+    3.38
+   ]
+  },
+  {
+   "builds": [
+    "elena"
+   ],
+   "area": 6.5,
+   "at": [
+    -94.88,
+    7.38
+   ],
+   "bounds": [
+    -96.38,
+    5.88,
+    -93.13,
+    8.88
+   ]
+  },
+  {
+   "builds": [
+    "elena"
+   ],
+   "area": 6.13,
+   "at": [
+    -103.38,
+    -7.13
+   ],
+   "bounds": [
+    -104.88,
+    -8.63,
+    -101.88,
+    -5.63
+   ]
+  },
+  {
+   "builds": [
+    "elena"
+   ],
+   "area": 5.75,
+   "at": [
+    -109.13,
+    15.88
+   ],
+   "bounds": [
+    -110.63,
+    14.63,
+    -107.63,
+    17.38
+   ]
+  },
+  {
+   "builds": [
+    "elena",
+    "eva"
+   ],
+   "area": 5.56,
+   "at": [
+    -113.88,
+    86.13
+   ],
+   "bounds": [
+    -116.13,
+    84.38,
+    -112.13,
+    88.38
+   ]
+  },
+  {
+   "builds": [
+    "elena"
    ],
    "area": 5.31,
    "at": [
-    -6.63,
-    131.88
+    -155.63,
+    29.38
    ],
    "bounds": [
-    -8.13,
-    130.38,
-    -5.13,
-    133.63
+    -157.13,
+    27.38,
+    -154.13,
+    31.13
+   ]
+  },
+  {
+   "builds": [
+    "elena"
+   ],
+   "area": 4.56,
+   "at": [
+    -153.13,
+    33.38
+   ],
+   "bounds": [
+    -154.38,
+    31.88,
+    -151.88,
+    35.13
+   ]
+  },
+  {
+   "builds": [
+    "elena"
+   ],
+   "area": 4.5,
+   "at": [
+    -13.88,
+    84.13
+   ],
+   "bounds": [
+    -14.38,
+    80.63,
+    -11.38,
+    86.63
+   ]
+  },
+  {
+   "builds": [
+    "elena",
+    "jorge",
+    "coast"
+   ],
+   "area": 3.63,
+   "at": [
+    -69.63,
+    156.13
+   ],
+   "bounds": [
+    -72.88,
+    154.13,
+    -66.13,
+    158.13
+   ]
+  },
+  {
+   "builds": [
+    "elena"
+   ],
+   "area": 3.56,
+   "at": [
+    -7.38,
+    68.63
+   ],
+   "bounds": [
+    -7.63,
+    66.38,
+    -7.13,
+    71.13
+   ]
+  },
+  {
+   "builds": [
+    "elena",
+    "jorge",
+    "coast"
+   ],
+   "area": 2.81,
+   "at": [
+    -78.63,
+    161.88
+   ],
+   "bounds": [
+    -80.13,
+    160.88,
+    -77.63,
+    162.63
+   ]
+  },
+  {
+   "builds": [
+    "elena"
+   ],
+   "area": 2.5,
+   "at": [
+    -47.38,
+    107.88
+   ],
+   "bounds": [
+    -48.38,
+    106.88,
+    -46.63,
+    108.88
+   ]
+  },
+  {
+   "builds": [
+    "elena"
+   ],
+   "area": 2.38,
+   "at": [
+    -52.63,
+    129.63
+   ],
+   "bounds": [
+    -53.63,
+    128.88,
+    -51.88,
+    130.63
+   ]
+  },
+  {
+   "builds": [
+    "elena"
+   ],
+   "area": 2.31,
+   "at": [
+    -60.88,
+    115.88
+   ],
+   "bounds": [
+    -61.63,
+    114.88,
+    -60.13,
+    116.88
+   ]
+  },
+  {
+   "builds": [
+    "elena"
+   ],
+   "area": 1.13,
+   "at": [
+    -116.38,
+    -74.38
+   ],
+   "bounds": [
+    -117.13,
+    -75.13,
+    -115.88,
+    -73.63
    ]
   }
  ]

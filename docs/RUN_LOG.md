@@ -47,6 +47,13 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 29 December 2026 · Walking inside David’s boundary (#783)
+
+- **Result** · [Draft #791](https://github.com/daveyboyc/villacana-venture/pull/791) shares Base ground and solids with Afterlight outside authored floors. The boundary clips movement with the display on or off.
+- **Evidence** · [Measurements and limits](reviews/walkable-boundary/ground.md). All five joins passed in both directions. The beach walk caught a gap at the Barraka sign planter. Its existing geometry now blocks fallback walking. The #750 meshes and camera walkability match. Historical H1 is stale on main too.
+- **Next** · Keep lower Guillermo #645 and the Main Pool approach open for investigation. Wait for the evidence slot and Villacana’s independent review. No merge or placement approval.
+- **Possible lesson** · Check a blocked point beside every authored path when adding fallback terrain. A successful trip down the centre missed the planter.
+
 ### 29 December 2026 · Eva and Dalí toward Patricia (#676)
 
 - **Result** · [#744](https://github.com/daveyboyc/villacana-venture/pull/744) distinguishes the old 3.804 m gap from the [current landing and survey pin](reviews/dali-676/README.md). The new evidence explains why extending the path by that amount would be wrong. No change to either scene or access. Keep [#676](https://github.com/daveyboyc/villacana-venture/issues/676) open.
