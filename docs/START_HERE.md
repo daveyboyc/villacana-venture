@@ -1,4 +1,4 @@
-# Villacana Afterlight · handover for Codex
+# Villacana Afterlight · session handover
 
 **Current priority · Wave 2** · Follow the [full Base inheritance PRD](resort-coverage/WAVE_2.md) and [tracker #746](https://github.com/daveyboyc/villacana-venture/issues/746) under #549. Wave 1 verified the pergolas only. Account for all Base content and protect richer work. Score geometry, public connectivity and Elena finish independently. A passing walk never proves visual parity. Defer new finish-only work. Preserve existing claims and follow the [recovery plan](resort-coverage/INHERITANCE.md).
 
@@ -6,9 +6,19 @@ For every improvement follow the [three-step workflow](WORKFLOW.md#build-verify-
 
 **[Open the project dashboard](COORDINATOR.md)** for the last verified release, outstanding notes, claims and next repair. The initial audits and [#568 register](coverage/whole-resort/README.md) are published. Use the [repair order](coverage/whole-resort/repairs.md) with live issue dependencies. Recheck stale evidence in the affected area. The historical sections below are background.
 
-## Paste into a fresh Codex session
+<a id="paste-into-a-fresh-codex-session"></a>
 
-> Continue Villacana Afterlight in your assigned role. Fetch origin/main and read AGENTS.md, docs/COORDINATOR.md and docs/START_HERE.md there. Follow the current workflow. Check live claims, photo uploads and patrol findings. Resume our checkpoint or complete the next eligible priority using the swarm and separate worktrees off origin/main. Verify independently, route merges through Villacana (David’s coordinator bot) and check the live result. Refresh the dashboard and leave a TLDR, evidence, next action and possible workflow lesson.
+## Session prompts
+
+Use these standard handover prompts in Codex, Claude Code, Antigravity or any other tool. Villacana coordinates and merges.
+
+### Builder
+
+> Continue Villacana Afterlight as the sole builder for [issue/asset]. Read the current workflow and tracker, confirm ownership, and resume the existing draft checkpoint if present. Audit every Base and Afterlight instance against the original photos. Preserve richer supported placements and record uncertainty. Implement one shared data inventory and renderer with phone-conscious batching. Require an independent verifier, matched eye-level comparisons, support and clearance checks, and permanent camera links. Reserve the shared index slot before integration. Run build, geometry, Layout, placement, Afterlight walks and applicable protected reviews. Push and update the same draft after each milestone. Do not merge. Finish with the completion report, unresolved evidence and workflow recommendations.
+
+### Photo-note triage
+
+> Continue Villacana Afterlight as photo-note triage only. Fetch current main and play-notes. Read AGENTS and the intake, coordinator and STATUS documents. Reconcile every upload against open and closed bot issue markers and ledger entries. Recover missing issues through the main workflow. Inspect both images and JSON for every unresolved note, then replay its exact pose, eye height, image aspect and FOV on the deployed revision. Identify the actual feature, evidence, owner files, overlapping claims and priority under Wave 2. Update existing issues while preserving bot markers. Submit one STATUS-only draft if needed. Do not build, merge, change other sessions' branches or close notes without independent same-camera evidence. Return the full ledger, comparison evidence, five next handoffs and workflow lessons.
 
 ## Resume before claiming
 
