@@ -2,6 +2,7 @@ import { B0_OFFSET } from "../areas/X3/plan";
 import { baseLayer } from "../coverage/baseLoader";
 import { eastRow, houseBlockFamilies } from "../coverage/houseBlocks";
 import { pergolaFamily } from "../coverage/juanGris";
+import { picassoFamilies } from "../coverage/picasso";
 import { westOutline } from "./northPatios";
 import { atElenaCornerBed, atGateFrontage } from "./elenaLaneRepairs";
 import { groundBounds, streamDetails, surfaces } from "./sections";
@@ -152,6 +153,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
         buildWestPatios(...args);
       },
     },
+    ...picassoFamilies,
   ]);
   group.add(buildMP2(M,q.foliageDensity));
   group.add(buildPatios(M));
