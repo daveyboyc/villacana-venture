@@ -2,7 +2,8 @@
 # Run only in the clean main checkout after regeneration.
 set -euo pipefail
 
-git add -- public/path-network.json public/reference-index.json refs/graph.json
+source scripts/shared_evidence.sh
+git add -A -- "${shared_evidence[@]}"
 if git diff --cached --quiet; then
   echo "Shared indexes are current."
   exit 0

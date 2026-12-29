@@ -13,9 +13,10 @@ jobs:
         with:
           fetch-depth: 0
       # Compare the synthetic merge to its base before rebuilding in this temporary checkout.
-      - name: Flag PR edits to bot-owned indexes
+      - name: Flag PR edits to generated evidence
         run: |
-          git diff --name-only --no-renames "$PLACEMENT_BASE" HEAD -- public/path-network.json public/reference-index.json refs/graph.json |
+          source scripts/shared_evidence.sh
+          git diff --name-only --no-renames "$PLACEMENT_BASE" HEAD -- "${shared_evidence[@]}" |
           while read -r path; do
             echo "::warning file=$path::Leave $path out of builder PRs. Main rebuilds it after merge."
           done
@@ -25,9 +26,10 @@ jobs:
       - run: python3 scripts/test_gh_pages_publish.py
       - run: python3 scripts/build_reference_packs.py --check
       - run: python3 scripts/test_reference_packs.py
-      - name: Generated evidence must be committed
+      - name: Evidence outside the bot output list must be committed
         run: |
-          changes=$(git status --porcelain -- refs ':(exclude)refs/graph.json' public/photos-ref/assignments.json public/photos-ref/evidence-graph.json public/path-network public/photo-loop.json public/scorecard.json public/confidence.json)
+          source scripts/shared_evidence.sh
+          changes=$(git status --porcelain --untracked-files=all -- . "${shared_evidence[@]/#/:(exclude)}")
           if [[ -n "$changes" ]]; then
             echo "$changes"
             exit 1

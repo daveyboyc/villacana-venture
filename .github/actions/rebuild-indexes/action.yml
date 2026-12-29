@@ -9,5 +9,4 @@ runs:
     - shell: bash
       run: |
         python3 -m pip install Pillow==11.3.0
-        python3 scripts/assign_photo_map.py
-        python3 scripts/build_references.py --check
+        npm run prebuild
