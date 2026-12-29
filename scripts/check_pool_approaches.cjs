@@ -127,7 +127,7 @@ async function exercise() {
   // 14e67c4c. Aim across each face, including the reverse approaches that
   // crossed the gateway and white front. Start on accessible fallback.
   const faces = [
-    // region, mesh, face point, approach normal, distances on either side
+    // region, target, face point, approach normal, distances on either side
     ["jorge", "jorge-gateway-wall", -116.594, 176.058, -.865, .501, 1, 1.5],
     ["jorge", "jorge-gateway-hedge", -115.36, 178.814, .874, -.485, 1.5, 1.5],
     ["coast", "6263501UF1366S_part1:white", -98.975, 194.357, -.852, .523, 1, .75],
@@ -136,7 +136,18 @@ async function exercise() {
     ["elena", "D2 post", -173.568, 136.895, -.446, -.895, 1, 1],
     ["elena", "W1-stucco", -182.959, 79.088, .859, -.512, 1, 1],
     ["elena", "NP2-patio-white", -183.509, 32.484, .866, -.5, 1, 1],
-    ["elena", "X3-x3-plaster-clean", 24.509, 97.638, -.69, -.724, 1],
+    // The former 1 m start hits the sandstone fence. Approach the plaster
+    // from beyond the fence and directly from the gap on its opposite side.
+    ["elena", "X3-x3-plaster-clean", 24.509, 97.638, -.69, -.724, 1.5, .4],
+    ["elena", "X3 sandstone and green iron", 25.199, 98.362, -.69, -.724, .8],
+    // The reported gate coordinate is on its pier. Also aim at the leaf
+    // centre, well beyond the collision radius of either pier.
+    ["elena", "X3 gate pier", -51.5, -16.5, .855, -.519, 1, 1],
+    ["elena", "X3 timber gate", -50.88, -16.02, .855, -.519, 1, 1],
+    ["elena", "X3 cypress hedge", -69.8, -47.9, .855, -.519, 1.5, 1.5],
+    ["elena", "X3 slatted service gate", -25.885, 42.275, .927, -.376, 1, 1],
+    ["elena", "Elena iron and timber", -178.5, 53.5, .868, -.496, 1, 1],
+    ["elena", "Elena painted return", -178.487, 53.769, .868, -.496, 1, 1],
   ];
   for (const [id, name, x, z, nx, nz, minus, plus] of faces) {
     const world = worlds[id];
@@ -155,7 +166,48 @@ async function exercise() {
       }
     }
   }
-  return { trips, failures };
+  const elena = worlds.elena;
+  if (elena.walkable(-28.64, 36.295)) failures.push(["open grey service gate"]);
+  if (elena.walkable(-92.8, 18.8)) failures.push(["open cactus trunk"]);
+  // Sweep across both hedge runs, piers and the closed leaf. Detect
+  // through-gaps without assuming the interior of a thick hedge is filled.
+  const { servicePt } = await import("/src/pilot/areas/X3/plan.ts");
+  for (let i = -980; i <= -112; i++) {
+    let blocked = false;
+    for (let j = -7; j <= 7; j++) {
+      if (!elena.walkable(...servicePt(i / 10, 7.75 + j / 10))) {
+        blocked = true;
+        break;
+      }
+    }
+    if (!blocked) failures.push(["open cypress line", i / 10]);
+  }
+  // Independent sweep of X3 geometry, including batches with no name or tag.
+  // Check tall, nearly vertical faces whose centre is at body height on
+  // fallback. Live Base families own separate collision outside this index.
+  const x3 = elena.group.getObjectByName("X3");
+  const a = x3.position.clone(), b = a.clone(), c = a.clone(), normal = a.clone();
+  let checked = 0;
+  for (const mesh of x3.children) {
+    if (!mesh.isMesh) continue;
+    const { index, attributes: { position } } = mesh.geometry;
+    const vertex = (v, i) => v.fromBufferAttribute(position, index ? index.getX(i) : i).applyMatrix4(mesh.matrixWorld);
+    for (let i = 0; i < (index || position).count; i += 3) {
+      vertex(a, i);
+      vertex(b, i + 1);
+      vertex(c, i + 2);
+      if (Math.max(a.y, b.y, c.y) - Math.min(a.y, b.y, c.y) < .5) continue;
+      const x = (a.x + b.x + c.x) / 3, y = (a.y + b.y + c.y) / 3, z = (a.z + b.z + c.z) / 3;
+      normal.crossVectors(b.sub(a), c.sub(a));
+      if (normal.lengthSq() < .0001 || Math.abs(normal.normalize().y) > .1) continue;
+      checked++;
+      if (!elena.onBase(x, z)) continue;
+      const h = y - elena.groundY(x, z);
+      if (h > .12 && h < 1.75) failures.push(["open X3 face", x, z, h]);
+    }
+  }
+  if (!checked) failures.push(["empty X3 sweep"]);
+  return { trips, failures, checked };
 }
 
 (async () => {
@@ -164,8 +216,8 @@ async function exercise() {
     const page = await browser.newPage();
     await page.route("**/pool-test", r => r.fulfill({ contentType: "text/html", body: "<!doctype html><body></body>" }));
     await page.goto((process.argv[2] || process.env.PILOT_BASE || "http://127.0.0.1:4792") + "/pool-test");
-    const { trips, failures } = await page.evaluate(exercise);
-    console.log(JSON.stringify({ trips, failures }));
+    const { trips, failures, checked } = await page.evaluate(exercise);
+    console.log(JSON.stringify({ trips, failures, checked }));
     assert.deepEqual(failures, []);
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

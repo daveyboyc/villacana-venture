@@ -7,15 +7,8 @@ const radius = 0.23;
 type Face = { ax: number; az: number; bx: number; bz: number; bottom: number; top: number };
 const key = (x: number, z: number) => x + 65536 * z;
 
-function structural(mesh: Mesh) {
-  // D2 batches its plinths, posts and clipped hedge by unnamed material.
-  // South Pool and J2 place anonymous hedge cores under named groups.
-  if (/wall|stucco|plaster|white|whitewash|pier|post|fence|planter|patio-gates|^D2-$|^\d+UF|^hedge$/i.test(mesh.name)) return true;
-  if (mesh.name) return false;
-  for (let p = mesh.parent; p; p = p.parent) if (/hedge/i.test(p.name)) return true;
-  return false;
-}
-
+// Builders tag the static meshes that can obstruct fallback ground. Mesh
+// labels are for inspection only and can be absent or shared across batches.
 export function drawnClearance(group: Object3D, floor: (x: number, z: number) => number) {
   const grid = new Map<number, Face[]>();
   const a = new Vector3(), b = new Vector3(), c = new Vector3();
@@ -40,7 +33,7 @@ export function drawnClearance(group: Object3D, floor: (x: number, z: number) =>
   group.updateWorldMatrix(true, true);
   const matrix = new Matrix4();
   group.traverse(mesh => {
-    if (!(mesh instanceof Mesh) || !structural(mesh)) return;
+    if (!(mesh instanceof Mesh) || mesh.userData.walkSolid !== true) return;
     const { index: indices, attributes: { position } } = mesh.geometry;
     const vertex = (v: Vector3, i: number) =>
       v.fromBufferAttribute(position, indices ? indices.getX(i) : i).applyMatrix4(matrix);

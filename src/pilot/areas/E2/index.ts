@@ -50,6 +50,7 @@ export async function buildEva(
   ) {
     const m = new T.Mesh(geo, mat);
     m.name = name;
+    m.userData.walkSolid = geo instanceof T.ExtrudeGeometry || geo instanceof RoundedBoxGeometry;
     m.position.set(x, y, z);
     m.receiveShadow = true;
     m.castShadow = name !== "course";

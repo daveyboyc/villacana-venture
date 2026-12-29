@@ -164,6 +164,7 @@ function houses(group: THREE.Group, y: (s: number, d: number) => number) {
       plaster,
     );
     box.name = w.id;
+    box.userData.walkSolid = true;
     box.rotation.y = Math.atan2(u - x, v - z);
     box.position.set(
       (x + u) / 2,
@@ -192,6 +193,7 @@ function houses(group: THREE.Group, y: (s: number, d: number) => number) {
       plaster,
     );
     block.name = b.id;
+    block.userData.walkSolid = true;
     block.position.y = terrace ? LOWER_POOL_Y : y(s, d) - 2;
     block.castShadow = block.receiveShadow = true;
     group.add(block);
@@ -309,6 +311,7 @@ export async function buildJorge(
     material("guillermo-planter"),
   );
   end.name = "J2 planter return";
+  end.userData.walkSolid = true;
   end.rotation.y = -Math.atan2(axis.az, axis.ax);
   const [x, z] = at(wall.along, -(wall.from + g.from) / 2);
   end.position.set(x, y(wall.along, -wall.from) + (wall.height - 0.35) / 2, z);

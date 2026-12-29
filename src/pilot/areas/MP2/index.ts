@@ -164,6 +164,7 @@ export function buildMP2(M: Mats, density: number) {
   function add(k: string, b: MeshBuilder, m: import("three").Material) {
     const obj = new Mesh(b.build(), m);
     obj.name = "MP2-" + k;
+    obj.userData.walkSolid = m === M.stucco;
     obj.castShadow = obj.receiveShadow = true;
     group.add(obj);
   }

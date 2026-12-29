@@ -190,6 +190,7 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 wn){
   for (const [name, b, m] of [["white", white, M.painted], ["iron", iron, dark], ["soil", soil, M.soilMound], ["tiles", tiles, picture], ["cover", cover, red]] as const) {
     const mesh = new Mesh(b.build(), m);
     mesh.name = "MP2-gate-" + name;
+    mesh.userData.walkSolid = b === white || b === iron;
     mesh.castShadow = mesh.receiveShadow = true;
     group.add(mesh);
   }

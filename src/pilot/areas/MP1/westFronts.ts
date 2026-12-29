@@ -327,6 +327,7 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 wn){
     if (!b.idx.length) return;
     const mesh = new Mesh(b.build(), m);
     mesh.name = "MP1-west-" + name;
+    mesh.userData.walkSolid = b === plaster;
     mesh.castShadow = casts;
     mesh.receiveShadow = true;
     group.add(mesh);
