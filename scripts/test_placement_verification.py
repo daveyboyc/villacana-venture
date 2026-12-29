@@ -622,6 +622,13 @@ class PlacementPolicy(unittest.TestCase):
         case('different objects',edit_samples=shift('c',mesh='some-wall'),**both)
         case('tiles covers its foot',edit_samples=foot(mesh='ground sheet',meshBefore='ground sheet',above=[['tree',3,5],['tiles',.27,.27]]))
         for wall in ([['paving',1.85,1.9]],[['paving',.3,.3]]):case('not under it',edit_samples=foot(mesh='ground sheet',meshBefore='ground sheet',above=wall))
+        # Open base ground is drawn about 0.3 m below the paving, so it gives a wrong zero and a wrong foot even with nothing over it.
+        bare=dict(mesh='ground sheet',meshBefore='ground sheet',above=[])
+        for ids in 'rh':case('ground sheet is drawn lower',edit_samples=shift(ids,**bare),**both)
+        case('foot is on the ground sheet',edit_samples=foot(**bare))
+        for bad in ([[]],[['tiles',None,1]],['tiles']):
+            case('does not say what is drawn above',edit_samples=lambda s,bad=bad:s[0].update(above=bad),**both)
+            case('drawn above it recorded',edit_samples=foot(above=bad))
         case('slab covers it',edit_samples=shift('r',above=[['slab',.02,.28]]),**both)
         case('does not say what is drawn above',edit_samples=lambda s:s[0].pop('above'),**both)
         case('the foot moved',edit_samples=foot(before=.5))
@@ -680,8 +687,8 @@ class PlacementPolicy(unittest.TestCase):
         state,errors=self.run_policy([r]);self.assertEqual(state['lapsedHeights'],['height-one']);self.assertFalse(any('height-one' in e for e in errors),errors)
         self.catalog=[s for s in self.catalog if s['id']!='P2.jpg'];self.assertEqual(self.run_policy([r])[0]['lapsedHeights'],['height-one'])
 
-    def test_height_approval_may_use_open_ground_and_sees_past_a_canopy(self):
-        bare=lambda samples:[s.update(mesh='ground sheet',meshBefore='ground sheet',above=[['tree',3,5],['joints',.01,.01]]) for s in samples if s['id'][0] in 'rh']
+    def test_height_approval_sees_past_a_canopy(self):
+        bare=lambda samples:[s.update(above=[['tree',3,5],['joints',.01,.01]]) for s in samples if s['id'][0] in 'rh']
         state,errors=self.run_policy([self.height(True,edit_samples=bare)]);self.assertEqual(errors,[]);self.assertIn('heights',state)
 
     def test_two_height_approvals_cannot_share_a_spot(self):

@@ -42,4 +42,9 @@ The fourth review (`b7dff6e8`) found that a foot directly under a wall still pas
 only hidden ground is drawn beneath it; the foot must now stand beside the object. It also found that `placement_packet.py` gave a
 feature another fingerprint than the graph for most features, so a record made from its template never matched. It now agrees.
 
+The fifth review (`d342a861`) refused both routes for one cause: the second repair had let open ground through as a reference. Over
+the resort the survey stands 5.06 m (median) above open base ground but 4.77 m above paving, so open ground reversed the Elena path's
+answer, and a foot on a bare strip beside a wall was 0.15 to 0.4 m too low. The ground sheet is refused everywhere again. Features
+that meet only bare ground must wait for another method.
+
 Each has a test. `elena-path-trial.json` was written by the first version and lacks the new `above` list, so it would be refused.

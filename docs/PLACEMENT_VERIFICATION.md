@@ -107,8 +107,9 @@ placement stays `unreviewed`, and an outline, shared value or nested height chan
 3. **The survey needs `reference` spots:** at least three, on unmoved surfaces, spread over 2 m or more. Its zero is not the
    model's, so it is taken from them. Reference and held-out spots lie within 10 m of the change. Use the surface a visitor sees
    and the feature meets, such as the lane's tiles. A surface with any part of something else drawn 0.03 to 0.6 m above it is refused, for
-   feet too, because a visitor does not see it. The ground sheet runs up to 0.3 m under the paving: on the Elena lawn path it made
-   a correct height look 0.27 m wrong, and the tiles beside it put it within 0.02 m. Open ground with nothing over it is fine.
+   feet too, because a visitor does not see it. The ground sheet (the site's base ground) is refused everywhere, open or
+   covered, for feet too: it is drawn about 0.3 m below the paving, and on the Elena lawn path it made a correct height look 0.27 m
+   wrong while the tiles beside it put it within 0.02 m. A feature that meets only bare ground cannot be approved this way yet.
 4. A different agent runs `python3 scripts/height_evidence.py check docs/reviews/<task>/heights.json`, opens the full-size
    photos and records its approval as for a measured approval, after checking each pixel, that every named mesh is the
    feature claimed (a spot may lie up to 1 m off its outline), that spots are spread along a long feature,
