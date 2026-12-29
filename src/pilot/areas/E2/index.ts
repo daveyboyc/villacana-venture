@@ -1,3 +1,4 @@
+import { baseLayer } from "../../coverage/baseLoader";
 import { addEvaPosts } from "../../scene/streetLanterns";
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
@@ -411,7 +412,15 @@ export async function buildEva(
   bindCoastMaterials(group);
   group.add(new T.HemisphereLight(0xfffaff, 0xe4caa8, 1.8));
   scene.add(group);
+  const base = baseLayer(group, [{
+    id: "seaward-lane-trees", standardMaterials: true,
+    async build(stage, _solids, shared) {
+      const { laneTrees } = await import("../../coverage/coastTrees");
+      await laneTrees(stage, shared, group, "ground", plan.pools);
+    },
+  }]);
   return {
+    base,
     group,
     groundY: (x, z) => grade(...local(x, z)),
     walkable,

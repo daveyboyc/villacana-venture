@@ -66,7 +66,11 @@ export const SPRITE_SIZE: Record<SpriteKind, { w: number; h: number; shadow: boo
 export type SpritePlacement = { x: number; y?: number; z: number; scale?: number; clearance?: number; yaw?: number };
 
 /** How a set is drawn: `far` uses the lighter distant models, unshadowed and hazed instead of fogged. */
-export type SpriteOptions = { far?: boolean };
+export type SpriteOptions = {
+  far?: boolean;
+  /** Staged scenes wait for swaps before binding materials or releasing the group. */
+  pending?: Promise<void>[];
+};
 
 /** Stand a set of sprites of one kind in the scene. */
 export function addSprites(scene: THREE.Scene, kind: SpriteKind, places: SpritePlacement[], options: SpriteOptions = {}): void {
@@ -83,7 +87,12 @@ export function addSprites(scene: THREE.Scene, kind: SpriteKind, places: SpriteP
     material.onBeforeCompile=shader=>{shader.fragmentShader=shader.fragmentShader.replace("#include <map_fragment>","#include <map_fragment>\nif(diffuseColor.r>.7 && diffuseColor.g<.3 && diffuseColor.b<.3) discard;");};
     material.customProgramCacheKey=()=>"palm-alpha-fringe-v1";
   }
-  if(kind in ATLAS_CELLS) atlasFor(kind).then(texture=>{if(texture){material.map=texture;material.needsUpdate=true;}});
+  if (kind in ATLAS_CELLS) {
+    const atlas = atlasFor(kind).then(texture => {
+      if (texture) { material.map = texture; material.needsUpdate = true; }
+    });
+    options.pending?.push(atlas);
+  }
   const mesh = new THREE.InstancedMesh(geometry, material, places.length);
   const m = new THREE.Matrix4();
   const q = new THREE.Quaternion();
@@ -99,7 +108,8 @@ export function addSprites(scene: THREE.Scene, kind: SpriteKind, places: SpriteP
   scene.add(mesh);
   // Where a 3D plant exists it replaces the cards once loaded, at the same places and sizes.
   // Small screens keep the cards, as they keep the flat shutters instead of the facade kit.
-  if (MODELS[kind] && (ALWAYS_MODEL.has(kind) || !matchMedia("(max-width:700px), (max-height:500px)").matches)) void plantModel(kind, far).then((model) => {
+  if (!MODELS[kind] || (!ALWAYS_MODEL.has(kind) && matchMedia("(max-width:700px), (max-height:500px)").matches)) return;
+  const swap = plantModel(kind, far).then((model) => {
     if (!model || !mesh.parent) return;
     const parent = mesh.parent, matrix = new THREE.Matrix4();
     model.traverse((o) => {
@@ -115,6 +125,7 @@ export function addSprites(scene: THREE.Scene, kind: SpriteKind, places: SpriteP
     });
     parent.remove(mesh);
   });
+  options.pending?.push(swap);
 }
 
 /**
