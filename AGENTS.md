@@ -1,6 +1,6 @@
 # Villacana project direction
 
-**Current priority · 29 December 2026** · [Full Base coverage and recovery plan](docs/resort-coverage/INHERITANCE.md). Check #549 and resume any unfinished Wave 1 checkpoint (#730–733). Once verified live, claim the next absent Base family under the recovery plan. Inherit every Base component by default and preserve verified richer replacements. Keep estimated geometry visible with its confidence. New access or relocation needs evidence. Site coverage, walking access and Elena finish are separate decisions. The parked Main Pool trial does not block unrelated inheritance. Preserve current worktrees and push a recoverable checkpoint at each milestone.
+**Current priority · Wave 2** · Follow the [full Base inheritance PRD](docs/resort-coverage/WAVE_2.md) and [tracker #746](https://github.com/daveyboyc/villacana-venture/issues/746) under #549. Wave 1 verified the pergolas only. Account for all Base content and protect richer work. Score geometry, public connectivity and Elena finish independently. A passing walk never proves visual parity. Defer new finish-only work. Preserve existing claims and follow the [recovery plan](docs/resort-coverage/INHERITANCE.md).
 
 Taking over from another agent? [Start here](docs/START_HERE.md) for setup, the Afterlight code map and the restart checklist.
 
@@ -16,6 +16,8 @@ Follow the [whole-resort PRD](docs/resort-coverage/PRD.md), [issue order](docs/r
 Use the completed resort audit to guide construction. Preserve all Base content and richer Afterlight work. Prioritise connected public exploration in
 Afterlight, then bring unfinished areas to the Elena standard. The earlier restrictions on legacy Walk still apply to that mode.
 Keep the photo, independent verification, placement and merge rules below. Use one scoped issue per PR.
+
+For Wave 2, dispatch at most three non-overlapping pairs. Start with #748, #749 and #750 after #747 lands. Each PR needs a bounded set of IDs and files, a builder worktree and a separate detached verifier. Preserve estimates, closed boundaries and prior approvals. Push checkpoints before handoff. Report remaining physical IDs and directed route failures to #746. A batch cannot certify an area. Use the Wave 2 order wherever older area or audit instructions conflict.
 
 ## Area work (Dave, 26 December 2026)
 

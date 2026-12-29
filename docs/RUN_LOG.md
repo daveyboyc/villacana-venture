@@ -54,6 +54,11 @@ From run 1 (25 December 2026):
 - **Next** · Capture the [requested profiles](STATUS.md#for-dave), check the Eva curve around the island and register the ramp and drain together before construction. Do not infer a route to Jorge.
 - **Possible lesson** · The survey builder found a passing rise sampled well beyond this ramp. Trial a location check for the comparison line against its named support. It should flag Patricia and accept an independently located control before anyone proposes a gate change.
 
+### 29 December 2026 · Wave 2 planning (#746)
+
+- Checked current claims and play notes at 2a6394db. Preserved existing reservations. The 59 module registrations at b746d658 are discovery inputs. The Juan Gris checker covers 38 parts in one family.
+- [Requirements and dispatch](resort-coverage/WAVE_2.md) separate component, route and finish verdicts. #748–763 cover tools, shared loading, first batches and certification. B3 must assign the rest. No construction or release credit in #747.
+
 ### 29 December 2026 · Juan Gris release replay (#549)
 
 - **Delivery** · The [#734 owner](https://github.com/daveyboyc/villacana-venture/pull/734) merged reviewed `4ddcee1` at `4709dfc` after all eight checks. The trees match. [Pages](https://github.com/daveyboyc/villacana-venture/actions/runs/52495928888) served `pilot-ByfWS9C5.js` with the published blob ID `87ab9f3e`.
@@ -85,7 +90,7 @@ From run 1 (25 December 2026):
 - **TLDR** · [#728](https://github.com/daveyboyc/villacana-venture/pull/728) surveyed two flights up to the raised patio and the separate iron lane gate. No scene or access change. [#627](https://github.com/daveyboyc/villacana-venture/issues/627) remains open for the production record and field evidence.
 - **Evidence** · [Photos and plan](reviews/np1-627/photos/README.md) · [Base](reviews/np1-627/README.md#base-views) · [Probe](reviews/np1-627/probe/README.md) · [Independent review](reviews/np1-627/independent/README.md). Both full approaches and returns passed on keyboard and emulated touch. All 18 stair samples matched. An oblique aim stays at grade. No entry through either house door or into water. One short touch return was inconclusive due to repeated observer samples. No physical handset, height, placement or Elena finish approval.
 - **Checks** · Started from f9cb834, integrated 77d20fe, 8cb8a4d, c169cf4, defc6f9, 91099db, b514c16, bfd0642, 00e5ff0 and 4709dfc. Independent review passed all 82 gates at 8/10 or higher and 38 extra views on 9be9f0b, c0a8844 and 3ab53ec before the NP2 integration. Stopped the obsolete visual run at 09ddad7 when #713 landed. Reviewer checked c7d6f5b. The first full probe exceeded 480 seconds at startup. The compact retry passed 20 round trips. Local layout passed 21 routes in both directions and 482 segments with more startup time. Build, typecheck, references, levels, placement and scene passed. Six known source failures remain. The first coverage export detected changing requests. [Isolated runs](reviews/np1-627/README.md#coverage-baseline) reproduced the stale global inputs on main with no new area findings. The PR checkpoint tracks exact checks and deployment.
-- **Next** · Obtain authorised reverse views, offset shots of the dark loop, a readable gate notice and confirmation of who may use each stair. Coordinate with #451 and #543 after #569. #729 documented Guillermo. Picasso #743 merged. Check the first-wave delivery in #549.
+- **Next** · Obtain authorised reverse views, offset shots of the dark loop, a readable gate notice and confirmation of who may use each stair. Coordinate with #451 and #543 after #569. #729 documented Guillermo. Picasso #743 merged. Check #746 for Wave 2. Routed the six new saved views to Cervantes, Elena and Middle Pool in the ledger. #765–770 remain open.
 - **Possible lesson** · Match originals by manifest ID before opening them. Pair a blocked point with an adjacent climb and a return. Capture coverage on a fixed revision while regenerating references elsewhere.
 
 ### 29 December 2026 · Full Base coverage and preservation (#730)

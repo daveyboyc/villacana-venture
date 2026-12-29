@@ -1,14 +1,20 @@
 # Running a whole-resort coverage issue
 
-**Current priority · 29 December 2026** · [Full Base coverage and recovery plan](INHERITANCE.md). Check #549 and resume any unfinished Wave 1 checkpoint (#730–733). Once verified live, claim the next absent Base family under the recovery plan. Inherit every Base component by default and preserve verified richer replacements. Keep estimated geometry visible with its confidence. New access or relocation needs evidence. Site coverage, walking access and Elena finish are separate decisions. The parked Main Pool trial does not block unrelated inheritance. Preserve current worktrees and push a recoverable checkpoint at each milestone.
+**Current priority · Wave 2** · Follow the [full Base inheritance PRD](WAVE_2.md) and [tracker #746](https://github.com/daveyboyc/villacana-venture/issues/746) under #549. Wave 1 verified the pergolas only. Account for all Base content and protect richer work. Score geometry, public connectivity and Elena finish independently. A passing walk never proves visual parity. Defer new finish-only work. Preserve existing claims and follow the [recovery plan](INHERITANCE.md).
 
 [Product requirements](PRD.md) · [Dispatch queue](BACKLOG.md) · [Project workflow](../WORKFLOW.md) · [Merge rules](../../AGENTS.md#merging)
 
-## Dispatch the audit first
+## Dispatch from the Wave 2 tracker
 
-The coordinator reads [START_HERE](../START_HERE.md), [STATUS](../STATUS.md), the lessons and last three [run log](../RUN_LOG.md) entries. Check saved notes, open drafts and recent branches. Finish existing claims before starting new ones. Follow the backlog dependencies to dispatch the audit before construction. Keep evidence collection separate from changing the scene.
+The coordinator reads [START_HERE](../START_HERE.md), [STATUS](../STATUS.md), the lessons and last three [run log](../RUN_LOG.md) entries. Check saved notes, open drafts and recent branches. Finish existing claims before starting new ones. Use the [current dependencies](WAVE_2.md#dispatch-and-completion). Reuse the existing audit and update affected results. Keep evidence collection separate from changing the scene.
 
 Run up to **three builder and verifier pairs** on disjoint scopes. One issue, one builder branch and one draft PR per piece. Reserve shared files individually, including terrain, shared data, map controls and region joins. A crossing needs agreement from both sides and one editor. Serialize work if owners overlap. Keep reports separate by issue. The coordinator integrates shared status and log entries.
+
+## Cross-agent coordination
+
+Codex and Claude Code can build or independently verify. Keep each below 90% usage. Check available budget before dispatch and reserve capacity for review and repairs. Reduce parallelism or hand off a pushed checkpoint before reaching the limit. Never assume another tool's remaining budget. Antigravity must follow the same reservations when working concurrently.
+
+Keep all claims and checkpoints in this GitHub repository. Link the draft from its issue. Record tool, owner, verifier, UTC, exact IDs, shared files, ports, evidence, pushed and reviewed revisions, blockers, next step and explicit handoff or release. A local folder, chat or inactive session is insufficient. Confirm transfer with the coordinator. Reserve the shared integration slot before regenerating indexes or editing shared logs. During integration, other workers can continue in isolated worktrees.
 
 ## Claim and isolate
 
@@ -21,7 +27,7 @@ gh pr list --state open --limit 100 --json number,isDraft,title,headRefName,body
 git ls-remote --heads origin
 git fetch origin play-notes
 git ls-tree --name-only FETCH_HEAD feedback/play-notes/
-issue=551  # Replace with the selected ticket number
+issue=748  # Replace with the selected ticket number
 gh issue view "$issue"
 ~~~
 

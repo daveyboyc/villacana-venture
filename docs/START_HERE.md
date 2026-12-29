@@ -1,6 +1,6 @@
 # Villacana Afterlight · handover for Codex
 
-**Current priority · 29 December 2026** · [Full Base coverage and recovery plan](resort-coverage/INHERITANCE.md). Check #549 and resume any unfinished Wave 1 checkpoint (#730–733). Once verified live, claim the next absent Base family under the recovery plan. Inherit every Base component by default and preserve verified richer replacements. Keep estimated geometry visible with its confidence. New access or relocation needs evidence. Site coverage, walking access and Elena finish are separate decisions. The parked Main Pool trial does not block unrelated inheritance. Preserve current worktrees and push a recoverable checkpoint at each milestone.
+**Current priority · Wave 2** · Follow the [full Base inheritance PRD](resort-coverage/WAVE_2.md) and [tracker #746](https://github.com/daveyboyc/villacana-venture/issues/746) under #549. Wave 1 verified the pergolas only. Account for all Base content and protect richer work. Score geometry, public connectivity and Elena finish independently. A passing walk never proves visual parity. Defer new finish-only work. Preserve existing claims and follow the [recovery plan](resort-coverage/INHERITANCE.md).
 
 For every improvement follow the [three-step workflow](WORKFLOW.md#build-verify-merge-and-record). Resume the existing PR before opening another one.
 

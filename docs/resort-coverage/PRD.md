@@ -1,6 +1,6 @@
 # Walk the whole of Villacana
 
-**Current priority · 29 December 2026** · [Full Base coverage and recovery plan](INHERITANCE.md). Check #549 and resume any unfinished Wave 1 checkpoint (#730–733). Once verified live, claim the next absent Base family under the recovery plan. Inherit every Base component by default and preserve verified richer replacements. Keep estimated geometry visible with its confidence. New access or relocation needs evidence. Site coverage, walking access and Elena finish are separate decisions. The parked Main Pool trial does not block unrelated inheritance. Preserve current worktrees and push a recoverable checkpoint at each milestone.
+**Current priority · Wave 2** · Follow the [full Base inheritance PRD](WAVE_2.md) and [tracker #746](https://github.com/daveyboyc/villacana-venture/issues/746) under #549. Wave 1 verified the pergolas only. Account for all Base content and protect richer work. Score geometry, public connectivity and Elena finish independently. A passing walk never proves visual parity. Defer new finish-only work. Preserve existing claims and follow the [recovery plan](INHERITANCE.md).
 
 [Tracker #549](https://github.com/daveyboyc/villacana-venture/issues/549) · [PR queue](BACKLOG.md) · [Agent workflow](WORKFLOW.md)
 
@@ -10,12 +10,12 @@ A visitor should be able to leave the Elena tunnel, choose a side lane, walk to 
 
 ## Delivery order
 
-The 13-area inventory and register are complete. Stage 2 is active. Deliver shared construction in Wave 1, then migrate every remaining family across all regions. Keep public route validation independent of visual inheritance. No coverage credit for a report alone.
+The 13-area inventory and register are complete. Wave 1 established one family. Follow the Wave 2 dependency table for the current construction order. Keep public route validation independent of visual inheritance. No coverage credit for a report alone.
 
 1. **Audit the whole resort.** First produce the comparison and baseline tools, then audit every area. Identify actual obstacles, features absent from either page, and areas below Elena. Publish the combined report and prioritised repair queue before starting new scene construction. A documented gap is a successful audit finding.
 2. **Restore coverage and public access.** Prioritise broken protected routes, then links that unlock the most unreachable public destinations. Count features as well as paths. Opening one narrow corridor through empty scenery does not complete an area. Deliver working slices without waiting for the last pool or the last photographic detail.
-3. **Make travel continuous and explain remaining work.** Validate every transition, both map layers, the optional status display and mobile performance. Keep existing authored regions during migration. Let measured shortcomings determine where loading changes are needed.
-4. **Finish each area.** Queue precise follow-ups from its own photographs. Quality work can proceed alongside coverage after the audit if it has a separate owner and cannot delay an access fix. Continue to use the Elena standard for the final verdict.
+3. **Make travel continuous and explain remaining work.** Validate every transition, all three map layers, the optional status display and mobile performance. Keep existing authored regions during migration. Let measured shortcomings determine where loading changes are needed.
+4. **Finish each area.** Queue precise follow-ups from its own photographs. Start new cosmetic work in Wave 3 after parity and access certification. Continue to use the Elena standard for the final verdict.
 
 This plan governs production `main`. It leaves the historical pilot branch, legacy Walk, the notes service and pairing alone. No release is implied by merging this document.
 
@@ -53,9 +53,9 @@ D combines the following contract. A, B and C each emit the relevant fields inde
 
 Report exact counts and missing IDs per area and globally. Use distinct physical Base IDs as the parity denominator, including unplaced or unresolved physical items. The numerator is verified equivalent plus richer IDs. Show exclusions and reasons separately. For access report reachable public destinations / all public destinations and passed directed traversals / all required directed traversals. Report unknowns, untested edges, unresolved duplicates and restricted-boundary failures alongside these fractions. A zero denominator is unassessed. Never round a partial result to complete.
 
-## Two independent map layers
+## Independent map layers
 
-The map offers a layer switch, text and symbol legends, and selectable areas, paths and defects. Unchecked, missing evidence and stale records use a distinct hatched question mark on either layer. Zooming out must preserve blockers and untested counts. Never hide a broken branch behind a good average.
+[Wave 2](WAVE_2.md#visitor-map-and-dashboard) adds geometry to the two ratings below. The map offers a layer switch, text and symbol legends, and selectable areas, paths and defects. Unchecked, missing evidence and stale records use a distinct hatched question mark on any layer. Zooming out must preserve blockers and untested counts. Never hide a broken branch behind a good average.
 
 | Walking layer | Meaning | Finish layer | Meaning |
 |---|---|---|---|
@@ -77,7 +77,7 @@ In C, identify a representative physical phone and desktop and record browser, t
 ## Release decisions
 
 - **Audit accepted** when all 13 inventories and their shared boundaries reconcile, all observations have owners, missing sources and unknowns are counted, each area has an independent browser and photo review, and E links prioritised, reproducible repair issues. Do not infer that the resort is walkable.
-- **Whole resort walkable at Base coverage** when both access fractions and parity are 100% on the deployed revision, all physical IDs accounted for, no unclassified access or untested public segment remains, negative boundary checks pass, and no protected visuals or functionality regress. Require desktop, physical phone, repeated transition, two-layer map, inspection toggle and live checks. Yellow and blue areas remain visible in the finish queue.
+- **Whole resort walkable at Base coverage** when both access fractions and parity are 100% on the deployed revision, all physical IDs accounted for, no unclassified access or untested public segment remains, negative boundary checks pass, and no protected visuals or functionality regress. Require desktop, physical phone, repeated transition, three-layer map, inspection toggle and live checks. Yellow and blue areas remain visible in the finish queue.
 - **Elena complete** requires a separate independent verdict against the six controls and each area's own full-size photographs. No estimates silently become measurements. Keep unknown finish claims open until evidence arrives.
 
 Every repair ticket from E must name the smallest reproducible site, stable IDs, neighbouring owner, current and expected behaviour, route into and out of it, protected boundary, actual camera links, photo IDs or precise missing shot, file reservations, acceptance checks, dependencies and rollback. Split shared infrastructure from area edits. Revert or repair a regression in a reviewed PR and invalidate the affected report entries. Never quietly drop a failing route.
