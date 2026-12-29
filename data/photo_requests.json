@@ -397,12 +397,30 @@
         -130.0,
         3.0
       ],
-      "ask": "Calle Alberto: one photo along the lane from each end.",
-      "why": "no photos at all in the north lanes",
+      "ask": "From public paving take an overlapping eye-level sequence in both directions between the signed Juan Gris junction and the Cervantes steps. Keep both paving edges, wall feet, gates, side turns and signs in consecutive frames. Include the ground beyond the CALLE DE ALBERTO plaque at Juan Gris. Stop at any restriction and photograph it from the public side.",
+      "why": "IMG_3143 and IMG_3144 show the Juan Gris end and IMG_2448 and IMG_2449 show Cervantes. The intervening margins and continuity of the public path are unverified.",
       "priority": 1,
       "radius": 10,
       "since": "2026-10-27",
       "status": "open"
+    },
+    {
+      "id": "alberto-cervantes-reverse",
+      "area": "cervantes",
+      "ask": "From the public side of the Alberto mouth, look back towards Cervantes. Include both step corners, both paving seams, the smooth ramp, hedge foot, signs and opposite wall in one frame. If access is restricted, stay on Cervantes and show the restriction and both corners from there.",
+      "why": "IMG_2448 and IMG_2449 look along Cervantes. The reverse is needed to place both edges where Alberto meets the crossing.",
+      "status": "open",
+      "at": [
+        -114.16,
+        30.69
+      ],
+      "look": [
+        -112.59,
+        33.32
+      ],
+      "priority": 1,
+      "radius": 6,
+      "since": "2026-12-28"
     },
     {
       "id": "isabel",

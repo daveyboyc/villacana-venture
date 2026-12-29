@@ -17,6 +17,10 @@ Updated 28 December 2026. The coordinator is not scheduled yet.
 
 Removed the transfer through the closed leaf. Keep both approaches, mesh restriction and the gravel to pink paving return. No change to Base, placement estimates or finish. Keep the original audit as the pre-repair record. [Public replay passed on b301616](https://github.com/daveyboyc/villacana-venture/issues/675#issuecomment-8166428682).
 
+## Alberto turn · #652
+
+[Replay and independent review](reviews/alberto-652/README.md) · [#720](https://github.com/daveyboyc/villacana-venture/pull/720). Station 95.5 stops 1.76 m into the north turn. The strip ends after 2 m. Both longitudinal paths work. The approach from Juan Gris cannot start. Keep the gap open in the register pending the reverse and overlapping edge views. Preserve the south limit and the separate Eva porch.
+
 ## Picasso entry · #661
 
 [Replay both approaches and inspect the photographs](reviews/picasso-661/README.md) · [#710](https://github.com/daveyboyc/villacana-venture/pull/710). The lowered beam stops the player from both sides. Back up and use the brick path west of the island. The raised exit remains open in the simulation. Retire the direct diagonal through the arm and flag the planter at the old north-lanes endpoint for the next survey. No grade change. Both island-end photos remain outstanding.
