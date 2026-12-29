@@ -47,6 +47,11 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 29 December 2026 · Juan Gris west patio integration (#754, #756)
+- [#789](https://github.com/daveyboyc/villacana-venture/pull/789) adds a per-region loader and all eight inferred west patios. [Lane and patio comparisons](reviews/juan-gris-754/README.md) include both rollback modes. The independent review passed inheritance on `1953ecfb` and left Elena finish open.
+- Villacana granted the index slot after #742. Merged `e85ed226` into the builder branch. The source patch matches the reviewed patch. Regenerated the three shared indexes. Reference and placement checks passed. The archived #787 scene digest also fails its freshness test on unmodified `e85ed226`.
+- The [PR checkpoint](https://github.com/daveyboyc/villacana-venture/pull/789) tracks the integrated head, CI, North Pool review and re-verification. No deployment claim.
+
 ### 29 December 2026 · Middle Pool south arch and gate (#617)
 - **Asked for:** the missing arch, double gate and bench planter at the pool end of Calle Silvia.
 - **Evidence:** IMG_2334, IMG_2335, IMG_2192.
