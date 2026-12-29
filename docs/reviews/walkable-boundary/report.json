@@ -1,7 +1,7 @@
 {
  "issue": 783,
  "boundaryVersion": 1,
- "probedAt": "0a5140f25f6f40800290fa49ef6874545861b1f7",
+ "probedAt": "2fe983e8f4fb1c75a6bdd89b27ad4582293e0152",
  "boundaryArea": 99360,
  "openArea": 7285,
  "openOutside": 14,
@@ -47,7 +47,7 @@
      "metres": 18.4
     }
    ],
-   "ticket": 679
+   "ticket": "679, #676, #678"
   },
   {
    "id": "path-route:cervantes",

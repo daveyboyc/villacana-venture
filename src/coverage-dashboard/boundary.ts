@@ -23,12 +23,12 @@ export function boundarySvg() {
   const asked = questions.map((q, i) => `
     ${q.ring ? `<polygon class="outline-ask" points="${q.ring.join(" ")}"/>` : ""}
     ${q.line ? `<polyline class="outline-ask" points="${q.line.join(" ")}"/>` : ""}
-    <g data-boundary="${note(`Question ${i + 1} · ${q.text} Now ${q.status}.`)}">
-      <circle class="outline-point" fill="#e06c00" cx="${q.at[0]}" cy="${q.at[1]}" r="6.5"/>
-      <text class="outline-number" x="${q.at[0]}" y="${q.at[1] + 3}">${i + 1}</text></g>`);
+    <g data-boundary="${note(`Question ${i + 1} · ${q.text} (${q.status})`)}">
+      <circle class="outline-point" fill="#e06c00" cx="${q.at[0]}" cy="${q.at[1]}" r="10"/>
+      <text class="outline-number" x="${q.at[0]}" y="${q.at[1] + 4}">${i + 1}</text></g>`);
   const stops = blocked.map((d) => `
     <g data-boundary="${note(`Blocked today · ${d.name}${d.ticket ? " · #" + d.ticket : " · no ticket yet"}`)}">
-      <circle class="outline-point" fill="#ad3024" cx="${d.at[0]}" cy="${d.at[1]}" r="4.5"/></g>`);
+      <circle class="outline-point" fill="#ad3024" cx="${d.at[0]}" cy="${d.at[1]}" r="5.5"/></g>`);
   return `<g><polygon class="outline-area" points="${ring.join(" ")}"/></g>${lines.join("")}${stops.join("")}${asked.join("")}`;
 }
 

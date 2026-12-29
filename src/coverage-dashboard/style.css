@@ -261,7 +261,7 @@ li { border-bottom: 1px solid var(--line); }
 #map .outline-area { fill: #00806c14; stroke: none; }
 #map .outline-ask { fill: none; stroke: #e06c00; stroke-width: 1.2; stroke-dasharray: 3 3; }
 #map .outline-point { cursor: pointer; stroke: white; stroke-width: 1; }
-#map .outline-number { fill: white; font: bold 8px system-ui, sans-serif; text-anchor: middle; pointer-events: none; }
+#map .outline-number { fill: white; font: bold 12px system-ui, sans-serif; text-anchor: middle; pointer-events: none; }
 #boundary-key { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; }
 #boundary-key b.dot { display: inline-block; width: 13px; height: 13px; border-radius: 50%; vertical-align: -1px; }
 #boundary-key [aria-live] { font-weight: 600; }

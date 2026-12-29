@@ -118,7 +118,8 @@ GATES = [
     ("guillermo-beach-gate", "Lower Guillermo gate to the paseo", [-6.6, 131.9], [-3.4, 134.6], 645),
 ]
 TICKETS = {"loira": 656, "bolivia": 655, "alberto": 652, "isabel": 653, "patricia": 677, "silvia-north": 644,
-           "silvia-south": 644, "guillermo": 645, "eva-west-footpath": 676, "dali": 679, "dali-shared-footpath": 680,
+           "silvia-south": 644, "guillermo": 645, "eva-west-footpath": 676, "dali": "679, #676, #678",  # three stretches
+            "dali-shared-footpath": 680,
            "picasso-beach-lane": 641, "paseo-east": None, "paseo-west": None}
 
 
