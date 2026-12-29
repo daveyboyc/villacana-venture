@@ -61,6 +61,40 @@ function producers(metadata, initial, findings) {
   return {registry,delta};
 }
 
+// The v1 axis-aligned envelope of the diagonal sea includes most inland houses.
+// Intersect the actual seafront rings and path segments with the candidate box.
+function areaLocator(areas,skeleton) {
+  const inland = legacy.locator(areas.map(a=>({...a,match:{...a.match,seafront:[]}})),skeleton);
+  const coast = areas.flatMap(a=>(a.match.seafront||[]).map(k=>[a.id,skeleton.seafront[k]]));
+  function intersects([x,z,u,v], {points,ring,width=0}) {
+    const path = ring || points;
+    let inside = false;
+    for (let i=ring ? 0 : 1; i<path.length; i++) {
+      const [a,b] = path[(i+path.length-1)%path.length], [c,d] = path[i];
+      if (ring && (b>z)!==(d>z) && x < a+(z-b)*(c-a)/(d-b)) inside = !inside;
+      let lo=0, hi=1;
+      for (const [from,to,min,max] of [[a,c,x-width,u+width],[b,d,z-width,v+width]]) {
+        if (from===to) {
+          if (from<min || from>max) hi=-1;
+        } else {
+          const t=(min-from)/(to-from), w=(max-from)/(to-from);
+          lo=Math.max(lo,Math.min(t,w));
+          hi=Math.min(hi,Math.max(t,w));
+        }
+      }
+      if (lo<=hi) return true;
+    }
+    return inside;
+  }
+  return (bounds,tags=[]) => {
+    const row = inland(bounds,tags);
+    if (!bounds || tags.length) return row;
+    const hits = sorted([...row.areas,...coast.filter(([,s])=>intersects(bounds,s)).map(([id])=>id)]);
+    const owner = hits.length===1 ? hits[0] : 'whole-resort';
+    return {owner,area:owner,areas:hits,areaBasis:hits.length ? 'candidate' : 'unassigned'};
+  };
+}
+
 function sources() {
   const input = legacy.sourceInventory();
   const {features,authoredRecords,gaps,findings} = legacy.inventory(input,{});
@@ -71,6 +105,8 @@ function sources() {
     if (!digest) issues.push({type:'missing-original',id});
     return {id,areas,digest,checks:checks?.map(({feature,result,render}) => ({feature,result,render}))};
   });
+  const locate = areaLocator(input.areas,input.skeleton);
+  for (const f of features) if (f.areaBasis !== 'graph') Object.assign(f,locate(f.bounds));
   const files = new Map();
   for (const row of [...features,...authoredRecords]) {
     if (!files.has(row.source)) files.set(row.source, existsSync(row.source) ? hash(readFileSync(row.source)) : null);
@@ -97,7 +133,7 @@ function sources() {
   for (const r of authoredRecords) if (!r.aliases.length) issues.push({type:'unmatched-authored',id:r.id});
   return {features,authoredRecords,gaps,photos,issues,initial:readFileSync(baseline,'utf8').trim().split('\n'),
     areas:input.areas.map(a => a.id).filter(id => id !== 'whole-resort'),
-    locate:legacy.locator(input.areas,input.skeleton), props:input.skeleton.props};
+    locate, props:input.skeleton.props};
 }
 
 function aliases(features, findings) {
@@ -135,7 +171,15 @@ function context(g, resolve) {
   const patio = path.find(n => /^jg-west-patio-\d+($|-)/.test(n))?.match(/^jg-west-patio-\d+/)[0];
   const links = resolve(patio ? [patio] : g.sourceId ? [g.sourceId] : path);
   const reason = reasons[g.producer] || (g.producer === 'addBuildings' && g.line ? 'Registry outline stroke' : undefined);
-  return {links,reason,shape:[g.name,g.sprite,g.kind,g.shape,g.vertices,g.materials]};
+  // A producer can repeat the same source under an alias or nested wrapper.
+  // Only reduce unambiguous source names. Preserve all unnamed or local subparts.
+  const canonicalPath = [];
+  for (const name of path) {
+    const ids = resolve([name]);
+    if (ids.length !== 1) canonicalPath.push(name);
+    else if (canonicalPath.at(-1) !== ids[0]) canonicalPath.push(ids[0]);
+  }
+  return {links,reason,canonicalPath,shape:[canonicalPath.join('/'),g.sprite,g.kind,g.shape,g.vertices,g.materials]};
 }
 
 function ledger(source, previous) {
@@ -186,7 +230,7 @@ function ledger(source, previous) {
     const output = [];
     for (const group of chunk.groups) {
       const {parts:members,...g} = group;
-      const {links,reason,shape} = context(g,resolve);
+      const {links,reason,shape,canonicalPath} = context(g,resolve);
       const producer = pilot ? 'afterlight/'+mode : g.producer;
       if (!pilot) {
         const declared = catalog.registry.get(producer);
@@ -196,8 +240,8 @@ function ledger(source, previous) {
       // Leaves are parts of the plant, never a million independent site features.
       const foliage = /-(leaves|stalks)(-|$)/.test(g.name);
       const seed = key([producer,shape]);
-      const plant = foliage && 'plant:'+key([producer,g.name.split('/').slice(0,-1),g.plantRoot]);
-      const fallback = g.sprite || g.name;
+      const plant = foliage && 'plant:'+key([producer,canonicalPath.slice(0,-1),g.plantRoot]);
+      const fallback = g.sprite || canonicalPath.join('/');
       const memberVariant = g.name.endsWith(':far') ? 'far' : null;
       const rows = [];
       for (const p of members) {
@@ -286,7 +330,8 @@ function ledger(source, previous) {
       if (!row.sourceId) unresolved.push(row.id);
       row.status = row.sourceId ? 'candidate' : 'unresolved';
       row.evidence = f?.evidence || [];
-      row.sourceHash = f?.sourceHash || null;
+      row.hashBasis = f?.sourceHash ? 'feature-file' : 'producer-files';
+      row.sourceHash = f?.sourceHash || hash(JSON.stringify(row.producers.map(id=>[id,catalog.registry.get(id)?.sourceHash])));
       row.dependencies = sorted(row.producers.flatMap(p => {
         const mod = catalog.registry.get(p)?.module;
         const dependency = mod && catalog.registry.get('area/'+mod+'/dependencies');
@@ -326,7 +371,21 @@ async function priorExport(path) {
   let done = false;
   for await (const line of createInterface({input:stream})) {
     const r = JSON.parse(line);
-    if (r.version === 2) previous.digest = r.inputDigest;
+    if (r.version === 2 && r.partModes) {
+      // The committed index contains exactly the memberships used by the raw reader.
+      if (!r.inputDigest || !r.summary) throw Error('Incomplete previous v2 index');
+      previous.digest = r.inputDigest;
+      previous.producers = r.summary.producers.map(p=>p.id);
+      previous.sources = r.features.map(f=>f.id);
+      previous.physical = r.candidates.map(c=>c.id);
+      for (const c of r.candidates) for (const [id,mask] of c.parts) {
+        previous.parts.add(id);
+        seen.set(id,(seen.get(id) || 0) | mask);
+      }
+      if (r.summary.distinctParts !== seen.size || r.summary.observedIds !== r.candidates.length)
+        throw Error('Incomplete previous v2 index');
+      done = true;
+    } else if (r.version === 2) previous.digest = r.inputDigest;
     else if (r.summary) {
       previous.producers = r.summary.producers.map(p=>p.id);
       done = true;
@@ -389,4 +448,4 @@ async function run(values) {
   }
 }
 
-module.exports = { ledger, sources, run, priorExport, fingerprint };
+module.exports = { areaLocator, ledger, sources, run, priorExport, fingerprint };

@@ -1,0 +1,95 @@
+// Produce a compact, versioned snapshot from a completed --v2 stream.
+// All physical candidates and part IDs survive. Regenerate the stream for individual matrices.
+const { createReadStream, readFileSync, writeFileSync, existsSync } = require('node:fs');
+const { createInterface } = require('node:readline');
+const { createGunzip, gzipSync } = require('node:zlib');
+const { createHash } = require('node:crypto');
+const assert = require('node:assert/strict');
+const { fingerprint } = require('./base-inventory.cjs');
+
+const out = 'docs/coverage/base-v2/';
+const read = path => JSON.parse(readFileSync(path,'utf8'));
+const hash = input => createHash('sha256').update(input).digest('hex');
+
+function areaEvidence(photos,features) {
+  const rows = [];
+  const ids = new Set(features.map(r => r.id));
+  const refs = new Map(photos.map(r => [r.id,r.digest]));
+  for (const {id} of read('data/areas.json').areas) {
+    if (id === 'whole-resort') continue;
+    const dir = 'docs/coverage/areas/'+id+'/';
+    const report = read(dir+'inventory.json');
+    const {revision,records,features:prior} = report.combinedReport || report;
+    const legacy = prior || records.filter(r=>r.category==='feature');
+    const ledger = dir+(existsSync(dir+'photos.json') ? 'photos.json' : 'photos.md');
+    const text = readFileSync(ledger,'utf8');
+    const matches = [], unmatched = [];
+    for (const [name,digest] of refs) {
+      if (digest && text.includes(digest.slice(0,16))) matches.push(name);
+      else if (text.includes(name)) unmatched.push(name);
+    }
+    rows.push({id,revision,ledger,ledgerHash:hash(text),matchingPhotoDigests:matches.sort(),
+      mentionedWithoutMatchingDigest:unmatched.sort(),
+      previousFeatures:legacy.length,missingPriorIds:legacy.filter(r=>!ids.has(r.id)).map(r=>r.id),
+      currentSourceCandidates:features.filter(r=>r.areas.includes(id)).map(r=>r.id).sort()});
+  }
+  return rows;
+}
+
+async function compact(file) {
+  const stream = createGunzip();
+  createReadStream(file).on('error',e=>stream.destroy(e)).pipe(stream);
+  const snapshot = {}, parts = new Map(), seen = new Set(), byMode = {}, afterlight = {};
+  for await (const line of createInterface({input:stream})) {
+    const row = JSON.parse(line);
+    if (!row.mode) {
+      Object.assign(snapshot,row);
+      continue;
+    }
+    const {mode,rows} = row;
+    byMode[mode] = (byMode[mode] || 0) + rows.length;
+    if (row.reason) continue;
+    const mask = {layout:1,details:2,small:4}[mode];
+    if (!mask) {
+      (afterlight[mode] ??= []).push({name:row.name,visible:row.visible,
+        members:rows.map(([id,part])=>id==='unresolved:'+part ? part : [id,part])});
+      continue;
+    }
+    for (const [id,part] of rows) {
+      if (!parts.has(id)) parts.set(id,new Map());
+      const members = parts.get(id);
+      members.set(part,(members.get(part) || 0) | mask);
+      seen.add(part);
+    }
+  }
+  const {summary,candidates,features,photos} = snapshot;
+  assert.equal(snapshot.version,2);
+  assert.equal(snapshot.inputDigest,fingerprint(),'Capture inputs have changed');
+  assert.equal(snapshot.originalsDigest,hash(JSON.stringify(photos)));
+  assert.equal(summary.observedIds,parts.size);
+  assert.equal(summary.distinctParts,seen.size);
+  for (const [mode,m] of Object.entries(summary.modes)) assert.equal(byMode[mode],m.observations);
+  assert.deepEqual([...parts.keys()].sort(),candidates.map(c=>c.id).sort());
+  snapshot.afterlight = afterlight;
+  snapshot.partModes = {layout:1,details:2,small:4};
+  for (const c of candidates) {
+    c.parts = [...parts.get(c.id)].sort(([a],[b])=>a<b ? -1 : a>b ? 1 : 0);
+  }
+  candidates.sort((a,b)=>a.id.localeCompare(b.id));
+  const areas = areaEvidence(photos,features);
+  const checked = new Set(areas.flatMap(a=>a.matchingPhotoDigests));
+  const byFeature = new Map();
+  for (const {id,checks} of photos) for (const check of checks || []) {
+    const key = 'base:'+check.feature;
+    if (!byFeature.has(key)) byFeature.set(key,[]);
+    byFeature.get(key).push([id,check.result]);
+  }
+  const evidence = {revision:snapshot.revision,originals:photos.length,matchedPriorDigests:checked.size,
+    legacyChecks:Object.fromEntries(byFeature),
+    noPriorDigest:photos.filter(p=>!checked.has(p.id)).map(p=>p.id),areas};
+  writeFileSync(out+'evidence.json',JSON.stringify(evidence,null,2)+'\n');
+  const packed = gzipSync(JSON.stringify(snapshot)+'\n');
+  writeFileSync(out+'inventory.json.gz',packed);
+  console.log('Indexed',parts.size,'IDs and',seen.size,'unique parts in',packed.length,'bytes');
+}
+compact(process.argv[2]).catch(error=>{ console.error(error); process.exitCode=1; });

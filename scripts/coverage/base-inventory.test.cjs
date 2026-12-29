@@ -26,10 +26,20 @@ function check(groups, registration=meta, prior) {
 test('identical source aliases, repeated modes and collision dependencies count once', () => {
   const {summary,records} = check({details:[{...g,name:'named/model:named'}]});
   assert.equal(summary.observedIds,1);
+  assert.equal(summary.distinctParts,1);
   assert.equal(summary.modules,1);
   assert.equal(summary.collisionRings,1);
   assert.deepEqual(records.collisions[0].modes,['layout','details','small']);
   assert.deepEqual(summary.counts,{});
+});
+
+test('same-mode aliases flag a duplicate without swallowing subparts', () => {
+  const {summary,records} = check({details:[g,{...g,name:'model:named'},
+    {...g,name:'named/trim'},{...g,name:'model:named/glass'}]});
+  assert.equal(summary.observedIds,1);
+  assert.equal(summary.distinctParts,3);
+  assert.equal(summary.counts['duplicate-part'],1);
+  assert.equal(records.issues.find(i=>i.type==='duplicate-part').copies,2);
 });
 
 test('unregistered emitter and unknown physical item both survive with their reason', () => {
@@ -102,4 +112,35 @@ test('the actual browser scan includes the draped parent of each plant and keeps
   assert.deepEqual(row.plantRoot.slice(12,15),[8,3,4]);
   assert.deepEqual(row.parts[0].matrix.slice(12,15),[9,3,4]);
   assert.deepEqual(row.parts[0].bounds,legacy.groups[0].parts[0]);
+});
+
+test('coastal bounds follow the beach ring and promenade, including shared edges', () => {
+  const { areaLocator } = require('./base-inventory.cjs');
+  const locate = areaLocator([{id:'beach',match:{seafront:['beach']}},{id:'path',match:{seafront:['paseo']}}],
+    {pools:[],boundaryReference:{roads:[]},areas:[],seafront:{
+      beach:{ring:[[0,0],[10,0],[10,10]]}, paseo:{points:[[0,0],[10,10]],width:1}
+    }});
+  assert.deepEqual(locate([0,8,2,10]).areas,[]);
+  assert.equal(locate([8,1,9,2]).owner,'beach');
+  assert.deepEqual(locate([4,4,5,5]).areas,['beach','path']);
+  assert.equal(locate([4,4,5,5],['given']).owner,'given');
+});
+
+
+test('read committed membership masks and refuse a truncated baseline', async t => {
+  const { mkdtempSync, writeFileSync, rmSync } = require('node:fs');
+  const { gzipSync } = require('node:zlib');
+  const { priorExport } = require('./base-inventory.cjs');
+  const dir = mkdtempSync(require('node:path').join(require('node:os').tmpdir(),'base-v2-'));
+  t.after(()=>rmSync(dir,{recursive:true,force:true}));
+  const file = dir+'/inventory.json.gz';
+  const index = {version:2,inputDigest:'example',partModes:{layout:1,details:2,small:4},
+    features:[{id:'a'}],candidates:[{id:'a',parts:[['p',3]]}],
+    summary:{distinctParts:1,observedIds:1,producers:[{id:'a'}]}};
+  writeFileSync(file,gzipSync(JSON.stringify(index)));
+  const prior = await priorExport(file);
+  assert.deepEqual([...prior.variants],['p@3']);
+  index.candidates[0].parts = [];
+  writeFileSync(file,gzipSync(JSON.stringify(index)));
+  await assert.rejects(priorExport(file),/Incomplete/);
 });
