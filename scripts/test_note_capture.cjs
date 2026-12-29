@@ -41,8 +41,9 @@ const { buildSync } = require("esbuild");
         standing: () => ({ position: [0, -1.62, 3], view: "first" }),
         resetInput() {},
         links: () => ({ openUrl: location.href, inspectUrl: location.href }),
-      }).capture();
+      });
     });
+    await page.keyboard.press("KeyN");
     await page.waitForSelector("#play-notes-overlay:not([hidden])");
     await page.evaluate(() => Object.assign(window.__pilot.store.value, { time: "midday", quality: "performance" }));
     await page.setViewportSize({ width: 420, height: 372 });
