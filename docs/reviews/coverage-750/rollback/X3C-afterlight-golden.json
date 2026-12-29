@@ -1,0 +1,32 @@
+{
+  "revision": "aa76032147f559d33949553f5995ceef1056f266",
+  "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+  "browser": "156.0.8078.79",
+  "recordedAt": "2026-12-29T14:21:48.161Z",
+  "rollback": true,
+  "id": "X3C",
+  "mode": "afterlight",
+  "light": "golden",
+  "camera": {
+    "position": [
+      -107.8,
+      2.3155,
+      -61.9
+    ],
+    "yaw": 258,
+    "pitch": -12,
+    "fov": 62,
+    "aspect": 1.7777777777777777,
+    "light": "golden",
+    "region": "elena",
+    "quality": "performance",
+    "walkable": true
+  },
+  "size": [
+    800,
+    450
+  ],
+  "dpr": 1,
+  "sha256": "f7c8f132e1bf3a1bd58c57104d96e82c83076da63cf406730b14cdd5aac1990f",
+  "findings": []
+}

@@ -3177,7 +3177,6 @@ function buildResidencesOfficeAndPatios(
   const timber = batch(mats.base.timber);
   const azulejo = batch(mats.azulejo);
   const ironBlack = batch(mats.base.ironBlack);
-  const ironGreen = batch(mats.base.ironGreen);
   const steel = batch(mats.base.steel);
   const grass = batch(mats.base.lawn);
 
@@ -3805,18 +3804,10 @@ function buildResidencesOfficeAndPatios(
           const bedY = Math.min(gSW, gSE, gNW) + wallH - 0.04;
           extrudePoly(grass, grass, [cSW, cSE, cNE, cNW], bedY - 0.35, bedY);
 
-          // Square white lantern mounting plinth + dark-green bolted steel baseplate flush on top of corner wall at junctionLantern (-78.3, 10.3)
+          // White mounting plinth for the shared bolted lantern flush on top of corner wall at junctionLantern (-78.3, 10.3)
           const [lx, lz] = cervantesEastDetails.junctionLantern.at as P2;
           const lg = x3Y(lx, lz);
           orientedSolid(plasterClean, lx, lz, tx, tz, 0.54, 0.54, lg - 0.3, lg + wallH + 0.02, lg);
-          orientedSolid(ironGreen, lx, lz, tx, tz, 0.28, 0.28, lg + wallH + 0.01, lg + wallH + 0.06);
-          for (const su of [-0.1, 0.1]) {
-            for (const sv of [-0.1, 0.1]) {
-              const bxBolt = lx + tx * su - tz * sv;
-              const bzBolt = lz + tz * su + tx * sv;
-              rod(steel, v3(bxBolt, lg + wallH + 0.05, bzBolt), v3(bxBolt, lg + wallH + 0.085, bzBolt), 0.013, 0.013, 6);
-            }
-          }
         }
       }
     }

@@ -61,7 +61,7 @@ async function screenshot(page,dir,file) {
   const bytes = await page.screenshot({path:path.join(dir,file),type:'jpeg',quality:87})
   return { file, sha256:hash(bytes) }
 }
-async function profile(browser,url,dir,touch,findings) {
+async function profile(browser,url,dir,touch,findings,measure=false) {
   const page = await auditPage(browser,touch,findings)
   const name = touch ? 'touch-emulation':'desktop'
   console.error('Profiling',name)
@@ -83,6 +83,19 @@ async function profile(browser,url,dir,touch,findings) {
     const ext = gl.getExtension('WEBGL_debug_renderer_info')
     return { dpr:devicePixelRatio,renderer:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):null }
   })
+  if (measure) await page.evaluate(()=>{
+    // Three resets its counters between passes. Count the whole pipeline instead.
+    const {pipeline}=window.__pilot
+    const {info}=pipeline.renderer
+    info.autoReset=false
+    const draw=pipeline.render.bind(pipeline)
+    pipeline.render=(...args)=>{
+      info.reset()
+      draw(...args)
+      const {calls,triangles}=info.render
+      window.run?.draws.push([calls,triangles])
+    }
+  })
   const stick = touch ? await page.locator('#stick').boundingBox() : null
   const trips=[]
   for (let n=1;n<=3;n++) {
@@ -91,7 +104,7 @@ async function profile(browser,url,dir,touch,findings) {
     for (const to of ['elena','eva']) {
       const forward = to==='elena'
       await page.evaluate(()=>{
-        const run = window.run = { times:[],pauses:[],prev:performance.now(),frames:window.__pilot.frames }
+        const run = window.run = { times:[],pauses:[],draws:[],prev:performance.now(),frames:window.__pilot.frames }
         const veil = document.querySelector('#veil')
         run.listener = new MutationObserver(()=>{
           if (veil.classList.contains('on')) run.open = performance.now()
@@ -122,7 +135,7 @@ async function profile(browser,url,dir,touch,findings) {
         await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
         cancelAnimationFrame(run.token)
         run.listener.disconnect()
-        return { framesMs:run.times.slice(1), veilMs:run.pauses, jsHeapBytes:performance.memory?.usedJSHeapSize??null }
+        return { ...(run.draws.length ? {draws:run.draws} : {}), framesMs:run.times.slice(1), veilMs:run.pauses, jsHeapBytes:performance.memory?.usedJSHeapSize??null }
       })
       legs.push({to, end:await actual(page), ...samples})
       if (forward && n===1) captures.push(await screenshot(page,dir,name+'-pool.jpg'))
@@ -222,36 +235,43 @@ async function comparePilot(browser,url,dir,findings) {
   return views
 }
 
+async function openBase(page,url,mode,pose,lighting=false) {
+  await page.goto(url+'/photos-ref/manifest.json')
+  await page.setContent('<!doctype html><style>html,body{margin:0;height:100%}iframe{display:block;border:0;width:100vw;height:100vh}</style><iframe></iframe>')
+  await page.evaluate(({mode,pose,lighting})=>{
+    // Inspect only installs its actual golden finish for a connected Roam host.
+    if (lighting) window.connectRoam=surface=>{ window.surface=surface }
+    window.readRoamCamera=()=>window.target
+    window.setTarget=([x,z,yaw,pitch],fov=62,golden=false,eye=1.62)=>{
+      window.target={ x,z,yaw:yaw*Math.PI/180,pitch:pitch*Math.PI/180,eye,fov,golden }
+    }
+    window.setTarget(pose)
+    document.querySelector('iframe').src='/slice.html?view=overview&embedded=1&compare=roam&ao=0&debugScene=1&details='+(mode==='layout'?0:1)
+  },{mode,pose,lighting})
+  const frame=await (await page.waitForSelector('iframe')).contentFrame()
+  await frame.waitForFunction(()=>document.querySelector('#scene')?.dataset.ready==='true'&&window.villacanaScene)
+  await frame.evaluate(({width,height})=>{
+    const bounds=document.querySelector('#scene').getBoundingClientRect()
+    if (bounds.width!==width||bounds.height!==height) throw Error('Base viewport mismatch: '+bounds.width+' × '+bounds.height)
+    const scene=window.villacanaScene
+    const original=scene.onBeforeRender
+    scene.onBeforeRender=function(...args){
+      original.apply(this,args)
+      const c=args[2]
+      // The seafront Water pass renders another perspective view below the
+      // sea into a texture. Read the comparison camera, never that reflection.
+      if (c.isPerspectiveCamera && c.rotation.order==='YXZ') window.lastCamera=c
+    }
+  },page.viewportSize())
+  return frame
+}
+
 // Feed Inspect's comparison camera exactly the same horizontal location, lens, bearing
 // and tilt. Keep each renderer's own standing height so vertical discrepancies show up.
 async function compareBase(browser,url,dir,views,findings) {
   for (const mode of ['layout','details']) {
     const page=await auditPage(browser,false,findings)
-    await page.goto(url+'/photos-ref/manifest.json')
-    await page.setContent('<!doctype html><style>html,body{margin:0;height:100%}iframe{display:block;border:0;width:100vw;height:100vh}</style><iframe></iframe>')
-    await page.evaluate(({mode,pose})=>{
-      window.readRoamCamera=()=>window.target
-      window.setTarget=([x,z,yaw,pitch])=>{
-        window.target={ x,z,yaw:yaw*Math.PI/180,pitch:pitch*Math.PI/180,eye:1.62,fov:62,golden:false }
-      }
-      window.setTarget(pose)
-      document.querySelector('iframe').src='/slice.html?view=overview&embedded=1&compare=roam&ao=0&debugScene=1&details='+(mode==='layout'?0:1)
-    },{mode,pose:views[0].pose})
-    const frame=await (await page.waitForSelector('iframe')).contentFrame()
-    await frame.waitForFunction(()=>document.querySelector('#scene')?.dataset.ready==='true'&&window.villacanaScene)
-    await frame.evaluate(({width,height})=>{
-      const bounds=document.querySelector('#scene').getBoundingClientRect()
-      if (bounds.width!==width||bounds.height!==height) throw Error('Base viewport mismatch: '+bounds.width+' × '+bounds.height)
-      const scene=window.villacanaScene
-      const original=scene.onBeforeRender
-      scene.onBeforeRender=function(...args){
-        original.apply(this,args)
-        const c=args[2]
-        // The seafront Water pass renders another perspective view below the
-        // sea into a texture. Read the comparison camera, never that reflection.
-        if (c.isPerspectiveCamera && c.rotation.order==='YXZ') window.lastCamera=c
-      }
-    },desktop)
+    const frame=await openBase(page,url,mode,views[0].pose)
     for (const view of views) {
       console.error(view.id,mode)
       await page.evaluate(p=>window.setTarget(p),view.pose)
@@ -372,6 +392,9 @@ function record(views,profiles,findings,browser,out,dir) {
   if (report.errors.length) throw Error(report.errors.join('\n'))
 }
 async function main() {
+  if (process.argv.includes('--v2')) return require('./protected/run.cjs').main({
+    launch, profile, fingerprint, openBase, desktopTurn, pilot, auditPage, readCamera, stats, git, hash, desktop, tier, cameraMatches
+  })
   const {values:{url,out,images,check}}=parseArgs({options:{
     url:{type:'string',default:'http://localhost:4553'},out:{type:'string',default:'layout-checks.local/views.json'},
     images:{type:'string'},check:{type:'boolean'}
@@ -397,5 +420,5 @@ async function main() {
     record(views,profiles,findings,browser.version(),out,dir)
   } finally { await browser.close() }
 }
-module.exports={cameraMatches,stats,fingerprint,verifyView,verify,checkFrames}
+module.exports={hash,git,cameraMatches,stats,fingerprint,verifyView,verify,checkFrames}
 if (require.main===module) main().catch(error=>{ console.error(error); process.exitCode=1 })

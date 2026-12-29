@@ -1,0 +1,156 @@
+{
+    "version": 1,
+    "id": "2026-12-29T10-45-00Z_elena-south_7qjt",
+    "createdAt": "2026-12-29T10:45:00.865Z",
+    "status": "open",
+    "comment": "Needs fixing",
+    "area": {
+        "id": "elena-south",
+        "name": "Calle Elena \u00b7 south",
+        "distanceM": 0.4
+    },
+    "camera": {
+        "position": [
+            -137.72081982771482,
+            1.62232621595114,
+            85.12234113849597
+        ],
+        "lookAt": [
+            -137.437072678709,
+            1.1313507047312603,
+            85.94601012711546
+        ],
+        "direction": [
+            0.2837471490058257,
+            -0.4909755112198796,
+            0.8236689886194841
+        ],
+        "yawDeg": 161,
+        "pitchDeg": -29.4,
+        "fov": 78,
+        "view": "first"
+    },
+    "player": {
+        "position": [
+            -137.72081982771482,
+            0,
+            85.12234113849597
+        ]
+    },
+    "viewport": {
+        "width": 420,
+        "height": 372,
+        "devicePixelRatio": 3,
+        "mobile": true
+    },
+    "highlights": [
+        {
+            "kind": "box",
+            "x": 0.4644794316709067,
+            "y": 0.3683304647160069,
+            "w": 0.31179165533315206,
+            "h": 0.27079747561675255
+        }
+    ],
+    "raycast": {
+        "hits": [
+            {
+                "point": [
+                    -137.151,
+                    0.012,
+                    87.906
+                ],
+                "distance": 3.27,
+                "meshName": "MP1-patio-lawns",
+                "groupPath": [
+                    "world",
+                    "MP1-patios",
+                    "MP1-patio-lawns"
+                ]
+            },
+            {
+                "point": [
+                    -136.674,
+                    0.024,
+                    88.651
+                ],
+                "distance": 4.01,
+                "meshName": "MP1-patio-stone",
+                "groupPath": [
+                    "world",
+                    "MP1-patios",
+                    "MP1-patio-stone"
+                ]
+            },
+            {
+                "point": [
+                    -137.102,
+                    0.012,
+                    87.253
+                ],
+                "distance": 2.74,
+                "meshName": "MP1-patio-lawns",
+                "groupPath": [
+                    "world",
+                    "MP1-patios",
+                    "MP1-patio-lawns"
+                ]
+            },
+            {
+                "point": [
+                    -137.22,
+                    0,
+                    88.898
+                ],
+                "distance": 4.14,
+                "meshName": "ground",
+                "groupPath": [
+                    "world",
+                    "ground"
+                ]
+            },
+            {
+                "point": [
+                    -137.478,
+                    0,
+                    87.4
+                ],
+                "distance": 2.81,
+                "meshName": "ground",
+                "groupPath": [
+                    "world",
+                    "ground"
+                ]
+            }
+        ],
+        "worldBounds": {
+            "min": [
+                -137.478,
+                0,
+                87.253
+            ],
+            "max": [
+                -136.674,
+                0.024,
+                88.898
+            ]
+        },
+        "meshNames": [
+            "MP1-patio-lawns",
+            "MP1-patio-stone",
+            "ground"
+        ]
+    },
+    "source": "afterlight",
+    "build": "b746d65",
+    "links": {
+        "openUrl": "https://daveyboyc.github.io/villacana-venture/afterlight?cam=H1&pose=-137.721,85.122,160.99,-29.29",
+        "inspectUrl": "https://daveyboyc.github.io/villacana-venture/base?view=overview&details=1&inspect=-137.720820,85.122341,28,65,-160.992&roam=H1&tilt=-29.293"
+    },
+    "files": {
+        "annotated": "annotated.png",
+        "clean": "clean.png",
+        "note": "note.json",
+        "readme": "README.md"
+    }
+}

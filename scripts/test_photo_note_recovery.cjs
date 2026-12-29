@@ -26,6 +26,11 @@ const assert = require("node:assert/strict");
           attempts++;
           const data=req.postDataJSON();
           assert.equal(data.id,id);
+          if (data.meta.capture) {
+            assert.deepEqual(data.meta.categories, mobile ? ["Blocked route"] : []);
+            assert.equal(data.meta.comment, mobile ? "Blocked route" : "Check this wall");
+            assert.equal(data.meta.target, null);
+          }
           assert.ok(noteId.test(id) && validNote(data,id), "Worker must accept the submitted capture");
           assert.equal(req.headers()["x-play-notes-passcode"],undefined);
           if (attempts===1 || attempts===5) return r.abort("failed");
@@ -53,7 +58,9 @@ const assert = require("node:assert/strict");
             hud:document.querySelector("main"),resetInput(){},onBusyChange(){},
             scene:{traverse(){},updateMatrixWorld(){}},
             captureSnapshot:()=>({
-              source:"afterlight",cleanDataUrl:image,imageWidth:300,imageHeight:150,
+              source:"afterlight",cleanDataUrl:image,capture:{width:300,height:150,orientation:"landscape"},
+              viewport:{width:innerWidth,height:innerHeight,devicePixelRatio,mobile:navigator.maxTouchPoints>0},
+              focalLengthMm:15,
               cameraPosition:v,cameraQuaternion:[0,0,0,1],cameraLookAt:v,cameraDirection:v,
               cameraFov:60,cameraAspect:2,yawDeg:0,pitchDeg:0,view:"first",playerPosition:v,
               area:{id:"north-pool",name:"North",distanceM:0},links:{inspectUrl:"./base"},
@@ -84,7 +91,8 @@ const assert = require("node:assert/strict");
       await page.click("#pn-drawer-close");
       await page.click("#pn-capture");
       await page.click("#pn-skip-highlight");
-      await page.fill("#pn-comment","Check this wall");
+      if (mobile) await page.getByRole("button", {name:"Blocked route"}).tap();
+      else await page.fill("#pn-comment","Check this wall");
       assert.match(await page.locator("#pn-save").innerText(),/public/);
       await page.click("#pn-save");
       await page.waitForFunction(()=>document.querySelector(".pn-sync-pill[data-state=error]"));

@@ -11,6 +11,7 @@ import {
 import {
   bootstrapRelayFromUrl,
   CONFIG_STORAGE_KEY,
+  NOTE_CATEGORIES,
   loadGitHubConfig,
   buildAgentPrompt,
   deleteNoteLocal,
@@ -36,8 +37,13 @@ import {
 export type PlayNotesContextSnapshot = {
   source: "afterlight" | "base";
   cleanDataUrl: string;
-  imageWidth: number;
-  imageHeight: number;
+  capture: NonNullable<PlayNoteMetadata["capture"]>;
+  viewport: PlayNoteMetadata["viewport"];
+  focalLengthMm: number;
+  resolveTarget?: Promise<{
+    resolveTarget(hit: RaycastHitSummary, intersection: THREE.Intersection): void;
+    visibleSurface(name: string, point: THREE.Vector3): boolean;
+  } | null>;
   cameraPosition: [number, number, number];
   cameraQuaternion: [number, number, number, number];
   cameraLookAt: [number, number, number];
@@ -88,13 +94,6 @@ function savePreferredTool(tool: HighlightTool): void {
   }
 }
 
-function isMobileViewport(): boolean {
-  return (
-    (navigator.maxTouchPoints > 0 && window.matchMedia("(max-width: 900px), (max-height: 500px)").matches) ||
-    window.innerWidth <= 760
-  );
-}
-
 function isTouchInput(): boolean {
   return (
     (typeof window.matchMedia === "function" && window.matchMedia("(pointer: coarse)").matches) ||
@@ -104,17 +103,34 @@ function isTouchInput(): boolean {
 
 function collectRaycastTargets(
   scene: THREE.Scene,
-  ignoreObject: THREE.Object3D
+  ignoreObject: THREE.Object3D,
+  source: PlayNotesContextSnapshot["source"]
 ): THREE.Object3D[] {
   const list: THREE.Object3D[] = [];
   scene.traverse((o) => {
     if (!(o instanceof THREE.Mesh) || o.userData.batch) return;
     for (let p: THREE.Object3D | null = o; p; p = p.parent) {
-      if (p === ignoreObject) return;
+      // Base deliberately keeps hidden originals for picking static batches.
+      if (p === ignoreObject || (source === "afterlight" && !p.visible)) return;
     }
     list.push(o);
   });
   return list;
+}
+
+/** Read only known string fields. Scene userData can also contain functions and cyclic objects. */
+function featureTags(object: THREE.Object3D): Partial<RaycastHitSummary> {
+  const tags: Partial<RaycastHitSummary> = { featureId: null, ownerArea: null, ownerFile: null };
+  const first = (...values: unknown[]) => values.find((v): v is string => typeof v === "string" && !!v.trim());
+  for (let node: THREE.Object3D | null = object; node; node = node.parent) {
+    const d = node.userData;
+    tags.featureId ??= first(d.physicalId, d.physicalFeatureId, d.featureId, d.sourceId, d.groundPlan && node.name) ?? null;
+    tags.partId ??= first(d.partId);
+    tags.ownerArea ??= first(d.ownerArea, d.areaId, d.area, d.groundPlan) ?? null;
+    tags.sourceFile ??= first(d.sourceFile, d.source);
+    tags.ownerFile ??= first(d.ownerFile, d.groundPlan && "src/ground-plan.ts") ?? null;
+  }
+  return tags;
 }
 
 function objectGroupPath(obj: THREE.Object3D): string[] {
@@ -129,7 +145,8 @@ function objectGroupPath(obj: THREE.Object3D): string[] {
 function raycastHighlights(
   snapshot: PlayNotesContextSnapshot,
   shapes: readonly HighlightShape[],
-  targets: THREE.Object3D[]
+  targets: THREE.Object3D[],
+  resolver: Awaited<PlayNotesContextSnapshot["resolveTarget"]>
 ): PlayNoteMetadata["raycast"] {
   const probeCam = new THREE.PerspectiveCamera(
     snapshot.cameraFov,
@@ -154,7 +171,8 @@ function raycastHighlights(
   for (const [u, v] of points) {
     ndc.set(u * 2 - 1, -(v * 2 - 1));
     raycaster.setFromCamera(ndc, probeCam);
-    const hit = raycaster.intersectObjects(targets, false)[0];
+    const hit = raycaster.intersectObjects(targets, false).find(h =>
+      !resolver || resolver.visibleSurface(h.object.name, h.point));
     if (!hit) continue;
     const p: [number, number, number] = [
       Number(hit.point.x.toFixed(3)),
@@ -164,12 +182,18 @@ function raycastHighlights(
     const path = objectGroupPath(hit.object);
     const meshName = hit.object.name || path[path.length - 1] || "unnamed-mesh";
     meshNameSet.add(meshName);
-    hits.push({
+    const summary: RaycastHitSummary = {
       point: p,
       distance: Number(hit.distance.toFixed(2)),
       meshName,
       groupPath: path,
-    });
+      sample: [u, v],
+      instanceId: hit.instanceId,
+      faceIndex: hit.faceIndex ?? undefined,
+      ...featureTags(hit.object),
+    };
+    resolver?.resolveTarget(summary, hit);
+    hits.push(summary);
     if (p[0] < minX) minX = p[0];
     if (p[1] < minY) minY = p[1];
     if (p[2] < minZ) minZ = p[2];
@@ -289,12 +313,15 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
       <button id="pn-skip-highlight" type="button" class="pn-skip-highlight">Add note without highlight</button>
     </div>
     <footer id="pn-composer" class="pn-composer" hidden>
+      <div class="pn-categories" role="group" aria-label="Categories (optional, select any)">
+        ${NOTE_CATEGORIES.map(label => `<button type="button" aria-pressed="false">${label}</button>`).join("")}
+      </div>
       <div class="pn-composer-inner">
         <label class="pn-sr-only" for="pn-comment">Describe what needs fixing</label>
         <textarea
           id="pn-comment"
           rows="2"
-          placeholder="What's wrong here? Press Enter to autosave…"
+          placeholder="Choose categories or add a note…"
           enterkeyhint="send"
           autocomplete="off"
         ></textarea>
@@ -424,6 +451,12 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
   const hintEl = q(overlay, "#pn-hint");
   const skipHighlightBtn = q<HTMLButtonElement>(overlay, "#pn-skip-highlight");
   const composerEl = q(overlay, "#pn-composer");
+  const categoryButtons = [...composerEl.querySelectorAll<HTMLButtonElement>(".pn-categories button")];
+  for (const button of categoryButtons) {
+    button.addEventListener("click", () => {
+      button.ariaPressed = String(button.ariaPressed !== "true");
+    }, { signal });
+  }
   const commentInput = q<HTMLTextAreaElement>(overlay, "#pn-comment");
   const composerMetaEl = q(overlay, "#pn-composer-meta");
   const saveBtn = q<HTMLButtonElement>(overlay, "#pn-save");
@@ -689,9 +722,7 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
 
   function updateTouchCopy(): void {
     const touch = isTouchInput();
-    commentInput.placeholder = touch
-      ? "What's wrong here? Tap Save or press Enter…"
-      : "What's wrong here? Press Enter to autosave…";
+    commentInput.placeholder = "Choose categories or add a note…";
     saveBtn.textContent = publicInbox() ? "Save publicly" : "Save";
     if (publicInbox()) {
       composerMetaEl.textContent = "Save or Enter publishes both pictures, location and comment to public GitHub.";
@@ -734,7 +765,7 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
     },
     onStrokeComplete(_shape, shapes) {
       updateOverlayButtons(shapes);
-      openComposer(true);
+      openComposer(!isTouchInput());
     },
   });
 
@@ -774,6 +805,7 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
 
   function finishCapture(): void {
     const snap = captureSnapshot();
+    for (const button of categoryButtons) button.ariaPressed = "false";
     currentSnapshot = snap;
     overlayOpen = true;
     overlay.hidden = false;
@@ -782,7 +814,7 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
     updateTouchCopy();
     captureAreaEl.textContent = `${snap.area.name} · ${snap.playerPosition[0].toFixed(1)}, ${snap.playerPosition[2].toFixed(1)}`;
     syncOverlayViewport();
-    highlightCanvas.setImage(snap.cleanDataUrl, snap.imageWidth, snap.imageHeight);
+    highlightCanvas.setImage(snap.cleanDataUrl, snap.capture.width, snap.capture.height);
     updateOverlayButtons([]);
     notifyBusy();
   }
@@ -890,12 +922,14 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
   let savingCapture = false;
   async function commitCurrentCapture(): Promise<void> {
     if (!overlayOpen || !currentSnapshot || savingCapture) return;
-    const comment = commentInput.value.trim();
+    const categories = NOTE_CATEGORIES.filter((_, i) => categoryButtons[i].ariaPressed === "true");
+    // A quick tap can stand on its own. Older relays require a non-empty comment.
+    const comment = commentInput.value.trim() || categories.join(", ");
     if (!comment) {
       commentInput.focus({ preventScroll: true });
       composerMetaEl.textContent = isTouchInput()
-        ? "Type a short note first, then tap Save or press Enter"
-        : "Type a short note first, then press Enter";
+        ? "Choose a category or type a note, then tap Save"
+        : "Choose a category or type a note, then save";
       composerEl.classList.add("pn-shake");
       window.setTimeout(() => composerEl.classList.remove("pn-shake"), 320);
       return;
@@ -914,15 +948,17 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
     const configured = isGitHubConfigured(config);
     showToast("Saving note…", "info");
     try {
-      const raycastTargets = collectRaycastTargets(scene, ignoreObject);
+      const raycastTargets = collectRaycastTargets(scene, ignoreObject, snap.source);
       scene.updateMatrixWorld(true);
-      const raycast = raycastHighlights(snap, shapes, raycastTargets);
+      const resolver = await snap.resolveTarget;
+      const raycast = raycastHighlights(snap, shapes, raycastTargets, resolver);
       const meta: PlayNoteMetadata = {
         version: 1,
         id,
         createdAt: now.toISOString(),
         status: "open",
         comment,
+        categories,
         area: snap.area,
         camera: {
           position: snap.cameraPosition,
@@ -931,15 +967,15 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
           yawDeg: Number(snap.yawDeg.toFixed(1)),
           pitchDeg: Number(snap.pitchDeg.toFixed(1)),
           fov: snap.cameraFov,
+          aspect: snap.cameraAspect,
+          focalLengthMm: snap.focalLengthMm,
+          eyeHeightM: snap.view === "first" ? snap.cameraPosition[1] - snap.playerPosition[1] : undefined,
           view: snap.view,
         },
         player: { position: snap.playerPosition },
-        viewport: {
-          width: window.innerWidth,
-          height: window.innerHeight,
-          devicePixelRatio: window.devicePixelRatio || 1,
-          mobile: isMobileViewport(),
-        },
+        viewport: snap.viewport,
+        capture: snap.capture,
+        target: raycast.hits[0] ?? null,
         highlights: shapes,
         raycast,
         source: snap.source,
@@ -1059,7 +1095,7 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
     if (!currentSnapshot) return;
     triggerDownload(`villacana-${makeNoteId(currentSnapshot.area.id)}.png`, currentSnapshot.cleanDataUrl);
   }, { signal });
-  skipHighlightBtn.addEventListener("click", () => openComposer(true), { signal });
+  skipHighlightBtn.addEventListener("click", () => openComposer(!isTouchInput()), { signal });
   saveBtn.addEventListener("click", () => void commitCurrentCapture(), { signal });
 
   commentInput.addEventListener(
