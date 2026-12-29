@@ -38407,7 +38407,15 @@
       "reviewIds": [],
       "reportIds": [],
       "modelDigest": "7b96c86de8e4a14c9720cf3ba136a3cb7c8a5c59d25de3069bb6a1ee3ca10bc0",
-      "contextDigest": "54a8ab5fc8d0f92cf934e71417ae55cfd762f60cbe08df5d797ef549d9726066"
+      "contextDigest": "54a8ab5fc8d0f92cf934e71417ae55cfd762f60cbe08df5d797ef549d9726066",
+      "ownerEstimate": {
+       "id": "south-gate-617",
+       "was": "bb4a8ddad4b85adc5e2cf213cd9c21b65f7a9e93912483b927c59273846e14fa",
+       "now": "143af4ef7b9bbcdc28f3c86ded06689f4599cbae6506c6776f05eac98cb83f45",
+       "status": "awaiting-field-correction",
+       "decision": "https://github.com/daveyboyc/villacana-venture/pull/742#issuecomment-8194740704",
+       "correctionRequest": "south-gate-position"
+      }
      },
      "photoVerification": "unchecked"
     }
@@ -40991,7 +40999,15 @@
       "reviewIds": [],
       "reportIds": [],
       "modelDigest": "2ee46b84e85bbc7469bd8a0c91fe5b211ac6dee0eb4382bae3bf05762b8dde7a",
-      "contextDigest": "54a8ab5fc8d0f92cf934e71417ae55cfd762f60cbe08df5d797ef549d9726066"
+      "contextDigest": "54a8ab5fc8d0f92cf934e71417ae55cfd762f60cbe08df5d797ef549d9726066",
+      "ownerEstimate": {
+       "id": "south-gate-617",
+       "was": "7ef29e3bd72a0d2b2722e3fbd5dd7b4ec9a90ca2c6cdfb77fd3ebb3badb2362b",
+       "now": "5de3c973595e26e4b61a46c0c564e36e0115fbca5a1374da29f52359fdc904f9",
+       "status": "awaiting-field-correction",
+       "decision": "https://github.com/daveyboyc/villacana-venture/pull/742#issuecomment-8194740704",
+       "correctionRequest": "south-gate-position"
+      }
      },
      "photoVerification": "unchecked"
     }
@@ -41027,7 +41043,15 @@
       "reviewIds": [],
       "reportIds": [],
       "modelDigest": "82d7c4d54f1c7a9b4f1e95014cef91086473a4d8b68fd905645168cf30b3ad21",
-      "contextDigest": "54a8ab5fc8d0f92cf934e71417ae55cfd762f60cbe08df5d797ef549d9726066"
+      "contextDigest": "54a8ab5fc8d0f92cf934e71417ae55cfd762f60cbe08df5d797ef549d9726066",
+      "ownerEstimate": {
+       "id": "south-gate-617",
+       "was": "e26f54da253d09d043a39ac5806b8de5147849a4d70e13165728c217dc7020bc",
+       "now": "11f3f8c832a1a15128117b45c978e31b81385bf832350e09e08a75b907b145d7",
+       "status": "awaiting-field-correction",
+       "decision": "https://github.com/daveyboyc/villacana-venture/pull/742#issuecomment-8194740704",
+       "correctionRequest": "south-gate-position"
+      }
      },
      "photoVerification": "unchecked"
     }
@@ -41102,7 +41126,15 @@
        "middle-south-hedge-continuation"
       ],
       "modelDigest": "6b5892e1a50267983e0d70898e61fefcd4a23eaf24c1bdeb58478ebc89595b12",
-      "contextDigest": "54a8ab5fc8d0f92cf934e71417ae55cfd762f60cbe08df5d797ef549d9726066"
+      "contextDigest": "54a8ab5fc8d0f92cf934e71417ae55cfd762f60cbe08df5d797ef549d9726066",
+      "ownerEstimate": {
+       "id": "south-gate-617",
+       "was": "1e5d81fba0283952cfeb3489ce4fe023d789fdb37a0b9d1d7f3b7916106fa74b",
+       "now": "c686ee4a050adff5d251671b02c43c76f03615de775ba8e912ab0db87b4deb64",
+       "status": "awaiting-field-correction",
+       "decision": "https://github.com/daveyboyc/villacana-venture/pull/742#issuecomment-8194740704",
+       "correctionRequest": "south-gate-position"
+      }
      },
      "photoVerification": "unchecked"
     }
@@ -41144,7 +41176,15 @@
        "photo-discrepancy:98f50a7718586a39"
       ],
       "modelDigest": "e3aa8162b185fca35a021711997ed6aa32919f93e7c9777708b9431494debdb6",
-      "contextDigest": "54a8ab5fc8d0f92cf934e71417ae55cfd762f60cbe08df5d797ef549d9726066"
+      "contextDigest": "54a8ab5fc8d0f92cf934e71417ae55cfd762f60cbe08df5d797ef549d9726066",
+      "ownerEstimate": {
+       "id": "south-gate-617",
+       "was": "f5d2d894b1869671a6addb99cffd0aeaed140eb6567f0e4ea01d55bece3e7959",
+       "now": "f4673f1f8213440c87772f7e4f4dc93a547da0692a25539b90172692337c6f4e",
+       "status": "awaiting-field-correction",
+       "decision": "https://github.com/daveyboyc/villacana-venture/pull/742#issuecomment-8194740704",
+       "correctionRequest": "south-gate-position"
+      }
      },
      "photoVerification": "differs"
     }

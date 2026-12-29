@@ -708,8 +708,8 @@
     ]
    },
    "confidence": {
-    "photographed": 10,
-    "estimated": 19,
+    "photographed": 9,
+    "estimated": 20,
     "inferred": 1,
     "registry": 0,
     "gaps": 2
@@ -719,9 +719,9 @@
     "Footprints: 96% stand on surveyed roof; best fit moves them 1.3 m.",
     "Photos: 42, 35 placed; 3 cameras solved, 2 stations holding.",
     "Facades: 0 of 40 kit parts traced from photos.",
-    "How sure: 10 photographed, 19 estimated, 1 inferred, 2 known gaps.",
+    "How sure: 9 photographed, 20 estimated, 1 inferred, 2 known gaps.",
     "Placement: 0 of 32 features verified, 5 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 3 still open; 2 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 3 still open; 3 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
@@ -757,14 +757,43 @@
       "features": [],
       "tasks": [],
       "state": "open"
+     },
+     {
+      "id": "photo-south-gate-position",
+      "area": "middle-pool",
+      "kind": "photo",
+      "ask": "From the pool lawn 8 to 10 m back, look straight at the south double gate with both house corners and the ground at both gate posts in view. Repeat from the lane, 6 to 8 m back, with the porch's two pier bases and both gate posts on the ground. Or measure with a tape: porch pier to gate post, each gate post to its house corner, and the planter's length.",
+      "why": "David approved the gate at the best photo estimate on 29 December 2026, to be corrected later. IMG_2666 and IMG_2189 put it 3.4 m apart along the lane, and both put it about 0.9 m further west than modelled.",
+      "photoRequest": "south-gate-position",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
      }
     ],
     "readyTasks": 2
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 2 spots",
+    "headline": "Photos needed: 3 spots",
     "requests": [
+     {
+      "id": "south-gate-position",
+      "at": [
+       -129.7,
+       99.0
+      ],
+      "look": [
+       -124.98,
+       106.68
+      ],
+      "ask": "From the pool lawn 8 to 10 m back, look straight at the south double gate with both house corners and the ground at both gate posts in view. Repeat from the lane, 6 to 8 m back, with the porch's two pier bases and both gate posts on the ground. Or measure with a tape: porch pier to gate post, each gate post to its house corner, and the planter's length.",
+      "why": "David approved the gate at the best photo estimate on 29 December 2026, to be corrected later. IMG_2666 and IMG_2189 put it 3.4 m apart along the lane, and both put it about 0.9 m further west than modelled.",
+      "priority": 1,
+      "state": "open",
+      "photos": []
+     },
      {
       "id": "middle-pool-north-path-ends",
       "at": [
@@ -3922,8 +3951,8 @@
     ]
    },
    "confidence": {
-    "photographed": 1,
-    "estimated": 17,
+    "photographed": 0,
+    "estimated": 18,
     "inferred": 4,
     "registry": 0,
     "gaps": 6
@@ -3933,7 +3962,7 @@
     "Footprints: 84% stand on surveyed roof; best fit moves them 1.6 m.",
     "Photos: 159, 159 placed; 1 cameras solved, none holding.",
     "Facades: 0 of 597 kit parts traced from photos.",
-    "How sure: 1 photographed, 17 estimated, 4 inferred, 6 known gaps.",
+    "How sure: 0 photographed, 18 estimated, 4 inferred, 6 known gaps.",
     "Placement: 0 of 22 features verified, 4 open discrepancies.",
     "Model loop: 0 tracked findings accepted, 1 still open; 16 evidence requests. This is not whole-area acceptance."
    ],
@@ -5208,8 +5237,8 @@
     ]
    },
    "confidence": {
-    "photographed": 129,
-    "estimated": 358,
+    "photographed": 128,
+    "estimated": 359,
     "inferred": 69,
     "registry": 235,
     "gaps": 61
@@ -5219,9 +5248,9 @@
     "Footprints: 82% stand on surveyed roof; best fit moves them 1.3 m.",
     "Photos: 662, 642 placed; 29 cameras solved, 17 stations holding.",
     "Facades: 30 of 2482 kit parts traced from photos.",
-    "How sure: 129 photographed, 358 estimated, 69 inferred, 61 known gaps.",
+    "How sure: 128 photographed, 359 estimated, 69 inferred, 61 known gaps.",
     "Placement: 0 of 795 features verified, 73 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 63 still open; 99 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 63 still open; 100 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
@@ -6697,13 +6726,26 @@
       "features": [],
       "tasks": [],
       "state": "open"
+     },
+     {
+      "id": "photo-south-gate-position",
+      "area": "middle-pool",
+      "kind": "photo",
+      "ask": "From the pool lawn 8 to 10 m back, look straight at the south double gate with both house corners and the ground at both gate posts in view. Repeat from the lane, 6 to 8 m back, with the porch's two pier bases and both gate posts on the ground. Or measure with a tape: porch pier to gate post, each gate post to its house corner, and the planter's length.",
+      "why": "David approved the gate at the best photo estimate on 29 December 2026, to be corrected later. IMG_2666 and IMG_2189 put it 3.4 m apart along the lane, and both put it about 0.9 m further west than modelled.",
+      "photoRequest": "south-gate-position",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
      }
     ],
     "readyTasks": 42
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 84 spots",
+    "headline": "Photos needed: 85 spots",
     "requests": [
      {
       "id": "alberto",
@@ -7149,6 +7191,22 @@
       ],
       "ask": "From the south turn off Patricia, take overlapping views along Silvia towards Jorge and back. At the green mesh and oleander fork show both arms, paving edges, steps, gateposts and both leaves of any gate from public ground. Include posted access and hours or confirm who can pass and when. Tie the last view to the Jorge junction requested in jorge-silvia-junction.",
       "why": "The fork photographs do not establish which arm continues to Jorge or whether a gate allows public through travel. The existing Jorge request covers the far junction only.",
+      "priority": 1,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "south-gate-position",
+      "at": [
+       -129.7,
+       99.0
+      ],
+      "look": [
+       -124.98,
+       106.68
+      ],
+      "ask": "From the pool lawn 8 to 10 m back, look straight at the south double gate with both house corners and the ground at both gate posts in view. Repeat from the lane, 6 to 8 m back, with the porch's two pier bases and both gate posts on the ground. Or measure with a tape: porch pier to gate post, each gate post to its house corner, and the planter's length.",
+      "why": "David approved the gate at the best photo estimate on 29 December 2026, to be corrected later. IMG_2666 and IMG_2189 put it 3.4 m apart along the lane, and both put it about 0.9 m further west than modelled.",
       "priority": 1,
       "state": "open",
       "photos": []
