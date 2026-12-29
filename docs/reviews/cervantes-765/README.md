@@ -4,6 +4,16 @@
 
 [David’s note and original PNGs](https://github.com/daveyboyc/villacana-venture/tree/ca5e13a7c80be879fd83406c7a7a45f5d9e8b98b/feedback/play-notes/2026-12-29T10-43-01Z_cervantes_2u3z) · [Afterlight replay](https://daveyboyc.github.io/villacana-venture/afterlight?cam=H1&pose=-171.716,68.125,91.59,-23.79&autostart=1&q=performance&t=golden) · [Prior area audit](../../coverage/areas/cervantes/README.md)
 
+## David’s camera · before
+
+| [Midday](saved-753-midday.jpg) | [Golden](saved-753-golden.jpg) |
+|---|---|
+| ![Midday, door and open planted end behind the covers](saved-753-midday.jpg) | ![Golden, same open end beside Miguel](saved-753-golden.jpg) |
+
+Both full canvas frames use the saved position (−171.7161379, 2.2222120, 68.1253008) and direction from note.json, yaw 91.594946°, pitch −23.822413° including the saved tilt. Performance, 753 × 1295, 78° vertical, headless Chromium 158, H1, motion off. The capture harness drew on demand and used the time selector for each pass. In both lights the leaves cross the threshold and the white rim ends beside the narrow lid. Pale striping is visible on the door. Remove the whole generated assembly and check for remaining overlapping faces when dispatched. The independent link replay below uses the rounded pose.
+
+The [low midday](low-753-midday.jpg) and [low golden](low-753-golden.jpg) frames show the gap from the top of the kerb across to the tiled doorstep. The [reverse midday](reverse-753-midday.jpg) and [reverse golden](reverse-753-golden.jpg) frames place that doorstep outside the pier. The signed mouth, pot and second timber edge are deeper in the scene. These four Performance captures use the same portrait setup and the poses in panels 2 and 3 below.
+
 ## What registers the opening
 
 | Source | Observation and limit |
@@ -90,4 +100,8 @@ Keep [#765](https://github.com/daveyboyc/villacana-venture/issues/765) open. [#7
 | 5 | H4 | Both interior fronts frame the bench, pot and inner opening. |
 | 6 | H5 | The pendant and two entrance pots frame the return between the same pairs. |
 
-These are material diagnostics from the current Performance scene on `a233625c`. A separate Three.js pass drew nearby non-instanced geometry at 753 × 1295 and 1280 × 720. The first three panels hold vertical FOV 78° and the last three hold 62° at both sizes. This differs from the automatic FOV when the viewport changes. Timber is rust, iron blue, painted trim white and plant cores green. The pass substitutes flat colours with simple lighting and draws both sides. Parallel surfaces may show stripes. It omits shader finishes, instanced blades and tile patterns. Use these sheets only for structural comparison. The full current two-light capture set is outstanding after local software-rendering timeouts.
+These are material diagnostics from the current Performance scene on `a233625c`. A separate Three.js pass drew nearby non-instanced geometry at 753 × 1295 and 1280 × 720. The first three panels hold vertical FOV 78° and the last three hold 62° at both sizes. This differs from the automatic FOV when the viewport changes. Timber is rust, iron blue, painted trim white and plant cores green. The pass substitutes flat colours with simple lighting and draws both sides. Parallel surfaces may show stripes. It omits shader finishes, instanced blades and tile patterns. Use these sheets only for structural comparison. The three portrait pairs above rendered successfully. Fresh lighting pairs for H18, H4, H5 and desktop remain due on the construction branch. The independent Base Details run was inconclusive.
+
+The local full-scene retry passed with 133 reported faults, 129 baseline entries and zero new or worse. The focused baseline passed again on 196910d9. Main subsequently reached f75d2a5d (#764). Its W1 fittings change moves the s 9.58 lamp to the shared lantern system. The three covers and scoped architecture, planting, site and plan sources are unchanged. Refresh the controls on the new base before construction.
+
+All CI workflows passed at 196910d9, including [the complete walk suite](https://github.com/daveyboyc/villacana-venture/actions/runs/52519881982). The local Layout browser test wrote the map and timed out after 90 s waiting for the reference pin. The redundant local patrol rerun was stopped after CI passed. The captures in this last evidence update share the reviewed runtime. Production and shared indexes remain untouched.
