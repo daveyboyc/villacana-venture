@@ -42,7 +42,7 @@ function found(mesh: Mesh, b: SkeletonBuilding) {
   mesh.geometry.computeBoundingSphere();
 }
 
-export async function buildHouses(block: HouseBlock, stage: Scene, solids: P2[][], shared: Set<object>) {
+export async function buildHouses(block: Pick<HouseBlock, "id" | "shells" | "frontsOnly">, stage: Scene, solids: P2[][], shared: Set<object>) {
   const shells = pick(block.shells), dressed = pick(block.frontsOnly ?? []);
   const records = new Map(resolveCoverage(shells.map((b) => ({
     sourceId: "building:" + b.id, source: "public/map/skeleton.json", confidence: "registry" as const,
@@ -111,7 +111,7 @@ export async function buildHouses(block: HouseBlock, stage: Scene, solids: P2[][
  * cross any new ground out here. Same material with that one test switched off, so the shared shader stays as it is.
  */
 const EVA_RAY = "if(dot(east,axis)>-0.5 &&";
-function pathFree(terrain: Material) {
+export function pathFree(terrain: Material) {
   const mat = terrain.clone();
   mat.onBeforeCompile = (shader, renderer) => {
     terrain.onBeforeCompile(shader, renderer);
