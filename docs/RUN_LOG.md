@@ -47,11 +47,13 @@ From run 1 (25 December 2026):
 
 ### 29 December 2026 · Walking inside David’s boundary (#783)
 
+- **Failed review follow-up** · Afterlight now checks its own drawn walls and hedge cores on fallback ground. The regression caught a full-height terrace block across Enrique’s steps, now drawn using Base’s cutout. West sand follows the paseo end tangent. [New flood](reviews/walkable-boundary/REPORT.md) at aa34a037 reaches 75,155 m² inside, zero outside. The Player passed all 20 directed trips and stopped at nine collision targets. [Placement hold](reviews/walkable-boundary/placement/comparison.md) persists independently of #793. Test drawn walls from both sides when extending terrain.
+
 - **Follow-up** · [Photo comparison and collision tests](reviews/walkable-boundary/ground.md#why-the-two-approaches-stopped). Guillermo’s paving had a 25 cm exclusion at each end. Two generated rails obstructed the shop landing and pool steps. The combined player now completes all four trips both ways and stops at the closed gate from both sides. Keep the unresolved placement estimates. The earlier isolated paving check grouped both ends with private locations. Check the actual barrier and vertical support before interpreting a refusal as a private entrance.
 
 - **Result** · [Draft #791](https://github.com/daveyboyc/villacana-venture/pull/791) shares Base ground and solids with Afterlight outside authored floors. The boundary clips movement with the display on or off.
 - **Evidence** · [Measurements and limits](reviews/walkable-boundary/ground.md). All five joins passed in both directions. The beach walk caught a gap at the Barraka sign planter. Its existing geometry now blocks fallback walking. The #750 meshes and camera walkability match. Historical H1 is stale on main too.
-- **Next** · Keep lower Guillermo #645 open for placement evidence. Wait for the evidence slot and Villacana’s independent review. No merge or placement approval.
+- **Next** · Keep lower Guillermo #645 open for placement evidence. Villacana coordinates missing evidence and independent review. No merge or placement approval.
 - **Possible lesson** · Check a blocked point beside every authored path when adding fallback terrain. A successful trip down the centre missed the planter.
 
 ### 29 December 2026 · Middle Pool south arch and gate (#617)
