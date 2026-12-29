@@ -560,6 +560,10 @@ def main():
                 nodes[-1]['id']=lid  # Preserve globally namespaced ID, not the local landmark label.
                 edges.append({'from':id,'to':lid,'relation':relation})
                 if landmark.get('modelFeature'):edges.append({'from':lid,'to':'model:'+landmark['modelFeature'],'relation':'anchors-to'})
+    for record in json.loads((ROOT/'data/placement_reviews.json').read_text()).get('ownerEstimates',[]):
+        id='owner-estimate:'+record['id'];nodes.append({**record,'id':id,'kind':'owner-estimate','recordPath':'data/placement_reviews.json'})
+        edges+=[{'from':'model:'+f,'to':id,'relation':'owner-estimated-by','scope':'owner-accepted estimate, not placement verification'} for f in record['features']]
+        edges.append({'from':id,'to':'photo-request:'+record['correctionRequest'],'relation':'awaits-correction-from'})
     for report in reports:
         id='placement-discrepancy:'+report['id']
         nodes.append({'id':id,'kind':'placement-discrepancy',**{k:report.get(k) for k in ('feature','status','notes','reportedBy','reportedAt','evidence','followUp','resolutionReview')}})

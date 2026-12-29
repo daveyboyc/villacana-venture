@@ -1588,6 +1588,24 @@
       "radius": 4,
       "since": "2026-12-28",
       "status": "open"
+    },
+    {
+      "id": "south-gate-position",
+      "area": "middle-pool",
+      "at": [
+        -129.7,
+        99.0
+      ],
+      "look": [
+        -124.98,
+        106.68
+      ],
+      "ask": "From the pool lawn 8 to 10 m back, look straight at the south double gate with both house corners and the ground at both gate posts in view. Repeat from the lane, 6 to 8 m back, with the porch's two pier bases and both gate posts on the ground. Or measure with a tape: porch pier to gate post, each gate post to its house corner, and the planter's length.",
+      "why": "David approved the gate at the best photo estimate on 29 December 2026, to be corrected later. IMG_2666 and IMG_2189 put it 3.4 m apart along the lane, and both put it about 0.9 m further west than modelled.",
+      "priority": 1,
+      "radius": 6,
+      "since": "2026-12-29",
+      "status": "open"
     }
   ]
 }

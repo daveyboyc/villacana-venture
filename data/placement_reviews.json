@@ -619,5 +619,68 @@
     "review": "docs/reviews/elena-junction-lawns-roof/REVIEW.md"
    }
   }
+ ],
+ "ownerEstimates": [
+  {
+   "id": "south-gate-617",
+   "decision": {
+    "by": "David (project owner)",
+    "date": "2026-12-29",
+    "statement": "Approve the south gate at the best photo estimate now; correct it later if a photo or tape measurement shows otherwise. Relayed by Villacana.",
+    "source": "https://github.com/daveyboyc/villacana-venture/pull/742#issuecomment-8194740704"
+   },
+   "author": "claude-code south-gate-617 builder",
+   "basis": "Gate at (-124.981, 106.684). IMG_2192's drain scale puts the pool water 15 to 17 m from the gate, which is 15 m here and 12 m at the old position. IMG_2189's trial camera lands 0.4 m away along the lane, IMG_2666's 3.8 m away.",
+   "limitations": "Not verified. About 2 m uncertain along the lane. Both lane cameras put the gate about 0.9 m further west, but the registry house fronts leave no room for that and have not been checked. Beds, paving, hedge, kerb and forecourt follow the gate, so they share its error. The left border is retired on the builder's reading of IMG_2192.",
+   "evidence": "docs/reviews/south-gate-617/README.md",
+   "status": "awaiting-field-correction",
+   "correctionRequest": "south-gate-position",
+   "features": {
+    "entrance_planters.json:silvia-pool-entry-hedge-kerb": {
+     "was": "bb4a8ddad4b85adc5e2cf213cd9c21b65f7a9e93912483b927c59273846e14fa",
+     "now": "143af4ef7b9bbcdc28f3c86ded06689f4599cbae6506c6776f05eac98cb83f45"
+    },
+    "middle_pool_lane_frontages.json:silvia-outdoor-apron": {
+     "was": "7ef29e3bd72a0d2b2722e3fbd5dd7b4ec9a90ca2c6cdfb77fd3ebb3badb2362b",
+     "now": "5de3c973595e26e4b61a46c0c564e36e0115fbca5a1374da29f52359fdc904f9"
+    },
+    "middle_pool_lane_frontages.json:south-lane-four-column-paving": {
+     "was": "8e121a828ec1b29712b506c18a6edcfffd0ea119b8437b445eaca52e4fd50aff",
+     "now": "9f90fc33ceef293d7117b2e90dd146a85da1a4effb7960883471c0fbbe53eb60"
+    },
+    "middle_pool_lane_frontages.json:south-lane-left-border": {
+     "was": "e910eecc9af2a34e2ac68c9c8d9bb47f2d33ca70b50022e057c87ecef3fbb782",
+     "now": "ebe8d4d219ed0930e70d3f13eb41a752db8c539219b94cb81fb80308f92f281e"
+    },
+    "middle_pool_lane_frontages.json:south-lane-right-far-bed": {
+     "was": "e26f54da253d09d043a39ac5806b8de5147849a4d70e13165728c217dc7020bc",
+     "now": "11f3f8c832a1a15128117b45c978e31b81385bf832350e09e08a75b907b145d7"
+    },
+    "middle_pool_lane_frontages.json:south-lane-right-far-grille": {
+     "was": "87099f91567fae8909d8f770266474dde32348c9cc91c90ef38518ae5d476546",
+     "now": "86c9d75cb81bb0340c0b71a92b93e1e8d9143376cbedaa2ca44c8a5bab8075ee"
+    },
+    "middle_pool_lane_frontages.json:south-lane-right-near-bed": {
+     "was": "7754e228e87ca385d2b9c47ea698fc9a7e047e2a9d3eb08e5463e56d3c646882",
+     "now": "5f144c13f1fafd30eeabc5b392c31ac38c129f9024c79b2caa15193372d8ad27"
+    },
+    "middle_pool_lane_frontages.json:south-lane-right-near-grille": {
+     "was": "22c9dd3b9266386c3ef88ad5c58d81d20ae6df6c9ae45aebd5f477544e795903",
+     "now": "9a01d17a29d26e35ee76233e2796a0e8cd7699d5e3bba6c1594ea7938bdc9a78"
+    },
+    "middle_pool_south_gate.json:middle-pool-south-east-hedge": {
+     "was": "1e5d81fba0283952cfeb3489ce4fe023d789fdb37a0b9d1d7f3b7916106fa74b",
+     "now": "c686ee4a050adff5d251671b02c43c76f03615de775ba8e912ab0db87b4deb64"
+    },
+    "middle_pool_south_gate.json:middle-pool-south-forecourt": {
+     "was": "8a255f552015d7618370c8ebcaf97669e9820110846de0bc851507afcec179ac",
+     "now": "6d2350f5de783ad3b2f416a84104d3efe921f8a80a3b6020031e80efaa555a57"
+    },
+    "middle_pool_south_gate.json:middle-pool-south-gate": {
+     "was": "f5d2d894b1869671a6addb99cffd0aeaed140eb6567f0e4ea01d55bece3e7959",
+     "now": "f4673f1f8213440c87772f7e4f4dc93a547da0692a25539b90172692337c6f4e"
+    }
+   }
+  }
  ]
 }
