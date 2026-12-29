@@ -59,6 +59,8 @@ export interface World {
   /** Collision owned by this build even where the centre cannot stand. */
   reserved?: (x: number, z: number) => boolean;
   transfer?: (x: number, z: number) => import("../joins").RegionId | undefined;
+  canStep?: (x: number, z: number, nx: number, nz: number) => boolean;
+  terrainY?: (x: number, z: number) => number;
   onBase?: (x: number, z: number) => boolean;
   slide?: typeof slidePastRing;
   groundY: (x: number, z: number) => number;

@@ -231,7 +231,7 @@ export async function buildCoast(
     group,
     groundY,
     walkable,
-    reserved: (x, z) => south.reserved(x, z) || blocked(x, z),
+    reserved: (x, z) => south.reserved(x, z) || beach.reserved(x, z) || blocked(x, z),
     surfaceAt,
     coverAt: () => 0,
     airs: [],

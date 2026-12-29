@@ -24,9 +24,9 @@ import { MAIN_PARKING_RING, NORTH_ENTRANCE_RING, X3_CARPARK_SHADOW, X3_SOUTH_SHA
 import { findX3View, x3Views } from "./areas/X3/views";
 import { pointInPoly } from "./util/geom";
 import { groundPatch } from "./groundPatch";
+import { MAX_GROUND_STEP } from "../base-walk";
 import { extendGround } from "./baseGround";
 import { groundRegion } from "./groundRegions";
-import { MAX_GROUND_STEP } from "../base-walk";
 import { crossing, type RegionId } from "./joins";
 import { mountBoundary } from "../walkable-boundary";
 
@@ -207,11 +207,16 @@ async function boot(): Promise<void> {
   pipeline.setAirBoxes(world.airs);
   renderer.shadowMap.needsUpdate = true;
 
+  // The neighbouring build can own a wall or a higher floor in the overlap.
+  // Once loaded, test it before moving or showing another transition.
+  const accepts = (next: Build, x: number, z: number) =>
+    next.walkable(x, z) && Math.abs(world.groundY(x, z) - next.groundY(x, z)) <= MAX_GROUND_STEP;
   const player = new Player({
     walkable: (x, z) => world.walkable(x, z),
     canStep: (x, z, nx, nz) => {
-      if (!world.onBase?.(x, z) && !world.onBase?.(nx, nz)) return true;
-      return Math.abs(world.groundY(x, z) - world.groundY(nx, nz)) <= MAX_GROUND_STEP;
+      if (!world.canStep!(x, z, nx, nz)) return false;
+      const to = world.transfer?.(nx, nz);
+      return !to || !builds[to] || accepts(builds[to], nx, nz);
     },
     groundY: (x, z) => world.groundY(x, z),
     slide: (x, z) => world.slide?.(x, z),
@@ -651,7 +656,7 @@ async function boot(): Promise<void> {
         showToast("Could not open " + REGIONS[to].name + ". Check your connection");
         return;
       }
-      if (sameGround && !next.walkable(player.x, player.z)) {
+      if (sameGround && !accepts(next, player.x, player.z)) {
         if (next !== world) scene.remove(next.group);
         return;
       }
@@ -681,7 +686,7 @@ async function boot(): Promise<void> {
       if (world.walkable(...step.spot)) void enter(step.to, () => face(...step.spot), () => face(...step.back));
     } else {
       const to = world.transfer?.(x, z);
-      if (to) void enter(to, () => face(x, z), undefined, true);
+      if (to && (!builds[to] || accepts(builds[to], x, z))) void enter(to, () => face(x, z), undefined, true);
     }
   };
 

@@ -4,7 +4,7 @@ import { asset } from "../asset";
 import { bindCoastMaterials } from "./areas/P2/materials";
 import type { World } from "./scene/world";
 
-type Build = Pick<World, "group" | "onBase" | "groundY">;
+type Build = Pick<World, "group" | "onBase" | "terrainY">;
 
 /** A single reusable patch in map coordinates. Keep the regular authored
  * scenery unmodified. Its large flat backing sheets would bury lower terrain. */
@@ -51,7 +51,7 @@ export function groundPatch(scene: THREE.Scene) {
       const px = cx + i % (span + 1) - span / 2;
       const pz = cz + Math.floor(i / (span + 1)) - span / 2;
       const key = px + 65536 * pz;
-      const y = cache.get(key) ?? world.groundY(px, pz);
+      const y = cache.get(key) ?? world.terrainY!(px, pz);
       next.set(key, y);
       position.setXYZ(i, px, y - 0.035, pz);
       const u = (px - image.minX) / (image.maxX - image.minX);

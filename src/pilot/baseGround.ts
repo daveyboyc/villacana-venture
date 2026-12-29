@@ -1,6 +1,6 @@
 import boundary from "../../data/walkable_boundary.json";
 import map from "../../public/map/skeleton.json";
-import { baseWalk } from "../base-walk";
+import { baseWalk, MAX_GROUND_STEP } from "../base-walk";
 import { barrakaBarbecueBoat } from "../barraka-boardwalk";
 import { coastalClosedGateRings } from "../coastal-gate";
 import { centroid, pointInRing, Solids } from "../geom";
@@ -43,7 +43,7 @@ function resort() {
     const height = () => groundHeight(x, z);
     return !pointInRing(x, z, sea) && dry(x, z, height) && clear(x, z, height);
   };
-  return { allows, groundHeight, seaside };
+  return { allows, groundHeight };
 }
 
 let base: ReturnType<typeof resort> | undefined;
@@ -58,12 +58,18 @@ export function extendGround(id: RegionId, world: Build) {
     groundRegion(x, z, id, 0.85) === id && !world.reserved?.(x, z) && allows(x, z);
   world.walkable = (x, z) => insideBoundary(x, z) && (authored(x, z) || fallback(x, z));
   world.onBase = (x, z) => !authored(x, z) && insideBoundary(x, z) && fallback(x, z);
+  world.canStep = (x, z, nx, nz) => {
+    if (authored(x, z) && authored(nx, nz)) return true;
+    return Math.abs(world.groundY(x, z) - world.groundY(nx, nz)) <= MAX_GROUND_STEP;
+  };
   world.transfer = (x, z) => {
     const to = groundRegion(x, z, id, 0.35);
     return to !== id && world.onBase!(x, z) ? to : undefined;
   };
-  world.groundY = (x, z) => {
-    if (!world.onBase!(x, z)) return originalY(x, z);
+  // Continue terrain under blocked cells so one wall cannot lift the mesh
+  // to the default height of a distant authored floor.
+  world.terrainY = (x, z) => {
+    if (authored(x, z)) return originalY(x, z);
     const y = groundHeight(x, z);
     // Approach the local datum of the nearest authored edge from the
     // unbuilt side. Never modify stair treads or a survey step in Base.
@@ -76,4 +82,5 @@ export function extendGround(id: RegionId, world: Build) {
     }
     return y;
   };
+  world.groundY = (x, z) => world.onBase!(x, z) ? world.terrainY!(x, z) : originalY(x, z);
 }
