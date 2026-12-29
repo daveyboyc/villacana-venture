@@ -5,11 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Villacana · Resort coverage</title>
     <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="./assets/coverage-BhdrZZEz.js"></script>
+    <script type="module" crossorigin src="./assets/coverage-Bf62m308.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
     <link rel="modulepreload" crossorigin href="./assets/snapshot-B6mD4RsG.js">
     <link rel="modulepreload" crossorigin href="./assets/status-BoG2QVul.js">
-    <link rel="stylesheet" crossorigin href="./assets/coverage-C8fRtrw9.css">
+    <link rel="modulepreload" crossorigin href="./assets/walkable-boundary-views-BIGBfK2b.js">
+    <link rel="stylesheet" crossorigin href="./assets/coverage-C0hBVWJ-.css">
   </head>
   <body>
     <header>
@@ -52,6 +53,9 @@
             <button id="in" aria-label="Zoom in">+</button>
           </div>
         </div>
+        <label class="outline"
+          ><span><input type="checkbox" id="boundary" /> Walkable boundary</span></label
+        >
         <div
           id="viewport"
           tabindex="0"
@@ -59,6 +63,7 @@
         >
           <div id="map"></div>
         </div>
+        <div id="boundary-key" hidden></div>
         <div id="legend"></div>
         <div id="routes">
           <label
