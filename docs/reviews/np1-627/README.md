@@ -25,6 +25,19 @@ The [field list](../../../data/photo_requests.json) separates the two vantage po
 
 Confirm the rules for each opening separately with management. [#627](https://github.com/daveyboyc/villacana-venture/issues/627) stays open. Any change to access follows [#569](https://github.com/daveyboyc/villacana-venture/issues/569), fresh evidence and independent review with [#451](https://github.com/daveyboyc/villacana-venture/issues/451) and [#543](https://github.com/daveyboyc/villacana-venture/issues/543).
 
+## Independent movement check
+
+[Photographic verdict and traces](independent/README.md) · [Keyboard](independent/keys.json) · [Emulated touch](independent/touch.json) · [Surface contacts](independent/surfaces.json)
+
+| Main flight | West flight |
+| --- | --- |
+| ![Main steps, with the curved planter and rounded pier](independent/base-east-midday.jpg) | ![Western break in the clipped hedge](independent/base-west-midday.jpg) |
+| [Back towards the lawn](independent/base-east-return-golden.jpg) | [Back towards the pool](independent/base-west-return-golden.jpg) |
+
+Both full routes climbed through 0, 0.15, 0.30 and 0.45 m and returned in reverse order on keyboard and emulated touch. The independent traces reached within 0.09 m of the starts. All 18 samples on the treads and landings matched the walking height. The six approach samples hit the paving 12 mm above walking grade. One additional short touch return recorded duplicate frames and ended early. The separate full NP6 trace recorded distinct frames in both directions.
+
+The lane gate was passable both ways at grade. The east sill reached 0.60 m. Neither house could be entered. The walls and water blocked the tests. The lawn door could not be reached from the tested path, so the leaf itself remains untested. The rendered leaves stand wider than in IMG_3170, the foreground planting differs and the west landing looks clearer than in IMG_3167. No height, placement, access or Elena finish approval.
+
 ## How to reproduce the survey
 
 From the main approach, follow the steps just to the left of the rounded pier. From the west approach, centre the opening between the two hedges. Back down each flight without resetting. These are model checks only. A straight line from NP6 to (−164, 25) meets the pier. The line toward (−164.0694, 26.1912) enters the stair. A single blocked point would miss the usable line.
