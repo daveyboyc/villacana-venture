@@ -9,6 +9,10 @@ Updated 29 December 2026. The coordinator is not scheduled yet.
 
 [Wave 1](resort-coverage/INHERITANCE.md) owns #730–733. A registers complete replacements. B shares the Juan Gris builder. C checks the actual scene. D must prove the first inherited family and rollback before delivery. Keep the four PR checkpoints and all earlier claims. No area or access grade changes in A.
 
+## Lower Guillermo · #645
+
+[Survey and controls](reviews/guillermo-645/README.md) · [Field guide](https://daveyboyc.github.io/villacana-venture/guillermo-645.html) · [#729](https://github.com/daveyboyc/villacana-venture/pull/729). The mapped second segment admits 42 of 113 samples in Jorge. The third admits none. The first refusal at (−17.955, 129.850) is a grid sample. The [computed walking limit](reviews/guillermo-645/placement/README.md) falls between samples. The gate is separate and remains restricted. Keep both gaps open in the audit. Use the existing lane and foot requests for overlapping views and scale. No grade, placement or access change.
+
 ## Silvia across Patricia · #644
 
 [Approach diagnostics](reviews/silvia-644/README.md) · [Aerial and placement review](reviews/silvia-644/placement/README.md) · [#719](https://github.com/daveyboyc/villacana-venture/pull/719) · [Live follow-up](https://github.com/daveyboyc/villacana-venture/issues/644)
@@ -107,6 +111,7 @@ The [gate planter soil](reviews/north-701/README.md) uses darker earth beneath t
 
 | Piece | Area | Where | State |
 |---|---|---|---|
+| East house fronts and patios, south-west walled patio and west house front (areas/NP2) | north-pool | #451 | Built in #715, which holds the three independent verdicts. Pictures: docs/reviews/north-pool-sides. Built from IMG_3168, IMG_2206 and IMG_2208. Openings good to about 0.5 m. Inferred: the floor behind the walled patio and the level at the west house. #523 and #530 are unchanged. |
 | [Elena north Afterlight photos](reviews/elena-543/README.md) | elena | #544 · #543 | Iterative review of the planting, paired patio doors, lamp, pier and clay paving. Stair, grille and gate seam checks passed. Photographic approval remains open at the lamp pier and stair margin. |
 | Elena north, saved notes 2 and 6 | elena | #538 | Base planting, white planters, lamp and window grilles. Positions provisional. #542 checks the lower kerb from the lane and the bed in isolation. |
 | [South upper window](reviews/mp1-south-window/README.md) | middle-pool | #534 | Each face now cuts its own openings. The window is clear and the two lamps draw once each. The pointed trim below the sill is missing and the glass is darker than in the photo. |
@@ -174,7 +179,7 @@ The [earlier handover branch](https://github.com/daveyboyc/villacana-venture/com
 | 9 | `2026-12-28T12-57-44Z_cervantes_ku63` | Mounds crossing the kerb | #699 · The Cervantes label is the nearest anchor. The camera faces the same Elena south bed as #698. |
 | 10 | [2026-12-28T23-06-19Z_elena-north_3313](https://daveyboyc.github.io/villacana-venture/afterlight?cam=X3C&pose=-153.792,36.532,170.62,-24.85) | Why the gap here ? | [#721](https://github.com/daveyboyc/villacana-venture/issues/721) · [Planter return at the north steps](reviews/elena-721/README.md) merged in #724. The short return is provisional. |
 | 11 | [2026-12-28T23-07-00Z_elena-south_j5q0](https://daveyboyc.github.io/villacana-venture/afterlight?cam=X3C&pose=-145.313,72.647,48.33,-12.20) | Tunnel entrance is missing here | [#722](https://github.com/daveyboyc/villacana-venture/issues/722) open · [Survey and independent replay](reviews/elena-722/README.md) in #726. A generated wall fills the likely entrance bay. #147 needs both street and courtyard views before a repair. |
-| 12 | [2026-12-28T23-07-29Z_elena-south_exqv](https://daveyboyc.github.io/villacana-venture/afterlight?cam=X3C&pose=-139.261,80.392,161.64,-25.40) | Needs fixing | [#723](https://github.com/daveyboyc/villacana-venture/issues/723) open · The highlighted stone triangle overlaps the terracotta margin at Middle Pool. Keep with #615 and the third review of #713. |
+| 12 | [2026-12-28T23-07-29Z_elena-south_exqv](https://daveyboyc.github.io/villacana-venture/afterlight?cam=X3C&pose=-139.261,80.392,161.64,-25.40) | Needs fixing | [#723](https://github.com/daveyboyc/villacana-venture/issues/723) open · Recheck the MP1 stone triangle against the terracotta margin at this camera after #713. |
 
 ## Known shortfalls in live Afterlight areas
 

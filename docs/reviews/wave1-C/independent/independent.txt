@@ -1,0 +1,13 @@
+all 38 pass
+omission missing juan-gris-pergola-east:post-0
+out-of-group duplicate duplicate juan-gris-pergola-east:post-0
+1.2 mm shift bounds mismatch juan-gris-pergola-east:wall
+tilted support bounds mismatch juan-gris-pergola-east:post-0
+hidden post hidden or empty juan-gris-pergola-east:post-0
+unreviewed owner wrong owner or source juan-gris-pergola-east:wall
+reviewed owner pass
+missing post role invalid or stale replacement juan-gris-pergola-east
+incorrect restriction invalid or stale replacement juan-gris-pergola-east
+stale evidence invalid or stale replacement juan-gris-pergola-east
+stale dimensions invalid or stale replacement juan-gris-pergola-east
+repeated ownership invalid or stale replacement juan-gris-pergola-east

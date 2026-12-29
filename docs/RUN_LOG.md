@@ -57,6 +57,17 @@ From run 1 (25 December 2026):
 - [A evidence](reviews/wave1-A/README.md) includes six Elena controls, X3 and 17 independent challenges. The registry is unused by the scene until D. No grade change.
 - The initial sparse build omitted historic media. Restored the full checkout for generation. Serial browser runs recovered from GPU memory contention. Seven original patrols and 21 two-way Layout routes passed. Integrated #713 by rebuilding all three generated indexes, preserving the Middle Pool circuit and its extra patrol. Check PR #737 for final CI and deployment.
 
+### 29 December 2026 · Lower Guillermo (#645)
+
+- **TLDR** · [#729](https://github.com/daveyboyc/villacana-venture/pull/729) adds a [phone and print survey guide](https://daveyboyc.github.io/villacana-venture/guillermo-645.html) to the existing lower lane requests. The approach stops before the bend. The gate stays closed. [#645](https://github.com/daveyboyc/villacana-venture/issues/645) holds the delivery record and remains open.
+- **Evidence** · [Three keyboard traces](reviews/guillermo-645/README.md) and [aerial comparison](reviews/guillermo-645/placement/README.md). The mapped lane runs 9.716 m past the walking limit. Ten photos lack solved placement controls. Neither a straight exit nor public access through the separate gate is established.
+- **Review** · [Independent pass](reviews/guillermo-645/independent/README.md) at 8c0e294 for the guide and diagnostics only. Keyboard and emulated touch returned with all 284 samples supported. One paired Base angle, both lights, six Elena controls and A4 print checked. The 12 notes at 2a6394db were complete. Intake dry run empty.
+- **Checks** · Photo loop and wall audits ran in the three adjoining areas. On the unchanged player, layout passed 21 routes and 482 segments with extra loading time. Typecheck, build, placement, source and scene passed at 6ad45d9. Six known source failures remain. No new or worse scene faults.
+- **Integration** · All eight walks, both gate sides and the touch replay passed on 733ac5b after #713. The 1,221-point Middle Pool walk first timed out at startup, then passed individually and in the full rerun. The saved #723 view still shows the stone overlap. #741 has the repair.
+- **Historical audit** · An additional resort export rejected stale walk, view and Base inventory inputs on both aeef887 and unchanged 77d20fe. All 19,315 records and 11,484 findings matched. Refresh those sources separately before changing grades.
+- **Next** · Capture the slot, round cover, both turns, fence and separate gate with scale and reverse views. Record visitor permissions. Continue the reserved Base coverage work in #731–733 before older repairs.
+- **Possible lesson** · Record a centreline limit separately from the first blocked grid sample. Test an approach with positive travel and a return so a completely closed route cannot pass a gate check.
+
 ### 28 December 2026 · Middle Pool stone circuit, round three (#615)
 - **Asked for:** Dave approved a third round after two rejections, to fix the four listed faults.
 - **Evidence:** IMG_2192, IMG_2505 and IMG_2678, with overhead drawings of both gate corners from the running scene.
@@ -528,3 +539,7 @@ Integrated the visitor-facing changes from #545, #546, #550, #578, #579, #581, #
 [PR #603](https://github.com/daveyboyc/villacana-venture/pull/603) separates cut stone from the horizontal joint pattern. The standard phone crop missed the steps. The independent reviewer kept the NP6 eye position and turned towards the flight for the [matched comparison](reviews/north-pool-step-edges/README.md). Include a direct view whenever the protected camera misses the changed detail. See the PR checkpoint for final checks and deployment.
 
 The first #603 evidence job failed because the generated context digests were stale despite a passing placement check. Run `npm run build` before freezing the capture commit. Review and commit any regenerated evidence, then start the full set. Only context digests changed in this repair.
+
+## North Pool · #715 · east fronts and south-west walled patio
+
+Two independent reviews rejected the piece before the last fixes; Dave then allowed a third. The verdicts are on #715. Faults that passed every automatic check: overhanging boxes have no underside, so copings, balconies and parapets showed sky from below. Two walls butted at the same height let sky through in single pixels, so lap them. Look up at rooflines on a phone view in the first round.
