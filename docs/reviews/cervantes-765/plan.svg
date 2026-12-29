@@ -8,9 +8,9 @@
 <g transform="translate(50 200) scale(110) translate(-26 0)" stroke-width=".016">
 <path d="M26 -.75H34.75V.75H26Z" fill="#efe0d2"/>
 <path d="M26 0H34.75" stroke="#aa8b73" stroke-dasharray=".06 .05"/>
-<path d="M26 1.12H28.87L28.18 4.04 26 3.52Z" fill="#dba481" opacity=".46"/>
+<path d="M26 1.12H28.87L28.33 3.28 26 3.28Z" fill="#dba481" opacity=".46"/>
 <path d="M28.672 1.532L29.061 1.624 28.992 1.916 28.602 1.823Z" fill="#243f52"/>
-<path d="M28.7 1.847L28.99 1.916 28.53 3.86 28.24 3.79Z" fill="#243f52"/>
+<path d="M28.7 1.847L28.99 1.916 28.67 3.28 28.36 3.28Z" fill="#243f52"/>
 <path d="M28.996 1.897H34.75" stroke="#243f52" stroke-width=".09"/>
 <path d="M29.647 1.88H31.047" stroke="#bb4229" stroke-width=".115"/>
 <path d="M32.749 1.88H33.349" stroke="#007590" stroke-width=".1"/>
@@ -30,12 +30,12 @@
 <text x="55" y="105">26</text><text x="265" y="105">28</text><text x="485" y="105">30</text><text x="705" y="105">32</text><text x="925" y="105">34</text>
 <text x="163" y="156" fill="#a43d15">David’s eye</text><text x="690" y="156">Towards Elena →</text>
 <text x="612" y="248" fill="#754289">Base part5 · edge 29</text>
-<text x="632" y="324">White kerb · open end at 29.304</text>
-<text x="463" y="387" fill="#236349">Bed centres before fitting</text>
+<text x="532" y="324">White kerb · open end at 29.304 m</text>
+<text x="590" y="386" fill="#236349">Bed centres before fitting</text>
 <text x="446" y="445" fill="#a73520">Generated double door</text><text x="763" y="445" fill="#007590">Next window</text>
 <text x="80" y="251">Three covers</text><text x="74" y="369">Miguel mouth</text>
 <text x="74" y="393">patterned tiles</text>
-<path d="M633 319L413 293" fill="none" stroke="#345363"/>
+<path d="M526 315L413 293" fill="none" stroke="#345363"/>
 <path d="M436 473H546" stroke="#243f52" stroke-width="4"/><text x="558" y="479">1 m</text>
 <text x="36" y="524">Plan comparison only · no measured photo alignment · model edges and casting centres, no proposed new geometry</text>
 </g></g></svg>

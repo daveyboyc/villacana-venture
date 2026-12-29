@@ -43,3 +43,20 @@ Coordinates are metres east/south. W1 station s increases from Dalí towards Ele
 ## Reproduce the defect
 
 Run `npm run dev -- --port 4765 --strictPort` and set PLAYWRIGHT_CHROMIUM_EXECUTABLE if using system Chromium. Run `node docs/reviews/cervantes-765/check.cjs --baseline` on this evidence head. Omit `--baseline` to demand a repair. [The diagnostic](check.cjs) checks referenced opening geometry, samples a transverse painted top and casts nine rays per cover through the two structural builders. It cannot certify soil, foliage, contact at hidden faces or photo likeness. Re-evaluate its search limits against any measured return before accepting a repair.
+
+## Baseline checks
+
+The structural check found the generated timber leaves from Y 0 to 2.12, the low threshold and the mat. It found no tall glass or grille and no continuous painted top spanning the strip. Both opposed interior timber pairs were detected by lateral rays at Miguel a 2.6 and Y 1.96. All 27 casting samples were clear of structure. The baseline mode passed. The default repair check failed on both assertions as intended.
+
+[Player observations](traversal.csv) · The browser started at the mouth (−170.75,68.45), facing along the authored axis. Each input had one starting placement, then an uninterrupted advance past a 7.4 and a retreat. The desktop run held W then S at 1280 × 720. The portrait run used touch events on the actual stick at 82% travel, 753 × 1295. Chromium 158 headless, Performance, midday, normal app input, speed, collision and support. For this separate movement diagnostic the browser skipped WebGL precompilation and frame drawing in memory. No code on disk changed. This is neither a handset performance measurement nor a rendered journey.
+
+| Input | Frames | Furthest a | Return a | Largest frame displacement | Invalid positions |
+|---|---:|---:|---:|---:|---:|
+| Keyboard | 274 | 7.863 | −0.008 | 0.210 | 0 |
+| Emulated touch | 323 | 8.293 | −0.200 | 0.172 | 0 |
+
+Every floor sample was Y 0.60. The trace covers the authored hall and first landing, without extending access claims along the inner lane or attributing the portal to a particular registry strip.
+
+The [area audit's H18 Layout](../../coverage/areas/cervantes/images/H18-layout.jpg) shows the close wall. [Details](../../coverage/areas/cervantes/images/H18-details.jpg) adds a shutter. [H4](../../coverage/areas/cervantes/images/H4-details.jpg) has exposed sky and [H5](../../coverage/areas/cervantes/images/H5-details.jpg) a transverse panel in Base. Keep Afterlight's richer passage. These are historical comparisons, not current captures.
+
+Checks on the [first evidence commit](https://github.com/daveyboyc/villacana-venture/commit/b1aa4622bedf96bdcf3dc636c1e2da1f0e17d000) passed for [all eight patrols](https://github.com/daveyboyc/villacana-venture/actions/runs/52514783822), [source and scene](https://github.com/daveyboyc/villacana-venture/actions/runs/52514783870), [placement](https://github.com/daveyboyc/villacana-venture/actions/runs/52514783807) and [preview build](https://github.com/daveyboyc/villacana-venture/actions/runs/52514783953). Locally, the lane check passed for 14 beds and the Elena 0.8 plant scan reported 2,004 contact leads, zero flagged failures. The photo loop still lists cervantes-bounded-structure as waiting. The wall audit lists four other gaps. Typecheck passed. The initial area scene scan (280 s) and local Elena (180 s) and joins (240 s) browser waits timed out during software rendering. No local pass is inferred from CI.

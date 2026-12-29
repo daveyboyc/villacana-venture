@@ -6,7 +6,7 @@ const assert = require("node:assert/strict");
 async function inspect() {
   const { buildArchitecture } = await import("/src/pilot/scene/architecture.ts");
   const { buildW1 } = await import("/src/pilot/areas/W1/index.ts");
-  const { point, station, level } = await import("/src/pilot/areas/W1/plan.ts");
+  const { point, station, level, lane } = await import("/src/pilot/areas/W1/plan.ts");
   const { Raycaster, Vector3 } = await import("/node_modules/three/build/three.module.js");
   // Empty material table falls back to Three's default mesh material.
   const { group, beds } = buildArchitecture({});
@@ -54,12 +54,20 @@ async function inspect() {
   }
   const tallGrille = ["glass","ironG"].every(k => parts[k]?.max - parts[k]?.min > 1.4);
   const sill = parts.terra?.min > .65 && parts.terra.max < 1.5;
-  const plinth = top(30.347,1.78);
-  const window = tallGrille && sill && plinth?.object.name === "terra"
+  const [x,z] = point(30.347,1.13);
+  const plinth = cast([x,.91,z], [lane.cx,0,lane.cz], .82)[0];
+  const { MIGUEL: f } = await import("/src/pilot/scene/site.ts");
+  const doors = [-1,1].map(side => {
+    const origin = [f.ox + 2.6*f.ax,1.96,f.oz + 2.6*f.az];
+    const hit = cast(origin, [side*f.cx,0,side*f.cz], 1.5)[0];
+    return /^timber/.test(hit?.object.name);
+  });
+  const window = tallGrille && sill && top(30.347,1.78)?.object.name === "terra"
+    && plinth?.object.name === "painted"
     && !parts.timber && !parts.doormats;
   const localBeds = beds.filter(b => b.lane === "cervantes" && b.nx > 0
     && Math.abs(station(b.x,b.z)[0]-30.347)<1.35).map(b=>+b.s.toFixed(4));
-  return { window, end, covers, localBeds, parts };
+  return { window, end, doors, covers, localBeds, parts };
 }
 (async () => {
   const browser = await chromium.launch({
@@ -72,6 +80,7 @@ async function inspect() {
     const r = await page.evaluate(inspect);
     console.log(JSON.stringify(r,null,2));
     const baseline = process.argv.includes("--baseline");
+    assert.deepEqual(r.doors, [true,true], "Retain both interior timber pairs");
     assert.deepEqual(r.covers, [true,true,true], "Cervantes service covers");
     if (baseline) assert.ok(r.parts.timber && r.parts.doormats, "Expected generated door");
     assert.deepEqual([!!r.window,r.end !== null], [!baseline,!baseline], "Barred window and planter return");
