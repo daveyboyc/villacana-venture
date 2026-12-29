@@ -9,6 +9,12 @@ Updated 29 December 2026. The coordinator is not scheduled yet.
 
 [Wave 1](resort-coverage/INHERITANCE.md) owns #730–733. A registers complete replacements. B shares the Juan Gris builder. C checks the actual scene. D must prove the first inherited family and rollback before delivery. Keep the four PR checkpoints and all earlier claims. No area or access grade changes in A.
 
+## Picasso west steps · #662
+
+[Check the upper flight and ramp](reviews/picasso-662/README.md) · [#743](https://github.com/daveyboyc/villacana-venture/pull/743) · [Live checks](https://github.com/daveyboyc/villacana-venture/issues/662)
+
+The three existing treads now supply player support. The lower drop remains inferred and absent from Afterlight. Keep the crossing flush and the patio closed. Both flights still need scaled views from each end. No change to coverage grades.
+
 ## Lower Guillermo · #645
 
 [Survey and controls](reviews/guillermo-645/README.md) · [Field guide](https://daveyboyc.github.io/villacana-venture/guillermo-645.html) · [#729](https://github.com/daveyboyc/villacana-venture/pull/729). The mapped second segment admits 42 of 113 samples in Jorge. The third admits none. The first refusal at (−17.955, 129.850) is a grid sample. The [computed walking limit](reviews/guillermo-645/placement/README.md) falls between samples. The gate is separate and remains restricted. Keep both gaps open in the audit. Use the existing lane and foot requests for overlapping views and scale. No grade, placement or access change.
