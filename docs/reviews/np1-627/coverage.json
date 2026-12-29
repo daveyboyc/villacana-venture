@@ -1,0 +1,89 @@
+{
+  "control": {
+    "revision": "77d20fee64b0081b4ccc8ae4abddb1afdac53128",
+    "valid": false,
+    "fingerprint": "b1f1949a6eab4b54d86f81174534cf99740d4ce26718c66804dfd3059f99f8e1",
+    "inputs": {
+      "base": {
+        "revision": "77d20fee64b0081b4ccc8ae4abddb1afdac53128",
+        "base": "77d20fee64b0081b4ccc8ae4abddb1afdac53128",
+        "timestamp": "2026-12-29T07:16:30.295Z",
+        "digest": "a463e25f81aedd8eccdfd9baf157f04769ddc2d489d42412bd349400453dbf15"
+      },
+      "walk": {
+        "revision": "19c3c3b91c3d28ae01811c6ed127fbbf78dc050e",
+        "base": "76dd5a67bb0fb0ca1f573b0e65c1547066f8827f",
+        "timestamp": "2026-12-28T19:04:58.451Z",
+        "digest": "0ed5fd5bb1c4cdcfe8276d5a1c49f52778e45aec9450d6780cfae23c425d60b7"
+      },
+      "views": {
+        "revision": "19c3c3b91c3d28ae01811c6ed127fbbf78dc050e",
+        "timestamp": "2026-12-28T19:29:54.070Z",
+        "digest": "976b5173bba450657c2bc0531fe52873c4dc96b1fc739387484c663f07859e46"
+      }
+    },
+    "inventory": {
+      "inventoryHash": "a622ca63d475f625d997200e5948464806b1abcec210ff06b51d75ef88d38bb5"
+    },
+    "unknown": [
+      "walk:pool-surround:north"
+    ],
+    "validation": [
+      "stale-walk",
+      "stale-views",
+      "view-validation",
+      "unrecognized-base-inventory",
+      "component-inventory-changed",
+      "mode-inventory-changed"
+    ]
+  },
+  "candidate": {
+    "revision": "b62ffccfd3546361e61d920e4233c4b26ccb3ca5",
+    "valid": false,
+    "fingerprint": "c6c54eaf6eb757b4534b22dcaf75a31cf91df483effb50db5394259a53b83437",
+    "inputs": {
+      "base": {
+        "revision": "b62ffccfd3546361e61d920e4233c4b26ccb3ca5",
+        "base": "77d20fee64b0081b4ccc8ae4abddb1afdac53128",
+        "timestamp": "2026-12-29T07:09:52.904Z",
+        "digest": "4de2c1c6ee86aada4f076427bf624e75158b02adf6d6052ad0ddd18984ae344b"
+      },
+      "walk": {
+        "revision": "19c3c3b91c3d28ae01811c6ed127fbbf78dc050e",
+        "base": "76dd5a67bb0fb0ca1f573b0e65c1547066f8827f",
+        "timestamp": "2026-12-28T19:04:58.451Z",
+        "digest": "0ed5fd5bb1c4cdcfe8276d5a1c49f52778e45aec9450d6780cfae23c425d60b7"
+      },
+      "views": {
+        "revision": "19c3c3b91c3d28ae01811c6ed127fbbf78dc050e",
+        "timestamp": "2026-12-28T19:29:54.070Z",
+        "digest": "976b5173bba450657c2bc0531fe52873c4dc96b1fc739387484c663f07859e46"
+      }
+    },
+    "inventory": {
+      "inventoryHash": "e48652a4a8b00b931c4b2cd31623884ecb4468aeecb39c188e1483e685bc5399"
+    },
+    "unknown": [
+      "walk:pool-surround:north"
+    ],
+    "validation": [
+      "stale-walk",
+      "stale-views",
+      "view-validation",
+      "unrecognized-base-inventory"
+    ]
+  },
+  "sameAsControl": {
+    "records": true,
+    "problems": false,
+    "walk": true,
+    "gaps": true,
+    "visualFindings": true,
+    "summaries": false,
+    "inventory": false
+  },
+  "areaRecords": 2019,
+  "areaFindings": 1551,
+  "sameRecordsAsAreaAudit": true,
+  "sameFindingsAsAreaAudit": true
+}

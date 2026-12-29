@@ -67,3 +67,11 @@ The probe uses keyboard and emulated stick events, starts each pair at its own c
 | Lane · −161, 25.4 | [Tiled threshold](base/captures/lane-layout.jpg) | [Arch](base/captures/lane-details.jpg) | [Lane](base/captures/lane-lighting.jpg) |
 
 Both openings appear in Base. The reverse views show the hedge ends and the path beyond the landing. The hedge hides the lower treads from above. Base's lane view does not resolve the folds of the two iron leaves. These are visual checks in Inspect, with no claims about movement in legacy Walk.
+
+[Probe captures and results](probe/README.md) · 20 round trips in Chromium with zero reported page or request errors. For matched NP6 lighting use the independent images. The supplementary NP6 and H8 golden captures caught the camera rising from crouch.
+
+## Coverage baseline
+
+[Comparison receipts](coverage.json) · Run `npm run audit:coverage -- --area north-pool` separately in clean checkouts of `77d20fe` and `b62ffcc`. Compare the two generated `layout-checks.local/coverage/north-pool.json` reports with the `combinedReport` in the [area inventory](../../coverage/areas/north-pool/inventory.json). The survey retains all 2,019 records and all 1,551 area findings. The walk, gaps and visual findings also match the control. The destination `walk:pool-surround:north` still has unknown access.
+
+**Both aggregate runs rejected their inputs.** Both flagged stale walk and view observations from `19c3c3b`, the view input hash and an unrecognised Base inventory. Main additionally flagged the component count and Details count. Main observed 16,804 components with two plant cards, while the candidate observed 16,808 with six banana meshes replacing those cards. The [exporter documents both load states](../../../scripts/coverage/report-cli.cjs). Neither full inventory hash matches its [approved catalogue](../../coverage/report/inventories.json). No global baseline, approval or rating has been changed. Refresh the combined observations separately before using that score. The current local evidence is the pair of fresh browser surveys, surface measurements, Base comparisons and original photographs above.

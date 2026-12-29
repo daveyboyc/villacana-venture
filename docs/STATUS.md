@@ -3,7 +3,13 @@
 Kept by the coordinator ([WORKFLOW.md](WORKFLOW.md)). Area progress is in the table in [ELENA_STANDARD.md](ELENA_STANDARD.md).
 Start with the [coordinator dashboard](COORDINATOR.md) for the release, claims and priorities. See the [Codex handover](START_HERE.md) for the restart checklist and active patrol coverage.
 Use the [PR checkpoint](resort-coverage/WORKFLOW.md#resumable-checkpoint) to restart and the [completion report](WORKFLOW.md#agent-completion-report) at handoff.
-Updated 28 December 2026. The coordinator is not scheduled yet.
+Updated 29 December 2026. The coordinator is not scheduled yet.
+
+## North Pool patio · #627
+
+[Plan and survey](reviews/np1-627/README.md) · [Independent check](reviews/np1-627/independent/README.md) · [#728](https://github.com/daveyboyc/villacana-venture/pull/728) · [Production checkpoint](https://github.com/daveyboyc/villacana-venture/issues/627)
+
+**Evidence only.** Both NP1 stairs admit the player to the same raised patio and allow a return. The blocked aim beside the main stair misses the flight. Neither opening is confirmed for visitor access. Keep the house doors and pool protected. The two iron leaves and notice belong to the separate lane gate. Preserve the existing walk and coverage classifications pending #569, independent evidence and confirmation of use. Obtain the two new [field views](../data/photo_requests.json) and the existing west scale sequence.
 
 ## Silvia across Patricia · #644
 
