@@ -47,6 +47,14 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 29 December 2026 · Picasso west tread support (#662)
+
+- **Scope** · Match support to the three existing slabs. Preserve the smooth side, patio boundary and flush crossing.
+- **Evidence** · [Ray checks and replay](reviews/picasso-662/README.md) cover the 192 mm discrepancy. IMG_3202 constrains only the crossing.
+- **Review** · [#743](https://github.com/daveyboyc/villacana-venture/pull/743) holds the independent verdict and exact checked revision. Confirm deployment on [#662](https://github.com/daveyboyc/villacana-venture/issues/662).
+- **Lesson** · Check surface rays on both sides of a split path. A successful walk along the centre missed all three risers.
+- **Open** · Scaled photos of both drops and the rounded path near the foot.
+
 ### 28 December 2026 · Middle Pool stone circuit, round three (#615)
 - **Asked for:** Dave approved a third round after two rejections, to fix the four listed faults.
 - **Evidence:** IMG_2192, IMG_2505 and IMG_2678, with overhead drawings of both gate corners from the running scene.
