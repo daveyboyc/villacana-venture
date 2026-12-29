@@ -56,10 +56,21 @@ The first rendered trial exceeded the 300 s wait for three frames. The first inp
 
 ## Rendered comparison at 8d14356
 
-Separate from the input diagnostic, Chromium 156 rendered the unchanged scene at 720 × 420, 62° vertical field, Performance. The SwiftShader retry had no capture after 8½ minutes. The first Mesa frame took about 17 minutes on shared CPUs. The [actual camera log](afterlight.json) records single frames at estimated viewpoints. Exposure can vary between frames. The photos locate features, with different angles from the two stop cameras.
+Separate from the input diagnostic, Chromium 156 rendered the unchanged scene at 720 × 420, 62° vertical field, Performance. The SwiftShader retry had no capture after 8½ minutes. The first Mesa frame took about 17 minutes on shared CPUs. The [actual camera log](afterlight.json) records single frames at estimated viewpoints. All 18 cameras matched, with no recorded page errors. The repeated route trace after the last frame was identical to [the earlier trace](routes.json). Exposure can vary between frames. The photos locate features, with different angles from the two stop cameras.
 
-| View | Source | Earlier audit | Midday | Read |
+| View | Source | Earlier audit | Midday | Golden | Read |
+|---|---|---|---|---|---|
+| W2 station 21 | [2549](../../../../public/photos-ref/IMG_2549.jpg) | [Eva](../../../coverage/areas/eva/captures/W2-2549-midday.jpg) | [W2-2549](W2-2549-midday.jpg) | [W2-2549](W2-2549-golden.jpg) | The central tile run, white bed edges and grille on the right remain visible. The canopy is sparser than in the photo. |
+| Eva descent | [2552](../../../../public/photos-ref/IMG_2552.jpg) | [Last tiles](../../../coverage/areas/dali/captures/low-midday.jpg) | [D2E](D2E-midday.jpg) | [D2E](D2E-golden.jpg) | The tiles end between two white edges. The ground immediately beyond reads as grass. |
+| Dalí aisle | [2556](../../../../public/photos-ref/IMG_2556.jpg) | [South](../../../coverage/areas/dali/captures/south-midday.jpg) | [D2R](D2R-midday.jpg) | [D2R](D2R-golden.jpg) | Asphalt appears to continue past the collision stop. The lower path beside the grass remains unresolved. |
+
+All six Elena controls loaded on walkable ground in both lights. At golden hour the arch in H1 is bright and the H9 shutter lies in deep shade. The [camera log](afterlight.json) checks each heading and position independently of the image. These are continuity checks on the unchanged runtime.
+
+| Camera | Photo | Midday | Golden | Landmark |
 |---|---|---|---|---|
-| W2 station 21 | [2549](../../../../public/photos-ref/IMG_2549.jpg) | [Eva](../../../coverage/areas/eva/captures/W2-2549-midday.jpg) | [W2-2549](W2-2549-midday.jpg) | The central tile run, white bed edges and grille on the right remain visible. The canopy is sparser than in the photo. |
-| Eva descent | [2552](../../../../public/photos-ref/IMG_2552.jpg) | [Last tiles](../../../coverage/areas/dali/captures/low-midday.jpg) | [D2E](D2E-midday.jpg) | The tiles end between two white edges. The ground immediately beyond reads as grass. |
-| Dalí aisle | [2556](../../../../public/photos-ref/IMG_2556.jpg) | [South](../../../coverage/areas/dali/captures/south-midday.jpg) | [D2R](D2R-midday.jpg) | Asphalt appears to continue past the collision stop. The lower path beside the grass remains unresolved. |
+| H1 | [2520](../../../../public/photos-ref/IMG_2520.jpg) | [Corridor](H1-midday.jpg) | [Corridor](H1-golden.jpg) | Runner and two pots at the arch |
+| H9 | [2537](../../../../public/photos-ref/IMG_2537.jpg) | [Doorways](H9-midday.jpg) | [Doorways](H9-golden.jpg) | Recessed entrances and shutter |
+| H2 | [2459](../../../../public/photos-ref/IMG_2459.jpg) | [Portal](H2-midday.jpg) | [Portal](H2-golden.jpg) | White step edges and red ramp |
+| H12 | [2800](../../../../public/photos-ref/IMG_2800.jpg) | [Corner](H12-midday.jpg) | [Corner](H12-golden.jpg) | Fan palms below the street sign |
+| H11 | [2286](../../../../public/photos-ref/IMG_2286.jpg) | [Cervantes](H11-midday.jpg) | [Cervantes](H11-golden.jpg) | Drain across the foot of ramp and steps |
+| H6 | [2974](../../../../public/photos-ref/IMG_2974.jpg) | [North](H6-midday.jpg) | [North](H6-golden.jpg) | Open view to the gate past the side grille |
