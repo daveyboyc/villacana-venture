@@ -114,23 +114,23 @@ export function mountNotes({ source, scene, camera, canvas, ignoreObject, standi
 
 /** Read the rendered plans for picking only. No shape or placement is defined here. */
 export async function loadTargetResolver() {
-  const [garden, registry, site, geom] = await Promise.all([
+  const [garden, registry, site, geom, pools] = await Promise.all([
     import("./pilot/areas/MP1/northGarden"), import("./pilot/data/registry"),
-    import("./pilot/scene/site"), import("./pilot/util/geom"),
+    import("./pilot/scene/site"), import("./pilot/util/geom"), import("./pilot/scene/poolPlan"),
   ]);
   const { northGarden, northLawn, northPatio, northPathRings } = garden;
   const { REGISTRY } = registry;
   const { LANES, RECTS, laneProject, rectRing } = site;
   const { pointInPoly } = geom;
   const areas: Record<string, string> = {
-    W1: "cervantes", W2: "eva", D2: "dali", E1: "north-lanes", E2: "eva",
+    W1: "cervantes", W2: "eva", D2: "dali", E1: "cervantes", E2: "eva",
     J2: "seaward-lanes", L3: "south-pool", P2: "paseo", B3: "barraka-beach",
     X3: "picasso", NP1: "north-pool", NP2: "north-pool", MP1: "middle-pool", MP2: "middle-pool",
   };
 
   /** Narrow aggregate meshes with the same plan used to build them. Never promote
    * a material name, a nearby camera anchor or an instance index to a physical ID. */
-  return function resolveTarget(hit: RaycastHitSummary) {
+  function resolveTarget(hit: RaycastHitSummary) {
     const { meshName: name, groupPath: path, point: [x, , z] } = hit;
     const inside = (ring: P2[]) => pointInPoly(x, z, ring);
     function owner(area: string | null, file: string, id?: string) {
@@ -158,6 +158,12 @@ export async function loadTargetResolver() {
       const pool = /^(north|middle)-(water|coping|mosaic)$/.exec(name);
       owner(pool ? pool[1] + "-pool" : null, "scene/poolKit", pool?.[1]);
     } else if (name === "ground" && path.includes("world")) {
+      const deck = [pools.north, pools.middle].find(pool => pool.apron(x, z) && !pool.wet(x, z));
+      if (deck) {
+        owner(deck.id + "-pool", "scene/poolPlan", deck.id);
+        hit.sourceFile ??= "src/pilot/scene/poolRings.ts";
+        return;
+      }
       const rect = RECTS.find(r => r.y === 0 && inside(rectRing(r.f, r.a0, r.a1, r.c0, r.c1)));
       const lanes = LANES.filter(l => laneProject(l, x, z).d <= l.hw);
       const id = rect?.id ?? (lanes.length === 1 ? lanes[0].id : undefined);
@@ -171,11 +177,18 @@ export async function loadTargetResolver() {
     } else if (path.includes("foliage") || path.includes("props")) {
       owner(null, path.includes("foliage") ? "scene/foliage" : "scene/props");
     } else {
-      const section = path.map(n => n.split("-")[0]).find(n => Object.hasOwn(areas, n) && n !== "MP1");
+      const section = [...path].reverse().map(n => n.split("-")[0]).find(n => Object.hasOwn(areas, n) && n !== "MP1");
       if (section) owner(areas[section], "areas/" + section + "/index");
     }
     const building = path.map(n => n.replace(/^building:/, "")).find(n => REGISTRY.some(b => b.id === n));
     hit.featureId ??= building ?? null;
     hit.ownerFile ??= hit.sourceFile ?? null;
-  };
+  }
+
+  // The ground shader discards the floor over water. A CPU ray otherwise
+  // selects that invisible triangle before the water or a submerged tread.
+  function visibleSurface(name: string, { x, y, z }: THREE.Vector3) {
+    return name !== "ground" || y >= 0.05 || !(pools.north.wet(x, z) || pools.middle.wet(x, z));
+  }
+  return { resolveTarget, visibleSurface };
 }

@@ -78,6 +78,10 @@ function assertNoOverlaps(entries) {
       const method = req.method();
       const pathname = new URL(req.url()).pathname.replace("/repos/daveyboyc/villacana-venture", "");
       const auth = req.headers()["authorization"];
+      if (method === "GET" && pathname === "/issues") {
+        assert.equal(auth, undefined, "Public issue status lookup must omit the token");
+        return route.fulfill({ json: [] });
+      }
       assert.equal(auth, "Bearer test_mobile_pat_999", "Expected Authorization header with configured PAT");
 
       if (method === "GET" && pathname === "") {

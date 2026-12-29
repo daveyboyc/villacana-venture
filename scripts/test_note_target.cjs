@@ -7,7 +7,7 @@ const bundle = buildSync({
 });
 const mod = {};
 new Function("module", "require", bundle.outputFiles[0].text)(mod, require);
-mod.exports.loadTargetResolver().then(resolveTarget => {
+mod.exports.loadTargetResolver().then(({ resolveTarget, visibleSurface }) => {
   function resolve(group, meshName, point, tags = {}) {
     const hit = { groupPath: ["world", group, meshName], meshName, point, ...tags };
     resolveTarget(hit);
@@ -23,6 +23,15 @@ mod.exports.loadTargetResolver().then(resolveTarget => {
   assert.equal(stone.featureId, "middle-pool-north-path");
   assert.equal(resolve("MP1-patios", "MP1-patio-lawns", [0, 0, 0]).featureId, null);
   assert.equal(resolve("architecture", "painted", [0, 1, 0]).featureId, null);
+  // #770's deck uses the same ground mesh as the streets.
+  const deck = resolve("world", "ground", [-132.207, 0, 88.27]);
+  assert.equal(deck.featureId, "middle");
+  assert.equal(deck.ownerArea, "middle-pool");
+  const water = { x: -128.57, y: 0, z: 91.95 };
+  assert.equal(visibleSurface("ground", water), false);
+  assert.equal(visibleSurface("middle-water", water), true);
+  assert.equal(visibleSurface("ground", {x: -132.207, y: 0, z: 88.27}), true);
+  assert.equal(resolve("E1", "X3-mesh", [0, 0, 0]).ownerArea, "picasso");
   const tagged = resolve("MP1-patios", "MP1-patio-lawns", lawn.point,
     { featureId: "explicit", ownerFile: "producer.ts", ownerArea: "original" });
   assert.equal(tagged.featureId, "explicit");

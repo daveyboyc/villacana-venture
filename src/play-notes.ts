@@ -40,7 +40,10 @@ export type PlayNotesContextSnapshot = {
   capture: NonNullable<PlayNoteMetadata["capture"]>;
   viewport: PlayNoteMetadata["viewport"];
   focalLengthMm: number;
-  resolveTarget?: Promise<((hit: RaycastHitSummary) => void) | null>;
+  resolveTarget?: Promise<{
+    resolveTarget(hit: RaycastHitSummary): void;
+    visibleSurface(name: string, point: THREE.Vector3): boolean;
+  } | null>;
   cameraPosition: [number, number, number];
   cameraQuaternion: [number, number, number, number];
   cameraLookAt: [number, number, number];
@@ -121,10 +124,10 @@ function featureTags(object: THREE.Object3D): Partial<RaycastHitSummary> {
   const first = (...values: unknown[]) => values.find((v): v is string => typeof v === "string" && !!v.trim());
   for (let node: THREE.Object3D | null = object; node; node = node.parent) {
     const d = node.userData;
-    tags.featureId ??= first(d.physicalId, d.featureId, d.sourceId, d.groundPlan && node.name) ?? null;
+    tags.featureId ??= first(d.physicalId, d.physicalFeatureId, d.featureId, d.sourceId, d.groundPlan && node.name) ?? null;
     tags.partId ??= first(d.partId);
-    tags.ownerArea ??= first(d.ownerArea, d.areaId, d.groundPlan) ?? null;
-    tags.sourceFile ??= first(d.source);
+    tags.ownerArea ??= first(d.ownerArea, d.areaId, d.area, d.groundPlan) ?? null;
+    tags.sourceFile ??= first(d.sourceFile, d.source);
     tags.ownerFile ??= first(d.ownerFile, d.groundPlan && "src/ground-plan.ts") ?? null;
   }
   return tags;
@@ -142,7 +145,8 @@ function objectGroupPath(obj: THREE.Object3D): string[] {
 function raycastHighlights(
   snapshot: PlayNotesContextSnapshot,
   shapes: readonly HighlightShape[],
-  targets: THREE.Object3D[]
+  targets: THREE.Object3D[],
+  resolver: Awaited<PlayNotesContextSnapshot["resolveTarget"]>
 ): PlayNoteMetadata["raycast"] {
   const probeCam = new THREE.PerspectiveCamera(
     snapshot.cameraFov,
@@ -167,7 +171,8 @@ function raycastHighlights(
   for (const [u, v] of points) {
     ndc.set(u * 2 - 1, -(v * 2 - 1));
     raycaster.setFromCamera(ndc, probeCam);
-    const hit = raycaster.intersectObjects(targets, false)[0];
+    const hit = raycaster.intersectObjects(targets, false).find(h =>
+      !resolver || resolver.visibleSurface(h.object.name, h.point));
     if (!hit) continue;
     const p: [number, number, number] = [
       Number(hit.point.x.toFixed(3)),
@@ -943,9 +948,9 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
     try {
       const raycastTargets = collectRaycastTargets(scene, ignoreObject, snap.source);
       scene.updateMatrixWorld(true);
-      const raycast = raycastHighlights(snap, shapes, raycastTargets);
-      const resolveTarget = await snap.resolveTarget;
-      if (resolveTarget) raycast.hits.forEach(resolveTarget);
+      const resolver = await snap.resolveTarget;
+      const raycast = raycastHighlights(snap, shapes, raycastTargets, resolver);
+      if (resolver) raycast.hits.forEach(resolver.resolveTarget);
       const meta: PlayNoteMetadata = {
         version: 1,
         id,
