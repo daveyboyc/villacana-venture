@@ -1,0 +1,71 @@
+{
+  "off": false,
+  "touch": false,
+  "errors": [],
+  "frames": [
+    {
+      "id": "NORTH",
+      "light": "midday",
+      "walkable": true,
+      "calls": 508,
+      "triangles": 3247872
+    },
+    {
+      "id": "MIDDLE",
+      "light": "midday",
+      "walkable": true,
+      "calls": 377,
+      "triangles": 3390902
+    },
+    {
+      "id": "SOUTH",
+      "light": "midday",
+      "walkable": true,
+      "calls": 537,
+      "triangles": 4285772
+    },
+    {
+      "id": "BENCH",
+      "light": "midday",
+      "walkable": true,
+      "calls": 471,
+      "triangles": 5105412
+    },
+    {
+      "id": "ALONG",
+      "light": "midday",
+      "walkable": true,
+      "calls": 435,
+      "triangles": 3530061
+    },
+    {
+      "id": "BACK",
+      "light": "midday",
+      "walkable": true,
+      "calls": 329,
+      "triangles": 1275634
+    },
+    {
+      "id": "SIGNS",
+      "light": "midday",
+      "walkable": true,
+      "calls": 591,
+      "triangles": 4947014
+    },
+    {
+      "id": "STOP",
+      "light": "midday",
+      "walkable": true,
+      "calls": 242,
+      "triangles": 1221243
+    },
+    {
+      "id": "GARDEN",
+      "light": "midday",
+      "walkable": true,
+      "calls": 94,
+      "triangles": 553024
+    }
+  ],
+  "structure": null
+}
