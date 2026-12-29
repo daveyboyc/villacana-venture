@@ -54,7 +54,7 @@ async function inspect() {
     step = Math.max(step, Math.min(...ys.map(v => Math.abs(v-y))))
   }
   const parts = {}
-  world.group.getObjectByName('model-house-fronts').traverse(o => {
+  world.group.getObjectByName('north-court-fronts').traverse(o => {
     if (o.isInstancedMesh) parts[o.name] = (parts[o.name] ?? 0)+o.count
   })
   // Loader lifecycle: gone after leave, back once after mount.
