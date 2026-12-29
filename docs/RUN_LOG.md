@@ -61,6 +61,10 @@ From run 1 (25 December 2026):
 - **Checks** · Typecheck, build, placement, source, scene, Layout and eight local walks passed. Middle Pool timed out during concurrent rendering and passed all 1,221 samples alone. [Hosted patrol](https://github.com/daveyboyc/villacana-venture/actions/runs/52495639987) passed. Production Layout, Details and Afterlight matched 38/38/38. Rollback matched 38/38/0. All 99,997 sampled walking decisions agreed. Touch emulation and keyboard stopped on opposite sides of the barrier and returned.
 - **Handoff** · 09:33–10:13 UTC. Rechecking after #743 and waiting for Pages took most of the run. Compare the served file with the publication before replay. All 12 uploads at 2a6394db were complete. Hold #722 for evidence and leave #723 with #741. Keep #650 and #651 open. Physical phone performance remains unmeasured.
 
+### 29 December 2026 · Calle Elena entrance · note 6
+
+[PR #740](https://github.com/daveyboyc/villacana-venture/pull/740) records the shared lantern and planting profile for #739. Compare [the saved Base camera](reviews/elena-739/README.md) against the finished entrance. Shared positions alone had allowed different support shapes and planting patterns. Preserve the Afterlight random sequence and test the longer return needed to touch the recessed pier in Base. Keep the scope local.
+
 ### 29 December 2026 · First full Base family (#731–733)
 
 - B preserved all 38 parts and eight post footprints in Layout and Details. C proved that pre-integration Afterlight omitted all 38. D passed the same check with 38 present and the explicit rollback with zero. See [comparisons and review](reviews/wave1-D/README.md).

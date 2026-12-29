@@ -33,7 +33,7 @@ Hold forward until stopped and reverse. The Jorge paving stops before the bend. 
 
 ## North Pool · two patio openings
 
-**29 December 2026 · 10:36 UTC.** [Survey #728](https://github.com/daveyboyc/villacana-venture/pull/728) documents both approaches. [#627](https://github.com/daveyboyc/villacana-venture/issues/627) holds the production replay and outstanding photo requests.
+**29 December 2026 · 10:51 UTC.** The public build served `7640c15`. [Check the Elena lamp deployment](https://github.com/daveyboyc/villacana-venture/actions/runs/52504483397) at 7ed0dcb. [Survey #728](https://github.com/daveyboyc/villacana-venture/pull/728) documents both approaches. [#627](https://github.com/daveyboyc/villacana-venture/issues/627) holds the production replay and outstanding photo requests.
 
 [Main steps](https://daveyboyc.github.io/villacana-venture/afterlight?cam=NP6&pose=-162.35,22.56,205.85,-18&q=performance&t=midday&autostart=1) · [West steps](https://daveyboyc.github.io/villacana-venture/afterlight?cam=NP6&pose=-171.4514,27.2117,147.42,-38&q=performance&t=midday&autostart=1) · [Plan and comparisons](reviews/np1-627/README.md) · [Delivery record](https://github.com/daveyboyc/villacana-venture/issues/627)
 
@@ -65,10 +65,17 @@ Hold forward until the leaf stops you, then back away. Both approaches remain av
 
 ## Photo notes
 
-All 12 uploads at [2a6394db](https://github.com/daveyboyc/villacana-venture/tree/2a6394db/feedback/play-notes) include JSON and both images. [Intake](https://github.com/daveyboyc/villacana-venture/actions/runs/52405892581) filed the three latest issues. The 29 December dry run found no further uploads. #722 and #723 remain open. See the [ledger](STATUS.md#notes) for all twelve.
+**29 December · 10:51 UTC.** All 18 uploads at [ca5e13a](https://github.com/daveyboyc/villacana-venture/tree/ca5e13a/feedback/play-notes) include camera JSON and both images. [The ledger](STATUS.md#notes) covers the first twelve. #722 and #723 remain open. The intake dry run listed six more. Check their saved 78° views and confirm the target before assigning a repair.
+
+| New views | Follow-up |
+| --- | --- |
+| Cervantes · 2u3z and ca0k | Check the planter and door, then the opening by the lawn. |
+| Southern Elena · xhw5 | Check the gap at the end of the planted wall. |
+| Middle Pool approach · 7qjt, ajkz and 1r58 | Compare the path joint with #723 and #741. The two views from the same spot face different ways. Check the patio doors, then look across the pool paving for the reported shower. Neither shot resolves the North Pool stairs. |
 
 | Saved view | Follow-up |
 | --- | --- |
+| [Note 6](reviews/elena-739/README.md) · north entrance | [#740](https://github.com/daveyboyc/villacana-venture/pull/740) shares the lamp and hedge profile locally. Keep the missing south passage #722 separate. |
 | [#721](https://github.com/daveyboyc/villacana-venture/issues/721) · north steps | [#724](https://github.com/daveyboyc/villacana-venture/pull/724) closed the planter end at the pier in [cc02023](reviews/elena-721/README.md). Its length remains provisional. |
 | [#722](https://github.com/daveyboyc/villacana-venture/issues/722) · missing entrance | [#726](https://github.com/daveyboyc/villacana-venture/pull/726) located the likely entrance. [The live check](https://github.com/daveyboyc/villacana-venture/issues/722) found the wall still closed. #147 needs the shifted and reverse views. |
 | [#723](https://github.com/daveyboyc/villacana-venture/issues/723) · stone triangle | The saved 78° view still shows stone crossing terracotta after #713. [#741](https://github.com/daveyboyc/villacana-venture/pull/741) owns the threshold. |
@@ -85,7 +92,7 @@ The [intake job](https://github.com/daveyboyc/villacana-venture/actions/workflow
 | [#725](https://github.com/daveyboyc/villacana-venture/pull/725) · `claude/youthful-dijkstra-yioq8z` | #674 · L3 ramp foot | The ramp foot repair is in review. Coordinate P2, L3 and the sill data with this owner. |
 | [#696](https://github.com/daveyboyc/villacana-venture/pull/696) · `codex/review-modes` | Clay and Material views, shared builders and proposed workflow | Check for new instructions on main after integration. Draft instructions do not govern other sessions. |
 
-**Other active reservations.** [#738](https://github.com/daveyboyc/villacana-venture/pull/738) tracks problems found after the height workflow merged. The fixes await independent review. Two-camera heights have only synthetic tests. [#740](https://github.com/daveyboyc/villacana-venture/pull/740) owns note 6 and [#742](https://github.com/daveyboyc/villacana-venture/pull/742) the Middle Pool south gate.
+**Other active reservations.** [#738](https://github.com/daveyboyc/villacana-venture/pull/738) tracks problems found after the height workflow merged. The fixes await independent review. Two-camera heights have only synthetic tests. [#742](https://github.com/daveyboyc/villacana-venture/pull/742) owns the Middle Pool south gate. Coordinate shared lighting with [#764](https://github.com/daveyboyc/villacana-venture/pull/764) and check [the Wave 2 plan](https://github.com/daveyboyc/villacana-venture/pull/747) before dispatch.
 
 **Photos that would unblock Main Pool.** From the bottom of Enrique’s steps, include the last tread, parapets, mat, ring, nearest ladder, coping and lawn kerb. Take the reverse view beside the ladder with the ring and kerb corner visible. Include a tile or mat width for scale. See the [parked checkpoint](https://github.com/daveyboyc/villacana-venture/pull/694) and [photo requests](../data/photo_requests.json).
 
