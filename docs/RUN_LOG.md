@@ -60,6 +60,11 @@ From run 1 (25 December 2026):
 - **Left open:** low border on the left beyond the gate; a solved camera for the gate's exact place.
 - **Owner decision:** David approved the gate at the best photo estimate. Recorded as an [owner-approved estimate](PLACEMENT_VERIFICATION.md#owner-approved-estimate-david-2026-12-29) for 11 features, still unverified. Photo request `south-gate-position` stays open.
 
+### 29 December 2026 · Dalí street inheritance (#758)
+
+- [Draft #799](https://github.com/daveyboyc/villacana-venture/pull/799) inherits the west fence and garden fronts. [Builder checks](reviews/dali-758/README.md) covered fence endpoints, closed leaves, open crossings and 102 backdrop anchors. Build, placement and geometry passed. Independent review pending.
+- Sampling the joints caught a leak at the final fence post. Include both endpoints when probing each barrier run.
+
 ### 29 December 2026 · Eva and Dalí toward Patricia (#676)
 
 - **Result** · [#744](https://github.com/daveyboyc/villacana-venture/pull/744) distinguishes the old 3.804 m gap from the [current landing and survey pin](reviews/dali-676/README.md). The new evidence explains why extending the path by that amount would be wrong. No change to either scene or access. Keep [#676](https://github.com/daveyboyc/villacana-venture/issues/676) open.
