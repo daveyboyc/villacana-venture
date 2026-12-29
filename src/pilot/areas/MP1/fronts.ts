@@ -134,7 +134,13 @@ export function photographedFront(B: Builders, e: Face, front: Front, lanterns: 
     }
     // The cap leans back to the wall and in from both ends.
     const y = high + 0.09, k = 0.3, foot = [p(a, 0, y), p(a, out + 0.05, y), p(b, out + 0.05, y), p(b, 0, y)], head = [p(a + k, 0, cap), p(a + k, 0.02, cap), p(b - k, 0.02, cap), p(b - k, 0, cap)];
-    for (let i = 0; i < 3; i++) both(B.stucco, [foot[i], foot[i + 1], head[i + 1], head[i]]);
+    // One outward face each: a second face behind it catches its own shadow in streaks.
+    const inside = new Vector3(...p((a + b) / 2, 0, y));
+    for (let i = 0; i < 3; i++) {
+      const q = [foot[i], foot[i + 1], head[i + 1], head[i]], v = q.map((c) => new Vector3(...c));
+      if (v[1].clone().sub(v[0]).cross(v[3].clone().sub(v[0])).dot(v[0].clone().sub(inside)) < 0) q.reverse();
+      B.stucco.quad(q[0], q[1], q[2], q[3]);
+    }
   }
 
   for (const [u0, u1, y0, y1, out] of front.strips ?? []) box(B.stucco, at(u0), at(u1), 0, out, y0, y1 || e.H);
