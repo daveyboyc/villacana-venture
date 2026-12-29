@@ -118,7 +118,7 @@ uncertainties; `docs/PHOTO_MAP_WORKFLOW.md` explains camera pins and evidence.
   `docs/PLACEMENT_VERIFICATION.md`). It covers that height only, never position.
 - Run `scripts/check_placement_changes.py --base origin/main` after regenerating
   references. Fix every Evidence graph failure your change can fix. A red placement
-  gate holds up the merge unless the limits under Merging are met; say in the PR what it flags.
+  gate blocks the merge. Say in the PR what it flags.
   Do not bypass a disputed/stale placement by deleting reports, inventing review
   identities, changing task kind or treating unavailable calibration as a match.
 - Distinguish photo-supported wall/opening arrangements from estimated extents,
@@ -153,24 +153,11 @@ uncertainties; `docs/PHOTO_MAP_WORKFLOW.md` explains camera pins and evidence.
 
 ## Merging
 
-Dave's rule (updated 2026-12-06): never wait for him, but merge only on green.
-When your work is done, open a PR and wait for its checks. If every check passes
-and none fails, merge it into `main` yourself and go straight on to the next item
-in the build queue. If any check fails, even one that looks unrelated to your
-change, do not merge: fix the failure on the PR (or, if it is already failing on
-`main`, fix it first as its own PR), then merge once everything is green. Never
-force-push, and do not push straight to `main`.
+Villacana (David’s coordinator bot) is the sole coordinator and the only session allowed to merge into `main`. Codex sessions, builders and verifiers never merge PRs. This rule supersedes older instructions to self-merge or accept a red placement check.
 
-**The one exception: the placement check (Dave, 2026-12-25).** A PR may merge with only `placement-evidence` red when all
-of these hold:
+Villacana merges only when every applicable check on the current head has finished and passed, none has failed, GitHub reports the PR mergeable, and an independent verifier's PASS naming that exact head SHA is recorded on the PR. A new push needs a new pass. This includes the placement evidence check. Hold pending or failed work, even for unrelated failures. Fix existing main failures separately. Never weaken evidence, force-push or push straight to main.
 
-- Every other check has finished and is green.
-- A separate agent that did not build it has approved the work against the full-size photos.
-- The PR lists what the placement check flags and what is not proven, and those parts stay marked `estimated` or
-  `inferred` in `data/confidence.json`, with an open discrepancy or photo request where one is needed.
-- The check is red only because the evidence cannot prove a position. Fix anything else it reports.
-
-This is not placement approval. Never loosen the check, or record an approval the evidence does not support, to get past it.
+Follow the [shared index queue](docs/resort-coverage/WORKFLOW.md#shared-index-queue) before regeneration. Every [checkpoint](docs/resort-coverage/WORKFLOW.md#resumable-checkpoint) names the active builder, last UTC heartbeat and explicit transfer status. Compare the remote head before resuming.
 
 ## Build queue
 
