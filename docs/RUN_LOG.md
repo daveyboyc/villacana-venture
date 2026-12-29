@@ -89,6 +89,14 @@ The approach was walkable while one stone branch cut diagonally across tile. [#7
 - **Lesson** · Check surface rays on both sides of a split path. A successful walk along the centre missed all three risers.
 - **Open** · Scaled photos of both drops and the rounded path near the foot.
 
+### 29 December 2026 · North Pool patio openings (#627)
+
+- **TLDR** · [#728](https://github.com/daveyboyc/villacana-venture/pull/728) surveyed two flights up to the raised patio and the separate iron lane gate. No scene or access change. [#627](https://github.com/daveyboyc/villacana-venture/issues/627) remains open for the production record and field evidence.
+- **Evidence** · [Photos and plan](reviews/np1-627/photos/README.md) · [Base](reviews/np1-627/README.md#base-views) · [Probe](reviews/np1-627/probe/README.md) · [Independent review](reviews/np1-627/independent/README.md). Both full approaches and returns passed on keyboard and emulated touch. All 18 stair samples matched. An oblique aim stays at grade. No entry through either house door or into water. One short touch return was inconclusive due to repeated observer samples. No physical handset, height, placement or Elena finish approval.
+- **Checks** · Started from f9cb834, integrated 77d20fe, 8cb8a4d, c169cf4, defc6f9, 91099db, b514c16, bfd0642, 00e5ff0 and 4709dfc. Independent review passed all 82 gates at 8/10 or higher and 38 extra views on 9be9f0b, c0a8844 and 3ab53ec before the NP2 integration. Stopped the obsolete visual run at 09ddad7 when #713 landed. Reviewer checked c7d6f5b. The first full probe exceeded 480 seconds at startup. The compact retry passed 20 round trips. Local layout passed 21 routes in both directions and 482 segments with more startup time. Build, typecheck, references, levels, placement and scene passed. Six known source failures remain. The first coverage export detected changing requests. [Isolated runs](reviews/np1-627/README.md#coverage-baseline) reproduced the stale global inputs on main with no new area findings. The PR checkpoint tracks exact checks and deployment.
+- **Next** · Obtain authorised reverse views, offset shots of the dark loop, a readable gate notice and confirmation of who may use each stair. Coordinate with #451 and #543 after #569. #729 documented Guillermo. Picasso #743 merged. Check #746 for Wave 2. Routed the six new saved views to Cervantes, Elena and Middle Pool in the ledger. #765–770 remain open.
+- **Possible lesson** · Match originals by manifest ID before opening them. Pair a blocked point with an adjacent climb and a return. Capture coverage on a fixed revision while regenerating references elsewhere.
+
 ### 29 December 2026 · Full Base coverage and preservation (#730)
 
 - Dispatched four independent builder and verifier pairs against 77d20fee. Recorded the seven existing draft tips in [the handover](resort-coverage/INHERITANCE.md).
