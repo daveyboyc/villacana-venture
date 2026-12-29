@@ -22,6 +22,9 @@ export function photographedFront(B: Builders, e: Face, front: Front, lanterns: 
     const [x, , z] = p((u0 + u1) / 2, (o0 + o1) / 2, 0);
     b.obox(x, z, e.d[0], e.d[1], Math.abs(u1 - u0), Math.abs(o1 - o0), y0, y1);
   };
+  /** Underside of something that overhangs: boxes have none. */
+  const under = (b: MeshBuilder, u0: number, u1: number, o0: number, o1: number, y: number) =>
+    b.horizontal([[u0, o0], [u1, o0], [u1, o1], [u0, o1]].map(([u, o]): [number, number] => { const [x, , z] = p(u, o, 0); return [x, z]; }), y, false);
   /** A flat shape in the plane of the wall, facing out. */
   const plate = (b: MeshBuilder, outer: number[][], o: number, holes: number[][][] = []) => {
     const base = b.vertexCount, all = [outer, ...holes].flat();
@@ -115,14 +118,38 @@ export function photographedFront(B: Builders, e: Face, front: Front, lanterns: 
     for (const [out, y0, y1] of [[0.13, -0.62, -0.56], [0.16, -0.3, -0.2], [0.22, -0.09, 0]]) box(B.painted, a - out + 0.09, b + out - 0.09, 0, out, top + y0, top + y1);
   }
 
+  for (const [u0, u1, y0, y1, out] of front.strips ?? []) box(B.stucco, at(u0), at(u1), 0, out, y0, y1 || e.H);
+
+  if (front.porch && onFace((front.porch.from + front.porch.to) / 2)) {
+    const { from, to, beam, top, depth } = front.porch, [a, b] = [at(from), at(to)].sort((m, n) => m - n);
+    for (const u of [a + 0.24, b - 0.24]) {
+      const o = depth - 0.24;
+      box(B.painted, u - 0.24, u + 0.24, o - 0.24, o + 0.24, 0, 0.42);
+      box(B.painted, u - 0.2, u + 0.2, o - 0.2, o + 0.2, 0.42, 0.5);
+      const n = 16, ring = (r: number, y: number) => Array.from({ length: n + 1 }, (_, i): V3 => { const t = (i / n) * Math.PI * 2; return p(u + Math.cos(t) * r, o + Math.sin(t) * r, y); });
+      const low = ring(0.17, 0.5), high = ring(0.15, beam);
+      for (let i = 0; i < n; i++) B.painted.quad(low[i + 1], low[i], high[i], high[i + 1]);
+      for (let i = 0; i < n; i++) B.painted.quad(low[i], low[i + 1], high[i + 1], high[i]);
+      box(B.painted, u - 0.22, u + 0.22, o - 0.22, o + 0.22, beam - 0.12, beam);
+      under(B.painted, u - 0.22, u + 0.22, o - 0.22, o + 0.22, beam - 0.12);
+    }
+    box(B.painted, a, b, 0, depth, beam, top);
+    under(B.painted, a, b, 0, depth, beam);
+    for (const [y0, y1, out] of [[beam + 0.1, beam + 0.17, 0.05], [beam + 0.42, beam + 0.5, 0.07], [top - 0.2, top - 0.1, 0.07], [top - 0.1, top, 0.14]]) {
+      box(B.painted, a - out, b + out, 0, depth + out, y0, y1);
+      under(B.painted, a - out, b + out, 0, depth + out, y0);
+    }
+  }
+
   if (front.balcony && onFace((front.balcony.from + front.balcony.to) / 2)) {
     const { from, to, floor, depth } = front.balcony, [a, b] = [at(from), at(to)].sort((m, n) => m - n);
     box(B.timberDark, a, b, 0, depth, floor - 0.1, floor);
     box(B.painted, a - 0.04, b + 0.04, 0, depth + 0.05, floor - 0.2, floor - 0.1);
+    under(B.painted, a - 0.04, b + 0.04, 0, depth + 0.05, floor - 0.2);
     const beam = e.H - 0.42;
     for (const u of [a + 0.07, b - 0.07]) {
       box(B.timberDark, u - 0.055, u + 0.055, depth - 0.13, depth - 0.02, floor, beam);
-      rod(B.timberDark, new Vector3(...p(u, 0.01, floor - 0.95)), new Vector3(...p(u, depth * 0.62, floor - 0.2)), 0.05); // brace under the floor
+      rod(B.timberDark, new Vector3(...p(u, 0.01, floor - 0.95)), new Vector3(...p(u, depth * 0.62, floor - 0.15)), 0.05); // brace under the floor
       box(B.timberDark, u - 0.03, u + 0.03, 0, depth - 0.1, floor + 0.88, floor + 0.94);
       for (let o = 0.1; o < depth - 0.15; o += 0.125) box(B.timberDark, u - 0.016, u + 0.016, o, o + 0.032, floor, floor + 0.88);
     }
@@ -136,9 +163,9 @@ export function photographedFront(B: Builders, e: Face, front: Front, lanterns: 
     // Wind the roof so that it faces up, whichever way the face runs.
     B.roof.quadUV(lo[1], lo[0], hi[1], hi[0], [w, 0], [0, 0], [0, slope], [w, slope]);
     B.roof.quadUV(lo[0], lo[1], hi[0], hi[1], [0, 0], [w, 0], [w, slope], [0, slope]);
-    const under = (q: V3): V3 => [q[0], q[1] - 0.05, q[2]];
-    B.soffit.quad(under(lo[0]), under(lo[1]), under(hi[0]), under(hi[1]));
-    B.soffit.quad(under(hi[1]), under(hi[0]), under(lo[1]), under(lo[0]));
+    const lower = (q: V3): V3 => [q[0], q[1] - 0.05, q[2]];
+    B.soffit.quad(lower(lo[0]), lower(lo[1]), lower(hi[0]), lower(hi[1]));
+    B.soffit.quad(lower(hi[1]), lower(hi[0]), lower(lo[1]), lower(lo[0]));
     box(B.eaveClay, a - 0.15, b + 0.15, over - 0.05, over + 0.03, y0 - 0.07, y0 + 0.05);
   }
 
