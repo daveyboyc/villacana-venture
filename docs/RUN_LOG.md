@@ -51,9 +51,18 @@ From run 1 (25 December 2026):
 
 - **TLDR** · [#728](https://github.com/daveyboyc/villacana-venture/pull/728) surveyed two flights up to the raised patio and the separate iron lane gate. No scene or access change. [#627](https://github.com/daveyboyc/villacana-venture/issues/627) remains open for the production record and field evidence.
 - **Evidence** · [Photos and plan](reviews/np1-627/photos/README.md) · [Base](reviews/np1-627/README.md#base-views) · [Probe](reviews/np1-627/probe/README.md) · [Independent review](reviews/np1-627/independent/README.md). Both full approaches and returns passed on keyboard and emulated touch. All 18 stair samples matched. An oblique aim stays at grade. No entry through either house door or into water. One short touch return was inconclusive due to repeated observer samples. No physical handset, height, placement or Elena finish approval.
-- **Checks** · Started from f9cb834, integrated 77d20fe. Reviewer checked c7d6f5b. The first full probe exceeded 480 seconds at startup. The compact retry passed 20 round trips. Local layout passed 21 routes in both directions and 482 segments with more startup time. Build, typecheck, references, levels, placement and scene passed. Six known source failures remain. The first coverage export detected changing requests. [Isolated runs](reviews/np1-627/README.md#coverage-baseline) reproduced the stale global inputs on main with no new area findings. The PR checkpoint tracks exact checks and deployment.
+- **Checks** · Started from f9cb834, integrated 77d20fe and 8cb8a4d. Stopped the obsolete visual run at 09ddad7 when #713 landed. Reviewer checked c7d6f5b. The first full probe exceeded 480 seconds at startup. The compact retry passed 20 round trips. Local layout passed 21 routes in both directions and 482 segments with more startup time. Build, typecheck, references, levels, placement and scene passed. Six known source failures remain. The first coverage export detected changing requests. [Isolated runs](reviews/np1-627/README.md#coverage-baseline) reproduced the stale global inputs on main with no new area findings. The PR checkpoint tracks exact checks and deployment.
 - **Next** · Obtain authorised reverse views, offset shots of the dark loop, a readable gate notice and confirmation of who may use each stair. Coordinate with #451 and #543 after #569. #729 owns Guillermo. Check Picasso #662 with X3 before reserving.
 - **Possible lesson** · Match originals by manifest ID before opening them. Pair a blocked point with an adjacent climb and a return. Capture coverage on a fixed revision while regenerating references elsewhere.
+
+### 28 December 2026 · Middle Pool stone circuit, round three (#615)
+- **Asked for:** Dave approved a third round after two rejections, to fix the four listed faults.
+- **Evidence:** IMG_2192, IMG_2505 and IMG_2678, with overhead drawings of both gate corners from the running scene.
+- **Built:** solid bin, meter box and hedge ends; hedges tight to the kerb at the east gate; kerb and hedge at the south gate; #713.
+- **Verifier:** first look rejected for a white bin lid and for tiles where IMG_2192 and IMG_2334 show stone at the south gate; both fixed. See #713 for the final verdict.
+- **Possible lesson:** find a photo taken the other way before trusting an earlier note about where paving changes.
+- **Went wrong before:** the bin could be walked through because the pool to Eva link in `joins.ts` overrides every obstacle.
+- **Left open:** photo of the bin and hedge end from inside the east gate; the bank by the ramp (#618); the pool is not drawn from the Eva side (#572, #616).
 
 ### 28 December 2026 · Alberto turn at Cervantes (#652)
 
