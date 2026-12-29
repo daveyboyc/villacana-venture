@@ -81738,6 +81738,22 @@
    "why": "The hedge's end by the east gate is hidden, and it is unclear whether there is a small curved patio or only lawn behind the hedge."
   },
   {
+   "id": "photo-request:north-pool-gateway-patio-reverse",
+   "kind": "photo-request",
+   "label": "From the public pool path, photograph the full width of both stair openings in the hedge beside the Calle Elena arch. Include each threshold, wall ends and any boundary notice. Show both iron leaves of the separate lane gate in context and any sign close enough to read. Only with permission, take overlapping reverse views from the raised side above each flight looking back to the pool path. Keep both edges and the landing in frame. Do not enter a private area or move a gate for a photo.",
+   "area": "north-pool",
+   "state": "open",
+   "at": [
+    -167.0,
+    23.0
+   ],
+   "look": [
+    -166.7,
+    27.8
+   ],
+   "why": "The main flight is visible in IMG_3170. The west gap is distant in IMG_3167. Neither sightline establishes who may use either opening. The west step measurements are requested separately."
+  },
+  {
    "id": "photo-request:north-pool-gateway-patio-west",
    "kind": "photo-request",
    "label": "North pool, on the lawn in front of the hedges west of the Elena gateway: stand by the pool side of the grass and look at the house (south). One photo of the second gap in the hedge with its steps in the middle, one a few steps to the right showing where the white wall and hedge end, and one through the gap at the foot of the arched doors. Stand something of known height, such as a water bottle, on the bottom step.",
@@ -142790,6 +142806,25 @@
    "evidenceKind": "photo"
   },
   {
+   "id": "evidence-request:north-pool-gateway-patio-reverse",
+   "area": "north-pool",
+   "kind": "evidence-request",
+   "ask": "From the public pool path, photograph the full width of both stair openings in the hedge beside the Calle Elena arch. Include each threshold, wall ends and any boundary notice. Show both iron leaves of the separate lane gate in context and any sign close enough to read. Only with permission, take overlapping reverse views from the raised side above each flight looking back to the pool path. Keep both edges and the landing in frame. Do not enter a private area or move a gate for a photo.",
+   "why": "The main flight is visible in IMG_3170. The west gap is distant in IMG_3167. Neither sightline establishes who may use either opening. The west step measurements are requested separately.",
+   "photoRequest": "north-pool-gateway-patio-reverse",
+   "features": [
+    "raised_terraces.json:north-pool-gateway-patio"
+   ],
+   "status": "open",
+   "sources": [
+    "IMG_3167.jpg",
+    "IMG_3169.jpg",
+    "IMG_3170.jpg"
+   ],
+   "state": "open",
+   "evidenceKind": "photo"
+  },
+  {
    "id": "evidence-request:silvia-patricia-corners",
    "area": "seaward-lanes",
    "kind": "evidence-request",
@@ -190586,6 +190621,11 @@
    "relation": "in-area"
   },
   {
+   "from": "photo-request:north-pool-gateway-patio-reverse",
+   "to": "area:north-pool",
+   "relation": "in-area"
+  },
+  {
    "from": "photo-request:north-pool-gateway-patio-west",
    "to": "area:north-pool",
    "relation": "in-area"
@@ -212838,6 +212878,36 @@
   {
    "from": "ref:IMG_2328.jpg",
    "to": "evidence-request:cervantes-garden-door-bed-soil",
+   "relation": "supplies-evidence"
+  },
+  {
+   "from": "evidence-request:north-pool-gateway-patio-reverse",
+   "to": "area:north-pool",
+   "relation": "in-area"
+  },
+  {
+   "from": "evidence-request:north-pool-gateway-patio-reverse",
+   "to": "photo-request:north-pool-gateway-patio-reverse",
+   "relation": "requests-photo"
+  },
+  {
+   "from": "evidence-request:north-pool-gateway-patio-reverse",
+   "to": "model:raised_terraces.json:north-pool-gateway-patio",
+   "relation": "needed-for"
+  },
+  {
+   "from": "ref:IMG_3167.jpg",
+   "to": "evidence-request:north-pool-gateway-patio-reverse",
+   "relation": "supplies-evidence"
+  },
+  {
+   "from": "ref:IMG_3169.jpg",
+   "to": "evidence-request:north-pool-gateway-patio-reverse",
+   "relation": "supplies-evidence"
+  },
+  {
+   "from": "ref:IMG_3170.jpg",
+   "to": "evidence-request:north-pool-gateway-patio-reverse",
    "relation": "supplies-evidence"
   },
   {

@@ -417,6 +417,23 @@
       ]
     },
     {
+      "id": "north-pool-gateway-patio-reverse",
+      "area": "north-pool",
+      "kind": "photo",
+      "ask": "From the public pool path, photograph the full width of both stair openings in the hedge beside the Calle Elena arch. Include each threshold, wall ends and any boundary notice. Show both iron leaves of the separate lane gate in context and any sign close enough to read. Only with permission, take overlapping reverse views from the raised side above each flight looking back to the pool path. Keep both edges and the landing in frame. Do not enter a private area or move a gate for a photo.",
+      "why": "The main flight is visible in IMG_3170. The west gap is distant in IMG_3167. Neither sightline establishes who may use either opening. The west step measurements are requested separately.",
+      "photoRequest": "north-pool-gateway-patio-reverse",
+      "features": [
+        "raised_terraces.json:north-pool-gateway-patio"
+      ],
+      "status": "open",
+      "sources": [
+        "IMG_3167.jpg",
+        "IMG_3169.jpg",
+        "IMG_3170.jpg"
+      ]
+    },
+    {
       "id": "silvia-patricia-corners",
       "area": "seaward-lanes",
       "kind": "photo",
