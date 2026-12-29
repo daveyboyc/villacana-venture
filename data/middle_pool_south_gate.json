@@ -17,7 +17,7 @@
  "leafLength": 0.925,
  "planter": {
   "along": [
-   -3.1,
+   -5.0,
    0.1
   ],
   "across": [
@@ -27,7 +27,7 @@
   "height": 0.72,
   "wall": 0.09,
   "cornerRadius": 0.14,
-  "trust": "IMG_2192/2334/2335 show rounded rendered returns at the raised planter beside the seat. New .14m corner rounding lies inside the original bounding boxes and leaves bench, cabinet end, gate frame and outer extents unchanged; exposed soil sits below coping. Coping .09m and corner radius remain estimates."
+  "trust": "IMG_2192/2334/2335 show rounded rendered returns at the raised planter beside the seat. New .14m corner rounding lies inside the original bounding boxes and leaves bench, cabinet end, gate frame and outer extents unchanged; exposed soil sits below coping. Coping .09m and corner radius remain estimates. 29 December 2026: lengthened from 3.1 m to 5 m. The last 1 to 2 m seen in IMG_2192 are left out, because the mapped Eva route crosses there."
  },
  "panel": {
   "along": [
@@ -95,7 +95,7 @@
   "IMG_2335.jpg",
   "IMG_2192.jpg"
  ],
- "trust": "Separate southern entrance, not the southwest steps of IMG_2333. IMG_2334 shows two open iron leaves below a shallow curved white rendered head with sparse metal pergola frame above, crazy paving and a flush drain. IMG_2335 shows the wall bench: a seat-height block recessed into the raised planter with a low plinth in front, below a tall white wall carrying a panel of white tiles framed with blue/yellow figure tiles. Corrected 18 October from a perspective reading of IMG_2334 (gate opening about 1.85 m as the scale): the right leaf opens back against about 1.7 m of planter, the bench recess runs about 1.7-2.7 m in from the gate line, and the planter continues past it towards the courtyard (modelled to about 3.1 m in, where the approximate mapped Calle Eva route turns north-west; its real courtyard end is not visible); the drain sits about 2.3-3.0 m in. Placement of the gate follows the gap between unchanged registry blocks, not GPS. Position (roughly 1-2 m), opening, heights, planter ends and bench dimensions are estimates (about ±0.3 m along the path); No grade change or enclosing wall beyond the photographed fragment is inferred. Tile motifs are schematic, not photo textures.",
+ "trust": "Separate southern entrance, not the southwest steps of IMG_2333. IMG_2334 shows two open iron leaves below a shallow curved white rendered head with sparse woody bougainvillea over it (no metal: checked enlarged, 29 December 2026), crazy paving and a flush drain. IMG_2335 shows the wall bench: a seat-height block recessed into the raised planter with a low plinth in front, below a tall white wall carrying a panel of white tiles framed with blue/yellow figure tiles. Corrected 18 October from a perspective reading of IMG_2334 (gate opening about 1.85 m as the scale): the right leaf opens back against about 1.7 m of planter, the bench recess runs about 1.7-2.7 m in from the gate line, and the planter continues past it towards the courtyard (IMG_2192 puts its end about 6 to 7 m in; modelled to 5 m, where the mapped Calle Eva route turns north-west); the drain sits about 2.3-3.0 m in. Placement of the gate follows the gap between unchanged registry blocks, not GPS. Position (roughly 1-2 m), opening, heights, planter ends and bench dimensions are estimates (about ±0.3 m along the path); No grade change or enclosing wall beyond the photographed fragment is inferred. Tile motifs are schematic, not photo textures.",
  "forecourt": {
   "id": "middle-pool-south-forecourt",
   "name": "Middle pool · bounded crazy-paved south forecourt",
@@ -138,58 +138,82 @@
   "trust": "Columnar evergreen shrubs and geraniums flank the bench in the photographs. Roots are bounded estimates within the unchanged planter; full visible radii use the shared route guard. Any source plant conflicting with estimated Eva crossing is omitted rather than relocating the route.",
   "cypresses": [
    {
-    "along": -0.9,
-    "across": 1.52,
-    "radius": 0.29,
+    "along": -0.95,
+    "across": 1.54,
+    "radius": 0.36,
     "height": 2.85
    },
    {
-    "along": -2.91,
-    "across": 1.53,
-    "radius": 0.25,
-    "height": 2.7
+    "along": -3.45,
+    "across": 1.6,
+    "radius": 0.4,
+    "height": 2.75
+   },
+   {
+    "along": -4.0,
+    "across": 1.62,
+    "radius": 0.38,
+    "height": 2.6
    }
   ],
   "geraniums": [
    {
-    "along": -0.25,
-    "across": 1.52,
-    "radius": 0.27
+    "along": -0.3,
+    "across": 1.46,
+    "radius": 0.3
    },
    {
     "along": -1.45,
-    "across": 1.53,
+    "across": 1.5,
     "radius": 0.28
    },
    {
-    "along": -2.91,
-    "across": 1.5,
+    "along": -2.95,
+    "across": 1.44,
+    "radius": 0.3
+   },
+   {
+    "along": -3.75,
+    "across": 1.42,
     "radius": 0.26
    }
   ]
  },
  "cabinet": {
-  "along": -3.1,
-  "across": 1.52,
+  "along": -4.45,
+  "across": [
+   1.13,
+   1.5
+  ],
   "width": 0.46,
-  "height": 0.52,
-  "bottom": 0.12,
+  "bottom": 0.4,
+  "height": 0.82,
   "evidence": [
    "IMG_2192.jpg"
   ],
-  "trust": "Small pale vented cabinet face observed at courtyard end of the planter in IMG_2192. Appearance/attachment estimated on existing face; utility identity, contents and hidden services unknown. No new opening or walk obstacle."
+  "trust": "Pale vented utility box with a cap, standing in the planter near its courtyard end with its door towards the path (IMG_2192). Size and exact place estimated; utility and contents unknown."
  },
- "positionTrust": "Moved 29 December 2026, 3.2 m into the lane and 0.2 m west, from (-126.48, 103.85). In IMG_2192 the 0.65 m drain fixes eye height and scale: the pool water starts about 16 m from the gate, against 12 m from the old position and 15 m from this one. The bench planter, kerb, hedge and drain then fill the approach between the house corners and the lawn, as photographed. Single-photo scale, so still estimated to about 1 m along the lane and 0.3 m across it. The mapped street line is unchanged.",
+ "positionTrust": "Moved 29 December 2026, 3.2 m into the lane and 0.2 m west, from (-126.48, 103.85). In IMG_2192 the 0.65 m drain fixes eye height and scale: the pool water starts about 16 m from the gate, against 12 m from the old position and 15 m from this one. The bench planter, kerb, hedge and drain then fill the approach between the house corners and the lawn, as photographed. Single-photo scale, so still estimated to about 2 m along the lane and 0.3 m across it. The mapped street line is unchanged.",
  "returnWall": {
   "along": [
    -0.1,
-   0.1
+   0.25
   ],
   "across": [
    1.145,
-   2.28
+   2.3
   ],
   "height": 2.15,
   "trust": "IMG_2334 shows a plain rendered wall carrying on from the right pier behind the first cypress. Drawn to the west house front, which hides its end; length and height estimated."
+ },
+ "cover": {
+  "along": -0.55,
+  "across": 0.05,
+  "length": 0.24,
+  "width": 0.36,
+  "evidence": [
+   "IMG_2334.jpg"
+  ],
+  "trust": "Small red-brown cover flush with the stone just inside the gate. Size and place estimated from IMG_2334."
  }
 }

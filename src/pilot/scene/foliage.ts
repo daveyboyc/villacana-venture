@@ -4281,16 +4281,42 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   for (const t of patioTrees) if (t.pollard) tree(...t.at, t.height, t.crown, true); else featheryTree(...t.at, t.height, t.crown, t.lean);
   for (const h of gateHedges) hedgeRow(...h.from, ...h.to, h.height, h.depth);
   // South gate bench: columnar evergreens and geraniums in the planter (IMG_2334, IMG_2335).
-  for (const { at: [x, z], radius: r, height } of benchPlants.cypresses) {
-    const y0 = benchPlants.soil, tiers = Math.round(height / (r * 0.55));
-    trunk(x, y0, z, x, y0 + height * 0.5, z, 0.05, 0.035);
-    for (let k = 0; k < tiers; k++) {
-      const t = k / (tiers - 1);
-      leafBall(x, y0 + r + (height - r * 1.8) * t, z, r * (0.8 + 0.3 * Math.sin(Math.PI * Math.min(1, t * 0.9 + 0.12))), 420, 0, hedgeS, 0.055);
+  {
+    const grow = mulberry32(23342192);
+    for (const { at: [x, z], radius: r, height } of benchPlants.cypresses) {
+      const y0 = benchPlants.soil, tiers = Math.round(height / (r * 0.5));
+      trunk(x, y0, z, x, y0 + height * 0.5, z, 0.05, 0.035);
+      // Broad and shaggy: each tier wanders and swells a little.
+      for (let k = 0; k < tiers; k++) {
+        const t = k / (tiers - 1), s = r * (t > 0.85 ? 0.72 : range(grow, 0.84, 1));
+        leafBall(x + range(grow, -0.05, 0.05), y0 + r * 0.8 + (height - r * 1.6) * t, z + range(grow, -0.05, 0.05), s, 520, 0, hedgeS, 0.07);
+      }
+    }
+    // Geraniums sprawl over the rim on short stems, with broad leaves and a few turning yellow.
+    for (const { at: [x, z], radius: r } of benchPlants.geraniums)
+      for (let i = 0; i < 150 * D; i++) {
+        const turn = grow() * 6.283, out = r * 1.15 * Math.sqrt(grow()), y = benchPlants.soil + 0.08 + (r * 1.5) * (1 - (out / (r * 1.3)) ** 2) * range(grow, 0.45, 1);
+        const px = x + Math.cos(turn) * out, pz = z + Math.sin(turn) * out;
+        if (i % 9 === 0) trunk(x, benchPlants.soil, z, px, y, pz, 0.008, 0.005);
+        const tone = green(grow, 1).multiplyScalar(range(grow, 0.9, 1.5));
+        if (grow() < 0.1) tone.setRGB(0.42, 0.27, 0.04);
+        place(leafS, px, y, pz, range(grow, -0.7, 0.7), grow() * 6.283, range(grow, -0.7, 0.7), range(grow, 0.1, 0.16), tone);
+      }
+    // Woody bougainvillea lying along the arch, thin on top with a few flowers (IMG_2334).
+    const line = new THREE.CatmullRomCurve3(benchPlants.climber.map((p) => new THREE.Vector3(...p)));
+    for (let i = 0; i < 20; i++) {
+      const a = line.getPoint(i / 20), b = line.getPoint((i + 1) / 20);
+      trunk(a.x, a.y, a.z, b.x, b.y, b.z, 0.016, 0.015);
+    }
+    for (let i = 0; i < 34; i++) {
+      const p = line.getPoint(grow()), q = new THREE.Vector3(p.x + range(grow, -0.22, 0.22), p.y + range(grow, 0.02, 0.26), p.z + range(grow, -0.22, 0.22));
+      trunk(p.x, p.y, p.z, q.x, q.y, q.z, 0.005, 0.003);
+      for (let k = 0; k < 7; k++) {
+        const t = grow(), pink = i % 11 === 0 && k > 2;
+        place(pink ? bractS : leafS, p.x + (q.x - p.x) * t, p.y + (q.y - p.y) * t, p.z + (q.z - p.z) * t, grow() * 6, grow() * 6, grow() * 6, range(grow, 0.05, 0.085), pink ? magenta(grow) : green(grow).multiplyScalar(1.3));
+      }
     }
   }
-  for (const { at: [x, z], radius: r } of benchPlants.geraniums)
-    leafBall(x, benchPlants.soil + r * 0.75, z, r, 190, 0, leafS, 0.1);
   // Climbers on the traced west fronts, replacing the generated ones above.
   const vine = mulberry32(2680);
   for (const v of westVines) {

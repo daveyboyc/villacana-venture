@@ -51,7 +51,7 @@ From run 1 (25 December 2026):
 - **Asked for:** the missing arch, double gate and bench planter at the pool end of Calle Silvia.
 - **Evidence:** IMG_2334, IMG_2335, IMG_2192.
 - **Built:** arch, leaves, bench planter, tile picture, planting and drain in Afterlight. The gate moved 3.2 m into the lane in Base and Afterlight, from the shared record. [Comparison](reviews/south-gate-617/README.md).
-- **Verifier:** see #742.
+- **Verifier:** first round rejected, four faults: metal ribs no photo shows (copied from an old note in the record), a slit beside the arch, floating scrolls, a planter half its photographed length. All fixed; second round in #742.
 - **Possible lesson:** when a new piece and the model disagree, measure one photo with something of known size in it before choosing.
 - **Went wrong:** the old walking corridor was tied to the gate's position, so moving it closed the lawn edge. The circuit test caught it.
 - **Left open:** low border on the left beyond the gate; a solved camera for the gate's exact place.
