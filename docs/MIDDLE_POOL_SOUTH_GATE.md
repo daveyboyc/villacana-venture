@@ -48,8 +48,8 @@ leaf. That gap is why photo checks are now required (see `docs/HANDOVER.md`).
 
 Placement follows the lane and registry gap, not the GPS subject assumption.
 Position accuracy is roughly 1–2 m; all dimensions and planter/wall fragment ends
-are estimated. Full planter ends are not visible. The white head's curvature and
-metal ribs are approximations. The blue tile motifs are not exact replicas.
+are estimated. Full planter ends are not visible. The white head's curvature is an
+approximation. There are no metal ribs above it (IMG_2334, checked 29 December 2026). The blue tile motifs are not exact replicas.
 The existing southwest steps, all survey levels and registry footprints remain.
 
 The immutable Layout baseline was rendered from IMG_2334 on origin/main

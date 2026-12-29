@@ -164,12 +164,13 @@ def features(s):
     for fragment in [*entrance['beds'],entrance['path']]:
         add('entrance_planters.json:'+fragment['id'],fragment['name'],'reference feature','bounded source-observed fragment; hidden back/ends and world placement estimated',evidence=fragment['evidence'],ring=[entrance_point(fragment['frame'],p) for p in fragment['ring']])
     frontages=json.loads((ROOT/'data/middle_pool_lane_frontages.json').read_text())
+    lx,lz=frontages['origin']['center'];lane_at=lambda a,c:[round(lx+ux*a-uz*c,6),round(lz+uz*a+ux*c,6)]
     paving=frontages['paving'];sections=paving['sections']
-    add('middle_pool_lane_frontages.json:'+paving['id'],paving['name'],'reference feature','four observed tile columns; bounded model surface and row pitch estimated',evidence=paving['evidence'],ring=[south_at(a,left) for a,left,right in sections]+[south_at(a,right) for a,left,right in reversed(sections)])
+    add('middle_pool_lane_frontages.json:'+paving['id'],paving['name'],'reference feature','four observed tile columns; bounded model surface and row pitch estimated',evidence=paving['evidence'],ring=[lane_at(a,left) for a,left,right in sections]+[lane_at(a,right) for a,left,right in reversed(sections)])
     apron=paving['apron'];a,b=apron['along'];c,d=apron['across']
     add('middle_pool_lane_frontages.json:'+apron['id'],apron['name'],'reference feature','photo-supported plain material; estimated existing connection and threshold',evidence=apron['evidence'],ring=[entrance_point('silvia',p) for p in [(c,a),(d,a),(d,b),(c,b)]])
     for bed in frontages['beds']:
-        add('middle_pool_lane_frontages.json:'+bed['id'],bed['name'],'reference feature','bounded draft from observed frontage; world placement estimated',evidence=bed['evidence'],ring=[south_at(*p) for p in bed['outline']])
+        add('middle_pool_lane_frontages.json:'+bed['id'],bed['name'],'reference feature','bounded draft from observed frontage; world placement estimated',evidence=bed['evidence'],ring=[lane_at(*p) for p in bed['outline']])
     for opening in frontages['openings']:
         a,b=opening['facade'];t=opening['at'];length=math.dist(a,b);dx,dz=[(b[i]-a[i])/length for i in range(2)];cx,cz=[a[i]+(b[i]-a[i])*t for i in range(2)]
         ring=[[cx+dx*side*opening['width']/2+dz*front*opening['projection'],cz+dz*side*opening['width']/2-dx*front*opening['projection']] for side,front in [(-1,0),(1,0),(1,1),(-1,1)]]

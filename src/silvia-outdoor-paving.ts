@@ -1,6 +1,7 @@
 import * as THREE from 'three';
-import gate from '../data/middle_pool_south_gate.json';
 import data from '../data/middle_pool_lane_frontages.json';
+import {LANE_ROW_START} from './lane-tile-grid';
+const gate=data.origin;
 
 /** Plain exterior square tiles, four columns per atlas. No indoor decorated inserts. */
 export function outdoorPavingCanvas(size=512){
@@ -33,5 +34,5 @@ export function outdoorPavingUv(x:number,z:number):[number,number]{
   const t=THREE.MathUtils.clamp((a-p[0])/(q[0]-p[0]),0,1);left=p[1]+(q[1]-p[1])*t;right=p[2]+(q[2]-p[2])*t;
   if(a<=q[0])break;
  }
- return [(c-left)/(right-left),(a-sections[0][0])/(data.paving.columns*data.paving.tilePitch)];
+ return [(c-left)/(right-left),(a-LANE_ROW_START)/(data.paving.columns*data.paving.tilePitch)];
 }

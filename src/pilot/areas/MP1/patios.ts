@@ -192,11 +192,6 @@ export function furnisher({ cloth, frame, wood, white, tiles, dark = wood }: Rec
         const t = (i / 24) * Math.PI * 2;
         box(cloth, Math.cos(t) * 0.255, Math.sin(t) * 0.255, 0.035, 0.07, 0.83, 0.875, t);
       }
-    } else if (piece.kind === "drain") {
-      cloth.seed = 5;
-      box(cloth, 0, 0, 0.65, 0.65, 0.022, 0.03);
-      cloth.seed = 4;
-      for (let i = 0; i < 16; i++) box(cloth, 0, -0.29 + i * 0.0387, 0.62, 0.016, 0.03, 0.038);
     } else if (piece.kind === "parasol") {
       cloth.seed = piece.color === "orange" ? 3 : piece.color === "dark" ? 0 : piece.color === "cream" ? 0.7 : piece.color === "grey" ? 0.55 : piece.color === "lilac" ? 6 : 1;
       const n = 8, top = 2.62;
