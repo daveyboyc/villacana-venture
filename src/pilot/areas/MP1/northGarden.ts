@@ -28,10 +28,21 @@ const half = pathSurface.width! / 2;
 // IMG_2331 and IMG_2714: stone runs through the pergola and forks around
 // the triangular lawn. Follow the existing walkable lane up to the cross
 // path. Its registration and the post locations are provisional (±0.7 m).
-const approach = outlineRing(smoothLine(SOUTH_LANE.pts.slice(2, 6)), SOUTH_LANE.hw);
+const lane = smoothLine(SOUTH_LANE.pts.slice(2, 6));
+const approach = outlineRing(lane, SOUTH_LANE.hw);
 const [west, east] = courtyard.pergola.points;
-approach[0] = east as P2;
-approach[approach.length - 1] = west as P2;
+// Ease each edge from its post back to the lane over an estimated 1.5 m.
+for (const [start, step, post] of [[0, 1, east], [approach.length - 1, -1, west]] as const) {
+  const dx = post[0] - approach[start][0], dz = post[1] - approach[start][1];
+  for (let i = 0; i < lane.length; i++) {
+    const t = Math.hypot(lane[i][0] - lane[0][0], lane[i][1] - lane[0][1]) / 1.5;
+    if (t >= 1) break;
+    const weight = 1 - t * t * (3 - 2 * t);
+    const edge = approach[start + step * i];
+    edge[0] += dx * weight;
+    edge[1] += dz * weight;
+  }
+}
 
 /** Its stone, piece by piece; patios.ts joins it to the rest of the circuit. */
 export const northPathRings: P2[][] = [...lines.map((l) => outlineRing(l, half)), approach];
