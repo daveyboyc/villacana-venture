@@ -61,3 +61,14 @@ test('matching images produce an empty queue and changed pixels are ranked',t=>{
   assert.equal(change.file,file)
   assert(change.peakCell>100)
 })
+
+test('rollback removes both inherited lamp batches and pergolas while keeping the W1 pot',()=>{
+  const {checkRollbackProps}=require('./check.cjs')
+  const pot={path:'world/W1/W1-pot',instances:1}
+  const lamps=[6,12].map(instances=>({path:'world/props/street-lanterns/street-lanterns-lamp',instances}))
+  const enabled={props:[pot,...lamps],pergolas:Array.from({length:38},(_,i)=>i)}
+  const off={props:[pot],pergolas:[]}
+  checkRollbackProps(off,enabled)
+  for (const bad of [{props:[]},{props:[pot,lamps[0]]},{pergolas:[1]}])
+    assert.throws(()=>checkRollbackProps({...off,...bad},enabled))
+})

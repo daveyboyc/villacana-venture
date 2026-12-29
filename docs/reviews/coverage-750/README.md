@@ -26,3 +26,15 @@ The visitor scene is unchanged. The [capture manifest](../../coverage/views-v2/b
 [IMG_2713](../../../public/photos-ref/IMG_2713.jpg) and [IMG_2332](../../../public/photos-ref/IMG_2332.jpg) show dark leaves under the first shallow arch. The hedge, chair and parasol hide the foot. Preserve the model's parasol, hedge, white wall and upper opening while investigating the small ground window. At edge 70 → 71, bay 0, storeys 0 and 1 share XZ. Base Details includes a generated window below a door, with a different small-screen variant. Keep the patio private. The opposite note points across paving. Retain the paired Base shower as unresolved. The North Pool shower meshes cannot answer #770. Check [H15](frames/H15-afterlight-midday.jpg) and [H16](frames/H16-afterlight-midday.jpg) for context.
 
 **Other holds.** Keep #766 (lawn kerb), #767 (wall return) and #768 (paving joint) distinct. Revisit the twelve saved Afterlight notes at their own poses before closing any. The [Bolivia frontage](frames/Bolivia-details-midday.jpg) still faces [a close wall](frames/Bolivia-afterlight-midday.jpg) in Afterlight. Preserve that blocked pair. A distant rendering of a gate or a camera inside a closed boundary never verifies access. Keep #569 and its existing pool owner, both Guillermo approaches, Silvia and the Dalí gate under their existing holds.
+
+## Rollback and maps
+
+On `aa760321`, desktop and emulated touch each selected access and finish for all 13 areas (26 selections per profile) and found all 51 referenced originals in the map index. These checks verify navigation and reference availability. The notes and area audits supply the open questions.
+
+Compare [H1](rollback/H1-afterlight-midday.jpg), [X3C](rollback/X3C-afterlight-midday.jpg), [Juan Gris west](rollback/JG-west-afterlight-midday.jpg) and [return](rollback/JG-return-afterlight-midday.jpg) with the [enabled views](cameras.md). The H1 pots and mat remain. The patio pergola drops out behind the trees. Check the [eight frames and receipts](rollback) with the following command.
+
+```sh
+node scripts/coverage/views.cjs --v2 --check --rollback --out docs/reviews/coverage-750/rollback
+```
+
+The first assertion expected all 18 sampled Elena meshes to survive. It caught the two light batches that the same [inheritance switch](../../../src/pilot/scene/streetLanterns.ts) intentionally removes. The revised guard requires both batches (6 and 12 instances) and all 38 pergola parts to disappear, and the other 16 sampled meshes to remain unchanged. All four cameras kept their eye level and walkability in both lights. A separate negative fixture removes the W1 pot. This is a camera and mesh control. It does not approve any path through the patio.

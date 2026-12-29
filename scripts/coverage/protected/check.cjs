@@ -227,15 +227,25 @@ function runCheck({out,phase,certify,rollback}) {
 }
 module.exports.runCheck=runCheck
 
+// The shared switch also disables both addElenaPosts batches in streetLanterns.ts.
+// Require their exact disappearance. Every other observed mesh must survive.
+function checkRollbackProps(group,reference) {
+  const lamp='world/props/street-lanterns/street-lanterns-lamp'
+  const enabled=reference.props.filter(p=>paths.elena.includes(p.path))
+  assert.deepEqual(enabled.filter(p=>p.path===lamp).map(p=>p.instances).sort((a,b)=>a-b),[6,12])
+  assert.equal(reference.pergolas.length,38)
+  assert.deepEqual(group.pergolas,[])
+  assert.deepEqual(group.props,enabled.filter(p=>p.path!==lamp),'rollback changed protected props')
+}
+module.exports.checkRollbackProps=checkRollbackProps
+
 // Check a seam and an unrelated interior after disabling the inherited family.
 // No grade is awarded for this sample, including when all signatures match.
 function rollbackCheck(dir,reference) {
   const group=read(path.join(dir,'props-elena.json'))
   assert(group.rollback && group.region==='elena')
   assert.equal(group.inputHash,fingerprint())
-  assert.deepEqual(group.pergolas,[])
-  assert.deepEqual(group.props,reference.props.filter(p=>paths.elena.includes(p.path)),
-    'rollback changed protected props')
+  checkRollbackProps(group,reference)
   const rows=[]
   for (const id of ['H1','X3C','JG-west','JG-return']) for (const light of lights) {
     const view=views.find(v=>v.id===id)
@@ -244,11 +254,14 @@ function rollbackCheck(dir,reference) {
     assert.deepEqual([row.id,row.mode,row.light,row.rollback,row.findings],[id,'afterlight',light,true,[]])
     assert.equal(row.inputHash,group.inputHash)
     checkCamera(view,row)
+    const enabled=reference.rows.find(r=>r.id===id && r.mode==='afterlight' && r.light===light)
+    assert(Math.abs(enabled.camera.position[1]-row.camera.position[1])<.02,'rollback eye moved '+id)
+    assert.equal(row.camera.walkable,enabled.camera.walkable,'rollback walkability changed '+id)
     const file=path.join(dir,name+'.jpg')
     assert.equal(checksum(file),row.sha256)
     assert.equal(frameStatus(row,decode([file])[0],{}),'captured')
     rows.push(row)
   }
   console.log('Rollback',reference.pergolas.length,'→',group.pergolas.length,
-    'parts,',group.props.length,'unchanged authored meshes,',rows.length,'frames')
+    'pergola parts, 2 → 0 inherited lamp batches,',group.props.length,'unchanged authored meshes,',rows.length,'frames')
 }
