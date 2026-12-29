@@ -43,9 +43,11 @@ try {
   const middle = (r.sFrom + r.sTo) / 2
   const centre = kerbPoint(middle, (r.cFrom + r.cTo) / 2)
   const bayStart = Math.min(...parking.bayRings[2].map(p => local(p)[0]))
-  const coversStart = end => s >= r.sFrom && s <= end && c >= r.cTo && c <= 4.85 // landing in src/door-sills.ts
-  assert(!coversStart(k.length), 'Old endpoint no longer reproduces the shortfall')
-  assert(coversStart(r.sTo), 'Patricia start falls outside the current landing')
+  // The old band ended before this station. The new landing extends to c=4.85.
+  assert(s > k.length, 'Old endpoint no longer reproduces the shortfall')
+  assert(s >= r.sFrom && s <= r.sTo && c >= r.cTo && c <= 4.85, 'Patricia start falls outside the current landing')
+  assert.equal(rampDistance(centre), 0, 'Ramp centre should be inside the rectangle')
+  assert(rampDistance(level.at) > level.atAccuracy, 'Recheck the survey after a pin or ramp correction')
   assert(bayStart > r.sTo, 'South parking now reaches the ramp station range')
 
   const { high, low } = level.compare

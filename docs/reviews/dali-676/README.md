@@ -4,7 +4,7 @@
 
 **Keep #676 open.** The historical gap was between an older model edge and a mapped lane. Today's Base landing reaches that lane in plan. The survey samples used for the ramp height are elsewhere. Afterlight still stops near Eva. Preserve the Eva turn, raised parking, island, drain and private thresholds. This investigation changes no geometry, permissions or grades.
 
-[Reproduce both approaches](replay/README.md) · [Trace the Eva turn and return](replay/routes.json)
+[Independent review and both lights](independent/README.md) · [Reproduce both approaches](replay/README.md) · [Trace the Eva turn and return](replay/routes.json)
 
 ## Where the 3.7 m came from
 
@@ -17,7 +17,7 @@ Run `node docs/reviews/dali-676/mouth.mjs` after `npm ci`. The [probe](mouth.mjs
 | Start of Calle Patricia, X −151.61, Z 154.91 | 29.754 | c 3.847 falls on the landing (2.05–4.85). The start is 0.304 m south along the frontage from the ramp midpoint at s 29.450. The two centres differ. |
 | [First edge of the southern bays](../../../data/dali_cervantes.json) | 32.545 | The active `parking.bayRings[2]` starts beyond the ramp. The legacy `parking.ring` retains the old tip. |
 
-The old endpoint fails the probe's lane-start check. The current landing passes. Moving the ramp 3.7 m would apply the historical difference twice. This check gives no photographic placement approval.
+The old band ends before the lane-start station. The current landing includes the lane start. Moving the ramp 3.7 m would apply the historical difference twice. This check gives no photographic placement approval.
 
 ## The stop near Eva is a different problem
 
@@ -25,7 +25,7 @@ The [#558 patrol, “Down from Eva”](../../coverage/areas/dali/README.md) stop
 
 ## A separate height conflict
 
-The [levels record](../../../data/levels_survey.json) for `dali-patricia-mouth-ramp` puts its pin at X −147.0, Z 167.2. The nearest point on the Base ramp rectangle is **12.108 m away**, beyond the stated 3 m accuracy. Both terrain comparison points project to s 42.70–42.87. Their 0.207 m rise fits the recorded 0.20–0.30 m range, which explains why [the level check](../../../scripts/check_levels.py) can pass.
+The [levels record](../../../data/levels_survey.json) for `dali-patricia-mouth-ramp` puts its pin at X −147.0, Z 167.2. The nearest point on the Base ramp rectangle is **12.108 m away**, beyond the stated 3 m accuracy. The probe checks this mismatch and uses the model ramp centre as a control, with zero distance to the rectangle. Both terrain comparison points project to s 42.70–42.87. Their 0.207 m rise fits the recorded 0.20–0.30 m range, which explains why [the level check](../../../scripts/check_levels.py) can pass.
 
 Sampling `siteY` plus the Base door-sill ground correction 1 cm inside each end of the descent gives drops of **0.133, 0.092 and 0.105 m** at s 28.35, 29.45 and 30.55. These are model ground samples. The [2 m terrain grid](../../../data/terrain.json) cannot resolve every edge of a 1.8 m ramp. Check the photo-backed location and sample the actual section before using a height in either scene. The [December fix](../../../data/discrepancies.json) reversed the old +0.12 m path assumption. The photo loop still requires evidence for `dali-eva-patricia-footpath-inverted`.
 

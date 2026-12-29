@@ -53,3 +53,13 @@ Chromium 156 ran the input diagnostic at midday on Performance. Keyboard used `b
 | [Dalí · stick](D2R-touch.json) | −173.269, 125.120 | 1.919 m | 0.012 m |
 
 The first rendered trial exceeded the 300 s wait for three frames. The first input diagnostic completed the keyboard and mapped checks but stalled switching contexts. The touch retry ran in a separate browser. The checker now starts a new browser per device. These movement tests omitted the image pass and give no visual or physical handset verdict.
+
+## Rendered comparison at 8d14356
+
+Separate from the input diagnostic, Chromium 156 rendered the unchanged scene at 720 × 420, 62° vertical field, Performance. The SwiftShader retry had no capture after 8½ minutes. The first Mesa frame took about 17 minutes on shared CPUs. The [actual camera log](afterlight.json) records single frames at estimated viewpoints. Exposure can vary between frames. The photos locate features, with different angles from the two stop cameras.
+
+| View | Source | Earlier audit | Midday | Read |
+|---|---|---|---|---|
+| W2 station 21 | [2549](../../../../public/photos-ref/IMG_2549.jpg) | [Eva](../../../coverage/areas/eva/captures/W2-2549-midday.jpg) | [W2-2549](W2-2549-midday.jpg) | The central tile run, white bed edges and grille on the right remain visible. The canopy is sparser than in the photo. |
+| Eva descent | [2552](../../../../public/photos-ref/IMG_2552.jpg) | [Last tiles](../../../coverage/areas/dali/captures/low-midday.jpg) | [D2E](D2E-midday.jpg) | The tiles end between two white edges. The ground immediately beyond reads as grass. |
+| Dalí aisle | [2556](../../../../public/photos-ref/IMG_2556.jpg) | [South](../../../coverage/areas/dali/captures/south-midday.jpg) | [D2R](D2R-midday.jpg) | Asphalt appears to continue past the collision stop. The lower path beside the grass remains unresolved. |

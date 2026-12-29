@@ -4,7 +4,7 @@
 
 [Play Afterlight](https://daveyboyc.github.io/villacana-venture/afterlight) · [Access map](https://daveyboyc.github.io/villacana-venture/coverage.html?layer=access#seaward-lanes) · [Finish map](https://daveyboyc.github.io/villacana-venture/coverage.html?layer=finish#elena) · [Start a new session](START_HERE.md#paste-into-a-fresh-codex-session)
 
-**29 December 2026 · 08:57 UTC.** [Lower Guillermo](#lower-guillermo--645) merged at `91099db` after [#735](https://github.com/daveyboyc/villacana-venture/pull/735) shared the Base pergola builder. The latest public build checked was [Middle Pool](reviews/middle-pool-615/README.md) at `8cb8a4d`. Confirm Pages published the newer builds before calling them live. The [Eva to Patricia survey](#eva-to-patricia--676) explains the two stops and which measurements need repeating.
+**29 December 2026 · 09:26 UTC.** The [public build](https://daveyboyc.github.io/villacana-venture/afterlight) now reports `91099db`, including the [lower Guillermo survey](#lower-guillermo--645) and [shared Juan Gris builder](https://github.com/daveyboyc/villacana-venture/pull/735). The [Eva to Patricia review](#eva-to-patricia--676) reproduces two stops and identifies the measurements needed to continue. Check the [delivery record](https://github.com/daveyboyc/villacana-venture/issues/676) before resuming.
 
 **Check live changes** · [Open claims and drafts][claims] · [Open photo notes][notes] · [Upload inbox][inbox] · [Latest deployments][deploy] · [Resort tracker #549][tracker]
 

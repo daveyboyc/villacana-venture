@@ -1,0 +1,66 @@
+{
+ "browser": "156.0.8078.79",
+ "errors": [],
+ "frames": [
+  {
+   "pose": [
+    -149.72369299559116,
+    109.98978000060205,
+    239,
+    -11
+   ],
+   "file": "W2-2549-midday.jpg",
+   "position": [
+    -149.72369299559116,
+    2.22,
+    109.98978000060205
+   ],
+   "yaw": 238.99999999999997,
+   "pitch": -10.999999999999998,
+   "fov": 62,
+   "light": "midday",
+   "tier": "performance",
+   "walkable": true
+  },
+  {
+   "pose": [
+    -164.08363,
+    122.7668,
+    154,
+    -42
+   ],
+   "file": "D2E-midday.jpg",
+   "position": [
+    -164.08363,
+    2.2011553669667223,
+    122.7668
+   ],
+   "yaw": 154.00000000000003,
+   "pitch": -42,
+   "fov": 62,
+   "light": "midday",
+   "tier": "performance",
+   "walkable": true
+  },
+  {
+   "pose": [
+    -174.11664,
+    123.39781,
+    154,
+    -9
+   ],
+   "file": "D2R-midday.jpg",
+   "position": [
+    -174.11664,
+    2.43,
+    123.39781
+   ],
+   "yaw": 154.00000000000003,
+   "pitch": -9,
+   "fov": 62,
+   "light": "midday",
+   "tier": "performance",
+   "walkable": true
+  }
+ ]
+}
