@@ -22,7 +22,7 @@ jobs:
           - name: elena
             walks: elena middle-pool
           - name: whole resort
-            walks: joins
+            walks: joins main-pool
           - name: eva to the beach
             walks: eva jorge south-pool paseo beach
     steps:

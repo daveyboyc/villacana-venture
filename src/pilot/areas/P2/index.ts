@@ -72,7 +72,7 @@ export async function buildCoast(
     throw new Error("Missing coastal boundaries");
   const sf = map.seafront;
   const line = sf.paseo.points.slice(1, 65); // D2 apron through Picasso mouth
-  const sea = makeSeaside(sf, map.viewRotation);
+  const sea = makeSeaside(sf, map.viewRotation, { gradeWest: true });
   const roads = loweredRoads(map.boundaryReference);
   const inland = (x: number, z: number) => {
     const h = siteY(x, z) + poolGroundY(x, z) + laneDrop(roads, x, z);

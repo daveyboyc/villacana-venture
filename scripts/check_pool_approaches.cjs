@@ -31,6 +31,14 @@ async function exercise() {
     enrique: [at(136.16, -20), at(135.72, -24), at(135.72, -33.15),
       at(137.85, -33.15), ...stair, at(138.25, -22.4), at(141, -21), pink.at(-1)],
   };
+  // Walk across the former radial cliff along the normal to the first
+  // paseo segment. The farthest crossing starts just inside the dune line.
+  const { seafront } = await (await fetch("/map/skeleton.json")).json();
+  const [[x0, z0], [x1, z1]] = seafront.paseo.points;
+  const span = Math.hypot(x1 - x0, z1 - z0), dx = (x1 - x0) / span, dz = (z1 - z0) / span;
+  for (const s of [13, 32, 55, 84, 112, 116]) {
+    routes["west-" + s] = [-2, 6].map(t => [x0 - dx * s - dz * t, z0 - dz * s + dx * t]);
+  }
   const sides = [0, 0.25, 0.5, 0.75, 1].flatMap(t => {
     const { l, r } = accessSection(flight, t);
     return [l, r];
@@ -113,6 +121,38 @@ async function exercise() {
         if (offset() < .44 || !worlds.coast.walkable(p.x, p.z)) throw Error("Gate bypass");
       }
       if (direction === 1 ? offset() > .55 : offset() < 1) failures.push(["gate", sign, direction, offset()]);
+    }
+  }
+  // Sampled in world coordinates from the rendered triangles on
+  // 14e67c4c. Aim across each face, including the reverse approaches that
+  // crossed the gateway and white front. Start on accessible fallback.
+  const faces = [
+    // region, mesh, face point, approach normal, distances on either side
+    ["jorge", "jorge-gateway-wall", -116.594, 176.058, -.865, .501, 1, 1.5],
+    ["jorge", "jorge-gateway-hedge", -115.36, 178.814, .874, -.485, 1.5, 1.5],
+    ["coast", "6263501UF1366S_part1:white", -98.975, 194.357, -.852, .523, 1, .75],
+    ["coast", "west-north-hedge", -101.452, 188.071, .859, -.512, 1],
+    ["elena", "D2 hedge", -175.099, 128.355, .895, -.446, 1.5, 1.5],
+    ["elena", "D2 post", -173.568, 136.895, -.446, -.895, 1, 1],
+    ["elena", "W1-stucco", -182.959, 79.088, .859, -.512, 1, 1],
+    ["elena", "NP2-patio-white", -183.509, 32.484, .866, -.5, 1, 1],
+    ["elena", "X3-x3-plaster-clean", 24.509, 97.638, -.69, -.724, 1],
+  ];
+  for (const [id, name, x, z, nx, nz, minus, plus] of faces) {
+    const world = worlds[id];
+    if (world.walkable(x, z)) failures.push(["open face", name]);
+    for (const d of [-minus, plus].filter(Boolean)) {
+      const p = new Player(world);
+      p.teleport(x + d * nx, z + d * nz, Math.atan2(-d * nx, d * nz) * 180 / Math.PI, 0);
+      if (!world.onBase(p.x, p.z)) failures.push(["start", name, d]);
+      for (let i = 0; i < 40; i++) {
+        p.update(.025, { move: { x: 0, y: 1 }, run: true, crouch: false, lookDX: 0, lookDY: 0 }, 0);
+        const offset = Math.sign(d) * ((p.x - x) * nx + (p.z - z) * nz);
+        if (offset < .14 || !world.walkable(p.x, p.z)) {
+          failures.push(["crossed", name, d, p.x, p.z]);
+          break;
+        }
+      }
     }
   }
   return { trips, failures };

@@ -1,3 +1,4 @@
+import { LOWER_POOL_Y, POOL_TERRACE_ID, poolTerraceRing } from "../../../pool-levels";
 import * as THREE from "three";
 import plan from "../../../../data/ground_plan_main_pool.json";
 import { centroid } from "../../../geom";
@@ -26,18 +27,21 @@ export function addContext(
     if (b.id === map.seafront?.restaurant.buildingId) continue; // B3 owns this shell
     if (!b.floors || x < -160 || x > 58 || z < 64 || z > 232) continue;
     const ring = (pts: Vec2[]) => pts.map(([u, v]) => new THREE.Vector2(u, -v));
-    const shape = new THREE.Shape(ring(b.ring));
+    // Base cuts Enrique's flight out of the terrace. Extruding the full
+    // registry block would put a house wall across the stairs (IMG_2777).
+    const terrace = b.id === POOL_TERRACE_ID;
+    const shape = new THREE.Shape(ring(terrace ? poolTerraceRing : b.ring));
     for (const hole of b.holes ?? [])
       shape.holes.push(new THREE.Path(ring(hole)));
     const block: THREE.Mesh = new THREE.Mesh(
       new THREE.ExtrudeGeometry(shape, {
-        depth: map.floorHeight * b.floors + 2,
+        depth: map.floorHeight * b.floors + (terrace ? 0 : 2),
         bevelEnabled: false,
       }).rotateX(-Math.PI / 2),
       plaster,
     );
     block.name = b.id;
-    block.position.y = height(x, z) - 2;
+    block.position.y = terrace ? LOWER_POOL_Y : height(x, z) - 2;
     // Round the south pool the block follows the photographed roofs; its fronts are built in L3.
     if (FRONT_BUILDINGS.includes(b.id) && b.id !== SOUTH_POOL_HOST) {
       block.geometry = massingGeometry(frontMassing(b).solids, frontGround(b.id) - block.position.y);

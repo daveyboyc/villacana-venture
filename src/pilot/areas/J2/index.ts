@@ -1,3 +1,4 @@
+import { LOWER_POOL_Y, POOL_TERRACE_ID, poolTerraceRing } from "../../../pool-levels";
 import { batchJorgePosts } from "../../scene/streetLanterns";
 import * as THREE from "three";
 import { walls } from "../../../../data/lane_walls.json";
@@ -177,18 +178,21 @@ function houses(group: THREE.Group, y: (s: number, d: number) => number) {
     const [s, d] = local(b.ring[0][0], b.ring[0][1]);
     if (s < -25 || s > 170 || Math.abs(d) > 45) continue;
     const ring = (r: number[][]) => r.map(([x, z]) => new THREE.Vector2(x, -z));
-    const shape = new THREE.Shape(ring(b.ring));
+    // Base cuts Enrique's flight out of the terrace. Extruding the full
+    // registry block would put a house wall across the stairs (IMG_2777).
+    const terrace = b.id === POOL_TERRACE_ID;
+    const shape = new THREE.Shape(ring(terrace ? poolTerraceRing : b.ring));
     for (const hole of b.holes ?? [])
       shape.holes.push(new THREE.Path(ring(hole)));
     const block = new THREE.Mesh(
       new THREE.ExtrudeGeometry(shape, {
-        depth: map.floorHeight * b.floors + 2,
+        depth: map.floorHeight * b.floors + (terrace ? 0 : 2),
         bevelEnabled: false,
       }).rotateX(-Math.PI / 2),
       plaster,
     );
     block.name = b.id;
-    block.position.y = y(s, d) - 2;
+    block.position.y = terrace ? LOWER_POOL_Y : y(s, d) - 2;
     block.castShadow = block.receiveShadow = true;
     group.add(block);
   }

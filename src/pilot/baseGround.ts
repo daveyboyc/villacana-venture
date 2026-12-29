@@ -15,6 +15,7 @@ import { silviaFloor } from "../silvia-map";
 import { suppressAreaSkeleton } from "../slice-areas";
 import { siteY } from "../terrain";
 import type { Skeleton, Vec2 } from "../types";
+import { drawnClearance } from "./drawnSolids";
 import { groundRegion } from "./groundRegions";
 import { onJoin, type RegionId } from "./joins";
 import type { World } from "./scene/world";
@@ -57,7 +58,7 @@ function resort() {
   const roads = loweredRoads(skeleton.boundaryReference!);
   suppressAreaSkeleton(skeleton);
   const sf = skeleton.seafront!;
-  const seaside = makeSeaside(sf, skeleton.viewRotation);
+  const seaside = makeSeaside(sf, skeleton.viewRotation, { gradeWest: true });
   const { x, z } = centroid(silviaFloor);
   const { solids, groundHeight } = baseWalk({
     skeleton, buildings: skeleton.buildings, mainPool: true, seaside, barrakaBarbecueBoat,
@@ -80,11 +81,12 @@ type Build = Omit<World, "arch" | "mats">;
 
 export function extendGround(id: RegionId, world: Build) {
   const { allows, groundHeight } = base ??= resort();
+  const clearScene = drawnClearance(world.group, (x, z) => world.terrainY!(x, z));
   const own = world.walkable, originalY = world.groundY;
   const authored = (x: number, z: number) => own(x, z) || onJoin(id, x, z);
   // A rejected point on an authored floor is a collision, not missing ground.
   const fallback = (x: number, z: number) =>
-    groundRegion(x, z, id, 0.85) === id && !world.reserved?.(x, z) && allows(x, z);
+    groundRegion(x, z, id, 0.85) === id && !world.reserved?.(x, z) && allows(x, z) && clearScene(x, z);
   world.walkable = (x, z) => insideBoundary(x, z) && (authored(x, z) || fallback(x, z));
   world.onBase = (x, z) => !authored(x, z) && insideBoundary(x, z) && fallback(x, z);
   world.canStep = (x, z, nx, nz) => {
