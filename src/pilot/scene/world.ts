@@ -10,7 +10,7 @@ import { buildD2 } from "../areas/D2";
 import { daliWalk } from "../areas/D2/plan";
 import { buildMP2 } from "../areas/MP2";
 import { onNorthPath } from "../areas/MP1/northGarden";
-import { buildPatios, onSouthPath, patioObstacles } from "../areas/MP1/patios";
+import { buildPatios, onPrivateGround, onSouthPath, patioObstacles } from "../areas/MP1/patios";
 import { buildWestFronts } from "../areas/MP1/westFronts";
 import { buildGatewayPatio } from "../areas/NP1";
 import { patioWalk } from "../areas/NP1/plan";
@@ -331,9 +331,10 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     return (s > 2 && s < 134 && Math.abs(d) < 1.15) ||
       (a > -3 && a < 33 && Math.abs(c) < 2.5) ||
       access(x, z) === false || RECTS.some(r => inRect(r, x, z, r.f === WALK ? 1.2 : 0.2)) ||
-      LANES.some(l => laneProject(l, x, z).d < l.hw + 0.25) ||
+      LANES.some(l => laneProject(l, x, z).d < l.front) ||
       (x > DECK.x0 && x < DECK.x1 && z > DECK.z0 && z < DECK.z1) ||
-      (x > -138 && x < -119 && z > 85 && z < 100) ||
+      (x > -148 && x < -105 && z > 72 && z < 108 &&
+        (onPrivateGround(x, z) || bank.height(x, z) !== undefined || onPoolDeck(x, z))) ||
       obstacles.some(o => Math.hypot(x - o.x, z - o.z) < o.r + 0.2);
   };
   return { group, sections, mats: M, arch, reserved, walkable, slide: slidePastRing, groundY, surfaceAt, coverAt, airs, lights, emitters, motes };
