@@ -81,6 +81,8 @@ Removed the transfer through the closed leaf. Keep both approaches, mesh restric
 
 ## North Pool and Calle Elena · #451
 
+[#785](https://github.com/daveyboyc/villacana-venture/pull/785) finishes the small differences left by #715: west house bays, balcony tile ends, hedges, planter paving and gate boards. Bay heights and widths are read by eye. Not merged or live yet. See the [side comparison](reviews/north-pool-sides/README.md).
+
 The [ladder comparison](reviews/north-706/README.md) records the rail profile change for [#707](https://github.com/daveyboyc/villacana-venture/pull/707). Both North Pool ladders retain the existing provisional dimensions, submerged fittings and triangle count.
 
 The [Afterlight integration](PILOT.md#north-pool-integration-on-afterlight) brings the shared pilot water, planting, gate finishes and footsteps to the connected resort. Preserve the production area transitions and placement rules.
