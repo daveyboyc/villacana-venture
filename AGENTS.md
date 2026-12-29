@@ -109,6 +109,9 @@ uncertainties; `docs/PHOTO_MAP_WORKFLOW.md` explains camera pins and evidence.
   (see "Measured approval" in `docs/PLACEMENT_VERIFICATION.md`). Do not hold back a
   measured correction because no human reviewer exists. The photo-to-model loop
   (`docs/PHOTO_LOOP_PRD.md`) is how discrepancies are found and closed.
+- **Height approval (Dave, 2026-12-25).** A changed `lift`, `ground`, `raise`, `raiseStart`, `height` or `rise` is approved on
+  laser survey or two-camera evidence within 0.15 m rms and a second agent's review (see "Height approval" in
+  `docs/PLACEMENT_VERIFICATION.md`). It covers that height only, never position.
 - Run `scripts/check_placement_changes.py --base origin/main` after regenerating
   references. Fix every Evidence graph failure your change can fix. A red placement
   gate holds up the merge unless the limits under Merging are met; say in the PR what it flags.
