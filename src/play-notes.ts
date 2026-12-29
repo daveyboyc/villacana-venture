@@ -40,6 +40,7 @@ export type PlayNotesContextSnapshot = {
   capture: NonNullable<PlayNoteMetadata["capture"]>;
   viewport: PlayNoteMetadata["viewport"];
   focalLengthMm: number;
+  resolveTarget?: Promise<((hit: RaycastHitSummary) => void) | null>;
   cameraPosition: [number, number, number];
   cameraQuaternion: [number, number, number, number];
   cameraLookAt: [number, number, number];
@@ -943,11 +944,8 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
       const raycastTargets = collectRaycastTargets(scene, ignoreObject, snap.source);
       scene.updateMatrixWorld(true);
       const raycast = raycastHighlights(snap, shapes, raycastTargets);
-      if (snap.source === "afterlight" && raycast.hits.length) {
-        // Keep the pilot geometry imports out of Base. A stale/offline chunk must not lose the note.
-        const resolver = await import("./pilot/note-target").catch(() => null);
-        if (resolver) raycast.hits.forEach(resolver.resolveTarget);
-      }
+      const resolveTarget = await snap.resolveTarget;
+      if (resolveTarget) raycast.hits.forEach(resolveTarget);
       const meta: PlayNoteMetadata = {
         version: 1,
         id,
