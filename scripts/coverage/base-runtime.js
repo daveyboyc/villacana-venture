@@ -21,15 +21,15 @@ export function scanBase(options) {
       if (p.name) path.unshift(p.name);
       visible &&= p.visible;
     }
+    const geometry = o.geometry;
+    const count = o.isInstancedMesh ? o.count : 1;
+    const name = path.join('/') || geometry.type;
     const meta = options ? {
       producer, plantRoot: /-(leaves|stalks)(-|$)/.test(name) ? o.parent.matrixWorld.elements.map(round) : undefined,
       sprite: o.userData.spriteKind, source: o.userData.source, sourceId: o.userData.sourceId,
       partId: o.userData.partId, owner: o.userData.owner, evidence: o.userData.evidence,
       confidence: o.userData.confidence, line: o.isLine,
     } : {};
-    const geometry = o.geometry;
-    const count = o.isInstancedMesh ? o.count : 1;
-    const name = path.join('/') || geometry.type;
     if (!geometry.attributes.position?.count || !count) {
       skipped.push({ ...meta, name, reason: count ? 'empty geometry' : 'empty instancer' });
       return;

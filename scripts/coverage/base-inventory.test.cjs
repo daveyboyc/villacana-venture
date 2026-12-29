@@ -84,3 +84,22 @@ test('metadata-only registrations and diagnostic geometry stay outside physical 
 test('changed facade instrumentation fails loudly', () => {
   assert.throws(()=>instrument('facade-kit','scene.add(other);'),/needs review/);
 });
+
+test('the actual browser scan includes the draped parent of each plant and keeps legacy bounds', async t => {
+  const { scanBase } = await import('./base-runtime.js');
+  const { Scene, Group, BoxGeometry, MeshBasicMaterial, InstancedMesh, Matrix4 } = await import('three');
+  const scene = new Scene(), parent = new Group();
+  parent.position.set(8,3,4);
+  const leaves = new InstancedMesh(new BoxGeometry(),new MeshBasicMaterial(),1);
+  leaves.name = 'shrub-leaves-small';
+  leaves.setMatrixAt(0,new Matrix4().makeTranslation(1,0,0));
+  parent.add(leaves);
+  scene.add(parent);
+  global.window = {villacanaScene:scene};
+  t.after(()=>{ delete global.window; });
+  const legacy = JSON.parse(scanBase()), {groups:[row],next} = JSON.parse(scanBase({offset:0}));
+  assert.equal(next,null);
+  assert.deepEqual(row.plantRoot.slice(12,15),[8,3,4]);
+  assert.deepEqual(row.parts[0].matrix.slice(12,15),[9,3,4]);
+  assert.deepEqual(row.parts[0].bounds,legacy.groups[0].parts[0]);
+});
