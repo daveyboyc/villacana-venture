@@ -1,5 +1,8 @@
-import { x3Blocked } from "../areas/X3/plan";
+import westPatios from "../../../data/juan_gris_west_patios.json";
+import { B0_OFFSET, x3Blocked } from "../areas/X3/plan";
 import { station } from "../areas/W1/plan";
+import { baseLayer } from "../coverage/baseLoader";
+import { pergolaFamily } from "../coverage/juanGris";
 import { westOutline } from "./northPatios";
 import { atElenaCornerBed, atGateFrontage } from "./elenaLaneRepairs";
 import { groundBounds, streamDetails, surfaces } from "./sections";
@@ -35,7 +38,7 @@ import { checkCapacity, limits } from "./surfaceTable";
 import { groundMaterial } from "../render/materials/surfaces";
 import { MeshBuilder } from "../util/mesh";
 import { westPlanter } from "./south";
-import { pointInPoly, distToPolyline, frameFrom, toLocal, toWorld, type Frame } from "../util/geom";
+import { pointInPoly, distToPolyline, frameFrom, toLocal, toWorld, type Frame, type P2 } from "../util/geom";
 import { buildArchitecture, onPaving, type Architecture } from "./architecture";
 import { buildFoliage } from "./foliage";
 import { makeMats, type Mats } from "./materials";
@@ -51,6 +54,7 @@ import { buildMotes } from "./motes";
 export type Surface = "tile" | "glaze" | "pebble" | "deck" | "rubber";
 
 export interface World {
+  base?: ReturnType<typeof baseLayer>;
   sections?: ReturnType<typeof streamDetails>;
   group: THREE.Group;
   mats: Mats;
@@ -145,6 +149,16 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   group.add(buildW1(M,gmat));
   group.add(buildD2(M));
   group.add(buildE1(M, gmat));
+  const base = baseLayer(group.getObjectByName("X3")!, [
+    pergolaFamily(M, gmat),
+    {
+      id: "juan-gris-west-patios", offsetY: B0_OFFSET, standardMaterials: true,
+      async build(...args) {
+        const { buildWestPatios } = await import("../coverage/westPatios");
+        buildWestPatios(...args);
+      },
+    },
+  ]);
   group.add(buildMP2(M,q.foliageDensity));
   group.add(buildPatios(M));
   group.add(buildNorthPoolSides(M));
@@ -328,6 +342,9 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   const emitters = [...foliage.emitters, { x: MIDDLE_C[0], z: MIDDLE_C[1], kind: "pool" }, { x: POOL_C[0], z: POOL_C[1], kind: "pool" }];
   const reserved = (x: number, z: number) => {
     if (x3Blocked(x, z) || patioWalk(x, z) === false || atElenaCornerBed(x, z)) return true;
+    // #789 treats the eight enclosed patios as off-route even when
+    // their scenery is disabled or fails to mount.
+    if (westPatios.patios.some(p => pointInPoly(x, z, p.ring as P2[]))) return true;
     if (x < -200 || x > -72 || z < -10 || z > 135) return false;
     const [s, d] = station(x, z);
     const [a, c] = frontageLocal(x, z);
@@ -340,5 +357,5 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
         (onPrivateGround(x, z) || bank.height(x, z) !== undefined || onPoolDeck(x, z))) ||
       obstacles.some(o => Math.hypot(x - o.x, z - o.z) < o.r + 0.2);
   };
-  return { group, sections, mats: M, arch, reserved, walkable, slide: slidePastRing, groundY, surfaceAt, coverAt, airs, lights, emitters, motes };
+  return { group, base, sections, mats: M, arch, reserved, walkable, slide: slidePastRing, groundY, surfaceAt, coverAt, airs, lights, emitters, motes };
 }

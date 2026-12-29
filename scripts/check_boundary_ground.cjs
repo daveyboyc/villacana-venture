@@ -56,6 +56,29 @@ const baseline = require("../docs/coverage/views-v2/baseline.json");
         const closed = [[-131.5, 103.3], [-113.5, 88], [-124, 232.865], [36, 102], [39, 105.7],
           [30, 109], [-88, -83], [0, 300], [-128.57, 91.95], [-89.74, 188.06]];
         for (const p of closed) if (world.walkable(...p)) failures.push(["leak", ...p]);
+        if (region === "elena") {
+          // #789 mounts the patio family on entry and releases it on exit.
+          // Missing scenery must never make these enclosures public.
+          const { patios } = await import("/data/juan_gris_west_patios.json");
+          const { laneWalls, laneWallRings } = await import("/src/lane-walls.ts");
+          for (const mounted of [true, false, true]) {
+            if (mounted) await world.base.mount();
+            else world.base.leave();
+            for (const patio of patios) {
+              if (!!world.group.getObjectByName(patio.id) !== mounted ||
+                  world.walkable(...patio.center) || world.onBase(...patio.center))
+                failures.push(["patio", mounted, patio.id]);
+            }
+            if (!mounted) continue;
+            const rings = laneWallRings(laneWalls.filter(w => world.group.getObjectByName(w.id)));
+            if (!rings.length) failures.push(["missing patio walls"]);
+            for (const [a, , b] of rings) {
+              const x = (a[0] + b[0]) / 2, z = (a[1] + b[1]) / 2;
+              if (!world.base.blocked(x, z) || world.walkable(x, z) || world.onBase(x, z))
+                failures.push(["patio wall", x, z]);
+            }
+          }
+        }
         return failures;
       }, region);
       await page.close();

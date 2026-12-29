@@ -28,7 +28,7 @@ export function laneWallDoorSpans(w: LaneWall): { door: LaneWallDoor; segment: n
 }
 
 /** Collision follows the drawn wall, doors included (they are closed). */
-export const laneWallRings = (): Vec2[][] => laneWalls.flatMap((w) => w.points.slice(1).map((b, i) => strip(w.points[i], b, w.thickness)));
+export const laneWallRings = (walls = laneWalls): Vec2[][] => walls.flatMap((w) => w.points.slice(1).map((b, i) => strip(w.points[i], b, w.thickness)));
 
 function box(a: Vec2, b: Vec2, y0: number, y1: number, width: number, material: THREE.Material, name: string): THREE.Mesh {
   const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
@@ -40,14 +40,14 @@ function box(a: Vec2, b: Vec2, y0: number, y1: number, width: number, material: 
   return groundElenaWall(mesh);
 }
 
-export function addLaneWalls(scene: THREE.Scene): void {
+export function addLaneWalls(scene: THREE.Scene, walls = laneWalls): void {
   const plaster = plasterMaterial("#fffdf5");
   const timber = new THREE.MeshStandardMaterial({ color: "#5a3420", roughness: 0.8 });
   const group = new THREE.Group();
   group.name = data.id;
   group.userData.noDrape = true;
   group.userData.structural = true;
-  for (const w of laneWalls) {
+  for (const w of walls) {
     const top = w.raise + w.height, spans = laneWallDoorSpans(w);
     w.points.slice(1).forEach((b, i) => {
       const a = w.points[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]), at = (s: number): Vec2 => [a[0] + (b[0] - a[0]) * s / l, a[1] + (b[1] - a[1]) * s / l];

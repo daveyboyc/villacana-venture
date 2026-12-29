@@ -15,6 +15,6 @@ export async function measureWorld(region: RegionId) {
     jorge: async () => (await import("../src/pilot/areas/J2")).buildJorge(scene),
     coast: async () => (await import("../src/pilot/areas/P2")).buildCoast(scene),
   })[region]();
-  extendGround(region, world);
+  await extendGround(region, world);
   return { world, region, player: HEROES[0] };
 }

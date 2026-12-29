@@ -79,16 +79,20 @@ function resort() {
 let base: ReturnType<typeof resort> | undefined;
 type Build = Omit<World, "arch" | "mats">;
 
-export function extendGround(id: RegionId, world: Build) {
+export async function extendGround(id: RegionId, world: Build) {
   const { allows, groundHeight } = base ??= resort();
+  // Only permanent meshes belong in the static index. The region loader
+  // owns its live solid rings across leave, remount and rollback.
   const clearScene = drawnClearance(world.group, (x, z) => world.terrainY!(x, z));
+  await world.base?.mount();
+  const permitted = (x: number, z: number) => insideBoundary(x, z) && !world.base?.blocked(x, z);
   const own = world.walkable, originalY = world.groundY;
   const authored = (x: number, z: number) => own(x, z) || onJoin(id, x, z);
   // A rejected point on an authored floor is a collision, not missing ground.
   const fallback = (x: number, z: number) =>
     groundRegion(x, z, id, 0.85) === id && !world.reserved?.(x, z) && allows(x, z) && clearScene(x, z);
-  world.walkable = (x, z) => insideBoundary(x, z) && (authored(x, z) || fallback(x, z));
-  world.onBase = (x, z) => !authored(x, z) && insideBoundary(x, z) && fallback(x, z);
+  world.walkable = (x, z) => permitted(x, z) && (authored(x, z) || fallback(x, z));
+  world.onBase = (x, z) => !authored(x, z) && permitted(x, z) && fallback(x, z);
   world.canStep = (x, z, nx, nz) => {
     if (authored(x, z) && authored(nx, nz)) return true;
     return Math.abs(world.groundY(x, z) - world.groundY(nx, nz)) <= MAX_GROUND_STEP;
