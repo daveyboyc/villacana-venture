@@ -160,6 +160,25 @@ export function findX3View(id: string | null): HeroCam | null {
   return x3Views.find((v) => v.id === u) ?? null;
 }
 
+/** Off-route inspection of the inherited east row houses (#757). */
+export const EAST_ROW_BOUNDS = { x0: 28, x1: 76, z0: -50, z1: -8 };
+export function eastRowReview(id?: string): HeroCam | null {
+  const poses: Record<string, [number, number, number, number]> = {
+    ERSOUTH: [57, -20, 8, 2],
+    ERNORTH: [66, -48, 215, 2],
+    ERGAP: [51.5, -23, 25, 2],
+    EREAST: [75, -30, 262, 2],
+    ERWEST: [40, -14, 45, 2],
+  };
+  if (!id || !Object.hasOwn(poses, id)) return null;
+  const [x, z, yaw, pitch] = poses[id];
+  return {
+    id, x, z, yaw, pitch, y: x3Y(x, z) - 0.1 + 1.62, fov: 62, time: "midday",
+    label: "East row", photo: "",
+    note: "Diagnostic eye height only. No photograph shows these fronts. Openings are Base's generated ones.",
+  };
+}
+
 // Off-route inspection only. These never enter the visitor menu or establish
 // a new start, walking surface or surveyed camera.
 export function juanGrisReview(id?: string): HeroCam | null {
