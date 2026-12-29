@@ -1,0 +1,197 @@
+{
+  "off": false,
+  "touch": false,
+  "errors": [],
+  "frames": [
+    {
+      "id": "ERSOUTH",
+      "light": "midday",
+      "position": [
+        57,
+        0.05499999999999994,
+        -20
+      ],
+      "walkable": false,
+      "calls": 63,
+      "triangles": 644247
+    },
+    {
+      "id": "ERNORTH",
+      "light": "midday",
+      "position": [
+        66,
+        0.10000000000000009,
+        -48
+      ],
+      "walkable": false,
+      "calls": 433,
+      "triangles": 4611624
+    },
+    {
+      "id": "ERGAP",
+      "light": "midday",
+      "position": [
+        51.5,
+        0.14749999999999996,
+        -23
+      ],
+      "walkable": false,
+      "calls": 46,
+      "triangles": 329708
+    },
+    {
+      "id": "EREAST",
+      "light": "midday",
+      "position": [
+        75,
+        -0.09000000000000008,
+        -30
+      ],
+      "walkable": false,
+      "calls": 550,
+      "triangles": 4884512
+    },
+    {
+      "id": "ERWEST",
+      "light": "midday",
+      "position": [
+        40,
+        0.1200000000000001,
+        -14
+      ],
+      "walkable": false,
+      "calls": 47,
+      "triangles": 335214
+    },
+    {
+      "id": "ERSOUTH",
+      "light": "golden",
+      "position": [
+        57,
+        0.05499999999999994,
+        -20
+      ],
+      "walkable": false,
+      "calls": 64,
+      "triangles": 650167
+    },
+    {
+      "id": "ERNORTH",
+      "light": "golden",
+      "position": [
+        66,
+        0.10000000000000009,
+        -48
+      ],
+      "walkable": false,
+      "calls": 433,
+      "triangles": 4611624
+    },
+    {
+      "id": "ERGAP",
+      "light": "golden",
+      "position": [
+        51.5,
+        0.14749999999999996,
+        -23
+      ],
+      "walkable": false,
+      "calls": 46,
+      "triangles": 329708
+    },
+    {
+      "id": "EREAST",
+      "light": "golden",
+      "position": [
+        75,
+        -0.09000000000000008,
+        -30
+      ],
+      "walkable": false,
+      "calls": 550,
+      "triangles": 4884512
+    },
+    {
+      "id": "ERWEST",
+      "light": "golden",
+      "position": [
+        40,
+        0.1200000000000001,
+        -14
+      ],
+      "walkable": false,
+      "calls": 47,
+      "triangles": 335214
+    }
+  ],
+  "structure": {
+    "below": 0.34999996836980785,
+    "step": 0.003300082683562522,
+    "walkable": 0,
+    "parts": {
+      "model-porch": 12,
+      "facade-kit:shutter-door": 8,
+      "facade-kit:shutter-window": 27,
+      "facade-kit:arched-window": 10,
+      "facade-kit:far": 18
+    },
+    "levels": {
+      "6465511UF1366N_part2": {
+        "roof": 1.67,
+        "floor": -1.33,
+        "ground": [
+          -1.481,
+          -1.367
+        ]
+      },
+      "6465512UF1366N_part1": {
+        "roof": 1.596,
+        "floor": -1.404,
+        "ground": [
+          -1.552,
+          -1.468
+        ]
+      },
+      "6465512UF1366N_part2": {
+        "roof": 1.545,
+        "floor": -1.455,
+        "ground": [
+          -1.561,
+          -1.55
+        ]
+      },
+      "6465513UF1366N_part1": {
+        "roof": 1.579,
+        "floor": -1.421,
+        "ground": [
+          -1.56,
+          -1.491
+        ]
+      },
+      "6465513UF1366N_part2": {
+        "roof": 1.558,
+        "floor": -1.442,
+        "ground": [
+          -1.572,
+          -1.529
+        ]
+      },
+      "6465514UF1366N_part1": {
+        "roof": 1.626,
+        "floor": -1.374,
+        "ground": [
+          -1.54,
+          -1.449
+        ]
+      },
+      "6465514UF1366N_part2": {
+        "roof": 1.562,
+        "floor": -1.438,
+        "ground": [
+          -1.57,
+          -1.518
+        ]
+      }
+    }
+  }
+}

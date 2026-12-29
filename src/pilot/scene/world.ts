@@ -1,5 +1,6 @@
 import { B0_OFFSET } from "../areas/X3/plan";
 import { baseLayer } from "../coverage/baseLoader";
+import { eastRow, houseBlockFamilies } from "../coverage/houseBlocks";
 import { pergolaFamily } from "../coverage/juanGris";
 import { westOutline } from "./northPatios";
 import { atElenaCornerBed, atGateFrontage } from "./elenaLaneRepairs";
@@ -142,6 +143,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   group.add(buildD2(M));
   group.add(buildE1(M, gmat));
   const base = baseLayer(group.getObjectByName("X3")!, [
+    ...houseBlockFamilies(eastRow, gmat),
     pergolaFamily(M, gmat),
     {
       id: "juan-gris-west-patios", offsetY: B0_OFFSET, standardMaterials: true,
