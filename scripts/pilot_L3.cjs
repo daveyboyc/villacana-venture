@@ -33,12 +33,14 @@ const assert = require("node:assert/strict");
         "south-deck",
         "south-lawn",
         "dali-ramp",
+        "dali-ramp-strip",
+        "dali-coastal-parking-end",
         "arcade-tiles",
         "gate-apron",
         "garden-path",
         "paseo-inland-ground",
         "south-water",
-      ].map((name) => w.group.getObjectByName(name));
+      ].map((name) => w.group.getObjectByName(name)).filter(Boolean);
       const hit = (x, z) => {
         ray.ray.origin.set(x, 10, z);
         return ray.intersectObjects(surfaces, false)[0];
@@ -53,7 +55,7 @@ const assert = require("node:assert/strict");
       const rise = w.groundY(...arch) - w.groundY(...foot);
       if (!w.walkable(...foot) || Math.abs(rise - 0.08) > 0.001) failures.push(["rise", rise]);
       const path = [
-        passageAt(-10, 0),
+        passageAt(-12.5, 0), // on the asphalt, so the walk crosses the ramp foot
         passageAt(23.6, 0),
         [-91.3, 199.5],
         [-91, 197],
@@ -82,6 +84,20 @@ const assert = require("node:assert/strict");
           }
         }
       }
+      // The foot meets the road level right across, with paving under every step (IMG_2985-86).
+      let footStep = 0;
+      const paving = ["dali-ramp", "dali-ramp-strip", "dali-coastal-parking-end"];
+      for (const q of [-0.4, -0.2, 0, 0.2, 0.4]) {
+        let last;
+        // Half-millimetre steps at the joint itself: a 7 mm slot in the floor once hid between centimetre samples.
+        for (let s = -9.5; s >= -11; s -= s < -10.15 && s > -10.3 ? 0.0005 : 0.01) {
+          const [x, z] = passageAt(s, q), h = w.groundY(x, z), seen = hit(x, z);
+          if (last !== undefined) footStep = Math.max(footStep, Math.abs(h - last));
+          if (!w.walkable(x, z) || !paving.includes(seen?.object.name) || Math.abs(seen.point.y - h) > 0.02) failures.push(["foot", s, q, seen?.object.name, h]);
+          last = h;
+        }
+      }
+      if (footStep > 0.02) failures.push(["foot step", footStep]);
       for (let i = 0; i < ring.length; i++) {
         const [x, z] = ring[i],
           [a, b] = ring[(i + 1) % ring.length];
@@ -102,6 +118,7 @@ const assert = require("node:assert/strict");
         samples,
         maxStep,
         maxError,
+        footStep,
         edges: ring.length,
         deck: pool.deck.length,
         failures: failures.slice(0, 12),

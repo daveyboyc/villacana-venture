@@ -315,13 +315,14 @@ function inventory({authored,skeleton,graph,overlay,areas,records=[]},modes,prio
   return {summary,features,authoredRecords:named,components:rows,findings,gaps:overlay.gaps};
 }
 
-module.exports = { inventory, sourceInventory, capture, inputDigest };
+module.exports = { inventory, sourceInventory, capture, inputDigest, locator };
 
 async function main() {
   const {values} = parseArgs({options:{
     url:{type:'string',default:'http://127.0.0.1:4551'}, out:{type:'string',default:'/tmp/base.json'},
-    previous:{type:'string'},summary:{type:'string'}
+    previous:{type:'string'},summary:{type:'string'},v2:{type:'boolean'}
   }});
+  if (values.v2) return require('./base-inventory.cjs').run(values);
   const input = inputDigest();
   const report = inventory(sourceInventory(),await capture(values.url),values.previous && read(values.previous));
   if (inputDigest() !== input) throw Error('Inputs changed during capture. Retry on a stable checkout.');

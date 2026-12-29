@@ -271,6 +271,40 @@ const { chromium } = require("playwright");
     assert.ok(result.stops[1] < -1);
     result.ramp.forEach((y, i) => assert.ok(Math.abs(y - 0.4 * [0.5, 1, 1.25, 1.65][i] / 1.65) < 0.001));
     result.steps.forEach((y, i) => assert.ok(Math.abs(y - 0.4 * (i + 1) / 3) < 0.001));
+    // At the north entrance the walkable ground extends beyond David's
+    // outline. Cross the line and hit the same physical limit in both runs.
+    const crossing = await page.evaluate(async () => {
+      const { scene, world, player } = window.__pilot;
+      const { mountBoundary } = await import("/src/walkable-boundary.ts");
+      const { pointInPoly } = await import("/src/pilot/util/geom.ts");
+      const { default: { ring } } = await import("/data/walkable_boundary.json");
+      const forward = { move: { x: 0, y: 1 }, lookDX: 0, lookDY: 0, run: false, crouch: false };
+      function walkNorth() {
+        player.teleport(-88, -81, 0, 0);
+        const path = [];
+        for (let i = 0; i < 180; i++) {
+          player.update(1 / 60, forward, 0);
+          path.push([player.x, player.z]);
+        }
+        return path;
+      }
+      const before = walkNorth();
+      const view = mountBoundary(scene, "?boundary=1", false);
+      const after = walkNorth();
+      return {
+        before, after, held: view?.held,
+        visible: !!scene.getObjectByName("walkable-boundary")?.visible,
+        startedInside: pointInPoly(...before[0], ring),
+        endedOutside: !pointInPoly(player.x, player.z, ring),
+        blockedAhead: !world.walkable(player.x, player.z - 0.1),
+      };
+    });
+    assert.equal(crossing.visible, true);
+    assert.equal(crossing.held, false);
+    assert.ok(crossing.startedInside && crossing.endedOutside, "walk must cross the displayed outline");
+    assert.ok(crossing.blockedAhead, "walk must reach the existing collision limit");
+    assert.deepEqual(crossing.after, crossing.before, "overlay changed walking or collision");
+    assert.deepEqual(errors, []);
     console.log("Calle Elena route passed", result);
   } finally {
     await browser.close();

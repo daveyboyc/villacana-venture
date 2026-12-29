@@ -1,0 +1,236 @@
+{
+  "version": 1,
+  "id": "2026-12-29T11-50-22Z_elena-south_4000",
+  "createdAt": "2026-12-29T11:50:22.651Z",
+  "status": "open",
+  "comment": "Check where the stone path meets the lawn.",
+  "categories": [
+    "Wrong shape/position",
+    "Material/texture"
+  ],
+  "area": {
+    "id": "elena-south",
+    "name": "Calle Elena · south",
+    "distanceM": 0.4
+  },
+  "camera": {
+    "position": [
+      -137.721,
+      1.6164415808401413,
+      85.122
+    ],
+    "lookAt": [
+      -137.4370404676839,
+      1.1264995752149252,
+      85.94621102584881
+    ],
+    "direction": [
+      0.28395953231612153,
+      -0.48994200562521617,
+      0.8242110258488116
+    ],
+    "yawDeg": 161,
+    "pitchDeg": -29.3,
+    "fov": 78,
+    "aspect": 0.5817174515235457,
+    "focalLengthMm": 21.610700239363403,
+    "eyeHeightM": 1.6164415808401413,
+    "view": "first"
+  },
+  "player": {
+    "position": [
+      -137.721,
+      0,
+      85.122
+    ]
+  },
+  "viewport": {
+    "width": 420,
+    "height": 722,
+    "devicePixelRatio": 2,
+    "mobile": true
+  },
+  "capture": {
+    "width": 753,
+    "height": 1295,
+    "orientation": "portrait",
+    "timeOfDay": "midday",
+    "quality": "performance"
+  },
+  "target": {
+    "point": [
+      -137.152,
+      0.012,
+      87.903
+    ],
+    "distance": 3.26,
+    "meshName": "MP1-patio-lawns",
+    "groupPath": [
+      "world",
+      "MP1-patios",
+      "MP1-patio-lawns"
+    ],
+    "sample": [
+      0.6204518094310993,
+      0.5036999805864082
+    ],
+    "faceIndex": 80,
+    "featureId": "middle-pool-north-lawn",
+    "ownerArea": "middle-pool",
+    "ownerFile": "src/pilot/areas/MP1/patios.ts",
+    "sourceFile": "data/ground_plan_middle_pool.json"
+  },
+  "highlights": [
+    {
+      "kind": "box",
+      "x": 0.464484716179287,
+      "y": 0.3682999996638339,
+      "w": 0.3119341865036246,
+      "h": 0.2707999618451485
+    }
+  ],
+  "raycast": {
+    "hits": [
+      {
+        "point": [
+          -137.152,
+          0.012,
+          87.903
+        ],
+        "distance": 3.26,
+        "meshName": "MP1-patio-lawns",
+        "groupPath": [
+          "world",
+          "MP1-patios",
+          "MP1-patio-lawns"
+        ],
+        "sample": [
+          0.6204518094310993,
+          0.5036999805864082
+        ],
+        "faceIndex": 80,
+        "featureId": "middle-pool-north-lawn",
+        "ownerArea": "middle-pool",
+        "ownerFile": "src/pilot/areas/MP1/patios.ts",
+        "sourceFile": "data/ground_plan_middle_pool.json"
+      },
+      {
+        "point": [
+          -136.674,
+          0.024,
+          88.65
+        ],
+        "distance": 4.01,
+        "meshName": "MP1-patio-stone",
+        "groupPath": [
+          "world",
+          "MP1-patios",
+          "MP1-patio-stone"
+        ],
+        "sample": [
+          0.5424682628051931,
+          0.43599999012512103
+        ],
+        "faceIndex": 324,
+        "featureId": "middle-pool-north-path",
+        "ownerArea": "middle-pool",
+        "ownerFile": "src/pilot/areas/MP1/patios.ts",
+        "sourceFile": "data/ground_plan_middle_pool.json"
+      },
+      {
+        "point": [
+          -137.103,
+          0.012,
+          87.25
+        ],
+        "distance": 2.74,
+        "meshName": "MP1-patio-lawns",
+        "groupPath": [
+          "world",
+          "MP1-patios",
+          "MP1-patio-lawns"
+        ],
+        "sample": [
+          0.5424682628051931,
+          0.5713999710476954
+        ],
+        "faceIndex": 80,
+        "featureId": "middle-pool-north-lawn",
+        "ownerArea": "middle-pool",
+        "ownerFile": "src/pilot/areas/MP1/patios.ts",
+        "sourceFile": "data/ground_plan_middle_pool.json"
+      },
+      {
+        "point": [
+          -137.22,
+          0,
+          88.897
+        ],
+        "distance": 4.14,
+        "meshName": "ground",
+        "groupPath": [
+          "world",
+          "ground"
+        ],
+        "sample": [
+          0.6984353560570055,
+          0.43599999012512103
+        ],
+        "faceIndex": 0,
+        "featureId": "elena-south",
+        "ownerArea": "elena",
+        "ownerFile": "src/pilot/scene/site.ts"
+      },
+      {
+        "point": [
+          -137.478,
+          0,
+          87.397
+        ],
+        "distance": 2.8,
+        "meshName": "ground",
+        "groupPath": [
+          "world",
+          "ground"
+        ],
+        "sample": [
+          0.6984353560570055,
+          0.5713999710476954
+        ],
+        "faceIndex": 0,
+        "featureId": "elena-south",
+        "ownerArea": "elena",
+        "ownerFile": "src/pilot/scene/site.ts"
+      }
+    ],
+    "worldBounds": {
+      "min": [
+        -137.478,
+        0,
+        87.25
+      ],
+      "max": [
+        -136.674,
+        0.024,
+        88.897
+      ]
+    },
+    "meshNames": [
+      "MP1-patio-lawns",
+      "MP1-patio-stone",
+      "ground"
+    ]
+  },
+  "source": "afterlight",
+  "build": "5ae28bd",
+  "links": {
+    "openUrl": "http://127.0.0.1:5173/afterlight?cam=H1&pose=-137.721%2C85.122%2C160.99%2C-29.29&t=midday&q=performance",
+    "inspectUrl": "http://127.0.0.1:5173/base?view=overview&details=1&inspect=-137.721000,85.122000,28,65,-160.990&roam=H1&tilt=-29.290"
+  },
+  "files": {
+    "annotated": "annotated.png",
+    "clean": "clean.png",
+    "note": "note.json",
+    "readme": "README.md"
+  }
+}

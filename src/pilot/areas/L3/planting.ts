@@ -13,6 +13,7 @@ export function borders(
   lines: Vec2[][],
   inland: (x: number, z: number) => number,
   arcade: (s: number) => number,
+  garden: (x: number, z: number) => number,
 ) {
   const rng = mulberry32(3033);
   const wood = new MeshBuilder(),
@@ -55,14 +56,18 @@ export function borders(
     return new T.Vector3(x, arcade(s) + h, z);
   };
   for (const side of [-1, 1]) {
-    for (let i = 0; i < 12; i++)
+    for (let i = 0; i < 12; i++) {
+      // Rooted in the garden beside the kerb, which lies lower than the ramp next to the house wall.
+      const root = at(-0.32 - i * 0.46, side * 1.63, -0.3);
+      root.y = Math.min(root.y, garden(root.x, root.z) - 0.1);
       growth.shrub(
-        at(-0.32 - i * 0.46, side * 1.63, -0.3),
+        root,
         i,
         1.27 + rng() * 0.43,
         0.47,
         2,
       );
+    }
     for (const s of [-0.13, 13.52])
       growth.climber(
         at(s, side * 1.09, -0.17),

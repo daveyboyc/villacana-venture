@@ -252,3 +252,18 @@ li { border-bottom: 1px solid var(--line); }
   #summary small { font-size: 11px; }
   #route { max-width: 65%; }
 }
+.outline { justify-content: flex-start; min-height: 44px; margin-top: 8px; }
+.outline input { width: 20px; height: 20px; vertical-align: -4px; margin: 0 6px 0 0; }
+#map .outline-line { fill: none; stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+#map .outline-hit { fill: none; stroke: transparent; stroke-width: 12; }
+#map .sure { stroke: #00806c; }
+#map .confirm { stroke: #e06c00; }
+#map .outline-area { fill: #00806c14; stroke: none; }
+#map .outline-ask { fill: none; stroke: #e06c00; stroke-width: 1.2; stroke-dasharray: 3 3; }
+#map .outline-point { cursor: pointer; stroke: white; stroke-width: 1; }
+#map .outline-number { fill: white; font: bold 12px system-ui, sans-serif; text-anchor: middle; pointer-events: none; }
+#boundary-key { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; }
+#boundary-key b.dot { display: inline-block; width: 13px; height: 13px; border-radius: 50%; vertical-align: -1px; }
+#boundary-key [aria-live] { font-weight: 600; }
+#map.outlined a { opacity: 0.25; pointer-events: none; }
+#map.outlined .locator { display: none; }

@@ -1,0 +1,31 @@
+{
+  "revision": "aa76032147f559d33949553f5995ceef1056f266",
+  "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+  "browser": "156.0.8078.79",
+  "recordedAt": "2026-12-29T14:48:31.875Z",
+  "rollback": false,
+  "id": "H1",
+  "mode": "layout",
+  "light": "golden",
+  "camera": {
+    "position": [
+      -155.33,
+      2.482342715736041,
+      38.82
+    ],
+    "yaw": 240.29000000000002,
+    "pitch": -10,
+    "fov": 62,
+    "aspect": 1.7777777777777777,
+    "light": "afterlight",
+    "details": "off",
+    "finish": "afterlight"
+  },
+  "size": [
+    800,
+    450
+  ],
+  "dpr": 1,
+  "sha256": "6535a574b2ae3003b59e0919749d25214bff7a0ed13deac0498a78c298ac2190",
+  "findings": []
+}

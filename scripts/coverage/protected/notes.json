@@ -1,0 +1,377 @@
+{
+  "revision": "ca5e13a7c80be879fd83406c7a7a45f5d9e8b98b",
+  "notes": [
+    {
+      "number": 7,
+      "folder": "2026-12-26T11-32-00Z_elena-north_5o2l",
+      "sourceBuild": "c0cb76d",
+      "position": [
+        -154.12120959029636,
+        1.6239506204934577,
+        37.84144401948665
+      ],
+      "direction": [
+        0.05898019938157289,
+        -0.6052692463256915,
+        0.7938327755473689
+      ],
+      "fov": 78,
+      "viewport": {
+        "width": 420,
+        "height": 372,
+        "devicePixelRatio": 3,
+        "mobile": true
+      },
+      "size": [
+        753,
+        1295
+      ],
+      "openUrl": "https://daveyboyc.github.io/villacana-venture/pr-521/afterlight?pose=-154.121,37.841,175.75,-37.23",
+      "sha256": {
+        "clean": "35b40469f79f76cf1ca20fe85488c4cbd5d495f2f51459ff0a40164108f36d7b",
+        "annotated": "3f81ee8feab1357b79681eb95cd0d5045641bad39a9c3d53333545f083d3e6f0"
+      }
+    },
+    {
+      "number": 8,
+      "folder": "2026-12-27T09-36-30Z_elena-south_iwcw",
+      "sourceBuild": "3b7fafc",
+      "position": [
+        -149.47162205190952,
+        1.6193398988106926,
+        65.07129453915415
+      ],
+      "direction": [
+        0.815296989489294,
+        -0.3323195009261967,
+        0.4741883257038889
+      ],
+      "fov": 78,
+      "viewport": {
+        "width": 420,
+        "height": 372,
+        "devicePixelRatio": 3,
+        "mobile": true
+      },
+      "size": [
+        753,
+        1295
+      ],
+      "openUrl": "https://daveyboyc.github.io/villacana-venture/afterlight?pose=-149.472,65.071,120.18,-19.44",
+      "sha256": {
+        "clean": "1e049df27f639747daf3b4937250b0c64844d82819fe19cedfd06c0c73978eb7",
+        "annotated": "3d2a089e898d83c6d515df55084f367f4ead4b3aece7d91b02407959ca6cac84"
+      }
+    },
+    {
+      "number": 9,
+      "folder": "2026-12-28T12-57-44Z_cervantes_ku63",
+      "sourceBuild": "4c5d650",
+      "position": [
+        -150.1530189262715,
+        1.620173461312827,
+        64.28203479183631
+      ],
+      "direction": [
+        0.6159239680695591,
+        -0.3140088296698651,
+        0.7225206712937774
+      ],
+      "fov": 78,
+      "viewport": {
+        "width": 420,
+        "height": 372,
+        "devicePixelRatio": 3,
+        "mobile": true
+      },
+      "size": [
+        753,
+        1295
+      ],
+      "openUrl": "https://daveyboyc.github.io/villacana-venture/afterlight?pose=-150.153,64.282,139.55,-18.34",
+      "sha256": {
+        "clean": "f3ca60966d4cb7aa6234f4dc9ad99286974f7cf1aa41843d4fa875da85348f02",
+        "annotated": "9dd5c4c4880250ce267cfd02a757110235fdd031981cfdf84e77adf930808cb2"
+      }
+    },
+    {
+      "number": 10,
+      "folder": "2026-12-28T23-06-19Z_elena-north_3313",
+      "sourceBuild": "523ffb5",
+      "position": [
+        -153.79171857566726,
+        1.6188138335764133,
+        36.53220426356646
+      ],
+      "direction": [
+        0.1479064416679703,
+        -0.42021434710628197,
+        0.895289666532101
+      ],
+      "fov": 78,
+      "viewport": {
+        "width": 420,
+        "height": 372,
+        "devicePixelRatio": 3,
+        "mobile": true
+      },
+      "size": [
+        753,
+        1295
+      ],
+      "openUrl": "https://daveyboyc.github.io/villacana-venture/afterlight?cam=X3C&pose=-153.792,36.532,170.62,-24.85",
+      "sha256": {
+        "clean": "661781efc642c4354f4a61b33eab132d3facc0a44f2c6c3e7b53d1ac21fb39a1",
+        "annotated": "1903fa6611b6dbb4b430a1457ca07393a30ea7c67a606c34700814ee256e5041"
+      }
+    },
+    {
+      "number": 11,
+      "folder": "2026-12-28T23-07-00Z_elena-south_j5q0",
+      "sourceBuild": "523ffb5",
+      "position": [
+        -145.31293331810824,
+        1.6224665660676982,
+        72.64733339107218
+      ],
+      "direction": [
+        0.7299018078806997,
+        -0.2124439783629022,
+        -0.6497006286820332
+      ],
+      "fov": 78,
+      "viewport": {
+        "width": 420,
+        "height": 372,
+        "devicePixelRatio": 3,
+        "mobile": true
+      },
+      "size": [
+        753,
+        1295
+      ],
+      "openUrl": "https://daveyboyc.github.io/villacana-venture/afterlight?cam=X3C&pose=-145.313,72.647,48.33,-12.20",
+      "sha256": {
+        "clean": "f0f45c6e980f116073573f4addcffb00dc53492db874fe6604c218724625ec9d",
+        "annotated": "b236de32810dd162b5097009d40e6aa44a19382502922d42334a464c3cc4320d"
+      }
+    },
+    {
+      "number": 12,
+      "folder": "2026-12-28T23-07-29Z_elena-south_exqv",
+      "sourceBuild": "523ffb5",
+      "position": [
+        -139.26068708867749,
+        1.617378126403861,
+        80.39200405663307
+      ],
+      "direction": [
+        0.28455248082381007,
+        -0.42932159011612103,
+        0.8571539289516095
+      ],
+      "fov": 78,
+      "viewport": {
+        "width": 420,
+        "height": 372,
+        "devicePixelRatio": 3,
+        "mobile": true
+      },
+      "size": [
+        753,
+        1295
+      ],
+      "openUrl": "https://daveyboyc.github.io/villacana-venture/afterlight?cam=X3C&pose=-139.261,80.392,161.64,-25.40",
+      "sha256": {
+        "clean": "250701d657f9edb7aaefc9779d795f10970f59bd1f8ad0d1853b453f451363e4",
+        "annotated": "117b501684b2a42bd52c117915bb191c0e502e5194bffdf43028827ffbfe3647"
+      }
+    },
+    {
+      "number": 13,
+      "folder": "2026-12-29T10-43-01Z_cervantes_2u3z",
+      "sourceBuild": "b746d65",
+      "position": [
+        -171.71613790315462,
+        2.2222120198340543,
+        68.12530075407552
+      ],
+      "direction": [
+        0.9144473194325131,
+        -0.4039031830422552,
+        0.025462103428941514
+      ],
+      "fov": 78,
+      "viewport": {
+        "width": 420,
+        "height": 372,
+        "devicePixelRatio": 3,
+        "mobile": true
+      },
+      "size": [
+        753,
+        1295
+      ],
+      "openUrl": "https://daveyboyc.github.io/villacana-venture/afterlight?cam=H1&pose=-171.716,68.125,91.59,-23.79",
+      "sha256": {
+        "clean": "bfbb035af21b99c9c234c5c58c7dc454aedc5044a7fd1a2c0e39285151bd4696",
+        "annotated": "e4c911a7c25b770996cd681b1e3091b8a04fa2efb69d06cc29d1911ad666b9bb"
+      }
+    },
+    {
+      "number": 14,
+      "folder": "2026-12-29T10-43-32Z_cervantes_ca0k",
+      "sourceBuild": "b746d65",
+      "position": [
+        -158.70525642279782,
+        2.2234444098249795,
+        60.65173495624352
+      ],
+      "direction": [
+        0.6656990081421191,
+        -0.7298443254370045,
+        0.15547376365806145
+      ],
+      "fov": 78,
+      "viewport": {
+        "width": 420,
+        "height": 372,
+        "devicePixelRatio": 3,
+        "mobile": true
+      },
+      "size": [
+        753,
+        1295
+      ],
+      "openUrl": "https://daveyboyc.github.io/villacana-venture/afterlight?cam=H1&pose=-158.705,60.652,103.15,-46.89",
+      "sha256": {
+        "clean": "83ae19f5ade6b8da6ad310e5436ffd74c9ab613303820cb374ddacf7358c8ad8",
+        "annotated": "fbbe25e0a022cd0f6059217ceb1ccc9324b9d7ce81d4758c5ca41b148e83daea"
+      }
+    },
+    {
+      "number": 15,
+      "folder": "2026-12-29T10-43-55Z_elena-south_xhw5",
+      "sourceBuild": "b746d65",
+      "position": [
+        -145.13434650835467,
+        1.6160036799841038,
+        71.04916716486728
+      ],
+      "direction": [
+        0.15652319525147237,
+        -0.6106195155205447,
+        0.7763016788682895
+      ],
+      "fov": 78,
+      "viewport": {
+        "width": 420,
+        "height": 372,
+        "devicePixelRatio": 3,
+        "mobile": true
+      },
+      "size": [
+        753,
+        1295
+      ],
+      "openUrl": "https://daveyboyc.github.io/villacana-venture/afterlight?cam=H1&pose=-145.134,71.049,168.60,-37.54",
+      "sha256": {
+        "clean": "d4b9e1557ad5bfa5cc2d942601b5da2e6cc362921f90892b8bc94c06a2876251",
+        "annotated": "5a0ce207eebe8eb7b751b242c7ea8f3d48c20b0be1ee3711b4db0905f1c8b995"
+      }
+    },
+    {
+      "number": 16,
+      "folder": "2026-12-29T10-45-00Z_elena-south_7qjt",
+      "sourceBuild": "b746d65",
+      "position": [
+        -137.72081982771482,
+        1.62232621595114,
+        85.12234113849597
+      ],
+      "direction": [
+        0.2837471490058257,
+        -0.4909755112198796,
+        0.8236689886194841
+      ],
+      "fov": 78,
+      "viewport": {
+        "width": 420,
+        "height": 372,
+        "devicePixelRatio": 3,
+        "mobile": true
+      },
+      "size": [
+        753,
+        1295
+      ],
+      "openUrl": "https://daveyboyc.github.io/villacana-venture/afterlight?cam=H1&pose=-137.721,85.122,160.99,-29.29",
+      "sha256": {
+        "clean": "118972445b7c6c25b534960acd8f4a4f1fc66a6dcd9dc7d934d5d2574c3253b3",
+        "annotated": "df66b066d7dadcab8d9735b466f30c24514fbda9f8d95467518eba5b70c5a69e"
+      }
+    },
+    {
+      "number": 17,
+      "folder": "2026-12-29T10-45-28Z_elena-south_ajkz",
+      "sourceBuild": "b746d65",
+      "position": [
+        -134.60991621283097,
+        1.6229839666318142,
+        86.50981075296126
+      ],
+      "direction": [
+        -0.14519215763342033,
+        -0.27875260708636873,
+        -0.9493240866028337
+      ],
+      "fov": 78,
+      "viewport": {
+        "width": 420,
+        "height": 372,
+        "devicePixelRatio": 3,
+        "mobile": true
+      },
+      "size": [
+        753,
+        1295
+      ],
+      "openUrl": "https://daveyboyc.github.io/villacana-venture/afterlight?cam=H1&pose=-134.610,86.510,-8.70,-16.28",
+      "sha256": {
+        "clean": "c2f688d3ef375787981b93c9a1bfa2ea3f6f82c1fffc8ed68c436666741bb1ac",
+        "annotated": "2f531db36fed688f965a25ce224f9b123ccf532e611a6ab688b1bd582105e6db"
+      }
+    },
+    {
+      "number": 18,
+      "folder": "2026-12-29T10-46-10Z_elena-south_1r58",
+      "sourceBuild": "b746d65",
+      "position": [
+        -134.60991960001647,
+        1.616337164178231,
+        86.50980645942023
+      ],
+      "direction": [
+        0.842290252679399,
+        -0.32416865357121377,
+        0.43065277693647885
+      ],
+      "fov": 78,
+      "viewport": {
+        "width": 420,
+        "height": 372,
+        "devicePixelRatio": 3,
+        "mobile": true
+      },
+      "size": [
+        753,
+        1295
+      ],
+      "openUrl": "https://daveyboyc.github.io/villacana-venture/afterlight?cam=H1&pose=-134.610,86.510,117.08,-19.03",
+      "sha256": {
+        "clean": "27980692c175ee2d44801b87f497b99479c0b32246ba1449bbb8a90032b5c685",
+        "annotated": "4d88506dc91cc325d1c0d9812e7531bb24aaf5e40a23f14630891f42b993d811"
+      }
+    }
+  ]
+}
