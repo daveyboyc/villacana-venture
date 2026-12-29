@@ -1,0 +1,251 @@
+{
+ "sha": "9bde9a55746c01f95fb0e3844068aea214778229",
+ "viewport": {
+  "width": 768,
+  "height": 432
+ },
+ "browser": "156.0.8078.79",
+ "mode": "off",
+ "errors": [],
+ "captures": [
+  {
+   "file": "off-east-midday.jpg",
+   "pose": [
+    "east",
+    -128.0476,
+    -56.7497,
+    240.255,
+    9
+   ],
+   "pos": [
+    -128.0476,
+    2.4976674999999995,
+    -56.7497
+   ],
+   "yaw": 240.255,
+   "pitch": 9,
+   "fov": 62,
+   "seen": 0,
+   "walk": false,
+   "light": "midday",
+   "tier": "performance"
+  },
+  {
+   "file": "off-middle-midday.jpg",
+   "pose": [
+    "middle",
+    -161.4927,
+    -35.7376,
+    233.78,
+    9
+   ],
+   "pos": [
+    -161.4927,
+    2.5392425,
+    -35.7376
+   ],
+   "yaw": 233.78000000000003,
+   "pitch": 9,
+   "fov": 62,
+   "seen": 0,
+   "walk": false,
+   "light": "midday",
+   "tier": "performance"
+  },
+  {
+   "file": "off-grille-midday.jpg",
+   "pose": [
+    "grille",
+    -180.1866,
+    -23.9164,
+    238.325,
+    9
+   ],
+   "pos": [
+    -180.1866,
+    2.543538,
+    -23.9164
+   ],
+   "yaw": 238.325,
+   "pitch": 9,
+   "fov": 62,
+   "seen": 0,
+   "walk": false,
+   "light": "midday",
+   "tier": "performance"
+  },
+  {
+   "file": "off-west-midday.jpg",
+   "pose": [
+    "west",
+    -194.371,
+    -15.6943,
+    248.058,
+    9
+   ],
+   "pos": [
+    -194.371,
+    2.5815030000000005,
+    -15.6943
+   ],
+   "yaw": 248.05799999999996,
+   "pitch": 9,
+   "fov": 62,
+   "seen": 0,
+   "walk": false,
+   "light": "midday",
+   "tier": "performance"
+  },
+  {
+   "file": "off-west-seat-midday.jpg",
+   "pose": [
+    "west-seat",
+    -196.5,
+    -14.45,
+    341,
+    20
+   ],
+   "pos": [
+    -196.5,
+    2.6160000000000005,
+    -14.45
+   ],
+   "yaw": 340.99999999999994,
+   "pitch": 20,
+   "fov": 62,
+   "seen": 0,
+   "walk": false,
+   "light": "midday",
+   "tier": "performance"
+  },
+  {
+   "file": "off-reverse-midday.jpg",
+   "pose": [
+    "reverse",
+    -202,
+    -12.62,
+    68,
+    6
+   ],
+   "pos": [
+    -202,
+    3.0762,
+    -12.62
+   ],
+   "yaw": 68,
+   "pitch": 6,
+   "fov": 62,
+   "seen": 0,
+   "walk": false,
+   "light": "midday",
+   "tier": "performance"
+  },
+  {
+   "file": "off-low-midday.jpg",
+   "pose": [
+    "low",
+    -166.9,
+    -31.85,
+    50,
+    14,
+    0.78
+   ],
+   "pos": [
+    -166.9,
+    1.7440000000000002,
+    -31.85
+   ],
+   "yaw": 50,
+   "pitch": 14,
+   "fov": 62,
+   "seen": 0,
+   "walk": false,
+   "light": "midday",
+   "tier": "performance"
+  },
+  {
+   "file": "off-mouth-midday.jpg",
+   "pose": [
+    "mouth",
+    -115.75,
+    -62,
+    245.84,
+    3,
+    0
+   ],
+   "pos": [
+    -115.75,
+    2.4537500000000003,
+    -62
+   ],
+   "yaw": 245.84,
+   "pitch": 3,
+   "fov": 62,
+   "seen": 0,
+   "walk": true,
+   "light": "midday",
+   "tier": "performance"
+  },
+  {
+   "file": "off-X3A-midday.jpg",
+   "pose": {
+    "id": "X3A",
+    "label": "Cervantes → Car Park",
+    "photo": "IMG_2444",
+    "x": -88.5,
+    "z": 19,
+    "yaw": 59,
+    "pitch": -8,
+    "fov": 62,
+    "time": "midday",
+    "note": "Approach from E1 s123 east along Cervantes across Calle de Picasso into the main car park"
+   },
+   "pos": [
+    -88.5,
+    1.3471170322340211,
+    19
+   ],
+   "yaw": 59,
+   "pitch": -8,
+   "fov": 62,
+   "seen": 0,
+   "walk": true,
+   "light": "midday",
+   "tier": "performance"
+  },
+  {
+   "file": "off-X3C-midday.jpg",
+   "pose": {
+    "id": "X3C",
+    "label": "Car park north entrance",
+    "photo": "IMG_3131",
+    "x": -107.8,
+    "z": -61.9,
+    "yaw": 258,
+    "pitch": -12,
+    "fov": 62,
+    "time": "midday",
+    "note": "North entry barrier, bollard, asphalt apron, brick path and white plinth"
+   },
+   "pos": [
+    -107.8,
+    2.3155,
+    -61.9
+   ],
+   "yaw": 258,
+   "pitch": -12,
+   "fov": 62,
+   "seen": 0,
+   "walk": true,
+   "light": "midday",
+   "tier": "performance"
+  }
+ ],
+ "probe": {
+  "result": [],
+  "meshIds": [],
+  "others": 59,
+  "walkable": 990,
+  "hash": "2125bd7f7ab820d6a26f769ff9d5aa290fa7f993d85485bda1c9d42c3f0b3740"
+ }
+}

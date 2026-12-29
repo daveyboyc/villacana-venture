@@ -47,6 +47,13 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 29 December 2026 · First full Base family (#731–733)
+
+- B preserved all 38 parts and eight post footprints in Layout and Details. C proved that pre-integration Afterlight omitted all 38. D passed the same check with 38 present and the explicit rollback with zero. See [comparisons and review](reviews/wave1-D/README.md).
+- Checked both directions at the existing barrier on keyboard and emulated touch. Walkability was identical at 35,532 samples. The exposed western end of a cap needed local bedding. Probe both ends of future supports on slopes.
+- After #713 the integrated local build passed 21 two-way Layout routes and eight Afterlight patrols including Middle Pool. The extra North comparison passed at 44360791 with higher draw counts than historical #593. Check physical phone performance separately.
+- Resolve generated conflicts by rebuilding from combined source. Check #549 and the individual PRs for deployment. Keep the other frontages, route permissions, estimates and finish separate from component presence.
+
 ### 29 December 2026 · Picasso west tread support (#662)
 
 - **Scope** · Match support to the three existing slabs. Preserve the smooth side, patio boundary and flush crossing.
@@ -59,8 +66,8 @@ From run 1 (25 December 2026):
 
 - **TLDR** · [#728](https://github.com/daveyboyc/villacana-venture/pull/728) surveyed two flights up to the raised patio and the separate iron lane gate. No scene or access change. [#627](https://github.com/daveyboyc/villacana-venture/issues/627) remains open for the production record and field evidence.
 - **Evidence** · [Photos and plan](reviews/np1-627/photos/README.md) · [Base](reviews/np1-627/README.md#base-views) · [Probe](reviews/np1-627/probe/README.md) · [Independent review](reviews/np1-627/independent/README.md). Both full approaches and returns passed on keyboard and emulated touch. All 18 stair samples matched. An oblique aim stays at grade. No entry through either house door or into water. One short touch return was inconclusive due to repeated observer samples. No physical handset, height, placement or Elena finish approval.
-- **Checks** · Started from f9cb834, integrated 77d20fe, 8cb8a4d, c169cf4, defc6f9, 91099db, b514c16, bfd0642 and 00e5ff0. Independent review passed all 82 gates at 8/10 or higher and 38 extra views on 9be9f0b, c0a8844 and 3ab53ec before the NP2 integration. Stopped the obsolete visual run at 09ddad7 when #713 landed. Reviewer checked c7d6f5b. The first full probe exceeded 480 seconds at startup. The compact retry passed 20 round trips. Local layout passed 21 routes in both directions and 482 segments with more startup time. Build, typecheck, references, levels, placement and scene passed. Six known source failures remain. The first coverage export detected changing requests. [Isolated runs](reviews/np1-627/README.md#coverage-baseline) reproduced the stale global inputs on main with no new area findings. The PR checkpoint tracks exact checks and deployment.
-- **Next** · Obtain authorised reverse views, offset shots of the dark loop, a readable gate notice and confirmation of who may use each stair. Coordinate with #451 and #543 after #569. #729 documented Guillermo. Picasso #743 merged. Prioritise #733.
+- **Checks** · Started from f9cb834, integrated 77d20fe, 8cb8a4d, c169cf4, defc6f9, 91099db, b514c16, bfd0642, 00e5ff0 and 4709dfc. Independent review passed all 82 gates at 8/10 or higher and 38 extra views on 9be9f0b, c0a8844 and 3ab53ec before the NP2 integration. Stopped the obsolete visual run at 09ddad7 when #713 landed. Reviewer checked c7d6f5b. The first full probe exceeded 480 seconds at startup. The compact retry passed 20 round trips. Local layout passed 21 routes in both directions and 482 segments with more startup time. Build, typecheck, references, levels, placement and scene passed. Six known source failures remain. The first coverage export detected changing requests. [Isolated runs](reviews/np1-627/README.md#coverage-baseline) reproduced the stale global inputs on main with no new area findings. The PR checkpoint tracks exact checks and deployment.
+- **Next** · Obtain authorised reverse views, offset shots of the dark loop, a readable gate notice and confirmation of who may use each stair. Coordinate with #451 and #543 after #569. #729 documented Guillermo. Picasso #743 merged. Check the first-wave delivery in #549.
 - **Possible lesson** · Match originals by manifest ID before opening them. Pair a blocked point with an adjacent climb and a return. Capture coverage on a fixed revision while regenerating references elsewhere.
 
 ### 29 December 2026 · Full Base coverage and preservation (#730)
