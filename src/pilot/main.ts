@@ -21,7 +21,7 @@ import type { PlayNotesController } from "../play-notes";
 import { bootstrapRelayFromUrl } from "../play-notes-store";
 import { afterlightHref, baseHref, markPreview, readPose } from "../site-links";
 import { MAIN_PARKING_RING, NORTH_ENTRANCE_RING, X3_CARPARK_SHADOW, X3_SOUTH_SHADOW, serviceLocal } from "./areas/X3/plan";
-import { findX3View, x3Views } from "./areas/X3/views";
+import { findX3View, juanGrisReview, x3Views } from "./areas/X3/views";
 import { pointInPoly } from "./util/geom";
 import { crossing, onJoin, type RegionId } from "./joins";
 import { mountBoundary } from "../walkable-boundary";
@@ -133,7 +133,10 @@ async function boot(): Promise<void> {
   let x3ShadowZone: 0 | 1 | 2 = 0;
   pipeline.viewEV = start().ev ?? 0;
   let skyState: SkyState = applyLook(store.value.time);
-  const shadowBounds = () => REGIONS[region].bounds ?? (nearNorthPool ? poolBounds : [undefined, X3_CARPARK_SHADOW, X3_SOUTH_SHADOW][x3ShadowZone]);
+  const review = !params.hud ? juanGrisReview(wanted) : null;
+  // The off-route western row lies outside the ordinary visitor shadow boxes.
+  const reviewBounds = review ? { x0: -229, x1: -187, z0: -22, z1: 10 } : undefined;
+  const shadowBounds = () => REGIONS[region].bounds ?? reviewBounds ?? (nearNorthPool ? poolBounds : [undefined, X3_CARPARK_SHADOW, X3_SOUTH_SHADOW][x3ShadowZone]);
   const refitShadow = (): void => {
     fitSunShadow(sun, skyState.dir, PRESETS[store.value.quality].shadowSize, shadowBounds());
     renderer.shadowMap.needsUpdate = true;
@@ -192,10 +195,14 @@ async function boot(): Promise<void> {
   const builds: Partial<Record<RegionId, Build>> = {};
   const load = async (id: RegionId): Promise<Build> => {
     const known = builds[id];
-    if (known) return known;
+    if (known) {
+      await known.base?.mount();
+      return known;
+    }
     const built = await builders[id]();
     const own = built.walkable;
-    built.walkable = (x, z) => own(x, z) || onJoin(id, x, z);
+    await built.base?.mount();
+    built.walkable = (x, z) => (own(x, z) || onJoin(id, x, z)) && !built.base?.blocked(x, z);
     return (builds[id] = built);
   };
   let world = await load(region);
@@ -225,7 +232,7 @@ async function boot(): Promise<void> {
   }
   const sound = new Soundscape(world.emitters);
   sound.setEnabled(store.value.sound);
-  let hero: HeroCam | null = REGIONS[region].bounds ? REGIONS[region].views.find((h) => h.id === wanted)! : findHero(params.cam) ?? findX3View(params.cam) ?? null;
+  let hero: HeroCam | null = REGIONS[region].bounds ? REGIONS[region].views.find((h) => h.id === wanted)! : findHero(params.cam) ?? findX3View(params.cam) ?? review;
   const goHero = (h: HeroCam, light = true) => {
     player.teleport(h.x, h.z, h.yaw, h.pitch, h.y);
     updateSections(true);
@@ -641,6 +648,8 @@ async function boot(): Promise<void> {
         showToast("Could not open " + REGIONS[to].name + ". Check your connection");
         return;
       }
+      // Keep the current families alive if the destination failed to open.
+      if (next !== world) world.base?.leave();
       scene.remove(world.group);
       scene.add(next.group);
       world = next;

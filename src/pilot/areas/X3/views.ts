@@ -159,3 +159,22 @@ export function findX3View(id: string | null): HeroCam | null {
   if (u === "X3") return x3Views[0];
   return x3Views.find((v) => v.id === u) ?? null;
 }
+
+// Off-route inspection only. These never enter the visitor menu or establish
+// a new start, walking surface or surveyed camera.
+export function juanGrisReview(id?: string): HeroCam | null {
+  const poses: Record<string, [number, number, number, number, number]> = {
+    JG3153: [-193.3, -15.5, 236.1, -11, 0.27],
+    JG3155: [-193.75, -15.87, 243, -20, 0.27],
+    JGREVERSE: [-202.1, -12.45, 65, -8, 0.27],
+    JGPATIO: [-207.56, -3.51, 292, -23, 0.048],
+    JGOCTAGON: [-204.15, -5.55, 296, -27, 0.048],
+  };
+  if (!id || !Object.hasOwn(poses, id)) return null;
+  const [x, z, yaw, pitch, lift] = poses[id];
+  return {
+    id, x, z, yaw, pitch, y: x3Y(x, z) + lift + 1.62, fov: 62, time: "midday",
+    label: "Juan Gris west", photo: id === "JG3155" ? "IMG_3155" : "IMG_3153",
+    note: "Diagnostic eye height only. Photos show the lane, patios behind the wall are inferred.",
+  };
+}
