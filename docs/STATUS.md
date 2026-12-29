@@ -11,6 +11,10 @@ Updated 29 December 2026. The coordinator is not scheduled yet.
 
 **Evidence only.** Both NP1 stairs admit the player to the same raised patio and allow a return. The blocked aim beside the main stair misses the flight. Neither opening is confirmed for visitor access. Keep the house doors and pool protected. The two iron leaves and notice belong to the separate lane gate. Preserve the existing walk and coverage classifications pending #569, independent evidence and confirmation of use. Obtain the two new [field views](../data/photo_requests.json) and the existing west scale sequence.
 
+## Full Base coverage · #549
+
+[Wave 1](resort-coverage/INHERITANCE.md) owns #730–733. A registers complete replacements. B shares the Juan Gris builder. C checks the actual scene. D must prove the first inherited family and rollback before delivery. Keep the four PR checkpoints and all earlier claims. No area or access grade changes in A.
+
 ## Silvia across Patricia · #644
 
 [Approach diagnostics](reviews/silvia-644/README.md) · [Aerial and placement review](reviews/silvia-644/placement/README.md) · [#719](https://github.com/daveyboyc/villacana-venture/pull/719) · [Live follow-up](https://github.com/daveyboyc/villacana-venture/issues/644)
