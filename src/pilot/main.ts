@@ -24,6 +24,7 @@ import { MAIN_PARKING_RING, NORTH_ENTRANCE_RING, X3_CARPARK_SHADOW, X3_SOUTH_SHA
 import { findX3View, x3Views } from "./areas/X3/views";
 import { pointInPoly } from "./util/geom";
 import { crossing, onJoin, type RegionId } from "./joins";
+import { mountBoundary } from "../walkable-boundary";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
@@ -665,6 +666,7 @@ async function boot(): Promise<void> {
   };
 
   // ---------- loop ----------
+  const boundary = mountBoundary(scene, location.search, params.hud);
   let last = performance.now();
   let frames = 0;
   let fps = 0;
@@ -711,6 +713,7 @@ async function boot(): Promise<void> {
     inp.lookDX = 0;
     inp.lookDY = 0;
     player.apply(camera, frozen ? 0 : s.motion, t);
+    boundary?.hold(camera);
     updateSections();
     sky.follow(camera);
     sound.update(camera.position.x, camera.position.y, camera.position.z, player.yaw, world.coverAt(player.x, player.z), t);
