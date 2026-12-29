@@ -1,4 +1,4 @@
-import type { Skeleton } from "./types";
+import type { Skeleton, Vec2 } from "./types";
 import { referenceGroundHeight } from "./boundaries";
 import { coastalWallRings } from "./coastal-gate";
 import { Solids } from "./geom";
@@ -18,11 +18,12 @@ import { siteY } from "./terrain";
 export const MAX_GROUND_STEP = 0.45;
 
 /** Base's walk inputs, independent of cameras, renderers and the current gate animation. */
-export function baseWalk({ skeleton, buildings, mainPool, restaurants, seaside, silviaY, barrakaBarbecueBoat }: {
+export function baseWalk({ skeleton, buildings, mainPool, restaurants, restaurantRails, seaside, silviaY, barrakaBarbecueBoat }: {
   skeleton: Skeleton;
   buildings: Skeleton["buildings"];
   mainPool: boolean;
   restaurants: boolean;
+  restaurantRails?: Vec2[][];
   seaside?: Seaside;
   silviaY?: number;
   barrakaBarbecueBoat: [number, number][];
@@ -31,7 +32,7 @@ export function baseWalk({ skeleton, buildings, mainPool, restaurants, seaside, 
   const buildingParts = solidBuildings.flatMap((b) => restaurantGroundParts(b, southPoolGroundParts(b, silviaGroundParts(b))).map((p) => ({ ...p, id: b.id })));
   const rings = [
     ...buildingParts.map((b) => (b.id === POOL_TERRACE_ID ? poolTerraceRing : b.ring)),
-    ...(restaurants ? restaurantFixtureRings() : []),
+    ...(restaurants ? restaurantFixtureRings(restaurantRails) : []),
     ...silviaWallRings(),
     ...registeredAreaSolidRings(skeleton),
     ...coastalWallRings(),

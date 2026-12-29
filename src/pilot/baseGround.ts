@@ -1,13 +1,14 @@
+import { shop } from "../../data/main_pool_lawn.json";
 import boundary from "../../data/walkable_boundary.json";
 import map from "../../public/map/skeleton.json";
 import { baseWalk, MAX_GROUND_STEP } from "../base-walk";
 import { barrakaBarbecueBoat } from "../barraka-boardwalk";
 import { coastalClosedGateRings } from "../coastal-gate";
-import { centroid, pointInRing, Solids } from "../geom";
+import { centroid, closestOnSegment, pointInRing, Solids } from "../geom";
 import { laneDrop, loweredRoads } from "../lowered-lanes";
 import { WALK_RADIUS } from "../player";
-import { poolGroundY } from "../pool-levels";
-import { restaurantInView } from "../restaurant-interiors";
+import { accessSection, poolAccess, poolGroundY } from "../pool-levels";
+import { restaurantInView, restaurantLayout } from "../restaurant-interiors";
 import { makeSeaside } from "../seaside";
 import { shoreline } from "../shoreline";
 import { silviaFloor } from "../silvia-map";
@@ -21,6 +22,34 @@ import type { World } from "./scene/world";
 const line = boundary.ring as Vec2[];
 export const insideBoundary = (x: number, z: number) => pointInRing(x, z, line);
 
+// The restaurant proxy puts fall rails across both the stair head and
+// the adjoining street-side landing (IMG_2775–77). Cut only the span of
+// the existing flight at each approach. Keep the ends and both cheek walls.
+// The legacy Base render and movement continue to use the uncut proxy.
+function terraceRails() {
+  const flight = poolAccess.find(a => a.id === "main-pool-ramp")!;
+  const { c } = accessSection(flight, 0);
+  return restaurantLayout().rails.flatMap(ring => {
+    const [a, b, end, start] = ring;
+    const head = closestOnSegment(...c, ...a, ...b);
+    const landing = closestOnSegment(shop.at[0], shop.at[1], ...a, ...b);
+    const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    // The side rail runs along the lane and ends beside the upper tread.
+    // Ignore other edges even if a later shop fit moves towards them.
+    if (!length || head.d > flight.width || (head.d >= 0.001 && landing.d > flight.width)) return [ring];
+    const hit = head.d < 0.001 ? head : landing;
+    const centre = Math.hypot(hit.x - a[0], hit.z - a[1]);
+    const lo = Math.max(0, (centre - flight.width / 2) / length);
+    const hi = Math.min(1, (centre + flight.width / 2) / length);
+    const at = (p: Vec2, q: Vec2, t: number): Vec2 =>
+      [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
+    const pieces: Vec2[][] = [];
+    if (lo > 0) pieces.push([a, at(a, b, lo), at(start, end, lo), start]);
+    if (hi < 1) pieces.push([at(a, b, hi), b, end, at(start, end, hi)]);
+    return pieces;
+  });
+}
+
 function resort() {
   // Base suppresses superseded skeleton features in place. Never modify
   // the imported copy used to build Eva and Jorge.
@@ -32,7 +61,7 @@ function resort() {
   const { x, z } = centroid(silviaFloor);
   const { solids, groundHeight } = baseWalk({
     skeleton, buildings: skeleton.buildings, mainPool: true, seaside, barrakaBarbecueBoat,
-    restaurants: restaurantInView(skeleton.buildings),
+    restaurants: restaurantInView(skeleton.buildings), restaurantRails: terraceRails(),
     silviaY: siteY(x, z) + poolGroundY(x, z) + laneDrop(roads, x, z),
   });
   const sea: Vec2[] = [...shoreline(sf), [1500, 1500], [-1500, 1500]];
@@ -77,6 +106,9 @@ export function extendGround(id: RegionId, world: Build) {
       for (const [dx, dz] of [[r, 0], [-r, 0], [0, r], [0, -r]]) {
         if (!authored(x + dx, z + dz)) continue;
         const edge = originalY(x + dx, z + dz);
+        // The Guillermo planter separates the high lane from the lower
+        // flight. A sample across that drop must never lift a stair tread.
+        if (id === "jorge" && Math.abs(edge - y) > MAX_GROUND_STEP) continue;
         return edge + (y - edge) * (r - 0.1) / 1.3;
       }
     }

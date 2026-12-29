@@ -19,13 +19,15 @@ import type { World } from "../../scene/world";
 
 const g = data.guillermoPaving;
 const join = g.along - g.half;
+const laneClearance = 0.31;
+const onGuillermo = (s: number) => Math.abs(s - g.along) < g.half - laneClearance;
 const branches = [50.94, 93.415];
 const local = (x: number, z: number) => toLocal(axis, x, z);
 
 function walkable(x: number, z: number) {
   const [s, d] = local(x, z);
   if (
-    Math.abs(s - g.along) < g.half - 0.31 &&
+    onGuillermo(s) &&
     d > -g.to + 0.25 &&
     d < -g.from - 0.25
   )
@@ -391,7 +393,12 @@ export async function buildJorge(
     reserved: (x, z) => {
       const [s, d] = local(x, z);
       return (s >= 0 && s < g.along + 1.6 && Math.abs(d) < 1.5) ||
-        (Math.abs(s - g.along) < g.half + 0.3 && d >= -g.to && d <= -g.from) ||
+        // The 25 cm inset at each end belongs to the isolated paving mesh.
+        // IMG_2822/2488 and 2776 show the lane continuing across both drains.
+        // Allow Base to test the centre only. Protect both sides and the
+        // full planter return, including its deck side beside Enrique's steps.
+        (d >= -g.to && d <= -g.from && !onGuillermo(s) &&
+          s > join - laneClearance && s < wall.along + wall.thickness / 2 + laneClearance) ||
         (d > -5 && d < 0 && branches.some(p => Math.abs(s - p) < 0.75));
     },
     surfaceAt: () => "tile",
