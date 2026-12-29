@@ -1,0 +1,18 @@
+line distance x z station offset eastWalk/hasEastHeight
+north-turn 0 -112.5865 33.3246 95.5 -0 true/true
+north-turn 1.765 -113.4902 31.8085 95.5 -1.765 false/true
+north-turn 2.005 -113.6131 31.6023 95.5 -2.005 false/false
+south-control 0 -112.5865 33.3246 95.5 -0 true/true
+south-control 0.615 -112.2716 33.8529 95.5 0.615 false/true
+south-control 0.955 -112.0976 34.1449 95.5 0.955 false/false
+SW 0 -112.8015 33.4637 95.2442 0.0094 true/true
+SW 1.775 -113.7295 31.9507 95.2216 -1.7654 false/true
+SW 2.015 -113.855 31.7461 95.2186 -2.0054 false/false
+centre 0 -112.29 33.15 95.8441 0.0018 true/true
+centre 1.765 -113.2128 31.6455 95.8217 -1.763 false/true
+centre 2.005 -113.3383 31.4409 95.8187 -2.003 false/false
+NE 0 -111.7785 32.8363 96.4441 -0.0058 true/true
+NE 0.605 -112.0949 32.3206 96.4364 -0.6107 false/true
+NE 1.995 -112.8216 31.1357 96.4187 -2.0006 false/false
+Cervantes offset -0.32 max rise per cm 0.135
+Cervantes offset 0.32 max rise per cm 0.0011

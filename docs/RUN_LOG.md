@@ -47,6 +47,33 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 28 December 2026 · Alberto turn at Cervantes (#652)
+
+- **Asked for** · Connect station 95.5 to the next supported public node.
+- **Evidence** · [Trace and paired views](reviews/alberto-652/README.md). IMG_2448–49 look west and IMG_3143–44 show the far junction. Neither pair locates both margins between them. The independent placement reviewer withheld clearance.
+- **Built** · #720 documents the missing connection and requests the reverse and continuous margins. No route or geometry edits.
+- **Verifier** · Scoped pass after correcting the sign name to CALLE DE ALBERTO. Both north lines stop. The steps and ramp passed both ways, with 375 ground checks across keyboard and emulated touch.
+- **Checks** · Typecheck, build, placement, source with six known exceptions, scene, layout and seven walking patrols passed. See the PR for the integrated revision, CI and public replay.
+- **Time and failures** · Started 23:10 UTC. The first keyboard run lost its GPU process under concurrent load. The repeated renderer used 336 × 189. The reviewer rechecked all ten Afterlight views after #724.
+- **Left open** · #652, #133 and #156. Keep the failed reverse and avoid treating the 24 cm between the limit and the last paving as a connection.
+
+### 28 December 2026 · Calle Elena 25, saved camera j5q0 (#722)
+
+- **TLDR** · [PR #726](https://github.com/daveyboyc/villacana-venture/pull/726) locates the likely entrance bay. The arch is still missing in Afterlight. The lane works past the planted wall. [Delivery and live replay](https://github.com/daveyboyc/villacana-venture/issues/722) belong on the open issue.
+- **Evidence** · [Photos, diagram and browser results](reviews/elena-722/README.md) · [Independent review](reviews/elena-722/independent/README.md). IMG_2507 and 2508 identify a second passage. The reviewer checked 45 keyboard and 47 touch samples on the 523ffb5 runtime. The saved ray hits generated stucco at station 16.65 m. The aligned courtyard edge is a survey lead. No measured opening, change to Base, access decision or finish upgrade.
+- **Review** · Keyboard and emulated touch at 521f8df. Independent photo and technical pass through d5ce3df, including the corrected station label and longer diagnostic startup wait. The north planter in cc02023 is outside this bay. Typecheck, build, reference, placement and geometry gates passed on the original runtime with six known source failures. Concurrent browser runs timed out at the first scene and a layout pin. Layout passed with a longer wait, 21 routes and 482 segments. The first local joins retry reached crossing 7 before the runner limit. All GitHub walks passed at b06054d. See the PR for final retries and CI. No physical handset test.
+- **Next** · #147 needs the two existing Elena 25 requests. Include a shifted street view, both arch feet, scale and the reverse. Preserve the gate until access is established. Coordinate #723 with #615.
+- **Possible lesson** · The replay viewport in j5q0 would select a 62° lens while the saved portrait used 78°. Trial recording the exported image dimensions alongside the viewport and checking the actual lens and centre ray against the next portrait and landscape uploads.
+
+### 28 December 2026 · Silvia across Patricia · #644
+
+- **TLDR** · [#719](https://github.com/daveyboyc/villacana-venture/pull/719) records two disconnected approaches and two photo requests. No change to access or geometry. [#644](https://github.com/daveyboyc/villacana-venture/issues/644) remains open for construction and the delivery record.
+- **Evidence** · [Diagnostic, captures and placement review](reviews/silvia-644/README.md). On 523ffb5, MP2 ends 0.898 m before the first mapped turn. The two turns are 5.032 m apart. The Jorge branch allows 4.75 m. The aerial and available photos cannot establish both edges or uninterrupted visitor access. The main patrol timed out in checkout and passed on retry.
+- **Verification** · [Independent replay](reviews/silvia-644/independent/README.md) on 9346658, request review through 761ebbb. Keyboard and touch returned from both stops and the restricted step with support at all 456 samples. Typecheck, build, layout (21 routes and 482 segments), placement, source and scene checks passed on the unchanged runtime. Evidence CI caught missing generated files. Rebuilding both indexes and scorecards gave 687 references with zero problems. Corrected the gate description after review of IMG_2669.
+- **Intake** · Verified twelve complete uploads through 2a6394db. Added #721–723 to the ledger. No additional reports in the dry run.
+- **Next** · Obtain overlapping corner and fork views, confirm access and measure the paving with held-out checks. Keep the private step and unresolved routes closed.
+- **Possible lesson** · Record rendered paving, standing permission and reachable distance separately for each region. A visible strip can exist in another region without supporting travel.
+
 ### 28 December 2026 · West door and white specks on the walls (middle pool, all areas)
 - **Asked for:** clean white walls (Dave), and the west door follow-up in STATUS.
 - **Evidence:** IMG_2245 and IMG_2678 show solid brown shutters and a plain corner. IMG_3165 shows even white render by the garden gate.
@@ -463,6 +490,10 @@ Dave adopted the three-step process for all future improvements after the [trial
 ## North Pool and Calle Elena · 28 December 2026
 
 Integrated the visitor-facing changes from #545, #546, #550, #578, #579, #581, #585 and #589 into Afterlight for #451. Used the production scene as the base to retain the resort joins, shower fittings, ring clearances and existing patios. See [the comparison protocol and estimates](PILOT.md#north-pool-integration-on-afterlight).
+
+## Calle Elena north · #721 · planter end
+
+[PR #724](https://github.com/daveyboyc/villacana-venture/pull/724) records the exact build, verification and public links. [Matched cameras](reviews/elena-721/README.md) cover the marked station, low angle and reverse. The generated kerb stopped short of the pier. A provisional white return closes the exposed end within the existing painted batch. Use the uploaded image aspect ratio when it differs from the recorded viewport. The projecting trim is wider than the pier foot, so verify both heights before inferring contact. Leave #722 and #723 to their own area reviews.
 
 ## North Pool · #706 · ladder bends
 
