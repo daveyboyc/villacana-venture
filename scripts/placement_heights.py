@@ -58,9 +58,9 @@ def off_feature(at, state):
     return best
 
 
-def cover(part, own=None):
-    """What the evidence shows drawn over a spot closely enough to hide it, or None. `own` is the thing being measured there."""
-    return next((mesh for mesh, low, high in part['above'] if mesh != own and low < COVER_M[1] and high > COVER_M[0]), None)
+def cover(part):
+    """What the evidence shows drawn over a spot closely enough to hide it, or None."""
+    return next((mesh for mesh, low, high in part['above'] if low < COVER_M[1] and high > COVER_M[0]), None)
 
 
 def shared_spots(first, second, root):
@@ -165,8 +165,9 @@ def height_review_errors(review, feature, inventory, catalog, tasks, root, all_m
             foot, size = sample.get('foot') or {}, poses[source]['image']
             if not require(point(foot.get('at')) and finite(foot.get('now')) and finite(foot.get('before')) and math.dist(foot['at'], at) <= MAX_OFF_FEATURE_M, label+': a camera height needs a foot beside it in the evidence'): continue
             if not require(isinstance(foot.get('mesh'), str) and isinstance(foot.get('above'), list) and foot['mesh'] == foot.get('meshBefore'), label+': the foot must stand on one surface, with what is drawn above it recorded'): continue
-            hidden = cover(foot, sample['mesh'])
-            require(hidden is None, f'{label}: {hidden} covers its foot; use a foot a visitor sees')
+            # Under the object itself only hidden ground is drawn, lower than the paving that stops at its face.
+            require(all(part[0] != sample['mesh'] for part in foot['above']), label+': the foot must stand beside the object, not under it')
+            require(cover(foot) is None, f'{label}: {cover(foot)} covers its foot; use a foot a visitor sees')
             require(abs(foot['now']-foot['before']) < .01, label+': the foot moved, so it cannot carry the measurement')
             require(sample['now']-foot['now'] >= MIN_UPRIGHT_M, f'{label}: a camera height must stand at least {MIN_UPRIGHT_M} m above its foot')
             pair = [p.get('topPixel'), p.get('footPixel')]

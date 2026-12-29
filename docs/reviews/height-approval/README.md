@@ -38,4 +38,8 @@ The third review refused that repair (`534adcaa`) too: putting a corrected heigh
 approval. An approval now covers only the pull request that brings it. A camera foot hidden by paving also passed when the measured
 object itself was listed first, and a thick slab was judged by its underside alone. Both are refused.
 
+The fourth review (`b7dff6e8`) found that a foot directly under a wall still passed, because the paving stops at the wall's face and
+only hidden ground is drawn beneath it; the foot must now stand beside the object. It also found that `placement_packet.py` gave a
+feature another fingerprint than the graph for most features, so a record made from its template never matched. It now agrees.
+
 Each has a test. `elena-path-trial.json` was written by the first version and lacks the new `above` list, so it would be refused.

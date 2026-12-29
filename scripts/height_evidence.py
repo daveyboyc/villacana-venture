@@ -121,6 +121,7 @@ def main():
         args.out.write_text(json.dumps(result, indent=1, ensure_ascii=False)+'\n')
         for s in result['samples']:
             print(s['id'], s['before'], '->', s['now'], 'survey', s.get('survey'), s['mesh'])
+            if 'foot' in s: print(f'  {s["id"]}/foot: {s["foot"]["before"]} -> {s["foot"]["now"]} {s["foot"]["mesh"]}')
             for part, at in ((s['id'], s), (s['id']+'/foot', s.get('foot') or {})):
                 for mesh, low, high in at.get('above') or (): print(f'  {part}: {mesh} is drawn {low} to {high} m above it')
         return

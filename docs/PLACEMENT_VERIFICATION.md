@@ -98,7 +98,8 @@ placement stays `unreviewed`, and an outline, shared value or nested height chan
      `raise` and `raiseStart` at their own ends. A spot serves one field. If two fields move the same surface, this approval
      cannot separate them.
    - `held-out` spots (at least two) lie on another feature that did not move. Every source behind the change needs one.
-   - A camera point gives the pixel of the top and of a foot beside it (within 1 m) that did not move, so an error in the
+   - A camera point gives the pixel of the top and of a foot beside it (within 1 m, on the visible
+     surface next to the object and never under it) that did not move, so an error in the
      camera's own height cancels. The top stands at least 0.1 m above the foot, the two pixels are 5 px or more apart, and
      each ray passes within 0.3 m of its spot. The camera's own held-out check must be within 1.5 m.
    - Give a field that was not there before `was: null`, the `default` height the model drew without it, and `defaultBasis`,
@@ -118,7 +119,7 @@ agree within 0.15 m rms, and the new
 height fits at least 0.05 m better than the old. The validator recomputes all of this; stated `residuals` must agree to 5 mm.
 The approval lapses when the feature, a source or a camera changes. A lapsed record stays in the file, approves nothing and holds
 nothing up: later work on the feature needs only its own approval. Each approval covers one pull request's change, so a height that
-changes again, even back to an approved value, needs a new one. A new record that has already lapsed fails the check. A height
+changes again, even back to an approved value, needs a new one, added after the older ones. A new record that has already lapsed fails the check. A height
 approval cannot resolve a placement report. An open report or stale placement approval on the feature blocks it, it can supersede
 only another height approval, and two of them cannot use the same spots for different heights. Changing a height also
 makes an existing measured approval of that feature stale, so its outline must be measured again.

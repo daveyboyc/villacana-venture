@@ -620,7 +620,8 @@ class PlacementPolicy(unittest.TestCase):
         case('repeats or under',again('h0',8),**both)
         case('repeats or under',edit_samples=lambda s:next(p for p in s if p['id']=='h1').update(at=[9.5,9.001]),**both)
         case('different objects',edit_samples=shift('c',mesh='some-wall'),**both)
-        case('tiles covers its foot',edit_samples=foot(mesh='ground sheet',meshBefore='ground sheet',above=[['paving',.5,.5],['tiles',.27,.27]]))
+        case('tiles covers its foot',edit_samples=foot(mesh='ground sheet',meshBefore='ground sheet',above=[['tree',3,5],['tiles',.27,.27]]))
+        for wall in ([['paving',1.85,1.9]],[['paving',.3,.3]]):case('not under it',edit_samples=foot(mesh='ground sheet',meshBefore='ground sheet',above=wall))
         case('slab covers it',edit_samples=shift('r',above=[['slab',.02,.28]]),**both)
         case('does not say what is drawn above',edit_samples=lambda s:s[0].pop('above'),**both)
         case('the foot moved',edit_samples=foot(before=.5))
@@ -699,6 +700,14 @@ class PlacementPolicy(unittest.TestCase):
             return self.run_policy(made)
         state,errors=two(0);self.assertEqual(sorted(state.get('heights',{})),['lift']);self.assertTrue(any('same spots as lift' in e for e in errors),errors)
         state,errors=two(.8);self.assertEqual((sorted(state['heights']),errors),(['ground','lift'],[]))
+
+    def test_packet_template_fingerprints_features_as_the_graph_does(self):
+        from placement_packet import feature_state
+        from build_references import ROOT,build,model_features
+        graph=json.loads((ROOT/'refs/graph.json').read_text())
+        _,catalog,problems=build(ROOT/'reference');self.assertEqual(problems,[]);features=model_features(catalog)
+        for id in ('frontage_divisions.json:cervantes-lawn-door-path','lane_walls.json:elena-south-lawn-west-wall'):
+            self.assertEqual(feature_state(features,id)['featureDigest'],graph['modelState'][id]['featureDigest'])
 
     def test_a_review_id_that_is_not_text_is_reported(self):
         for id in ([],{}):
