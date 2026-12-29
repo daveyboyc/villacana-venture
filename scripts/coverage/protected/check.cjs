@@ -61,6 +61,8 @@ function frameStatus(row,[size,contrast],blocked) {
   }
   // The same wall acquires a gradient under Inspect's golden finish.
   if (row.id==='H9' && row.mode!=='afterlight') return 'blocked'
+  // The north-lanes audit's Bolivia frontage still faces a close wall in the walkthrough.
+  if (row.id==='Bolivia' && row.mode==='afterlight') return 'blocked'
   assert(contrast>=8,'low contrast, review obstruction '+name)
   return row.camera.walkable===false?'diagnostic':'captured'
 }
@@ -150,7 +152,7 @@ function verify(report,dir,reference,blocked={}) {
     assert.equal(row.inputHash,inputs,'stale capture '+row.id)
     assert(/^[a-f0-9]{40}$/.test(row.revision) && row.browser && row.recordedAt)
     checkCamera(v,row)
-    if (reference && !reference.partial) {
+    if (reference) {
       const old=reference.rows[i]
       assert(Math.abs(old.camera.position[1]-row.camera.position[1])<.02,'eye moved '+v.id)
       assert.equal(old.camera.walkable,row.camera.walkable,'walkability changed '+v.id)
