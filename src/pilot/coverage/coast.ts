@@ -1,11 +1,11 @@
-import { Box3, BoxGeometry, Group, Mesh, type Scene } from "three";
+import { Box3, BoxGeometry, Group, Mesh, Raycaster, Vector3, type Scene } from "three";
 import facade from "../../../data/barraka_facade.json";
 import { lounge } from "../../../data/barraka_frontage.json";
-import { barrakaAccess } from "../../barraka-boardwalk";
+import { barrakaAccess, barrakaSections } from "../../barraka-boardwalk";
 import { addBarrakaDining } from "../../barraka-facade";
 import { addBarrakaFrontage } from "../../barraka-frontage";
 import { vergeRing } from "../../beach-verge";
-import { pointInRing } from "../../geom";
+import { centroid, pointInRing } from "../../geom";
 import { addBarrakaDeck } from "../../seafront";
 import { outlineRing, surfaceGeometry } from "../../smooth-path";
 import { batchStatic } from "../../static-batch";
@@ -22,18 +22,44 @@ function floor(y: Level, x: number, z: number) {
   return y(x, z) + (pointInRing(x, z, vergeRing) ? 0.05 : -0.03);
 }
 
+// The estimated terrace crosses the final boardwalk by up to 10 cm.
+// Clip its aisle-facing edge to the protected side of the boards, including
+// the route guard's 15 cm margin and half the width of the top rail.
+function clearAisle(terrace: Vec2[]): Vec2[] {
+  const { a, left } = barrakaSections().at(-1)!;
+  const half = barrakaAccess.width / 2;
+  const nx = (left[0] - a[0]) / half, nz = (left[1] - a[1]) / half;
+  return terrace.map(([x, z]) => {
+    const inset = Math.max(0, half + 0.15 + 0.04 - ((x - a[0]) * nx + (z - a[1]) * nz));
+    return [x + nx * inset, z + nz * inset];
+  });
+}
+
 export function buildTerrace(stage: Scene, solids: Vec2[][], sf: Seafront, y: Level) {
   protect(stage, sf);
-  const { ring, terrace } = sf.restaurant;
+  const { ring } = sf.restaurant;
+  const terrace = clearAisle(sf.restaurant.terrace);
+  // Sand beside the last plank has a wider walking envelope. Keep it
+  // outside the dining floor even when coming back from the far side.
+  solids.push(terrace);
   // Base's quad misses the fifth corner of its own fascia. Use the entire
-  // mapped perimeter, retaining the estimated outline and 16 cm deck lift.
+  // perimeter with the same 16 cm deck lift.
   const top = surfaceGeometry([[terrace]], y, 0.16, 4);
   addBarrakaDeck(stage, terrace, ring, y, true, top);
   const dining = new Group();
   dining.name = "barraka-dining";
   dining.userData = { sourceId: facade.facade.id, confidence: "estimated", evidence: facade.facade.evidence };
   stage.add(dining);
-  const deckY = (x: number, z: number) => y(x, z) + 0.16;
+  // The analytic beach profile changes steeply at the landward corner.
+  // Seat the fittings on the actual triangulated surface, just inside
+  // the boundary so floating-point rounding cannot miss an edge.
+  const deck = stage.getObjectsByProperty("name", "barraka-deck").find(o => o instanceof Mesh)!;
+  const centre = centroid(terrace);
+  const down = new Raycaster(new Vector3(), new Vector3(0, -1, 0));
+  const deckY = (x: number, z: number) => {
+    down.ray.origin.set(x + (centre.x - x) * 0.0001, 20, z + (centre.z - z) * 0.0001);
+    return down.intersectObject(deck, false)[0]?.point.y ?? y(x, z) + 0.16;
+  };
   addBarrakaDining(stage, dining, ring, 0, terrace, deckY);
 
   for (const piece of dining.children) {
