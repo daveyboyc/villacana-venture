@@ -11,6 +11,7 @@ import {
 import {
   bootstrapRelayFromUrl,
   CONFIG_STORAGE_KEY,
+  NOTE_CATEGORIES,
   loadGitHubConfig,
   buildAgentPrompt,
   deleteNoteLocal,
@@ -304,12 +305,15 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
       <button id="pn-skip-highlight" type="button" class="pn-skip-highlight">Add note without highlight</button>
     </div>
     <footer id="pn-composer" class="pn-composer" hidden>
+      <div class="pn-categories" role="group" aria-label="Categories (optional, select any)">
+        ${NOTE_CATEGORIES.map(label => `<button type="button" aria-pressed="false">${label}</button>`).join("")}
+      </div>
       <div class="pn-composer-inner">
         <label class="pn-sr-only" for="pn-comment">Describe what needs fixing</label>
         <textarea
           id="pn-comment"
           rows="2"
-          placeholder="What's wrong here? Press Enter to autosave…"
+          placeholder="Choose categories or add a note…"
           enterkeyhint="send"
           autocomplete="off"
         ></textarea>
@@ -439,6 +443,12 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
   const hintEl = q(overlay, "#pn-hint");
   const skipHighlightBtn = q<HTMLButtonElement>(overlay, "#pn-skip-highlight");
   const composerEl = q(overlay, "#pn-composer");
+  const categoryButtons = [...composerEl.querySelectorAll<HTMLButtonElement>(".pn-categories button")];
+  for (const button of categoryButtons) {
+    button.addEventListener("click", () => {
+      button.ariaPressed = String(button.ariaPressed !== "true");
+    }, { signal });
+  }
   const commentInput = q<HTMLTextAreaElement>(overlay, "#pn-comment");
   const composerMetaEl = q(overlay, "#pn-composer-meta");
   const saveBtn = q<HTMLButtonElement>(overlay, "#pn-save");
@@ -704,9 +714,7 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
 
   function updateTouchCopy(): void {
     const touch = isTouchInput();
-    commentInput.placeholder = touch
-      ? "What's wrong here? Tap Save or press Enter…"
-      : "What's wrong here? Press Enter to autosave…";
+    commentInput.placeholder = "Choose categories or add a note…";
     saveBtn.textContent = publicInbox() ? "Save publicly" : "Save";
     if (publicInbox()) {
       composerMetaEl.textContent = "Save or Enter publishes both pictures, location and comment to public GitHub.";
@@ -749,7 +757,7 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
     },
     onStrokeComplete(_shape, shapes) {
       updateOverlayButtons(shapes);
-      openComposer(true);
+      openComposer(!isTouchInput());
     },
   });
 
@@ -789,6 +797,7 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
 
   function finishCapture(): void {
     const snap = captureSnapshot();
+    for (const button of categoryButtons) button.ariaPressed = "false";
     currentSnapshot = snap;
     overlayOpen = true;
     overlay.hidden = false;
@@ -905,12 +914,14 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
   let savingCapture = false;
   async function commitCurrentCapture(): Promise<void> {
     if (!overlayOpen || !currentSnapshot || savingCapture) return;
-    const comment = commentInput.value.trim();
+    const categories = NOTE_CATEGORIES.filter((_, i) => categoryButtons[i].ariaPressed === "true");
+    // A quick tap can stand on its own. Older relays require a non-empty comment.
+    const comment = commentInput.value.trim() || categories.join(", ");
     if (!comment) {
       commentInput.focus({ preventScroll: true });
       composerMetaEl.textContent = isTouchInput()
-        ? "Type a short note first, then tap Save or press Enter"
-        : "Type a short note first, then press Enter";
+        ? "Choose a category or type a note, then tap Save"
+        : "Choose a category or type a note, then save";
       composerEl.classList.add("pn-shake");
       window.setTimeout(() => composerEl.classList.remove("pn-shake"), 320);
       return;
@@ -943,6 +954,7 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
         createdAt: now.toISOString(),
         status: "open",
         comment,
+        categories,
         area: snap.area,
         camera: {
           position: snap.cameraPosition,
@@ -1079,7 +1091,7 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
     if (!currentSnapshot) return;
     triggerDownload(`villacana-${makeNoteId(currentSnapshot.area.id)}.png`, currentSnapshot.cleanDataUrl);
   }, { signal });
-  skipHighlightBtn.addEventListener("click", () => openComposer(true), { signal });
+  skipHighlightBtn.addEventListener("click", () => openComposer(!isTouchInput()), { signal });
   saveBtn.addEventListener("click", () => void commitCurrentCapture(), { signal });
 
   commentInput.addEventListener(

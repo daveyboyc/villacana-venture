@@ -29,12 +29,18 @@ export type RaycastHitSummary = {
   sample?: [number, number];
 };
 
+export const NOTE_CATEGORIES = [
+  "Missing object", "Wrong shape/position", "Wrong level/height",
+  "Blocked route", "Material/texture", "Other",
+] as const;
+
 export type PlayNoteMetadata = {
   version: 1;
   id: string;
   createdAt: string;
   status: "open";
   comment: string;
+  categories?: (typeof NOTE_CATEGORIES)[number][];
   area: { id: string; name: string; distanceM: number };
   /** First successful probe, starting at the centre of the first mark (or frame). */
   target?: RaycastHitSummary | null;

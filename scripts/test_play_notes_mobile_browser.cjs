@@ -308,6 +308,15 @@ function assertNoOverlaps(entries) {
     await frame.locator("#pn-composer").waitFor({ state: "visible" });
     const composerBox = await frame.locator("#pn-composer").boundingBox();
     assertInsideFrame("portrait #pn-composer", composerBox, frameBox);
+    const categories = frame.locator(".pn-categories button");
+    assert.equal(await categories.count(), 6);
+    for (const button of await categories.all()) {
+      const box = await button.boundingBox();
+      assertInsideFrame("category", box, frameBox);
+      assert.ok(box.height >= 44);
+    }
+    for (const i of [0, 2, 4, 0]) await categories.nth(i).tap();
+    assert.equal(await categories.nth(0).getAttribute("aria-pressed"), "false");
     const commentFontPx = await frame.locator("#pn-comment").evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
     assert.ok(commentFontPx >= 16, `Expected #pn-comment font-size >= 16px on mobile, got ${commentFontPx}px`);
     const metaText = await frame.locator("#pn-composer-meta").textContent();
@@ -341,6 +350,7 @@ function assertNoOverlaps(entries) {
 
     assert.equal(commits.length, 1, "Expected 1 mocked GitHub commit after portrait save");
     const portraitMeta = assertValidCommit(commits[0], portraitComment);
+    assert.deepEqual(portraitMeta.categories, ["Wrong level/height", "Material/texture"]);
     console.log("Portrait 390x844 capture + box/draw + GitHub commit verified:", portraitMeta.id);
 
     // Open Saved Notes drawer on 390px portrait and verify zero horizontal overflow & card bounds.
@@ -410,6 +420,7 @@ function assertNoOverlaps(entries) {
 
     // Verify single-row horizontal composer (textarea + Save side-by-side) in landscape.
     const lsComposerBox = await frame.locator("#pn-composer").boundingBox();
+    assert.equal(await frame.locator('.pn-categories [aria-pressed="true"]').count(), 0);
     const lsTextareaBox = await frame.locator("#pn-comment").boundingBox();
     const lsSaveBox = await frame.locator("#pn-save").boundingBox();
     assertInsideFrame("landscape #pn-composer", lsComposerBox, frameBox);
