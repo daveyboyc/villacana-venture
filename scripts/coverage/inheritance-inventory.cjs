@@ -27,11 +27,11 @@ function sceneDigest() {
 // The four regional datums differ. Compare the available vertical span within
 // each world separately. Even a hidden object expands the envelope. An overlap
 // means "unknown", never "inherited". Use a margin for mm-rounded bounds.
-function envelope([x,y,z,u,v,w], regions) {
+function envelope([x,y,z,u,v,w], regions, evidence={}) {
   const l=Math.floor(x-grid.x-.002), r=Math.floor(u-grid.x+.002);
   const t=Math.floor(z-grid.z-.002), b=Math.floor(w-grid.z+.002);
   if (l<0 || t<0 || r>=grid.width || b>=grid.depth) return 'outside';
-  let any=false;
+  let any=false, span=0;
   for (const {cells} of regions) {
     let lo=Infinity, hi=-Infinity;
     for (let j=t; j<=b; j++) for (let i=l; i<=r; i++) {
@@ -40,9 +40,12 @@ function envelope([x,y,z,u,v,w], regions) {
       any=true;
       lo=Math.min(lo,pair[0]);
       hi=Math.max(hi,pair[1]);
+      span=Math.max(span,hi-lo);
       if (hi-lo+.005 >= v-y) return 'unknown';
     }
   }
+  evidence.base=+(v-y).toFixed(3);
+  evidence.available=+span.toFixed(3);
   return any ? 'short' : 'empty';
 }
 
@@ -77,7 +80,7 @@ async function compareInventory(streamFile, productionFile, out) {
   const tags=Map.groupBy(regions.flatMap(r=>r.tags),t=>t.id);
   const digest=fingerprint();
   assert.equal(production.inputDigest,digest,'Stale production inputs');
-  const parts=new Map(), observed={}, meta={}, explicit=new Map(), counts={};
+  const parts=new Map(), observed={}, meta={}, labels=new Map(), explicit=new Map(), counts={};
   const input=createGunzip();
   createReadStream(streamFile).on('error',e=>input.destroy(e)).pipe(input);
   for await (const line of createInterface({input})) {
@@ -97,7 +100,10 @@ async function compareInventory(streamFile, productionFile, out) {
       }
       let item=parts.get(part);
       if (!item) {
-        item={id,mask:0,state:envelope(box,regions)};
+        const evidence={};
+        item={id,mask:0,state:envelope(box,regions,evidence)};
+        if (isGap(item.state)) item.evidence=evidence;
+        if (!labels.has(id) || g.mode==='layout') labels.set(id,g.name);
         parts.set(part,item);
       }
       assert.equal(item.id,id,'Ambiguous Base part '+part);
@@ -126,6 +132,10 @@ async function compareInventory(streamFile, productionFile, out) {
     }
   }
   assert(summary.changes,'Supply --previous '+archive+' to #748');
+  for (const [key,delta] of Object.entries(summary.changes)) {
+    assert(!delta.added.length && !delta.removed.length,
+      'Reconcile #748 '+key+' changes before publishing sparse part results');
+  }
   const index=new Map(candidates.map(c=>[c.id,c]));
   const sources=new Map(features.map(f=>[f.id,f]));
   const rings=collisions.filter(c=>c.module==='juan-gris-pergolas');
@@ -165,12 +175,14 @@ async function compareInventory(streamFile, productionFile, out) {
   }
   for (const c of candidates) {
     const f=sources.get(c.sourceId);
+    c.label=labels.get(c.id);
     c.neighbours=c.areas;
     if (f && (f.areaBasis==='graph' || !f.areaBasis) && f.areas.length===1) c.area=f.areas[0];
     c.totals={};
     const entries=byId.get(c.id);
     for (const [,,state] of entries) c.totals[state]=(c.totals[state]||0)+1;
     c.firstGap=entries.find(([, ,s])=>isGap(s))?.[0];
+    if (c.firstGap) c.example=parts.get(c.firstGap).evidence;
     c.parts=entries.length;
   }
   const totals=Object.values(counts).reduce((a,b)=>a+b,0);
@@ -182,7 +194,11 @@ async function compareInventory(streamFile, productionFile, out) {
     production:Object.fromEntries(Object.entries(production.regions).map(([k,{counts,tags}])=>[k,{counts,tags}])),
     unresolved:meta.unresolved,candidates};
   writeFileSync(out+'/comparison.json.gz',gzipSync(JSON.stringify(report)));
-  writeFileSync(out+'/parts.json.gz',gzipSync(JSON.stringify(Object.fromEntries(byId))));
+  // The unchanged #748 part table holds every membership. Store only
+  // overrides to the unknown verdict so the map never loads a million IDs.
+  const overrides=[...byId].map(([id,rows])=>[id,rows.filter(([, ,s])=>s!=='unknown')])
+    .filter(([,rows])=>rows.length);
+  writeFileSync(out+'/parts.json.gz',gzipSync(JSON.stringify(Object.fromEntries(overrides))));
   console.log(counts,mutations,report.batchDifferences.length,'batch differences');
 }
 function isGap(s) { return ['empty','short','missing','hidden','bounds'].includes(s); }
