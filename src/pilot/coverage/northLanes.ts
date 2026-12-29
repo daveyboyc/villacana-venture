@@ -1,8 +1,13 @@
-import { BufferAttribute, type Material, type Scene } from "three";
+import backdrop from "../../../data/backdrop.json";
+import gregorio from "../../../data/gregorio_surroundings.json";
+import { addLisaOutdoorDetails, lisaShopDetailsData as lisa } from "../../lisa-shop-details";
+import { plantModel, plantYaw, type SpriteKind } from "../../sprites";
+import { batchStatic } from "../../static-batch";
+import { BufferAttribute, Group, InstancedMesh, Matrix4, Mesh, MeshStandardMaterial, Texture, Vector3, type Material, type Scene } from "three";
 import { drapedSurface } from "../../mesh-kit";
 import { siteY } from "../../terrain";
 import { B0_OFFSET } from "../areas/X3/plan";
-import type { P2 } from "../util/geom";
+import { distToPolyline, type P2 } from "../util/geom";
 import { buildHouses, pathFree } from "./houseBlock";
 
 // These single-storey houses carry the four generated openings. Neither is in
@@ -17,21 +22,96 @@ export function buildNorthHouses(stage: Scene, solids: P2[][], shared: Set<objec
 // Follow X3's notched north edge and meet the flat B0 horizon west of it.
 // Only the shoulder behind Juan Gris rises above the old plane. No new access.
 export function buildNorthGround(stage: Scene, terrain: Material) {
-  const ring: P2[] = [
-    [-250, -35], [-250, -76], [-156, -76], [-156, -155], [-49, -155],
-    [-49, -86], [-115, -86], [-115, -95], [-145, -95], [-145, -35],
-    [-185, -35], [-191, -16], [-201, -11.5], [-220, -22], [-245, -14],
-  ];
-  const surface = drapedSurface(ring, (x, z) => {
-    const y = siteY(x, z) - 0.1;
-    if (z <= -35) return y;
-    const edge = x < -220 ? -22 - (x + 220) * 8 / 25
-      : x < -201 ? -22 + (x + 220) * 10.5 / 19 : -11.5 - (x + 201) * 0.45;
-    const t = Math.min(1, Math.max(0, (edge - z) / 2));
-    return t * y - (1 - t) * B0_OFFSET;
-  }, pathFree(terrain), "north-lanes-ground");
+  const surface = drapedSurface(ring, northY, pathFree(terrain), "north-lanes-ground");
   const geo = surface.geometry;
   geo.computeVertexNormals();
   geo.setAttribute("aSeed", new BufferAttribute(new Float32Array(geo.getAttribute("position").count), 1));
   stage.add(surface);
+}
+
+const shoulder: P2[] = [[-185, -35], [-191, -16], [-201, -11.5], [-220, -17], [-245, -12], [-250, -35]];
+const ring: P2[] = [
+  [-250, -35], [-250, -76], [-156, -76], [-156, -165], [-49, -165],
+  [-49, -86], [-115, -86], [-115, -95], [-145, -95], ...shoulder.slice(0, -1),
+];
+
+function northY(x: number, z: number) {
+  // Blend into the raised Base court beyond the existing X3 terrain.
+  const lift = Math.min(1, Math.max(0, (-z - 95) / 2)) * 0.32;
+  const y = siteY(x, z) - 0.1 + lift;
+  if (z <= -35) return y;
+  const t = Math.min(1, distToPolyline(x, z, shoulder) / 2);
+  return t * y - (1 - t) * B0_OFFSET;
+}
+
+type Plant = { kind: SpriteKind; at: number[]; scale: number; source: string };
+
+// Frozen source rows, not the centres of the canopy boxes in gaps.csv.
+function northPlants(): Plant[] {
+  const plants: Plant[] = [];
+  for (const i of [42, 62, 74, 141, 249, 327, 365, 381, 426, 484, 527, 613, 670, 706, 756, 802]) {
+    const [kind, x, z, scale] = backdrop.trees[i] as [SpriteKind, number, number, number, string];
+    plants.push({ kind, at: [x, z], scale, source: "backdrop.json:trees/" + i });
+  }
+  for (const i of [0, 1, 9, 10, 11, 13, 14, 17, 18, 19, 20, 21, 22, 23, 24]) {
+    const { kind, at, scale } = lisa.planting[i];
+    plants.push({ kind: kind as SpriteKind, at, scale, source: "lisa_shop_details.json:planting/" + i });
+  }
+  const { trees, palms } = gregorio.planting;
+  for (const i of [0, 2]) plants.push({ ...trees[i], kind: "tree", source: "gregorio_surroundings.json:trees/" + i });
+  for (const i of [1, 2, 3]) plants.push({ ...palms[i], kind: "palm", source: "gregorio_surroundings.json:palms/" + i });
+  return plants;
+}
+
+export async function buildNorthOutdoors(stage: Scene, _solids: P2[][], shared: Set<object>) {
+  // X3 already has the photographed Bolivia villa (IMG_3125/3129). Its arch,
+  // balcony and wall overlap the Base storefront. Keep its frontage intact.
+  const garden = new Group();
+  garden.name = "north-lanes-outdoors";
+  garden.userData = { sourceId: lisa.id, confidence: lisa.trust, evidence: lisa.evidence };
+  stage.add(garden);
+  addLisaOutdoorDetails(garden);
+  batchStatic(garden);
+
+  // Resolve the actual Base models before binding the two-target shaders.
+  // An asynchronous sprite swap after mount would bypass the material binder.
+  const plants = northPlants();
+  const kinds = [...new Set(plants.map(p => p.kind))];
+  const models = await Promise.all(kinds.map(kind => plantModel(kind, true)));
+  for (const [i, kind] of kinds.entries()) {
+    const model = models[i];
+    if (!model) throw Error("Missing north-lanes model " + kind);
+    const rows = plants.filter(p => p.kind === kind);
+    model.traverse(o => {
+      if (!(o instanceof Mesh)) return;
+      shared.add(o.geometry);
+      const mesh = new InstancedMesh(o.geometry, o.material, rows.length);
+      mesh.name = "plant:" + kind;
+      mesh.userData = { sources: rows.map(p => p.source), confidence: "estimated" };
+      rows.forEach(({ at: [x, z], scale }, index) => {
+        const m = new Matrix4().makeRotationY(plantYaw(x, z)).scale(new Vector3(scale, scale, scale));
+        m.setPosition(x, northY(x, z), z);
+        mesh.setMatrixAt(index, m.multiply(o.matrixWorld));
+      });
+      stage.add(mesh);
+    });
+  }
+
+  // Both renderers cache their materials. Only bind and dispose local copies.
+  const copies = new Map<MeshStandardMaterial, MeshStandardMaterial>();
+  stage.traverse(o => {
+    if (!(o instanceof Mesh)) return;
+    const original = o.material;
+    if (!(original instanceof MeshStandardMaterial)) throw Error("Unexpected outdoor material");
+    if (!copies.has(original)) {
+      const local = original.clone();
+      for (const value of Object.values(local)) if (value instanceof Texture) shared.add(value);
+      local.onBeforeCompile = shader => {
+        shader.fragmentShader = shader.fragmentShader.replace("#include <lights_fragment_end>",
+          "#include <lights_fragment_end>\nreflectedLight.indirectDiffuse += diffuseColor.rgb * vec3(0.36,0.38,0.42);");
+      };
+      copies.set(original, local);
+    }
+    o.material = copies.get(original)!;
+  });
 }

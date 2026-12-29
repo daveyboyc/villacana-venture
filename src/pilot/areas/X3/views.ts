@@ -197,3 +197,19 @@ export function juanGrisReview(id?: string): HeroCam | null {
     note: "Diagnostic eye height only. Photos show the lane, patios behind the wall are inferred.",
   };
 }
+
+// Diagnostic starts only. The public route does not extend onto this ground.
+export function northLanesReview(id?: string): HeroCam | null {
+  const poses: Record<string, [number, number, number]> = {
+    NLWEST: [-204, -26, 142],
+    NLEAST: [-158, -33, 62],
+    NLLOIRA: [-169, -39, 292],
+    NLBOLIVIA: [-102, -76, 336],
+  };
+  if (!id || !Object.hasOwn(poses, id)) return null;
+  const [x, z, yaw] = poses[id];
+  return {
+    id, x, z, yaw, pitch: 0, y: x3Y(x, z) - 0.1 + 1.62, fov: 62, time: "midday",
+    label: "North lanes", photo: "", note: "Inspection only. Generated house openings and estimated planting.",
+  };
+}
