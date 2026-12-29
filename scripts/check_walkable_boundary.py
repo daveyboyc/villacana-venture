@@ -249,8 +249,9 @@ def selftest(b):
     # What David said in words, whatever the pen measures.
     ring = b["ring"]
     for name, at, want in [("Calle Elena", [-155, 39], True), ("Middle Pool", [-128.6, 92], True), ("Barraka", [30, 111], True),
-                           ("paseo by the hotel fence", [66, 63.6], True), ("beach", [-20, 230], True), ("dunes", [-200, 230], True),
-                           ("hotel bungalow", [55, 20], False), ("Gregorio", [-105, -95], False), ("sea", [0, 300], False),
+                           ("paseo by the hotel fence", [66, 63.6], True), ("beach", [-20, 230], True),
+                           ("Calle Loira", [-180, -32], True), ("bridge end", [147, -31], True), ("eastern beach", [100, 100], True), ("dunes", [-200, 230], True),
+                           ("hotel bungalow", [55, 20], False), ("Gregorio Restaurante", [-140, -93], False), ("tennis court", [-105, -121], False), ("sea", [0, 300], False),
                            ("villa west of Dalí", [-214, 103], False), ("tall block", [-35, -55], False)]:
         assert inside(at, ring) is want, f"{name} should be {'inside' if want else 'outside'}"
 

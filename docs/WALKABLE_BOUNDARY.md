@@ -28,6 +28,6 @@ Add `boundary=1` to an Afterlight link, or tick **Walkable boundary** on the cov
 
 ## Method and error
 
-Each screenshot is fitted to the map with one ground-plane homography, using buildings, courts and roads already in Base. Leaving each control point out in turn and predicting it gives a held-out error of 1.7 m rms for the first screenshot (worst 3.4 m) and 2.9 m rms for the second (worst 6.1 m, at the bridge). The pen line is several metres wide, so where it plainly follows a mapped road, fence or wall the outline uses that feature. Each segment records its own error. The waterline is good to about 12 m because the pictures were taken at different states of the beach.
+Each screenshot is fitted to the map with one ground-plane homography, using buildings, courts and roads already in Base. Leaving each control point out in turn and predicting it gives a held-out error of 1.7 m rms for the first screenshot (worst 3.4 m) and 2.9 m rms for the second (worst 6.1 m, at the bridge). The pen line is several metres wide, so where it plainly follows a mapped road, fence or wall the outline uses that feature. Each segment records its own error. The waterline is good to about 12 m in the west and 22 m in the east, because the pictures were taken at different states of the beach.
 
 A probe measures ground, not comfort. The keyboard route walker ([#749](https://github.com/daveyboyc/villacana-venture/issues/749)) decides whether a route can really be walked both ways.

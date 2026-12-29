@@ -88,7 +88,7 @@
    ],
    "errorMetres": 3,
    "status": "sure",
-   "note": "Mapped Loira centre line plus half its 6 m width and a verge. The pen runs along the same kerb.",
+   "note": "Mapped Loira centre line plus half its 6 m width and a verge. The pen runs 5 to 10 m north of the kerb for much of the way, so the outline follows the road.",
    "penOffsetMetres": {
     "median": 5.3,
     "worst": 9.4
@@ -134,7 +134,7 @@
    ],
    "errorMetres": 5,
    "status": "sure",
-   "note": "David's curve through the trees. It crosses the tall block on screen, where the block hides the ground behind it, so the ground position there is less certain."
+   "note": "David's curve through the trees. It crosses the tall block on screen, where the block hides the ground behind it, so the ground position there is less certain. The pen starts about 30 m further north, above the tick, and that part is left off."
   },
   {
    "id": "hotel-road",
@@ -185,16 +185,28 @@
    "note": "Not drawn. A straight close from the west end of the bridge, square to the shore."
   },
   {
-   "id": "sea",
-   "name": "Water's edge",
+   "id": "sea-east",
+   "name": "Water's edge, east",
    "side": "south",
    "from": 32,
+   "to": 38,
+   "method": "follows",
+   "strokes": [],
+   "errorMetres": 22,
+   "status": "confirm",
+   "note": "The wet-sand edge in David's second screenshot. The aerial shows up to 22 m more dry beach here, so treat the limit as wherever the water is."
+  },
+  {
+   "id": "sea-west",
+   "name": "Water's edge, west",
+   "side": "south",
+   "from": 38,
    "to": 47,
    "method": "follows",
    "strokes": [],
    "errorMetres": 12,
    "status": "sure",
-   "note": "Base's traced shoreline in the west, the wet-sand edge in David's second screenshot in the east. The two pictures differ by 10 to 20 m of beach, so treat it as wherever the water is."
+   "note": "Base's traced shoreline. Treat the limit as wherever the water is."
   },
   {
    "id": "dune-line",
@@ -261,7 +273,7 @@
     [-114.2, -71.66]
    ],
    "status": "outside until confirmed",
-   "text": "Should visitors be able to walk in the small box north-west of the tennis court? Base has Calle de la Luz there only as the barrier road beside Gregorio, and Afterlight does not have it, so it is left outside."
+   "text": "Should visitors be able to walk in the small box north-west of the tennis court? Base has Gregorio Restaurante, its driveway and forecourt, Calle de la Luz and part of the camper park track there, but does not mark any of it as a way into the resort. Afterlight has none of it, so it is left outside."
   },
   {
    "id": "gregorio-junction",

@@ -265,3 +265,5 @@ li { border-bottom: 1px solid var(--line); }
 #boundary-key { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; }
 #boundary-key b.dot { display: inline-block; width: 13px; height: 13px; border-radius: 50%; vertical-align: -1px; }
 #boundary-key [aria-live] { font-weight: 600; }
+#map.outlined a { opacity: 0.25; pointer-events: none; }
+#map.outlined .locator { display: none; }

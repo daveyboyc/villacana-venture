@@ -213,11 +213,12 @@ def build():
     # Follow the pink boardwalk between the two pen lines that cross it.
     dune_down = [top[-1], *dune[2:]]
     sea = cut(shore, shore[-1], dune[-1])
+    turn = next(i for i, p in enumerate(sea) if p[0] <= 28)  # where the seen waterline gives way to Base's
     west_join = cut(fence, top[0], corner)
 
     parts = [
         ("north-road", "Calle Loira, north kerb", "north", [corner, *kerb, gregorio], "follows", ["north road"], 3,
-         "sure", "Mapped Loira centre line plus half its 6 m width and a verge. The pen runs along the same kerb."),
+         "sure", "Mapped Loira centre line plus half its 6 m width and a verge. The pen runs 5 to 10 m north of the kerb for much of the way, so the outline follows the road."),
         ("gregorio-road", "Road past Gregorio and the tennis court", "north",
          [gregorio, *pen["road past Gregorio"]], "pen", ["road past Gregorio"], 5, "confirm",
          "The pen leaves the main road here and climbs the road east of the tennis court. It is drawn on the road, not at a kerb."),
@@ -226,7 +227,7 @@ def build():
          "A short tick crosses the road and stops about 10 m before the eastern line. The gap is closed straight."),
         ("eastern-barrier", "Natural barrier east of the car park", "east", [*barrier[2:9], kerb_east[0]], "pen",
          ["eastern barrier"], 5, "sure",
-         "David's curve through the trees. It crosses the tall block on screen, where the block hides the ground behind it, so the ground position there is less certain."),
+         "David's curve through the trees. It crosses the tall block on screen, where the block hides the ground behind it, so the ground position there is less certain. The pen starts about 30 m further north, above the tick, and that part is left off."),
         ("hotel-road", "Hotel road, east side to the paseo", "east", [*kerb_east, *yard],
          "follows", ["hotel yard corner"], 4, "confirm",
          "David's pen joins this road beside the red-roofed building and stops at its corner, so nothing is drawn from there to the hotel yard. The outline keeps the whole road, which visitors can already walk."),
@@ -235,8 +236,10 @@ def build():
          "Landward edge of the mapped paseo and boardwalk. The pen wavers across the paving, but David said the line is the fence."),
         ("bridge-to-sea", "Bridge to the water", "east", [fence_line[-1], sea[0]], "inferred", [], 10, "confirm",
          "Not drawn. A straight close from the west end of the bridge, square to the shore."),
-        ("sea", "Water's edge", "south", sea, "follows", [], 12, "sure",
-         "Base's traced shoreline in the west, the wet-sand edge in David's second screenshot in the east. The two pictures differ by 10 to 20 m of beach, so treat it as wherever the water is."),
+        ("sea-east", "Water's edge, east", "south", sea[:turn + 1], "follows", [], 22, "confirm",
+         "The wet-sand edge in David's second screenshot. The aerial shows up to 22 m more dry beach here, so treat the limit as wherever the water is."),
+        ("sea-west", "Water's edge, west", "south", sea[turn:], "follows", [], 12, "sure",
+         "Base's traced shoreline. Treat the limit as wherever the water is."),
         ("dune-line", "Line through the dunes", "west", [sea[-1], *dune_down[::-1]], "pen", ["dune line"], 5, "confirm",
          "Several strokes spread over about 10 m. North of the boardwalk the outer stroke is used, south of it the bundle to the sea."),
         ("dune-top", "Tree line above the dunes", "west", [*top[::-1], west_join[0]], "pen", ["dune top"], 5, "confirm",
@@ -269,8 +272,9 @@ def build():
             {"id": "entrance-box", "at": centre(pen["entrance box"]),
              "ring": [[round(v, 2) for v in p] for p in pen["entrance box"]],
              "status": "outside until confirmed",
-             "text": "Should visitors be able to walk in the small box north-west of the tennis court? Base has Calle de la Luz there only as "
-                     "the barrier road beside Gregorio, and Afterlight does not have it, so it is left outside."},
+             "text": "Should visitors be able to walk in the small box north-west of the tennis court? Base has "
+                     "Gregorio Restaurante, its driveway and forecourt, Calle de la Luz and part of the camper park track there, "
+                     "but does not mark any of it as a way into the resort. Afterlight has none of it, so it is left outside."},
             {"id": "gregorio-junction", "at": centre(pen["road past Gregorio"]), "status": "inside until confirmed",
              "text": "Is the road beside the tennis court walkable up to your short tick, or does the limit stay on the main road?"},
             {"id": "red-roof", "at": centre(pen["behind the red roof"]),

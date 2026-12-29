@@ -81,7 +81,7 @@ export function mountBoundary(scene: THREE.Scene, search: string, hud: boolean):
     const style = "flex:none;padding:9px 12px;border-radius:999px;color:#fff;text-decoration:none;border:0;font:inherit;";
     const walk = document.createElement("button");
     walk.textContent = "Walk";
-    const paint = () => { walk.style.cssText = style + "background:" + (current ? "#0a5c50" : "#123e39cc"); walk.hidden = !current; };
+    const paint = () => { walk.style.cssText = style + "background:#b8431a;position:sticky;left:0;z-index:1"; walk.hidden = !current; };
     walk.onclick = () => { current = undefined; paint(); };
     paint();
     bar.append(walk);

@@ -9,7 +9,7 @@ Updated 29 December 2026. The coordinator is not scheduled yet.
 
 [Guide and links](WALKABLE_BOUNDARY.md) · [What is inside and blocked](reviews/walkable-boundary/REPORT.md) · [#784](https://github.com/daveyboyc/villacana-venture/pull/784)
 
-David's two marked-up screenshots are now one outline in `data/walkable_boundary.json`. It shows in Afterlight with `?boundary=1` and on the coverage map. Six of its eleven segments need his confirmation. It changes no walking, collision, access or grade.
+David's two marked-up screenshots are now one outline in `data/walkable_boundary.json`. It shows in Afterlight with `?boundary=1` and on the coverage map. Seven of its twelve segments need his confirmation. It changes no walking, collision, access or grade.
 
 ## North Pool patio · #627
 
