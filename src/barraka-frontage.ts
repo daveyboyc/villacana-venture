@@ -20,7 +20,7 @@ function wickerMaterial(): THREE.MeshStandardMaterial {
   return new THREE.MeshStandardMaterial({ map: texture, roughness: 1, side: THREE.DoubleSide });
 }
 
-export function addBarrakaFrontage(scene: THREE.Scene, groundY: (x: number, z: number) => number): void {
+export function addBarrakaFrontage(scene: THREE.Scene, groundY: (x: number, z: number) => number, includeCrossing = true): void {
   if (scene.userData.layoutOnly) return;
   const routes = [...(scene.userData.protectedRoutes as ProtectedRoute[] ?? [])];
   const clear = (x: number, z: number, radius: number) => routeClearance(routes, x, z, radius);
@@ -98,6 +98,7 @@ export function addBarrakaFrontage(scene: THREE.Scene, groundY: (x: number, z: n
     plant.position.y = .48; g.add(plant);
   }));
 
+  if (!includeCrossing) return;
   // The red and white painted crossing right outside the beach gateway (IMG_2484, IMG_2766, IMG_2767): eight bars
   // side by side across the paving, each running along the walk; flush on the paving, so no obstruction.
   const c = data.crossing, [ax, az] = c.along, [px, pz] = c.at as Vec2;

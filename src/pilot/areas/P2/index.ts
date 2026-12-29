@@ -1,3 +1,4 @@
+import { baseLayer } from "../../coverage/baseLoader";
 import { southGarden } from "../L3";
 import { addBeach } from "../B3";
 import { addDetails } from "./details";
@@ -225,7 +226,24 @@ export async function buildCoast(
       (ring) => pointInRing(x, z, ring) || distance(ring, x, z) < 0.23,
     );
   };
+  const base = baseLayer(group, [
+    {
+      id: "barraka-terrace", standardMaterials: true,
+      async build(stage, solids) {
+        const { buildTerrace } = await import("../../coverage/coast");
+        buildTerrace(stage, solids, sf, sea.y);
+      },
+    },
+    {
+      id: "barraka-lounge", standardMaterials: true,
+      async build(stage, solids) {
+        const { buildLounge } = await import("../../coverage/coast");
+        buildLounge(stage, solids, sf, sea.y);
+      },
+    },
+  ]);
   return {
+    base,
     group,
     groundY,
     walkable,
