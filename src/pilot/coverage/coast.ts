@@ -62,7 +62,20 @@ export function buildTerrace(stage: Scene, solids: Vec2[][], sf: Seafront, y: Le
   };
   addBarrakaDining(stage, dining, ring, 0, terrace, deckY);
 
-  for (const piece of dining.children) {
+  // The end chair lands in the first terracotta pot. Keep that pot at
+  // its Base position and slide the table just clear of it and the menu.
+  const [potX, potZ, radius] = lounge.pots[0] as [number, number, number, string];
+  for (const piece of dining.children.slice()) {
+    const distance = Math.hypot(piece.position.x - potX, piece.position.z - potZ);
+    if (piece.name === "barraka-seat-chair" && distance < radius) {
+      piece.removeFromParent();
+      continue;
+    }
+    if (piece.name === "barraka-seat-table") {
+      const box = new Box3().setFromObject(piece, true);
+      if (box.distanceToPoint(new Vector3(potX, piece.position.y, potZ)) < radius)
+        piece.position.x += potX + radius + 0.06 - box.min.x;
+    }
     const { x, z } = piece.position;
     if (piece.name !== "barraka-terrace-rail") {
       piece.position.y = pointInRing(x, z, terrace) ? deckY(x, z) : floor(y, x, z);
@@ -91,7 +104,7 @@ export function buildTerrace(stage: Scene, solids: Vec2[][], sf: Seafront, y: Le
   batchStatic(dining);
 }
 
-export function buildLounge(stage: Scene, solids: Vec2[][], sf: Seafront, y: Level) {
+export function buildLounge(stage: Scene, solids: Vec2[][], sf: Seafront, y: Level, coast: Group) {
   protect(stage, sf);
   // P2 already draws the crossing. The old distance-to-paving estimate is
   // disputed, so retain the Base post positions and the complete route guard.
@@ -109,5 +122,18 @@ export function buildLounge(stage: Scene, solids: Vec2[][], sf: Seafront, y: Lev
     const { x, z } = piece.position;
     piece.position.y += floor(y, x, z) - bounds.setFromObject(piece, true).min.y;
   }
+  // Compare individual pieces before batching. Keep B3's verge intact
+  // on rollback, family failure and visits with the lounge disabled.
+  const seats = garden.children.filter(o => o !== fence).map(o => new Box3().setFromObject(o, true));
+  const covered = coast.getObjectByName("barraka-front-shrubs")!.children.filter(plant => {
+    if (!plant.visible || !["loose-shrub", "beach-agave"].includes(plant.name)) return false;
+    bounds.setFromObject(plant, true);
+    return seats.some(box => box.intersectsBox(bounds));
+  });
   batchStatic(garden);
+  // The loader reparents this direct stage child into the family root,
+  // then removes it again when it clears that root on leave.
+  const frontage = garden.parent!;
+  frontage.addEventListener("added", () => { for (const plant of covered) plant.visible = false; });
+  frontage.addEventListener("removed", () => { for (const plant of covered) plant.visible = true; });
 }

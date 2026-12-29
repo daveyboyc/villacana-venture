@@ -4,7 +4,7 @@ const assert = require("node:assert/strict");
 const url = process.env.PILOT_BASE || "http://127.0.0.1:4858";
 
 async function inspect(region) {
-  const { Scene, Vector3, Matrix4, Raycaster } = await import("/node_modules/.vite/deps/three.js");
+  const { Box3, Scene, Vector3, Matrix4, Raycaster } = await import("/node_modules/.vite/deps/three.js");
   const { default: map } = await import("/public/map/skeleton.json");
   const build = region === "coast" ? (await import("/src/pilot/areas/P2/index.ts")).buildCoast
     : region === "eva" ? (await import("/src/pilot/areas/E2/index.ts")).buildEva
@@ -14,6 +14,8 @@ async function inspect(region) {
   const named = name => group.getObjectsByProperty("name", name);
   const treeGroup = region === "coast" ? "coast-backdrop-trees" : "seaward-lane-trees";
   const seaY = (await import("/data/main_pool.json")).levels.seafront.sea;
+  const verge = named("barraka-front-shrubs")[0]?.children.filter(o =>
+    o.name === "beach-agave" || o.name === "loose-shrub") ?? [];
   const report = { region };
   for (let mount = 0; mount < 2; mount++) {
     check(!named(treeGroup).length && !named("barraka-dining").length, "rollback");
@@ -42,7 +44,22 @@ async function inspect(region) {
       check(named("barraka-ne-window").length === 9 && named("barraka-slot-vent").length === 2, "openings");
       check(!walkable(...beachGate.at) && !walkable(30, 109), "private gate or restaurant");
       for (const { id, x, z } of beachViews) check(walkable(x, z) && !base.blocked(x, z), id);
-      check(named("barraka-seat-table").length === 13 && named("barraka-seat-chair").length === 26, "dining");
+      // Static batching hides source meshes but keeps their transforms. Test
+      // the actual piece bounds, not the combined batch or just the centres.
+      const dining = named("barraka-dining")[0].children.filter(o => o.name.startsWith("barraka-seat-"));
+      const seating = named(lounge.id)[0].children.filter(o => o.name.startsWith(lounge.id + "-"));
+      const plants = verge.filter(o => o.visible);
+      check(plants.length > 0 && verge.length - plants.length === 4, "unexpected verge suppression");
+      const bounds = new Map([...dining, ...seating, ...plants].map(o => [o, new Box3().setFromObject(o, true)]));
+      const label = o => o.name + " at " + o.position.toArray().map(v => v.toFixed(2));
+      const overlaps = [];
+      for (const [left, right] of [[dining, seating], [[...dining, ...seating], plants]]) {
+        for (const a of left) for (const b of right) {
+          if (bounds.get(a).intersectsBox(bounds.get(b))) overlaps.push(label(a) + " meets " + label(b));
+        }
+      }
+      check(!overlaps.length, overlaps.join("\n"));
+      check(named("barraka-seat-table").length === 13 && named("barraka-seat-chair").length === 25, "dining");
       check(named(lounge.id + "-pot").length === 3 && named(lounge.id + "-sofa").length === 2, "lounge");
       check(named(lounge.rope.id)[0].children.length === 13, "rope posts and swags");
       const rails = named("barraka-terrace-rail");
@@ -88,6 +105,7 @@ async function inspect(region) {
       check(!base.blocked(...ring[1]), "unrelated collision");
     }
     base.leave();
+    check(verge.every(o => o.visible), "verge not restored after lounge removal");
     check(!base.blocked(...map.seafront.restaurant.terrace[2]), "stale collision");
   }
   return report;

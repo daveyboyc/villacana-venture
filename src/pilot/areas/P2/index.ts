@@ -260,7 +260,7 @@ export async function buildCoast(
         id: "barraka-lounge", standardMaterials: true,
         async build(stage, solids) {
           const { buildLounge } = await import("../../coverage/coast");
-          buildLounge(stage, solids, sf, sea.y);
+          buildLounge(stage, solids, sf, sea.y, group);
         },
       },
     ]),
