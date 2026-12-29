@@ -2,6 +2,21 @@
   "about": "Build tasks for agents. One task = one branch = one PR. Fields: area (data/areas.json id), priority 1 (first) to 3, kind, photos to build from (public/photos-ref), build (what to make), avoid (what not to do), accept (checks that must pass, beyond the standard set in docs/HANDOVER.md), dependsOn (task ids), status open | in-progress | done, owner (agent or person working on it), issue (GitHub issue number in daveyboyc/villacana-venture; close it from the task's PR). scripts/build_references.py turns this into refs/QUEUE.md, per-area task lists, graph nodes and issue bodies in refs/issues/.",
   "tasks": [
     {
+      "id": "afterlight-walkable-boundary",
+      "area": "whole-resort",
+      "priority": 1,
+      "kind": "geometry",
+      "title": "Limit Afterlight walking to David’s outline and inherit Base ground",
+      "photos": [],
+      "build": "Use the #783 outline and Base ground between authored floors. See docs/reviews/walkable-boundary for both marked maps and overlays.",
+      "avoid": "Do not move the trace or open private gates.",
+      "accept": ["Check all five joins and repeat the boundary flood", "Independent placement review of the visitor limit"],
+      "features": ["walkable_boundary.json:walkable-boundary"],
+      "status": "in-progress",
+      "owner": "Codex",
+      "issue": 783
+    },
+    {
       "id": "calle-loira",
       "area": "north-lanes",
       "priority": 2,

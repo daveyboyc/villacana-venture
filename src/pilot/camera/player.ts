@@ -7,6 +7,7 @@ const CROUCH_SPEED = 0.75;
 
 export interface PlayerEnv {
   walkable: (x: number, z: number) => boolean;
+  canStep?: (x: number, z: number, nx: number, nz: number) => boolean;
   slide?: (x: number, z: number) => [number, number] | undefined;
   groundY: (x: number, z: number) => number;
 }
@@ -73,6 +74,8 @@ export class Player {
     this.vx += (tvx - this.vx) * Math.min(1, dt * acc);
     this.vz += (tvz - this.vz) * Math.min(1, dt * acc);
     const startX = this.x, startZ = this.z;
+    const canMove = (x: number, z: number) =>
+      this.env.walkable(x, z) && (this.env.canStep?.(this.x, this.z, x, z) ?? true);
     // sub-stepped collision with wall sliding
     const steps = Math.max(1, Math.ceil((Math.hypot(this.vx, this.vz) * dt) / 0.08));
     for (let i = 0; i < steps; i++) {
@@ -80,7 +83,7 @@ export class Player {
       const sz = (this.vz * dt) / steps;
       const nx = this.x + sx;
       const nz = this.z + sz;
-      if (this.env.walkable(nx, nz)) {
+      if (canMove(nx, nz)) {
         this.x = nx;
         this.z = nz;
         continue;
@@ -88,12 +91,12 @@ export class Player {
       // A rounded fitting can deflect a glancing step. Recheck its proposed
       // position against the whole world, including water and nearby posts.
       const slide = this.env.slide?.(nx, nz);
-      if (slide && this.env.walkable(...slide)) {
+      if (slide && canMove(...slide)) {
         [this.x, this.z] = slide;
-      } else if (this.env.walkable(nx, this.z)) {
+      } else if (canMove(nx, this.z)) {
         this.x = nx;
         this.vz *= 0.5;
-      } else if (this.env.walkable(this.x, nz)) {
+      } else if (canMove(this.x, nz)) {
         this.z = nz;
         this.vx *= 0.5;
       } else {

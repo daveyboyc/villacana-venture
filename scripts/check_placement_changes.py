@@ -6,7 +6,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
-from placement_verification import LOOKS_FIELDS, OUTLINE_FIELDS, UI_MODULES, WORKFLOW_DATA
+from placement_verification import LOOKS_FIELDS, OUTLINE_FIELDS, OWNER_ESTIMATES, UI_MODULES, WORKFLOW_DATA, file_hash
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -54,9 +54,18 @@ def unmeasured(old, new, measured):
     return [list(p[1:]) for p in need if p[1:] not in done]
 
 
-def owner_estimated(old, new, placement):
+def owner_estimated(before, id, new, placement):
     """The owner accepted exactly this change as an estimate: from the base's feature to the one here, nothing else."""
+    old = before.get('modelState', {}).get(id)
     estimate=placement.get('ownerEstimate')
+    if estimate and estimate['id'] == 'walkable-boundary-791':
+        # #783 was an existing workflow overlay, never a model feature.
+        # Only its first promotion from the exact approved source qualifies.
+        trusted = OWNER_ESTIMATES['walkable-boundary-791']
+        pair = trusted['changes'].get(id)
+        return (old is None and pair is not None and estimate.get('decision') == trusted['source']
+                and (estimate['was'], estimate['now']) == pair
+                and (before.get('boundaryOverlaySha256'), new['featureDigest']) == pair)
     return bool(old and estimate) and estimate['was']==old['featureDigest'] and estimate['now'] in (new['featureDigest'],new.get('unreviewedDigest'))
 
 
@@ -91,7 +100,7 @@ def review_notes(before, after, changed):
     old,new=before.get('modelState',{}),after.get('modelState',{})
     placements={n['featureId']:n.get('placement',{}) for n in after.get('nodes',[]) if n.get('kind')=='model-feature'}
     notes_estimate=[f"{id}: OWNER-APPROVED ESTIMATE, not verified; awaiting field correction. Read the decision: {placements[id]['ownerEstimate']['decision']}"
-                    for id,s in sorted(new.items()) if id in placements and s!=old.get(id) and owner_estimated(old.get(id),s,placements[id])]
+                    for id,s in sorted(new.items()) if id in placements and s!=old.get(id) and owner_estimated(before,id,s,placements[id])]
     renderers=[p for p in changed if p.startswith('src/') and geometry_path(p)]
     notes=[f'{id}: fields changed: '+', '.join(fields_changed(old[id],s) or ['shared values'])
            for id,s in sorted(new.items()) if 'record' in s and 'record' in old.get(id,{}) and s['featureDigest']!=old[id]['featureDigest']]
@@ -157,7 +166,7 @@ def change_errors(before, after, changed):
     nodes={n['featureId']:n for n in after['nodes'] if n.get('kind')=='model-feature'}
     affected={id for id,state in new.items() if id not in old or state['featureDigest']!=old[id]['featureDigest']}
     for id in sorted(affected):
-        if owner_estimated(old.get(id),new[id],nodes.get(id,{}).get('placement',{})):
+        if owner_estimated(before,id,new[id],nodes.get(id,{}).get('placement',{})):
             # An estimate accepts where things stand. That something is not there still needs a second agent's review.
             if new[id].get('retirement','reviewed')!='reviewed':errors += [f'{id}: retirement {e}' for e in new[id]['retirement']]
             continue
@@ -209,7 +218,11 @@ def base_graph(base):
         try:
             for script in ('assign_photo_map.py', 'build_references.py'):
                 subprocess.run([sys.executable, 'scripts/' + script], cwd=tree, check=True)
-            return json.loads((tree / 'refs/graph.json').read_text())
+            graph = json.loads((tree / 'refs/graph.json').read_text())
+            overlay = tree / 'data/walkable_boundary.json'
+            if overlay.is_file() and 'data/walkable_boundary.json' not in graph.get('modelFiles', {}):
+                graph['boundaryOverlaySha256'] = file_hash(overlay)
+            return graph
         finally:
             subprocess.run(['git', 'worktree', 'remove', '--force', tree], cwd=ROOT, check=True)
 

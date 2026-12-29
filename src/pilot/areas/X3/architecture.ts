@@ -9,6 +9,7 @@ import lawnWall from "../../../../data/picasso_lawn_wall.json";
 import frontPatios from "../../../../data/picasso_front_patios.json";
 import cervantesEastDetails from "../../../../data/cervantes_east_details.json";
 import skeleton from "../../../../public/map/skeleton.json";
+import { LOWER_POOL_Y, POOL_TERRACE_ID, poolTerraceRing } from "../../../pool-levels";
 import { REGISTRY } from "../../data/registry";
 import { pilotMaterial } from "../../render/materials/common";
 import {
@@ -3186,6 +3187,12 @@ function buildResidencesOfficeAndPatios(
     if (!b.floors || b.floors <= 0 || !b.ring || b.ring.length < 3) continue;
     if (REGISTRY_IDS.has(b.id) || CUSTOM_BUILDING_IDS.has(b.id)) continue;
 
+    // As in J2 and P2, this is the Main Pool terrace on Base ground.
+    // The generic villa extrusion would wall off Enrique’s landing (IMG_2777).
+    if (b.id === POOL_TERRACE_ID) {
+      extrudePoly(plaster, plaster, poolTerraceRing, LOWER_POOL_Y, LOWER_POOL_Y + skeleton.floorHeight * b.floors, b.holes);
+      continue;
+    }
     const ring = cleanRing(b.ring);
     if (ring.length < 3 || Math.abs(signedArea(ring)) < 1.0) continue;
 

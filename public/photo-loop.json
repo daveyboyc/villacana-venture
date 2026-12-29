@@ -11211,6 +11211,19 @@
      "features": [],
      "tasks": [],
      "state": "open"
+    },
+    {
+     "id": "photo-walkable-boundary-bridge-end",
+     "area": "whole-resort",
+     "kind": "photo",
+     "ask": "From the public approach at the west end of the bridge, photograph the end of the fence, the path and the shore in overlapping views. Include the bridge threshold and a fixed landmark on the beach side.",
+     "why": "Check the inferred closure from the near bridge end to the water. David accepted the walkable outline as an estimate on 29 December. Keep all five questions in walkable_boundary.json open until the relevant evidence or his answers arrive.",
+     "photoRequest": "walkable-boundary-bridge-end",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
     }
    ],
    "cameras": [

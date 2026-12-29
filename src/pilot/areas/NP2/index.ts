@@ -61,6 +61,7 @@ export function buildNorthPoolSides(M: Mats) {
   const add = (name: string, b: MeshBuilder, m: Material, casts = true) => {
     const mesh = new Mesh(b.build(), m);
     mesh.name = "NP2-patio-" + name;
+    mesh.userData.walkSolid = b === white || b === timber;
     mesh.castShadow = casts;
     mesh.receiveShadow = true;
     group.add(mesh);

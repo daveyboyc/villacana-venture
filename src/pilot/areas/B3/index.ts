@@ -306,5 +306,10 @@ export function addBeach(stage: THREE.Scene, sf: Seafront, seaY: Level) {
       near(x, z, a, b) < 0.72 ||
       near(x, z, b, c) < 0.72 ||
       near(x, z, c, end) < 1.35);
-  return { surfaces, walkable };
+  // The sign stands off the boardwalk. Its box includes the projecting
+  // planter foot as well as the lettered upright.
+  const sign = new THREE.Box3().setFromObject(planter).expandByScalar(0.2);
+  const reserved = (x: number, z: number) =>
+    x >= sign.min.x && x <= sign.max.x && z >= sign.min.z && z <= sign.max.z;
+  return { surfaces, walkable, reserved };
 }
