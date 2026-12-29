@@ -88,10 +88,8 @@ Pintor Picasso fall outside every area and count only toward the whole resort.
 
 ## Updating it
 
-`public/scorecard.json` and `refs/SCORECARD.md` are generated. `python3 scripts/build_references.py`
-rewrites them on every run (and so does `npm run build` through its prebuild), and
-`scripts/test_scorecard.py` (run with `test_reference_index.py` in CI) fails when the committed
-copies are stale. To rewrite them alone: `python3 scripts/build_scorecard.py`.
+The [index workflow](WORKFLOW.md#shared-indexes) publishes `public/scorecard.json` and `refs/SCORECARD.md` after merge.
+CI runs `scripts/test_scorecard.py` against fresh copies built from the PR source.
 
 The survey and scene measures need the survey tiles and a browser, so they are run by hand and
 committed in `docs/reviews/area-scorecard/measures.json`:
@@ -100,7 +98,6 @@ committed in `docs/reviews/area-scorecard/measures.json`:
 python3 scripts/lidar_check.py fetch                 # once: survey tiles to layout-checks.local/lidar
 node scripts/shoot_views.cjs --model --kit           # the scene as built: model.json and kit.json
 python3 scripts/build_scorecard.py measure           # writes docs/reviews/area-scorecard/measures.json
-python3 scripts/build_references.py                  # rebuilds the scorecard
 ```
 
 Re-run them after changing ground levels, footprints or the facade kit. The card gives the date

@@ -1,5 +1,16 @@
 {
  "about": "Bounded draft from IMG_2334; +along and +across share middle_pool_south_gate.json. Structure and planting types observed; global registration, dimensions and hidden endpoints remain estimates. No house/pool/route/terrain edits.",
+ "origin": {
+  "center": [
+   -126.48,
+   103.85
+  ],
+  "forward": [
+   0.5216197630240993,
+   0.853178072164705
+  ],
+  "why": "The lane keeps the frame it was drawn in, so moving the south gate does not move the lane, its beds or its windows."
+ },
  "beds": [
   {
    "id": "south-lane-left-border",
@@ -38,22 +49,37 @@
    "evidence": [
     "IMG_2334.jpg"
    ],
-   "trust": "Low pale kerb and mixed planting observed on photo-left beyond gate; not a mirror of right raised bed. Draft 2.55 m by .42 m at .18 m high, estimated from gate/tile scale. Stops before registry east house begins at along3.33m: only near exposed fragment built; hidden continuation and true facade/route registration unresolved."
+   "trust": "Low pale kerb and mixed planting observed on photo-left beyond gate; not a mirror of right raised bed. Draft 2.55 m by .42 m at .18 m high, estimated from gate/tile scale. Stops before registry east house begins at along3.33m: only near exposed fragment built; hidden continuation and true facade/route registration unresolved.",
+   "retired": {
+    "why": "Stood on the pool side of the moved gate, where IMG_2192 shows the clipped hedge and its kerb. IMG_2334 shows a low border beyond the gate, but the mapped street and the registry house leave about 15 cm there; recorded as gap:south-lane-left-border.",
+    "date": "2026-12-29",
+    "by": [
+     "middle_pool_south_gate.json:middle-pool-south-east-hedge",
+     "entrance_planters.json:silvia-pool-entry-hedge-kerb"
+    ],
+    "author": "south-gate-617 builder",
+    "review": {
+     "reviewer": "Codex",
+     "decision": "approved",
+     "date": "2026-12-29",
+     "sourcesInspected": [
+      "IMG_2334.jpg",
+      "IMG_2192.jpg"
+     ],
+     "snapshot": "f6f51dfb23120559de4466dc58fcbe64a85597b80aa59e265806964f892c9c4d",
+     "findings": {
+      "path": "docs/reviews/south-gate-617/left-border-review.md",
+      "sha256": "bff8d122ba0220bf5865bbe5742d07fa86e9a8a0f879027d8eb00264f525dbc7"
+     }
+    }
+   }
   },
   {
    "id": "south-lane-right-near-bed",
    "name": "Entrance lane · raised right frontage bed",
    "outline": [
     [
-     0.35,
-     1.72
-    ],
-    [
-     2.4,
-     1.72
-    ],
-    [
-     2.4,
+     3.45,
      1.65
     ],
     [
@@ -65,7 +91,7 @@
      2.38
     ],
     [
-     0.35,
+     3.45,
      2.38
     ]
    ],
@@ -75,7 +101,7 @@
     "kind": "hedge",
     "across": 2.0,
     "along": [
-     0.6,
+     3.8,
      7.3
     ],
     "spacing": 0.4,
@@ -85,7 +111,7 @@
    "evidence": [
     "IMG_2334.jpg"
    ],
-   "trust": "Raised white bed with clipped shrubs beneath barred opening and coping offsets is visible beyond gate, photo-right. Draft ends at estimated doorway break7.55m, using unchanged west registry facade at across2.49-2.61 as a provisional back constraint. Height .55m, depth .66-.73m and .35-7.55m run are estimates, not a calibrated image trace or independently approved placement."
+   "trust": "Raised white bed with clipped shrubs beneath barred opening and coping offsets is visible beyond gate, photo-right. Draft ends at estimated doorway break7.55m, using unchanged west registry facade at across2.49-2.61 as a provisional back constraint. Height .55m, depth .66-.73m and .35-7.55m run are estimates, not a calibrated image trace or independently approved placement. 29 December 2026: starts at 3.45 m, just past the moved gate; IMG_2192 shows the gate's bench planter along the first stretch. Its front face and far end have not moved."
   },
   {
    "id": "south-lane-right-far-bed",
@@ -196,7 +222,7 @@
  },
  "review": {
   "along": [
-   0.15,
+   3.35,
    11.65
   ],
   "across": [
@@ -211,28 +237,8 @@
   "tilePitch": 0.6,
   "sections": [
    [
-    0.15,
-    -0.8,
-    1.72
-   ],
-   [
-    2.4,
-    -0.8,
-    1.72
-   ],
-   [
-    2.4,
-    -0.8,
-    1.65
-   ],
-   [
-    2.9,
-    -0.8,
-    1.65
-   ],
-   [
-    3.333642,
-    -0.766875,
+    3.35,
+    -0.766,
     1.65
    ],
    [

@@ -12,8 +12,9 @@ import { buildPatios, onSouthPath, patioObstacles } from "../areas/MP1/patios";
 import { buildWestFronts } from "../areas/MP1/westFronts";
 import { buildGatewayPatio } from "../areas/NP1";
 import { patioWalk } from "../areas/NP1/plan";
+import { gateObstacles } from "../areas/MP2/gate";
 import { buildNorthPoolSides } from "../areas/NP2";
-import { frontageWalk, local as frontageLocal } from "../areas/MP2/plan";
+import { frontageWalk, local as frontageLocal, sections as laneSections } from "../areas/MP2/plan";
 import { landingEnd } from "../areas/MP1/grade";
 import { buildW1 } from "../areas/W1";
 import { atGrille, b0Run, w1Walk } from "../areas/W1/plan";
@@ -190,7 +191,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   group.add(props.group);
   await tick();
 
-  const obstacles = [...pool.obstacles, ...props.obstacles, ...patioObstacles];
+  const obstacles = [...pool.obstacles, ...props.obstacles, ...patioObstacles, ...gateObstacles];
   const walkable = (x: number, z: number): boolean => {
     // The shared junction apron overlaps the planted returns at both corners.
     if (atElenaCornerBed(x, z)) return false;
@@ -304,7 +305,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     if (inEntrance(a, c) && Math.abs(c) > WALK_HW) return "tile";
     if (a > 0 && a < 1.65 && c > 0.12 && c < WALK_HW) return "rubber";
     for (const r of RECTS) if (inRect(r, x, z) && r.kind === 2) return "glaze";
-    if (frontageWalk(x,z) && frontageLocal(x,z)[0]>=.15) return "tile";
+    if (frontageWalk(x,z) && frontageLocal(x,z)[0]>=laneSections[0].a) return "tile";
     if (onPoolDeck(x,z) || (z > 85 && x > -139)) return "deck";
     for (const l of LANES) if (laneProject(l, x, z).d < l.hw && l.kind === 2) return "glaze";
     return "tile";

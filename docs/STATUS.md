@@ -5,6 +5,10 @@ Start with the [coordinator dashboard](COORDINATOR.md) for the release, claims a
 Use the [PR checkpoint](resort-coverage/WORKFLOW.md#resumable-checkpoint) to restart and the [completion report](WORKFLOW.md#agent-completion-report) at handoff.
 Updated 29 December 2026. The coordinator is not scheduled yet.
 
+## Shared indexes · #746
+
+[PR #793](https://github.com/daveyboyc/villacana-venture/pull/793) moves [generated placement evidence](WORKFLOW.md#shared-indexes) to a post-merge workflow. Check the first run on main before confirming delivery.
+
 ## Walkable boundary · #783
 
 [Guide and links](WALKABLE_BOUNDARY.md) · [What is inside and blocked](reviews/walkable-boundary/REPORT.md) · [#784](https://github.com/daveyboyc/villacana-venture/pull/784)
@@ -80,6 +84,8 @@ Removed the transfer through the closed leaf. Keep both approaches, mesh restric
 [Three steps](WORKFLOW.md#build-verify-merge-and-record) apply to every improvement. The [North Pool command](PILOT.md#north-pool-review) from #598 protects 82 views and checks 38 supplemental captures.
 
 ## North Pool and Calle Elena · #451
+
+[#785](https://github.com/daveyboyc/villacana-venture/pull/785) finishes the small differences left by #715: west house bays, balcony tile ends, hedges, planter paving and gate boards. Bay heights and widths are read by eye. Not merged or live yet. See the [side comparison](reviews/north-pool-sides/README.md).
 
 The [ladder comparison](reviews/north-706/README.md) records the rail profile change for [#707](https://github.com/daveyboyc/villacana-venture/pull/707). Both North Pool ladders retain the existing provisional dimensions, submerged fittings and triangle count.
 

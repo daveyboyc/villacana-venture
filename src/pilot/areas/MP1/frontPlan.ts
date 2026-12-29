@@ -34,7 +34,9 @@ export interface Front {
   /** Flat plaster bay standing just proud of the wall, with a moulded top. */
   bay?: { from: number; to: number; top: number };
   /** Timber balcony on posts that carry the roof, over the doors below. */
-  balcony?: { from: number; to: number; floor: number; depth: number };
+  balcony?: { from: number; to: number; floor: number; depth: number; /** Round clay tile ends along the eave, and a post between each pair of doors. */ tiled?: boolean };
+  /** Bays standing a little proud, openings and all, each with two mouldings and a sloping cap above: heights of the three. */
+  bays?: { from: number; to: number; out: number; low: number; high: number; cap: number }[];
   /** Porch: two columns and a deep moulded beam, open below. */
   porch?: { from: number; to: number; beam: number; top: number; depth: number };
   /** Raised plaster strips: [from, to, bottom, top, out]. A top of 0 runs to the roof. */

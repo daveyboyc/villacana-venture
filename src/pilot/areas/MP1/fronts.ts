@@ -146,6 +146,31 @@ export function photographedFront(B: Builders, e: Face, front: Front, lanterns: 
     for (const [out, y0, y1] of [[0.13, -0.62, -0.56], [0.16, -0.3, -0.2], [0.22, -0.09, 0]]) box(B.painted, a - out + 0.09, b + out - 0.09, 0, out, top + y0, top + y1);
   }
 
+  for (const { from, to, out, low, high, cap } of front.bays ?? []) {
+    if (!onFace((from + to) / 2)) continue;
+    const [a, b] = [Math.max(0, Math.min(at(from), at(to))), Math.min(e.len, Math.max(at(from), at(to)))];
+    const both = (m: MeshBuilder, q: V3[]) => { m.quad(q[0], q[1], q[2], q[3]); m.quad(q[3], q[2], q[1], q[0]); };
+    const within = openings.filter((o) => at(o.u) > a && at(o.u) < b).map((o) => outline(o));
+    plate(B.stucco, [[a, -0.02], [b, -0.02], [b, high], [a, high]], out, within);
+    for (const u of [a, b]) both(B.stucco, [p(u, 0, -0.02), p(u, out, -0.02), p(u, out, high), p(u, 0, high)]);
+    // Carry each opening's sides out through the bay.
+    for (const ring of within) ring.forEach(([u, y], i) => { const [v, h] = ring[(i + 1) % ring.length]; both(B.painted, [p(u, 0, y), p(v, 0, h), p(v, out, h), p(u, out, y)]); });
+    // Two mouldings, each a small step under a larger one.
+    for (const [y, deep] of [[low, 0.05], [high, 0.09]]) for (const [y0, y1, o] of [[-0.05, 0.02, deep * 0.55], [0.02, 0.09, deep]]) {
+      box(B.painted, a - o, b + o, 0, out + o, y + y0, y + y1);
+      under(B.painted, a - o, b + o, 0, out + o, y + y0);
+    }
+    // The cap leans back to the wall and in from both ends.
+    const y = high + 0.09, k = 0.3, foot = [p(a, 0, y), p(a, out + 0.05, y), p(b, out + 0.05, y), p(b, 0, y)], head = [p(a + k, 0, cap), p(a + k, 0.02, cap), p(b - k, 0.02, cap), p(b - k, 0, cap)];
+    // One outward face each: a second face behind it catches its own shadow in streaks.
+    const inside = new Vector3(...p((a + b) / 2, 0, y));
+    for (let i = 0; i < 3; i++) {
+      const q = [foot[i], foot[i + 1], head[i + 1], head[i]], v = q.map((c) => new Vector3(...c));
+      if (v[1].clone().sub(v[0]).cross(v[3].clone().sub(v[0])).dot(v[0].clone().sub(inside)) < 0) q.reverse();
+      B.stucco.quad(q[0], q[1], q[2], q[3]);
+    }
+  }
+
   for (const [u0, u1, y0, y1, out] of front.strips ?? []) box(B.stucco, at(u0), at(u1), 0, out, y0, y1 || e.H);
 
   if (front.porch && onFace((front.porch.from + front.porch.to) / 2)) {
@@ -170,7 +195,7 @@ export function photographedFront(B: Builders, e: Face, front: Front, lanterns: 
   }
 
   if (front.balcony && onFace((front.balcony.from + front.balcony.to) / 2)) {
-    const { from, to, floor, depth } = front.balcony, [a, b] = [at(from), at(to)].sort((m, n) => m - n);
+    const { from, to, floor, depth, tiled } = front.balcony, [a, b] = [at(from), at(to)].sort((m, n) => m - n);
     box(B.timberDark, a, b, 0, depth, floor - 0.1, floor);
     box(B.painted, a - 0.04, b + 0.04, 0, depth + 0.05, floor - 0.2, floor - 0.1);
     under(B.painted, a - 0.04, b + 0.04, 0, depth + 0.05, floor - 0.2);
@@ -194,7 +219,24 @@ export function photographedFront(B: Builders, e: Face, front: Front, lanterns: 
     const lower = (q: V3): V3 => [q[0], q[1] - 0.05, q[2]];
     B.soffit.quad(lower(lo[0]), lower(lo[1]), lower(hi[0]), lower(hi[1]));
     B.soffit.quad(lower(hi[1]), lower(hi[0]), lower(lo[1]), lower(lo[0]));
-    box(B.eaveClay, a - 0.15, b + 0.15, over - 0.05, over + 0.03, y0 - 0.07, y0 + 0.05);
+    if (tiled) {
+      // IMG_3168: open round tile ends, bedded in white mortar, and a post between each pair of doors.
+      const ups = front.openings.filter((o) => o.y > floor - 0.3 && o.u > from && o.u < to).map((o) => at(o.u)).sort((m, n) => m - n);
+      ups.slice(1).forEach((u, i) => box(B.timberDark, (u + ups[i]) / 2 - 0.05, (u + ups[i]) / 2 + 0.05, depth - 0.12, depth - 0.03, floor, beam));
+      box(B.painted, a - 0.15, b + 0.15, over - 0.08, over - 0.02, y0 - 0.09, y0 + 0.02);
+      under(B.painted, a - 0.15, b + 0.15, over - 0.08, over - 0.02, y0 - 0.09);
+      const pitch = (y1 - y0) / over, count = Math.round((b - a + 0.3) / 0.21), step = (b - a + 0.3) / count;
+      for (let i = 0; i < count; i++) {
+        const mid = a - 0.15 + (i + 0.5) * step, r = step * 0.47;
+        const tile = (k: number, o: number, wall = 0) => { const t = (Math.PI * k) / 8; return p(mid - (r - wall) * Math.cos(t), o, y0 + (over - o) * pitch - 0.02 + (r - wall) * Math.sin(t)); };
+        const lip = over + 0.06, back = over - 0.4;
+        for (let k = 0; k < 8; k++) for (const q of [
+          [tile(k, back), tile(k + 1, back), tile(k + 1, lip), tile(k, lip)],
+          [tile(k, back, 0.02), tile(k + 1, back, 0.02), tile(k + 1, lip, 0.02), tile(k, lip, 0.02)],
+          [tile(k, lip), tile(k + 1, lip), tile(k + 1, lip, 0.02), tile(k, lip, 0.02)],
+        ]) { B.eaveClay.quad(q[0], q[1], q[2], q[3]); B.eaveClay.quad(q[3], q[2], q[1], q[0]); }
+      }
+    } else box(B.eaveClay, a - 0.15, b + 0.15, over - 0.05, over + 0.03, y0 - 0.07, y0 + 0.05);
   }
 
   for (const [u, y] of front.lamps) {

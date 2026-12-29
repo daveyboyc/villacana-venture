@@ -42,7 +42,7 @@ Every batch goes through the same steps, so any agent can pick up any area.
    answer. Look at them: set the request `answered` with `answeredBy` and a `note`, or leave it
    open and say in its `note` what is still missing. Add requests for anything the batch shows is
    still unphotographed. Then `python3 scripts/build_references.py --sheets --check`.
-5. Commit the web copies, tags, `refs/` and the contact sheets in
+5. Exclude the [bot outputs](WORKFLOW.md#shared-indexes). Commit the web copies, tags, other evidence and the contact sheets in
    `reference/contact-sheets/`. Write a short dated note (`docs/PHOTOS_<date>.md`)
    only for findings that change what we know about an area; also add those
    findings to the area's `notes` in `data/areas.json`.
@@ -218,6 +218,5 @@ these in browser storage, using the original per-photo keys. To apply a batch:
    into the photo's `note` in `data/reference_tags.json`. Running it twice
    changes nothing.
 3. Look at each reviewed photo and improve its tag if the note says more
-   (`shows`, `subject`, `looksAt`), then run `assign_photo_map.py` and
-   `build_references.py`.
+   (`shows`, `subject`, `looksAt`), then follow the [shared index policy](WORKFLOW.md#shared-indexes).
 
