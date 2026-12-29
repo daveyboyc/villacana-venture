@@ -1,7 +1,8 @@
 import { B0_OFFSET } from "../areas/X3/plan";
 import { baseLayer } from "../coverage/baseLoader";
-import { eastRow, houseBlockFamilies } from "../coverage/houseBlocks";
+import { eastRow, houseBlockFamilies, southeastRow } from "../coverage/houseBlocks";
 import { pergolaFamily } from "../coverage/juanGris";
+import { picassoFamilies } from "../coverage/picasso";
 import { westOutline } from "./northPatios";
 import { atElenaCornerBed, atGateFrontage } from "./elenaLaneRepairs";
 import { groundBounds, streamDetails, surfaces } from "./sections";
@@ -156,6 +157,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
       id: "north-lanes-outdoors", offsetY: B0_OFFSET, standardMaterials: true,
       async build(...args) { await (await import("../coverage/northLanes")).buildNorthOutdoors(...args); },
     },
+    ...houseBlockFamilies(southeastRow, gmat),
     pergolaFamily(M, gmat),
     {
       id: "juan-gris-west-patios", offsetY: B0_OFFSET, standardMaterials: true,
@@ -164,6 +166,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
         buildWestPatios(...args);
       },
     },
+    ...picassoFamilies,
     {
       id: "north-court-ground", offsetY: B0_OFFSET, shared: [gmat],
       build: async (...args) => (await import("../coverage/northCourt")).buildNorthCourtGround(gmat)(...args),
