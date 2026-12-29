@@ -1,0 +1,43 @@
+{
+  "off": true,
+  "touch": false,
+  "errors": [],
+  "frames": [
+    {
+      "id": "NORTH",
+      "light": "midday",
+      "walkable": true,
+      "calls": 286,
+      "triangles": 2635674
+    },
+    {
+      "id": "SOUTH",
+      "light": "midday",
+      "walkable": true,
+      "calls": 411,
+      "triangles": 3978359
+    },
+    {
+      "id": "ALONG",
+      "light": "midday",
+      "walkable": true,
+      "calls": 261,
+      "triangles": 3086809
+    },
+    {
+      "id": "STOP",
+      "light": "midday",
+      "walkable": true,
+      "calls": 138,
+      "triangles": 972308
+    },
+    {
+      "id": "GARDEN",
+      "light": "midday",
+      "walkable": true,
+      "calls": 88,
+      "triangles": 437748
+    }
+  ],
+  "structure": null
+}

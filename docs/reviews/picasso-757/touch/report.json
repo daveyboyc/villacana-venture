@@ -1,0 +1,22 @@
+{
+  "off": false,
+  "touch": true,
+  "errors": [],
+  "frames": [
+    {
+      "id": "SOUTH",
+      "light": "midday",
+      "walkable": true,
+      "calls": 669,
+      "triangles": 5740324
+    },
+    {
+      "id": "STOP",
+      "light": "midday",
+      "walkable": true,
+      "calls": 122,
+      "triangles": 684733
+    }
+  ],
+  "structure": null
+}

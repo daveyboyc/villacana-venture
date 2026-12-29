@@ -1,0 +1,29 @@
+{
+  "off": false,
+  "touch": false,
+  "errors": [],
+  "frames": [],
+  "structure": {
+    "covered": {
+      "picasso-patio-n0b": 0,
+      "picasso-patio-n1": 0,
+      "picasso-patio-n2": 0,
+      "picasso-patio-n3": 0,
+      "picasso-patio-m1": 0,
+      "picasso-patio-m2": 0,
+      "picasso-patio-m3": 0,
+      "picasso-patio-m4": 0,
+      "picasso-patio-m5": 0,
+      "picasso-patio-s2": 0,
+      "picasso-patio-s3": 0,
+      "picasso-patio-s4": 0,
+      "picasso-patio-s5": 0
+    },
+    "bed": 0.029,
+    "step": 0.17,
+    "root": -0.031,
+    "samples": 3190,
+    "walls": 61,
+    "trees": 71
+  }
+}
