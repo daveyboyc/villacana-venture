@@ -122,7 +122,7 @@ export function furnisher({ cloth, frame, wood, white, tiles, dark = wood }: Rec
         sheet([p(a0, -0.29, h0), p(a1, -0.29, h1), p(a1, 0.29, h1), p(a0, 0.29, h0)]);
         for (const c of [-0.31, 0.31]) rod(frame, p(a0, c, h0), p(a1, c, h1), 0.02);
       }
-      for (const a of [-0.8, 0.45]) for (const c of [-0.31, 0.31]) rod(frame, p(a, c, 0), p(a, c, 0.35), 0.018);
+      for (const [a, h] of [[-0.8, 0.342], [0.45, 0.437]]) for (const c of [-0.31, 0.31]) rod(frame, p(a, c, 0), p(a, c, h), 0.018); // each leg meets its rail
     } else if (piece.kind === "side-table") {
       box(wood, 0, 0, 0.45, 0.45, 0.42, 0.45);
       for (const a of [-0.18, 0.18]) for (const c of [-0.18, 0.18]) box(frame, a, c, 0.03, 0.03, 0, 0.42);

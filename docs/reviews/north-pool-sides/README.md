@@ -7,3 +7,5 @@ Photo on the left, Afterlight at eye level on the right (midday, Performance). T
 
 Openings are good to about 0.5 m. Inferred: the floor behind the patio wall and the ground level at the west house. Differences left:
 the two new trees have straight trunks, and the west house lacks its moulded cornice panels. The independent verdicts are on #715.
+
+Follow-up: the lounger legs now meet the frames, and the lounger by the long table stands clear of its chairs.
