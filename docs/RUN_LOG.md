@@ -54,6 +54,13 @@ From run 1 (25 December 2026):
 - **Next** · Capture the [requested profiles](STATUS.md#for-dave), check the Eva curve around the island and register the ramp and drain together before construction. Do not infer a route to Jorge.
 - **Possible lesson** · The survey builder found a passing rise sampled well beyond this ramp. Trial a location check for the comparison line against its named support. It should flag Patricia and accept an independently located control before anyone proposes a gate change.
 
+### 29 December 2026 · Juan Gris release replay (#549)
+
+- **Delivery** · The [#734 owner](https://github.com/daveyboyc/villacana-venture/pull/734) merged reviewed `4ddcee1` at `4709dfc` after all eight checks. The trees match. [Pages](https://github.com/daveyboyc/villacana-venture/actions/runs/52495928888) served `pilot-ByfWS9C5.js` with the published blob ID `87ab9f3e`.
+- **Evidence** · [Originals and inspection views](reviews/wave1-D/README.md) support four groups. Separation and height are estimates. The public approach shows the first rafters. Independent reviewers passed 25 views, six Elena controls, 648 support probes, 2,523 Picasso tread samples and 14 focused tests. The owner recorded the protected 120-frame review.
+- **Checks** · Typecheck, build, placement, source, scene, Layout and eight local walks passed. Middle Pool timed out during concurrent rendering and passed all 1,221 samples alone. [Hosted patrol](https://github.com/daveyboyc/villacana-venture/actions/runs/52495639987) passed. Production Layout, Details and Afterlight matched 38/38/38. Rollback matched 38/38/0. All 99,997 sampled walking decisions agreed. Touch emulation and keyboard stopped on opposite sides of the barrier and returned.
+- **Handoff** · 09:33–10:13 UTC. Rechecking after #743 and waiting for Pages took most of the run. Compare the served file with the publication before replay. All 12 uploads at 2a6394db were complete. Hold #722 for evidence and leave #723 with #741. Keep #650 and #651 open. Physical phone performance remains unmeasured.
+
 ### 29 December 2026 · First full Base family (#731–733)
 
 - B preserved all 38 parts and eight post footprints in Layout and Details. C proved that pre-integration Afterlight omitted all 38. D passed the same check with 38 present and the explicit rollback with zero. See [comparisons and review](reviews/wave1-D/README.md).
