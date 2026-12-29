@@ -38,3 +38,16 @@ For a public replay use only `walk`, with `PILOT_BASE=https://daveyboyc.github.i
 | Into the parking bays at Dalí station 20 | Stops at −184.18811, 99.32107 | Reaches start | Unavailable |
 
 The [Marta arch centre](../../../../data/dali_frontages.json) is also unavailable. This checks one point, not individual gate leaves. The diagonal below Eva is a diagnostic heading, distinct from the mapped axis.
+
+## Browser input
+
+Chromium 156 ran the input diagnostic at midday on Performance. Keyboard used `b173f2b` and emulated touch used the same scene during the documentation checkpoint at `fdb5059`. Both read the same runtime and data. The 131 movement samples had no missing surfaces or support differences of 1 mm or more. No page errors were recorded. The stick tests used a 390 × 844 viewport at 78° and keyboard used 720 × 420 at 62°. The return distance below is the closest approach to the start during retreat. Input release can come several frames later.
+
+| Pose and input | Stop X, Z in metres | Distance from start | Nearest on return |
+|---|---|---:|---:|
+| [Eva · keys](D2E-keys.json) | −163.350, 124.134 | 1.551 m | 0.073 m |
+| [Eva · stick](D2E-touch.json) | −163.394, 124.159 | 1.553 m | 0.011 m |
+| [Dalí · keys](D2R-keys.json) | −173.205, 125.079 | 1.913 m | 0.129 m |
+| [Dalí · stick](D2R-touch.json) | −173.269, 125.120 | 1.919 m | 0.012 m |
+
+The first rendered trial exceeded the 300 s wait for three frames. The first input diagnostic completed the keyboard and mapped checks but stalled switching contexts. The touch retry ran in a separate browser. The checker now starts a new browser per device. These movement tests omitted the image pass and give no visual or physical handset verdict.
