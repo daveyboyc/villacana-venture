@@ -155,7 +155,7 @@ uncertainties; `docs/PHOTO_MAP_WORKFLOW.md` explains camera pins and evidence.
 
 Villacana (David’s coordinator bot) is the sole coordinator and the only session allowed to merge into `main`. Codex sessions, builders and verifiers never merge PRs. This rule supersedes older instructions to self-merge or accept a red placement check.
 
-Require independent approval and all applicable checks green on the final head, including placement evidence. Hold pending or failed work, even for unrelated failures. Fix existing main failures separately. Never weaken evidence, force-push or push straight to main.
+Villacana merges only when every applicable check on the current head has finished and passed, none has failed, GitHub reports the PR mergeable, and an independent verifier's PASS naming that exact head SHA is recorded on the PR. A new push needs a new pass. This includes the placement evidence check. Hold pending or failed work, even for unrelated failures. Fix existing main failures separately. Never weaken evidence, force-push or push straight to main.
 
 Follow the [shared index queue](docs/resort-coverage/WORKFLOW.md#shared-index-queue) before regeneration. Every [checkpoint](docs/resort-coverage/WORKFLOW.md#resumable-checkpoint) names the active builder, last UTC heartbeat and explicit transfer status. Compare the remote head before resuming.
 

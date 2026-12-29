@@ -274,7 +274,7 @@ and the aerial before you merge.
 
 Set the task to `done` only when its `accept` list holds. Otherwise leave it `in-progress` and add new tasks for
 what is left. Commit, open the PR (declare the feature IDs, the terrain cells written and what the placement gate
-flags), and **merge it yourself** (AGENTS.md, Merging). Checks that are also red on `main` (section 2) go in **one**
+flags), and hand the PR to Villacana under the [merge rules](../AGENTS.md#merging). Checks that are also red on `main` (section 2) go in **one**
 PR comment.
 
 ## 7. Open questions and traps

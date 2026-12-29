@@ -35,7 +35,7 @@ A run starts with nothing but the repository. Chat history is not a record; the 
 1. **Read** AGENTS.md, ELENA_STANDARD.md, STATUS.md, the lessons and last three entries of [RUN_LOG.md](RUN_LOG.md),
    the open pull requests and recent branches.
 2. **Read new notes** (below).
-3. **Finish before starting.** Send reviewed work to Villacana (David’s coordinator bot). Builders fix failures and never merge. Leave other sessions' pull requests to them.
+3. **Finish before starting.** Villacana merges reviewed work that meets the merge rules. Builders fix failures and never merge. Leave other sessions' pull requests to them.
 4. **Pick one piece**, in this order: a note from Dave about an area in progress, then a fault in an area in progress, then
    the next item in the first unfinished area of the ELENA_STANDARD.md table. Skip any area another open pull request or
    active branch is changing. One piece a run. If this workflow already has a piece open, finish that instead.

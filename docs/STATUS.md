@@ -173,7 +173,7 @@ The [earlier handover branch](https://github.com/daveyboyc/villacana-venture/com
 ## Answered by Dave
 
 - 26 December: build in Afterlight first; correct Base only where the area being built needs it (AGENTS.md, Current focus).
-- 25 December: a PR may merge with only the placement check red, under the limits in AGENTS.md (Merging).
+- 25 December · **Superseded.** The placement-only exception has been removed. The placement check must pass under the [current merge rules](../AGENTS.md#merging).
 - 26 December: people use two pages, Base and Afterlight, and Base opens with details by default (#514).
 
 ## Notes
