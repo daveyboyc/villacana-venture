@@ -26,13 +26,11 @@
   [-56.0, -60.48],
   [-55.89, -38.46],
   [-52.74, -26.81],
-  [-47.4, -10.36],
-  [-41.44, 9.09],
-  [-34.1, 20.88],
-  [-26.64, 26.53],
-  [-18.08, 35.93],
-  [-14.57, 43.75],
-  [-7.15, 47.41],
+  [-47.97, -10.01],
+  [-29.68, 20.09],
+  [-10.47, 43.34],
+  [-6.19, 51.26],
+  [0.93, 60.26],
   [5.63, 65.41],
   [29.41, 93.75],
   [31.26, 94.51],
@@ -129,7 +127,7 @@
    "name": "Natural barrier east of the car park",
    "side": "east",
    "from": 11,
-   "to": 24,
+   "to": 18,
    "method": "pen",
    "strokes": [
     "eastern barrier"
@@ -142,15 +140,15 @@
    "id": "hotel-road",
    "name": "Hotel road, east side to the paseo",
    "side": "east",
-   "from": 24,
-   "to": 26,
-   "method": "inferred",
+   "from": 18,
+   "to": 24,
+   "method": "follows",
    "strokes": [
     "hotel yard corner"
    ],
    "errorMetres": 4,
    "status": "confirm",
-   "note": "No pen between the red-roofed building and the hotel yard corner. The outline follows the east side of the road that is already modelled as the Picasso beach lane.",
+   "note": "David's pen joins this road beside the red-roofed building and stops at its corner, so nothing is drawn from there to the hotel yard. The outline keeps the whole road, which visitors can already walk.",
    "penOffsetMetres": {
     "median": 1.6,
     "worst": 7.5
@@ -160,8 +158,8 @@
    "id": "paseo-fence",
    "name": "Fence between the paseo and the hotel grounds",
    "side": "east",
-   "from": 26,
-   "to": 33,
+   "from": 24,
+   "to": 31,
    "method": "follows",
    "strokes": [
     "paseo fence"
@@ -178,8 +176,8 @@
    "id": "bridge-to-sea",
    "name": "Bridge to the water",
    "side": "east",
-   "from": 33,
-   "to": 34,
+   "from": 31,
+   "to": 32,
    "method": "inferred",
    "strokes": [],
    "errorMetres": 10,
@@ -190,8 +188,8 @@
    "id": "sea",
    "name": "Water's edge",
    "side": "south",
-   "from": 34,
-   "to": 49,
+   "from": 32,
+   "to": 47,
    "method": "follows",
    "strokes": [],
    "errorMetres": 12,
@@ -202,8 +200,8 @@
    "id": "dune-line",
    "name": "Line through the dunes",
    "side": "west",
-   "from": 49,
-   "to": 54,
+   "from": 47,
+   "to": 52,
    "method": "pen",
    "strokes": [
     "dune line"
@@ -216,8 +214,8 @@
    "id": "dune-top",
    "name": "Tree line above the dunes",
    "side": "west",
-   "from": 54,
-   "to": 65,
+   "from": 52,
+   "to": 63,
    "method": "pen",
    "strokes": [
     "dune top"
@@ -230,7 +228,7 @@
    "id": "west-road",
    "name": "Calle Pintor Dalí, west fence",
    "side": "west",
-   "from": 65,
+   "from": 63,
    "to": 0,
    "method": "follows",
    "strokes": [

@@ -190,8 +190,12 @@ def build():
     corner = fence[0]
     kerb = offset(street["loira"], 3.5)[1:-1]
     gregorio = aerial(922, 81)
-    # East kerb of the hotel road, then the yard wall down to the paseo.
+    # The far kerb of the hotel road, 4 m from its mapped centre, then the yard wall down to the paseo.
+    # The pen wanders over this road, and visitors can already walk it, so it has to stay inside.
     yard = [aerial(1407, 682), aerial(1506, 800)]
+    barrier = pen["eastern barrier"]
+    leaves = barrier[9]
+    kerb_east = cut(offset(street["picasso"], 4), leaves, [0.5, 60.6])
     inland = offset(paseo, 1.75)
     bridge = [150.39, -34.25]
     fence_line = cut(inland, [31.3, 95.2], bridge)
@@ -220,12 +224,12 @@ def build():
         ("north-east-link", "Across the trees to the eastern line", "north",
          [pen["road past Gregorio"][-1], pen["top tick"][-1], pen["eastern barrier"][2]], "pen", ["top tick"], 6, "confirm",
          "A short tick crosses the road and stops about 10 m before the eastern line. The gap is closed straight."),
-        ("eastern-barrier", "Natural barrier east of the car park", "east", pen["eastern barrier"][2:], "pen",
+        ("eastern-barrier", "Natural barrier east of the car park", "east", [*barrier[2:9], kerb_east[0]], "pen",
          ["eastern barrier"], 5, "sure",
          "David's curve through the trees. It crosses the tall block on screen, where the block hides the ground behind it, so the ground position there is less certain."),
-        ("hotel-road", "Hotel road, east side to the paseo", "east", [pen["eastern barrier"][-1], *yard],
-         "inferred", ["hotel yard corner"], 4, "confirm",
-         "No pen between the red-roofed building and the hotel yard corner. The outline follows the east side of the road that is already modelled as the Picasso beach lane."),
+        ("hotel-road", "Hotel road, east side to the paseo", "east", [*kerb_east, *yard],
+         "follows", ["hotel yard corner"], 4, "confirm",
+         "David's pen joins this road beside the red-roofed building and stops at its corner, so nothing is drawn from there to the hotel yard. The outline keeps the whole road, which visitors can already walk."),
         ("paseo-fence", "Fence between the paseo and the hotel grounds", "east", [yard[-1], *fence_line], "follows",
          ["paseo fence"], 3, "sure",
          "Landward edge of the mapped paseo and boardwalk. The pen wavers across the paving, but David said the line is the fence."),

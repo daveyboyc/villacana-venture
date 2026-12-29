@@ -696,7 +696,7 @@ async function boot(): Promise<void> {
     torch.intensity = s.flashlight ? 14 : 0;
     if (moving) {
       player.speed = 0;
-    } else if (mode === "play" && !frozen) {
+    } else if (mode === "play" && !frozen && !boundary?.held) {
       const k = (c: string) => (keys.has(c) ? 1 : 0);
       inp.move.set(k("KeyD") - k("KeyA") + stick.x, k("KeyW") + k("ArrowUp") - k("KeyS") - k("ArrowDown") - stick.y);
       inp.lookDX += (k("ArrowRight") - k("ArrowLeft")) * dt * 1.8;
@@ -713,7 +713,7 @@ async function boot(): Promise<void> {
     inp.lookDX = 0;
     inp.lookDY = 0;
     player.apply(camera, frozen ? 0 : s.motion, t);
-    boundary?.hold(camera);
+    boundary?.aim(camera);
     updateSections();
     sky.follow(camera);
     sound.update(camera.position.x, camera.position.y, camera.position.z, player.yaw, world.coverAt(player.x, player.z), t);

@@ -48,6 +48,9 @@
             <button id="in" aria-label="Zoom in">+</button>
           </div>
         </div>
+        <label class="outline"
+          ><span><input type="checkbox" id="boundary" /> Walkable boundary</span></label
+        >
         <div
           id="viewport"
           tabindex="0"
@@ -55,6 +58,7 @@
         >
           <div id="map"></div>
         </div>
+        <div id="boundary-key" hidden></div>
         <div id="legend"></div>
         <div id="routes">
           <label

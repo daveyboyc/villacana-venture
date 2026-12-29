@@ -1,22 +1,13 @@
 import * as THREE from "three";
 import data from "../data/walkable_boundary.json";
 import { siteY } from "./terrain";
+import { lookouts } from "./walkable-boundary-views";
 
 /**
  * David's walkable outline (data/walkable_boundary.json) drawn over Afterlight with ?boundary=1.
  * It only draws and looks. Nothing here changes where the visitor can walk.
  */
-const teal = new THREE.Color(0x00d6b4), amber = new THREE.Color(0xff8a00);
-
-/** Raised lookouts. "cam" picks the build that stands nearest, eye and look are map metres with height above ground. */
-export const lookouts = [
-  { id: "north-road", label: "North road", cam: "X3A", eye: [-105, 16, -52], look: [-125, 0, -68] },
-  { id: "west-road", label: "West road at the beach", cam: "P2A", eye: [-112, 26, 236], look: [-172, 0, 146] },
-  { id: "dunes", label: "Dune line", cam: "P2A", eye: [-150, 34, 262], look: [-226, 0, 272] },
-  { id: "east-barrier", label: "Eastern barrier", cam: "X3A", eye: [-78, 22, -62], look: [-46, 0, -8] },
-  { id: "fence", label: "Paseo fence", cam: "P2F", eye: [30, 12, 112], look: [62, 0, 66] },
-  { id: "bridge", label: "Bridge end", cam: "P2F", eye: [104, 30, 52], look: [150, 0, -28] },
-];
+const teal = new THREE.Color(0x00d6b4), amber = new THREE.Color(0xff7a00);
 
 // The scene pass writes colour and normals together, so plain three.js materials do not fit it.
 const vertexShader = /* glsl */ `
@@ -27,7 +18,7 @@ layout(location = 1) out highp vec4 gNormal;
 uniform float uFill; varying vec3 vTint; varying float vUp;
 void main() {
   float edge = step(0.9, vUp);
-  gl_FragColor = vec4(vTint * 1.6, mix(uFill, 1.0, edge));
+  gl_FragColor = vec4(vTint * 3.0, mix(uFill, 1.0, edge));
   gNormal = vec4(0.0);
 }`;
 
@@ -71,8 +62,10 @@ function curtain(): THREE.Group {
 }
 
 export interface BoundaryView {
-  /** Holds the camera at the chosen lookout. False while the visitor is walking. */
-  hold(camera: THREE.PerspectiveCamera): boolean;
+  /** True while the camera is parked at a lookout and the visitor stands still. */
+  readonly held: boolean;
+  /** Points the camera from the chosen lookout, if there is one. */
+  aim(camera: THREE.PerspectiveCamera): void;
 }
 
 export function mountBoundary(scene: THREE.Scene, search: string, hud: boolean): BoundaryView | undefined {
@@ -95,7 +88,7 @@ export function mountBoundary(scene: THREE.Scene, search: string, hud: boolean):
     for (const l of lookouts) {
       const a = document.createElement("a");
       a.textContent = l.label;
-      a.href = `?cam=${l.cam}&boundary=1&at=${l.id}`;
+      a.href = `?cam=${l.cam}&boundary=1&at=${l.id}&t=midday`;
       a.style.cssText = style + "background:" + (l === current ? "#0a5c50" : "#123e39cc");
       bar.append(a);
     }
@@ -104,14 +97,15 @@ export function mountBoundary(scene: THREE.Scene, search: string, hud: boolean):
     key.style.cssText = style + "background:#000a";
     bar.append(key);
     document.body.append(bar);
+    bar.querySelector(`a[href*="at=${current?.id}&"]`)?.scrollIntoView({ block: "nearest", inline: "center" });
   }
   return {
-    hold(camera) {
-      if (!current) return false;
+    get held() { return !!current; },
+    aim(camera) {
+      if (!current) return;
       const [x, up, z] = current.eye, [lx, lup, lz] = current.look;
       camera.position.set(x, siteY(x, z) + up, z);
       camera.lookAt(lx, siteY(lx, lz) + lup, lz);
-      return true;
     },
   };
 }

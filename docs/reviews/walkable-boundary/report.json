@@ -1,0 +1,846 @@
+{
+ "issue": 783,
+ "boundaryVersion": 1,
+ "probedAt": "0a5140f25f6f40800290fa49ef6874545861b1f7",
+ "boundaryArea": 99360,
+ "openArea": 7285,
+ "openOutside": 14,
+ "routes": [
+  {
+   "id": "path-route:dali",
+   "name": "Calle Pintor Dalí",
+   "where": "inside",
+   "insideShare": 1.0,
+   "openShare": 0.3,
+   "gaps": [
+    {
+     "from": [
+      -234.6,
+      -3.3
+     ],
+     "to": [
+      -196.0,
+      79.4
+     ],
+     "metres": 91.4
+    },
+    {
+     "from": [
+      -172.5,
+      126.6
+     ],
+     "to": [
+      -139.3,
+      192.2
+     ],
+     "metres": 73.5
+    },
+    {
+     "from": [
+      -137.6,
+      195.8
+     ],
+     "to": [
+      -130.3,
+      212.7
+     ],
+     "metres": 18.4
+    }
+   ],
+   "ticket": 679
+  },
+  {
+   "id": "path-route:cervantes",
+   "name": "Calle Miguel de Cervantes",
+   "where": "inside",
+   "insideShare": 1.0,
+   "openShare": 1.0,
+   "gaps": []
+  },
+  {
+   "id": "path-route:loira",
+   "name": "Calle Loira",
+   "where": "inside",
+   "insideShare": 1.0,
+   "openShare": 0.03,
+   "gaps": [
+    {
+     "from": [
+      -234.6,
+      -3.3
+     ],
+     "to": [
+      -111.8,
+      -71.4
+     ],
+     "metres": 141.5
+    }
+   ],
+   "ticket": 656
+  },
+  {
+   "id": "path-route:bolivia",
+   "name": "Calle Bolivia",
+   "where": "inside",
+   "insideShare": 1.0,
+   "openShare": 1.0,
+   "gaps": []
+  },
+  {
+   "id": "path-route:picasso",
+   "name": "Calle Pintor Picasso",
+   "where": "inside",
+   "insideShare": 1.0,
+   "openShare": 1.0,
+   "gaps": []
+  },
+  {
+   "id": "path-route:picasso-beach-lane",
+   "name": "Calle Pintor Picasso",
+   "where": "inside",
+   "insideShare": 1.0,
+   "openShare": 1.0,
+   "gaps": []
+  },
+  {
+   "id": "path-route:picasso-access",
+   "name": "Calle de Picasso",
+   "where": "inside",
+   "insideShare": 1.0,
+   "openShare": 1.0,
+   "gaps": []
+  },
+  {
+   "id": "path-route:elena-north",
+   "name": "Calle Elena",
+   "where": "inside",
+   "insideShare": 1.0,
+   "openShare": 1.0,
+   "gaps": []
+  },
+  {
+   "id": "path-route:elena-south",
+   "name": "Calle Elena",
+   "where": "inside",
+   "insideShare": 1.0,
+   "openShare": 1.0,
+   "gaps": []
+  },
+  {
+   "id": "path-route:isabel",
+   "name": "Calle Isabel de Oyarzábal",
+   "where": "inside",
+   "insideShare": 1.0,
+   "openShare": 0.06,
+   "gaps": [
+    {
+     "from": [
+      -165.0,
+      16.5
+     ],
+     "to": [
+      -137.5,
+      -8.0
+     ],
+     "metres": 39.6
+    }
+   ],
+   "ticket": 653
+  },
+  {
+   "id": "path-route:alberto",
+   "name": "Calle Alberto",
+   "where": "inside",
+   "insideShare": 1.0,
+   "openShare": 0.04,
+   "gaps": [
+    {
+     "from": [
+      -159.1,
+      -43.2
+     ],
+     "to": [
+      -114.1,
+      30.2
+     ],
+     "metres": 86.1
+    }
+   ],
+   "ticket": 652
+  },
+  {
+   "id": "path-route:eva",
+   "name": "Calle Eva",
+   "where": "inside",
+   "insideShare": 1.0,
+   "openShare": 0.97,
+   "gaps": [
+    {
+     "from": [
+      -171.8,
+      128.0
+     ],
+     "to": [
+      -170.1,
+      125.0
+     ],
+     "metres": 3.4
+    }
+   ]
+  },
+  {
+   "id": "path-route:patricia",
+   "name": "Calle Patricia",
+   "where": "inside",
+   "insideShare": 1.0,
+   "openShare": 0.05,
+   "gaps": [
+    {
+     "from": [
+      -151.6,
+      154.9
+     ],
+     "to": [
+      -112.4,
+      130.9
+     ],
+     "metres": 46.0
+    },
+    {
+     "from": [
+      -109.5,
+      129.0
+     ],
+     "to": [
+      -80.9,
+      111.5
+     ],
+     "metres": 33.5
+    },
+    {
+     "from": [
+      -77.5,
+      109.4
+     ],
+     "to": [
+      -42.9,
+      89.0
+     ],
+     "metres": 40.3
+    }
+   ],
+   "ticket": 677
+  },
+  {
+   "id": "path-route:silvia-north",
+   "name": "Calle Silvia",
+   "where": "inside",
+   "insideShare": 1.0,
+   "openShare": 1.0,
+   "gaps": []
+  },
+  {
+   "id": "path-route:silvia-south",
+   "name": "Calle Silvia",
+   "where": "inside",
+   "insideShare": 1.0,
+   "openShare": 0.15,
+   "gaps": [
+    {
+     "from": [
+      -114.9,
+      132.4
+     ],
+     "to": [
+      -97.5,
+      162.9
+     ],
+     "metres": 35.1
+    }
+   ],
+   "ticket": 644
+  },
+  {
+   "id": "path-route:jorge",
+   "name": "Calle Jorge",
+   "where": "inside",
+   "insideShare": 1.0,
+   "openShare": 1.0,
+   "gaps": []
+  },
+  {
+   "id": "path-route:teodoro-rojo",
+   "name": "Calle Teodoro Rojo",
+   "where": "inside",
+   "insideShare": 1.0,
+   "openShare": 1.0,
+   "gaps": []
+  },
+  {
+   "id": "path-route:guillermo",
+   "name": "Calle Guillermo",
+   "where": "inside",
+   "insideShare": 1.0,
+   "openShare": 0.35,
+   "gaps": [
+    {
+     "from": [
+      -63.4,
+      55.2
+     ],
+     "to": [
+      -34.4,
+      102.9
+     ],
+     "metres": 55.8
+    },
+    {
+     "from": [
+      -17.1,
+      131.2
+     ],
+     "to": [
+      -12.2,
+      137.4
+     ],
+     "metres": 8.0
+    }
+   ],
+   "ticket": 645
+  },
+  {
+   "id": "path-route:eva-west-footpath",
+   "name": "Calle Eva",
+   "where": "inside",
+   "insideShare": 1.0,
+   "openShare": 0.01,
+   "gaps": [
+    {
+     "from": [
+      -169.2,
+      124.3
+     ],
+     "to": [
+      -151.6,
+      154.9
+     ],
+     "metres": 35.3
+    }
+   ],
+   "ticket": 676
+  },
+  {
+   "id": "path-route:dali-shared-footpath",
+   "name": "Dalí house-side footpath",
+   "where": "inside",
+   "insideShare": 1.0,
+   "openShare": 0.12,
+   "gaps": [
+    {
+     "from": [
+      -193.1,
+      60.7
+     ],
+     "to": [
+      -186.5,
+      74.5
+     ],
+     "metres": 16.6
+    },
+    {
+     "from": [
+      -184.4,
+      78.8
+     ],
+     "to": [
+      -177.4,
+      92.9
+     ],
+     "metres": 15.8
+    }
+   ],
+   "ticket": 680
+  },
+  {
+   "id": "path-route:paseo-west",
+   "name": "Paseo · Senda Litoral",
+   "where": "inside",
+   "insideShare": 1.0,
+   "openShare": 0.88,
+   "gaps": []
+  },
+  {
+   "id": "path-route:paseo",
+   "name": "Paseo · Senda Litoral (clear walk by the wall)",
+   "where": "inside",
+   "insideShare": 1.0,
+   "openShare": 1.0,
+   "gaps": []
+  },
+  {
+   "id": "path-route:paseo-east",
+   "name": "Paseo · Senda Litoral",
+   "where": "crosses",
+   "insideShare": 1.0,
+   "openShare": 0.27,
+   "gaps": [
+    {
+     "from": [
+      32.3,
+      95.9
+     ],
+     "to": [
+      150.0,
+      -33.9
+     ],
+     "metres": 177.2
+    }
+   ]
+  },
+  {
+   "id": "path-route:dali-coastal-access",
+   "name": "Dalí gate → paseo",
+   "where": "inside",
+   "insideShare": 1.0,
+   "openShare": 1.0,
+   "gaps": []
+  },
+  {
+   "id": "path-route:barraka-boardwalk",
+   "name": "Barraka weathered timber boardwalk",
+   "where": "inside",
+   "insideShare": 1.0,
+   "openShare": 1.0,
+   "gaps": []
+  }
+ ],
+ "joins": [
+  {
+   "id": "walk:eva-gate",
+   "where": "inside",
+   "open": true
+  },
+  {
+   "id": "walk:picasso",
+   "where": "inside",
+   "open": true
+  },
+  {
+   "id": "walk:teodoro",
+   "where": "inside",
+   "open": true
+  },
+  {
+   "id": "walk:lawn",
+   "where": "inside",
+   "open": true
+  },
+  {
+   "id": "walk:promenade",
+   "where": "inside",
+   "open": true
+  }
+ ],
+ "gates": [
+  {
+   "id": "walk:mp2-threshold",
+   "name": "Middle Pool private doorway",
+   "where": "inside",
+   "access": "restricted",
+   "state": "private, stays closed"
+  },
+  {
+   "id": "dali-coastal-gate",
+   "name": "Dalí coastal pedestrian gate",
+   "where": "inside",
+   "state": "closed",
+   "sides": [
+    "reached",
+    "reached"
+   ],
+   "ticket": 678
+  },
+  {
+   "id": "guillermo-beach-gate",
+   "name": "Lower Guillermo gate to the paseo",
+   "where": "inside",
+   "state": "closed",
+   "sides": [
+    "cut off",
+    "reached"
+   ],
+   "ticket": 645
+  },
+  {
+   "id": "walk:garden-gate:-167.01,6",
+   "name": "Garden gate pin",
+   "where": "inside",
+   "state": "not walkable (pin only)"
+  },
+  {
+   "id": "walk:garden-gate:-181.01,11",
+   "name": "Garden gate pin",
+   "where": "inside",
+   "state": "reached (pin only)"
+  },
+  {
+   "id": "walk:garden-gate:-182.01,12",
+   "name": "Garden gate pin",
+   "where": "inside",
+   "state": "reached (pin only)"
+  },
+  {
+   "id": "walk:garden-gate:-160.01,17",
+   "name": "Garden gate pin",
+   "where": "inside",
+   "state": "not walkable (pin only)"
+  },
+  {
+   "id": "walk:garden-gate:-192.51,22.25",
+   "name": "Garden gate pin",
+   "where": "inside",
+   "state": "not walkable (pin only)"
+  },
+  {
+   "id": "walk:garden-gate:-158.76,24.5",
+   "name": "Garden gate pin",
+   "where": "inside",
+   "state": "not walkable (pin only)"
+  },
+  {
+   "id": "walk:garden-gate:-188.76,27.5",
+   "name": "Garden gate pin",
+   "where": "inside",
+   "state": "not walkable (pin only)"
+  },
+  {
+   "id": "walk:garden-gate:-184.51,32.5",
+   "name": "Garden gate pin",
+   "where": "inside",
+   "state": "not walkable (pin only)"
+  },
+  {
+   "id": "walk:garden-gate:-123.01,79",
+   "name": "Garden gate pin",
+   "where": "inside",
+   "state": "not walkable (pin only)"
+  },
+  {
+   "id": "walk:garden-gate:-136.51,83.5",
+   "name": "Garden gate pin",
+   "where": "inside",
+   "state": "reached (pin only)"
+  }
+ ],
+ "destinations": [
+  {
+   "id": "walk:pool-surround:toddler",
+   "at": [
+    -9.7,
+    83.0
+   ],
+   "where": "inside",
+   "state": "not walkable"
+  },
+  {
+   "id": "walk:pool-surround:main",
+   "at": [
+    -18.0,
+    89.9
+   ],
+   "where": "inside",
+   "state": "not walkable"
+  },
+  {
+   "id": "walk:pool-surround:north",
+   "at": [
+    -177.4,
+    20.2
+   ],
+   "where": "inside",
+   "state": "reached"
+  },
+  {
+   "id": "walk:pool-surround:middle",
+   "at": [
+    -128.5,
+    91.8
+   ],
+   "where": "inside",
+   "state": "reached"
+  },
+  {
+   "id": "walk:pool-surround:south",
+   "at": [
+    -89.4,
+    188.1
+   ],
+   "where": "inside",
+   "state": "reached"
+  },
+  {
+   "id": "walk:parking:Picasso car park",
+   "at": [
+    -74.0,
+    -14.7
+   ],
+   "where": "inside",
+   "state": "reached"
+  },
+  {
+   "id": "walk:place:Bistro Enrique's",
+   "at": [
+    -41.9,
+    78.3
+   ],
+   "where": "inside",
+   "state": "not walkable"
+  },
+  {
+   "id": "walk:place:90 Miles",
+   "at": [
+    -26.6,
+    64.1
+   ],
+   "where": "inside",
+   "state": "not walkable"
+  },
+  {
+   "id": "walk:seafront:restaurant",
+   "at": [
+    29.3,
+    111.1
+   ],
+   "where": "inside",
+   "state": "reached"
+  },
+  {
+   "id": "place:north-road",
+   "name": "Calle Loira, middle",
+   "at": [
+    -171,
+    -36
+   ],
+   "where": "inside",
+   "state": "not walkable",
+   "ticket": 656
+  },
+  {
+   "id": "place:north-west-corner",
+   "name": "Loira and Dalí bend",
+   "at": [
+    -231,
+    -8
+   ],
+   "where": "inside",
+   "state": "not walkable",
+   "ticket": 656
+  },
+  {
+   "id": "place:gregorio-junction",
+   "name": "Road beside the tennis court",
+   "at": [
+    -72,
+    -110
+   ],
+   "where": "inside",
+   "state": "not walkable"
+  },
+  {
+   "id": "place:dali-north",
+   "name": "Calle Pintor Dalí between Loira and Cervantes",
+   "at": [
+    -205,
+    60
+   ],
+   "where": "inside",
+   "state": "not walkable",
+   "ticket": 679
+  },
+  {
+   "id": "place:dali-middle",
+   "name": "Calle Pintor Dalí at Patricia",
+   "at": [
+    -155,
+    161
+   ],
+   "where": "inside",
+   "state": "not walkable",
+   "ticket": 676
+  },
+  {
+   "id": "place:dali-beach-end",
+   "name": "Dalí turning area at the beach",
+   "at": [
+    -124,
+    224
+   ],
+   "where": "inside",
+   "state": "reached"
+  },
+  {
+   "id": "place:dunes",
+   "name": "Dunes, middle",
+   "at": [
+    -200,
+    230
+   ],
+   "where": "inside",
+   "state": "not walkable"
+  },
+  {
+   "id": "place:dune-boardwalk",
+   "name": "Boardwalk and track through the dunes",
+   "at": [
+    -180,
+    259
+   ],
+   "where": "inside",
+   "state": "not walkable"
+  },
+  {
+   "id": "place:dune-line",
+   "name": "Dune line at the water",
+   "at": [
+    -203,
+    330
+   ],
+   "where": "inside",
+   "state": "not walkable"
+  },
+  {
+   "id": "place:beach-west",
+   "name": "Beach below the Dalí turning area",
+   "at": [
+    -110,
+    275
+   ],
+   "where": "inside",
+   "state": "not walkable"
+  },
+  {
+   "id": "place:beach-middle",
+   "name": "Beach below the South Pool",
+   "at": [
+    -50,
+    225
+   ],
+   "where": "inside",
+   "state": "not walkable"
+  },
+  {
+   "id": "place:beach-barraka",
+   "name": "Beach beside Barraka",
+   "at": [
+    60,
+    125
+   ],
+   "where": "inside",
+   "state": "not walkable"
+  },
+  {
+   "id": "place:beach-east",
+   "name": "Beach below the hotel grounds",
+   "at": [
+    120,
+    60
+   ],
+   "where": "inside",
+   "state": "not walkable"
+  },
+  {
+   "id": "place:paseo-east",
+   "name": "Paseo along the hotel fence",
+   "at": [
+    65,
+    64.5
+   ],
+   "where": "inside",
+   "state": "not walkable"
+  },
+  {
+   "id": "place:bridge-end",
+   "name": "Near end of the bridge",
+   "at": [
+    148,
+    -32
+   ],
+   "where": "inside",
+   "state": "not walkable"
+  },
+  {
+   "id": "place:hotel-road",
+   "name": "Hotel road beside the red-roofed building",
+   "at": [
+    -20,
+    38
+   ],
+   "where": "inside",
+   "state": "reached"
+  },
+  {
+   "id": "place:main-car-park",
+   "name": "Main car park",
+   "at": [
+    -65,
+    -20
+   ],
+   "where": "inside",
+   "state": "reached"
+  },
+  {
+   "id": "place:main-pool",
+   "name": "Main Pool terrace",
+   "at": [
+    -34,
+    92
+   ],
+   "where": "inside",
+   "state": "not walkable"
+  },
+  {
+   "id": "place:main-pool-lawn",
+   "name": "Main Pool lawn",
+   "at": [
+    4,
+    112
+   ],
+   "where": "inside",
+   "state": "not walkable"
+  }
+ ],
+ "islands": [
+  {
+   "builds": [
+    "coast"
+   ],
+   "area": 73.88,
+   "at": [
+    -103.88,
+    169.13
+   ],
+   "bounds": [
+    -111.38,
+    163.63,
+    -96.38,
+    174.63
+   ]
+  },
+  {
+   "builds": [
+    "coast"
+   ],
+   "area": 5.31,
+   "at": [
+    -6.63,
+    131.88
+   ],
+   "bounds": [
+    -8.13,
+    130.38,
+    -5.13,
+    133.63
+   ]
+  }
+ ]
+}
