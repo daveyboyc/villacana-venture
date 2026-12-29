@@ -1,0 +1,356 @@
+{
+  "sha": "9f14d785a377c9bb1a7523b87ba6e746edd20332",
+  "views": [
+    {
+      "name": "note-performance-golden",
+      "width": 753,
+      "height": 1295,
+      "position": [
+        -134.61,
+        1.622984,
+        86.51
+      ],
+      "yaw": -8.7,
+      "pitch": -16.280000000000005,
+      "fov": 78,
+      "tier": "performance",
+      "light": "golden"
+    },
+    {
+      "name": "control-performance-golden",
+      "width": 753,
+      "height": 1295,
+      "position": [
+        -134.61,
+        1.622984,
+        86.51
+      ],
+      "yaw": 117.07999999999998,
+      "pitch": -19.03,
+      "fov": 78,
+      "tier": "performance",
+      "light": "golden"
+    },
+    {
+      "name": "note-performance-midday",
+      "width": 753,
+      "height": 1295,
+      "position": [
+        -134.61,
+        1.622984,
+        86.51
+      ],
+      "yaw": -8.7,
+      "pitch": -16.280000000000005,
+      "fov": 78,
+      "tier": "performance",
+      "light": "midday"
+    },
+    {
+      "name": "control-performance-midday",
+      "width": 753,
+      "height": 1295,
+      "position": [
+        -134.61,
+        1.622984,
+        86.51
+      ],
+      "yaw": 117.07999999999998,
+      "pitch": -19.03,
+      "fov": 78,
+      "tier": "performance",
+      "light": "midday"
+    },
+    {
+      "name": "note-balanced-golden",
+      "width": 753,
+      "height": 1295,
+      "position": [
+        -134.61,
+        1.622984,
+        86.51
+      ],
+      "yaw": -8.7,
+      "pitch": -16.280000000000005,
+      "fov": 78,
+      "tier": "balanced",
+      "light": "golden"
+    },
+    {
+      "name": "control-balanced-golden",
+      "width": 753,
+      "height": 1295,
+      "position": [
+        -134.61,
+        1.622984,
+        86.51
+      ],
+      "yaw": 117.07999999999998,
+      "pitch": -19.03,
+      "fov": 78,
+      "tier": "balanced",
+      "light": "golden"
+    },
+    {
+      "name": "note-balanced-midday",
+      "width": 753,
+      "height": 1295,
+      "position": [
+        -134.61,
+        1.622984,
+        86.51
+      ],
+      "yaw": -8.7,
+      "pitch": -16.280000000000005,
+      "fov": 78,
+      "tier": "balanced",
+      "light": "midday"
+    },
+    {
+      "name": "control-balanced-midday",
+      "width": 753,
+      "height": 1295,
+      "position": [
+        -134.61,
+        1.622984,
+        86.51
+      ],
+      "yaw": 117.07999999999998,
+      "pitch": -19.03,
+      "fov": 78,
+      "tier": "balanced",
+      "light": "midday"
+    },
+    {
+      "name": "west",
+      "width": 1200,
+      "height": 750,
+      "position": [
+        -138.05,
+        1.62,
+        84.9
+      ],
+      "yaw": 19.7,
+      "pitch": 2,
+      "fov": 62,
+      "tier": "balanced",
+      "light": "midday"
+    },
+    {
+      "name": "east",
+      "width": 1200,
+      "height": 750,
+      "position": [
+        -131.9,
+        1.62,
+        86.55
+      ],
+      "yaw": -31.9,
+      "pitch": 2,
+      "fov": 62,
+      "tier": "balanced",
+      "light": "midday"
+    },
+    {
+      "name": "across",
+      "width": 1200,
+      "height": 750,
+      "position": [
+        -129.61,
+        1.62,
+        98.73
+      ],
+      "yaw": -19.04,
+      "pitch": 2,
+      "fov": 62,
+      "tier": "balanced",
+      "light": "midday"
+    },
+    {
+      "name": "H15",
+      "width": 1200,
+      "height": 750,
+      "position": [
+        -138.37,
+        1.62,
+        82.54
+      ],
+      "yaw": 145,
+      "pitch": -6,
+      "fov": 62,
+      "tier": "balanced",
+      "light": "midday"
+    },
+    {
+      "name": "H16",
+      "width": 1200,
+      "height": 750,
+      "position": [
+        -136.5,
+        1.62,
+        93
+      ],
+      "yaw": 78,
+      "pitch": -10.999999999999998,
+      "fov": 62,
+      "tier": "balanced",
+      "light": "midday"
+    }
+  ],
+  "errors": [],
+  "probes": {
+    "normalRays": [
+      [
+        0.1,
+        [
+          [
+            "stucco",
+            0.5
+          ]
+        ]
+      ],
+      [
+        0.65,
+        [
+          [
+            "stucco",
+            0.5
+          ]
+        ]
+      ],
+      [
+        1.33,
+        [
+          [
+            "glass",
+            0.494
+          ],
+          [
+            "stucco",
+            0.5
+          ]
+        ]
+      ],
+      [
+        2.05,
+        [
+          [
+            "stucco",
+            0.5
+          ]
+        ]
+      ],
+      [
+        3.84,
+        [
+          [
+            "glass",
+            0.494
+          ],
+          [
+            "stucco",
+            0.5
+          ]
+        ]
+      ]
+    ],
+    "sightlines": [
+      [
+        0.1,
+        [
+          [
+            "foliage-cores",
+            2.91956
+          ],
+          [
+            "stucco",
+            7.20233
+          ]
+        ]
+      ],
+      [
+        1.33,
+        [
+          [
+            "bougainvillea",
+            6.5928
+          ],
+          [
+            "bougainvillea",
+            6.82674
+          ],
+          [
+            "glass",
+            7.03924
+          ],
+          [
+            "stucco",
+            7.04556
+          ]
+        ]
+      ]
+    ],
+    "privateSamples": [
+      [
+        -135.47474777496205,
+        79.49439186319825,
+        false
+      ],
+      [
+        -135.1719445967332,
+        80.01237857659397,
+        false
+      ],
+      [
+        -134.86914141850434,
+        80.5303652899897,
+        false
+      ],
+      [
+        -134.5663382402755,
+        81.04835200338543,
+        false
+      ],
+      [
+        -136.07906560725706,
+        79.84766223779857,
+        false
+      ],
+      [
+        -135.7762624290282,
+        80.3656489511943,
+        false
+      ],
+      [
+        -135.47345925079935,
+        80.88363566459003,
+        false
+      ],
+      [
+        -135.17065607257052,
+        81.40162237798576,
+        false
+      ],
+      [
+        -136.68338343955207,
+        80.2009326123989,
+        false
+      ],
+      [
+        -136.38058026132322,
+        80.71891932579463,
+        false
+      ],
+      [
+        -136.07777708309436,
+        81.23690603919036,
+        false
+      ],
+      [
+        -135.77497390486553,
+        81.75489275258609,
+        false
+      ]
+    ]
+  }
+}

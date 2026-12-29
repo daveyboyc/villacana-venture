@@ -38,3 +38,60 @@ David wrote “Patio doors are missing” on build `b746d65`. The Elena south la
 [The existing test](../../../scripts/test_mp1_front.mjs) covers the split **south** front. On construction dispatch add north probes for both wall directions and adjacent false matches. Count distinct leaves, frames, sill and lantern owners before batching. Ray through each leaf near the foot, middle and crown, reject backing plaster, old grille and duplicate glass, and require solid jambs. Compare the upstairs mesh and both shutter angles to baseline. Probe the assembled scene as well as the local builder so procedural duplicates cannot pass. Repeat the private boundary and #770 control.
 
 [Wave 2 #746](https://github.com/daveyboyc/villacana-venture/issues/746) needs #748 inventory and #750 protected views, then #755 ranking and a disjoint assignment under #757 or a follow-up. This audit reserves only this evidence directory. #741 is on main. #742 holds patioPlan.ts, patios.ts and shared surroundings. #696 touches shared architecture, #775 covers #765 in Cervantes, and #771 owns the notes ledger. Recheck ownership before changing anything. No routes claimed.
+
+## Matched browser views before construction
+
+[Independent verdict](independent/verification.md) · [Camera readings and probes](before/observations.json) · [Capture script](capture.mjs)
+
+| Camera at X −134.610, Z 86.510 | Midday | Golden |
+| --- | --- | --- |
+| #769 Balanced | [Facing the patio](before/note-balanced-midday.jpg) | [Facing the patio](before/note-balanced-golden.jpg) |
+| #769 Performance | [Facing the patio](before/note-performance-midday.jpg) | [Facing the patio](before/note-performance-golden.jpg) |
+| #770 Balanced | [Facing the pool](before/control-balanced-midday.jpg) | [Facing the pool](before/control-balanced-golden.jpg) |
+| #770 Performance | [Facing the pool](before/control-performance-midday.jpg) | [Facing the pool](before/control-performance-golden.jpg) |
+
+All eight use a fixed 753 × 1295 portrait camera with vertical FOV 78°, DPR 1 and eye Y 1.622984. Performance uses emulated touch. The #770 control turns to 117.08°, −19.03° with the same fixed eye to isolate direction. Its separate save has 6.6 mm less breathing height. The pool edge, paired uprights and ring are controls only.
+
+The grille is easiest to see on golden Performance. Balanced puts more of the flowering climber across it. In both lights the projecting tiled ledge is well above the hedge. The [west view](before/west.jpg) includes the gate and upper shutters. Check it beside the [east view](before/east.jpg) and [across the water](before/across.jpg). Keep [H15](before/H15.jpg) for the entry and [H16](before/H16.jpg) for the pool. These five landscape controls use Balanced midday at 1200 × 750, 62°. The [low view](independent/v-performance-low.jpg) demonstrates why a public shot alone cannot establish contact at the sill.
+
+At 87 mm from bay centre a wall-normal ray starting 0.50 m out meets plaster at 0.50 m for Y 0.10, 0.65 and 2.05. At Y 1.33 and 3.84 the ray meets glass at 0.494 m and backing plaster at 0.50 m. Preserve the upper control. From the saved eye to Y 0.10 the first hit is foliage at 2.92 m. A low public sightline will miss defects in the wall behind it.
+
+The [independent probe](independent/runtime.json) rejected all 4,284 sampled points within the mapped tiled patio. Both lateral approaches stopped and allowed a return. The saved pose also stops on approach, earlier than the visible hedge. No public route is implied by this opening.
+
+## What Base supplies
+
+[Layout](base/layout.jpg) · [Details](base/details.jpg) · [Small-screen Details](base/small.jpg) · [Mesh bounds](base/base.json) · [Inspect comparison script](base.mjs)
+
+There is no traced ground door for edge 70. [Base](../../../src/slice.ts) uses the building mass in Layout. The [facade kit](../../../src/facade-kit.ts) in Details exports two **generated** parts at the same XZ (−136.170, 79.692). The export lacks storey. Subtracting the building datum (0.696222 m) from the observed world bounds puts the shutter-window at Y 0.930–2.400 and the shutter-door at Y 2.940–5.395. The latter belongs upstairs. At 640 CSS pixels wide the [flat fallback](../../../src/slice-buildings.ts) produces two 1.15 × 1.80 m planes, centred at Y 1.30 and 4.30 before terrain offsets. Both are windows. A match by XZ alone would give false credit for the missing door.
+
+## Reproduction and limits
+
+From the repository root after `npm ci`, use fresh output directories and run sequentially on local port 4769. Both scripts use Chromium and Mesa llvmpipe. The Base comparison retains the model’s standing surface and eye Y 1.798184. Captures are diagnostic and do not measure physical phone performance.
+
+```sh
+export PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium
+node docs/reviews/middle-pool-769/capture.mjs ../replay-769
+node docs/reviews/middle-pool-769/base.mjs ../base-769
+```
+
+The starting main was `29c99b4b`. Reservation `9f14d785` has the identical tree. The independent reviewer rendered that checkout before reading and accepting the identification at `1b4f7d59`. Their findings are in `b6602e77`. All subsequent changes are evidence only. No shared rendering change triggered North Pool review. No after frames, upgraded frontage test or construction verdict exist. Refresh this baseline on the dispatched revision before building.
+
+## Checks on the unchanged runtime
+
+| Command | Result |
+| --- | --- |
+| `python3 scripts/photo_loop.py --area middle-pool` and `python3 scripts/audit_wall_candidates.py --area middle-pool` | Three solved area cameras, 39 needing work or a limitation. Existing west-front gap is separate. |
+| `node scripts/test_mp1_front.mjs` and `python3 scripts/check_middle_pool.py` | Passed for the existing scope. Neither catches this missing north door. |
+| `python3 scripts/geometry_check.py --area middle-pool` | Passed with a known 0.12 m² south gate surface clash at (−128.6, 103.9). |
+| `node scripts/check_afterlight_walks.cjs middle-pool` and `node scripts/check_afterlight_walks.cjs elena` | Both passed. Middle Pool recorded 1,653 route and 432 stone samples, zero blocks, steps, gaps or leaks in its circuit. |
+| `npm run typecheck` and `npm run build` | Passed, including reference and dashboard checks. Vite warned about legacy script tags and large chunks. |
+| `python3 scripts/check_placement_changes.py --base origin/main` | Passed. No geometry edits or placement credit. |
+| `python3 scripts/geometry_check.py --only source` and `python3 scripts/geometry_check.py --only scene --base origin/main` | Passed baseline gates. Six known source failures, 133 scene faults and zero new or worse. |
+| `npm run test:layout` | First run under SwiftShader timed out waiting for reference pins. Retried with the same test using Mesa Chromium. Passed 21 routes both ways, 482 segments, 224 Dalí samples and both gate states. |
+| `npm run test:afterlight` | All eight suites passed. Joins reached 116,704 grid points. P2E remains excluded. |
+
+The first SwiftShader screenshot run stalled and was stopped. The Mesa capture completed. The dev server warned about imports of public/map/skeleton.json. The Afterlight run reported no page exceptions. For the Layout retry the Chromium launcher used the Mesa options in [the MP1 helper](../../../scripts/pilot_MP1_views.cjs) with two software threads.
+
+**Handoff.** Main advanced to `c82daf05` during testing. #728 adds survey material and #778 adjusts recliner legs in the MP1 furnisher and NP2 furniture placement. Neither edits this bay. This branch stays on the reviewed baseline. Recheck the latest main, [#746 inventory handoff](https://github.com/daveyboyc/villacana-venture/issues/746#issuecomment-8184925551) and [#771 ledger handoff](https://github.com/daveyboyc/villacana-venture/pull/771#issuecomment-8184929307) before resuming. Only the coordinator controls integration. Keep #769 open.
+
+**Workflow lesson.** Include storey and observed vertical bounds in the inventory key for stacked openings. Use edge 70 as a negative test. An upstairs shutter-door sharing the window’s XZ must never satisfy a missing ground door.
