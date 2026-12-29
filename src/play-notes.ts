@@ -36,8 +36,9 @@ import {
 export type PlayNotesContextSnapshot = {
   source: "afterlight" | "base";
   cleanDataUrl: string;
-  imageWidth: number;
-  imageHeight: number;
+  capture: NonNullable<PlayNoteMetadata["capture"]>;
+  viewport: PlayNoteMetadata["viewport"];
+  focalLengthMm: number;
   cameraPosition: [number, number, number];
   cameraQuaternion: [number, number, number, number];
   cameraLookAt: [number, number, number];
@@ -88,13 +89,6 @@ function savePreferredTool(tool: HighlightTool): void {
   }
 }
 
-function isMobileViewport(): boolean {
-  return (
-    (navigator.maxTouchPoints > 0 && window.matchMedia("(max-width: 900px), (max-height: 500px)").matches) ||
-    window.innerWidth <= 760
-  );
-}
-
 function isTouchInput(): boolean {
   return (
     (typeof window.matchMedia === "function" && window.matchMedia("(pointer: coarse)").matches) ||
@@ -104,17 +98,34 @@ function isTouchInput(): boolean {
 
 function collectRaycastTargets(
   scene: THREE.Scene,
-  ignoreObject: THREE.Object3D
+  ignoreObject: THREE.Object3D,
+  source: PlayNotesContextSnapshot["source"]
 ): THREE.Object3D[] {
   const list: THREE.Object3D[] = [];
   scene.traverse((o) => {
     if (!(o instanceof THREE.Mesh) || o.userData.batch) return;
     for (let p: THREE.Object3D | null = o; p; p = p.parent) {
-      if (p === ignoreObject) return;
+      // Base deliberately keeps hidden originals for picking static batches.
+      if (p === ignoreObject || (source === "afterlight" && !p.visible)) return;
     }
     list.push(o);
   });
   return list;
+}
+
+/** Read only known string fields. Scene userData can also contain functions and cyclic objects. */
+function featureTags(object: THREE.Object3D): Partial<RaycastHitSummary> {
+  const tags: Partial<RaycastHitSummary> = { featureId: null, ownerArea: null, ownerFile: null };
+  const first = (...values: unknown[]) => values.find((v): v is string => typeof v === "string" && !!v.trim());
+  for (let node: THREE.Object3D | null = object; node; node = node.parent) {
+    const d = node.userData;
+    tags.featureId ??= first(d.physicalId, d.featureId, d.sourceId, d.groundPlan && node.name) ?? null;
+    tags.partId ??= first(d.partId);
+    tags.ownerArea ??= first(d.ownerArea, d.areaId, d.groundPlan) ?? null;
+    tags.sourceFile ??= first(d.source);
+    tags.ownerFile ??= first(d.ownerFile, d.groundPlan && "src/ground-plan.ts") ?? null;
+  }
+  return tags;
 }
 
 function objectGroupPath(obj: THREE.Object3D): string[] {
@@ -169,6 +180,10 @@ function raycastHighlights(
       distance: Number(hit.distance.toFixed(2)),
       meshName,
       groupPath: path,
+      sample: [u, v],
+      instanceId: hit.instanceId,
+      faceIndex: hit.faceIndex ?? undefined,
+      ...featureTags(hit.object),
     });
     if (p[0] < minX) minX = p[0];
     if (p[1] < minY) minY = p[1];
@@ -782,7 +797,7 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
     updateTouchCopy();
     captureAreaEl.textContent = `${snap.area.name} · ${snap.playerPosition[0].toFixed(1)}, ${snap.playerPosition[2].toFixed(1)}`;
     syncOverlayViewport();
-    highlightCanvas.setImage(snap.cleanDataUrl, snap.imageWidth, snap.imageHeight);
+    highlightCanvas.setImage(snap.cleanDataUrl, snap.capture.width, snap.capture.height);
     updateOverlayButtons([]);
     notifyBusy();
   }
@@ -914,9 +929,14 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
     const configured = isGitHubConfigured(config);
     showToast("Saving note…", "info");
     try {
-      const raycastTargets = collectRaycastTargets(scene, ignoreObject);
+      const raycastTargets = collectRaycastTargets(scene, ignoreObject, snap.source);
       scene.updateMatrixWorld(true);
       const raycast = raycastHighlights(snap, shapes, raycastTargets);
+      if (snap.source === "afterlight" && raycast.hits.length) {
+        // Keep the pilot geometry imports out of Base. A stale/offline chunk must not lose the note.
+        const resolver = await import("./pilot/note-target").catch(() => null);
+        if (resolver) raycast.hits.forEach(resolver.resolveTarget);
+      }
       const meta: PlayNoteMetadata = {
         version: 1,
         id,
@@ -931,15 +951,15 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
           yawDeg: Number(snap.yawDeg.toFixed(1)),
           pitchDeg: Number(snap.pitchDeg.toFixed(1)),
           fov: snap.cameraFov,
+          aspect: snap.cameraAspect,
+          focalLengthMm: snap.focalLengthMm,
+          eyeHeightM: snap.view === "first" ? snap.cameraPosition[1] - snap.playerPosition[1] : undefined,
           view: snap.view,
         },
         player: { position: snap.playerPosition },
-        viewport: {
-          width: window.innerWidth,
-          height: window.innerHeight,
-          devicePixelRatio: window.devicePixelRatio || 1,
-          mobile: isMobileViewport(),
-        },
+        viewport: snap.viewport,
+        capture: snap.capture,
+        target: raycast.hits[0] ?? null,
         highlights: shapes,
         raycast,
         source: snap.source,

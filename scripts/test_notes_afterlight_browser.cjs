@@ -13,7 +13,7 @@ const assert = require("node:assert/strict");
     page.setDefaultTimeout(240000);
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
-    await page.goto(`http://127.0.0.1:${server.httpServer.address().port}/afterlight?cam=H11&q=performance&pose=-153.55,58.01,148,-7`);
+    await page.goto(`http://127.0.0.1:${server.httpServer.address().port}/afterlight?cam=H11&t=midday&q=performance&pose=-153.55,58.01,148,-7`);
     await page.waitForFunction(() => window.__pilot?.frames > 0);
     if (await page.locator("#explore").isVisible()) {
       assert.equal(await page.locator("#pn-capture").isVisible(), false, "Note button over the title");
@@ -61,6 +61,14 @@ const assert = require("node:assert/strict");
 
     const { meta } = note;
     assert.equal(meta.source, "afterlight");
+    assert.equal(meta.capture.timeOfDay, "midday");
+    assert.equal(meta.capture.quality, "performance");
+    assert.equal(meta.capture.orientation, "landscape");
+    assert.equal(meta.camera.eyeHeightM, meta.camera.position[1] - meta.player.position[1]);
+    assert.ok(meta.camera.focalLengthMm > 0);
+    assert.equal(meta.camera.fov, 62);
+    assert.equal(meta.target.meshName, meta.raycast.hits[0].meshName);
+    assert.ok(meta.target.ownerFile, JSON.stringify(meta.target));
     assert.match(meta.build, /^[0-9a-f]{7}$/);
     assert.equal(meta.comment, "wall fades GFC");
     assert.ok(meta.raycast.hits.length > 0, "Nothing found under the mark");

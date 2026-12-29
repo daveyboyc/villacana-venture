@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import type { Settings } from "./pilot/config";
 import { asset } from "./asset";
 import { inspectionTargets, type InspectionTarget } from "./inspection-targets";
 import { createPlayNotes, type PlayNotesContextSnapshot, type PlayNotesController } from "./play-notes";
@@ -62,23 +63,43 @@ export function mountNotes({ source, scene, camera, canvas, ignoreObject, standi
     draw?.();
     const shot = picture(canvas), dir = camera.getWorldDirection(new THREE.Vector3());
     const { position, view } = standing();
+    // Use the running preset, including hero changes and unsaved URL overrides.
+    const pilot = (window as Window & { __pilot?: { store: { value: Settings } } }).__pilot;
+    const settings = source === "afterlight" ? pilot?.store.value : undefined;
+    const urls = links();
+    if (settings) {
+      const replay = new URL(urls.openUrl);
+      replay.searchParams.set("t", settings.time);
+      replay.searchParams.set("q", settings.quality);
+      urls.openUrl = replay.href;
+    }
     return {
       source,
       cleanDataUrl: shot.url,
-      imageWidth: shot.width,
-      imageHeight: shot.height,
+      capture: {
+        width: shot.width, height: shot.height,
+        orientation: shot.width === shot.height ? "square" : shot.width > shot.height ? "landscape" : "portrait",
+        timeOfDay: settings?.time, quality: settings?.quality,
+      },
+      viewport: {
+        width: window.innerWidth, height: window.innerHeight,
+        devicePixelRatio: window.devicePixelRatio || 1,
+        mobile: window.innerWidth <= 760 || (navigator.maxTouchPoints > 0 &&
+          window.matchMedia("(max-width: 900px), (max-height: 500px)").matches),
+      },
       cameraPosition: camera.position.toArray(),
       cameraQuaternion: camera.quaternion.toArray() as [number, number, number, number],
       cameraLookAt: view === "overview" ? position : camera.position.clone().add(dir).toArray(),
       cameraDirection: dir.toArray(),
-      cameraFov: camera.fov,
+      cameraFov: camera.getEffectiveFOV(),
+      focalLengthMm: camera.getFocalLength() * camera.zoom,
       cameraAspect: camera.aspect,
       yawDeg: ((Math.atan2(dir.x, -dir.z) * 180) / Math.PI + 360) % 360,
       pitchDeg: (Math.asin(dir.y) * 180) / Math.PI,
       view,
       playerPosition: position,
       area: areaAt(position[0], position[2]),
-      links: links(),
+      links: urls,
     };
   };
   const notes = createPlayNotes({ scene, hud, ignoreObject, captureSnapshot, resetInput, onBusyChange });
