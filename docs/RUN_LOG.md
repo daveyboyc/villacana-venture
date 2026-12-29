@@ -57,6 +57,14 @@ From run 1 (25 December 2026):
 - **Time and failures** · Started 23:10 UTC. The first keyboard run lost its GPU process under concurrent load. The repeated renderer used 336 × 189. The reviewer rechecked all ten Afterlight views after #724.
 - **Left open** · #652, #133 and #156. Keep the failed reverse and avoid treating the 24 cm between the limit and the last paving as a connection.
 
+### 28 December 2026 · Calle Elena 25, saved camera j5q0 (#722)
+
+- **TLDR** · [PR #726](https://github.com/daveyboyc/villacana-venture/pull/726) locates the likely entrance bay. The arch is still missing in Afterlight. The lane works past the planted wall. [Delivery and live replay](https://github.com/daveyboyc/villacana-venture/issues/722) belong on the open issue.
+- **Evidence** · [Photos, diagram and browser results](reviews/elena-722/README.md) · [Independent review](reviews/elena-722/independent/README.md). IMG_2507 and 2508 identify a second passage. The reviewer checked 45 keyboard and 47 touch samples on the 523ffb5 runtime. The saved ray hits generated stucco at station 16.65 m. The aligned courtyard edge is a survey lead. No measured opening, change to Base, access decision or finish upgrade.
+- **Review** · Keyboard and emulated touch at 521f8df. Independent photo and technical pass through d5ce3df, including the corrected station label and longer diagnostic startup wait. The north planter in cc02023 is outside this bay. Typecheck, build, reference, placement and geometry gates passed on the original runtime with six known source failures. Concurrent browser runs timed out at the first scene and a layout pin. Layout passed with a longer wait, 21 routes and 482 segments. The first local joins retry reached crossing 7 before the runner limit. All GitHub walks passed at b06054d. See the PR for final retries and CI. No physical handset test.
+- **Next** · #147 needs the two existing Elena 25 requests. Include a shifted street view, both arch feet, scale and the reverse. Preserve the gate until access is established. Coordinate #723 with #615.
+- **Possible lesson** · The replay viewport in j5q0 would select a 62° lens while the saved portrait used 78°. Trial recording the exported image dimensions alongside the viewport and checking the actual lens and centre ray against the next portrait and landscape uploads.
+
 ### 28 December 2026 · Silvia across Patricia · #644
 
 - **TLDR** · [#719](https://github.com/daveyboyc/villacana-venture/pull/719) records two disconnected approaches and two photo requests. No change to access or geometry. [#644](https://github.com/daveyboyc/villacana-venture/issues/644) remains open for construction and the delivery record.
