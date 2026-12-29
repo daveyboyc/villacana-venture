@@ -51,6 +51,12 @@ From run 1 (25 December 2026):
 
 [PR #740](https://github.com/daveyboyc/villacana-venture/pull/740) records the shared lantern and planting profile for #739. Compare [the saved Base camera](reviews/elena-739/README.md) against the finished entrance. Shared positions alone had allowed different support shapes and planting patterns. Preserve the Afterlight random sequence and test the longer return needed to touch the recessed pier in Base. Keep the scope local.
 
+### 29 December 2026 · Full Base coverage and preservation (#730)
+
+- Dispatched four independent builder and verifier pairs against 77d20fee. Recorded the seven existing draft tips in [the handover](resort-coverage/INHERITANCE.md).
+- [A evidence](reviews/wave1-A/README.md) includes six Elena controls, X3 and 17 independent challenges. The registry is unused by the scene until D. No grade change.
+- The initial sparse build omitted historic media. Restored the full checkout for generation. Serial browser runs recovered from GPU memory contention. Seven original patrols and 21 two-way Layout routes passed. Integrated #713 by rebuilding all three generated indexes, preserving the Middle Pool circuit and its extra patrol. Check PR #737 for final CI and deployment.
+
 ### 28 December 2026 · Middle Pool stone circuit, round three (#615)
 - **Asked for:** Dave approved a third round after two rejections, to fix the four listed faults.
 - **Evidence:** IMG_2192, IMG_2505 and IMG_2678, with overhead drawings of both gate corners from the running scene.
