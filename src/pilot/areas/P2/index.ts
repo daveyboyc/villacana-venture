@@ -1,4 +1,5 @@
 import { baseLayer } from "../../coverage/baseLoader";
+import { coastHouses, southeastRow } from "../../coverage/houseBlocks";
 import { southGarden } from "../L3";
 import { addBeach } from "../B3";
 import { addDetails } from "./details";
@@ -39,16 +40,18 @@ function distance(line: Vec2[], x: number, z: number) {
 }
 
 // The same inland edge as the sand bank. Context only, no access to the gardens.
-function garden(edge: Vec2[], height: (x: number, z: number) => number) {
+const gardenDepth = 36;
+function garden(edge: Vec2[], height: (x: number, z: number) => number, start = 0) {
   const pos: number[] = [],
     idx: number[] = [];
   for (const [x, z] of edge) {
-    for (let i = 0; i <= 36; i++) {
+    for (let i = start; i <= start + gardenDepth; i++) {
       const px = x - i * 0.65,
         pz = z - i * 0.76;
       const k = pos.length / 3;
       pos.push(px, height(px, pz) - 0.015, pz);
-      if (k >= 37 && i) idx.push(k - 38, k - 1, k, k - 38, k, k - 37);
+      const prev = k - (gardenDepth + 1);
+      if (prev >= 0 && i > start) idx.push(prev - 1, k - 1, k, prev - 1, k, prev);
     }
   }
   const geo = new THREE.BufferGeometry();
@@ -226,32 +229,41 @@ export async function buildCoast(
       (ring) => pointInRing(x, z, ring) || distance(ring, x, z) < 0.23,
     );
   };
-  const base = baseLayer(group, [
-    {
-      id: "coast-backdrop", standardMaterials: true,
-      async build(stage, _solids, shared) {
-        const { backdropTrees } = await import("../../coverage/coastTrees");
-        await backdropTrees(stage, shared, group, sea.seaY, map.pools);
-      },
-    },
-    {
-      id: "barraka-terrace", standardMaterials: true,
-      async build(stage, solids) {
-        const { buildTerrace } = await import("../../coverage/coast");
-        buildTerrace(stage, solids, sf, sea.y);
-      },
-    },
-    {
-      id: "barraka-lounge", standardMaterials: true,
-      async build(stage, solids) {
-        const { buildLounge } = await import("../../coverage/coast");
-        buildLounge(stage, solids, sf, sea.y);
-      },
-    },
-  ]);
   return {
-    base,
     group,
+    base: baseLayer(group, [
+      // Continue the existing lawn from its last vertex row under the rear houses only.
+      {
+        id: southeastRow.id + "-ground", standardMaterials: true,
+        build(stage) {
+          const backing = garden(sea.edge.filter(([x]) => x >= 52 && x <= 105), inland, gardenDepth);
+          backing.name = southeastRow.id + "-ground";
+          stage.add(backing);
+        },
+      },
+      coastHouses(southeastRow),
+      {
+        id: "coast-backdrop", standardMaterials: true,
+        async build(stage, _solids, shared) {
+          const { backdropTrees } = await import("../../coverage/coastTrees");
+          await backdropTrees(stage, shared, group, sea.seaY, map.pools);
+        },
+      },
+      {
+        id: "barraka-terrace", standardMaterials: true,
+        async build(stage, solids) {
+          const { buildTerrace } = await import("../../coverage/coast");
+          buildTerrace(stage, solids, sf, sea.y);
+        },
+      },
+      {
+        id: "barraka-lounge", standardMaterials: true,
+        async build(stage, solids) {
+          const { buildLounge } = await import("../../coverage/coast");
+          buildLounge(stage, solids, sf, sea.y);
+        },
+      },
+    ]),
     groundY,
     walkable,
     surfaceAt,
