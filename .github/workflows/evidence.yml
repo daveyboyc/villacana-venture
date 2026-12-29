@@ -6,24 +6,30 @@ permissions:
 jobs:
   placement-evidence:
     runs-on: ubuntu-latest
+    env:
+      PLACEMENT_BASE: ${{ github.event.pull_request.base.sha }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: python3 -m pip install Pillow==11.3.0
-      - run: python3 scripts/assign_photo_map.py
-      - run: python3 scripts/build_references.py --check
+      # Compare the synthetic merge to its base before rebuilding in this temporary checkout.
+      - name: Flag PR edits to bot-owned indexes
+        run: |
+          git diff --name-only --no-renames "$PLACEMENT_BASE" HEAD -- public/path-network.json public/reference-index.json refs/graph.json |
+          while read -r path; do
+            echo "::warning file=$path::Leave $path out of builder PRs. Main rebuilds it after merge."
+          done
+      - uses: ./.github/actions/rebuild-indexes
       - run: python3 scripts/test_model_loop.py
       - run: python3 scripts/test_photo_assignment.py && python3 scripts/test_reference_index.py && python3 scripts/test_placement_verification.py && python3 scripts/test_path_network.py && python3 scripts/test_path_network_inventory.py && python3 scripts/test_drive_intake.py
       - run: python3 scripts/test_gh_pages_publish.py
       - run: python3 scripts/build_reference_packs.py --check
       - run: python3 scripts/test_reference_packs.py
-      # Before the placement check, which may stay red on a merge: a failed step stops the ones after it.
       - name: Generated evidence must be committed
-        run: git diff --exit-code -- refs public/reference-index.json public/photos-ref/assignments.json public/photos-ref/evidence-graph.json public/path-network.json public/path-network public/photo-loop.json public/scorecard.json
+        run: |
+          changes=$(git status --porcelain -- refs ':(exclude)refs/graph.json' public/photos-ref/assignments.json public/photos-ref/evidence-graph.json public/path-network public/photo-loop.json public/scorecard.json public/confidence.json)
+          if [[ -n "$changes" ]]; then
+            echo "$changes"
+            exit 1
+          fi
       - run: python3 scripts/check_placement_changes.py --base "$PLACEMENT_BASE"
-        env:
-          PLACEMENT_BASE: ${{ github.event.pull_request.base.sha }}
