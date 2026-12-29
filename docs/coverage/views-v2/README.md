@@ -30,6 +30,8 @@ node scripts/coverage/views.cjs --v2 --check --rollback --out layout-checks.loca
 
 For a short diagnostic use `--phase afterlight --ids H1,H9,note13,note17`, or substitute `layout` or `details`. The three phases can write sequentially to the same fresh directory. `--phase assemble --out layout-checks.local/fresh` builds a candidate manifest there. Never mix rollback captures with the enabled run. Check both profiles and review image differences before proposing an update. A new baseline needs independent review. The fresh check writes `differences.json`, ordered by the largest average absolute channel difference in a 24 × 16 grid. Review the original images even for a small score. The grid only orders the work.
 
+For visual comparisons rerun the full ordered matrix with the same host and browser. The collector samples the first displayed frame after a camera change. It retains the active region’s lighting, including any hero-specific settings when moving to a custom pose. Exposure, foliage, water and the preceding view can affect the pixels. A short run can reproduce a blocked view or a missing object, but cannot establish a brightness change on its own. Compare the two H11 golden frames in the review before attributing differences to construction.
+
 ## Reading the evidence
 
 - The [pinned heroes](../../../scripts/coverage/protected/heroes.json) preserve the original composition options and nominal lens. The actual desktop vertical field is 62° at 800 × 450. Each camera has a source link, access and finish maps. These links navigate to a vicinity. The captures use exact diagnostic poses, including locations that may fall back in the visitor player.

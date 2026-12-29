@@ -1,6 +1,6 @@
 # Before construction · protected Afterlight views
 
-[Camera pairs by area](cameras.md) · [How to reproduce and measure](../../coverage/views-v2/README.md) · [Issue #750](https://github.com/daveyboyc/villacana-venture/issues/750) · [PR #786](https://github.com/daveyboyc/villacana-venture/pull/786)
+[Camera pairs by area](cameras.md) · [Base candidates](candidates.md) · [How to reproduce and measure](../../coverage/views-v2/README.md) · [Issue #750](https://github.com/daveyboyc/villacana-venture/issues/750) · [PR #786](https://github.com/daveyboyc/villacana-venture/pull/786)
 
 The visitor scene is unchanged. The [capture manifest](../../coverage/views-v2/baseline.json) pairs the original controls with actual cameras in Base Layout, Base Details and Afterlight, each at midday and golden hour. Review the original alongside the three views before replacing anything. Keep disputed objects visible until independently resolved. No placement, photo, access, route or area grade changes.
 
@@ -38,3 +38,29 @@ node scripts/coverage/views.cjs --v2 --check --rollback --out docs/reviews/cover
 ```
 
 The first assertion expected all 18 sampled Elena meshes to survive. It caught the two light batches that the same [inheritance switch](../../../src/pilot/scene/streetLanterns.ts) intentionally removes. The revised guard requires both batches (6 and 12 instances) and all 38 pergola parts to disappear, and the other 16 sampled meshes to remain unchanged. All four cameras kept their eye level and walkability in both lights. A separate negative fixture removes the W1 pot. This is a camera and mesh control. It does not approve any path through the patio.
+
+## Builder checks
+
+Visual collection ran on `42d7e570`, followed by map and rollback captures at `aa760321`. The visitor runtime, datasets and three shared indexes match `db4f253f`. The [software timings](../../coverage/views-v2/README.md) use the same visitor runtime. The changes after collection affect the checks and records only.
+
+| Check | Observed result |
+|---|---|
+| V2 frozen and collected checks | 71 poses × 6 images. Of 426 frames, 414 were captured, six blocked and six diagnostic. The collected frames match the copies stored here. The lawn and both deck poses fail the walkthrough standing test. |
+| Negative and positive fixtures | Ten tests passed, including a wrong eye, wrong light, blank JPEG, hidden prop, duplicated prop, changed geometry, retained lamp and missing pot. |
+| `npm run typecheck` and `npm --ignore-scripts run build` | Dashboard check, TypeScript and Vite passed. Large chunk warning remains. Skipped index-writing lifecycle hooks while #725 holds the slot. |
+| `python3 scripts/check_placement_changes.py --base origin/main` | Passed. No geometry changes submitted for approval. |
+| `python3 scripts/geometry_check.py --only source` and `--only scene --base origin/main` | 56 of 62 source checks passed with six known failures. 133 scene faults reported, zero new or worse. No baseline adjustment. |
+| `npm run test:layout` | 21 routes in both directions, 482 segments, both gate states and material groups passed. No browser errors. |
+| `npm run test:afterlight` | Elena, Middle Pool, joins, Eva, Jorge, South Pool, paseo and beach passed. Ten directed crossings and both closed Dalí returns succeeded. P2E remains cut off behind the private Guillermo gate. Picasso → Eva took 180,381 ms in this separate software walk. The #749 graph remains independent. |
+| Protected controls | Six Elena views plus H8, NP1, NP6 and NP7 in both lights. Eight tests in `python3 scripts/test_review_north.py` passed. No scene or shared renderer edits to trigger the separate 120-frame production review. No new visual score. |
+| `--v2 --certify` | Rejected the missing physical handset measurements. The loading veil appeared on 12 of 12 measured legs. No construction clearance. |
+
+## Independent captures
+
+A fresh reviewer used detached `aa76032147f559d33949553f5995ceef1056f266` on port 5875. The [32 independent images and camera receipts](independent) cover the six Elena controls and saved notes 13 and 17 in Afterlight, plus H1, H9 and both notes in Layout and Details, always in both lights. See the [PR discussion](https://github.com/daveyboyc/villacana-venture/pull/786) for the exact revision reviewed and independent verdict.
+
+- Compare [H1](independent/H1-layout-midday.jpg) with [H9](independent/H9-layout-midday.jpg) and its [golden wall](independent/H9-layout-golden.jpg). Moving the blank H9 frame to H1 must fail even after recomputing the digest.
+- [H11 in the shorter replay](independent/H11-afterlight-golden.jpg) is darker than [the full run](frames/H11-afterlight-golden.jpg). The drain, steps and ramp remain visible in the same places. H6 and H12 are context views. These images cannot establish a brightness regression or photographic pose alignment.
+- Compare [Miguel](independent/note13-afterlight-golden.jpg) and [the patio](independent/note17-afterlight-midday.jpg) with their originals above. The same disputed features remain. These checks preserve the questions for the area owners.
+
+All 32 camera records and sightline classifications matched their corresponding builder rows, including four blocked Base frames. Twelve JPEGs were byte-identical. The Base and Afterlight cameras use separate vertical datums. At H1 the two Y readings were 2.482 and 1.753 m, at H9 2.661 and 2.107 m, at #765 2.859 and 2.222 m, and at #769 1.795 and 1.623 m. Preserve those differences when interpreting occlusion.

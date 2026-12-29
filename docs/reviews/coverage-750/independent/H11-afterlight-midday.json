@@ -1,0 +1,32 @@
+{
+  "revision": "aa76032147f559d33949553f5995ceef1056f266",
+  "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+  "browser": "156.0.8078.79",
+  "recordedAt": "2026-12-29T14:43:33.738Z",
+  "rollback": false,
+  "id": "H11",
+  "mode": "afterlight",
+  "light": "midday",
+  "camera": {
+    "position": [
+      -151.8,
+      1.62,
+      56.7
+    ],
+    "yaw": 238.99999999999997,
+    "pitch": -10.999999999999998,
+    "fov": 62,
+    "aspect": 1.7777777777777777,
+    "light": "midday",
+    "region": "elena",
+    "quality": "performance",
+    "walkable": true
+  },
+  "size": [
+    800,
+    450
+  ],
+  "dpr": 1,
+  "sha256": "1125451c973346476438b4189be22d2e18f28c5ab52f5af310fa94c342737942",
+  "findings": []
+}
