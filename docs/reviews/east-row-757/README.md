@@ -1,6 +1,6 @@
 # East row houses · #757
 
-Builder evidence, stacked on #789. Not an independent review, a placement approval or an area sign-off.
+Builder evidence. #789, which this builds on, is now on main. Not an independent review, a placement approval or an area sign-off.
 
 ## Scope
 
