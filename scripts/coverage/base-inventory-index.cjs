@@ -4,6 +4,7 @@ const { createReadStream, readFileSync, writeFileSync, existsSync } = require('n
 const { createInterface } = require('node:readline');
 const { createGunzip, gzipSync } = require('node:zlib');
 const { createHash } = require('node:crypto');
+const { execFileSync } = require('node:child_process');
 const assert = require('node:assert/strict');
 const { fingerprint } = require('./base-inventory.cjs');
 
@@ -15,6 +16,8 @@ function areaEvidence(photos,features) {
   const rows = [];
   const ids = new Set(features.map(r => r.id));
   const refs = new Map(photos.map(r => [r.id,r.digest]));
+  const paths = new Map(read('public/reference-index.json').references.map(r=>[r.id,r.sourcePath]));
+  const git = (...args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:16000000}).trim();
   for (const {id} of read('data/areas.json').areas) {
     if (id === 'whole-resort') continue;
     const dir = 'docs/coverage/areas/'+id+'/';
@@ -23,12 +26,28 @@ function areaEvidence(photos,features) {
     const legacy = prior || records.filter(r=>r.category==='feature');
     const ledger = dir+(existsSync(dir+'photos.json') ? 'photos.json' : 'photos.md');
     const text = readFileSync(ledger,'utf8');
-    const matches = [], unmatched = [];
+    // Two ledgers only link filenames. Compare the actual file against its blob
+    // at the commit that last touched the ledger, not an assumed camera match.
+    const ledgerCommit = git('log','-1','--format=%H','--',ledger);
+    const tree = new Map(git('ls-tree','-r',ledgerCommit,'--','public/photos-ref','reference')
+      .split('\n').map(line=>{const [meta,path]=line.split('\t');return [path,meta.split(' ')[2]];}));
+    const matches = [], blobMatches = [], unmatched = [];
     for (const [name,digest] of refs) {
       if (digest && text.includes(digest.slice(0,16))) matches.push(name);
-      else if (text.includes(name)) unmatched.push(name);
+      else {
+        const path = paths.get(name);
+        if (!text.includes(name) && !(path && text.includes(path))) continue;
+        if (digest && path && tree.has(path)) {
+          const data = readFileSync(path);
+          assert.equal(hash(data),digest);
+          const blob = createHash('sha1').update('blob '+data.length+'\0').update(data).digest('hex');
+          if (tree.get(path)===blob) { blobMatches.push(name); continue; }
+        }
+        unmatched.push(name);
+      }
     }
-    rows.push({id,revision,ledger,ledgerHash:hash(text),matchingPhotoDigests:matches.sort(),
+    rows.push({id,revision,ledger,ledgerCommit,ledgerHash:hash(text),matchingPhotoDigests:matches.sort(),
+      matchingHistoricalBlobs:blobMatches.sort(),
       mentionedWithoutMatchingDigest:unmatched.sort(),
       previousFeatures:legacy.length,missingPriorIds:legacy.filter(r=>!ids.has(r.id)).map(r=>r.id),
       currentSourceCandidates:features.filter(r=>r.areas.includes(id)).map(r=>r.id).sort()});
@@ -39,6 +58,7 @@ function areaEvidence(photos,features) {
 async function compact(file) {
   const stream = createGunzip();
   createReadStream(file).on('error',e=>stream.destroy(e)).pipe(stream);
+  const bySource = new Map();
   const snapshot = {}, parts = new Map(), seen = new Set(), byMode = {}, afterlight = {};
   for await (const line of createInterface({input:stream})) {
     const row = JSON.parse(line);
@@ -49,10 +69,16 @@ async function compact(file) {
     const {mode,rows} = row;
     byMode[mode] = (byMode[mode] || 0) + rows.length;
     if (row.reason) continue;
+    for (const [,,,sources] of rows) {
+      const source = sources.length===1 ? sources[0] : sources.length ? 'ambiguous' : 'unlinked';
+      if (!bySource.has(source)) bySource.set(source,{});
+      const counts = bySource.get(source);
+      counts[mode] = (counts[mode] || 0) + 1;
+    }
     const mask = {layout:1,details:2,small:4}[mode];
     if (!mask) {
       (afterlight[mode] ??= []).push({name:row.name,visible:row.visible,
-        members:rows.map(([id,part])=>id==='unresolved:'+part ? part : [id,part])});
+        members:rows.map(([id,part,,sources])=>id==='unresolved:'+part && !sources.length ? part : [id,part,sources])});
       continue;
     }
     for (const [id,part] of rows) {
@@ -84,8 +110,19 @@ async function compact(file) {
     if (!byFeature.has(key)) byFeature.set(key,[]);
     byFeature.get(key).push([id,check.result]);
   }
+  const historical = new Set(areas.flatMap(a=>a.matchingHistoricalBlobs));
+  const observations = Object.fromEntries(bySource);
+  const sourceChecks = features.map(f=>({id:f.id,observations:observations[f.id] || {},
+    evidence:f.evidence,priorChecks:byFeature.get(f.id) || []}));
+  for (const [mode,m] of Object.entries(summary.modes)) {
+    const all = sourceChecks.reduce((n,r)=>n+(r.observations[mode] || 0),0);
+    const unresolved = (observations.unlinked?.[mode] || 0) + (observations.ambiguous?.[mode] || 0);
+    assert.equal(all+unresolved+m.excluded,m.observations);
+  }
   const evidence = {revision:snapshot.revision,originals:photos.length,matchedPriorDigests:checked.size,
-    legacyChecks:Object.fromEntries(byFeature),
+    historicalBlobsOnly:[...historical].filter(id=>!checked.has(id)).length,
+    noPriorFileMatch:photos.filter(p=>!checked.has(p.id) && !historical.has(p.id)).map(p=>p.id),
+    unlinked:observations.unlinked,ambiguous:observations.ambiguous,sourceChecks,
     noPriorDigest:photos.filter(p=>!checked.has(p.id)).map(p=>p.id),areas};
   writeFileSync(out+'evidence.json',JSON.stringify(evidence,null,2)+'\n');
   const packed = gzipSync(JSON.stringify(snapshot)+'\n');
