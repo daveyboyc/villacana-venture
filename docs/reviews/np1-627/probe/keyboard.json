@@ -1,0 +1,887 @@
+{
+  "browser": "156.0.8078.79",
+  "viewport": {
+    "width": 384,
+    "height": 216
+  },
+  "drawAll": false,
+  "walks": {
+    "main": {
+      "kind": "stairs",
+      "open": true,
+      "start": {
+        "xyz": [
+          -162.35,
+          1.6193,
+          22.56
+        ],
+        "yaw": -154.6621,
+        "pitch": -14.8903,
+        "fov": 62,
+        "ground": 0,
+        "surface": "tile"
+      },
+      "to": [
+        -164.0694,
+        26.1912
+      ],
+      "targetOpen": true,
+      "outward": {
+        "xyz": [
+          -164.1096,
+          2.0669,
+          26.2763
+        ],
+        "yaw": -154.6621,
+        "pitch": -15.054,
+        "fov": 62,
+        "ground": 0.45,
+        "surface": "tile",
+        "levels": [
+          0,
+          0.15,
+          0.3,
+          0.45
+        ],
+        "frames": 96,
+        "blocked": 0,
+        "contact": false,
+        "remaining": 0.0941
+      },
+      "back": {
+        "xyz": [
+          -162.3109,
+          1.6232,
+          22.4773
+        ],
+        "yaw": -154.6621,
+        "pitch": -14.898,
+        "fov": 62,
+        "ground": 0,
+        "surface": "tile",
+        "levels": [
+          0.45,
+          0.3,
+          0.15,
+          0
+        ],
+        "frames": 93,
+        "blocked": 0,
+        "contact": false,
+        "remaining": 0.0915
+      }
+    },
+    "west": {
+      "kind": "stairs",
+      "open": true,
+      "start": {
+        "xyz": [
+          -171.4514,
+          1.6231,
+          27.2117
+        ],
+        "yaw": 147.4255,
+        "pitch": -14.8988,
+        "fov": 62,
+        "ground": 0,
+        "surface": "tile"
+      },
+      "to": [
+        -170.3746,
+        28.8971
+      ],
+      "targetOpen": true,
+      "outward": {
+        "xyz": [
+          -170.3446,
+          2.0726,
+          28.9442
+        ],
+        "yaw": 147.4255,
+        "pitch": -15.1137,
+        "fov": 62,
+        "ground": 0.45,
+        "surface": "tile",
+        "levels": [
+          0,
+          0.15,
+          0.3,
+          0.45
+        ],
+        "frames": 13,
+        "blocked": 0,
+        "contact": false,
+        "remaining": 0.0558
+      },
+      "back": {
+        "xyz": [
+          -171.4464,
+          1.6165,
+          27.2196
+        ],
+        "yaw": 147.4255,
+        "pitch": -14.9067,
+        "fov": 62,
+        "ground": 0,
+        "surface": "tile",
+        "levels": [
+          0.45,
+          0.3,
+          0.15,
+          0
+        ],
+        "frames": 34,
+        "blocked": 0,
+        "contact": false,
+        "remaining": 0.0093
+      }
+    },
+    "lawn": {
+      "kind": "level",
+      "open": true,
+      "start": {
+        "xyz": [
+          -170,
+          1.6164,
+          21.5
+        ],
+        "yaw": 21.8014,
+        "pitch": -14.9057,
+        "fov": 62,
+        "ground": 0,
+        "surface": "tile"
+      },
+      "to": [
+        -169,
+        19
+      ],
+      "targetOpen": true,
+      "outward": {
+        "xyz": [
+          -168.9691,
+          1.6228,
+          18.9229
+        ],
+        "yaw": 21.8014,
+        "pitch": -14.976,
+        "fov": 62,
+        "ground": 0,
+        "surface": "tile",
+        "levels": [
+          0
+        ],
+        "frames": 70,
+        "blocked": 0,
+        "contact": false,
+        "remaining": 0.0831
+      },
+      "back": {
+        "xyz": [
+          -170.0265,
+          1.6221,
+          21.5663
+        ],
+        "yaw": 21.8014,
+        "pitch": -15.0881,
+        "fov": 62,
+        "ground": 0,
+        "surface": "tile",
+        "levels": [
+          0
+        ],
+        "frames": 59,
+        "blocked": 0,
+        "contact": false,
+        "remaining": 0.0714
+      }
+    },
+    "gateway": {
+      "kind": "level",
+      "open": true,
+      "start": {
+        "xyz": [
+          -161,
+          1.6221,
+          25.4
+        ],
+        "yaw": -27.7738,
+        "pitch": -15.087,
+        "fov": 62,
+        "ground": 0,
+        "surface": "tile"
+      },
+      "to": [
+        -164.26,
+        19.21
+      ],
+      "targetOpen": true,
+      "outward": {
+        "xyz": [
+          -164.2302,
+          1.6241,
+          19.2665
+        ],
+        "yaw": -27.7738,
+        "pitch": -15.0069,
+        "fov": 62,
+        "ground": 0,
+        "surface": "tile",
+        "levels": [
+          0
+        ],
+        "frames": 123,
+        "blocked": 0,
+        "contact": false,
+        "remaining": 0.0639
+      },
+      "back": {
+        "xyz": [
+          -160.9712,
+          1.6194,
+          25.4546
+        ],
+        "yaw": -27.7738,
+        "pitch": -14.8861,
+        "fov": 62,
+        "ground": 0,
+        "surface": "tile",
+        "levels": [
+          0
+        ],
+        "frames": 148,
+        "blocked": 0,
+        "contact": false,
+        "remaining": 0.0618
+      }
+    },
+    "NP6-pier": {
+      "kind": "stop",
+      "open": true,
+      "start": {
+        "xyz": [
+          -162.35,
+          1.6193,
+          22.56
+        ],
+        "yaw": -145.9323,
+        "pitch": -14.8859,
+        "fov": 62,
+        "ground": 0,
+        "surface": "tile"
+      },
+      "to": [
+        -164,
+        25
+      ],
+      "targetOpen": false,
+      "outward": {
+        "xyz": [
+          -164.0087,
+          1.621,
+          24.8897
+        ],
+        "yaw": -145.9323,
+        "pitch": -15.0157,
+        "fov": 62,
+        "ground": 0,
+        "surface": "tile",
+        "levels": [
+          0
+        ],
+        "frames": 76,
+        "blocked": 0,
+        "contact": true,
+        "remaining": 0.1106
+      },
+      "back": {
+        "xyz": [
+          -162.2104,
+          1.6165,
+          22.3639
+        ],
+        "yaw": -144.5501,
+        "pitch": -15.0294,
+        "fov": 62,
+        "ground": 0,
+        "surface": "tile",
+        "levels": [
+          0
+        ],
+        "frames": 51,
+        "blocked": 0,
+        "contact": false,
+        "remaining": 0.2407
+      }
+    },
+    "curved-wall": {
+      "kind": "stop",
+      "open": true,
+      "start": {
+        "xyz": [
+          -165,
+          1.6164,
+          24
+        ],
+        "yaw": 180,
+        "pitch": -15.0277,
+        "fov": 62,
+        "ground": 0,
+        "surface": "tile"
+      },
+      "to": [
+        -165,
+        25
+      ],
+      "targetOpen": false,
+      "outward": {
+        "xyz": [
+          -165,
+          1.6209,
+          24.6554
+        ],
+        "yaw": 180,
+        "pitch": -14.943,
+        "fov": 62,
+        "ground": 0,
+        "surface": "tile",
+        "levels": [
+          0
+        ],
+        "frames": 27,
+        "blocked": 0,
+        "contact": true,
+        "remaining": 0.3446
+      },
+      "back": {
+        "xyz": [
+          -165.0001,
+          1.624,
+          23.9039
+        ],
+        "yaw": 180,
+        "pitch": -14.8865,
+        "fov": 62,
+        "ground": 0,
+        "surface": "tile",
+        "levels": [
+          0
+        ],
+        "frames": 20,
+        "blocked": 0,
+        "contact": false,
+        "remaining": 0.0961
+      }
+    },
+    "west-wall": {
+      "kind": "stop",
+      "open": true,
+      "start": {
+        "xyz": [
+          -170,
+          1.6238,
+          26.5
+        ],
+        "yaw": 180,
+        "pitch": -14.8862,
+        "fov": 62,
+        "ground": 0,
+        "surface": "tile"
+      },
+      "to": [
+        -170,
+        27.5
+      ],
+      "targetOpen": false,
+      "outward": {
+        "xyz": [
+          -170,
+          1.6195,
+          27.1396
+        ],
+        "yaw": 180,
+        "pitch": -14.9094,
+        "fov": 62,
+        "ground": 0,
+        "surface": "tile",
+        "levels": [
+          0
+        ],
+        "frames": 8,
+        "blocked": 0,
+        "contact": true,
+        "remaining": 0.3604
+      },
+      "back": {
+        "xyz": [
+          -170,
+          1.6175,
+          26.4382
+        ],
+        "yaw": 180,
+        "pitch": -15.044,
+        "fov": 62,
+        "ground": 0,
+        "surface": "tile",
+        "levels": [
+          0
+        ],
+        "frames": 3,
+        "blocked": 0,
+        "contact": false,
+        "remaining": 0.0618
+      }
+    },
+    "east-door": {
+      "kind": "stop",
+      "open": true,
+      "start": {
+        "xyz": [
+          -164.0304,
+          2.0675,
+          29.6486
+        ],
+        "yaw": 147.2889,
+        "pitch": -15.0455,
+        "fov": 62,
+        "ground": 0.45,
+        "surface": "tile"
+      },
+      "to": [
+        -163.49,
+        30.49
+      ],
+      "targetOpen": false,
+      "outward": {
+        "xyz": [
+          -163.7205,
+          2.1319,
+          30.0797
+        ],
+        "yaw": 147.2889,
+        "pitch": -15.0797,
+        "fov": 62,
+        "ground": 0.6,
+        "surface": "tile",
+        "levels": [
+          0.45,
+          0.6
+        ],
+        "frames": 17,
+        "blocked": 0,
+        "contact": true,
+        "remaining": 0.4706
+      },
+      "back": {
+        "xyz": [
+          -164.0247,
+          2.0739,
+          29.6385
+        ],
+        "yaw": 144.2863,
+        "pitch": -15.1145,
+        "fov": 62,
+        "ground": 0.45,
+        "surface": "tile",
+        "levels": [
+          0.6,
+          0.45
+        ],
+        "frames": 16,
+        "blocked": 0,
+        "contact": false,
+        "remaining": 0.0117
+      }
+    },
+    "west-door": {
+      "kind": "stop",
+      "open": true,
+      "start": {
+        "xyz": [
+          -167.6086,
+          2.0739,
+          31.9111
+        ],
+        "yaw": 148.09,
+        "pitch": -15.1146,
+        "fov": 62,
+        "ground": 0.45,
+        "surface": "tile"
+      },
+      "to": [
+        -167.08,
+        32.76
+      ],
+      "targetOpen": false,
+      "outward": {
+        "xyz": [
+          -167.3045,
+          2.0736,
+          32.3472
+        ],
+        "yaw": 148.09,
+        "pitch": -15.1081,
+        "fov": 62,
+        "ground": 0.45,
+        "surface": "tile",
+        "levels": [
+          0.45
+        ],
+        "frames": 13,
+        "blocked": 0,
+        "contact": true,
+        "remaining": 0.4699
+      },
+      "back": {
+        "xyz": [
+          -167.625,
+          2.0689,
+          31.8687
+        ],
+        "yaw": 145.1121,
+        "pitch": -15.0455,
+        "fov": 62,
+        "ground": 0.45,
+        "surface": "tile",
+        "levels": [
+          0.45
+        ],
+        "frames": 16,
+        "blocked": 0,
+        "contact": false,
+        "remaining": 0.0454
+      }
+    },
+    "water": {
+      "kind": "stop",
+      "open": true,
+      "start": {
+        "xyz": [
+          -183.1,
+          1.6186,
+          24.6
+        ],
+        "yaw": 54.996,
+        "pitch": -15.0439,
+        "fov": 62,
+        "ground": 0,
+        "surface": "deck"
+      },
+      "to": [
+        -176.66,
+        20.09
+      ],
+      "targetOpen": false,
+      "outward": {
+        "xyz": [
+          -182.4868,
+          1.6162,
+          24.134
+        ],
+        "yaw": 54.996,
+        "pitch": -14.9459,
+        "fov": 62,
+        "ground": 0,
+        "surface": "deck",
+        "levels": [
+          0
+        ],
+        "frames": 11,
+        "blocked": 0,
+        "contact": true,
+        "remaining": 7.0927
+      },
+      "back": {
+        "xyz": [
+          -183.0794,
+          1.6216,
+          24.5842
+        ],
+        "yaw": 52.7693,
+        "pitch": -14.8872,
+        "fov": 62,
+        "ground": 0,
+        "surface": "deck",
+        "levels": [
+          0
+        ],
+        "frames": 16,
+        "blocked": 0,
+        "contact": false,
+        "remaining": 0.0259
+      }
+    }
+  },
+  "shots": {
+    "NP6-midday": {
+      "xyz": [
+        -162.35,
+        1.6217,
+        22.56
+      ],
+      "yaw": 170,
+      "pitch": -7.8867,
+      "fov": 62,
+      "ground": 0,
+      "surface": "tile",
+      "open": true,
+      "light": "midday",
+      "tier": "performance"
+    },
+    "H8-midday": {
+      "xyz": [
+        -183.1,
+        1.6187,
+        24.6
+      ],
+      "yaw": 78,
+      "pitch": -7.0233,
+      "fov": 62,
+      "ground": 0,
+      "surface": "deck",
+      "open": true,
+      "light": "midday",
+      "tier": "performance"
+    },
+    "H17-midday": {
+      "xyz": [
+        -170,
+        1.6169,
+        21.5
+      ],
+      "yaw": 278,
+      "pitch": -11.9474,
+      "fov": 62,
+      "ground": 0,
+      "surface": "tile",
+      "open": true,
+      "light": "midday",
+      "tier": "performance"
+    },
+    "main-foot-midday": {
+      "xyz": [
+        -162.35,
+        1.6235,
+        22.56
+      ],
+      "yaw": 205,
+      "pitch": -20.9185,
+      "fov": 62,
+      "ground": 0,
+      "surface": "tile",
+      "open": true,
+      "light": "midday",
+      "tier": "performance"
+    },
+    "main-raised-midday": {
+      "xyz": [
+        -164.5054,
+        2.0697,
+        27.0912
+      ],
+      "yaw": 25.85,
+      "pitch": -35.1132,
+      "fov": 62,
+      "ground": 0.45,
+      "surface": "tile",
+      "open": true,
+      "light": "midday",
+      "tier": "performance"
+    },
+    "west-foot-midday": {
+      "xyz": [
+        -171.4514,
+        1.6167,
+        27.2117
+      ],
+      "yaw": 147.42,
+      "pitch": -37.9154,
+      "fov": 62,
+      "ground": 0,
+      "surface": "tile",
+      "open": true,
+      "light": "midday",
+      "tier": "performance"
+    },
+    "west-raised-midday": {
+      "xyz": [
+        -169.8363,
+        2.0703,
+        29.7398
+      ],
+      "yaw": -32.58,
+      "pitch": -35.0975,
+      "fov": 62,
+      "ground": 0.45,
+      "surface": "tile",
+      "open": true,
+      "light": "midday",
+      "tier": "performance"
+    },
+    "main-low-midday": {
+      "xyz": [
+        -163.1975,
+        1.0503,
+        24.3913
+      ],
+      "yaw": 205.85,
+      "pitch": -27.015,
+      "fov": 62,
+      "ground": 0,
+      "surface": "tile",
+      "open": true,
+      "light": "midday",
+      "tier": "performance"
+    },
+    "west-low-midday": {
+      "xyz": [
+        -171.4514,
+        1.0515,
+        27.2117
+      ],
+      "yaw": 147.42,
+      "pitch": -26.9575,
+      "fov": 62,
+      "ground": 0,
+      "surface": "tile",
+      "open": true,
+      "light": "midday",
+      "tier": "performance"
+    },
+    "NP6-golden": {
+      "xyz": [
+        -162.35,
+        1.51,
+        22.56
+      ],
+      "yaw": 170,
+      "pitch": -8.0919,
+      "fov": 62,
+      "ground": 0,
+      "surface": "tile",
+      "open": true,
+      "light": "golden",
+      "tier": "performance"
+    },
+    "H8-golden": {
+      "xyz": [
+        -183.1,
+        1.5983,
+        24.6
+      ],
+      "yaw": 78,
+      "pitch": -6.9952,
+      "fov": 62,
+      "ground": 0,
+      "surface": "deck",
+      "open": true,
+      "light": "golden",
+      "tier": "performance"
+    },
+    "H17-golden": {
+      "xyz": [
+        -170,
+        1.6179,
+        21.5
+      ],
+      "yaw": 278,
+      "pitch": -12.0469,
+      "fov": 62,
+      "ground": 0,
+      "surface": "tile",
+      "open": true,
+      "light": "golden",
+      "tier": "performance"
+    },
+    "main-foot-golden": {
+      "xyz": [
+        -162.35,
+        1.6151,
+        22.56
+      ],
+      "yaw": 205,
+      "pitch": -20.8906,
+      "fov": 62,
+      "ground": 0,
+      "surface": "tile",
+      "open": true,
+      "light": "golden",
+      "tier": "performance"
+    },
+    "main-raised-golden": {
+      "xyz": [
+        -164.5054,
+        2.0735,
+        27.0912
+      ],
+      "yaw": 25.85,
+      "pitch": -34.8974,
+      "fov": 62,
+      "ground": 0.45,
+      "surface": "tile",
+      "open": true,
+      "light": "golden",
+      "tier": "performance"
+    },
+    "west-foot-golden": {
+      "xyz": [
+        -171.4514,
+        1.6221,
+        27.2117
+      ],
+      "yaw": 147.42,
+      "pitch": -38.075,
+      "fov": 62,
+      "ground": 0,
+      "surface": "tile",
+      "open": true,
+      "light": "golden",
+      "tier": "performance"
+    },
+    "west-raised-golden": {
+      "xyz": [
+        -169.8363,
+        2.0676,
+        29.7398
+      ],
+      "yaw": -32.58,
+      "pitch": -34.9531,
+      "fov": 62,
+      "ground": 0.45,
+      "surface": "tile",
+      "open": true,
+      "light": "golden",
+      "tier": "performance"
+    },
+    "main-low-golden": {
+      "xyz": [
+        -163.1975,
+        1.0474,
+        24.3913
+      ],
+      "yaw": 205.85,
+      "pitch": -26.9806,
+      "fov": 62,
+      "ground": 0,
+      "surface": "tile",
+      "open": true,
+      "light": "golden",
+      "tier": "performance"
+    },
+    "west-low-golden": {
+      "xyz": [
+        -171.4514,
+        1.0535,
+        27.2117
+      ],
+      "yaw": 147.42,
+      "pitch": -26.9049,
+      "fov": 62,
+      "ground": 0,
+      "surface": "tile",
+      "open": true,
+      "light": "golden",
+      "tier": "performance"
+    }
+  },
+  "errors": []
+}

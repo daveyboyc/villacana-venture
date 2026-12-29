@@ -726,7 +726,7 @@ function buildInspectionHatch(length: number, width: number): THREE.Group {
 }
 
 /** Compact white bullet CCTV camera head mounted under the Eva corner lantern (IMG_2552). */
-function buildLanternCctv(): THREE.Group {
+export function buildLanternCctv(): THREE.Group {
   const g = new THREE.Group();
   const white = standardMaterial({ color: "#ecebe6", roughness: 0.42 });
   const dark = standardMaterial({ color: "#191c1f", roughness: 0.25, metalness: 0.4 });

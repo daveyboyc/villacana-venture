@@ -1,3 +1,4 @@
+import { addEvaPosts } from "../../scene/streetLanterns";
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import map from "../../../../public/map/skeleton.json";
@@ -195,26 +196,7 @@ export async function buildEva(
     box("rail", -17.03, 0.727, 1.43, 0.04, 0.034, y, iron);
   for (const side of [-1, 1])
     box("notice", -16.153, side * 0.95, 0.025, 0.37, 0.27, 1.25, stone);
-  function lamp(s: number, d: number) {
-    box("base", s, d, 0.17, 0.3, 0.17, -0.07, iron);
-    box("iron", s, d, 0.075, 2.07, 0.075, 0.2, iron);
-    box("glass", s, d, 0.225, 0.35, 0.225, 2.24, paint(0xfcebc9));
-    for (const a of [-0.113, 0.113])
-      for (const b of [-0.113, 0.113])
-        box("frame", s + a, d + b, 0.021, 0.36, 0.021, 2.23, iron);
-    box("rim", s, d, 0.31, 0.045, 0.31, 2.57, iron);
-    mesh(
-      "cap",
-      new T.ConeGeometry(0.22, 0.2, 4).rotateY(Math.PI / 4),
-      iron,
-      s,
-      grade(s, d) + 2.71,
-      d,
-    );
-  }
-  lamp(-3.4, -1.9);
-  lamp(15.7, 1.02);
-  lamp(1.4, 60);
+  addEvaPosts(group, local, grade);
   // A continuous clipped core and overlapping crowns, with no detached cards.
   const foliage = new T.SphereGeometry(1, 10, 8);
   const greens = [0x506930, 0x496023, 0x637a38, 0x3f602e].map(paint);
@@ -326,7 +308,6 @@ export async function buildEva(
       paint(0xe9ad47),
     ).rotation.z = Math.PI / 4;
   }
-  lamp(32.95, 1.04);
   box("separator", 16.77, 0, 0.085, 0.022, 1.2, -0.019, stone);
   box("grate", 17.37, 0.33, 0.38, 0.025, 0.38, -0.021, brick);
   for (let i = 0; i < 8; i++)

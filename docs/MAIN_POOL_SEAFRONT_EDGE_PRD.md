@@ -142,8 +142,8 @@ with Show details), plus the lowered edge within 0.3 m of the survey.
   `lowerArea` edge and its terrain cells) merges before C's integrator (C steps 4-6) starts editing these
   files; C's per-photo solves (C steps 0-3) can run alongside it. `photo_poses.json` entries may be edited in parallel, one photo per agent; rebase
   before merging and regenerate `refs/` after the rebase.
-- Merge your own PR when its checks pass (AGENTS.md "Merging"); red checks that fail on `main` too are
-  recorded in one PR comment.
+- Hand the PR to Villacana under the [merge rules](../AGENTS.md#merging). Record checks that also fail on `main`
+  in one PR comment.
 
 ## 5. Checks for each PR
 

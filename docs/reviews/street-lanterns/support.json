@@ -1,0 +1,780 @@
+[
+  {
+    "region": "elena",
+    "rows": [
+      {
+        "id": "elena-south-lamp",
+        "xyz": [
+          -151.92837524414062,
+          0.1080000028014183,
+          58.49637985229492
+        ],
+        "hits": [
+          [
+            "doormats",
+            0
+          ],
+          [
+            "ground",
+            -0.108
+          ]
+        ],
+        "triangles": 1804,
+        "parts": [
+          "elena-south-lamp:post",
+          "elena-south-lamp:frame",
+          "elena-south-lamp:roof",
+          "elena-south-lamp:lamp",
+          "elena-south-lamp:glass"
+        ],
+        "walkable": false
+      },
+      {
+        "id": "cervantes-west-pad",
+        "xyz": [
+          -187.35342407226562,
+          1.0540000200271606,
+          75.70020294189453
+        ],
+        "hits": [
+          [
+            "W1-coping",
+            0
+          ],
+          [
+            "W1-lawn",
+            -0.036
+          ],
+          [
+            "ground",
+            -1.054
+          ]
+        ],
+        "triangles": 1804,
+        "parts": [
+          "cervantes-west-pad:post",
+          "cervantes-west-pad:frame",
+          "cervantes-west-pad:roof",
+          "cervantes-west-pad:lamp",
+          "cervantes-west-pad:glass"
+        ],
+        "walkable": false
+      },
+      {
+        "id": "cervantes-east-further-lantern",
+        "xyz": [
+          -111.71503448486328,
+          -0.27000001072883606,
+          31.466384887695312
+        ],
+        "hits": [
+          [
+            "E1-",
+            0
+          ],
+          [
+            "E1-",
+            -0.014
+          ]
+        ],
+        "triangles": 1804,
+        "parts": [
+          "cervantes-east-further-lantern:post",
+          "cervantes-east-further-lantern:frame",
+          "cervantes-east-further-lantern:roof",
+          "cervantes-east-further-lantern:lamp",
+          "cervantes-east-further-lantern:glass"
+        ],
+        "walkable": false
+      },
+      {
+        "id": "cervantes-east-junction-lantern",
+        "xyz": [
+          -78.30000305175781,
+          0.21647901833057404,
+          10.300000190734863
+        ],
+        "hits": [
+          [
+            "X3-x3-plaster-clean",
+            0
+          ],
+          [
+            "X3-mesh",
+            -0.2104
+          ],
+          [
+            "X3-mesh",
+            -0.4881
+          ],
+          [
+            "X3-mesh",
+            -0.8083
+          ]
+        ],
+        "triangles": 1804,
+        "parts": [
+          "cervantes-east-junction-lantern:post",
+          "cervantes-east-junction-lantern:frame",
+          "cervantes-east-junction-lantern:roof",
+          "cervantes-east-junction-lantern:lamp",
+          "cervantes-east-junction-lantern:glass"
+        ],
+        "walkable": false
+      },
+      {
+        "id": "plinth-lantern",
+        "xyz": [
+          -117.2699966430664,
+          0.7824500203132629,
+          -60.2400016784668
+        ],
+        "hits": [
+          [
+            "X3-mesh",
+            0.0006
+          ],
+          [
+            "X3-mesh",
+            -0.3936
+          ]
+        ],
+        "triangles": 1804,
+        "parts": [
+          "plinth-lantern:post",
+          "plinth-lantern:frame",
+          "plinth-lantern:roof",
+          "plinth-lantern:lamp",
+          "plinth-lantern:glass"
+        ],
+        "walkable": false
+      },
+      {
+        "id": "eva-west-lantern",
+        "xyz": [
+          -167.39405822753906,
+          0.8781999945640564,
+          117.87383270263672
+        ],
+        "hits": [
+          [
+            "W2-lawn",
+            0
+          ],
+          [
+            "ground",
+            -0.8782
+          ]
+        ],
+        "triangles": 1804,
+        "parts": [
+          "eva-west-lantern:post",
+          "eva-west-lantern:frame",
+          "eva-west-lantern:roof",
+          "eva-west-lantern:lamp",
+          "eva-west-lantern:glass"
+        ],
+        "walkable": false
+      },
+      {
+        "id": "dali-house-lanterns-0",
+        "xyz": [
+          -226.99000549316406,
+          0,
+          5.429999828338623
+        ],
+        "hits": [
+          [
+            "ground",
+            0
+          ],
+          [
+            "D2-",
+            -0.12
+          ]
+        ],
+        "triangles": 1804,
+        "parts": [
+          "dali-house-lanterns-0:post",
+          "dali-house-lanterns-0:frame",
+          "dali-house-lanterns-0:roof",
+          "dali-house-lanterns-0:lamp",
+          "dali-house-lanterns-0:glass"
+        ],
+        "walkable": false
+      },
+      {
+        "id": "dali-house-lanterns-1",
+        "xyz": [
+          -219.57000732421875,
+          0.8500000238418579,
+          20.510000228881836
+        ],
+        "hits": [
+          [
+            "D2-",
+            0
+          ],
+          [
+            "ground",
+            -0.85
+          ],
+          [
+            "D2-",
+            -0.97
+          ]
+        ],
+        "triangles": 1804,
+        "parts": [
+          "dali-house-lanterns-1:post",
+          "dali-house-lanterns-1:frame",
+          "dali-house-lanterns-1:roof",
+          "dali-house-lanterns-1:lamp",
+          "dali-house-lanterns-1:glass"
+        ],
+        "walkable": false
+      },
+      {
+        "id": "dali-house-lanterns-2",
+        "xyz": [
+          -209.69000244140625,
+          0.8500000238418579,
+          37.95000076293945
+        ],
+        "hits": [
+          [
+            "D2-",
+            0
+          ],
+          [
+            "ground",
+            -0.85
+          ],
+          [
+            "D2-",
+            -0.97
+          ]
+        ],
+        "triangles": 1804,
+        "parts": [
+          "dali-house-lanterns-2:post",
+          "dali-house-lanterns-2:frame",
+          "dali-house-lanterns-2:roof",
+          "dali-house-lanterns-2:lamp",
+          "dali-house-lanterns-2:glass"
+        ],
+        "walkable": false
+      },
+      {
+        "id": "dali-house-lanterns-3",
+        "xyz": [
+          -201.97000122070312,
+          0.8500000238418579,
+          54.209999084472656
+        ],
+        "hits": [
+          [
+            "D2-",
+            0
+          ],
+          [
+            "ground",
+            -0.85
+          ],
+          [
+            "D2-",
+            -0.97
+          ]
+        ],
+        "triangles": 1804,
+        "parts": [
+          "dali-house-lanterns-3:post",
+          "dali-house-lanterns-3:frame",
+          "dali-house-lanterns-3:roof",
+          "dali-house-lanterns-3:lamp",
+          "dali-house-lanterns-3:glass"
+        ],
+        "walkable": false
+      },
+      {
+        "id": "dali-house-lanterns-4",
+        "xyz": [
+          -194.25,
+          0.8500000238418579,
+          70.4800033569336
+        ],
+        "hits": [
+          [
+            "D2-",
+            0
+          ],
+          [
+            "ground",
+            -0.85
+          ]
+        ],
+        "triangles": 1804,
+        "parts": [
+          "dali-house-lanterns-4:post",
+          "dali-house-lanterns-4:frame",
+          "dali-house-lanterns-4:roof",
+          "dali-house-lanterns-4:lamp",
+          "dali-house-lanterns-4:glass"
+        ],
+        "walkable": false
+      },
+      {
+        "id": "dali-house-lanterns-5",
+        "xyz": [
+          -185.18600463867188,
+          0.8967152833938599,
+          85.95555877685547
+        ],
+        "hits": [
+          [
+            "D2-",
+            0
+          ],
+          [
+            "D2-",
+            -0.0334
+          ],
+          [
+            "ground",
+            -0.8967
+          ]
+        ],
+        "triangles": 1804,
+        "parts": [
+          "dali-house-lanterns-5:post",
+          "dali-house-lanterns-5:frame",
+          "dali-house-lanterns-5:roof",
+          "dali-house-lanterns-5:lamp",
+          "dali-house-lanterns-5:glass"
+        ],
+        "walkable": false
+      },
+      {
+        "id": "dali-house-lanterns-6",
+        "xyz": [
+          -177.16476440429688,
+          0.8795763254165649,
+          102.06494903564453
+        ],
+        "hits": [
+          [
+            "D2-",
+            0
+          ],
+          [
+            "D2-",
+            -0.026
+          ],
+          [
+            "ground",
+            -0.8796
+          ]
+        ],
+        "triangles": 1804,
+        "parts": [
+          "dali-house-lanterns-6:post",
+          "dali-house-lanterns-6:frame",
+          "dali-house-lanterns-6:roof",
+          "dali-house-lanterns-6:lamp",
+          "dali-house-lanterns-6:glass"
+        ],
+        "walkable": false
+      },
+      {
+        "id": "dali-house-lanterns-7",
+        "xyz": [
+          -171.97410583496094,
+          0.8684854507446289,
+          112.4896011352539
+        ],
+        "hits": [
+          [
+            "D2-",
+            0
+          ],
+          [
+            "D2-",
+            -0.0152
+          ],
+          [
+            "ground",
+            -0.8685
+          ]
+        ],
+        "triangles": 1804,
+        "parts": [
+          "dali-house-lanterns-7:post",
+          "dali-house-lanterns-7:frame",
+          "dali-house-lanterns-7:roof",
+          "dali-house-lanterns-7:lamp",
+          "dali-house-lanterns-7:glass"
+        ],
+        "walkable": false
+      },
+      {
+        "id": "dali-house-lanterns-8",
+        "xyz": [
+          -164.0800018310547,
+          0.8100000023841858,
+          135.77000427246094
+        ],
+        "hits": [
+          [
+            "D2-",
+            0
+          ],
+          [
+            "ground",
+            -0.81
+          ],
+          [
+            "D2-",
+            -0.93
+          ]
+        ],
+        "triangles": 1804,
+        "parts": [
+          "dali-house-lanterns-8:post",
+          "dali-house-lanterns-8:frame",
+          "dali-house-lanterns-8:roof",
+          "dali-house-lanterns-8:lamp",
+          "dali-house-lanterns-8:glass"
+        ],
+        "walkable": false
+      },
+      {
+        "id": "dali-house-lanterns-9",
+        "xyz": [
+          -155.10000610351562,
+          0.8100000023841858,
+          151.41000366210938
+        ],
+        "hits": [
+          [
+            "D2-",
+            0
+          ],
+          [
+            "D2-",
+            -0.93
+          ]
+        ],
+        "triangles": 1804,
+        "parts": [
+          "dali-house-lanterns-9:post",
+          "dali-house-lanterns-9:frame",
+          "dali-house-lanterns-9:roof",
+          "dali-house-lanterns-9:lamp",
+          "dali-house-lanterns-9:glass"
+        ],
+        "walkable": false
+      },
+      {
+        "id": "dali-house-lanterns-10",
+        "xyz": [
+          -145.91000366210938,
+          0.8100000023841858,
+          167.25999450683594
+        ],
+        "hits": [
+          [
+            "D2-",
+            0
+          ],
+          [
+            "D2-",
+            -0.93
+          ]
+        ],
+        "triangles": 1804,
+        "parts": [
+          "dali-house-lanterns-10:post",
+          "dali-house-lanterns-10:frame",
+          "dali-house-lanterns-10:roof",
+          "dali-house-lanterns-10:lamp",
+          "dali-house-lanterns-10:glass"
+        ],
+        "walkable": false
+      },
+      {
+        "id": "dali-house-lanterns-11",
+        "xyz": [
+          -137.77999877929688,
+          -0.11999999731779099,
+          183.32000732421875
+        ],
+        "hits": [
+          [
+            "D2-",
+            0
+          ]
+        ],
+        "triangles": 1804,
+        "parts": [
+          "dali-house-lanterns-11:post",
+          "dali-house-lanterns-11:frame",
+          "dali-house-lanterns-11:roof",
+          "dali-house-lanterns-11:lamp",
+          "dali-house-lanterns-11:glass"
+        ],
+        "walkable": false
+      }
+    ],
+    "old": [],
+    "modern": []
+  },
+  {
+    "region": "eva",
+    "rows": [
+      {
+        "id": "eva-walled-lawn-lantern",
+        "xyz": [
+          -102.55599995383108,
+          -0.007376525085419416,
+          74.22500001591953
+        ],
+        "hits": [
+          [
+            "hedge-leaves",
+            0.1952
+          ],
+          [
+            "hedge-leaves",
+            0.1727
+          ],
+          [
+            "soil",
+            -0.0003
+          ],
+          [
+            "planter",
+            -0.0093
+          ],
+          [
+            "ground",
+            -0.1521
+          ]
+        ],
+        "triangles": 1804,
+        "parts": [
+          "eva-walled-lawn-lantern:post",
+          "eva-walled-lawn-lantern:frame",
+          "eva-walled-lawn-lantern:roof",
+          "eva-walled-lawn-lantern:lamp",
+          "eva-walled-lawn-lantern:glass"
+        ],
+        "walkable": false
+      },
+      {
+        "id": "eva-bench-west",
+        "xyz": [
+          -86.39908474308103,
+          -0.16500000655651093,
+          67.50159677336586
+        ],
+        "hits": [
+          [
+            "ground",
+            0
+          ]
+        ],
+        "triangles": 1804,
+        "parts": [
+          "eva-bench-west:post",
+          "eva-bench-west:frame",
+          "eva-bench-west:roof",
+          "eva-bench-west:lamp",
+          "eva-bench-west:glass"
+        ],
+        "walkable": false
+      },
+      {
+        "id": "eva-bench-east",
+        "xyz": [
+          -71.5065374113494,
+          -0.16500000655651093,
+          58.79671498938198
+        ],
+        "hits": [
+          [
+            "ground",
+            0
+          ]
+        ],
+        "triangles": 1804,
+        "parts": [
+          "eva-bench-east:post",
+          "eva-bench-east:frame",
+          "eva-bench-east:roof",
+          "eva-bench-east:lamp",
+          "eva-bench-east:glass"
+        ],
+        "walkable": false
+      },
+      {
+        "id": "teodoro-garden",
+        "xyz": [
+          -68.91428498728604,
+          -0.16531561315059662,
+          125.61710395498235
+        ],
+        "hits": [
+          [
+            "ground",
+            0
+          ]
+        ],
+        "triangles": 1804,
+        "parts": [
+          "teodoro-garden:post",
+          "teodoro-garden:frame",
+          "teodoro-garden:roof",
+          "teodoro-garden:lamp",
+          "teodoro-garden:glass"
+        ],
+        "walkable": false
+      }
+    ],
+    "old": [],
+    "modern": []
+  },
+  {
+    "region": "jorge",
+    "rows": [
+      {
+        "id": "guillermo-west-0",
+        "xyz": [
+          -28.236530303955078,
+          -0.203633651137352,
+          116.46610260009766
+        ],
+        "hits": [
+          [
+            "lawn",
+            0.0025
+          ]
+        ],
+        "triangles": 1804,
+        "parts": [
+          "guillermo-west-0:post",
+          "guillermo-west-0:frame",
+          "guillermo-west-0:roof",
+          "guillermo-west-0:lamp",
+          "guillermo-west-0:glass"
+        ],
+        "walkable": false
+      },
+      {
+        "id": "guillermo-west-1",
+        "xyz": [
+          -33.0970573425293,
+          -0.15992498397827148,
+          108.07173919677734
+        ],
+        "hits": [
+          [
+            "lawn",
+            0.0018
+          ]
+        ],
+        "triangles": 1804,
+        "parts": [
+          "guillermo-west-1:post",
+          "guillermo-west-1:frame",
+          "guillermo-west-1:roof",
+          "guillermo-west-1:lamp",
+          "guillermo-west-1:glass"
+        ],
+        "walkable": false
+      },
+      {
+        "id": "jorge-plinth",
+        "xyz": [
+          -25.25,
+          -0.11008130013942719,
+          127.0999984741211
+        ],
+        "hits": [
+          [
+            "lawn",
+            -0.0022
+          ]
+        ],
+        "triangles": 1804,
+        "parts": [
+          "jorge-plinth:post",
+          "jorge-plinth:frame",
+          "jorge-plinth:roof",
+          "jorge-plinth:lamp",
+          "jorge-plinth:glass"
+        ],
+        "walkable": false
+      },
+      {
+        "id": "jorge-west",
+        "xyz": [
+          -133.15394592285156,
+          0.969532310962677,
+          189.11776733398438
+        ],
+        "hits": [
+          [
+            "lawn",
+            0
+          ]
+        ],
+        "triangles": 1804,
+        "parts": [
+          "jorge-west:post",
+          "jorge-west:frame",
+          "jorge-west:roof",
+          "jorge-west:lamp",
+          "jorge-west:glass"
+        ],
+        "walkable": false
+      },
+      {
+        "id": "jorge-hedge-0",
+        "xyz": [
+          -56.92378234863281,
+          -0.09129481762647629,
+          145.1520538330078
+        ],
+        "hits": [
+          [
+            "lawn",
+            0
+          ]
+        ],
+        "triangles": 1804,
+        "parts": [
+          "jorge-hedge-0:post",
+          "jorge-hedge-0:frame",
+          "jorge-hedge-0:roof",
+          "jorge-hedge-0:lamp",
+          "jorge-hedge-0:glass"
+        ],
+        "walkable": false
+      }
+    ],
+    "old": [],
+    "modern": []
+  },
+  {
+    "region": "coast",
+    "rows": [],
+    "old": [],
+    "modern": [
+      "paseo-white-lamp-1",
+      "paseo-white-lamp-2",
+      "paseo-white-lamp-3",
+      "paseo-white-lamp-4",
+      "dali-seaward-lamp"
+    ]
+  }
+]

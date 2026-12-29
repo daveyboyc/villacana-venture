@@ -98,7 +98,7 @@ function squareLoft(profile: [number, number][]): THREE.BufferGeometry {
   g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
   return g;
 }
-const lathe = (points: [number, number][], segments = 28) => new THREE.LatheGeometry(points.map(([r, y]) => new THREE.Vector2(r, y)), segments);
+const lathe = (points: [number, number][], segments = 12) => new THREE.LatheGeometry(points.map(([r, y]) => new THREE.Vector2(r, y)), segments);
 const merge = (parts: THREE.BufferGeometry[]) => mergeGeometries(parts.map((p) => (p.index ? p.toNonIndexed() : p)))!;
 
 type Kit = { parts: [THREE.BufferGeometry, THREE.Material, string][] };
@@ -108,20 +108,25 @@ function build(): Kit {
   // ---- Painted steel: base plate and bolts, sleeve, tapered post, collar, ball, hub and the four cradle arms.
   const steel: THREE.BufferGeometry[] = [new THREE.BoxGeometry(0.24, 0.012, 0.24).translate(0, 0.006, 0)];
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
-    steel.push(new THREE.CylinderGeometry(0.007, 0.007, 0.045, 8).translate(sx * 0.092, 0.03, sz * 0.092));
+    steel.push(new THREE.CylinderGeometry(0.007, 0.007, 0.025, 6).translate(sx * 0.092, 0.0245, sz * 0.092));
     steel.push(new THREE.CylinderGeometry(0.016, 0.016, 0.013, 6).translate(sx * 0.092, 0.019, sz * 0.092));
   }
   steel.push(lathe([
-    [0, 0.012], [0.074, 0.012], [0.074, 0.026], [0.06, 0.04], [0.057, 0.05], [0.056, 0.52], [0.061, 0.528], [0.061, 0.552], [0.05, 0.566], [0.046, 0.58],
-    [0.043, 1.2], [0.038, 2.0], [0.032, 2.64], [0.039, 2.652], [0.045, 2.672], [0.039, 2.692], [0.03, 2.702], [0.026, 2.73],
-    [0.034, 2.745], [0.047, 2.762], [0.053, 2.785], [0.047, 2.808], [0.034, 2.825], [0.022, 2.838], [0.019, 2.87], [0.03, 2.882], [0.03, 2.905], [0.016, 2.915], [0.014, POST_TOP + 0.08], [0, POST_TOP + 0.08],
+    // IMG_2552: a straight narrow sleeve for roughly the lowest sixth.
+    [0.053, 0.012], [0.053, 0.024], [0.043, 0.032], [0.043, 0.59],
+    [0.049, 0.595], [0.049, 0.62], [0.038, 0.632], [0.029, 2.69],
+    [0.042, 2.695], [0.042, 2.72], [0.03, 2.725],
+    [0.051, 2.753], [0.053, 2.78], [0.041, 2.808], [0.022, 2.822],
+    [0.022, 2.837], [0.031, 2.84], [0.031, 2.858], [0.013, 2.863],
+    [0.013, POST_TOP + 0.08],
   ]));
   for (let k = 0; k < 4; k++) {
     const a = Math.PI / 4 + (k * Math.PI) / 2, out = (r: number, y: number) => new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r);
     // Each arm leaves the hub, bows outward and turns up under a corner of the lantern.
-    const arm = new THREE.CatmullRomCurve3([out(0.02, 2.875), out(0.085, 2.868), out(0.132, 2.905), out(0.128, 2.965), out(HALF[0] * Math.SQRT2 * 0.92, BODY[0])]);
-    steel.push(new THREE.TubeGeometry(arm, 20, 0.0075, 8));
-    steel.push(new THREE.SphereGeometry(0.013, 10, 8).translate(...out(0.135, 2.93).toArray()));
+    const arm = new THREE.CatmullRomCurve3([
+      out(0.018, 2.84), out(0.065, 2.89), out(0.078, 2.96), out(HALF[0] * Math.SQRT2, BODY[0]),
+    ]);
+    steel.push(new THREE.TubeGeometry(arm, 6, 0.009, 5));
   }
   // ---- Black lantern frame: floor plate, slanted corner bars, bottom and top rails, lamp holder.
   const frame: THREE.BufferGeometry[] = [new THREE.BoxGeometry(HALF[0] * 2 + BAR, 0.014, HALF[0] * 2 + BAR).translate(0, BODY[0] - 0.007, 0)];
@@ -131,7 +136,7 @@ function build(): Kit {
     frame.push(bar(at(-HALF[0], BODY[0] + 0.008, HALF[0]), at(HALF[0], BODY[0] + 0.008, HALF[0]), BAR));
     frame.push(bar(at(-HALF[1] - BAR / 2, BODY[1], HALF[1]), at(HALF[1] + BAR / 2, BODY[1], HALF[1]), BAR * 1.25));
   }
-  frame.push(new THREE.CylinderGeometry(0.026, 0.032, 0.06, 16).translate(0, BODY[0] + 0.03, 0));
+  frame.push(new THREE.CylinderGeometry(0.026, 0.032, 0.082, 10).translate(0, BODY[0] + 0.041, 0));
   // ---- Glass: four panes just inside the bars.
   const glass: THREE.BufferGeometry[] = [];
   for (let k = 0; k < 4; k++) {
@@ -141,7 +146,7 @@ function build(): Kit {
     pane.computeVertexNormals(); glass.push(pane.rotateY((k * Math.PI) / 2));
   }
   // ---- The lamp: a pale tube with a rounded end, on its holder.
-  const bulb = new THREE.CapsuleGeometry(0.032, 0.16, 6, 16).translate(0, BODY[0] + 0.19, 0);
+  const bulb = new THREE.CapsuleGeometry(0.037, 0.16, 3, 10).translate(0, BODY[0] + 0.19, 0);
   // ---- Roof: underside plate, flared square canopy with a drip edge, vent, cap and finial.
   const y0 = BODY[1] + 0.012;
   const roof: THREE.BufferGeometry[] = [
@@ -150,12 +155,23 @@ function build(): Kit {
     squareLoft([[0.196, y0 - 0.014], [0.204, y0 - 0.008], [0.204, y0 + 0.012], [0.196, y0 + 0.022], [0.176, y0 + 0.05], [0.118, y0 + 0.19], [0.108, y0 + 0.212], [0.1, y0 + 0.218]]),
     new THREE.BoxGeometry(0.2, 0.01, 0.2).translate(0, y0 + 0.216, 0),
     // Vent chimney, its wider cap and the finial.
-    lathe([[0, y0 + 0.21], [0.058, y0 + 0.21], [0.058, y0 + 0.262], [0.05, y0 + 0.268], [0.05, y0 + 0.28], [0.08, y0 + 0.284], [0.083, y0 + 0.294], [0.07, y0 + 0.306], [0.036, y0 + 0.322], [0.016, y0 + 0.33], [0.013, y0 + 0.338], [0.021, y0 + 0.343], [0.023, y0 + 0.351], [0.012, y0 + 0.358], [0, y0 + 0.362]], 24),
+    lathe([[0.058, y0 + 0.215], [0.058, y0 + 0.263], [0.08, y0 + 0.271],
+      [0.08, y0 + 0.284], [0.019, y0 + 0.307], [0.013, y0 + 0.315],
+      [0.02, y0 + 0.323], [0, LANTERN_HEIGHT]]),
   ];
-  const steelMat = new THREE.MeshStandardMaterial({ color: "#27473a", map: paintTexture(), roughness: 0.46, metalness: 0.55 });
+  // IMG_2336: scalloped shadow beneath the lip. One thin folded strip per
+  // face, merged with the frame so the silhouette costs no extra draw.
+  for (let k = 0; k < 4; k++) {
+    const edge = new THREE.PlaneGeometry(0.408, 0.018, 24, 1);
+    const p = edge.attributes.position;
+    for (let i = 25; i < p.count; i += 2) p.setY(i, -0.002);
+    frame.push(edge.translate(0, y0 - 0.022, 0.203).rotateY(k * Math.PI / 2));
+  }
+  const steelMat = new THREE.MeshStandardMaterial({ color: "#27473a", map: paintTexture(), roughness: 0.4, metalness: 0.32 });
   const frameMat = new THREE.MeshStandardMaterial({ color: "#16191a", roughness: 0.5, metalness: 0.55 });
   const roofMat = new THREE.MeshStandardMaterial({ map: roofTexture(), roughness: 0.82, metalness: 0.25 });
-  const glassMat = new THREE.MeshStandardMaterial({ color: "#f2f5f1", map: glassTexture(), transparent: true, depthWrite: false, side: THREE.DoubleSide, roughness: 0.06, metalness: 0, envMapIntensity: 1.6 });
+  // Only the outer frosted face is visible. Avoid drawing the rear pane through the lamp.
+  const glassMat = new THREE.MeshStandardMaterial({ color: "#f2f5f1", map: glassTexture(), transparent: true, depthWrite: false, roughness: 0.24, metalness: 0, envMapIntensity: 1.6 });
   const bulbMat = new THREE.MeshStandardMaterial({ color: "#efe8cf", roughness: 0.4, emissive: "#ffe9b0", emissiveIntensity: 0.16 });
   return { parts: [[merge(steel), steelMat, "post"], [merge(frame), frameMat, "frame"], [merge(roof), roofMat, "roof"], [bulb, bulbMat, "lamp"], [merge(glass), glassMat, "glass"]] };
 }
@@ -174,4 +190,24 @@ export function lanternPost(o: LanternPostOptions = {}): THREE.Group {
   g.scale.setScalar((o.height ?? 3.5) / LANTERN_HEIGHT);
   g.userData.lanternPost = true;
   return g;
+}
+
+/** Batch the same five parts as Base. Each matrix includes its original
+ * support, rotation and scale in the target parent's coordinate system. */
+export function instanceLanternPosts(posts: readonly { id: string; matrix: THREE.Matrix4 }[]) {
+  const group = new THREE.Group();
+  group.name = "street-lanterns";
+  if (!posts.length) return group;
+  kit ??= build();
+  for (const [geometry, material, part] of kit.parts) {
+    const mesh = new THREE.InstancedMesh(geometry, material, posts.length);
+    mesh.name = group.name + "-" + part;
+    mesh.userData.partIds = posts.map(({ id }) => id + ":" + part);
+    posts.forEach(({ matrix }, i) => mesh.setMatrixAt(i, matrix));
+    mesh.castShadow = part !== "glass" && part !== "lamp";
+    mesh.receiveShadow = part !== "glass";
+    if (part === "glass") mesh.renderOrder = 3;
+    group.add(mesh);
+  }
+  return group;
 }

@@ -246,19 +246,10 @@ export function fittings(m: Mats, batch: Batch, box: Box) {
   for (const [s, c] of [
     [9.77, -1.58],
     [2.2, -3.35],
-    [1.8, -1.76],
   ]) {
-    const y = floor(s),
-      h = s === 1.8 ? 2.83 : 0.61;
+    const y = floor(s), h = 0.61;
     box(m.ironGreen, s - 0.065, s + 0.065, c - 0.065, c + 0.065, y, y + h);
     box(m.lanternPane, s - 0.11, s + 0.11, c - 0.11, c + 0.11, y + h - 0.16, y + h + 0.042);
     box(iron, s - 0.133, s + 0.133, c - 0.133, c + 0.133, y + h + 0.04, y + h + 0.086);
-    if (h > 1) {
-      for (let i = 0; i < 9; i++) {
-        const r = 0.18 - 0.017 * i;
-        box(iron, s - r, s + r, c - r, c + r, y + h + 0.086 + i * 0.02, y + h + 0.106 + i * 0.02);
-      }
-      box(m.steel, s - 0.16, s + 0.16, c - 0.02, c + 0.086, y + 2.28, y + 2.39);
-    }
   }
 }
