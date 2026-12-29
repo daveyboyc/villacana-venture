@@ -1,0 +1,527 @@
+{
+ "sha": "2ef89fe31de99c63f7844f99f9c7daa0d1c5d12f",
+ "views": [
+  {
+   "file": "east-layout.jpg",
+   "pose": [
+    -128.0476,
+    -56.7497,
+    240.255,
+    9
+   ],
+   "camera": {
+    "xyz": [
+     -128.0476,
+     2.8276674999999996,
+     -56.7497
+    ],
+    "yaw": 240.255,
+    "pitch": 9,
+    "fov": 62,
+    "details": "off",
+    "light": "daylight"
+   },
+   "sha256": "6e3e08a715637bc355ab88ca838aa1748f603bbbfd06d6d9fe8ce3e091d7ab82"
+  },
+  {
+   "file": "middle-layout.jpg",
+   "pose": [
+    -161.4927,
+    -35.7376,
+    233.78,
+    9
+   ],
+   "camera": {
+    "xyz": [
+     -161.4927,
+     2.8692425,
+     -35.7376
+    ],
+    "yaw": 233.78000000000003,
+    "pitch": 9,
+    "fov": 62,
+    "details": "off",
+    "light": "daylight"
+   },
+   "sha256": "9dc027106f508a6332ddfb3c80d53823f474f11919e9d9391850673ac19b07b2"
+  },
+  {
+   "file": "grille-layout.jpg",
+   "pose": [
+    -180.1866,
+    -23.9164,
+    238.325,
+    9
+   ],
+   "camera": {
+    "xyz": [
+     -180.1866,
+     2.873538,
+     -23.9164
+    ],
+    "yaw": 238.325,
+    "pitch": 9,
+    "fov": 62,
+    "details": "off",
+    "light": "daylight"
+   },
+   "sha256": "3526ad6db350924e49ba61b7b291aa26a85ca9d8f8bcdc5c0bd6ff47c096688a"
+  },
+  {
+   "file": "west-layout.jpg",
+   "pose": [
+    -194.371,
+    -15.6943,
+    248.058,
+    9
+   ],
+   "camera": {
+    "xyz": [
+     -194.371,
+     2.9115030000000006,
+     -15.6943
+    ],
+    "yaw": 248.05799999999996,
+    "pitch": 9,
+    "fov": 62,
+    "details": "off",
+    "light": "daylight"
+   },
+   "sha256": "0071c162eb5667e7cdbb9834487b04162fd4564677270664d4f092b9b3162d20"
+  },
+  {
+   "file": "east-details.jpg",
+   "pose": [
+    -128.0476,
+    -56.7497,
+    240.255,
+    9
+   ],
+   "camera": {
+    "xyz": [
+     -128.0476,
+     2.8276674999999996,
+     -56.7497
+    ],
+    "yaw": 240.255,
+    "pitch": 9,
+    "fov": 62,
+    "details": "done",
+    "light": "daylight"
+   },
+   "sha256": "3f6f0a76ae1be8a7003140325ea44855ad7e4638b89d4202a04a12344d22c4d5"
+  },
+  {
+   "file": "middle-details.jpg",
+   "pose": [
+    -161.4927,
+    -35.7376,
+    233.78,
+    9
+   ],
+   "camera": {
+    "xyz": [
+     -161.4927,
+     2.8692425,
+     -35.7376
+    ],
+    "yaw": 233.78000000000003,
+    "pitch": 9,
+    "fov": 62,
+    "details": "done",
+    "light": "daylight"
+   },
+   "sha256": "7856429836b7ff057d5f0dca60cb418435c63b54485f48599984c2a412a2c593"
+  },
+  {
+   "file": "grille-details.jpg",
+   "pose": [
+    -180.1866,
+    -23.9164,
+    238.325,
+    9
+   ],
+   "camera": {
+    "xyz": [
+     -180.1866,
+     2.873538,
+     -23.9164
+    ],
+    "yaw": 238.325,
+    "pitch": 9,
+    "fov": 62,
+    "details": "done",
+    "light": "daylight"
+   },
+   "sha256": "10a00a36b4b849646b7bcffff0abc577211cbd17c510d257c525c5d9b80a6939"
+  },
+  {
+   "file": "west-details.jpg",
+   "pose": [
+    -194.371,
+    -15.6943,
+    248.058,
+    9
+   ],
+   "camera": {
+    "xyz": [
+     -194.371,
+     2.9115030000000006,
+     -15.6943
+    ],
+    "yaw": 248.05799999999996,
+    "pitch": 9,
+    "fov": 62,
+    "details": "done",
+    "light": "daylight"
+   },
+   "sha256": "2ca8ddb2197b6471bc6abaaee8c08dc5c15512a4086d610cb53bdf6da9521b9e"
+  },
+  {
+   "file": "east-lighting.jpg",
+   "pose": [
+    -128.0476,
+    -56.7497,
+    240.255,
+    9
+   ],
+   "camera": {
+    "xyz": [
+     -128.0476,
+     2.8276674999999996,
+     -56.7497
+    ],
+    "yaw": 240.255,
+    "pitch": 9,
+    "fov": 62,
+    "details": "done",
+    "light": "afterlight"
+   },
+   "sha256": "3f6f0a76ae1be8a7003140325ea44855ad7e4638b89d4202a04a12344d22c4d5"
+  },
+  {
+   "file": "middle-lighting.jpg",
+   "pose": [
+    -161.4927,
+    -35.7376,
+    233.78,
+    9
+   ],
+   "camera": {
+    "xyz": [
+     -161.4927,
+     2.8692425,
+     -35.7376
+    ],
+    "yaw": 233.78000000000003,
+    "pitch": 9,
+    "fov": 62,
+    "details": "done",
+    "light": "afterlight"
+   },
+   "sha256": "7856429836b7ff057d5f0dca60cb418435c63b54485f48599984c2a412a2c593"
+  },
+  {
+   "file": "grille-lighting.jpg",
+   "pose": [
+    -180.1866,
+    -23.9164,
+    238.325,
+    9
+   ],
+   "camera": {
+    "xyz": [
+     -180.1866,
+     2.873538,
+     -23.9164
+    ],
+    "yaw": 238.325,
+    "pitch": 9,
+    "fov": 62,
+    "details": "done",
+    "light": "afterlight"
+   },
+   "sha256": "10a00a36b4b849646b7bcffff0abc577211cbd17c510d257c525c5d9b80a6939"
+  },
+  {
+   "file": "west-lighting.jpg",
+   "pose": [
+    -194.371,
+    -15.6943,
+    248.058,
+    9
+   ],
+   "camera": {
+    "xyz": [
+     -194.371,
+     2.9115030000000006,
+     -15.6943
+    ],
+    "yaw": 248.05799999999996,
+    "pitch": 9,
+    "fov": 62,
+    "details": "done",
+    "light": "afterlight"
+   },
+   "sha256": "2ca8ddb2197b6471bc6abaaee8c08dc5c15512a4086d610cb53bdf6da9521b9e"
+  }
+ ],
+ "errors": [],
+ "support": {
+  "layout": {
+   "count": 38,
+   "unique": 38,
+   "visible": true,
+   "rows": [
+    [
+     "juan-gris-pergola-east:wall",
+     3.2189,
+     [
+      [
+       "loira-resort-wall",
+       0.0455
+      ]
+     ]
+    ],
+    [
+     "juan-gris-pergola-east:post-0",
+     1.1440103212312445,
+     [
+      [
+       "",
+       0
+      ]
+     ]
+    ],
+    [
+     "juan-gris-pergola-east:post-1",
+     1.1521128361592659,
+     [
+      [
+       "",
+       0
+      ]
+     ]
+    ],
+    [
+     "juan-gris-pergola-middle:wall",
+     3.2722,
+     [
+      [
+       "loira-resort-wall",
+       0.084
+      ]
+     ]
+    ],
+    [
+     "juan-gris-pergola-middle:post-0",
+     1.239170100545889,
+     [
+      [
+       "",
+       0
+      ]
+     ]
+    ],
+    [
+     "juan-gris-pergola-middle:post-1",
+     1.1989964688587083,
+     [
+      [
+       "",
+       0
+      ]
+     ]
+    ],
+    [
+     "juan-gris-pergola-grille:wall",
+     3.28545,
+     [
+      [
+       "loira-resort-wall",
+       0.0337
+      ]
+     ]
+    ],
+    [
+     "juan-gris-pergola-grille:post-0",
+     1.2875827507911466,
+     [
+      [
+       "",
+       0
+      ]
+     ]
+    ],
+    [
+     "juan-gris-pergola-grille:post-1",
+     1.2508376139959752,
+     [
+      [
+       "",
+       0
+      ]
+     ]
+    ],
+    [
+     "juan-gris-pergola-west:wall",
+     3.469125,
+     [
+      [
+       "loira-resort-wall",
+       0.0562
+      ]
+     ]
+    ],
+    [
+     "juan-gris-pergola-west:post-0",
+     1.6334607713358724,
+     [
+      [
+       "",
+       0
+      ]
+     ]
+    ],
+    [
+     "juan-gris-pergola-west:post-1",
+     1.2693750286887893,
+     [
+      [
+       "",
+       0
+      ]
+     ]
+    ]
+   ]
+  },
+  "details": {
+   "count": 38,
+   "unique": 38,
+   "visible": true,
+   "rows": [
+    [
+     "juan-gris-pergola-east:wall",
+     3.2189,
+     [
+      [
+       "loira-resort-wall",
+       0.0455
+      ]
+     ]
+    ],
+    [
+     "juan-gris-pergola-east:post-0",
+     1.1440103212312445,
+     [
+      [
+       "",
+       0
+      ]
+     ]
+    ],
+    [
+     "juan-gris-pergola-east:post-1",
+     1.1521128361592659,
+     [
+      [
+       "",
+       0
+      ]
+     ]
+    ],
+    [
+     "juan-gris-pergola-middle:wall",
+     3.2722,
+     [
+      [
+       "loira-resort-wall",
+       0.084
+      ]
+     ]
+    ],
+    [
+     "juan-gris-pergola-middle:post-0",
+     1.239170100545889,
+     [
+      [
+       "",
+       0
+      ]
+     ]
+    ],
+    [
+     "juan-gris-pergola-middle:post-1",
+     1.1989964688587083,
+     [
+      [
+       "",
+       0
+      ]
+     ]
+    ],
+    [
+     "juan-gris-pergola-grille:wall",
+     3.28545,
+     [
+      [
+       "loira-resort-wall",
+       0.0337
+      ]
+     ]
+    ],
+    [
+     "juan-gris-pergola-grille:post-0",
+     1.2875827507911466,
+     [
+      [
+       "",
+       0
+      ]
+     ]
+    ],
+    [
+     "juan-gris-pergola-grille:post-1",
+     1.2508376139959752,
+     [
+      [
+       "",
+       0
+      ]
+     ]
+    ],
+    [
+     "juan-gris-pergola-west:wall",
+     3.469125,
+     [
+      [
+       "loira-resort-wall",
+       0.0562
+      ]
+     ]
+    ],
+    [
+     "juan-gris-pergola-west:post-0",
+     1.6334607713358724,
+     [
+      [
+       "",
+       0
+      ]
+     ]
+    ],
+    [
+     "juan-gris-pergola-west:post-1",
+     1.2693750286887893,
+     [
+      [
+       "",
+       0
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ "browser": "156.0.8078.79"
+}
