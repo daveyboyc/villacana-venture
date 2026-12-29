@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "about": "The area a visitor should be able to walk in, drawn by David as one closed line. Inside is walkable and the line is the barrier. Points are Base world metres, +X east, +Z south, and the last joins the first. Empty until the first outline is imported. See docs/WALKABLE_BOUNDARY.md.",
+  "revision": 0,
+  "id": null,
+  "author": null,
+  "date": null,
+  "points": []
+}

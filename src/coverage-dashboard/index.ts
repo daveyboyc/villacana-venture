@@ -1,5 +1,6 @@
 import { areas, global, map, paths, gardens, unplaced } from "./snapshot.json";
 import { accessStatus, finishStatus, current } from "./status";
+import { mountBoundary } from "./boundary";
 declare const __COVERAGE_DATE__: string;
 declare const __COVERAGE_REVISION__: string;
 
@@ -242,6 +243,7 @@ function drawMap(selected?: Route) {
   el("routes").hidden = !overlay;
   if (layer.value === "sources")
     void showEvidence(el("map").querySelector("svg")!);
+  boundary.render();
 }
 
 type Source = {
@@ -325,6 +327,7 @@ for (const p of routes) {
 }
 
 let zoom = 1;
+let zoomLimit = 4;
 function center(x: number, y: number) {
   viewport.scrollLeft =
     (viewport.scrollWidth * (x - bounds.left)) / bounds.width -
@@ -333,19 +336,42 @@ function center(x: number, y: number) {
     (viewport.scrollHeight * (y - bounds.top)) / bounds.height -
     viewport.clientHeight / 2;
 }
-function updateZoom(next: number) {
-  const previous = zoom;
-  zoom = next;
+// Keep the map spot under the given screen position still. The default is the middle of the view.
+function updateZoom(next: number, clientX?: number, clientY?: number) {
+  const view = viewport.getBoundingClientRect();
+  const x = clientX ?? view.left + view.width / 2;
+  const y = clientY ?? view.top + view.height / 2;
+  const before = el("map").getBoundingClientRect();
+  zoom = Math.min(zoomLimit, Math.max(1, next));
   (el("out") as HTMLButtonElement).disabled = zoom === 1;
-  (el("in") as HTMLButtonElement).disabled = zoom === 4;
-  const x = viewport.scrollLeft + viewport.clientWidth / 2;
-  const y = viewport.scrollTop + viewport.clientHeight / 2;
+  (el("in") as HTMLButtonElement).disabled = zoom === zoomLimit;
   el("map").style.width = zoom * 100 + "%";
-  viewport.scrollLeft = (x * zoom) / previous - viewport.clientWidth / 2;
-  viewport.scrollTop = (y * zoom) / previous - viewport.clientHeight / 2;
+  const after = el("map").getBoundingClientRect();
+  viewport.scrollLeft +=
+    after.left + ((x - before.left) * after.width) / before.width - x;
+  viewport.scrollTop +=
+    after.top + ((y - before.top) * after.height) / before.height - y;
+  boundary.render();
 }
 el("in").onclick = () => updateZoom(zoom * 2);
 el("out").onclick = () => updateZoom(zoom / 2);
+
+const boundary = mountBoundary({
+  section: viewport.closest("section")!,
+  viewport,
+  map: el("map"),
+  isAccessLayer: () => layer.value === "access",
+  showAccessLayer: () => {
+    if (layer.value !== "access") {
+      layer.value = "access";
+      layer.dispatchEvent(new Event("change"));
+    }
+  },
+  redraw: () => drawMap(routes.find((p) => p.id === route.value)),
+  zoom: () => zoom,
+  zoomTo: updateZoom,
+  setLimit: (limit) => (zoomLimit = limit),
+});
 
 function draw() {
   const a =
@@ -375,6 +401,10 @@ function selectRoute(id: string) {
 }
 
 el("map").onclick = (event) => {
+  if (boundary.drawing()) {
+    event.preventDefault();
+    return;
+  }
   const target = event.target as Element;
   const pin = target.closest<HTMLAnchorElement>("a");
   const path = target.closest("[data-route]");

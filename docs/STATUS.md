@@ -17,6 +17,10 @@ Updated 29 December 2026. The coordinator is not scheduled yet.
 
 [Wave 1](resort-coverage/INHERITANCE.md) · #730–733 landed through #737, #735, #736 and [#734](https://github.com/daveyboyc/villacana-venture/pull/734). [Production](https://github.com/daveyboyc/villacana-venture/actions/runs/52495639880) at `4709dfc` reproduced [all four pergolas](reviews/wave1-D/README.md). Both Base modes retained all 38 parts when rollback removed them from Afterlight. Keep #650 and #651 open for the surrounding lane. No change to access or district grades.
 
+## Walkable area · #781
+
+[How it works](WALKABLE_BOUNDARY.md) · [Review](reviews/walkable-boundary/README.md) · [#782](https://github.com/daveyboyc/villacana-venture/pull/782). David can draw one closed line on the access map and check it in Afterlight. No outline has been drawn yet. No change to walking, access grades or placement.
+
 ## Picasso west steps · #662
 
 [Check the upper flight and ramp](reviews/picasso-662/README.md) · [#743](https://github.com/daveyboyc/villacana-venture/pull/743) · [Live checks](https://github.com/daveyboyc/villacana-venture/issues/662)

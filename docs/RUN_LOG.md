@@ -589,3 +589,7 @@ The first #603 evidence job failed because the generated context digests were st
 ## North Pool · #715 · east fronts and south-west walled patio
 
 Two independent reviews rejected the piece before the last fixes; Dave then allowed a third. The verdicts are on #715. Faults that passed every automatic check: overhanging boxes have no underside, so copings, balconies and parapets showed sky from below. Two walls butted at the same height let sky through in single pixels, so lap them. Look up at rooflines on a phone view in the first round.
+
+## Walkable area tool · #781
+
+[PR #782](https://github.com/daveyboyc/villacana-venture/pull/782) tracks verification. The outline travels as an ordinary Play Note with one extra field, so the relay and intake needed no change and #773 kept its files. The first pinch test failed because zoom steps drifted while the map was smaller than the screen. Measure a gesture from where it began. The first Afterlight capture showed the new label covering the Base button, which no assertion had caught. A real iPhone and the live relay remain untested.
