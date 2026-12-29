@@ -1,0 +1,101 @@
+{
+  "viewport": {
+    "width": 720,
+    "height": 600
+  },
+  "browser": "156.0.8078.79",
+  "frames": [
+    {
+      "id": "Eva",
+      "pose": [
+        -105.636,
+        77.594,
+        44,
+        2
+      ],
+      "region": "eva",
+      "xyz": [
+        -105.636,
+        1.6167074168629707,
+        77.594
+      ],
+      "yaw": 43.99999999999999,
+      "pitch": 2,
+      "fov": 62,
+      "quality": "performance",
+      "time": "midday",
+      "totals": {
+        "calls": 418,
+        "triangles": 457536
+      }
+    },
+    {
+      "id": "EvaReturn",
+      "pose": [
+        -100.46,
+        74.56,
+        268,
+        0
+      ],
+      "region": "eva",
+      "xyz": [
+        -100.46,
+        1.48,
+        74.56
+      ],
+      "yaw": 267.99999999999994,
+      "pitch": 0,
+      "fov": 62,
+      "quality": "performance",
+      "time": "midday",
+      "totals": {
+        "calls": 130,
+        "triangles": 325252
+      }
+    },
+    {
+      "id": "EvaBench",
+      "pose": "E2D",
+      "region": "eva",
+      "xyz": [
+        -84.24030392694591,
+        1.48,
+        65.05413553127576
+      ],
+      "yaw": 217.99999999999997,
+      "pitch": -45,
+      "fov": 62,
+      "quality": "performance",
+      "time": "midday",
+      "totals": {
+        "calls": 102,
+        "triangles": 519238
+      }
+    },
+    {
+      "id": "Eva",
+      "pose": [
+        -105.636,
+        77.594,
+        44,
+        2
+      ],
+      "region": "eva",
+      "xyz": [
+        -105.636,
+        1.6167074168629707,
+        77.594
+      ],
+      "yaw": 43.99999999999999,
+      "pitch": 2,
+      "fov": 62,
+      "quality": "performance",
+      "time": "golden",
+      "totals": {
+        "calls": 418,
+        "triangles": 457536
+      }
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,18 @@
+Eva midday 440 418 457544 457536
+EvaReturn midday 134 130 320444 325252
+EvaBench midday 99 102 512622 519238
+Eva golden 440 418 457544 457536
+Jorge midday 184 183 383996 387528
+Jorge golden 184 183 383996 387528
+balanced Eva approach both lights and low check, 25 m return passed.
+phone Eva approach both lights and low check, 25 m return passed.
+baseline route m errors [0.08, 0.09]
+candidate route m errors [0.08, 0.09]
+candidate 5 s 7.5489 r 5.4015 max absolute gap m 9.5e-05
+candidate 6 s 25.5448 r 5.4001 max absolute gap m 9.5e-05
+candidate 7 s 37.1903 r 5.4105 max absolute gap m 9.5e-05
+revised route m errors [0.08, 0.09]
+revised 5 s 7.5489 r 6.78 max absolute gap m 0
+revised 6 s 25.5448 r 6.78 max absolute gap m 0
+revised 7 s 37.1903 r 6.78 max absolute gap m 0
+PASS. Failed bay control reproduced on candidate. Three restored pads verified on revised.

@@ -1,0 +1,58 @@
+{
+  "viewport": {
+    "width": 720,
+    "height": 600
+  },
+  "browser": "156.0.8078.79",
+  "frames": [
+    {
+      "id": "Jorge",
+      "pose": [
+        -27.639,
+        129.871,
+        41,
+        5
+      ],
+      "region": "jorge",
+      "xyz": [
+        -27.639,
+        1.60193480283398,
+        129.871
+      ],
+      "yaw": 41,
+      "pitch": 5,
+      "fov": 62,
+      "quality": "performance",
+      "time": "midday",
+      "totals": {
+        "calls": 183,
+        "triangles": 387528
+      }
+    },
+    {
+      "id": "Jorge",
+      "pose": [
+        -27.639,
+        129.871,
+        41,
+        5
+      ],
+      "region": "jorge",
+      "xyz": [
+        -27.639,
+        1.60193480283398,
+        129.871
+      ],
+      "yaw": 41,
+      "pitch": 5,
+      "fov": 62,
+      "quality": "performance",
+      "time": "golden",
+      "totals": {
+        "calls": 183,
+        "triangles": 387528
+      }
+    }
+  ],
+  "errors": []
+}
