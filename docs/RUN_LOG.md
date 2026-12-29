@@ -24,12 +24,10 @@ From run 1 (25 December 2026):
   the second passed every automatic check.
 - **Read what a red placement check names before acting on it.** If `main` moved while the checks were starting, it can blame
   the pull request for someone else's change. Merging `main` again clears that.
-- **Run `scripts/assign_photo_map.py`, then `build_references.py`, before the last push.** A red placement check used to stop
-  GitHub's job before it compared the generated files, so #503 merged with an out-of-date photo index and every later pull
-  request failed. That comparison now runs first.
+- **Check generated evidence before placement.** #503 left later PRs with a stale photo index. Under [#793](https://github.com/daveyboyc/villacana-venture/pull/793), CI refreshes [generated placement evidence](WORKFLOW.md#shared-indexes) and checks the remaining evidence before placement.
 - **Turn a verifier's catch into a check** when a script can see it, and run that check on the old code to prove it fails there.
 - **Commit and push after each stage.** The usage limit stopped the builder twice.
-- **Merge `main` once, just before the last checks.** With several sessions merging, the generated files conflict every time.
+- **Sync `main` before the last checks.** Resolve conflicts in source. Leave shared indexes to the bot.
 
 ## Entry format
 
@@ -47,12 +45,26 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 29 December 2026 · Middle Pool south arch and gate (#617)
+- **Asked for:** the missing arch, double gate and bench planter at the pool end of Calle Silvia.
+- **Evidence:** IMG_2334, IMG_2335, IMG_2192.
+- **Built:** arch, leaves, bench planter, tile picture, planting and drain in Afterlight. The gate moved 3.2 m into the lane in Base and Afterlight, from the shared record. [Comparison](reviews/south-gate-617/README.md).
+- **Verifier:** first round rejected, four faults: metal ribs no photo shows (copied from an old note in the record), a slit beside the arch, floating scrolls, a planter half its photographed length. All fixed; second round in #742.
+- **Possible lesson:** when a new piece and the model disagree, measure one photo with something of known size in it before choosing.
+- **Went wrong:** the old walking corridor was tied to the gate's position, so moving it closed the lawn edge. The circuit test caught it.
+- **Left open:** low border on the left beyond the gate; a solved camera for the gate's exact place.
+- **Owner decision:** David approved the gate at the best photo estimate. Recorded as an [owner-approved estimate](PLACEMENT_VERIFICATION.md#owner-approved-estimate-david-2026-12-29) for 11 features, still unverified. Photo request `south-gate-position` stays open.
+
 ### 29 December 2026 · Eva and Dalí toward Patricia (#676)
 
 - **Result** · [#744](https://github.com/daveyboyc/villacana-venture/pull/744) distinguishes the old 3.804 m gap from the [current landing and survey pin](reviews/dali-676/README.md). The new evidence explains why extending the path by that amount would be wrong. No change to either scene or access. Keep [#676](https://github.com/daveyboyc/villacana-venture/issues/676) open.
 - **Evidence** · Nine originals including IMG_2552, IMG_2291–93 and IMG_2701. The [player trace](reviews/dali-676/replay/routes.json) reproduced both stops, successful retreats and missing reverse starts on `b173f2b`. The first software render timed out. Keyboard and emulated touch checked 131 supported samples with drawing off. The first local Layout and scene scans timed out. A diagnostic log polluted the second scan’s JSON. With longer software renderer timeouts and clean output, Layout passed 21 routes and the scene scan found no new or worse faults. The [independent reviewer](reviews/dali-676/independent/README.md) confirmed support at 44 endpoints and reproduced both breaks at midday and golden hour. Survey accepted. No route, placement or Elena finish approval. The verifier also caught a requested light being mistaken for the rendered finish. The revised comparison checks the active finish. All 18 Afterlight views loaded on walkable ground and the route trace matched exactly. The [independent overhead](reviews/dali-676/independent/patricia/README.md) confirms the hatch, five-tile ramp and grate in all three Inspect modes. At 4709dfc both public stops and retreats passed on keys and emulated touch. See the PR for the latest visual verdict and delivery state.
 - **Next** · Capture the [requested profiles](STATUS.md#for-dave), check the Eva curve around the island and register the ramp and drain together before construction. Do not infer a route to Jorge.
 - **Possible lesson** · The survey builder found a passing rise sampled well beyond this ramp. Trial a location check for the comparison line against its named support. It should flag Patricia and accept an independently located control before anyone proposes a gate change.
+
+### 29 December 2026 · Shared indexes (#746)
+
+- [#793](https://github.com/daveyboyc/villacana-venture/pull/793) moves all prebuild outputs, including the stale photo references, scorecards, confidence and issue pages found on #791, to a serialized workflow on main. Placement passed locally with both graphs rebuilt. The dry run preserved both changes after a stale push and made no extra commit on rerun. See the PR for CI and independent review status. The first live bot push remains to be verified after merge.
 
 ### 29 December 2026 · Wave 2 planning (#746)
 

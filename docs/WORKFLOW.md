@@ -45,10 +45,24 @@ A run starts with nothing but the repository. Chat history is not a record; the 
    generator) has one editor at a time: check no open pull request touches the same file.
 7. **Verify** with a fresh agent. A rejection goes back to the builder once more. After a second rejection, park the
    piece with a specific request in `data/photo_requests.json`.
-8. **Close the run.** Follow the [shared index queue](resort-coverage/WORKFLOW.md#shared-index-queue) and [merge rules](../AGENTS.md#merging). Update STATUS.md in the same pull request as the work. Leave before and
+8. **Close the run.** Follow the [shared index policy](#shared-indexes) and [merge rules](../AGENTS.md#merging). Update STATUS.md in the same pull request as the work. Leave before and
    after pictures, beside the photo, in `docs/reviews/<piece>/`. Add an entry to RUN_LOG.md, failed runs included.
 
 A run that finds nothing to do ends without a commit.
+
+## Shared indexes
+
+Builders can proceed without reserving time on [#746](https://github.com/daveyboyc/villacana-venture/issues/746). Stage source files and review evidence explicitly. Leave every [bot output](../scripts/shared_evidence.sh) out of builder PRs. The normal build, CI and the bot use `npm run prebuild` to refresh the following files.
+
+- All of `refs/`, including the graph, catalogue, area and topic briefs, queue, issue pages, loop, path report and scorecard.
+- In `public/`, the reference index, path network JSON and `path-network/` viewer files, photo loop, confidence, scorecard, photo map and patio walls. In `public/photos-ref/`, only `assignments.json` and `evidence-graph.json`.
+- Generated reference pack JSON, HTML, SVG and CSV under `public/reference-packs/`, plus `docs/reference-packs/rollout.md` and the generated `*-inventory.md` files.
+
+Builders still commit authored data, original evidence and review records. Photo intake files (manifest, photos and thumbnails), contact sheets, measured survey and scene inputs, and reference pack PNG captures require separate intake, measurement or rendering steps. The bot also leaves pack viewer CSS and JavaScript and authored review documents alone.
+
+PR checks warn about edits to these paths and rebuild them in disposable checkouts. Placement also rebuilds the base from source in case its index commit is pending. The [index workflow](../.github/workflows/shared-indexes.yml) runs on the latest `main` after each push. Villacana index bot commits only changes on the output list with `[skip ci]`. If a push is rejected on unchanged main, the bot opens a PR for review. This requires permission for Actions to create PRs. To retry, run **Rebuild shared indexes** on `main` in Actions.
+
+To test back-to-back merges locally, run `bash scripts/test_publish_indexes.sh` with npm, Python and Pillow installed. It uses a temporary local remote.
 
 ## Notes from Dave
 

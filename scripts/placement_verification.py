@@ -29,6 +29,48 @@ OUTLINE_FIELDS = frozenset({'ring', 'points'})
 # Fields that change how a feature looks, not where it stands. PHOTO_LOOP_PRD step 4: these are
 # proved by a second agent's side-by-side judgement instead of a placement measurement.
 LOOKS_FIELDS = frozenset({'planting', 'species', 'material', 'colour', 'color', 'flowerColour'})
+# An owner-approved estimate must point at the owner's decision on this repository's GitHub.
+OWNER = 'David (project owner)'
+OWNER_DECISION = re.compile(r'https://github\.com/daveyboyc/villacana-venture/(?:issues|pull)/\d+#issuecomment-\d+')
+# Each owner decision and the exact changes it covers, kept apart from the data that claims it. A record in
+# placement_reviews.json counts only when it matches its entry here; adding an entry is a policy change to review.
+OWNER_ESTIMATES = {
+    'south-gate-617': {'source': 'https://github.com/daveyboyc/villacana-venture/pull/742#issuecomment-8194740704', 'changes': {
+        'entrance_planters.json:silvia-pool-entry-hedge-kerb':
+            ('bb4a8ddad4b85adc5e2cf213cd9c21b65f7a9e93912483b927c59273846e14fa',
+             '143af4ef7b9bbcdc28f3c86ded06689f4599cbae6506c6776f05eac98cb83f45'),
+        'middle_pool_lane_frontages.json:silvia-outdoor-apron':
+            ('7ef29e3bd72a0d2b2722e3fbd5dd7b4ec9a90ca2c6cdfb77fd3ebb3badb2362b',
+             '5de3c973595e26e4b61a46c0c564e36e0115fbca5a1374da29f52359fdc904f9'),
+        'middle_pool_lane_frontages.json:south-lane-four-column-paving':
+            ('8e121a828ec1b29712b506c18a6edcfffd0ea119b8437b445eaca52e4fd50aff',
+             '9f90fc33ceef293d7117b2e90dd146a85da1a4effb7960883471c0fbbe53eb60'),
+        'middle_pool_lane_frontages.json:south-lane-left-border':
+            ('e910eecc9af2a34e2ac68c9c8d9bb47f2d33ca70b50022e057c87ecef3fbb782',
+             'ebe8d4d219ed0930e70d3f13eb41a752db8c539219b94cb81fb80308f92f281e'),
+        'middle_pool_lane_frontages.json:south-lane-right-far-bed':
+            ('e26f54da253d09d043a39ac5806b8de5147849a4d70e13165728c217dc7020bc',
+             '11f3f8c832a1a15128117b45c978e31b81385bf832350e09e08a75b907b145d7'),
+        'middle_pool_lane_frontages.json:south-lane-right-far-grille':
+            ('87099f91567fae8909d8f770266474dde32348c9cc91c90ef38518ae5d476546',
+             '86c9d75cb81bb0340c0b71a92b93e1e8d9143376cbedaa2ca44c8a5bab8075ee'),
+        'middle_pool_lane_frontages.json:south-lane-right-near-bed':
+            ('7754e228e87ca385d2b9c47ea698fc9a7e047e2a9d3eb08e5463e56d3c646882',
+             '5f144c13f1fafd30eeabc5b392c31ac38c129f9024c79b2caa15193372d8ad27'),
+        'middle_pool_lane_frontages.json:south-lane-right-near-grille':
+            ('22c9dd3b9266386c3ef88ad5c58d81d20ae6df6c9ae45aebd5f477544e795903',
+             '9a01d17a29d26e35ee76233e2796a0e8cd7699d5e3bba6c1594ea7938bdc9a78'),
+        'middle_pool_south_gate.json:middle-pool-south-east-hedge':
+            ('1e5d81fba0283952cfeb3489ce4fe023d789fdb37a0b9d1d7f3b7916106fa74b',
+             'c686ee4a050adff5d251671b02c43c76f03615de775ba8e912ab0db87b4deb64'),
+        'middle_pool_south_gate.json:middle-pool-south-forecourt':
+            ('8a255f552015d7618370c8ebcaf97669e9820110846de0bc851507afcec179ac',
+             '6d2350f5de783ad3b2f416a84104d3efe921f8a80a3b6020031e80efaa555a57'),
+        'middle_pool_south_gate.json:middle-pool-south-gate':
+            ('f5d2d894b1869671a6addb99cffd0aeaed140eb6567f0e4ea01d55bece3e7959',
+             'f4673f1f8213440c87772f7e4f4dc93a547da0692a25539b90172692337c6f4e'),
+    }},
+}
 # Frozen historical completions retain their reviews without receiving placement approval.
 EXISTING_COMPLETIONS = frozenset('''elena-garden-door elena-east-patios cervantes-east-south-patios
 cervantes-north-patios cervantes-east-hedge middle-pool-south-gate middle-pool-sw-steps
@@ -158,7 +200,7 @@ def feature_states(root, models, data_files):
     the file's shared values and any same-file features it names. A feature whose record cannot be
     identified exactly once falls back to the whole file.
     """
-    by_file, states = {}, {}
+    by_file, states, corners = {}, {}, {}
     for model in models:
         name, _, key = model['id'].partition(':')
         if name in data_files: by_file.setdefault(name, set()).add(key)
@@ -171,6 +213,7 @@ def feature_states(root, models, data_files):
         name, _, key = model['id'].partition(':')
         outline = {k: v for k, v in geometry_data(model).items() if k not in LOOKS_FIELDS}
         drawn = {k: v for k, v in outline.items() if k not in OUTLINE_FIELDS}
+        corners[model['id']] = {k: v for k, v in outline.items() if k in OUTLINE_FIELDS}
         if name not in data_files:
             record, basis = {k: short(v) for k, v in {**outline, 'name': model.get('name')}.items()}, ''  # slice.ts finds a road by name
         else:
@@ -184,13 +227,22 @@ def feature_states(root, models, data_files):
                         linked.add(other); queue.append(other)
                 record = record_digests(records[key])
                 basis = short([shared, drawn, {k: geometry_data(records[k]) for k in sorted(linked)}])
-        states[model['id']] = {'record': record, 'basis': basis, 'featureDigest': digest([record, basis, {k: v for k, v in outline.items() if k in OUTLINE_FIELDS}])}
+        states[model['id']] = {'record': record, 'basis': basis, 'featureDigest': digest([record, basis, corners[model['id']]])}
         if name in data_files and counts.get(key) == 1: states[model['id']]['recordDigest'] = retirement_snapshot(records[key])
     single = {f'{name}:{key}': records[key] for name, (records, counts, _, _) in split.items() for key in records if counts[key] == 1}
     standing = {m['id'] for m in models} - {id for id, record in single.items() if 'retired' in record}
     for id in states:
-        if 'retired' in single.get(id, {}): states[id]['retirement'] = retirement_errors(root, id, single[id], standing) or 'reviewed'
+        if 'retired' in single.get(id, {}):
+            states[id]['retirement'] = retirement_errors(root, id, single[id], standing) or 'reviewed'
+            states[id]['unreviewedDigest'] = unreviewed_digest(states[id]['basis'], single[id], corners[id])
     return states
+
+
+def unreviewed_digest(basis, record, corners):
+    """The retired feature's digest as it was before anyone reviewed it, so recording the review is not a new change."""
+    retired = record['retired']
+    bare = {**record, 'retired': {k: v for k, v in retired.items() if k != 'review'} if isinstance(retired, dict) else retired}
+    return digest([record_digests(bare), basis, corners])
 
 
 def retirement_snapshot(record):
@@ -667,6 +719,49 @@ def photo_report_id(check):
     return 'photo-discrepancy:'+digest({k:check.get(k) for k in ('task','feature','photo')})[:16]
 
 
+def owner_estimate_errors(record, known, requests):
+    """Why a record is not an owner-approved estimate. It accepts named changes only and never verifies a placement."""
+    errors, text = [], lambda value: isinstance(value, str) and bool(value.strip())
+    decision = record.get('decision')
+    if not isinstance(decision, dict) or decision.get('by') != OWNER or not real_date(decision.get('date')) or not text(decision.get('statement')) \
+       or not isinstance(decision.get('source'), str) or not OWNER_DECISION.fullmatch(decision['source']):
+        errors.append(f'must cite a dated decision by {OWNER}, its words and the GitHub comment that records it')
+    if any(not text(record.get(k)) for k in ('author', 'basis', 'limitations')): errors.append('needs an author, the basis of the estimate and its limitations')
+    if record.get('status') != 'awaiting-field-correction': errors.append('must be marked awaiting-field-correction')
+    if record.get('correctionRequest') not in requests: errors.append('must name the photo request that would correct it')
+    changes = record.get('features')
+    if not isinstance(changes, dict) or not changes: return errors + ['must list each feature it covers']
+    for id, change in changes.items():
+        if id not in known: errors.append(f'unknown feature {id}')
+        if not isinstance(change, dict) or any(not isinstance(change.get(k), str) or not re.fullmatch(r'[0-9a-f]{64}', change[k]) for k in ('was', 'now')) or change['was'] == change['now']:
+            errors.append(f'{id} needs the different digests of the feature before and after the approved change')
+    if errors: return errors
+    trusted = OWNER_ESTIMATES.get(record['id'])
+    if trusted is None or decision['source'] != trusted['source']: errors.append('cites a decision that is not registered for it in OWNER_ESTIMATES')
+    elif {id: (c['was'], c['now']) for id, c in changes.items()} != trusted['changes']: errors.append('must list exactly the changes registered for its decision in OWNER_ESTIMATES')
+    return errors
+
+
+def owner_estimates(root, spec, inventory, problems):
+    """Valid owner-approved estimates by feature, while the feature still stands exactly as approved."""
+    records, current, seen = spec.get('ownerEstimates', []), {}, set()
+    path = root/'data/photo_requests.json'
+    requests = {r['id'] for r in json.loads(path.read_text())['requests']} if path.is_file() else set()
+    if not isinstance(records, list): problems.append('ownerEstimates must be a list'); return current
+    for record in records:
+        id = record.get('id') if isinstance(record, dict) else None
+        if not isinstance(id, str) or not id or id in seen: problems.append('owner estimates need unique non-empty IDs'); continue
+        seen.add(id)
+        errors = owner_estimate_errors(record, inventory, requests)
+        problems.extend(f'owner estimate {id}: {e}' for e in errors)
+        if errors: continue
+        for feature, change in record['features'].items():
+            if change['now'] in (inventory[feature].get('featureDigest'), inventory[feature].get('unreviewedDigest')):
+                current[feature] = {'id': id, 'was': change['was'], 'now': change['now'], 'status': record['status'],
+                                    'decision': record['decision']['source'], 'correctionRequest': record['correctionRequest']}
+    return current
+
+
 def evaluate(root, features, catalog, tasks, checks, inventory, problems):
     path = root/'data/placement_reviews.json'
     spec = json.loads(path.read_text()) if path.is_file() else {'reviews': [], 'reports': []}
@@ -751,7 +846,7 @@ def evaluate(root, features, catalog, tasks, checks, inventory, problems):
             opened.setdefault(feature,[]).append(id)
             if follow is None or follow.get('status') == 'done':
                 problems.append(f'placement report {id}: unresolved discrepancy needs an open follow-up task')
-    states = {}
+    states, estimates = {}, owner_estimates(root, spec, inventory, problems)
     for feature in features:
         id = feature['id']; candidates = [r for r in valid.values() if r['feature']==id and r.get('method')!='height']
         # A height approval says nothing about where the feature stands, so it never makes a placement verified.
@@ -771,6 +866,7 @@ def evaluate(root, features, catalog, tasks, checks, inventory, problems):
         states[id] = {'status':status, 'scope':'placement only', 'blockers':blockers,
                       'reviewIds':[r['id'] for r in candidates], 'reportIds':opened.get(id,[]),
                       'modelDigest':inventory[id]['modelDigest'], 'contextDigest':inventory[id]['contextDigest']}
+        if id in estimates: states[id]['ownerEstimate'] = estimates[id]  # the status above stays as it is
         if heights:
             states[id]['heights']={name:{'was':None if v['was'] is None else short(v['was']),'now':short(v['now']),'review':r['id'],'uninspected':sorted(set(feature['photos'])-set(r['sources']))}
                                   for r in heights for name,v in r['fields'].items()}

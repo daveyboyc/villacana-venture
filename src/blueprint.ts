@@ -1,5 +1,5 @@
 import { replacedGardenWall } from "./north-pool-frontages";
-import {laneBeds,laneOpenings,laneBedRing,laneGrilleRing,lanePaving,lanePavingRing} from "./middle-pool-lane-frontages";
+import {laneAt,laneBeds,laneOpenings,laneBedRing,laneGrilleRing,lanePaving,lanePavingRing} from "./middle-pool-lane-frontages";
 import {entranceBeds,entranceWorld,entrancePathRing} from './entrance-planters';
 import {silviaFloor,silviaWallRings,silviaRect} from "./silvia-map";
 import {northWestCanopyBlueprint} from "./north-west-canopies";
@@ -260,7 +260,7 @@ async function boot(): Promise<void> {
   line([middleSouthAt(middleSouth.hedge.along[0],middleSouth.hedge.across),middleSouthAt(middleSouth.hedge.along[1],middleSouth.hedge.across)],"#5e7948",.18,middleSouth.hedge.id,middleSouth.hedge.trust);
   const sd=middleSouth.drain;mtitled(el("path",{d:path(middleSouthRect(sd.along-sd.length/2,sd.along+sd.length/2,sd.across-sd.width/2,sd.across+sd.width/2)),fill:"#26342b","data-middle-id":"middle-pool-south-gate-drain"}),"IMG_2334: flush slatted drain");
   mtitled(el("path",{d:path(lanePavingRing()),fill:"#b27d64","data-middle-id":lanePaving.id}),`${lanePaving.name}: ${lanePaving.trust}`);
-  for(let column=1;column<lanePaving.columns;column++)line(lanePaving.sections.map(([a,left,right])=>middleSouthAt(a,left+(right-left)*column/lanePaving.columns)),"#c6b59f",.025,`${lanePaving.id}-joint-${column}`,"Three internal grout joints separate four lane-aligned tile columns; placement and tile size estimated");
+  for(let column=1;column<lanePaving.columns;column++)line(lanePaving.sections.map(([a,left,right])=>laneAt(a,left+(right-left)*column/lanePaving.columns)),"#c6b59f",.025,`${lanePaving.id}-joint-${column}`,"Three internal grout joints separate four lane-aligned tile columns; placement and tile size estimated");
   for(const ring of middleSouthRings(false))mtitled(el("path",{d:path(ring),fill:"#fffdf5",stroke:"#26342b","stroke-width":.035,"data-middle-id":"middle-pool-south-gate"}),"IMG_2334/2335: open south double gate, planter and wall bench set back past the open leaf; approximate extents");
   frontages.append(middle);
   for(const bed of laneBeds)mtitled(el("path",{d:path(laneBedRing(bed)),fill:"#6d8150",stroke:"#fffdf5","stroke-width":bed.wall,"data-middle-id":bed.id}),`${bed.name}: ${bed.trust}`);

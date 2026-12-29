@@ -7,6 +7,7 @@ import { hashString, mulberry32 } from "../../util/rng";
 import { plantSprays } from "../../util/planting";
 import { slab } from "../../util/solid";
 import { rod, xyz } from "../W1/forms";
+import { buildSouthGate } from "./gate";
 import { at, beds, fronts } from "./plan";
 
 // Positive-winding, orthogonal footprints in gate metres. Offset each
@@ -168,9 +169,11 @@ export function buildMP2(M: Mats, density: number) {
   }
   add("leaves", leaves, mat);
   for (const [k, b] of builders) add(k, b, M[k]);
+  const south = buildSouthGate(M);
+  group.add(south);
   group.userData.dispose = () => {
     group.removeFromParent();
-    for (const child of group.children) if (child instanceof Mesh) child.geometry.dispose();
+    for (const child of [...group.children, ...south.children]) if (child instanceof Mesh) child.geometry.dispose();
     mat.dispose();
   };
   return group;

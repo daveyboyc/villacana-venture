@@ -6,6 +6,7 @@ import { southBeds } from "../areas/NP1/planting";
 import { floor as patioFloor, onPatio, patioFront, patioWest } from "../areas/NP1/plan";
 import { checkpoint, replaceBeds, station } from "../areas/W1/plan";
 import { gateHedges, patioHedges, patioShrubs, patioTrees } from "../areas/MP1/patios";
+import { benchPlants } from "../areas/MP2/gate";
 import { poolWestFront, westVines } from "../areas/MP1/westFronts";
 import * as northSides from "../areas/NP2/plan";
 import walls from "../../../data/lane_walls.json";
@@ -5656,23 +5657,23 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         return { at: inner.addScaledVector(n, round + wave + grow), n };
       };
       const core = new THREE.BoxGeometry(len, height, depth, Math.ceil(len / 0.2), 7, 5), pos = core.getAttribute("position");
-      for (let i = 0; i < pos.count; i++) { const { at } = skin(new THREE.Vector3().fromBufferAttribute(pos, i), -0.07); pos.setXYZ(i, at.x, at.y, at.z); }
+      for (let i = 0; i < pos.count; i++) { const { at } = skin(new THREE.Vector3().fromBufferAttribute(pos, i), -0.13); pos.setXYZ(i, at.x, at.y, at.z); }
       core.computeVertexNormals();
       core.rotateY(-Math.atan2(uz, ux));
       core.translate(cx, height / 2, cz);
       cores.push(core);
       const areas = [len * depth, len * height, len * height, depth * height, depth * height], total = areas.reduce((a, b) => a + b);
-      for (let i = 0; i < total * 230 * D; i++) {
+      for (let i = 0; i < total * 400 * Math.max(D, 0.7); i++) {
         let pick = leaf() * total, f = 0;
         while (pick > areas[f] && f < 4) pick -= areas[f++];
         const [a, b] = [leaf() * 2 - 1, leaf() * 2 - 1];
         const q = f === 0 ? new THREE.Vector3(a * half.x, half.y, b * half.z)
           : f < 3 ? new THREE.Vector3(a * half.x, b * half.y, (f === 1 ? 1 : -1) * half.z)
           : new THREE.Vector3((f === 3 ? 1 : -1) * half.x, a * half.y, b * half.z);
-        const { at, n } = skin(q, range(leaf, -0.05, 0.03)), y = at.y + height / 2;
+        const { at, n } = skin(q, range(leaf, -0.13, 0.03)), y = at.y + height / 2;
         if (y < 0.05) continue;
         const nx = ux * n.x - uz * n.z, nz = uz * n.x + ux * n.z;
-        place(leafS, cx + ux * at.x - uz * at.z, y, cz + uz * at.x + ux * at.z, Math.acos(Math.max(-1, Math.min(1, n.y))) + range(leaf, -0.55, 0.55), Math.atan2(nx, nz) + range(leaf, -0.6, 0.6), range(leaf, -0.6, 0.6), range(leaf, 0.07, 0.115), green(leaf, 1));
+        place(leafS, cx + ux * at.x - uz * at.z, y, cz + uz * at.x + ux * at.z, Math.acos(Math.max(-1, Math.min(1, n.y))) + range(leaf, 0.1, 1.25), Math.atan2(nx, nz) + range(leaf, -0.8, 0.8), range(leaf, -0.8, 0.8), range(leaf, 0.08, 0.125), green(leaf, 1));
       }
       for (let s = 0.3; s < len; s += 0.6) obstacles.push({ x: from[0] + ux * s, z: from[1] + uz * s, r: depth / 2 + 0.05 });
     }
@@ -5706,6 +5707,44 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   }
   for (const t of northSides.trees) tree(...t.at, t.height, t.crown, t.pollard);
   climb(northSides.vines, mulberry32(3168));
+  // Last in every batch and on its own seed, so no earlier plant changes.
+  // South gate bench: columnar evergreens and geraniums in the planter (IMG_2334, IMG_2335).
+  {
+    const grow = mulberry32(23342192);
+    for (const { at: [x, z], radius: r, height } of benchPlants.cypresses) {
+      const y0 = benchPlants.soil, tiers = Math.round(height / (r * 0.5));
+      trunk(x, y0, z, x, y0 + height * 0.5, z, 0.05, 0.035);
+      // Broad and shaggy: each tier wanders and swells a little.
+      for (let k = 0; k < tiers; k++) {
+        const t = k / (tiers - 1), s = r * (t > 0.85 ? 0.72 : range(grow, 0.84, 1));
+        leafBall(x + range(grow, -0.05, 0.05), y0 + r * 0.8 + (height - r * 1.6) * t, z + range(grow, -0.05, 0.05), s, 520, 0, hedgeS, 0.07, undefined, grow);
+      }
+    }
+    // Geraniums sprawl over the rim on short stems, with broad leaves and a few turning yellow.
+    for (const { at: [x, z], radius: r } of benchPlants.geraniums)
+      for (let i = 0; i < 150 * D; i++) {
+        const turn = grow() * 6.283, out = r * 1.15 * Math.sqrt(grow()), y = benchPlants.soil + 0.08 + (r * 1.5) * (1 - (out / (r * 1.3)) ** 2) * range(grow, 0.45, 1);
+        const px = x + Math.cos(turn) * out, pz = z + Math.sin(turn) * out;
+        if (i % 9 === 0) trunk(x, benchPlants.soil, z, px, y, pz, 0.008, 0.005);
+        const tone = green(grow, 1).multiplyScalar(range(grow, 0.9, 1.5));
+        if (grow() < 0.1) tone.setRGB(0.42, 0.27, 0.04);
+        place(leafS, px, y, pz, range(grow, -0.7, 0.7), grow() * 6.283, range(grow, -0.7, 0.7), range(grow, 0.1, 0.16), tone);
+      }
+    // Woody bougainvillea lying along the arch, thin on top with a few flowers (IMG_2334).
+    const line = new THREE.CatmullRomCurve3(benchPlants.climber.map((p) => new THREE.Vector3(...p)));
+    for (let i = 0; i < 20; i++) {
+      const a = line.getPoint(i / 20), b = line.getPoint((i + 1) / 20);
+      trunk(a.x, a.y, a.z, b.x, b.y, b.z, 0.016, 0.015);
+    }
+    for (let i = 0; i < 34; i++) {
+      const p = line.getPoint(grow()), q = new THREE.Vector3(p.x + range(grow, -0.22, 0.22), p.y + range(grow, 0.02, 0.26), p.z + range(grow, -0.22, 0.22));
+      trunk(p.x, p.y, p.z, q.x, q.y, q.z, 0.005, 0.003);
+      for (let k = 0; k < 7; k++) {
+        const t = grow(), pink = i % 11 === 0 && k > 2;
+        place(pink ? bractS : leafS, p.x + (q.x - p.x) * t, p.y + (q.y - p.y) * t, p.z + (q.z - p.z) * t, grow() * 6, grow() * 6, grow() * 6, range(grow, 0.05, 0.085), pink ? magenta(grow) : green(grow).multiplyScalar(1.3));
+      }
+    }
+  }
 
   // Restore one-based instance IDs across gaps left by trimmed lawn blades.
   while (turfSeeds.length < tuftS.mats.length) turfSeeds.push(++turfSeed);
