@@ -5250,7 +5250,7 @@
     "Facades: 30 of 2482 kit parts traced from photos.",
     "How sure: 128 photographed, 359 estimated, 70 inferred, 61 known gaps.",
     "Placement: 0 of 796 features verified, 73 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 63 still open; 100 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 63 still open; 101 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
@@ -6739,13 +6739,26 @@
       "features": [],
       "tasks": [],
       "state": "open"
+     },
+     {
+      "id": "photo-walkable-boundary-bridge-end",
+      "area": "whole-resort",
+      "kind": "photo",
+      "ask": "From the public approach at the west end of the bridge, photograph the end of the fence, the path and the shore in overlapping views. Include the bridge threshold and a fixed landmark on the beach side.",
+      "why": "Check the inferred closure from the near bridge end to the water. David accepted the walkable outline as an estimate on 29 December. Keep all five questions in walkable_boundary.json open until the relevant evidence or his answers arrive.",
+      "photoRequest": "walkable-boundary-bridge-end",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
      }
     ],
     "readyTasks": 42
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 85 spots",
+    "headline": "Photos needed: 86 spots",
     "requests": [
      {
       "id": "alberto",
@@ -7207,6 +7220,22 @@
       ],
       "ask": "From the pool lawn 8 to 10 m back, look straight at the south double gate with both house corners and the ground at both gate posts in view. Repeat from the lane, 6 to 8 m back, with the porch's two pier bases and both gate posts on the ground. Or measure with a tape: porch pier to gate post, each gate post to its house corner, and the planter's length.",
       "why": "David approved the gate at the best photo estimate on 29 December 2026, to be corrected later. IMG_2666 and IMG_2189 put it 3.4 m apart along the lane, and both put it about 0.9 m further west than modelled.",
+      "priority": 1,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "walkable-boundary-bridge-end",
+      "at": [
+       150.39,
+       -34.25
+      ],
+      "look": [
+       214.54,
+       39.37
+      ],
+      "ask": "From the public approach at the west end of the bridge, photograph the end of the fence, the path and the shore in overlapping views. Include the bridge threshold and a fixed landmark on the beach side.",
+      "why": "Check the inferred closure from the near bridge end to the water. David accepted the walkable outline as an estimate on 29 December. Keep all five questions in walkable_boundary.json open until the relevant evidence or his answers arrive.",
       "priority": 1,
       "state": "open",
       "photos": []
