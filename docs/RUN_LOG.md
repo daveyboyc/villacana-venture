@@ -51,6 +51,14 @@ From run 1 (25 December 2026):
 
 [PR #740](https://github.com/daveyboyc/villacana-venture/pull/740) records the shared lantern and planting profile for #739. Compare [the saved Base camera](reviews/elena-739/README.md) against the finished entrance. Shared positions alone had allowed different support shapes and planting patterns. Preserve the Afterlight random sequence and test the longer return needed to touch the recessed pier in Base. Keep the scope local.
 
+### 29 December 2026 · Picasso west tread support (#662)
+
+- **Scope** · Match support to the three existing slabs. Preserve the smooth side, patio boundary and flush crossing.
+- **Evidence** · [Ray checks and replay](reviews/picasso-662/README.md) cover the 192 mm discrepancy. IMG_3202 constrains only the crossing.
+- **Review** · [#743](https://github.com/daveyboyc/villacana-venture/pull/743) holds the independent verdict and exact checked revision. Confirm deployment on [#662](https://github.com/daveyboyc/villacana-venture/issues/662).
+- **Lesson** · Check surface rays on both sides of a split path. A successful walk along the centre missed all three risers.
+- **Open** · Scaled photos of both drops and the rounded path near the foot.
+
 ### 29 December 2026 · Full Base coverage and preservation (#730)
 
 - Dispatched four independent builder and verifier pairs against 77d20fee. Recorded the seven existing draft tips in [the handover](resort-coverage/INHERITANCE.md).

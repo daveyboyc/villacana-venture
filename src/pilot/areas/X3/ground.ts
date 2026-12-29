@@ -4,7 +4,6 @@ import carPark from "../../../../data/picasso_car_park.json";
 import carParkDetails from "../../../../data/picasso_car_park_details.json";
 import formalGarden from "../../../../data/picasso_formal_garden.json";
 import groundPlan from "../../../../data/ground_plan_picasso.json";
-import pathSteps from "../../../../data/picasso_path_steps.json";
 import serviceFrontage from "../../../../data/picasso_service_frontage.json";
 import westLawn from "../../../../data/picasso_west_lawn.json";
 import {
@@ -44,6 +43,7 @@ import {
   WEST_LAWN_FRAME,
   X3_BOUNDS,
   beachPt,
+  picassoFlights,
   serviceLocal,
   servicePt,
   westLawnPt,
@@ -831,25 +831,10 @@ export function buildX3Ground(
       plasterMesh,
     );
 
-    // Upper inferred white-riser step + tiled ramp flight from data/picasso_path_steps.json.
-    // Skip picasso-path-cervantes-steps: IMG_3202 proves the Cervantes/Picasso junction and north path edge
-    // are continuous flush terracotta octagon paving bordered by the flush pebble band and lawn (no stepped wedges
-    // and no stray proud white kerb bars sticking out across the junction paving).
-    for (const flight of pathSteps.flights) {
-      if (flight.id === "picasso-path-cervantes-steps") continue;
-      const foot = flight.foot as P2;
-      const toward = flight.toward as P2;
-      const frame = frameFrom(foot, [toward[0] - foot[0], toward[1] - foot[1]]);
+    for (const flight of picassoFlights) {
+      const { frame, risers, c0, c1, yLow, yHigh, tops } = flight;
       const alongStart = 0.0;
-      const risers = flight.risers;
-      const [lowX, lowZ] = toWorld(frame, alongStart, 0);
-      const [topX, topZ] = toWorld(frame, flight.end, 0);
-      const yLow = x3Y(lowX, lowZ);
-      const yHigh = x3Y(topX, topZ);
-      const totalRise = Math.max(0.05, yHigh - yLow);
       const baseY = Math.min(yLow, yHigh) - 0.25;
-      const c0 = -0.95;
-      const c1 = flight.across[1];
 
       const fV = (along: number, across: number, y: number): V3 => {
         const [x, z] = toWorld(frame, along, across);
@@ -881,9 +866,7 @@ export function buildX3Ground(
       // Step half: white risers grounded to baseY, aggregate nosings, tiled treads landing flush at yHigh.
       risers.forEach((rStart, i) => {
         const rEnd = i + 1 < risers.length ? risers[i + 1] : flight.end;
-        const [ex, ez] = toWorld(frame, rEnd, (c0 + c1) * 0.5);
-        const linearTop = yLow + (totalRise * (i + 1)) / risers.length + 0.008;
-        const treadTop = i + 1 === risers.length ? yHigh + 0.008 : Math.max(linearTop, x3Y(ex, ez) + 0.008);
+        const treadTop = tops[i];
         const riserTop = treadTop - 0.032;
         upSlab(
           paintedMesh,
