@@ -5,11 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Villacana · Resort coverage</title>
     <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="./assets/coverage-BhdrZZEz.js"></script>
+    <script type="module" crossorigin src="./assets/coverage-B0brIXxt.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
     <link rel="modulepreload" crossorigin href="./assets/snapshot-B6mD4RsG.js">
     <link rel="modulepreload" crossorigin href="./assets/status-BoG2QVul.js">
-    <link rel="stylesheet" crossorigin href="./assets/coverage-C8fRtrw9.css">
+    <link rel="modulepreload" crossorigin href="./assets/asset-DmZE65Zp.js">
+    <link rel="modulepreload" crossorigin href="./assets/play-notes-store-C9-3gUoS.js">
+    <link rel="modulepreload" crossorigin href="./assets/store-WzuSAF_2.js">
+    <link rel="stylesheet" crossorigin href="./assets/coverage-ClHVeBJd.css">
   </head>
   <body>
     <header>
@@ -52,12 +55,38 @@
             <button id="in" aria-label="Zoom in">+</button>
           </div>
         </div>
+        <div id="boundary-tools" hidden>
+          <div class="row">
+            <p id="boundary-hint" role="status"></p>
+            <button id="boundary-save" class="primary">Save</button>
+            <button id="boundary-done">Done</button>
+          </div>
+          <div class="row">
+            <button id="boundary-undo">Undo</button>
+            <button id="boundary-clear">Clear</button>
+            <button id="boundary-move" aria-pressed="false">Move map</button>
+            <button id="boundary-remove" hidden>Delete point</button>
+            <button id="boundary-revert" hidden>Back to saved</button>
+            <button id="boundary-close">Close loop</button>
+          </div>
+          <ul class="boundary-key" aria-label="Map symbols">
+            <li class="route">Route</li>
+            <li class="join">Join</li>
+            <li class="gate">Gate</li>
+            <li class="stairs">Stairs, ramp</li>
+            <li class="destination">Destination</li>
+          </ul>
+        </div>
         <div
           id="viewport"
           tabindex="0"
           aria-label="Resort plan, north up. Scroll to pan when zoomed."
         >
           <div id="map"></div>
+        </div>
+        <div id="boundary" hidden>
+          <button id="draw-boundary">Draw walkable area</button>
+          <p id="boundary-status" role="status"></p>
         </div>
         <div id="legend"></div>
         <div id="routes">
@@ -80,5 +109,17 @@
         <div id="report" aria-live="polite"></div>
       </section>
     </main>
+    <dialog id="boundary-dialog" aria-labelledby="boundary-title">
+      <form id="boundary-form">
+        <h2 id="boundary-title">Save walkable area</h2>
+        <p id="boundary-summary"></p>
+        <label>Your name <input id="boundary-author" maxlength="60" autocomplete="off" required /></label>
+        <p>Saving publishes the outline and this name to the project's public notes on GitHub.</p>
+        <div class="row">
+          <button type="button" id="boundary-cancel">Cancel</button>
+          <button type="submit" id="boundary-confirm" class="primary">Save and send</button>
+        </div>
+      </form>
+    </dialog>
   </body>
 </html>
