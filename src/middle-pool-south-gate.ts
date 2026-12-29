@@ -2,7 +2,7 @@ import * as THREE from "three";
 import f from "../data/middle_pool_south_gate.json";
 import {photoTexture, plasterMaterial } from "./materials";
 import type { Vec2 } from "./types";
-import { addLaneFrontages,laneFrontageRings } from "./middle-pool-lane-frontages";
+import { addLaneFrontages,laneFrontageRings,LANE_PAVING_LIFT } from "./middle-pool-lane-frontages";
 import {addSouthBenchPlanting} from "./middle-south-planting";
 import { addSprites } from "./sprites";
 import {roundedBedRing,planterBed} from './planter-bed';
@@ -12,6 +12,8 @@ import {siteY} from './terrain';
 
 /** How far the forecourt stone stands above the ground where the ground rises past the flat slab. */
 const STONE_LIFT=.03;
+/** Over its last half metre the stone comes up to the lane's tiles, so the two meet flush under the arch. */
+const JOIN=.5;
 
 // Local +along points south into the lane; +across is the planter on the photo's right.
 export const middleSouthAt = (along: number, across = 0): Vec2 => [f.center[0]+f.forward[0]*along-f.forward[1]*across,f.center[1]+f.forward[1]*along+f.forward[0]*across];
@@ -112,7 +114,7 @@ export function addMiddleSouthGate(scene:THREE.Scene):void {
   const p=g.getAttribute("position"),uv=g.getAttribute("uv");
   for(let i=0;i<p.count;i++){
    const c=p.getX(i),a=p.getZ(i);
-   p.setY(i,Math.max(.02,siteY(...middleSouthAt(a,c))+STONE_LIFT-group.position.y));
+   p.setY(i,Math.max(.02,siteY(...middleSouthAt(a,c))+THREE.MathUtils.lerp(STONE_LIFT,LANE_PAVING_LIFT,THREE.MathUtils.smoothstep(a,far-JOIN,far))-group.position.y));
    // The stone picture is laid in metres, at the same scale as the paths that meet it.
    uv.setXY(i,c-paving.across[0],far-a);
   }

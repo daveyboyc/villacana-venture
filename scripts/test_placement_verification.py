@@ -715,6 +715,10 @@ class PlacementPolicy(unittest.TestCase):
         for edit in ({'features':{id:{'was':'e'*64,'now':now}}},{'decision':{**good['decision'],'source':good['decision']['source']+'2'}}):
             states,errors=self.run_estimate({**good,**edit})
             self.assertTrue(any('OWNER_ESTIMATES' in e for e in errors),edit);self.assertNotIn('ownerEstimate',states[id])
+        extra={'id':'sample.json:extra','modelDigest':'m','contextDigest':'c','featureDigest':'f'*64}
+        with patch.dict(self.inventory,{'sample.json:extra':extra}):                    # the same record, one feature wider
+            states,errors=self.run_estimate({**good,'features':{**good['features'],'sample.json:extra':{'was':'a'*64,'now':'f'*64}}})
+        self.assertTrue(any('exactly the changes' in e for e in errors));self.assertNotIn('ownerEstimate',states[id])
         self.assertTrue(self.run_estimate(good,registered={})[1])                       # nothing registered at all
 
     def test_owner_estimate_does_not_excuse_an_unreviewed_retirement(self):

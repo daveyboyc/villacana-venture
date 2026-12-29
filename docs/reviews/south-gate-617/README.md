@@ -42,7 +42,7 @@ near right-hand bed start at the new gate instead of 3.2 m earlier.
 3. The scrolls floated between the rails. The leaves now have a middle bar and a lozenge that reaches both rails.
 4. The planter was about half its photographed length: 3.1 m, now 5 m, with the utility box standing in it.
 
-## Second review, `fb32e010`: four faults
+## Second review, `fb32e010`: five faults
 
 1. One owner decision could be reused for any feature. Decisions and their exact changes are now registered in the checker, with a test.
 2. The owner's estimate hid the missing review of the retired left border. It is now required, so **the placement check stays red until
@@ -50,7 +50,9 @@ near right-hand bed start at the new gate instead of 3.2 m earlier.
 3. In Base, grass showed beside the right planter: the ground rises to 0.18 m there and the stone lay flat at 0.08 m. The stone now
    follows the ground and runs under the planter. The lane's tile rows keep the grid they had before the gate moved, in both views,
    and the joints no longer bend at the doorway.
-4. The gate's plants shifted the seeds of others. They now come last. Against main at half density, all 500,787 plants match except
+4. In Base the stone met the lane tiles with a lip of up to 11 cm by the right post. It now rises to meet them, within 2 mm, and the
+   layout test checks the visible surfaces across the opening and along the planter.
+5. The gate's plants shifted the seeds of others. They now come last. Against main at half density, all 500,787 plants match except
    226 leaves of the gate hedge, which this change moves.
 
 ## Owner-approved estimate, 29 December 2026

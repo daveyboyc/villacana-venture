@@ -134,12 +134,14 @@ function shutterTexture(): THREE.CanvasTexture {
   return texture;
 }
 
+/** Height of the lane's tiles above the ground. */
+export const LANE_PAVING_LIFT = .086;
 function addPaving(scene: THREE.Scene): void {
   const positions: number[] = [], uv: number[] = [], indices: number[] = [];
   lanePaving.sections.forEach(([a, left, right], i) => {
     for (const [side, across] of [left, right].entries()) {
       const [x, z] = laneAt(a, across);
-      positions.push(x, .086, z);
+      positions.push(x, LANE_PAVING_LIFT, z);
       // The original atlas has four columns and four rows. One full width = four tiles.
       uv.push(side, (a - LANE_ROW_START) / (lanePaving.columns * lanePaving.tilePitch));
     }
