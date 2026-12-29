@@ -201,6 +201,13 @@ async function boot(): Promise<void> {
   pipeline.setAirBoxes(world.airs);
   renderer.shadowMap.needsUpdate = true;
 
+  if (new URLSearchParams(location.search).get("boundary") === "1") {
+    // David's walkable area, for checking at eye level only (docs/WALKABLE_BOUNDARY.md).
+    void import("../walkable-boundary/overlay").then((m) => m.mountBoundaryOverlay(scene, () => world))
+      .then((draw) => pipeline.preRender.push((_r, _s, cam) => draw(cam)))
+      .catch((error) => console.warn("Walkable area unavailable", error));
+  }
+
   const player = new Player({
     walkable: (x, z) => world.walkable(x, z),
     groundY: (x, z) => world.groundY(x, z),

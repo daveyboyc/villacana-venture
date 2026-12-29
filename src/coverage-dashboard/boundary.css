@@ -1,0 +1,87 @@
+/* The walkable area: the saved line on the access layer, and the full-screen drawing mode. */
+#boundary { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-bottom: 14px; }
+#boundary[hidden], #boundary-tools[hidden], #boundary-tools [hidden] { display: none; }
+#boundary-status { margin: 0; flex: 1 1 220px; font-size: 14px; display: flex; flex-wrap: wrap; gap: 2px 8px; }
+#draw-boundary, #boundary-tools .primary, #boundary-dialog .primary { background: #a8005c; border-color: #a8005c; color: white; }
+#draw-boundary:hover, #boundary-tools .primary:enabled:hover, #boundary-dialog .primary:hover { background: #85004a; }
+#map #boundary-layer, #map #boundary-layer g { stroke: none; stroke-width: 0; pointer-events: none; }
+#boundary-layer [class^="outline"], #boundary-layer .place > *, #boundary-layer .point, #boundary-layer .clash { vector-effect: non-scaling-stroke; }
+#boundary-layer .outline-halo { fill: none; stroke: #fffffff0; stroke-width: 7px; stroke-linejoin: round; }
+#boundary-layer .outline { fill: none; stroke: #d10073; stroke-width: 3px; stroke-linejoin: round; }
+#boundary-layer .outline.closed { fill: #d1007322; }
+
+section.drawing {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  height: 100dvh;
+  border: 0;
+  border-radius: 0;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+html.drawing-boundary, html.drawing-boundary body { overflow: hidden; }
+section.drawing > :not(#viewport, #boundary-tools, .toolbar, #boundary) { display: none; }
+section.drawing .toolbar { position: absolute; right: 16px; bottom: 16px; z-index: 5; }
+section.drawing .toolbar label, section.drawing #draw-boundary { display: none; }
+section.drawing .zoom { flex-direction: column-reverse; }
+section.drawing .zoom button { box-shadow: 0 1px 5px #18342d40; }
+section.drawing #viewport {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  aspect-ratio: auto;
+  display: flex;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  cursor: crosshair;
+}
+/* Auto margins centre a small map and give way once it is larger than the view. */
+section.drawing #map { flex: none; margin-block: auto; }
+section.drawing #map > :not(svg), section.drawing #map g[data-route] { display: none; }
+section.drawing #boundary { order: 1; margin: 0; padding-right: 60px; max-height: 5.2em; overflow: auto; }
+section.drawing #boundary-status { font-size: 13px; }
+#boundary-tools { display: grid; gap: 6px; }
+#boundary-tools .row, #boundary-dialog .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+#boundary-tools .row:first-child { flex-wrap: nowrap; justify-content: space-between; }
+#boundary-tools button { padding: 6px 11px; font-size: 14px; flex: none; white-space: nowrap; }
+#boundary-tools button[aria-pressed="true"] { background: #123e39; color: white; }
+#boundary-hint { flex: 1; margin: 0; min-height: 4.2em; line-height: 1.4; display: flex; align-items: center; font-size: 14px; font-weight: 600; color: #123e39; }
+#boundary-hint.warn { color: #9b1c1c; }
+
+/* Known places under the line. */
+#boundary-layer .place > * { fill: none; stroke-width: 1.5px; stroke: var(--mark); }
+#boundary-layer .place > :is(rect, circle, path) { fill: var(--mark); stroke: white; }
+#boundary-layer .place > polygon { fill: var(--mark); fill-opacity: .1; }
+#boundary-layer .place.route > polyline { stroke-width: 4px; stroke-opacity: .65; stroke-linecap: round; }
+#boundary-layer .place.join > polyline, #boundary-layer .place.gate > polyline { stroke-width: 4px; }
+#boundary-layer .place > text { fill: #12302c; stroke: white; vector-effect: none; paint-order: stroke; font-family: system-ui, sans-serif; font-weight: 600; }
+.route { --mark: #13655b; }
+.covered-way { --mark: #13655b; }
+.join { --mark: #6a35b0; }
+.gate { --mark: #a65300; }
+.stairs { --mark: #10528f; }
+.destination { --mark: #4a5b1a; }
+.boundary-key { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 12px; }
+.boundary-key li { border: 0; margin: 0; display: flex; align-items: center; gap: 5px; }
+.boundary-key li::before { content: ""; width: 10px; height: 10px; background: var(--mark); }
+.boundary-key .route::before { width: 16px; height: 4px; border-radius: 2px; }
+.boundary-key .join::before { transform: rotate(45deg) scale(.85); }
+.boundary-key .stairs::before { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.boundary-key .destination::before { border-radius: 50%; }
+
+#boundary-layer .point { fill: white; stroke: #a8005c; stroke-width: 2px; }
+#boundary-layer .point.first { fill: #ffd34d; }
+#boundary-layer .point.chosen { fill: #a8005c; stroke: white; stroke-width: 3px; }
+#boundary-layer .clash { fill: #c2121222; stroke: #c21212; stroke-width: 3px; }
+
+#boundary-dialog { border: 1px solid var(--line); border-radius: 16px; padding: 18px; width: min(420px, calc(100vw - 32px)); color: inherit; }
+#boundary-dialog::backdrop { background: #18232f80; }
+#boundary-dialog h2 { font-size: 26px; margin: 0; }
+#boundary-dialog label { gap: 10px; }
+#boundary-dialog input { flex: 1; min-width: 0; font: inherit; font-size: 16px; min-height: 44px; padding: 6px 10px; border: 1px solid #9fb5a8; border-radius: 9px; }
+#boundary-dialog .row { justify-content: flex-end; }
