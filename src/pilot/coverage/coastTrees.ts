@@ -5,12 +5,10 @@ import { scatterPoint } from "../../mesh-kit";
 import { addSprites, type SpriteKind, type SpritePlacement } from "../../sprites";
 import type { Skeleton } from "../../types";
 
-// Only these data/backdrop.json anchors belong to the two beach areas in
-// gaps.csv. CSV centres describe model bounds, not the feet of the trees.
-const barraka = [
-  [-291.8, 313.1], [-289.8, 278.1], [-292.8, 321.1], [-284.8, 320.1],
-  [-277.8, 280.1], [-283.8, 280.1], [-296.8, 328.1], [-295.8, 307.1], [-278.8, 317.1],
-];
+// Use Base tree feet, since gaps.csv lists the centres of the model bounds.
+// The five other Barraka detections are surf in the source aerial. Exclude
+// them even if the terrain changes. See docs/reviews/coast-757/README.md.
+const barraka = [[-289.8, 278.1], [-277.8, 280.1], [-283.8, 280.1], [-295.8, 307.1]];
 const paseo = [[88.2, 30.1], [73.2, 48.1], [69.2, 53.1], [93.2, 21.1]];
 
 // Use actual loaded triangles, including P2's lifted hinterland. No new
@@ -56,8 +54,6 @@ export async function backdropTrees(stage: Scene, shared: Set<object>, group: Gr
     const tree = backdrop.trees.find(t => t[1] === x && t[2] === z);
     if (!tree) throw Error("Missing Base tree " + [x, z]);
     const y = plants.height(x, z);
-    // Five western positions currently hit submerged sand. Leave those
-    // unresolved rather than put trunks in open water or move the shoreline.
     if (y === undefined || y <= seaY) continue;
     const kind = tree[0] as SpriteKind;
     const far = kind === "palm" || !courts.some(c => Math.hypot(c.x - x, c.z - z) < 85);

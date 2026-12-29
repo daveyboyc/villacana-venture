@@ -13,6 +13,7 @@ async function inspect(region) {
   const check = (ok, label) => { if (!ok) throw Error(region + " " + label); };
   const named = name => group.getObjectsByProperty("name", name);
   const treeGroup = region === "coast" ? "coast-backdrop-trees" : "seaward-lane-trees";
+  const seaY = (await import("/data/main_pool.json")).levels.seafront.sea;
   const report = { region };
   for (let mount = 0; mount < 2; mount++) {
     check(!named(treeGroup).length && !named("barraka-dining").length, "rollback");
@@ -25,7 +26,8 @@ async function inspect(region) {
     for (const mesh of named(treeGroup)[0].children) {
       for (let i = 0; i < mesh.count; i++) {
         mesh.getMatrixAt(i, m);
-        const { x, z } = new Vector3().setFromMatrixPosition(m.premultiply(mesh.matrixWorld));
+        const { x, y, z } = new Vector3().setFromMatrixPosition(m.premultiply(mesh.matrixWorld));
+        if (region === "coast") check(y > seaY, "submerged tree " + [x, y, z]);
         feet.add([x.toFixed(2), z.toFixed(2)].join(","));
         check(!walkable(x, z), "tree on a route " + [x, z]);
       }

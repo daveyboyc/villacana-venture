@@ -17,18 +17,22 @@ The deck follows all five mapped corners. The estimated aisle edge cut into the 
 
 The terrace depth and parapet remain estimates. Keep the deck-from-sand and approach-wall requests open. The inherited lounge positions retain the existing setback discrepancy in check_barraka_frontage.py (3.30 m against an expected 1.90–2.50 m). The public path clearance guard still applies. See the [earlier audit](../../coverage/areas/barraka-beach/README.md).
 
-Five Barraka tree anchors hit submerged sand below the −3.60 m water plane. Keep them out until the distant coast and aerial placements agree. No new land is inferred.
+## Barraka tree decisions · 29 December
 
-| Base anchor | East, south (m) | Sand Y (m) |
-| --- | --- | --- |
-| anchor:5185f3a51c338e0a55dc3caa | −291.8, 313.1 | −3.82 |
-| anchor:3b9059c66575df955cee3d6d | −292.8, 321.1 | −4.14 |
-| anchor:fc097fd2720c586f78e344a4 | −284.8, 320.1 | −3.99 |
-| anchor:4314ae178101bd699faf502b | −296.8, 328.1 | −4.45 |
-| anchor:b55277bc02cdad113ab458c0 | −278.8, 317.1 | −3.79 |
+Dropped all five from Afterlight’s selection. The [Base generator](../../../scripts/build_backdrop.py) classifies dark green pixels as canopy and assigns species from a mix. All five have source `aerial`. The [Esri World Imagery aerial](../../../public/map/ground.jpg) at [map scale](../../../public/map/ground.json) shows water at these points and no corresponding canopy on the neighbouring beach. The Barraka frontage photos do not locate trees on this distant stretch. Moving them inland would invent positions. The Base data and shoreline are unchanged.
+
+Pixels below are rounded from the Base tree feet in the 1792 × 1792 image, measured from the top left. The distance is the horizontal distance to the nearest edge of exposed sand, measured by clipping the loaded P2 triangles at sea Y −3.60 m. Two points even project to the same edge location. None of those edges has evidence of a tree.
+
+| Base anchor dropped | East, south (m) | Aerial pixel | Sand Y (m) | Nearest dry edge (m) |
+| --- | --- | --- | --- | --- |
+| anchor:5185f3a51c338e0a55dc3caa | −291.8, 313.1 | 169, 1713 | −3.82 | 1.20 |
+| anchor:3b9059c66575df955cee3d6d | −292.8, 321.1 | 164, 1747 | −4.14 | 7.79 |
+| anchor:fc097fd2720c586f78e344a4 | −284.8, 320.1 | 198, 1742 | −3.99 | 4.32 |
+| anchor:4314ae178101bd699faf502b | −296.8, 328.1 | 148, 1776 | −4.45 | 15.82 |
+| anchor:b55277bc02cdad113ab458c0 | −278.8, 317.1 | 223, 1730 | −3.79 | 0.90 |
 
 ## Repeat
 
-Run Vite on port 4858 and `node scripts/coverage/coast.cjs` with the repository browser setup. This checks desktop and touch-sized builds, mount, repeat mount, removal, re-entry, opening counts, rail support, collision, planted positions and full-width board clearance. Run `npm run test:afterlight` for the actual player and `python3 scripts/check_walkable_boundary.py` for the boundary.
+Run Vite on port 4858 and `node scripts/coverage/coast.cjs` with the repository browser setup. This checks desktop and touch-sized builds, mount, repeat mount, removal, re-entry, opening counts, rail support, collision, planted positions, tree feet above sea level and full-width board clearance. Run `npm run test:afterlight` for the actual player and `python3 scripts/check_walkable_boundary.py` for the boundary.
 
 Compare the same camera and time with `&inheritance=off`. Individual switches are `disableFamily=barraka-terrace`, `barraka-lounge`, `seaward-lane-trees` and `coast-backdrop`. The existing shell and P2 crossing stay visible. Independent review and live replay remain pending.
