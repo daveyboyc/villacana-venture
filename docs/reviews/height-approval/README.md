@@ -23,3 +23,15 @@ points with no height, and a height record that cleared a stale placement approv
 
 Not tested on real data: heights seen by two cameras (`raise` and the like). Those have synthetic tests only, so the first real
 use needs a careful reviewer. The fix's walls and kerb still need that evidence; the survey cannot show them.
+
+## Second review, 29 December 2026
+
+The merged version (`d5f70ce4`) was refused for first use, before any height had been approved with it:
+
+- A merged height approval went stale at the feature's next edit and could then never be cleared. It now lapses.
+- Only the ground sheet was refused as a hidden surface, though six other pairs of surfaces are drawn one over the other, and
+  open ground with nothing on it was refused too. The evidence now records what is drawn above each spot, and that decides.
+- One measurement could serve two heights if they were put in separate records. That is refused.
+- A reversed outline passed beside an approved height, and a review `id` that was not text crashed the check.
+
+Each has a test. `elena-path-trial.json` was written by the first version and lacks the new `above` list, so it would be refused.

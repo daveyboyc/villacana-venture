@@ -686,22 +686,28 @@ def evaluate(root, features, catalog, tasks, checks, inventory, problems):
             if stored is None:
                 reports.append({'id':id, 'feature':c['feature'], 'status':'open', 'followUp':c.get('followUp'),
                                 'sources':[c['photo']], 'notes':c.get('notes'), 'reportedBy':c.get('by'), 'origin':'photo-check'})
-    valid, review_errors, ids = {}, {}, set()
+    from placement_heights import LAPSED, shared_spots
+    valid, review_errors, ids, named, lapsed = {}, {}, set(), [], {}
     for r in reviews:
         if not isinstance(r,dict):problems.append('placement review must be an object');continue
         id, feature = r.get('id'), r.get('feature')
         if not isinstance(id,str) or not id or id in ids:
             problems.append('placement reviews need unique non-empty IDs');continue
-        ids.add(id)
+        ids.add(id);named.append(r)
         if not isinstance(feature,str) or feature not in feature_by:
             problems.append(f'placement review {id}: unknown feature {feature}');continue
         try:errors, max_error = validate_review(r,feature_by[feature],inventory[feature],sources,task_by,root,inventory)
         except (TypeError,KeyError,ValueError,AttributeError,ArithmeticError,OSError) as error:errors,max_error=['malformed placement packet: '+str(error)],None
+        if r.get('method')=='height' and LAPSED in errors:
+            # The feature, a photo or a camera has changed since. The approval ends, exactly as if it had never been recorded,
+            # and does not hold up later work: a height changed without a fresh approval still fails the pull request check.
+            lapsed.setdefault(feature,[]).append(id);errors=[];review_errors[id]=errors;continue
         review_errors[id] = errors
         if not errors:
             valid[id] = {**r, 'maxRegistrationErrorM':max_error}
     superseded=set()
-    review_by={r.get('id'):r for r in reviews}
+    reviews=named
+    review_by={r['id']:r for r in reviews}
     def reaches(start,target,seen=None):
         seen=set() if seen is None else seen
         if start==target:return True
@@ -715,6 +721,12 @@ def evaluate(root, features, catalog, tasks, checks, inventory, problems):
                 review_errors[id].append(f'invalid supersession {old}')
                 valid.pop(id,None)
             else:superseded.add(old)
+    current=[r for r in valid.values() if r.get('method')=='height' and r['id'] not in superseded]
+    for i,later in enumerate(current):
+        for earlier in current[:i]:
+            if earlier['feature']==later['feature'] and shared_spots(earlier,later,root):
+                review_errors[later['id']].append(f'measures the same spots as {earlier["id"]}, which approves another height')
+                valid.pop(later['id'],None)
     for id,errors in review_errors.items():
         if id not in superseded:problems.extend(f'placement review {id}: {error}' for error in errors)
     for id in superseded:valid.pop(id,None)
@@ -769,6 +781,7 @@ def evaluate(root, features, catalog, tasks, checks, inventory, problems):
         states[id] = {'status':status, 'scope':'placement only', 'blockers':blockers,
                       'reviewIds':[r['id'] for r in candidates], 'reportIds':opened.get(id,[]),
                       'modelDigest':inventory[id]['modelDigest'], 'contextDigest':inventory[id]['contextDigest']}
+        if lapsed.get(id):states[id]['lapsedHeights']=lapsed[id]
         if heights:
             states[id]['heights']={name:{'was':None if v['was'] is None else short(v['was']),'now':short(v['now']),'review':r['id'],'uninspected':sorted(set(feature['photos'])-set(r['sources']))}
                                   for r in heights for name,v in r['fields'].items()}

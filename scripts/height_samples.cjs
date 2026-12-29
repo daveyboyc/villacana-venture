@@ -1,6 +1,7 @@
 // Read the drawn height at given spots of the built Layout scene, for scripts/height_evidence.py. Changes nothing.
 //   node scripts/height_samples.cjs <checkout> < spots.json     spots: [{id, at: [x, z], surface}], surface = part of a mesh name
-// Prints {id: {y, mesh, others}}: the topmost level surface whose mesh name holds `surface`, or null when there is none.
+// Prints {id: {y, mesh, above, others}}: the topmost level surface whose mesh name holds `surface`, or null when there is none,
+// and every other surface drawn above it there as [mesh, metres above].
 const { chromium } = require("playwright");
 const { readFileSync, rmSync } = require("fs");
 const { join, resolve } = require("path");
@@ -57,6 +58,8 @@ function measure(spots) {
   });
   return Object.fromEntries(spots.map((spot, q) => {
     const all = hits[q].sort((a, b) => b[0] - a[0]), hit = all.find((h) => h[1].includes(spot.surface));
-    return [spot.id, { y: hit ? +hit[0].toFixed(3) : null, mesh: hit?.[1] ?? null, others: [...new Set(all.map((h) => h[1]))].slice(0, 8) }];
+    const above = new Map(); // the lowest part of each mesh over the surface: that is what would hide it
+    if (hit) for (const [y, name] of all) if (y > hit[0] + 1e-6) above.set(name, +(y - hit[0]).toFixed(3));
+    return [spot.id, { y: hit ? +hit[0].toFixed(3) : null, mesh: hit?.[1] ?? null, above: [...above], others: [...new Set(all.map((h) => h[1]))].slice(0, 8) }];
   }));
 }

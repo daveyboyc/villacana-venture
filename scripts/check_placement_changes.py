@@ -62,7 +62,7 @@ def height_errors(id, old, new, placement):
     errors=[f'{id}: the height approval for {k} did not inspect cited photo {p}' for k in covered for p in approved[k]['uninspected']]
     left=[k for k in changed if k not in covered]
     if old['basis']!=new['basis']:left.append('shared values')
-    if outline(old)!=outline(new):left.append('outline')
+    if outline(old)!=outline(new) or old.get('geometry')!=new.get('geometry'):left.append('outline')
     return errors,left
 
 
@@ -155,7 +155,8 @@ def change_errors(before, after, changed):
         errors+=errors_here
         if left==[]:continue  # every change is an approved height
         if placement.get('status')!='verified':
-            errors.append(f'{id}: changed geometry has no fresh verified placement packet'+(', and its height approval does not cover: '+', '.join(left) if left and placement.get('heights') else ''))
+            errors.append(f'{id}: changed geometry has no fresh verified placement packet'+(', and its height approval does not cover: '+', '.join(left) if left and placement.get('heights') else '')
+                +(', and its height approval no longer applies: '+', '.join(placement['lapsedHeights']) if placement.get('lapsedHeights') else ''))
         elif placement.get('method')=='measured':
             errors += [f'{id}: changed corner {p} has no measurement' for p in unmeasured(old.get(id),new[id],placement.get('measuredPoints',[]))]
             errors += [f'{id}: the measured approval did not inspect cited photo {p}' for p in placement.get('uninspected',[])]

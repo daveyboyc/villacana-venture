@@ -535,7 +535,7 @@ class PlacementPolicy(unittest.TestCase):
         samples,points=[],[]
         def add(id,use,at,source,before,drawn,true):
             if not any(s['id']==id for s in samples):
-                samples.append({'id':id,'at':at,'surface':'x','mesh':'paving','meshBefore':'paving','before':before,'now':drawn,**({'survey':true+100} if survey else {'foot':{'at':at,'surface':'g','mesh':'paving','meshBefore':'paving','before':0,'now':0}})})
+                samples.append({'id':id,'at':at,'surface':'x','mesh':'paving','meshBefore':'paving','above':[],'before':before,'now':drawn,**({'survey':true+100} if survey else {'foot':{'at':at,'surface':'g','mesh':'paving','meshBefore':'paving','above':[],'before':0,'now':0}})})
             p={'id':id+'-'+source,'sample':id,'use':use,'source':source,'identification':'Fixture '+id,**({'field':name} if use=='changed' else {'modelFeature':'building:validation'})}
             if not survey:p.update(topPixel=up(poses[source],at,true),footPixel=up(poses[source],at,0))
             points.append(p)
@@ -584,7 +584,6 @@ class PlacementPolicy(unittest.TestCase):
         case('every listed source',lambda r:r['reviewer'].update(sourcesInspected=['P1.jpg']))
         case('tolerance is 0.15',lambda r:r.update(toleranceM=.5))
         case('cannot resolve',lambda r:r.update(resolves=['wrong-place']))
-        case('stale feature',lambda r:r['snapshot'].update(feature='older'))
         case('evidence bytes changed',lambda r:r['evidence'].update(sha256='0'*64))
         case('four different files',lambda r:r.update(render=r['comparison']))
         case('not a height field',lambda r:r['fields'].update(width={'was':1,'now':2}))
@@ -621,14 +620,15 @@ class PlacementPolicy(unittest.TestCase):
         case('repeats or under',again('h0',8),**both)
         case('repeats or under',edit_samples=lambda s:next(p for p in s if p['id']=='h1').update(at=[9.5,9.001]),**both)
         case('different objects',edit_samples=shift('c',mesh='some-wall'),**both)
-        case('foot must stand on',edit_samples=foot(mesh='ground sheet'))
+        case('tiles covers its foot',edit_samples=foot(mesh='ground sheet',meshBefore='ground sheet',above=[['tiles',.27]]))
+        case('does not say what is drawn above',edit_samples=lambda s:s[0].pop('above'),**both)
         case('the foot moved',edit_samples=foot(before=.5))
         case('at least 0.1 m above its foot',edit_samples=shift('h',now=0,before=0))
         case('top and foot pixels',points('held-out',lambda p:p.update(topPixel=p['footPixel'])))
         case('held-out spot of its own',points('held-out',lambda p:p.update(source='P1.jpg')))
-        case('ground sheet beneath',edit_samples=shift('r',mesh='ground sheet'),**both)
+        case('tiles covers it',edit_samples=shift('r',mesh='slab',meshBefore='slab',above=[['tree',3],['tiles',.28]]),**both)
         case('10 m from the change',edit_samples=lambda s:next(p for p in s if p['id']=='r0').update(at=[10,18]),**both)
-        case('needs a solved camera',lambda r:self.write('data/photo_poses.json',{'photos':{'P1.jpg':{},'P2.jpg':{}}}))
+        case('needs a solved camera',lambda r:(self.write('data/photo_poses.json',{'photos':{'P1.jpg':{},'P2.jpg':{}}}),r['snapshot'].update(cameras=camera_snapshot(self.root,{'P1.jpg','P2.jpg'}))))
 
     def test_height_approval_of_a_new_field_states_what_was_drawn_before(self):
         r=self.height(True,edit_proof=lambda p:p['fields']['lift'].update(before=None));r['fields']['lift'].update(was=None,default=.1,defaultBasis='fixture.ts');self.sign(r)
@@ -639,9 +639,49 @@ class PlacementPolicy(unittest.TestCase):
         r=self.height(True);r['supersedes']=['measured-one'];self.sign(r)
         state,errors=self.run_policy([stale,r]);self.assertEqual(state['status'],'stale');self.assertNotIn('heights',state);self.assertTrue(any('invalid supersession' in e for e in errors))
 
-    def test_height_approval_goes_stale_with_its_feature(self):
-        r=self.height(True);self.write('data/sample.json',{'id':'object','ring':self.models[0]['ring'],'lift':.35});self.inventory=model_inventory(self.root,self.models)
-        state,_=self.run_policy([r]);self.assertEqual(state['status'],'stale');self.assertNotIn('heights',state)
+    def test_height_approval_lapses_when_its_feature_or_camera_changes(self):
+        for survey,change in ((True,lambda:self.write('data/sample.json',{'id':'object','ring':self.models[0]['ring'],'lift':.35})),
+                              (False,lambda:self.write('data/sample.json',{'id':'object','ring':self.models[0]['ring'],'raise':.8,'width':3}))):
+            r=self.height(survey);change();self.inventory=model_inventory(self.root,self.models)
+            state,errors=self.run_policy([r]);self.assertEqual((state['status'],state['lapsedHeights'],errors),('unreviewed',['height-one'],[]));self.assertNotIn('heights',state)
+        r=self.height();poses=json.loads((self.root/'data/photo_poses.json').read_text());poses['photos']['P1.jpg']['solved']['pose']['x']+=.001;self.write('data/photo_poses.json',poses)
+        state,errors=self.run_policy([r]);self.assertEqual((state['status'],errors),('unreviewed',[]));self.assertNotIn('heights',state)
+
+    def test_a_later_measured_move_is_not_held_up_by_a_lapsed_height_approval(self):
+        r=self.height(True);self.assertIn('heights',self.run_policy([r])[0])
+        # The next pull request moves the feature, with a measured approval of its own.
+        self.models[0]={k:v for k,v in self.models[0].items() if k!='ring'}|{'points':[[5,5]]};self.write('data/sample.json',{'id':'object','point':[5,5],'lift':.3});self.inventory=model_inventory(self.root,self.models)
+        moved=self.measured();state,errors=self.run_policy([r,moved])
+        self.assertEqual((state['status'],state['lapsedHeights'],errors),('verified',['height-one'],[]));self.assertNotIn('heights',state)
+        graph=lambda lift,ring,**placement:self.graph({'lift':lift},ring=ring,placement=placement)
+        a,b=[[0,0],[1,0],[1,1]],[[0,0],[2,0],[1,1]];ok=dict(status='verified',method='measured',measuredPoints=b,uninspected=[],lapsedHeights=['h'])
+        self.assertEqual(change_errors(graph(2,a),graph(2,b,**ok),['data/sample.json']),[])
+        self.assertIn('no longer applies: h',change_errors(graph(1,a),graph(2,a,status='unreviewed',lapsedHeights=['h']),['data/sample.json'])[0])
+
+    def test_height_approval_may_use_open_ground_and_sees_past_a_canopy(self):
+        bare=lambda samples:[s.update(mesh='ground sheet',meshBefore='ground sheet',above=[['tree',3],['joints',.01]]) for s in samples if s['id'][0] in 'rh']
+        state,errors=self.run_policy([self.height(True,edit_samples=bare)]);self.assertEqual(errors,[]);self.assertIn('heights',state)
+
+    def test_two_height_approvals_cannot_share_a_spot(self):
+        first=self.height(True);record=json.loads((self.root/'data/sample.json').read_text())
+        def two(shift):
+            self.height(True);self.write('data/sample.json',{**record,'ground':.3});self.inventory=model_inventory(self.root,self.models);made=[]
+            for name,by in (('lift',0),('ground',shift)):
+                r=copy.deepcopy(first);proof=json.loads((self.root/'docs/heights.json').read_text());path=f'docs/{name}.json'
+                proof['fields']={name:{'before':.1,'now':.3}}
+                for s in proof['samples']:
+                    if s['id'][0]=='c':s['at'][1]+=by
+                (self.root/path).write_text(json.dumps(proof));r.update(id=name,fields={name:{'was':.1,'now':.3}},residuals={name:first['residuals']['lift']},evidence=self.artifact(f'{name}.json'))
+                for p in r['points']:
+                    if p['use']=='changed':p['field']=name
+                r['snapshot']['feature']=self.inventory['sample.json:object']['featureDigest'];made.append(self.sign(r))
+            return self.run_policy(made)
+        state,errors=two(0);self.assertEqual(sorted(state.get('heights',{})),['lift']);self.assertTrue(any('same spots as lift' in e for e in errors),errors)
+        state,errors=two(.8);self.assertEqual((sorted(state['heights']),errors),(['ground','lift'],[]))
+
+    def test_a_review_id_that_is_not_text_is_reported(self):
+        for id in ([],{}):
+            r=self.height(True);r['id']=id;self.assertTrue(any('unique non-empty IDs' in e for e in self.run_policy([r])[1]))
 
     def test_ci_height_approval_covers_only_the_heights_it_names(self):
         def errors(old,new,heights,basis='b',ring=None,**placement):
@@ -655,6 +695,7 @@ class PlacementPolicy(unittest.TestCase):
         self.assertIn('no fresh verified',errors({'lift':0,'w':1},new,ok)[0])
         self.assertIn('shared values',errors(old,new,ok,basis='c')[0])
         self.assertIn('outline',errors(old,new,ok,ring=[[0,0],[2,0],[1,1]])[0])
+        self.assertIn('outline',errors(old,new,ok,ring=[[1,1],[1,0],[0,0]])[0])
         self.assertIn('did not inspect',errors(old,new,{'lift':{**ok['lift'],'uninspected':['P1.jpg']}})[0])
         for status in ('disputed','stale','incomplete'):self.assertTrue(errors(old,new,ok,status=status))
         measured=dict(status='verified',method='measured',measuredPoints=[[2,0],[0,0],[1,1]],uninspected=[])
