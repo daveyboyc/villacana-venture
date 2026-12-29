@@ -1,3 +1,4 @@
+import { daliSites } from "../../scene/streetLanterns";
 import { mulberry32 } from "../../util/rng";
 import { slab } from "../../util/solid";
 import { clamp } from "../../util/geom";
@@ -179,6 +180,13 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
         0,
       );
     }
+  }
+
+  // Keep the original three turf supports, shared with the instanced posts.
+  for (const { s, pad } of daliSites) {
+    if (!pad) continue;
+    const { r, half, top } = pad;
+    block(m.stucco, s - half, s + half, r - half, r + half, grade(s) - 0.04, grade(s) + top);
   }
 
   // Return the parking shoulder against the sides of the W1 inset.

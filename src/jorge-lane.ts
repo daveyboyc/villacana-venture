@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { streetLanterns } from "../data/street_lanterns";
 import data from "../data/jorge_lane.json";
 import skeleton from "../public/map/skeleton.json";
 import { pointInRing } from "./geom";
@@ -15,7 +16,7 @@ import { seawardPavingCanvas } from "./seaward-paving";
 
 /** Calle Jorge: square tiles and cross-paths, covers, lawns and kerbs, planter walls, the bench, beds, the dragon tree and cactus, plaques, the sign and lamps. */
 export const jorgeLane = data;
-const sign = data.sign, lamp = data.lamp;
+const sign = data.sign;
 const BENCH_LENGTH = 1.45;
 /** The tiled path stands this far above the modelled ground (the street ribbon, src/boundaries.ts); walls and kerbs are measured from it. */
 const PATH_Y = 0.3;
@@ -630,9 +631,9 @@ export function addJorgeLane(scene: THREE.Scene): void {
     const b = gw.border, bricks = new THREE.MeshStandardMaterial({ map: brickTexture(), color: "#c9a898", roughness: 0.92 });
     const edgeMesh = guillermoPaving(b.from, b.to, bricks, "jorge-guillermo-brick-border", 4, b.along, b.half);
     edgeMesh.position.y += 0.006; scene.add(edgeMesh);
-    for (const [i, [s, d]] of gw.lamps.entries()) {
+    for (const { id, s, d, evidence } of streetLanterns.guillermo) {
       const p = at(s, -d), post = lanternPost({ name: "jorge-lamp" });
-      post.userData.streetId = "guillermo-west-" + i;
+      post.userData.street = { id, evidence };
       post.position.set(p[0], guillermoGround(d), p[1]); post.rotation.y = yawOf(jorgeAt(0).along); post.userData.noDrape = true; scene.add(post);
     }
   }
@@ -654,11 +655,12 @@ export function addJorgeLane(scene: THREE.Scene): void {
     scene.add(place(plaqueMesh(plaque.lines), spot.at, spot.face));
   }
   scene.add(place(signMesh(), sign.at as Vec2, sign.face as Vec2));
-  for (const [i, at] of [lamp.at as Vec2, jorgeSide(west.lamp.along, west.lamp.offset, west.lamp.side).at, ...data.lamps.along.map((dist) => jorgeSide(dist, data.lamps.offset, data.lamps.side).at)].entries()) {
+  for (const site of streetLanterns.jorge) {
+    const at = site.at ? site.at as Vec2 : jorgeSide(site.along, site.offset, site.side).at;
     if (inHouse(at[0], at[1])) continue;
     // The resort's lantern post (src/lantern-post.ts), as beside the CALLE DE JORGE plinth in IMG_2597 and on the kerb corner in IMG_2234.
     const light = lanternPost({ name: "jorge-lamp" });
-    light.userData.streetId = i === 0 ? "jorge-plinth" : i === 1 ? "jorge-west" : "jorge-hedge-" + (i - 2);
+    light.userData.street = { id: site.id, evidence: site.evidence };
     light.position.set(at[0], 0.03, at[1]); light.rotation.y = Math.atan2(line[1][0] - line[0][0], line[1][1] - line[0][1]); light.userData.base = at; scene.add(light);
   }
   // Planting and lantern CCTV head are Details only and keep every route clear with their whole footprint.

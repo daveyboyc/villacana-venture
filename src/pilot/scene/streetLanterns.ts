@@ -4,7 +4,7 @@ import { streetLanterns as sites } from "../../../data/street_lanterns";
 import { instanceLanternPosts, LANTERN_HEIGHT } from "../../lantern-post";
 import { resolveCoverage } from "../coverage/registry";
 import { bindCoastMaterials } from "../areas/P2/materials";
-import { grade, local, road } from "../areas/D2/plan";
+import { grade, local, road, street } from "../areas/D2/plan";
 import { lower } from "../areas/E1/plan";
 import { point, lane } from "../areas/W1/plan";
 import { at, axis, floor } from "../areas/W2/plan";
@@ -33,6 +33,14 @@ function batch(placements: Placement[]) {
   return group;
 }
 
+// The three stalls in the paved section already have turf mounts. Project
+// to those pads only, leaving every station and all other Base points intact.
+export const daliSites = sites.dali.map(l => {
+  const [s] = local(...l.at as P2);
+  const pad = s >= 3 && s < 40 ? sites.daliPad : undefined;
+  return { ...l, s, pad, at: pad ? street(s, pad.r) : l.at };
+});
+
 /** B0 and its adjoining areas share world coordinates. Attach outside the
  * streamed foliage batches so crossing a detail boundary cannot duplicate a post. */
 export function addElenaPosts(parent: Group) {
@@ -44,11 +52,11 @@ export function addElenaPosts(parent: Group) {
   const posts = [
     // Retain the local silhouette measured against the hedge in the south views.
     post(south.id, toWorld(SOUTH, south.s, south.o), 0.108, -Math.atan2(SOUTH.az, SOUTH.ax),
-      ["IMG_2196.jpg","IMG_2330.jpg","IMG_2358.jpg"], 3.237),
+      south.evidence, 3.237),
     post(west.id, point(west.s, west.o), 1.054, yaw, west.evidence, 3.2),
-    post(further.id, point(further.s, further.o), lower, yaw, ["IMG_2446.jpg"], further.height),
+    post(further.id, point(further.s, further.o), lower, yaw, further.evidence, further.height),
     post(corner.id, corner.at, x3Y(x,z) + 0.46, yaw, corner.evidence, corner.height),
-    post(entrance.id, entrance.at, x3Y(px,pz) + 0.04, yaw, ["IMG_3131.jpg"]),
+    post(entrance.id, entrance.at, x3Y(px,pz) + 0.04, yaw, entrance.evidence),
   ];
   for (const l of evaWest) {
     const p = at(l.s, l.c);
@@ -66,9 +74,9 @@ export function addElenaPosts(parent: Group) {
   parent.add(batch(posts));
   // D2's active bays and the two flanking strips share the road grade.
   // The outermost two records land on backdrop ground beyond the strips.
-  parent.add(batch(sites.dali.map(l => {
-    const [s] = local(...l.at as P2);
-    const y = s < -70 ? 0 : s > 105 ? -0.12 : grade(s);
+  parent.add(batch(daliSites.map(l => {
+    const { s, pad } = l;
+    const y = s < -70 ? 0 : s > 105 ? -0.12 : grade(s) + (pad?.top ?? 0);
     return post(l.id, l.at, y, -Math.atan2(road.az, road.ax), l.evidence, l.height);
   })));
 }
@@ -93,10 +101,7 @@ export function batchJorgePosts(parent: Group, lawnY: (x: number, z: number) => 
     // Guillermo's draped Base datum was below J2's separate lawn backing.
     o.position.y = lawnY(o.position.x, o.position.z);
     o.updateMatrix();
-    const id = o.userData.streetId as string;
-    const evidence = id.startsWith("guillermo") ? ["IMG_2773.jpg", "IMG_2774.jpg"]
-      : id === "jorge-west" ? ["IMG_2280.jpg", "IMG_2697.jpg"]
-      : id === "jorge-plinth" ? ["IMG_2597.jpg"] : ["IMG_2234.jpg"];
+    const { id, evidence } = o.userData.street;
     return { id, matrix: o.matrix.clone(), evidence };
   });
   const result = batch(posts);

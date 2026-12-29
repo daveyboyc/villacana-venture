@@ -45,6 +45,21 @@ const base = process.env.PILOT_BASE || "http://localhost:4749";
             rows.push({id, xyz:p.toArray(), hits, triangles, parts, walkable:world.walkable(p.x,p.z)});
           }
         }
+        if (region === "elena") {
+          const { local } = await import("/src/pilot/areas/D2/plan.ts");
+          const { lanterns } = await import("/data/dali_street.json");
+          lanterns.points.forEach(([x,z], i) => {
+            const { xyz, hits } = rows.find(r => r.id === lanterns.id + "-" + i);
+            const [s,r] = local(x,z);
+            const [actualS,actualR] = local(xyz[0],xyz[2]);
+            const onPad = [5,6,7].includes(i);
+            const target = onPad ? 6.78 : r;
+            if (onPad && (actualR - 0.12 <= 6.58 || !hits[0][0].startsWith("D2-")))
+              throw Error("Plate crosses the kerb or misses its D2 pad " + i);
+            if (Math.abs(actualS-s) > 0.001 || Math.abs(actualR-target) > 0.001)
+              throw Error("Wrong Dalí station or turf mount " + i);
+          });
+        }
         return {region, rows, old, modern};
       }, region);
       console.log(JSON.stringify(result));
@@ -56,7 +71,8 @@ const base = process.env.PILOT_BASE || "http://localhost:4749";
         assert.equal(new Set(row.parts).size,5);
         assert.ok(row.triangles < 2000);
         assert.equal(row.walkable, false, row.id + " intersects the walk");
-        assert.ok(row.hits.some(([name, gap]) => !/leaves|hedge/.test(name) && Math.abs(gap) < 0.006),
+        const support = row.hits.find(([name]) => !/leaves|hedge/.test(name));
+        assert.ok(support && Math.abs(support[1]) < 0.006,
           row.id + " missing support " + JSON.stringify(row.hits));
       }
     }
