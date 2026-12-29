@@ -7,7 +7,7 @@ The scan flags **4,411 parts across 1,144 of 17,792 candidates**. Each has less 
 ## Where to start
 
 1. Protect the existing 53 authored meshes from #750. All matched the production scan including buffer hashes. Keep Main and toddler pools with #569 / #694. The old [repair queue](../whole-resort/repairs.md) includes documented omissions that even a height comparison can miss, particularly surfaces.
-2. Recheck the four interior street breaks in [the table](progress.md) from both ends, especially Dalí and Patricia. The [#749 draft](https://github.com/daveyboyc/villacana-venture/pull/779) failed review. Its 68 interrupted segments (136 directions), three additional unrestricted-by-classifier probe failures and three islands are **provisional**. Access is unknown at these breaks. Protect the MP2 threshold, Guillermo gate and closed Dalí crossing. Never build a shortcut from these samples.
+2. Recheck the four interior street breaks in [the table](progress.md) from both ends, especially Dalí and Patricia. The [#749 draft](https://github.com/daveyboyc/villacana-venture/pull/779) failed review. Its 68 interrupted segments (136 directions), three additional failed probes with unknown access and three islands are **provisional**. Access is unknown at these breaks. Protect the MP2 threshold, Guillermo gate and closed Dalí crossing. Never build a shortcut from these samples.
 3. #754 needs #753 ownership contracts. For #756 the Base patio builder is absent from the pilot imports. Keep all eight inferred patios together, including furniture and planting that may have separate candidate IDs. Review IMG_3153 and IMG_3155 and both north-lanes and Dalí. The four patios without detected gaps still need comparison. For #757 check `base:building:6465301UF1366N_part4` between Picasso and Main Pool. For #758 verify the boundary-reference posts near Dalí's breaks against the actual crossing before choosing a batch. Respect the #755 dependencies.
 
 The CSV sorts boundary or ground leads within 10 m of a draft internal break endpoint first, then structures, other source-linked gaps, unresolved gaps and finally unassigned candidates without any area hit. Longer XZ spans come first within each group. Issue numbers suggest the family to investigate. Neither proximity nor the count of mesh fragments establishes a cause or a number of destinations unlocked. No public unlock count is verified. Source area declarations win over sole spatial hints. The map retains spatial neighbours for review. Shared or unassigned rows count just once under whole-resort.
@@ -41,5 +41,5 @@ node scripts/coverage/inheritance.cjs --allow-absent --afterlight='afterlight?in
 git fetch origin pull/779/head
 git show 14403db0b504c0d8ee014c4e645be58b4fa82998:docs/coverage/walk/connectivity.json > layout-checks.local/749.json
 node scripts/coverage/inheritance-map.cjs layout-checks.local/749.json
-node --test scripts/coverage/inheritance*.test.cjs scripts/coverage/juanGris.test.mjs
+GEOMETRY_DEV=http://127.0.0.1:4851/coverage.html GEOMETRY_URL=http://127.0.0.1:4852/coverage.html node --test scripts/coverage/inheritance*.test.cjs scripts/coverage/juanGris.test.mjs
 ```

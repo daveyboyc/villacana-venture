@@ -91,4 +91,3 @@ Check both ends of each of these provisional internal street breaks before assig
 - whole-resort · `base:objects.json:dali-strelitzia-4` · addProps · plant:bird_of_paradise · 4 / 4 parts flagged · -171.4, 108.2
 - main-pool · `base:objects.json:main-pool-6` · addProps · plant:bird_of_paradise · 4 / 4 parts flagged · -4.3, 86.8
 - whole-resort · `base:objects.json:o8` · addProps · plant:bird_of_paradise · 1 / 4 parts flagged · -178.0, 26.3
-
