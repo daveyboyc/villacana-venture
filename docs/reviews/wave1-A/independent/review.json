@@ -1,0 +1,165 @@
+{
+  "sha": "e450af4083b70f7d470a9d4e795ee65229b15816",
+  "browser": "156.0.8078.79",
+  "viewport": {
+    "width": 768,
+    "height": 432
+  },
+  "errors": [],
+  "views": [
+    {
+      "id": "X3C",
+      "position": [
+        -107.8,
+        2.3155,
+        -61.9
+      ],
+      "yaw": 258,
+      "pitch": -12,
+      "fov": 62,
+      "light": "midday",
+      "tier": "performance",
+      "region": "elena",
+      "walkable": true,
+      "x3": 59,
+      "visible": 59,
+      "tagged": [],
+      "group": true,
+      "url": "http://127.0.0.1:4830/afterlight?cam=X3C&t=midday&q=performance&w=384&h=216&hud=0",
+      "preserveDrawingBuffer": false,
+      "sha256": "1900ae400df730427791447abc22fb0308256728f3002d82c82c78ce54696dbe"
+    },
+    {
+      "id": "H1",
+      "position": [
+        -155.33,
+        1.7533333333333334,
+        38.82
+      ],
+      "yaw": 240.29000000000002,
+      "pitch": -10,
+      "fov": 62,
+      "light": "midday",
+      "tier": "performance",
+      "region": "elena",
+      "walkable": true,
+      "x3": 59,
+      "visible": 59,
+      "tagged": [],
+      "group": true,
+      "url": "http://127.0.0.1:4830/afterlight?cam=X3C&t=midday&q=performance&w=384&h=216&hud=0",
+      "preserveDrawingBuffer": false,
+      "sha256": "cbb39492171f6a1a1ebe076ed5f34896458d80d08d5dfa1249b479f7aa4d5fd1"
+    },
+    {
+      "id": "H9",
+      "position": [
+        -158.1,
+        2.107,
+        42.68
+      ],
+      "yaw": 330.29,
+      "pitch": -13.000000000000002,
+      "fov": 62,
+      "light": "midday",
+      "tier": "performance",
+      "region": "elena",
+      "walkable": true,
+      "x3": 59,
+      "visible": 59,
+      "tagged": [],
+      "group": true,
+      "url": "http://127.0.0.1:4830/afterlight?cam=X3C&t=midday&q=performance&w=384&h=216&hud=0",
+      "preserveDrawingBuffer": false,
+      "sha256": "7f66815745ea30d38b4b96f93439d8f26ab00e3ff34788922aa56d4bd29446eb"
+    },
+    {
+      "id": "H2",
+      "position": [
+        -153.56,
+        1.62,
+        38.15
+      ],
+      "yaw": 240.29000000000002,
+      "pitch": -21,
+      "fov": 62,
+      "light": "midday",
+      "tier": "performance",
+      "region": "elena",
+      "walkable": true,
+      "x3": 59,
+      "visible": 59,
+      "tagged": [],
+      "group": true,
+      "url": "http://127.0.0.1:4830/afterlight?cam=H2&t=midday&q=performance&w=384&h=216&hud=0",
+      "preserveDrawingBuffer": true,
+      "sha256": "f4c46f38341110113f31cb4be990f52d2e4b402b92e7cdea12e8a94c24354e3b"
+    },
+    {
+      "id": "H12",
+      "position": [
+        -145.35,
+        1.62,
+        52.76
+      ],
+      "yaw": 308.00000000000006,
+      "pitch": -4,
+      "fov": 62,
+      "light": "midday",
+      "tier": "performance",
+      "region": "elena",
+      "walkable": true,
+      "x3": 59,
+      "visible": 59,
+      "tagged": [],
+      "group": true,
+      "url": "http://127.0.0.1:4830/afterlight?cam=H2&t=midday&q=performance&w=384&h=216&hud=0",
+      "preserveDrawingBuffer": true,
+      "sha256": "40575423854910a32be5500c50b669448673887b16ba714a147c4df1b78c2936"
+    },
+    {
+      "id": "H11",
+      "position": [
+        -151.8,
+        1.62,
+        56.7
+      ],
+      "yaw": 238.99999999999997,
+      "pitch": -10.999999999999998,
+      "fov": 62,
+      "light": "midday",
+      "tier": "performance",
+      "region": "elena",
+      "walkable": true,
+      "x3": 59,
+      "visible": 59,
+      "tagged": [],
+      "group": true,
+      "url": "http://127.0.0.1:4830/afterlight?cam=H2&t=midday&q=performance&w=384&h=216&hud=0",
+      "preserveDrawingBuffer": true,
+      "sha256": "cedb6ccdec5ceb634907c8c358c5e39631e715e6f183fadc913fd4be257f3814"
+    },
+    {
+      "id": "H6",
+      "position": [
+        -153.77,
+        1.62,
+        38.905
+      ],
+      "yaw": 325,
+      "pitch": -8,
+      "fov": 62,
+      "light": "midday",
+      "tier": "performance",
+      "region": "elena",
+      "walkable": true,
+      "x3": 59,
+      "visible": 59,
+      "tagged": [],
+      "group": true,
+      "url": "http://127.0.0.1:4830/afterlight?cam=H2&t=midday&q=performance&w=384&h=216&hud=0",
+      "preserveDrawingBuffer": true,
+      "sha256": "19d2a9c3b665eef31a561db15fa35bd5e74ffb89106e534d794d062266675516"
+    }
+  ]
+}
