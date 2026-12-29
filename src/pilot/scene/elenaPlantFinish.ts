@@ -1,3 +1,4 @@
+import { portalHedge } from "../../elena-portal-profile";
 import * as THREE from "three";
 import north from "../../../data/elena_north.json";
 import { frameFrom, toLocal, toWorld, type P2 } from "../util/geom";
@@ -56,8 +57,7 @@ export function addElenaPlantFinish(hedge: Leaves, density: number,
   const f = frameFrom(from as P2, [to[0] - from[0], to[1] - from[1]]);
   const hedgeRng = mulberry32(2974);
   const outward = Math.atan2(-f.cx, -f.cz);
-  for (let i = 0; i < 13; i++) {
-    const s = 18.65 + .10 * i, c = Math.max(1.04, 1.32 - .341 * (s - 18.55));
+  for (const { s, c } of portalHedge) {
     const [x, z] = toWorld(f, s, c);
     for (let j = 0; j < 9 * d; j++) {
       const y = .29 + .345 * ((j * .618 + hedgeRng() * .23) % 1);

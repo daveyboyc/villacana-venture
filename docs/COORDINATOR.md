@@ -61,6 +61,7 @@ All 12 uploads at [2a6394db](https://github.com/daveyboyc/villacana-venture/tree
 
 | Saved view | Follow-up |
 | --- | --- |
+| [Note 6](reviews/elena-739/README.md) · north entrance | [#740](https://github.com/daveyboyc/villacana-venture/pull/740) shares the lamp and hedge profile locally. Keep the missing south passage #722 separate. |
 | [#721](https://github.com/daveyboyc/villacana-venture/issues/721) · north steps | [#724](https://github.com/daveyboyc/villacana-venture/pull/724) closed the planter end at the pier in [cc02023](reviews/elena-721/README.md). Its length remains provisional. |
 | [#722](https://github.com/daveyboyc/villacana-venture/issues/722) · missing entrance | [#726](https://github.com/daveyboyc/villacana-venture/pull/726) located the likely entrance. [The live check](https://github.com/daveyboyc/villacana-venture/issues/722) found the wall still closed. #147 needs the shifted and reverse views. |
 | [#723](https://github.com/daveyboyc/villacana-venture/issues/723) · stone triangle | The saved 78° view still shows stone crossing terracotta after #713. [#741](https://github.com/daveyboyc/villacana-venture/pull/741) owns the threshold. |
