@@ -1,0 +1,1118 @@
+{
+  "head": "b312d913b527e14542f3a1096ce5a977dd27520f",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "captures": [
+    {
+      "file": "H1-midday.jpg",
+      "touch": false,
+      "viewport": {
+        "width": 520,
+        "height": 292
+      },
+      "input": {
+        "id": "H1",
+        "label": "Calle Elena",
+        "photo": "IMG_2520",
+        "x": -155.33,
+        "z": 38.82,
+        "yaw": 240.29,
+        "pitch": -10,
+        "fov": 65,
+        "shafts": 0.32,
+        "ev": 0.45,
+        "note": "Covered walkway from the portal steps, looking west to the arch"
+      },
+      "actual": {
+        "pos": [
+          -155.33,
+          1.7533333333333334,
+          38.82
+        ],
+        "yaw": 240.29,
+        "pitch": -10,
+        "fov": 62,
+        "t": "midday",
+        "q": "performance",
+        "walkable": true
+      }
+    },
+    {
+      "file": "H9-midday.jpg",
+      "touch": false,
+      "viewport": {
+        "width": 520,
+        "height": 292
+      },
+      "input": {
+        "id": "H9",
+        "label": "Elena doorways",
+        "photo": "IMG_2537",
+        "x": -158.1,
+        "z": 42.68,
+        "yaw": 330.29,
+        "pitch": -13,
+        "fov": 62,
+        "shafts": 0.32,
+        "ev": 0.45,
+        "note": "Across the hallway from one recessed entrance to its opposite"
+      },
+      "actual": {
+        "pos": [
+          -158.1,
+          2.107,
+          42.68
+        ],
+        "yaw": 330.29,
+        "pitch": -13,
+        "fov": 62,
+        "t": "midday",
+        "q": "performance",
+        "walkable": true
+      }
+    },
+    {
+      "file": "H2-midday.jpg",
+      "touch": false,
+      "viewport": {
+        "width": 520,
+        "height": 292
+      },
+      "input": {
+        "id": "H2",
+        "label": "Portal steps",
+        "photo": "IMG_2459",
+        "x": -153.56,
+        "z": 38.15,
+        "yaw": 240.29,
+        "pitch": -21,
+        "fov": 65,
+        "shafts": 0.32,
+        "ev": 0.45,
+        "note": "White-nosed steps and the red ramp at the walkway portal"
+      },
+      "actual": {
+        "pos": [
+          -153.56,
+          1.62,
+          38.15
+        ],
+        "yaw": 240.29,
+        "pitch": -21,
+        "fov": 62,
+        "t": "midday",
+        "q": "performance",
+        "walkable": true
+      }
+    },
+    {
+      "file": "H12-midday.jpg",
+      "touch": false,
+      "viewport": {
+        "width": 520,
+        "height": 292
+      },
+      "input": {
+        "id": "H12",
+        "label": "Elena corner",
+        "photo": "IMG_2800",
+        "x": -145.35,
+        "z": 52.76,
+        "yaw": 308,
+        "pitch": -4,
+        "fov": 62,
+        "ev": 0.3,
+        "note": "Fan palms and street tiles at the turn into Elena"
+      },
+      "actual": {
+        "pos": [
+          -145.35,
+          1.62,
+          52.76
+        ],
+        "yaw": 308,
+        "pitch": -4,
+        "fov": 62,
+        "t": "midday",
+        "q": "performance",
+        "walkable": true
+      }
+    },
+    {
+      "file": "H11-midday.jpg",
+      "touch": false,
+      "viewport": {
+        "width": 520,
+        "height": 292
+      },
+      "input": {
+        "id": "H11",
+        "label": "Cervantes steps",
+        "photo": "IMG_2286",
+        "x": -151.8,
+        "z": 56.7,
+        "yaw": 239,
+        "pitch": -11,
+        "fov": 62,
+        "ev": 0.25,
+        "note": "Three risers and the ramp towards Miguel"
+      },
+      "actual": {
+        "pos": [
+          -151.8,
+          1.62,
+          56.7
+        ],
+        "yaw": 239,
+        "pitch": -11,
+        "fov": 62,
+        "t": "midday",
+        "q": "performance",
+        "walkable": true
+      }
+    },
+    {
+      "file": "H6-midday.jpg",
+      "touch": false,
+      "viewport": {
+        "width": 520,
+        "height": 292
+      },
+      "input": {
+        "id": "H6",
+        "label": "Elena north",
+        "photo": "IMG_2974",
+        "x": -153.77,
+        "z": 38.905,
+        "yaw": 325,
+        "pitch": -8,
+        "fov": 67,
+        "note": "Calle Elena from the walkway mouth toward the north pool"
+      },
+      "actual": {
+        "pos": [
+          -153.77,
+          1.62,
+          38.905
+        ],
+        "yaw": 325,
+        "pitch": -8,
+        "fov": 62,
+        "t": "midday",
+        "q": "performance",
+        "walkable": true
+      }
+    },
+    {
+      "file": "X3C-midday.jpg",
+      "touch": false,
+      "viewport": {
+        "width": 520,
+        "height": 292
+      },
+      "input": {
+        "id": "X3C",
+        "label": "Car park north entrance",
+        "photo": "IMG_3131",
+        "x": -107.8,
+        "z": -61.9,
+        "yaw": 258,
+        "pitch": -12,
+        "fov": 62,
+        "time": "midday",
+        "note": "North entry barrier, bollard, asphalt apron, brick path and white plinth"
+      },
+      "actual": {
+        "pos": [
+          -107.8,
+          2.3155,
+          -61.9
+        ],
+        "yaw": 258,
+        "pitch": -12,
+        "fov": 62,
+        "t": "midday",
+        "q": "performance",
+        "walkable": true
+      }
+    },
+    {
+      "file": "H15-midday.jpg",
+      "touch": false,
+      "viewport": {
+        "width": 520,
+        "height": 292
+      },
+      "input": {
+        "id": "H15",
+        "label": "Middle pool entrance",
+        "photo": "IMG_2331",
+        "x": -138.37,
+        "z": 82.54,
+        "yaw": 145,
+        "pitch": -6,
+        "fov": 62,
+        "ev": 0.22,
+        "note": "Elena through the open pergola onto stone paving"
+      },
+      "actual": {
+        "pos": [
+          -138.37,
+          1.62,
+          82.54
+        ],
+        "yaw": 145,
+        "pitch": -6,
+        "fov": 62,
+        "t": "midday",
+        "q": "performance",
+        "walkable": true
+      }
+    },
+    {
+      "file": "H16-midday.jpg",
+      "touch": false,
+      "viewport": {
+        "width": 520,
+        "height": 292
+      },
+      "input": {
+        "id": "H16",
+        "label": "Middle pool",
+        "photo": "IMG_2195",
+        "x": -136.5,
+        "z": 93,
+        "yaw": 78,
+        "pitch": -11,
+        "fov": 62,
+        "sunEl": 26,
+        "sunAz": 228,
+        "note": "From the west path across the water"
+      },
+      "actual": {
+        "pos": [
+          -136.5,
+          1.62,
+          93
+        ],
+        "yaw": 78,
+        "pitch": -11,
+        "fov": 62,
+        "t": "midday",
+        "q": "performance",
+        "walkable": true
+      }
+    },
+    {
+      "file": "jg-east-midday.jpg",
+      "touch": false,
+      "viewport": {
+        "width": 520,
+        "height": 292
+      },
+      "input": {
+        "id": "jg-east",
+        "x": -129,
+        "z": -55.5,
+        "yaw": 240,
+        "pitch": 7,
+        "photo": "IMG_3135"
+      },
+      "actual": {
+        "pos": [
+          -129,
+          1.62,
+          -55.5
+        ],
+        "yaw": 240,
+        "pitch": 7,
+        "fov": 62,
+        "t": "midday",
+        "q": "performance",
+        "walkable": false
+      }
+    },
+    {
+      "file": "jg-west-midday.jpg",
+      "touch": false,
+      "viewport": {
+        "width": 520,
+        "height": 292
+      },
+      "input": {
+        "id": "jg-west",
+        "x": -201.5,
+        "z": -12.3,
+        "yaw": 65,
+        "pitch": 10,
+        "photo": "IMG_3153"
+      },
+      "actual": {
+        "pos": [
+          -201.5,
+          1.62,
+          -12.3
+        ],
+        "yaw": 65,
+        "pitch": 10,
+        "fov": 62,
+        "t": "midday",
+        "q": "performance",
+        "walkable": false
+      }
+    },
+    {
+      "file": "patio-midday.jpg",
+      "touch": false,
+      "viewport": {
+        "width": 520,
+        "height": 292
+      },
+      "input": {
+        "id": "patio",
+        "x": -218,
+        "z": 6.7,
+        "yaw": 303,
+        "pitch": -7,
+        "photo": "IMG_3155"
+      },
+      "actual": {
+        "pos": [
+          -218,
+          1.62,
+          6.7
+        ],
+        "yaw": 303,
+        "pitch": -7,
+        "fov": 62,
+        "t": "midday",
+        "q": "performance",
+        "walkable": false
+      }
+    },
+    {
+      "file": "H1-golden.jpg",
+      "touch": false,
+      "viewport": {
+        "width": 520,
+        "height": 292
+      },
+      "input": {
+        "id": "H1",
+        "label": "Calle Elena",
+        "photo": "IMG_2520",
+        "x": -155.33,
+        "z": 38.82,
+        "yaw": 240.29,
+        "pitch": -10,
+        "fov": 65,
+        "shafts": 0.32,
+        "ev": 0.45,
+        "note": "Covered walkway from the portal steps, looking west to the arch"
+      },
+      "actual": {
+        "pos": [
+          -155.33,
+          1.7533333333333334,
+          38.82
+        ],
+        "yaw": 240.29,
+        "pitch": -10,
+        "fov": 62,
+        "t": "golden",
+        "q": "performance",
+        "walkable": true
+      }
+    },
+    {
+      "file": "H9-golden.jpg",
+      "touch": false,
+      "viewport": {
+        "width": 520,
+        "height": 292
+      },
+      "input": {
+        "id": "H9",
+        "label": "Elena doorways",
+        "photo": "IMG_2537",
+        "x": -158.1,
+        "z": 42.68,
+        "yaw": 330.29,
+        "pitch": -13,
+        "fov": 62,
+        "shafts": 0.32,
+        "ev": 0.45,
+        "note": "Across the hallway from one recessed entrance to its opposite"
+      },
+      "actual": {
+        "pos": [
+          -158.1,
+          2.107,
+          42.68
+        ],
+        "yaw": 330.29,
+        "pitch": -13,
+        "fov": 62,
+        "t": "golden",
+        "q": "performance",
+        "walkable": true
+      }
+    },
+    {
+      "file": "H2-golden.jpg",
+      "touch": false,
+      "viewport": {
+        "width": 520,
+        "height": 292
+      },
+      "input": {
+        "id": "H2",
+        "label": "Portal steps",
+        "photo": "IMG_2459",
+        "x": -153.56,
+        "z": 38.15,
+        "yaw": 240.29,
+        "pitch": -21,
+        "fov": 65,
+        "shafts": 0.32,
+        "ev": 0.45,
+        "note": "White-nosed steps and the red ramp at the walkway portal"
+      },
+      "actual": {
+        "pos": [
+          -153.56,
+          1.62,
+          38.15
+        ],
+        "yaw": 240.29,
+        "pitch": -21,
+        "fov": 62,
+        "t": "golden",
+        "q": "performance",
+        "walkable": true
+      }
+    },
+    {
+      "file": "H12-golden.jpg",
+      "touch": false,
+      "viewport": {
+        "width": 520,
+        "height": 292
+      },
+      "input": {
+        "id": "H12",
+        "label": "Elena corner",
+        "photo": "IMG_2800",
+        "x": -145.35,
+        "z": 52.76,
+        "yaw": 308,
+        "pitch": -4,
+        "fov": 62,
+        "ev": 0.3,
+        "note": "Fan palms and street tiles at the turn into Elena"
+      },
+      "actual": {
+        "pos": [
+          -145.35,
+          1.62,
+          52.76
+        ],
+        "yaw": 308,
+        "pitch": -4,
+        "fov": 62,
+        "t": "golden",
+        "q": "performance",
+        "walkable": true
+      }
+    },
+    {
+      "file": "H11-golden.jpg",
+      "touch": false,
+      "viewport": {
+        "width": 520,
+        "height": 292
+      },
+      "input": {
+        "id": "H11",
+        "label": "Cervantes steps",
+        "photo": "IMG_2286",
+        "x": -151.8,
+        "z": 56.7,
+        "yaw": 239,
+        "pitch": -11,
+        "fov": 62,
+        "ev": 0.25,
+        "note": "Three risers and the ramp towards Miguel"
+      },
+      "actual": {
+        "pos": [
+          -151.8,
+          1.62,
+          56.7
+        ],
+        "yaw": 239,
+        "pitch": -11,
+        "fov": 62,
+        "t": "golden",
+        "q": "performance",
+        "walkable": true
+      }
+    },
+    {
+      "file": "H6-golden.jpg",
+      "touch": false,
+      "viewport": {
+        "width": 520,
+        "height": 292
+      },
+      "input": {
+        "id": "H6",
+        "label": "Elena north",
+        "photo": "IMG_2974",
+        "x": -153.77,
+        "z": 38.905,
+        "yaw": 325,
+        "pitch": -8,
+        "fov": 67,
+        "note": "Calle Elena from the walkway mouth toward the north pool"
+      },
+      "actual": {
+        "pos": [
+          -153.77,
+          1.62,
+          38.905
+        ],
+        "yaw": 325,
+        "pitch": -8,
+        "fov": 62,
+        "t": "golden",
+        "q": "performance",
+        "walkable": true
+      }
+    },
+    {
+      "file": "X3C-golden.jpg",
+      "touch": false,
+      "viewport": {
+        "width": 520,
+        "height": 292
+      },
+      "input": {
+        "id": "X3C",
+        "label": "Car park north entrance",
+        "photo": "IMG_3131",
+        "x": -107.8,
+        "z": -61.9,
+        "yaw": 258,
+        "pitch": -12,
+        "fov": 62,
+        "time": "midday",
+        "note": "North entry barrier, bollard, asphalt apron, brick path and white plinth"
+      },
+      "actual": {
+        "pos": [
+          -107.8,
+          2.3155,
+          -61.9
+        ],
+        "yaw": 258,
+        "pitch": -12,
+        "fov": 62,
+        "t": "golden",
+        "q": "performance",
+        "walkable": true
+      }
+    },
+    {
+      "file": "H15-golden.jpg",
+      "touch": false,
+      "viewport": {
+        "width": 520,
+        "height": 292
+      },
+      "input": {
+        "id": "H15",
+        "label": "Middle pool entrance",
+        "photo": "IMG_2331",
+        "x": -138.37,
+        "z": 82.54,
+        "yaw": 145,
+        "pitch": -6,
+        "fov": 62,
+        "ev": 0.22,
+        "note": "Elena through the open pergola onto stone paving"
+      },
+      "actual": {
+        "pos": [
+          -138.37,
+          1.62,
+          82.54
+        ],
+        "yaw": 145,
+        "pitch": -6,
+        "fov": 62,
+        "t": "golden",
+        "q": "performance",
+        "walkable": true
+      }
+    },
+    {
+      "file": "H16-golden.jpg",
+      "touch": false,
+      "viewport": {
+        "width": 520,
+        "height": 292
+      },
+      "input": {
+        "id": "H16",
+        "label": "Middle pool",
+        "photo": "IMG_2195",
+        "x": -136.5,
+        "z": 93,
+        "yaw": 78,
+        "pitch": -11,
+        "fov": 62,
+        "sunEl": 26,
+        "sunAz": 228,
+        "note": "From the west path across the water"
+      },
+      "actual": {
+        "pos": [
+          -136.5,
+          1.62,
+          93
+        ],
+        "yaw": 78,
+        "pitch": -11,
+        "fov": 62,
+        "t": "golden",
+        "q": "performance",
+        "walkable": true
+      }
+    },
+    {
+      "file": "jg-east-golden.jpg",
+      "touch": false,
+      "viewport": {
+        "width": 520,
+        "height": 292
+      },
+      "input": {
+        "id": "jg-east",
+        "x": -129,
+        "z": -55.5,
+        "yaw": 240,
+        "pitch": 7,
+        "photo": "IMG_3135"
+      },
+      "actual": {
+        "pos": [
+          -129,
+          1.62,
+          -55.5
+        ],
+        "yaw": 240,
+        "pitch": 7,
+        "fov": 62,
+        "t": "golden",
+        "q": "performance",
+        "walkable": false
+      }
+    },
+    {
+      "file": "jg-west-golden.jpg",
+      "touch": false,
+      "viewport": {
+        "width": 520,
+        "height": 292
+      },
+      "input": {
+        "id": "jg-west",
+        "x": -201.5,
+        "z": -12.3,
+        "yaw": 65,
+        "pitch": 10,
+        "photo": "IMG_3153"
+      },
+      "actual": {
+        "pos": [
+          -201.5,
+          1.62,
+          -12.3
+        ],
+        "yaw": 65,
+        "pitch": 10,
+        "fov": 62,
+        "t": "golden",
+        "q": "performance",
+        "walkable": false
+      }
+    },
+    {
+      "file": "patio-golden.jpg",
+      "touch": false,
+      "viewport": {
+        "width": 520,
+        "height": 292
+      },
+      "input": {
+        "id": "patio",
+        "x": -218,
+        "z": 6.7,
+        "yaw": 303,
+        "pitch": -7,
+        "photo": "IMG_3155"
+      },
+      "actual": {
+        "pos": [
+          -218,
+          1.62,
+          6.7
+        ],
+        "yaw": 303,
+        "pitch": -7,
+        "fov": 62,
+        "t": "golden",
+        "q": "performance",
+        "walkable": false
+      }
+    },
+    {
+      "file": "H15-midday-touch.jpg",
+      "touch": true,
+      "viewport": {
+        "width": 350,
+        "height": 610
+      },
+      "input": {
+        "id": "H15",
+        "label": "Middle pool entrance",
+        "photo": "IMG_2331",
+        "x": -138.37,
+        "z": 82.54,
+        "yaw": 145,
+        "pitch": -6,
+        "fov": 62,
+        "ev": 0.22,
+        "note": "Elena through the open pergola onto stone paving"
+      },
+      "actual": {
+        "pos": [
+          -138.37,
+          1.62,
+          82.54
+        ],
+        "yaw": 145,
+        "pitch": -6,
+        "fov": 78,
+        "t": "midday",
+        "q": "performance",
+        "walkable": true
+      }
+    },
+    {
+      "file": "X3C-midday-touch.jpg",
+      "touch": true,
+      "viewport": {
+        "width": 350,
+        "height": 610
+      },
+      "input": {
+        "id": "X3C",
+        "label": "Car park north entrance",
+        "photo": "IMG_3131",
+        "x": -107.8,
+        "z": -61.9,
+        "yaw": 258,
+        "pitch": -12,
+        "fov": 62,
+        "time": "midday",
+        "note": "North entry barrier, bollard, asphalt apron, brick path and white plinth"
+      },
+      "actual": {
+        "pos": [
+          -107.8,
+          2.3155,
+          -61.9
+        ],
+        "yaw": 258,
+        "pitch": -12,
+        "fov": 78,
+        "t": "midday",
+        "q": "performance",
+        "walkable": true
+      }
+    },
+    {
+      "file": "note-765-midday-touch.jpg",
+      "touch": true,
+      "viewport": {
+        "width": 420,
+        "height": 372
+      },
+      "input": {
+        "id": "note-765",
+        "x": -171.71613790315462,
+        "z": 68.12530075407552,
+        "y": 2.2222120198340543,
+        "yaw": 91.6,
+        "pitch": -23.8,
+        "fov": 78,
+        "viewport": {
+          "width": 420,
+          "height": 372,
+          "devicePixelRatio": 3,
+          "mobile": true
+        },
+        "note": "2026-12-29T10-43-01Z_cervantes_2u3z",
+        "source": "play-notes:feedback/play-notes/2026-12-29T10-43-01Z_cervantes_2u3z/note.json"
+      },
+      "actual": {
+        "pos": [
+          -171.71613790315462,
+          2.2222120198340543,
+          68.12530075407552
+        ],
+        "yaw": 91.6,
+        "pitch": -23.8,
+        "fov": 78,
+        "t": "midday",
+        "q": "performance",
+        "walkable": true
+      }
+    },
+    {
+      "file": "note-766-midday-touch.jpg",
+      "touch": true,
+      "viewport": {
+        "width": 420,
+        "height": 372
+      },
+      "input": {
+        "id": "note-766",
+        "x": -158.70525642279782,
+        "z": 60.65173495624352,
+        "y": 2.2234444098249795,
+        "yaw": 103.1,
+        "pitch": -46.9,
+        "fov": 78,
+        "viewport": {
+          "width": 420,
+          "height": 372,
+          "devicePixelRatio": 3,
+          "mobile": true
+        },
+        "note": "2026-12-29T10-43-32Z_cervantes_ca0k",
+        "source": "play-notes:feedback/play-notes/2026-12-29T10-43-32Z_cervantes_ca0k/note.json"
+      },
+      "actual": {
+        "pos": [
+          -158.70525642279782,
+          2.2234444098249795,
+          60.65173495624352
+        ],
+        "yaw": 103.1,
+        "pitch": -46.9,
+        "fov": 78,
+        "t": "midday",
+        "q": "performance",
+        "walkable": true
+      }
+    },
+    {
+      "file": "note-767-midday-touch.jpg",
+      "touch": true,
+      "viewport": {
+        "width": 420,
+        "height": 372
+      },
+      "input": {
+        "id": "note-767",
+        "x": -145.13434650835467,
+        "z": 71.04916716486728,
+        "y": 1.6160036799841038,
+        "yaw": 168.6,
+        "pitch": -37.6,
+        "fov": 78,
+        "viewport": {
+          "width": 420,
+          "height": 372,
+          "devicePixelRatio": 3,
+          "mobile": true
+        },
+        "note": "2026-12-29T10-43-55Z_elena-south_xhw5",
+        "source": "play-notes:feedback/play-notes/2026-12-29T10-43-55Z_elena-south_xhw5/note.json"
+      },
+      "actual": {
+        "pos": [
+          -145.13434650835467,
+          1.6160036799841038,
+          71.04916716486728
+        ],
+        "yaw": 168.6,
+        "pitch": -37.6,
+        "fov": 78,
+        "t": "midday",
+        "q": "performance",
+        "walkable": true
+      }
+    },
+    {
+      "file": "note-768-midday-touch.jpg",
+      "touch": true,
+      "viewport": {
+        "width": 420,
+        "height": 372
+      },
+      "input": {
+        "id": "note-768",
+        "x": -137.72081982771482,
+        "z": 85.12234113849597,
+        "y": 1.62232621595114,
+        "yaw": 161,
+        "pitch": -29.4,
+        "fov": 78,
+        "viewport": {
+          "width": 420,
+          "height": 372,
+          "devicePixelRatio": 3,
+          "mobile": true
+        },
+        "note": "2026-12-29T10-45-00Z_elena-south_7qjt",
+        "source": "play-notes:feedback/play-notes/2026-12-29T10-45-00Z_elena-south_7qjt/note.json"
+      },
+      "actual": {
+        "pos": [
+          -137.72081982771482,
+          1.62232621595114,
+          85.12234113849597
+        ],
+        "yaw": 161,
+        "pitch": -29.4,
+        "fov": 78,
+        "t": "midday",
+        "q": "performance",
+        "walkable": true
+      }
+    },
+    {
+      "file": "note-769-midday-touch.jpg",
+      "touch": true,
+      "viewport": {
+        "width": 420,
+        "height": 372
+      },
+      "input": {
+        "id": "note-769",
+        "x": -134.60991621283097,
+        "z": 86.50981075296126,
+        "y": 1.6229839666318142,
+        "yaw": 351.3,
+        "pitch": -16.2,
+        "fov": 78,
+        "viewport": {
+          "width": 420,
+          "height": 372,
+          "devicePixelRatio": 3,
+          "mobile": true
+        },
+        "note": "2026-12-29T10-45-28Z_elena-south_ajkz",
+        "source": "play-notes:feedback/play-notes/2026-12-29T10-45-28Z_elena-south_ajkz/note.json"
+      },
+      "actual": {
+        "pos": [
+          -134.60991621283097,
+          1.6229839666318142,
+          86.50981075296126
+        ],
+        "yaw": 351.3,
+        "pitch": -16.2,
+        "fov": 78,
+        "t": "midday",
+        "q": "performance",
+        "walkable": true
+      }
+    },
+    {
+      "file": "note-770-midday-touch.jpg",
+      "touch": true,
+      "viewport": {
+        "width": 420,
+        "height": 372
+      },
+      "input": {
+        "id": "note-770",
+        "x": -134.60991960001647,
+        "z": 86.50980645942023,
+        "y": 1.616337164178231,
+        "yaw": 117.1,
+        "pitch": -18.9,
+        "fov": 78,
+        "viewport": {
+          "width": 420,
+          "height": 372,
+          "devicePixelRatio": 3,
+          "mobile": true
+        },
+        "note": "2026-12-29T10-46-10Z_elena-south_1r58",
+        "source": "play-notes:feedback/play-notes/2026-12-29T10-46-10Z_elena-south_1r58/note.json"
+      },
+      "actual": {
+        "pos": [
+          -134.60991960001647,
+          1.616337164178231,
+          86.50980645942023
+        ],
+        "yaw": 117.1,
+        "pitch": -18.9,
+        "fov": 78,
+        "t": "midday",
+        "q": "performance",
+        "walkable": true
+      }
+    }
+  ],
+  "sample": {
+    "pergolas": [
+      "juan-gris-pergola-east:wall",
+      "juan-gris-pergola-east:bearer",
+      "juan-gris-pergola-east:post-0",
+      "juan-gris-pergola-east:post-1",
+      "juan-gris-pergola-east:rafter-0",
+      "juan-gris-pergola-east:rafter-1",
+      "juan-gris-pergola-east:rafter-2",
+      "juan-gris-pergola-east:rafter-3",
+      "juan-gris-pergola-east:rafter-4",
+      "juan-gris-pergola-middle:wall",
+      "juan-gris-pergola-middle:bearer",
+      "juan-gris-pergola-middle:post-0",
+      "juan-gris-pergola-middle:post-1",
+      "juan-gris-pergola-middle:rafter-0",
+      "juan-gris-pergola-middle:rafter-1",
+      "juan-gris-pergola-middle:rafter-2",
+      "juan-gris-pergola-middle:rafter-3",
+      "juan-gris-pergola-middle:rafter-4",
+      "juan-gris-pergola-middle:rafter-5",
+      "juan-gris-pergola-middle:rafter-6",
+      "juan-gris-pergola-middle:rafter-7",
+      "juan-gris-pergola-middle:rafter-8",
+      "juan-gris-pergola-grille:wall",
+      "juan-gris-pergola-grille:bearer",
+      "juan-gris-pergola-grille:post-0",
+      "juan-gris-pergola-grille:post-1",
+      "juan-gris-pergola-grille:rafter-0",
+      "juan-gris-pergola-grille:rafter-1",
+      "juan-gris-pergola-grille:rafter-2",
+      "juan-gris-pergola-west:wall",
+      "juan-gris-pergola-west:bearer",
+      "juan-gris-pergola-west:post-0",
+      "juan-gris-pergola-west:post-1",
+      "juan-gris-pergola-west:rafter-0",
+      "juan-gris-pergola-west:rafter-1",
+      "juan-gris-pergola-west:rafter-2",
+      "juan-gris-pergola-west:rafter-3",
+      "juan-gris-pergola-west:rafter-4"
+    ],
+    "patios": []
+  }
+}

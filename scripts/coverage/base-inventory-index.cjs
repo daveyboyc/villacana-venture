@@ -119,9 +119,21 @@ async function compact(file) {
     const unresolved = (observations.unlinked?.[mode] || 0) + (observations.ambiguous?.[mode] || 0);
     assert.equal(all+unresolved+m.excluded,m.observations);
   }
+  // Keep declared source areas even when the bounds hit a different neighbourhood.
+  const declared = new Map(features.filter(f=>f.areaBasis==='graph' || (!f.areaBasis && f.area))
+    .map(f=>[f.id,f.areas]));
+  const areaDisagreements = [];
+  for (const c of candidates) {
+    const known = declared.get(c.sourceId);
+    if (known?.some(a=>!c.areas.includes(a))) areaDisagreements.push({
+      id:c.id,sourceId:c.sourceId,sourceAreas:known,spatialCandidates:c.areas,
+      status:'keep source assignment and review both sides'
+    });
+  }
   const evidence = {revision:snapshot.revision,originals:photos.length,matchedPriorDigests:checked.size,
     historicalBlobsOnly:[...historical].filter(id=>!checked.has(id)).length,
     noPriorFileMatch:photos.filter(p=>!checked.has(p.id) && !historical.has(p.id)).map(p=>p.id),
+    areaDisagreements,
     unlinked:observations.unlinked,ambiguous:observations.ambiguous,sourceChecks,
     noPriorDigest:photos.filter(p=>!checked.has(p.id)).map(p=>p.id),areas};
   writeFileSync(out+'evidence.json',JSON.stringify(evidence,null,2)+'\n');

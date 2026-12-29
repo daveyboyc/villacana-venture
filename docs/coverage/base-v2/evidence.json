@@ -12,6 +12,393 @@
     "ref:google-maps/01-street-map-lane-names.png",
     "ref:google-maps/02-satellite-lane-names.png"
   ],
+  "areaDisagreements": [
+    {
+      "id": "base:juan_gris_west_patios.json:jg-west-patio-1",
+      "sourceId": "base:juan_gris_west_patios.json:jg-west-patio-1",
+      "sourceAreas": [
+        "north-lanes"
+      ],
+      "spatialCandidates": [
+        "dali"
+      ],
+      "status": "keep source assignment and review both sides"
+    },
+    {
+      "id": "base:juan_gris_west_patios.json:jg-west-patio-3",
+      "sourceId": "base:juan_gris_west_patios.json:jg-west-patio-3",
+      "sourceAreas": [
+        "north-lanes"
+      ],
+      "spatialCandidates": [
+        "dali"
+      ],
+      "status": "keep source assignment and review both sides"
+    },
+    {
+      "id": "base:juan_gris_west_patios.json:jg-west-patio-4",
+      "sourceId": "base:juan_gris_west_patios.json:jg-west-patio-4",
+      "sourceAreas": [
+        "north-lanes"
+      ],
+      "spatialCandidates": [
+        "dali",
+        "north-pool"
+      ],
+      "status": "keep source assignment and review both sides"
+    },
+    {
+      "id": "base:juan_gris_west_patios.json:jg-west-patio-5",
+      "sourceId": "base:juan_gris_west_patios.json:jg-west-patio-5",
+      "sourceAreas": [
+        "north-lanes"
+      ],
+      "spatialCandidates": [
+        "dali",
+        "north-pool"
+      ],
+      "status": "keep source assignment and review both sides"
+    },
+    {
+      "id": "base:juan_gris_west_patios.json:jg-west-patio-6",
+      "sourceId": "base:juan_gris_west_patios.json:jg-west-patio-6",
+      "sourceAreas": [
+        "north-lanes"
+      ],
+      "spatialCandidates": [
+        "dali",
+        "north-pool"
+      ],
+      "status": "keep source assignment and review both sides"
+    },
+    {
+      "id": "base:juan_gris_west_patios.json:jg-west-patio-7",
+      "sourceId": "base:juan_gris_west_patios.json:jg-west-patio-7",
+      "sourceAreas": [
+        "north-lanes"
+      ],
+      "spatialCandidates": [
+        "dali",
+        "north-pool"
+      ],
+      "status": "keep source assignment and review both sides"
+    },
+    {
+      "id": "base:juan_gris_west_patios.json:jg-west-patio-8",
+      "sourceId": "base:juan_gris_west_patios.json:jg-west-patio-8",
+      "sourceAreas": [
+        "north-lanes"
+      ],
+      "spatialCandidates": [
+        "north-pool"
+      ],
+      "status": "keep source assignment and review both sides"
+    },
+    {
+      "id": "plant:03b2de80ae529228471a8401",
+      "sourceId": "base:juan_gris_west_patios.json:jg-west-patio-3",
+      "sourceAreas": [
+        "north-lanes"
+      ],
+      "spatialCandidates": [
+        "dali"
+      ],
+      "status": "keep source assignment and review both sides"
+    },
+    {
+      "id": "plant:0ae6ac104c6b219dd9898e56",
+      "sourceId": "base:juan_gris_west_patios.json:jg-west-patio-6",
+      "sourceAreas": [
+        "north-lanes"
+      ],
+      "spatialCandidates": [
+        "north-pool"
+      ],
+      "status": "keep source assignment and review both sides"
+    },
+    {
+      "id": "plant:1d3d366159e27b350590d9fc",
+      "sourceId": "base:juan_gris_west_patios.json:jg-west-patio-1",
+      "sourceAreas": [
+        "north-lanes"
+      ],
+      "spatialCandidates": [
+        "dali"
+      ],
+      "status": "keep source assignment and review both sides"
+    },
+    {
+      "id": "plant:23fb903ad60f695964d9422e",
+      "sourceId": "base:juan_gris_west_patios.json:jg-west-patio-2",
+      "sourceAreas": [
+        "north-lanes"
+      ],
+      "spatialCandidates": [
+        "dali"
+      ],
+      "status": "keep source assignment and review both sides"
+    },
+    {
+      "id": "plant:25c6821c643ec55e74ab9e30",
+      "sourceId": "base:juan_gris_west_patios.json:jg-west-patio-4",
+      "sourceAreas": [
+        "north-lanes"
+      ],
+      "spatialCandidates": [
+        "dali",
+        "north-pool"
+      ],
+      "status": "keep source assignment and review both sides"
+    },
+    {
+      "id": "plant:2b20bb0939d50240ae8db0bc",
+      "sourceId": "base:juan_gris_west_patios.json:jg-west-patio-7",
+      "sourceAreas": [
+        "north-lanes"
+      ],
+      "spatialCandidates": [
+        "north-pool"
+      ],
+      "status": "keep source assignment and review both sides"
+    },
+    {
+      "id": "plant:34b935392ab5c174ce09654b",
+      "sourceId": "base:juan_gris_west_patios.json:jg-west-patio-6",
+      "sourceAreas": [
+        "north-lanes"
+      ],
+      "spatialCandidates": [
+        "north-pool"
+      ],
+      "status": "keep source assignment and review both sides"
+    },
+    {
+      "id": "plant:47e4991047c48e5fbc0e0e46",
+      "sourceId": "base:juan_gris_west_patios.json:jg-west-patio-1",
+      "sourceAreas": [
+        "north-lanes"
+      ],
+      "spatialCandidates": [
+        "dali"
+      ],
+      "status": "keep source assignment and review both sides"
+    },
+    {
+      "id": "plant:5ad18f9dc6844f031f2f80e7",
+      "sourceId": "base:juan_gris_west_patios.json:jg-west-patio-3",
+      "sourceAreas": [
+        "north-lanes"
+      ],
+      "spatialCandidates": [
+        "dali"
+      ],
+      "status": "keep source assignment and review both sides"
+    },
+    {
+      "id": "plant:6ca6ef658742bf704ee9a891",
+      "sourceId": "base:juan_gris_west_patios.json:jg-west-patio-4",
+      "sourceAreas": [
+        "north-lanes"
+      ],
+      "spatialCandidates": [
+        "dali",
+        "north-pool"
+      ],
+      "status": "keep source assignment and review both sides"
+    },
+    {
+      "id": "plant:7f62ba33f6124f05bfb1357c",
+      "sourceId": "base:juan_gris_west_patios.json:jg-west-patio-4",
+      "sourceAreas": [
+        "north-lanes"
+      ],
+      "spatialCandidates": [
+        "dali"
+      ],
+      "status": "keep source assignment and review both sides"
+    },
+    {
+      "id": "plant:94f1dbc9cc5b0aef8832c234",
+      "sourceId": "base:juan_gris_west_patios.json:jg-west-patio-8",
+      "sourceAreas": [
+        "north-lanes"
+      ],
+      "spatialCandidates": [
+        "north-pool"
+      ],
+      "status": "keep source assignment and review both sides"
+    },
+    {
+      "id": "plant:9b8700f746fe9cc4bce4d972",
+      "sourceId": "base:juan_gris_west_patios.json:jg-west-patio-3",
+      "sourceAreas": [
+        "north-lanes"
+      ],
+      "spatialCandidates": [
+        "dali"
+      ],
+      "status": "keep source assignment and review both sides"
+    },
+    {
+      "id": "plant:9fff4a31cd1253b78a766ce0",
+      "sourceId": "base:juan_gris_west_patios.json:jg-west-patio-8",
+      "sourceAreas": [
+        "north-lanes"
+      ],
+      "spatialCandidates": [
+        "north-pool"
+      ],
+      "status": "keep source assignment and review both sides"
+    },
+    {
+      "id": "plant:a673e2c0d33d68d24e2722eb",
+      "sourceId": "base:juan_gris_west_patios.json:jg-west-patio-8",
+      "sourceAreas": [
+        "north-lanes"
+      ],
+      "spatialCandidates": [
+        "north-pool"
+      ],
+      "status": "keep source assignment and review both sides"
+    },
+    {
+      "id": "plant:a8f6240d8642c93980d472db",
+      "sourceId": "base:juan_gris_west_patios.json:jg-west-patio-2",
+      "sourceAreas": [
+        "north-lanes"
+      ],
+      "spatialCandidates": [
+        "dali"
+      ],
+      "status": "keep source assignment and review both sides"
+    },
+    {
+      "id": "plant:aa0fc1d3ede3bfee622f8d7c",
+      "sourceId": "base:juan_gris_west_patios.json:jg-west-patio-1",
+      "sourceAreas": [
+        "north-lanes"
+      ],
+      "spatialCandidates": [
+        "dali"
+      ],
+      "status": "keep source assignment and review both sides"
+    },
+    {
+      "id": "plant:acea4761751e1458cf2ef8a5",
+      "sourceId": "base:juan_gris_west_patios.json:jg-west-patio-5",
+      "sourceAreas": [
+        "north-lanes"
+      ],
+      "spatialCandidates": [
+        "dali",
+        "north-pool"
+      ],
+      "status": "keep source assignment and review both sides"
+    },
+    {
+      "id": "plant:ad65a87ee9f87ba25a64e79d",
+      "sourceId": "base:juan_gris_west_patios.json:jg-west-patio-6",
+      "sourceAreas": [
+        "north-lanes"
+      ],
+      "spatialCandidates": [
+        "dali",
+        "north-pool"
+      ],
+      "status": "keep source assignment and review both sides"
+    },
+    {
+      "id": "plant:b291e73e5db09e6467456114",
+      "sourceId": "base:juan_gris_west_patios.json:jg-west-patio-5",
+      "sourceAreas": [
+        "north-lanes"
+      ],
+      "spatialCandidates": [
+        "dali",
+        "north-pool"
+      ],
+      "status": "keep source assignment and review both sides"
+    },
+    {
+      "id": "plant:b77a22ac38a83921556d49fd",
+      "sourceId": "base:juan_gris_west_patios.json:jg-west-patio-7",
+      "sourceAreas": [
+        "north-lanes"
+      ],
+      "spatialCandidates": [
+        "north-pool"
+      ],
+      "status": "keep source assignment and review both sides"
+    },
+    {
+      "id": "plant:c63f7a0515ab1ca2aba0c382",
+      "sourceId": "base:juan_gris_west_patios.json:jg-west-patio-1",
+      "sourceAreas": [
+        "north-lanes"
+      ],
+      "spatialCandidates": [
+        "dali"
+      ],
+      "status": "keep source assignment and review both sides"
+    },
+    {
+      "id": "plant:c7d189bee257e3f03b2e8416",
+      "sourceId": "base:juan_gris_west_patios.json:jg-west-patio-7",
+      "sourceAreas": [
+        "north-lanes"
+      ],
+      "spatialCandidates": [
+        "north-pool"
+      ],
+      "status": "keep source assignment and review both sides"
+    },
+    {
+      "id": "plant:cd5817c9242c43afa37a451c",
+      "sourceId": "base:juan_gris_west_patios.json:jg-west-patio-5",
+      "sourceAreas": [
+        "north-lanes"
+      ],
+      "spatialCandidates": [
+        "dali",
+        "north-pool"
+      ],
+      "status": "keep source assignment and review both sides"
+    },
+    {
+      "id": "plant:e3b4b501839e48e2a3fd20bb",
+      "sourceId": "base:juan_gris_west_patios.json:jg-west-patio-5",
+      "sourceAreas": [
+        "north-lanes"
+      ],
+      "spatialCandidates": [
+        "dali",
+        "north-pool"
+      ],
+      "status": "keep source assignment and review both sides"
+    },
+    {
+      "id": "plant:ec19f8aa1a3997533ad75723",
+      "sourceId": "base:juan_gris_west_patios.json:jg-west-patio-2",
+      "sourceAreas": [
+        "north-lanes"
+      ],
+      "spatialCandidates": [
+        "dali"
+      ],
+      "status": "keep source assignment and review both sides"
+    },
+    {
+      "id": "plant:f8ef7435511414c925dacc87",
+      "sourceId": "base:juan_gris_west_patios.json:jg-west-patio-7",
+      "sourceAreas": [
+        "north-lanes"
+      ],
+      "spatialCandidates": [
+        "north-pool"
+      ],
+      "status": "keep source assignment and review both sides"
+    }
+  ],
   "unlinked": {
     "layout": 2802,
     "details": 849326,
