@@ -7,10 +7,6 @@ const output = "docs/coverage/geometry/";
 const unpack = (file) =>
   JSON.parse(gunzipSync(fs.readFileSync(output + file + ".json.gz")));
 const areas = require("../../src/coverage-dashboard/snapshot.json").areas;
-const views =
-  require("../../docs/coverage/views-v2/baseline.json").views.filter(
-    (v) => v.hero,
-  );
 const destinations =
   require("../../docs/coverage/walk/report.json").destinations;
 
@@ -30,20 +26,94 @@ function family(c) {
   if (/plant|trees|garden|props/i.test(key)) return 762;
   return 754;
 }
-function nearest(area, x, z) {
-  const options = views.filter(
-    (v) => area === "whole-resort" || v.area === area,
-  );
-  const distance = (v) => Math.hypot(v.pose[0] - x, v.pose[1] - z);
-  return (
-    options.sort((a, b) => distance(a) - distance(b))[0]?.id ||
-    areas.find((a) => a.area === area)?.visitor
-  );
+// Mirror the regional camera lists in src/pilot/main.ts. The protected
+// reference set contains only a subset of the named visitor viewpoints.
+async function pilotCameras() {
+  const { createServer } = await import("vite");
+  const server = await createServer({
+    configFile: false,
+    server: { middlewareMode: true, hmr: false, watch: null },
+    optimizeDeps: { noDiscovery: true },
+  });
+  try {
+    const cameras = [];
+    for (const [region, path, key] of [
+      ["elena", "area", "HEROES"],
+      ["elena", "areas/X3/views", "x3Views"],
+      ["eva", "areas/E2/views", "evaViews"],
+      ["jorge", "areas/J2/views", "jorgeViews"],
+      ["coast", "areas/P2/views", "coastViews"],
+    ]) {
+      const module = await server.ssrLoadModule("/src/pilot/" + path + ".ts");
+      for (const { id, x, z } of module[key]) {
+        assert(
+          id && Number.isFinite(x) && Number.isFinite(z),
+          "Invalid camera " + id,
+        );
+        cameras.push({ region, id, pose: [x, z] });
+      }
+    }
+    assert.equal(
+      new Set(cameras.map((c) => c.id)).size,
+      cameras.length,
+      "Duplicate camera",
+    );
+    return cameras;
+  } finally {
+    await server.close();
+  }
+}
+
+// A named camera is a viewing lead, never evidence of access. Prefer the
+// measured world over area ownership, which often disagrees at a seam.
+const localMetres = 50;
+function nearest([x, z], region, cameras) {
+  const sameWorld = region && cameras.filter((v) => v.region === region);
+  const options = sameWorld?.length ? sameWorld : cameras;
+  let best,
+    distance = Infinity;
+  for (const view of options) {
+    const metres = Math.hypot(view.pose[0] - x, view.pose[1] - z);
+    if (metres < distance) {
+      best = view;
+      distance = metres;
+    }
+  }
+  if (!best) return { cameraKind: "unavailable" };
+  return {
+    cam: best.id,
+    cameraRegion: best.region,
+    cameraDistance: +distance.toFixed(2),
+    cameraKind:
+      distance <= localMetres && (!region || best.region === region)
+        ? "local"
+        : "fallback",
+  };
+}
+
+// Source IDs are shared between a spatial candidate and its diagnostic rows.
+// The ordinal only separates otherwise indistinguishable observations.
+function findings(issues) {
+  const occurrences = new Map();
+  return issues.map((i) => {
+    const id = i.id || [i.mode, i.producer, i.name].join("/");
+    const identity = [i.type, i.mode, id, i.partId].join("|");
+    const occurrence = (occurrences.get(identity) || 0) + 1;
+    occurrences.set(identity, occurrence);
+    return {
+      key: "finding|" + identity + "|" + occurrence,
+      id,
+      area: "whole-resort",
+      state: "unlocated",
+      label: [i.type, i.mode, i.reason, i.partId].filter(Boolean).join(" · "),
+      issue: 748,
+    };
+  });
 }
 function centre([x, z, u, w]) {
   return [(x + u) / 2, (z + w) / 2];
 }
-function project(d, walk, parts) {
+function project(d, walk, parts, cameras) {
   const routes = [];
   for (const edge of [...walk.routes, ...walk.probes]) {
     const { id, access, forward, reverse } = edge;
@@ -64,6 +134,11 @@ function project(d, walk, parts) {
       area,
       at,
       points,
+      region: forward?.stop
+        ? forward.region
+        : reverse?.stop
+          ? reverse.region
+          : forward?.builds?.[0],
       access,
       forward,
       reverse,
@@ -76,6 +151,7 @@ function project(d, walk, parts) {
       id: d.id,
       area: d.area,
       state: "destination",
+      region: d.nearest?.region,
       at: box && centre(box),
       access: d.access,
       issue: d.kind === "pool-surround" ? 569 : 749,
@@ -87,6 +163,7 @@ function project(d, walk, parts) {
       area: island.owner,
       state: "island",
       at: island.centre,
+      region: island.region,
       access: "unknown",
       issue: 760,
     });
@@ -107,7 +184,17 @@ function project(d, walk, parts) {
       issue: 749,
     });
   }
-  for (const r of routes) if (r.at) r.cam = nearest(r.area, ...r.at);
+  for (const r of routes) {
+    r.key = r.id;
+    if (r.at) Object.assign(r, nearest(r.at, r.region, cameras));
+  }
+  // Only explicit production part observations identify a world. The Base
+  // inventory's regionCandidates are geographical suggestions.
+  const regionsByPart = Map.groupBy(
+    Object.values(d.production).flatMap((r) => r.tags),
+    (t) => t.id,
+  );
+
   const between = walk.streets.flatMap((s) =>
     s.gaps
       .filter((g) => g.position === "between")
@@ -145,7 +232,12 @@ function project(d, walk, parts) {
                 : c.sourceId
                   ? 3
                   : 4;
+      const observations =
+        parts[c.id]?.flatMap(([id]) => regionsByPart.get(id) ?? []) ?? [];
+      const regions = new Set(observations.map((o) => o.region));
+      const region = regions.size === 1 ? observations[0].region : undefined;
       return {
+        key: c.id,
         id: c.id,
         label: c.label,
         area: c.area,
@@ -161,7 +253,8 @@ function project(d, walk, parts) {
         priority,
         near: near?.id,
         span,
-        cam: nearest(c.area, ...at),
+        region,
+        ...nearest(at, region, cameras),
         example: c.example,
         photo: c.evidence[0],
         ids: parts[c.id]?.filter(([, , s]) => isGap(s)).map(([id]) => id),
@@ -171,13 +264,13 @@ function project(d, walk, parts) {
       (a, b) =>
         a.priority - b.priority || b.span - a.span || a.id.localeCompare(b.id),
     );
-  const unresolved = d.issues.map((i, n) => ({
-    id: i.id || [i.mode, i.producer, i.name, n].join("/"),
-    area: "whole-resort",
-    state: "unlocated",
-    label: [i.type, i.mode, i.reason, i.partId].filter(Boolean).join(" · "),
-    issue: 748,
-  }));
+  const unresolved = findings(d.issues);
+  const all = [...rows, ...routes, ...unresolved];
+  assert.equal(
+    new Set(all.map((r) => r.key)).size,
+    all.length,
+    "Duplicate map link key",
+  );
   const totals = [...areas.map((a) => a.area), "whole-resort"]
     .map((area) => {
       const list = rows.filter((r) => r.area === area);
@@ -218,7 +311,7 @@ function project(d, walk, parts) {
   };
 }
 
-function publish(path) {
+async function publish(path) {
   const d = unpack("comparison"),
     walk = JSON.parse(fs.readFileSync(path));
   assert.equal(sceneDigest(), d.sceneDigest, "Stale geometry");
@@ -227,7 +320,7 @@ function publish(path) {
     "6dbd48f9907faa5c61fdba1dcdbd9045d397be94",
     "Review new #749 data first",
   );
-  const data = project(d, walk, unpack("parts"));
+  const data = project(d, walk, unpack("parts"), await pilotCameras());
   fs.writeFileSync(output + "map.json.gz", gzipSync(JSON.stringify(data)));
   const gaps = data.rows.filter((r) => r.gaps);
   const csv = (rows) =>
@@ -255,6 +348,9 @@ function publish(path) {
         "south",
         "near draft break",
         "camera",
+        "camera world",
+        "camera distance m",
+        "camera type",
         "example part",
         "Base height",
         "available span",
@@ -272,6 +368,9 @@ function publish(path) {
         ...r.at.map((x) => x.toFixed(2)),
         r.near,
         r.cam,
+        r.cameraRegion,
+        r.cameraDistance,
+        r.cameraKind,
         r.ids[0],
         r.example?.base,
         r.example?.available,
@@ -373,5 +472,5 @@ function publish(path) {
     "route rows",
   );
 }
-module.exports = { project };
+module.exports = { project, nearest, findings, pilotCameras };
 if (require.main === module) publish(process.argv[2]);

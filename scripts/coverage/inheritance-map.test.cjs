@@ -195,3 +195,154 @@ test(
     assert.match(await open(isolated), /Unverified[\s\S]+Archived/);
   },
 );
+
+test("camera selection uses the observed world and labels distant and missing views", () => {
+  const { nearest } = require("./inheritance-map.cjs");
+  const cameras = [
+    { id: "wrong", region: "elena", pose: [0, 0] },
+    { id: "far", region: "coast", pose: [110, 0] },
+    { id: "near", region: "coast", pose: [3, 4] },
+  ];
+  assert.deepEqual(nearest([0, 0], "coast", cameras), {
+    cam: "near",
+    cameraRegion: "coast",
+    cameraDistance: 5,
+    cameraKind: "local",
+  });
+  assert.equal(nearest([0, 0], undefined, cameras).cam, "wrong");
+  assert.equal(nearest([0, 0], "eva", cameras).cameraKind, "fallback");
+  assert.equal(nearest([300, 0], "coast", cameras).cameraKind, "fallback");
+  assert.equal(nearest([0, 0], "coast", []).cameraKind, "unavailable");
+  const map = unpack("map");
+  const gate = map.routes.find((r) => r.id === "walk:dali-gate");
+  assert.equal(gate.cameraRegion, "coast");
+  assert.equal(gate.cameraKind, "local");
+  assert(gate.cameraDistance < 4);
+  for (const r of [...map.rows, ...map.routes].filter((r) => r.at)) {
+    if (r.cameraKind === "local") {
+      assert(r.cameraDistance <= 50);
+      if (r.region) assert.equal(r.cameraRegion, r.region);
+    } else assert(["fallback", "unavailable"].includes(r.cameraKind));
+  }
+});
+
+test("diagnostic keys survive reordering and remain distinct from source IDs", () => {
+  const { findings } = require("./inheritance-map.cjs");
+  const d = unpack("comparison"),
+    map = unpack("map");
+  const all = [...map.rows, ...map.routes, ...map.unresolved];
+  assert(all.every((r) => r.key));
+  assert.equal(new Set(all.map((r) => r.key)).size, all.length);
+  assert.deepEqual(
+    findings([...d.issues].reverse())
+      .map((r) => r.key)
+      .sort(),
+    map.unresolved.map((r) => r.key).sort(),
+  );
+  const same = all.filter(
+    (r) => r.id === "unresolved:part:bebe40922f23e10f42fb0052",
+  );
+  assert.equal(same.length, 4);
+  assert.equal(same.filter((r) => r.state === "unlocated").length, 3);
+});
+
+for (const phone of [false, true]) {
+  test(
+    "boundary round-trip and duplicate reloads on " +
+      (phone ? "phone" : "desktop"),
+    { skip: !url },
+    async (t) => {
+      const b = await browser(t);
+      const p = await b.newPage({
+        viewport: phone
+          ? { width: 375, height: 812 }
+          : { width: 1366, height: 860 },
+        hasTouch: phone,
+      });
+      const errors = [];
+      p.on("pageerror", (e) => errors.push(e.message));
+      const activate = (locator) => (phone ? locator.tap() : locator.click());
+      const open = async (suffix = "") => {
+        await p.goto(url + "?layer=geometry" + suffix);
+        await p.waitForSelector("#geometry-search");
+      };
+      const detail = p.locator("#geometry-detail");
+      const toggle = p.locator("#boundary");
+      const first = p.locator("#geometry-list button").first();
+      async function roundTrip(pinCount) {
+        const legend = await p.innerText("#legend");
+        const selection = await detail.innerText();
+        const feature = new URL(p.url()).searchParams.get("feature");
+        const search = await p.inputValue("#geometry-search");
+        assert.match(legend, /Gap.*Inherited/);
+        for (const on of [true, false]) {
+          await activate(toggle);
+          const q = new URL(p.url()).searchParams;
+          assert.equal(q.get("boundary"), on ? "1" : null);
+          assert.equal(q.get("feature"), feature);
+          assert.equal(await p.inputValue("#layer"), "geometry");
+          assert.equal(await p.inputValue("#geometry-search"), search);
+          assert.equal(await p.innerText("#legend"), legend);
+          assert.equal(await detail.innerText(), selection);
+          assert.equal(await p.locator(".geometry-pin").count(), pinCount);
+          assert.equal(await p.locator("#boundary-key").isVisible(), on);
+          assert.equal(await p.locator(".outline-area").count(), on ? 1 : 0);
+          assert.equal(
+            await p.locator("#map svg").getAttribute("viewBox"),
+            on ? "-260 -142 485 492" : "-260 -100 435 365",
+          );
+          if (feature) {
+            assert.equal(await p.locator(".geometry-pins > circle").count(), 1);
+            assert.equal(
+              await p.locator('#geometry-list [aria-pressed="true"]').count(),
+              1,
+            );
+          }
+        }
+      }
+      await open();
+      assert.doesNotMatch(await p.innerText("#geometry-summary"), /Stale/);
+      await roundTrip(14);
+      await p.fill("#geometry-search", "walk:dali-gate");
+      await activate(first);
+      assert.match(await detail.innerText(), /Nearby Afterlight .*Coast/);
+      await roundTrip(1);
+      const fallback = unpack("map").rows.find(
+        (r) => r.gaps && r.cameraKind === "fallback",
+      );
+      await open("&feature=" + encodeURIComponent(fallback.key));
+      assert.match(await detail.innerText(), /Afterlight fallback/);
+      assert.doesNotMatch(await detail.innerText(), /Nearby Afterlight/);
+
+      const keys = new Set();
+      for (const mode of ["layout", "details", "small", "ShapeGeometry"]) {
+        await open();
+        await p.selectOption(
+          "#geometry-kind",
+          mode === "ShapeGeometry" ? "Unverified" : "Unlocated",
+        );
+        await p.fill("#geometry-search", "bebe40922f23e10f42fb0052");
+        const choice = p
+          .locator("#geometry-list button")
+          .filter({ hasText: mode });
+        assert.equal(await choice.count(), 1);
+        await activate(choice);
+        const before = await detail.innerText();
+        assert(before.includes(mode));
+        const key = new URL(p.url()).searchParams.get("feature");
+        assert(key);
+        keys.add(key);
+        await p.reload();
+        await p.waitForSelector("#geometry-detail code");
+        assert.equal(await detail.innerText(), before);
+        assert.equal(new URL(p.url()).searchParams.get("feature"), key);
+        assert.equal(
+          await detail.locator('a[href*="inspect="]').count(),
+          mode === "ShapeGeometry" ? 1 : 0,
+        );
+      }
+      assert.equal(keys.size, 4);
+      assert.deepEqual(errors, []);
+    },
+  );
+}

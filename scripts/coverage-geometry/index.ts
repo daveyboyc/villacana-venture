@@ -1,6 +1,9 @@
 import { gunzipSync, strFromU8 } from "fflate";
 import { areas } from "../../src/coverage-dashboard/snapshot.json";
-import { accessStatus, finishStatus } from "../../src/coverage-dashboard/status";
+import {
+  accessStatus,
+  finishStatus,
+} from "../../src/coverage-dashboard/status";
 import "./style.css";
 
 declare const __GEOMETRY_CURRENT__: boolean;
@@ -8,6 +11,7 @@ const fresh = __GEOMETRY_CURRENT__;
 type Point = [number, number];
 type Direction = { outcome: string; stop?: Point };
 type Row = {
+  key: string;
   id: string;
   area: string;
   state: string;
@@ -15,6 +19,9 @@ type Row = {
   label?: string;
   at?: Point;
   cam?: string;
+  cameraRegion?: string;
+  cameraDistance?: number;
+  cameraKind?: "local" | "fallback" | "unavailable";
   gaps?: number;
   parts?: number;
   ids?: string[];
@@ -91,11 +98,13 @@ const states: Record<string, [string, string, string]> = {
 };
 const status = (r: Row) => (r.parts && !fresh ? "unknown" : r.state);
 const title = (r: Row) =>
-  r.id.startsWith("unresolved:") ||
-  r.id.startsWith("plant:") ||
-  r.id.startsWith("anchor:")
-    ? (r.producer || "") + " · " + r.label
-    : r.id;
+  r.state === "unlocated" && r.label
+    ? r.label + " · " + r.id
+    : r.id.startsWith("unresolved:") ||
+        r.id.startsWith("plant:") ||
+        r.id.startsWith("anchor:")
+      ? (r.producer || "") + " · " + r.label
+      : r.id;
 const kinds: Record<string, string[]> = {
   "Gaps and breaks": ["gap", "break", "island", "destination", "lock"],
   "Geometry gaps": ["gap"],
@@ -126,6 +135,18 @@ const urlFor = (area: string, feature?: string) => {
 function renderMap() {
   const svg = el("map").querySelector("svg")!;
   svg.querySelector(".geometry-pins")?.remove();
+  el("legend").innerHTML =
+    `× Gap · ● Inherited · ◆ Reviewed replacement · ? Unverified · 🔒 Restricted · <b>Broken link · provisional</b>
+    <p>Select an area to see individual gaps. Orange badges count draft breaks. Zoom to separate nearby pins. A height gap needs inspection. Overlap alone cannot prove a match.</p>`;
+  const boundaryHint = el("boundary-key").querySelector("p");
+  if (
+    el("map").classList.contains("outlined") &&
+    boundaryHint &&
+    !svg.dataset.planView
+  )
+    boundaryHint.textContent =
+      "Tap the line, an orange number or a red dot. Geometry markers remain visible.";
+
   // The inventory extends beyond the original street plan. Keep the same
   // metres and north-up orientation, even for candidates beyond its edges.
   const points = matches.filter((r) => r.at);
@@ -155,7 +176,13 @@ function renderMap() {
         if (unknown) cells.set(a.area, [unknown]);
       }
     }
-  const view = [-260, -100, 175, 265];
+  // The host replaces the SVG on each boundary change. Cache its initial
+  // viewBox on that SVG so subsequent searches can shrink back to the plan.
+  svg.dataset.planView ??= svg.getAttribute("viewBox")!;
+  const [left, top, width, height] = svg.dataset.planView
+    .split(" ")
+    .map(Number);
+  const view = [left, top, left + width, top + height];
   for (const { at } of overview ? [] : points) {
     const [x, z] = at!;
     view[0] = Math.min(view[0], x - 12);
@@ -195,7 +222,7 @@ function renderMap() {
     const [x, y] = r.at!;
     const text = group.length > 1 ? group.length : "";
     const broken = colour === "#b64b08";
-    pins.push(`<g class="geometry-pin" data-id="${esc(r.id)}" transform="translate(${x} ${y}) scale(${size / 16})">
+    pins.push(`<g class="geometry-pin" data-key="${esc(r.key)}" transform="translate(${x} ${y}) scale(${size / 16})">
       <title>${esc(label + " · " + title(r) + " · " + group.length)}</title>
       <circle r="6.5" fill="${state === "unknown" ? "url(#hatch)" : colour}" stroke="white" stroke-width="1"/>
       ${
@@ -229,10 +256,10 @@ function renderMap() {
       filter();
       return;
     }
-    const id = (event.target as Element)
-      .closest("[data-id]")
-      ?.getAttribute("data-id");
-    const r = matches.find((r) => r.id === id);
+    const key = (event.target as Element)
+      .closest("[data-key]")
+      ?.getAttribute("data-key");
+    const r = matches.find((r) => r.key === key);
     if (r) choose(r, true);
   };
 }
@@ -249,6 +276,8 @@ function detail(r: Row) {
     r.cam && r.at
       ? `./afterlight?cam=${encodeURIComponent(r.cam)}&q=performance&autostart=1`
       : "";
+  const cameraLabel =
+    r.cameraKind === "local" ? "Nearby Afterlight" : "Afterlight fallback";
   const audit = r.parts
     ? evidence + "README.md"
     : repo + "/pull/" + (r.issue === 748 ? 780 : 779);
@@ -272,7 +301,7 @@ function detail(r: Row) {
     <p>${coordinates} · ${link(audit, "Evidence")} · ${link(repo + "/issues/" + r.issue, "#" + r.issue)}
       ${r.photo ? link("./base?view=map&photo=" + encodeURIComponent(r.photo.replace(/\.jpg$/i, "")), r.photo) : ""}</p>
     ${r.at ? link("./base?view=overview&details=1&inspect=" + r.at.join(",") + ",28,65,0", "Base at point") : ""}
-    ${camera ? link(camera, "Nearby Afterlight · " + r.cam) : ""}
+    ${camera ? link(camera, cameraLabel + " · " + r.cam + " · " + name(r.cameraRegion!) + " · " + r.cameraDistance + " m") : "No local Afterlight view available"}
     <p>Separate area reviews · ${link("?layer=access#" + r.area, "Access · " + { green: "returned", orange: "defect", red: "blocked", lock: "restricted", unknown: "unverified", blue: "", yellow: "" }[access])}
       · ${link("?layer=finish#" + r.area, "Finish · " + { green: "Elena approved", blue: "richer", yellow: "Base complete", red: "incomplete", unknown: "unverified", lock: "", orange: "" }[finish])}</p>`;
 }
@@ -280,10 +309,16 @@ function detail(r: Row) {
 function choose(r: Row, focus = false) {
   selected = r;
   page = Math.floor(matches.indexOf(r) / limit);
-  history.replaceState(null, "", urlFor(r.area, r.id));
+  history.replaceState(null, "", urlFor(r.area, r.key));
   renderList();
   renderMap();
-  if (r.at) {
+  centerSelection();
+  if (focus) el("geometry-detail").focus();
+}
+
+function centerSelection() {
+  const r = selected;
+  if (r?.at) {
     const svg = el("map").querySelector("svg")!;
     const box = svg.viewBox.baseVal,
       viewport = el("viewport");
@@ -294,7 +329,6 @@ function choose(r: Row, focus = false) {
       ((r.at[1] - box.y) / box.height) * svg.clientHeight -
       viewport.clientHeight / 2;
   }
-  if (focus) el("geometry-detail").focus();
 }
 function renderList() {
   el("geometry-detail").innerHTML = selected ? detail(selected) : "";
@@ -345,15 +379,12 @@ function filter(initial?: Row) {
 }
 function render(d: Audit) {
   const id = query().searchParams.get("feature");
-  const item = id ? records.find((r) => r.id === id) : undefined;
+  const item = id ? records.find((r) => r.key === id) : undefined;
   const gaps = d.rows.filter((r) => r.gaps).length;
   const flagged = d.totals.reduce((n, r) => n + r.missing, 0);
   stats.innerHTML = `<strong>${fresh ? "Geometry" : "? Stale geometry · at audit"} · ${d.revision.slice(0, 8)}</strong>
     <br>${number(gaps)} / ${number(d.rows.length)} candidates flagged · ${number(flagged)} / ${number(d.totals.reduce((n, t) => n + t.parts, 0))} parts
     <br>${number(d.rows.filter((r) => r.state === "unknown").length)} unverified candidates · ${d.rows.filter((r) => r.state === "inherited").length} inherited`;
-  el("legend").innerHTML =
-    `× Gap · ● Inherited · ◆ Reviewed replacement · ? Unverified · 🔒 Restricted · <b>Broken link · provisional</b>
-    <p>Select an area to see individual gaps. Orange badges count draft breaks. Zoom to separate nearby pins. A height gap needs inspection. Overlap alone cannot prove a match.</p>`;
   panel.innerHTML = `<h2>Geometry and route findings</h2>
     <p>Route results from ${link(repo + "/pull/779", "#749 draft")} at ${d.routeRevision.slice(0, 8)} failed review. Keep access unchanged.</p>
     <label>Area<select id="geometry-area"><option value="">All areas</option>${d.totals.map((t) => `<option value="${t.area}">${name(t.area)}</option>`).join("")}</select></label>
@@ -406,10 +437,7 @@ async function sync() {
   panel.hidden = stats.hidden = el("geometry-table").hidden = !active;
   el("inspector").hidden = el("summary").hidden = el("audit").hidden = active;
   document.body.classList.toggle("geometry-active", active);
-  if (!active) {
-    el("viewport").style.aspectRatio = "";
-    return;
-  }
+  if (!active) return;
   panel.textContent = "Loading geometry…";
   try {
     loading ??= fetch(
@@ -450,6 +478,14 @@ layer.addEventListener("change", () => {
   if (layer.value !== "geometry")
     history.replaceState(null, "", urlFor(location.hash.slice(1)));
   void sync();
+});
+// The dashboard's onchange draws the new plan first. Reattach only the
+// overlay, preserving filters, current page, expanded parts and selection.
+el("boundary").addEventListener("change", () => {
+  if (layer.value !== "geometry" || !panel.querySelector("#geometry-area"))
+    return;
+  renderMap();
+  centerSelection();
 });
 window.addEventListener("popstate", sync);
 for (const id of ["in", "out"])

@@ -2,7 +2,7 @@
 
 [Method and limits](README.md) · [All ranked candidates with gaps](gaps.csv) · [Route draft](https://github.com/daveyboyc/villacana-venture/pull/779)
 
-Base and Afterlight at `40b50356ab17b603e2cda4f239fa7e592c7f5fc0`. Rows count candidates once. A gap means one or more parts fail the world envelope test. Zero gaps does not establish parity. Breaks are provisional segment or probe findings from #749 at `6dbd48f9907faa5c61fdba1dcdbd9045d397be94`.
+Base and Afterlight at `a7f5e5c410f9998ec5afa3aa3cb52ccfd42a9e22`. Rows count candidates once. A gap means one or more parts fail the world envelope test. Zero gaps does not establish parity. Breaks are provisional segment or probe findings from #749 at `6dbd48f9907faa5c61fdba1dcdbd9045d397be94`.
 
 | Area | Gaps / IDs | Inherited | Unverified IDs without detected gaps | Gap parts / parts | Draft breaks |
 |---|---:|---:|---:|---:|---:|

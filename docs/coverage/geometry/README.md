@@ -12,6 +12,12 @@ The scan flags **4,411 parts across 1,144 of 17,792 candidates**. Each has less 
 
 The CSV sorts boundary or ground leads within 10 m of a draft internal break endpoint first, then structures, other source-linked gaps, unresolved gaps and finally unassigned candidates without any area hit. Longer XZ spans come first within each group. Issue numbers suggest the family to investigate. Neither proximity nor the count of mesh fragments establishes a cause or a number of destinations unlocked. No public unlock count is verified. Source area declarations win over sole spatial hints. The map retains spatial neighbours for review. Shared or unassigned rows count just once under whole-resort.
 
+## Reading the map
+
+Turn **Walkable boundary** on or off to compare the same Geometry selection with the outline. The map fits the current plan and expands for outlying search results. Search by source ID to see related records. For example, `bebe40922f23e10f42fb0052` has one spatial candidate under **Unverified** and three **Unlocated** findings. Select a row to copy its URL. Each diagnostic link includes the finding type, mode, source, part and occurrence within that group.
+
+**Nearby Afterlight** links to the closest named visitor camera within 50 m in plan. Where the probe identified a world, the camera must belong to it. Otherwise the search spans all worlds. **Afterlight fallback** identifies a more distant camera or one outside the observed world. The link shows the world and distance. Records without a position or camera have no view. These links help orient a review. They cannot establish visibility or a walkable route.
+
 ## Evidence and limits
 
 The [comparison](comparison.json.gz) records input hashes, per-candidate counts, example heights in metres, production labels, #748 issues, unresolved IDs, protection differences and checks. The [part overrides](parts.json.gz) map each candidate to tuples of part ID, #748 mode mask and finding. Join to [the complete index](../base-v2/inventory.json.gz) by candidate and part. Every omitted tuple has verdict unknown. The export requires zero additions and removals across IDs, parts, producers, sources and variants before using this sparse format. The 1,017,026 distinct parts include 1,010,820 unknown, 1,747 beyond grid bounds and 10 repeated Base parts. Retain all 19 duplicate observations across modes and worlds. Nonphysical exclusions, unmatched sources, records and skipped meshes remain separate from the candidate denominator.
@@ -41,5 +47,8 @@ node scripts/coverage/inheritance.cjs --allow-absent --afterlight='afterlight?in
 git fetch origin pull/779/head
 git show 14403db0b504c0d8ee014c4e645be58b4fa82998:docs/coverage/walk/connectivity.json > layout-checks.local/749.json
 node scripts/coverage/inheritance-map.cjs layout-checks.local/749.json
+cp layout-checks.local/on.json layout-checks.local/off.json docs/coverage/geometry/
+# Restart the dev server after regenerating the evidence and rebuild for preview.
+npm run --ignore-scripts build
 GEOMETRY_DEV=http://127.0.0.1:4851/coverage.html GEOMETRY_URL=http://127.0.0.1:4852/coverage.html node --test scripts/coverage/inheritance*.test.cjs scripts/coverage/juanGris.test.mjs
 ```
