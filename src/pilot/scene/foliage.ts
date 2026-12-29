@@ -5656,23 +5656,23 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         return { at: inner.addScaledVector(n, round + wave + grow), n };
       };
       const core = new THREE.BoxGeometry(len, height, depth, Math.ceil(len / 0.2), 7, 5), pos = core.getAttribute("position");
-      for (let i = 0; i < pos.count; i++) { const { at } = skin(new THREE.Vector3().fromBufferAttribute(pos, i), -0.07); pos.setXYZ(i, at.x, at.y, at.z); }
+      for (let i = 0; i < pos.count; i++) { const { at } = skin(new THREE.Vector3().fromBufferAttribute(pos, i), -0.13); pos.setXYZ(i, at.x, at.y, at.z); }
       core.computeVertexNormals();
       core.rotateY(-Math.atan2(uz, ux));
       core.translate(cx, height / 2, cz);
       cores.push(core);
       const areas = [len * depth, len * height, len * height, depth * height, depth * height], total = areas.reduce((a, b) => a + b);
-      for (let i = 0; i < total * 230 * D; i++) {
+      for (let i = 0; i < total * 400 * Math.max(D, 0.7); i++) {
         let pick = leaf() * total, f = 0;
         while (pick > areas[f] && f < 4) pick -= areas[f++];
         const [a, b] = [leaf() * 2 - 1, leaf() * 2 - 1];
         const q = f === 0 ? new THREE.Vector3(a * half.x, half.y, b * half.z)
           : f < 3 ? new THREE.Vector3(a * half.x, b * half.y, (f === 1 ? 1 : -1) * half.z)
           : new THREE.Vector3((f === 3 ? 1 : -1) * half.x, a * half.y, b * half.z);
-        const { at, n } = skin(q, range(leaf, -0.05, 0.03)), y = at.y + height / 2;
+        const { at, n } = skin(q, range(leaf, -0.13, 0.03)), y = at.y + height / 2;
         if (y < 0.05) continue;
         const nx = ux * n.x - uz * n.z, nz = uz * n.x + ux * n.z;
-        place(leafS, cx + ux * at.x - uz * at.z, y, cz + uz * at.x + ux * at.z, Math.acos(Math.max(-1, Math.min(1, n.y))) + range(leaf, -0.55, 0.55), Math.atan2(nx, nz) + range(leaf, -0.6, 0.6), range(leaf, -0.6, 0.6), range(leaf, 0.07, 0.115), green(leaf, 1));
+        place(leafS, cx + ux * at.x - uz * at.z, y, cz + uz * at.x + ux * at.z, Math.acos(Math.max(-1, Math.min(1, n.y))) + range(leaf, 0.1, 1.25), Math.atan2(nx, nz) + range(leaf, -0.8, 0.8), range(leaf, -0.8, 0.8), range(leaf, 0.08, 0.125), green(leaf, 1));
       }
       for (let s = 0.3; s < len; s += 0.6) obstacles.push({ x: from[0] + ux * s, z: from[1] + uz * s, r: depth / 2 + 0.05 });
     }
