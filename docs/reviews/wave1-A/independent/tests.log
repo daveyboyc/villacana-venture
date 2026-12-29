@@ -1,0 +1,14 @@
+✔ all four groups inherit once, with one owner per physical part (1.450194ms)
+✔ a complete replacement keeps Base provenance, other groups and rollback intact (1.812633ms)
+✔ shuffled regions, claims, evidence and parts have deterministic, immutable output (2.324501ms)
+✔ reject duplicate sources, part IDs, claims and owners, including cross-region duplicates (0.831456ms)
+✔ never suppress Base with a partial, stale or incompatible replacement (0.827689ms)
+✔ reject malformed runtime inventory rather than losing a part or assuming access (0.90808ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 178.564854

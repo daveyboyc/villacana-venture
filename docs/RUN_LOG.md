@@ -47,6 +47,21 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 29 December 2026 · Full Base coverage and preservation (#730)
+
+- Dispatched four independent builder and verifier pairs against 77d20fee. Recorded the seven existing draft tips in [the handover](resort-coverage/INHERITANCE.md).
+- [A evidence](reviews/wave1-A/README.md) includes six Elena controls, X3 and 17 independent challenges. The registry is unused by the scene until D. No grade change.
+- The initial sparse build omitted historic media. Restored the full checkout for generation. Serial browser runs recovered from GPU memory contention. Seven original patrols and 21 two-way Layout routes passed. Integrated #713 by rebuilding all three generated indexes, preserving the Middle Pool circuit and its extra patrol. Check PR #737 for final CI and deployment.
+
+### 28 December 2026 · Middle Pool stone circuit, round three (#615)
+- **Asked for:** Dave approved a third round after two rejections, to fix the four listed faults.
+- **Evidence:** IMG_2192, IMG_2505 and IMG_2678, with overhead drawings of both gate corners from the running scene.
+- **Built:** solid bin, meter box and hedge ends; hedges tight to the kerb at the east gate; kerb and hedge at the south gate; #713.
+- **Verifier:** first look rejected for a white bin lid and for tiles where IMG_2192 and IMG_2334 show stone at the south gate; both fixed. See #713 for the final verdict.
+- **Possible lesson:** find a photo taken the other way before trusting an earlier note about where paving changes.
+- **Went wrong before:** the bin could be walked through because the pool to Eva link in `joins.ts` overrides every obstacle.
+- **Left open:** photo of the bin and hedge end from inside the east gate; the bank by the ramp (#618); the pool is not drawn from the Eva side (#572, #616).
+
 ### 28 December 2026 · Alberto turn at Cervantes (#652)
 
 - **Asked for** · Connect station 95.5 to the next supported public node.
