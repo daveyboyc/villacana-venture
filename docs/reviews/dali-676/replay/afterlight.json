@@ -1,0 +1,366 @@
+{
+ "browser": "156.0.8078.79",
+ "errors": [],
+ "frames": [
+  {
+   "pose": [
+    -149.72369299559116,
+    109.98978000060205,
+    239,
+    -11
+   ],
+   "file": "W2-2549-midday.jpg",
+   "position": [
+    -149.72369299559116,
+    2.22,
+    109.98978000060205
+   ],
+   "yaw": 238.99999999999997,
+   "pitch": -10.999999999999998,
+   "fov": 62,
+   "light": "midday",
+   "tier": "performance",
+   "walkable": true
+  },
+  {
+   "pose": [
+    -164.08363,
+    122.7668,
+    154,
+    -42
+   ],
+   "file": "D2E-midday.jpg",
+   "position": [
+    -164.08363,
+    2.2011553669667223,
+    122.7668
+   ],
+   "yaw": 154.00000000000003,
+   "pitch": -42,
+   "fov": 62,
+   "light": "midday",
+   "tier": "performance",
+   "walkable": true
+  },
+  {
+   "pose": [
+    -174.11664,
+    123.39781,
+    154,
+    -9
+   ],
+   "file": "D2R-midday.jpg",
+   "position": [
+    -174.11664,
+    2.43,
+    123.39781
+   ],
+   "yaw": 154.00000000000003,
+   "pitch": -9,
+   "fov": 62,
+   "light": "midday",
+   "tier": "performance",
+   "walkable": true
+  },
+  {
+   "pose": [
+    -155.33,
+    38.82,
+    240.29,
+    -10
+   ],
+   "file": "H1-midday.jpg",
+   "position": [
+    -155.33,
+    1.7533333333333334,
+    38.82
+   ],
+   "yaw": 240.29000000000002,
+   "pitch": -10,
+   "fov": 62,
+   "light": "midday",
+   "tier": "performance",
+   "walkable": true
+  },
+  {
+   "pose": [
+    -158.1,
+    42.68,
+    330.29,
+    -13
+   ],
+   "file": "H9-midday.jpg",
+   "position": [
+    -158.1,
+    2.107,
+    42.68
+   ],
+   "yaw": 330.29,
+   "pitch": -13.000000000000002,
+   "fov": 62,
+   "light": "midday",
+   "tier": "performance",
+   "walkable": true
+  },
+  {
+   "pose": [
+    -153.56,
+    38.15,
+    240.29,
+    -21
+   ],
+   "file": "H2-midday.jpg",
+   "position": [
+    -153.56,
+    1.62,
+    38.15
+   ],
+   "yaw": 240.29000000000002,
+   "pitch": -21,
+   "fov": 62,
+   "light": "midday",
+   "tier": "performance",
+   "walkable": true
+  },
+  {
+   "pose": [
+    -145.35,
+    52.76,
+    308,
+    -4
+   ],
+   "file": "H12-midday.jpg",
+   "position": [
+    -145.35,
+    1.62,
+    52.76
+   ],
+   "yaw": 308.00000000000006,
+   "pitch": -4,
+   "fov": 62,
+   "light": "midday",
+   "tier": "performance",
+   "walkable": true
+  },
+  {
+   "pose": [
+    -151.8,
+    56.7,
+    239,
+    -11
+   ],
+   "file": "H11-midday.jpg",
+   "position": [
+    -151.8,
+    1.62,
+    56.7
+   ],
+   "yaw": 238.99999999999997,
+   "pitch": -10.999999999999998,
+   "fov": 62,
+   "light": "midday",
+   "tier": "performance",
+   "walkable": true
+  },
+  {
+   "pose": [
+    -153.77,
+    38.905,
+    325,
+    -8
+   ],
+   "file": "H6-midday.jpg",
+   "position": [
+    -153.77,
+    1.62,
+    38.905
+   ],
+   "yaw": 325,
+   "pitch": -8,
+   "fov": 62,
+   "light": "midday",
+   "tier": "performance",
+   "walkable": true
+  },
+  {
+   "pose": [
+    -149.72369299559116,
+    109.98978000060205,
+    239,
+    -11
+   ],
+   "file": "W2-2549-golden.jpg",
+   "position": [
+    -149.72369299559116,
+    2.22,
+    109.98978000060205
+   ],
+   "yaw": 238.99999999999997,
+   "pitch": -10.999999999999998,
+   "fov": 62,
+   "light": "golden",
+   "tier": "performance",
+   "walkable": true
+  },
+  {
+   "pose": [
+    -164.08363,
+    122.7668,
+    154,
+    -42
+   ],
+   "file": "D2E-golden.jpg",
+   "position": [
+    -164.08363,
+    2.2011553669667223,
+    122.7668
+   ],
+   "yaw": 154.00000000000003,
+   "pitch": -42,
+   "fov": 62,
+   "light": "golden",
+   "tier": "performance",
+   "walkable": true
+  },
+  {
+   "pose": [
+    -174.11664,
+    123.39781,
+    154,
+    -9
+   ],
+   "file": "D2R-golden.jpg",
+   "position": [
+    -174.11664,
+    2.43,
+    123.39781
+   ],
+   "yaw": 154.00000000000003,
+   "pitch": -9,
+   "fov": 62,
+   "light": "golden",
+   "tier": "performance",
+   "walkable": true
+  },
+  {
+   "pose": [
+    -155.33,
+    38.82,
+    240.29,
+    -10
+   ],
+   "file": "H1-golden.jpg",
+   "position": [
+    -155.33,
+    1.7533333333333334,
+    38.82
+   ],
+   "yaw": 240.29000000000002,
+   "pitch": -10,
+   "fov": 62,
+   "light": "golden",
+   "tier": "performance",
+   "walkable": true
+  },
+  {
+   "pose": [
+    -158.1,
+    42.68,
+    330.29,
+    -13
+   ],
+   "file": "H9-golden.jpg",
+   "position": [
+    -158.1,
+    2.107,
+    42.68
+   ],
+   "yaw": 330.29,
+   "pitch": -13.000000000000002,
+   "fov": 62,
+   "light": "golden",
+   "tier": "performance",
+   "walkable": true
+  },
+  {
+   "pose": [
+    -153.56,
+    38.15,
+    240.29,
+    -21
+   ],
+   "file": "H2-golden.jpg",
+   "position": [
+    -153.56,
+    1.62,
+    38.15
+   ],
+   "yaw": 240.29000000000002,
+   "pitch": -21,
+   "fov": 62,
+   "light": "golden",
+   "tier": "performance",
+   "walkable": true
+  },
+  {
+   "pose": [
+    -145.35,
+    52.76,
+    308,
+    -4
+   ],
+   "file": "H12-golden.jpg",
+   "position": [
+    -145.35,
+    1.62,
+    52.76
+   ],
+   "yaw": 308.00000000000006,
+   "pitch": -4,
+   "fov": 62,
+   "light": "golden",
+   "tier": "performance",
+   "walkable": true
+  },
+  {
+   "pose": [
+    -151.8,
+    56.7,
+    239,
+    -11
+   ],
+   "file": "H11-golden.jpg",
+   "position": [
+    -151.8,
+    1.62,
+    56.7
+   ],
+   "yaw": 238.99999999999997,
+   "pitch": -10.999999999999998,
+   "fov": 62,
+   "light": "golden",
+   "tier": "performance",
+   "walkable": true
+  },
+  {
+   "pose": [
+    -153.77,
+    38.905,
+    325,
+    -8
+   ],
+   "file": "H6-golden.jpg",
+   "position": [
+    -153.77,
+    1.62,
+    38.905
+   ],
+   "yaw": 325,
+   "pitch": -8,
+   "fov": 62,
+   "light": "golden",
+   "tier": "performance",
+   "walkable": true
+  }
+ ]
+}
