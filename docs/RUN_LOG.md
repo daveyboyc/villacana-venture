@@ -47,6 +47,10 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 29 December 2026 · Elena to Middle Pool · #723
+
+The approach was walkable while one stone branch cut diagonally across tile. [#741](https://github.com/daveyboyc/villacana-venture/pull/741) joins both branches at the existing pergola and records verification and deployment. [Saved camera comparisons](reviews/elena-723/README.md) show the threshold. Check the rendered support surface as well as collision at material transitions. The original surface missed 200 of 432 stone probes. The new surface covers all 432. Keep the post fit provisional.
+
 ### 28 December 2026 · Middle Pool stone circuit, round three (#615)
 - **Asked for:** Dave approved a third round after two rejections, to fix the four listed faults.
 - **Evidence:** IMG_2192, IMG_2505 and IMG_2678, with overhead drawings of both gate corners from the running scene.

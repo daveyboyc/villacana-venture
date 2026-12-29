@@ -35,13 +35,15 @@ Hold forward until the leaf stops you, then back away. Both approaches remain av
 
 ## Photo notes
 
+**29 December 2026 · 07:26 UTC** · [#713](https://github.com/daveyboyc/villacana-venture/pull/713) has landed. Follow the north threshold in #741 and the shared entrance fittings in #740. Keep #722 open for measured views of both ends.
+
 All 12 uploads at [2a6394db](https://github.com/daveyboyc/villacana-venture/tree/2a6394db/feedback/play-notes) include JSON and both images. [Intake](https://github.com/daveyboyc/villacana-venture/actions/runs/52405892581) filed the three latest issues. The dry run found no further uploads. See the [ledger](STATUS.md#notes) for all twelve.
 
 | Saved view | Follow-up |
 | --- | --- |
 | [#721](https://github.com/daveyboyc/villacana-venture/issues/721) · north steps | [#724](https://github.com/daveyboyc/villacana-venture/pull/724) closed the planter end at the pier in [cc02023](reviews/elena-721/README.md). Its length remains provisional. |
 | [#722](https://github.com/daveyboyc/villacana-venture/issues/722) · missing entrance | [#726](https://github.com/daveyboyc/villacana-venture/pull/726) investigates the south passage. The survey and construction are separate. |
-| [#723](https://github.com/daveyboyc/villacana-venture/issues/723) · stone triangle | The rays hit MP1 paving. Check the north approach with [#615](https://github.com/daveyboyc/villacana-venture/issues/615) and [#713](https://github.com/daveyboyc/villacana-venture/pull/713) before a separate repair. |
+| [#723](https://github.com/daveyboyc/villacana-venture/issues/723) · stone triangle | [North gate comparison](reviews/elena-723/README.md) · [#741](https://github.com/daveyboyc/villacana-venture/pull/741) follows #713 at the terracotta boundary. |
 
 The [intake job](https://github.com/daveyboyc/villacana-venture/actions/workflows/photo-notes.yml) is scheduled every 15 minutes and can run late. It files issues for complete uploads. A person still starts Codex to investigate and fix them. Only the originating browser can report a note still waiting to upload. Check the inbox even if the issue list is empty.
 
@@ -52,7 +54,7 @@ The [intake job](https://github.com/daveyboyc/villacana-venture/actions/workflow
 | PR and branch | Scope | Resume or hold |
 | --- | --- | --- |
 | [#694](https://github.com/daveyboyc/villacana-venture/pull/694) · `codex/main-deck` | Main and toddler pools · #569 | **Parked** after two rejected reviews. The paving join shows grass and P2M is disconnected. Obtain the two views below before retrying. |
-| [#713](https://github.com/daveyboyc/villacana-venture/pull/713) · `coverage/issue-615` | Middle Pool stone circuit · #615 | Third review under way. Recheck the bin, hedge ends, soil, south kerb and #723 at its saved camera. |
+| [#713](https://github.com/daveyboyc/villacana-venture/pull/713) · `coverage/issue-615` | Middle Pool stone circuit · #615 | Merged at 8cb8a4d. The north entrance is tracked separately in #741. |
 | [#715](https://github.com/daveyboyc/villacana-venture/pull/715) · `claude/north-pool-east-southwest-1798492935` | North Pool east house fronts and south-west walled patio · #451 | **Parked** after two reviews. Read the NP2 checkpoint before revisiting the fronts or shared architecture and foliage. |
 | [#725](https://github.com/daveyboyc/villacana-venture/pull/725) · `claude/youthful-dijkstra-yioq8z` | #674 · L3 ramp foot | Reserved for the Dalí and South Pool join. |
 | [#727](https://github.com/daveyboyc/villacana-venture/pull/727) · `claude/height-approval` | Measured heights | Draft tooling does not change the current placement rules. |
