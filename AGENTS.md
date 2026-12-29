@@ -116,8 +116,8 @@ uncertainties; `docs/PHOTO_MAP_WORKFLOW.md` explains camera pins and evidence.
 - **Height approval (Dave, 2026-12-25).** A changed `lift`, `ground`, `raise`, `raiseStart`, `height` or `rise` is approved on
   laser survey or two-camera evidence within 0.15 m rms and a second agent's review (see "Height approval" in
   `docs/PLACEMENT_VERIFICATION.md`). It covers that height only, never position.
-- Run `scripts/check_placement_changes.py --base origin/main` after regenerating
-  references. Fix every Evidence graph failure your change can fix. A red placement
+- Run `python3 scripts/check_placement_changes.py --base origin/main` after `npm run build`.
+  Fix every Evidence graph failure your change can fix. A red placement
   gate blocks the merge. Say in the PR what it flags.
   Do not bypass a disputed/stale placement by deleting reports, inventing review
   identities, changing task kind or treating unavailable calibration as a match.
@@ -157,7 +157,9 @@ Villacana (David’s coordinator bot) is the sole coordinator and the only sessi
 
 Villacana merges only when every applicable check on the current head has finished and passed, none has failed, GitHub reports the PR mergeable, and an independent verifier's PASS naming that exact head SHA is recorded on the PR. A new push needs a new pass. This includes the placement evidence check. Hold pending or failed work, even for unrelated failures. Fix existing main failures separately. Never weaken evidence, force-push or push straight to main.
 
-Follow the [shared index queue](docs/resort-coverage/WORKFLOW.md#shared-index-queue) before regeneration. Every [checkpoint](docs/resort-coverage/WORKFLOW.md#resumable-checkpoint) names the active builder, last UTC heartbeat and explicit transfer status. Compare the remote head before resuming.
+Leave `public/path-network.json`, `public/reference-index.json` and `refs/graph.json` out of builder PRs. Only the [index workflow](docs/WORKFLOW.md#shared-indexes) may push these three generated files directly to main. Builders do not regenerate them or wait for a reservation.
+
+Every [checkpoint](docs/resort-coverage/WORKFLOW.md#resumable-checkpoint) names the active builder, last UTC heartbeat and explicit transfer status. Compare the remote head before resuming.
 
 ## Build queue
 
@@ -235,7 +237,6 @@ from the photos; see `docs/LEVELS.md` and check with `scripts/check_levels.py`.
 - Ground levels, street slopes and roof heights can be measured against the national
   laser survey (`scripts/lidar_check.py`, docs/reviews/lidar-levels). Check a level or
   height change there before building it.
-- `refs/` is generated. Rebuild with `python3 scripts/build_references.py
-  --sheets` and commit the updated `refs/`, `public/` indexes and `reference/contact-sheets/`. `--check` must pass before a PR.
+- Commit all other generated evidence. For contact sheet changes use `python3 scripts/build_references.py --sheets --check` and include the updated `reference/contact-sheets/`. Keep the three shared indexes out of the commit.
 - New photos: follow "Intake for a new Drive batch" in
   `docs/PHOTO_MAP_WORKFLOW.md`.

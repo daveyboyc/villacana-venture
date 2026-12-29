@@ -24,12 +24,10 @@ From run 1 (25 December 2026):
   the second passed every automatic check.
 - **Read what a red placement check names before acting on it.** If `main` moved while the checks were starting, it can blame
   the pull request for someone else's change. Merging `main` again clears that.
-- **Run `scripts/assign_photo_map.py`, then `build_references.py`, before the last push.** A red placement check used to stop
-  GitHub's job before it compared the generated files, so #503 merged with an out-of-date photo index and every later pull
-  request failed. That comparison now runs first.
+- **Check generated evidence before placement.** #503 left later PRs with a stale photo index. Under [#793](https://github.com/daveyboyc/villacana-venture/pull/793), CI refreshes the [three shared indexes](WORKFLOW.md#shared-indexes) and checks the remaining evidence before placement.
 - **Turn a verifier's catch into a check** when a script can see it, and run that check on the old code to prove it fails there.
 - **Commit and push after each stage.** The usage limit stopped the builder twice.
-- **Merge `main` once, just before the last checks.** With several sessions merging, the generated files conflict every time.
+- **Sync `main` before the last checks.** Resolve conflicts in source. Leave shared indexes to the bot.
 
 ## Entry format
 
@@ -46,6 +44,10 @@ From run 1 (25 December 2026):
 ```
 
 ## Entries
+
+### 29 December 2026 · Shared indexes (#746)
+
+- [#793](https://github.com/daveyboyc/villacana-venture/pull/793) moves shared index commits to a serialized workflow on main. Placement passed locally with both graphs rebuilt. The dry run preserved both changes after a stale push and made no extra commit on rerun. See the PR for CI and independent review status. The first live bot push remains to be verified after merge.
 
 ### 29 December 2026 · Eva and Dalí toward Patricia (#676)
 

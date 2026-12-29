@@ -109,7 +109,7 @@ follows [ACCEPTANCE_STANDARD.md](ACCEPTANCE_STANDARD.md), not task completion al
    with notes and a new open task as `followUp` for what is still wrong.
 8. Set the task `done`, add any new fact or open question to the area's `notes`
    in `data/areas.json`, add newly discovered work as new tasks (with photos),
-   and rebuild the references. New geometry tasks also require a fresh measured
+   and commit the evidence except the [shared indexes](WORKFLOW.md#shared-indexes). New geometry tasks also require a fresh measured
    placement packet for every declared feature, independently reviewed against
    actual maps and full-size photos. Keep them in progress if this approval is
    unavailable. Follow `docs/PLACEMENT_VERIFICATION.md` for packets and discrepancy
@@ -120,14 +120,13 @@ follows [ACCEPTANCE_STANDARD.md](ACCEPTANCE_STANDARD.md), not task completion al
 Run from the repo root; all must pass:
 
 ```bash
-python3 scripts/assign_photo_map.py && python3 scripts/test_photo_assignment.py
-python3 scripts/build_references.py --check
+npm run build
+python3 scripts/test_photo_assignment.py
 python3 scripts/test_reference_index.py && python3 scripts/test_placement_verification.py
 python3 scripts/check_placement_changes.py --base origin/main
 cd scripts && for c in check_map check_street_layout check_boundary_reference check_terrain \
   check_dali_threshold check_cervantes_patio_walls check_elena_north check_middle_pool check_paseo_wall \
   check_seafront check_pool_levels check_levels check_lowered_lanes check_seafront_fence check_beach_verge check_ground_plan; do python3 $c.py | tail -1; done; cd ..
-npx tsc --noEmit && npm run build
 node scripts/test_layout_browser.cjs
 node scripts/test_overview_browser.cjs
 node scripts/test_photo_map_browser.cjs
@@ -174,10 +173,8 @@ Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` if Playwright cannot find a browser.
 - One task per branch and PR. Keep edits to shared files (`src/slice.ts`,
   `src/blueprint.ts`, `scripts/assign_photo_map.py`,
   `scripts/test_layout_browser.cjs`, `data/areas.json`) to small, separate lines.
-- Generated files conflict often: `public/photos-ref/assignments.json`,
-  `public/photos-ref/evidence-graph.json` and everything in `refs/`. Never
-  hand-merge them; take either side and regenerate with `assign_photo_map.py`
-  and `build_references.py`.
+- Resolve source conflicts first. Use the build to refresh generated evidence.
+  Leave the [shared indexes](WORKFLOW.md#shared-indexes) to the bot.
 - Contact sheets live in `reference/contact-sheets/`; rebuild them with
   `build_references.py --sheets` and commit them in this repo.
 

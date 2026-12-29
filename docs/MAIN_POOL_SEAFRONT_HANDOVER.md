@@ -246,8 +246,7 @@ This matches the PRD's order (PRD steps C 0-3 are C1 here, C 4-6 are C2, D step 
 - `data/photo_poses.json` is edited one photo per agent, and the C2 integrator writes the final entries.
 - Other in-progress tasks touch this area: `beach-gate-verge`, `main-pool-lawn-ground`, `main-pool-lawn-details`
   (Cursor) and `ground-plan-main-pool`. Rebase onto `origin/main` before merging.
-- Generated files (`refs/`, `public/photos-ref/*.json`, `public/reference-index.json`) are never hand-merged. Take
-  either side and regenerate with `assign_photo_map.py` and `build_references.py --sheets`.
+- Resolve conflicts in source, build and commit updated evidence and contact sheets. Exclude the [three shared indexes](WORKFLOW.md#shared-indexes).
 
 ## 6. Definition of done and merging
 
@@ -259,7 +258,6 @@ python3 scripts/check_main_pool_lawn.py && python3 scripts/check_terrain.py && p
 python3 scripts/check_lowered_lanes.py && python3 scripts/check_paseo_wall.py && python3 scripts/check_beach_verge.py
 python3 scripts/check_barraka_frontage.py          # task C
 npm run build && npm run test:layout
-python3 scripts/build_references.py --sheets && python3 scripts/build_references.py --check
 python3 scripts/check_placement_changes.py --base origin/main
 ```
 Also run the rest of `docs/HANDOVER.md`'s "Definition of done" list.
