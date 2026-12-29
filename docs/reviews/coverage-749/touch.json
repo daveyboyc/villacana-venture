@@ -1,0 +1,390 @@
+{
+ "errors": [],
+ "rows": [
+  {
+   "id": "silvia-patricia",
+   "control": "touch",
+   "expected": "stops",
+   "found": "stops",
+   "replay": "/afterlight?cam=MP2R&pose=-111.87465,127.73899,148.55907,-12.00000&hud=1&autostart=1&q=performance&t=midday",
+   "forward": {
+    "outcome": "blocked",
+    "reason": "stalled",
+    "entry": {
+     "ms": 2234,
+     "frame": 14,
+     "x": -111.8746,
+     "z": 127.739,
+     "y": 0,
+     "region": "elena",
+     "moving": false,
+     "walkable": true,
+     "floor": 0,
+     "surface": "tile",
+     "support": 0,
+     "mesh": "ground"
+    },
+    "exit": {
+     "ms": 7645,
+     "frame": 35,
+     "x": -111.055,
+     "z": 128.9599,
+     "y": 0,
+     "region": "elena",
+     "moving": false,
+     "walkable": true,
+     "floor": 0,
+     "surface": "tile",
+     "support": 0,
+     "mesh": "ground"
+    },
+    "worstStep": 0,
+    "defects": []
+   },
+   "back": {
+    "outcome": "passed",
+    "reason": "arrived",
+    "entry": {
+     "ms": 9810,
+     "frame": 41,
+     "x": -111.0547,
+     "z": 128.9604,
+     "y": 0,
+     "region": "elena",
+     "moving": false,
+     "walkable": true,
+     "floor": 0,
+     "surface": "tile",
+     "support": 0,
+     "mesh": "ground"
+    },
+    "exit": {
+     "ms": 12652,
+     "frame": 52,
+     "x": -111.8121,
+     "z": 127.7216,
+     "y": 0,
+     "region": "elena",
+     "moving": false,
+     "walkable": true,
+     "floor": 0,
+     "surface": "tile",
+     "support": 0,
+     "mesh": "ground"
+    },
+    "worstStep": 0,
+    "defects": []
+   }
+  },
+  {
+   "id": "guillermo-lower",
+   "control": "touch",
+   "expected": "stops",
+   "found": "stops",
+   "replay": "/afterlight?cam=J2A&pose=-20.13000,126.28000,148.64840,-12.00000&hud=1&autostart=1&q=performance&t=midday",
+   "forward": {
+    "outcome": "blocked",
+    "reason": "stalled",
+    "entry": {
+     "ms": 2308,
+     "frame": 14,
+     "x": -20.13,
+     "z": 126.28,
+     "y": -0.2158,
+     "region": "jorge",
+     "moving": false,
+     "walkable": true,
+     "floor": -0.2158,
+     "surface": "tile",
+     "support": -0.2158,
+     "mesh": "jorge-guillermo-squares"
+    },
+    "exit": {
+     "ms": 11965,
+     "frame": 49,
+     "x": -17.976,
+     "z": 129.7617,
+     "y": -0.2355,
+     "region": "jorge",
+     "moving": false,
+     "walkable": true,
+     "floor": -0.2355,
+     "surface": "tile",
+     "support": -0.2355,
+     "mesh": "jorge-guillermo-octagons"
+    },
+    "worstStep": 0.0010000000000000009,
+    "defects": []
+   },
+   "back": {
+    "outcome": "passed",
+    "reason": "arrived",
+    "entry": {
+     "ms": 13856,
+     "frame": 55,
+     "x": -17.9757,
+     "z": 129.7622,
+     "y": -0.2355,
+     "region": "jorge",
+     "moving": false,
+     "walkable": true,
+     "floor": -0.2355,
+     "surface": "tile",
+     "support": -0.2355,
+     "mesh": "jorge-guillermo-octagons"
+    },
+    "exit": {
+     "ms": 20654,
+     "frame": 80,
+     "x": -20.1078,
+     "z": 126.2626,
+     "y": -0.2157,
+     "region": "jorge",
+     "moving": false,
+     "walkable": true,
+     "floor": -0.2157,
+     "surface": "tile",
+     "support": -0.2157,
+     "mesh": "jorge-guillermo-squares"
+    },
+    "worstStep": 0.0010000000000000009,
+    "defects": []
+   }
+  },
+  {
+   "id": "silvia-lawn-island",
+   "control": "touch",
+   "expected": "stops",
+   "found": "stops",
+   "replay": "/afterlight?cam=P2&pose=-103.90000,169.10000,177.67847,-12.00000&hud=1&autostart=1&q=performance&t=midday",
+   "forward": {
+    "outcome": "blocked",
+    "reason": "stalled",
+    "entry": {
+     "ms": 4307,
+     "frame": 13,
+     "x": -103.9,
+     "z": 169.1,
+     "y": 0.608,
+     "region": "coast",
+     "moving": false,
+     "walkable": true,
+     "floor": 0.608,
+     "surface": "tile",
+     "support": 0.6066,
+     "mesh": "south-lawn"
+    },
+    "exit": {
+     "ms": 20599,
+     "frame": 42,
+     "x": -103.7594,
+     "z": 171.9595,
+     "y": 0.5148,
+     "region": "coast",
+     "moving": false,
+     "walkable": true,
+     "floor": 0.5148,
+     "surface": "tile",
+     "support": 0.5142,
+     "mesh": "south-lawn"
+    },
+    "worstStep": 0.013399999999999967,
+    "defects": []
+   },
+   "back": {
+    "outcome": "passed",
+    "reason": "arrived",
+    "entry": {
+     "ms": 24013,
+     "frame": 48,
+     "x": -103.7593,
+     "z": 171.9596,
+     "y": 0.5148,
+     "region": "coast",
+     "moving": false,
+     "walkable": true,
+     "floor": 0.5148,
+     "surface": "tile",
+     "support": 0.5142,
+     "mesh": "south-lawn"
+    },
+    "exit": {
+     "ms": 33483,
+     "frame": 66,
+     "x": -103.8717,
+     "z": 169.1869,
+     "y": 0.6074,
+     "region": "coast",
+     "moving": false,
+     "walkable": true,
+     "floor": 0.6074,
+     "surface": "tile",
+     "support": 0.6074,
+     "mesh": "south-lawn"
+    },
+    "worstStep": 0.013800000000000034,
+    "defects": []
+   }
+  },
+  {
+   "id": "picasso-car-park-wall",
+   "control": "touch",
+   "expected": "arrives",
+   "found": "arrives",
+   "replay": "/afterlight?cam=MP2R&pose=-36.50000,28.20000,120.25644,-12.00000&hud=1&autostart=1&q=performance&t=midday",
+   "forward": {
+    "outcome": "unsupported",
+    "reason": "arrived",
+    "entry": {
+     "ms": 3859,
+     "frame": 13,
+     "x": -36.5,
+     "z": 28.2,
+     "y": -0.1117,
+     "region": "elena",
+     "moving": false,
+     "walkable": true,
+     "floor": -0.1117,
+     "surface": "tile",
+     "support": -0.2443,
+     "mesh": "X3-mesh"
+    },
+    "exit": {
+     "ms": 8516,
+     "frame": 23,
+     "x": -35.4091,
+     "z": 28.8364,
+     "y": -1.1143,
+     "region": "elena",
+     "moving": false,
+     "walkable": true,
+     "floor": -1.1143,
+     "surface": "tile",
+     "support": -1.1346,
+     "mesh": "X3-mesh"
+    },
+    "worstStep": 1.1094,
+    "defects": [
+     "missing-support",
+     "large-step"
+    ]
+   },
+   "back": {
+    "outcome": "unsupported",
+    "reason": "arrived",
+    "entry": {
+     "ms": 11985,
+     "frame": 29,
+     "x": -35.409,
+     "z": 28.8364,
+     "y": -1.1143,
+     "region": "elena",
+     "moving": false,
+     "walkable": true,
+     "floor": -1.1143,
+     "surface": "tile",
+     "support": -1.1346,
+     "mesh": "X3-mesh"
+    },
+    "exit": {
+     "ms": 16775,
+     "frame": 39,
+     "x": -36.5,
+     "z": 28.2,
+     "y": -0.1117,
+     "region": "elena",
+     "moving": false,
+     "walkable": true,
+     "floor": -0.1117,
+     "surface": "tile",
+     "support": -0.2443,
+     "mesh": "X3-mesh"
+    },
+    "worstStep": 1.1147,
+    "defects": [
+     "missing-support",
+     "large-step"
+    ]
+   }
+  },
+  {
+   "id": "south-pool-ramp-foot",
+   "control": "touch",
+   "expected": "arrives",
+   "found": "arrives",
+   "replay": "/afterlight?cam=P2&pose=-121.60000,216.90000,-120.25644,-12.00000&hud=1&autostart=1&q=performance&t=midday",
+   "forward": {
+    "outcome": "passable-with-defect",
+    "reason": "arrived",
+    "entry": {
+     "ms": 1729,
+     "frame": 14,
+     "x": -121.6,
+     "z": 216.9,
+     "y": 0.4413,
+     "region": "coast",
+     "moving": false,
+     "walkable": true,
+     "floor": 0.4413,
+     "surface": "tile",
+     "support": 0.4413,
+     "mesh": "dali-ramp"
+    },
+    "exit": {
+     "ms": 5495,
+     "frame": 32,
+     "x": -123.997,
+     "z": 218.2982,
+     "y": 0.6466,
+     "region": "coast",
+     "moving": false,
+     "walkable": true,
+     "floor": 0.6466,
+     "surface": "tile",
+     "support": 0.6466,
+     "mesh": "dali-coastal-parking-end"
+    },
+    "worstStep": 0.2656,
+    "defects": [
+     "large-step"
+    ]
+   },
+   "back": {
+    "outcome": "passable-with-defect",
+    "reason": "arrived",
+    "entry": {
+     "ms": 6736,
+     "frame": 38,
+     "x": -123.997,
+     "z": 218.2982,
+     "y": 0.6466,
+     "region": "coast",
+     "moving": false,
+     "walkable": true,
+     "floor": 0.6466,
+     "surface": "tile",
+     "support": 0.6466,
+     "mesh": "dali-coastal-parking-end"
+    },
+    "exit": {
+     "ms": 9895,
+     "frame": 56,
+     "x": -121.6,
+     "z": 216.9,
+     "y": 0.4413,
+     "region": "coast",
+     "moving": false,
+     "walkable": true,
+     "floor": 0.4413,
+     "surface": "tile",
+     "support": 0.4413,
+     "mesh": "dali-ramp"
+    },
+    "worstStep": 0.2642,
+    "defects": [
+     "large-step"
+    ]
+   }
+  }
+ ]
+}
