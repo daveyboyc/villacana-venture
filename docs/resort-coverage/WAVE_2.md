@@ -2,6 +2,10 @@
 
 [Master #746](https://github.com/daveyboyc/villacana-venture/issues/746) · [Parent #549](https://github.com/daveyboyc/villacana-venture/issues/549) · [Resort PRD](PRD.md) · [Recovery](INHERITANCE.md) · [Agent workflow](WORKFLOW.md)
 
+## End goal
+
+David decided on 2026-12-29 that Villacana Roam ends up with a single Afterlight mode you can zoom out of, and no separate Base mode. Wave 2 parity is the precondition. Retiring Base and adding the zoomed-out overview to Afterlight are a later, separate step. They start only after the gap map shows nothing in Base is left uncovered, and they need David's go-ahead.
+
 ## Visitor outcome
 
 Walk from the normal Afterlight entrance along every established public route, see at least the physical content already modelled in Base, and return continuously. A visitor can use the map to identify missing scenery, broken connections and areas awaiting Elena detail independently. An attractive isolated courtyard still fails access. A walkable street with missing houses still fails geometry.
