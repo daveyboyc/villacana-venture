@@ -4,7 +4,7 @@ The area David wants a visitor to be able to walk in, traced from his pen lines 
 
 ## Placement checks
 
-The ground PR removes `walkable_boundary.json` from `WORKFLOW_DATA` in `scripts/placement_verification.py`. The affected feature is `walkable_boundary.json:walkable-boundary`, declared by the geometry task `afterlight-walkable-boundary`. The ring and control points are unchanged. Seven provisional sections still need confirmation. Follow the [shared index policy](WORKFLOW.md#shared-indexes). Keep placement blocked pending independent evidence for the outline and review of the [author packet](reviews/walkable-boundary/placement/comparison.md).
+The ground PR removes `walkable_boundary.json` from `WORKFLOW_DATA` in `scripts/placement_verification.py`. The affected feature is `walkable_boundary.json:walkable-boundary`, declared by the geometry task `afterlight-walkable-boundary`. The ring and control points are unchanged. Seven provisional sections still need confirmation. Follow the [shared index policy](WORKFLOW.md#shared-indexes). [David accepted this outline as an estimate](https://github.com/daveyboyc/villacana-venture/pull/791#issuecomment-8200810005). The [digest pair](PLACEMENT_VERIFICATION.md#original-visit-boundary--791) covers only this transition from overlay to barrier. The [author comparison](reviews/walkable-boundary/placement/comparison.md) still lacks physical placement evidence. Retain all five open questions and correct the estimate when David's answers or photographs warrant it.
 
 ## Movement and measurement
 

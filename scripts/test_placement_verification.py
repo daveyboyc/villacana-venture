@@ -760,6 +760,40 @@ class PlacementPolicy(unittest.TestCase):
         moved=self.owner_estimate(features={"sample.json:object":{"was":"a"*64,"now":"b"*64}});states,errors=self.run_estimate(moved,registered=moved)
         self.assertEqual(errors,[]);self.assertNotIn('ownerEstimate',states['sample.json:object'])
 
+    def test_boundary_estimate_only_promotes_davids_existing_overlay(self):
+        from placement_verification import OWNER_ESTIMATES, owner_estimates
+        feature = 'walkable_boundary.json:walkable-boundary'
+        decision = 'walkable-boundary-791'
+        source = 'https://github.com/daveyboyc/villacana-venture/pull/791#issuecomment-8200810005'
+        was = 'f867d160198ab0da65d5adefc8db62d18f1fddae36d0a04a4f089cae00ffba2b'
+        now = '06c9fbf1728d151d8cf71188a2f3c5bd7fd77e782b84fed7dbce872071010fb9'
+        self.assertEqual(OWNER_ESTIMATES[decision], {'source':source, 'changes':{feature:(was,now)}})
+        root = Path(__file__).resolve().parents[1]
+        spec = json.loads((root/'data/placement_reviews.json').read_text())
+        record = next(r for r in spec['ownerEstimates'] if r['id'] == decision)
+        errors = []
+        approved = owner_estimates(root, {'ownerEstimates':[record]}, {feature:{'featureDigest':now}}, errors)
+        self.assertEqual(errors, [])
+        estimate = approved[feature]
+        self.assertEqual(estimate['status'], 'awaiting-field-correction')
+        before = dict(nodes=[], modelFiles={}, modelOrder={}, modelState={}, boundaryOverlaySha256=was)
+        def state(digest):
+            return dict(featureDigest=digest, record={'ring':digest}, basis='b', geometry={})
+        def gate(base=before, target=feature, digest=now, claim=estimate):
+            node = dict(id='model:'+target, kind='model-feature', featureId=target,
+                        placement=dict(status='unreviewed', ownerEstimate=claim))
+            after = dict(nodes=[node], modelFiles={}, modelOrder={}, modelState={target:state(digest)})
+            return change_errors(base, after, ['data/walkable_boundary.json'])
+        self.assertEqual(gate(), [])
+        self.assertTrue(gate({k:v for k,v in before.items() if k!='boundaryOverlaySha256'}))
+        self.assertTrue(gate({**before, 'boundaryOverlaySha256':'0'*64}))
+        self.assertTrue(gate({**before, 'modelState':{feature:state(was)}}))
+        self.assertTrue(gate(target='sample.json:object'))
+        self.assertTrue(gate(digest='0'*64))
+        self.assertTrue(gate(claim=None))
+        for key in ('id', 'decision', 'was', 'now'):
+            self.assertTrue(gate(claim={**estimate, key:'0'*64}), key)
+
     def test_gate_accepts_only_the_change_the_owner_estimated(self):
         def graph(digests,estimate=None):
             state={id:{'featureDigest':d,'record':{'w':d},'basis':'b','geometry':{}} for id,d in digests.items()}

@@ -67,8 +67,12 @@ Afterlight uses Base's building parts, wall rings, holes, terrace clearance, reg
 
 The player test walked the Loira road and beach in both directions and rejected all ten blocked samples in every build. It also matched the 53 protected mesh records from #750. The probe matched walkability at all 71 protected Afterlight camera positions. The ten protected-view tests passed. The stored capture check flags stale H1 on both fresh main and this branch. The historical images remain intact. Fresh pixel comparisons and a North Pool visual verdict remain open.
 
-## Placement hold
+## Owner-approved estimate and measurement limits
+
+[David's 29 December decision](https://github.com/daveyboyc/villacana-venture/pull/791#issuecomment-8200810005) accepts this exact outline pending correction. The [registered pair](../../PLACEMENT_VERIFICATION.md#original-visit-boundary--791) binds the pre-existing overlay to its first movement use. The five questions about the entrance box, Gregorio junction, red roof, dunes and bridge remain open. The bridge-end photo request records the inferred closure. No physical placement, access or finish grade changes.
+
+### Earlier packet at `d70c5b5f`
 
 The boundary task covers `walkable_boundary.json:walkable-boundary`. The follow-up changes fallback collision beside `jorge_lane.json:jorge-lane-guillermo-paving`, `jorge_lane.json:jorge-lane-guillermo-planter`, `main-pool-ramp` and the generated terrace rails for `6364501UF1366S_part4`. No source footprint, surveyed height, gate or confidence grade changed. The two marked Apple Maps views, overlays, control errors and seven provisional segments remain as recorded in #783. No ring point moved. The boundary is subject to placement checks again and the task is in progress. The 59 placement tests passed. An existing graph cannot approve this new use.
 
-[Current author packet and reviewer checklist](placement/comparison.md) · The rebuilt graph flags the missing verified boundary placement. The author trace reproduces all 66 vertices and the runtime matches the overlay. The physical uncertainty of every section exceeds 2 m. Keep the gate blocked for further evidence and Villacana’s independent reviews. [#793](https://github.com/daveyboyc/villacana-venture/pull/793) covers every stale generated file listed in the failed review.
+[Earlier author packet and reviewer checklist](placement/comparison.md) · Before the owner decision, the rebuilt graph flagged missing verified placement. The author trace reproduces all 66 vertices and the runtime matches the overlay. The physical uncertainty of every section exceeds 2 m. Use this evidence for field correction. The renderer fingerprint predates #789 and the packet has no independent signature. [#793](https://github.com/daveyboyc/villacana-venture/pull/793) covers every stale generated file listed in the failed review.

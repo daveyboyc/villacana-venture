@@ -681,6 +681,27 @@
      "now": "f4673f1f8213440c87772f7e4f4dc93a547da0692a25539b90172692337c6f4e"
     }
    }
+  },
+  {
+   "id": "walkable-boundary-791",
+   "decision": {
+    "by": "David (project owner)",
+    "date": "2026-12-29",
+    "statement": "Approve David's drawn walkable boundary (`data/walkable_boundary.json:walkable-boundary`) as-is as an owner-approved estimate, to be corrected later if photos or David's answers to the five open boundary questions show otherwise. This approval covers only the walkable-boundary placement, and must be recorded the same way as the #742 gate approval (trusted ID and digest pair with a regression test), so it cannot be reused for anything else. Relayed by Villacana.",
+    "source": "https://github.com/daveyboyc/villacana-venture/pull/791#issuecomment-8200810005"
+   },
+   "author": "Codex b405818f",
+   "basis": "David's two annotated maps in #783 define the 66-vertex visitor limit. The existing overlay on main becomes a movement constraint without changing its ring. The prior digest identifies the original overlay file and the new digest identifies the placement feature.",
+   "limitations": "Unverified placement. Seven tentative sections and five open questions remain. Section uncertainty is 3–22 m. Correct the estimate if photographs or David's answers change the intended limit. No approval for access, private gates, other geometry or a later outline.",
+   "evidence": "docs/reviews/walkable-boundary/placement/comparison.md",
+   "status": "awaiting-field-correction",
+   "correctionRequest": "walkable-boundary-bridge-end",
+   "features": {
+    "walkable_boundary.json:walkable-boundary": {
+     "was": "f867d160198ab0da65d5adefc8db62d18f1fddae36d0a04a4f089cae00ffba2b",
+     "now": "06c9fbf1728d151d8cf71188a2f3c5bd7fd77e782b84fed7dbce872071010fb9"
+    }
+   }
   }
  ]
 }

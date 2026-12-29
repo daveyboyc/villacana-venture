@@ -13,7 +13,7 @@ Updated 29 December 2026. The coordinator is not scheduled yet.
 
 [Guide and links](WALKABLE_BOUNDARY.md) · [What is inside and blocked](reviews/walkable-boundary/REPORT.md) · [#784](https://github.com/daveyboyc/villacana-venture/pull/784)
 
-David's two marked-up screenshots are now one outline in `data/walkable_boundary.json`. It shows in Afterlight with `?boundary=1` and on the coverage map. Seven of its twelve segments need his confirmation. [Draft #791](reviews/walkable-boundary/ground.md) constrains Afterlight movement to the line and uses Base ground beyond authored floors. The 25 cm flood reaches 75,155 m² after the wall and hedge fixes. The six west-beach crossings pass both ways. [Placement evidence](reviews/walkable-boundary/placement/comparison.md) remains insufficient for approval. No access or finish grade changes.
+David's two marked-up screenshots are now one outline in `data/walkable_boundary.json`. It shows in Afterlight with `?boundary=1` and on the coverage map. Seven of its twelve segments need his confirmation. [Draft #791](reviews/walkable-boundary/ground.md) constrains Afterlight movement to the line and uses Base ground beyond authored floors. The 25 cm flood at `aa34a037` reached 75,155 m² after the wall and hedge fixes. The six west-beach crossings pass both ways. [David accepted the outline as an estimate](https://github.com/daveyboyc/villacana-venture/pull/791#issuecomment-8200810005). [Physical placement](reviews/walkable-boundary/placement/comparison.md) remains unverified. The integrated branch checks Juan Gris walls and keeps the eight patios off-route with the scenery loaded or unloaded. No access or finish grade changes.
 
 ## North Pool patio · #627
 
