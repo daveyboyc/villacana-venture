@@ -106,6 +106,21 @@ export async function buildHouses(block: HouseBlock, stage: Scene, solids: P2[][
   batchStatic(massing);
 }
 
+/**
+ * The pilot's ground shader paints the eastern Eva path as an endless ray (surfaces.ts), which would
+ * cross any new ground out here. Same material with that one test switched off, so the shared shader stays as it is.
+ */
+const EVA_RAY = "if(dot(east,axis)>-0.5 &&";
+function pathFree(terrain: Material) {
+  const mat = terrain.clone();
+  mat.onBeforeCompile = (shader, renderer) => {
+    terrain.onBeforeCompile(shader, renderer);
+    shader.fragmentShader = shader.fragmentShader.replace(EVA_RAY, "if(false &&");
+  };
+  mat.customProgramCacheKey = () => terrain.customProgramCacheKey() + "|no-eva-ray";
+  return mat;
+}
+
 /** Survey ground under the block, so no house stands over a void. Never walkable. */
 export function buildGround({ id, ground: { x0, x1, z0, z1, open } }: HouseBlock, terrain: Material) {
   const level = (x: number, z: number) => siteY(x, z) - DROP;
@@ -132,9 +147,10 @@ export function buildGround({ id, ground: { x0, x1, z0, z1, open } }: HouseBlock
   skirt.setAttribute("position", new Float32BufferAttribute(edge, 3));
   skirt.setAttribute("uv", new Float32BufferAttribute(new Array((edge.length / 3) * 2).fill(0), 2));
   skirt.computeVertexNormals();
+  const material = pathFree(terrain);
   return [top, skirt].map((geometry, i) => {
     geometry.setAttribute("aSeed", new BufferAttribute(new Float32Array(geometry.getAttribute("position").count), 1));
-    const mesh = new Mesh(geometry, terrain);
+    const mesh = new Mesh(geometry, material);
     mesh.name = id + (i ? "-ground-edge" : "-ground");
     mesh.receiveShadow = true;
     return mesh;

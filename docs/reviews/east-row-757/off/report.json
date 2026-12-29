@@ -1,0 +1,80 @@
+{
+  "off": true,
+  "touch": false,
+  "errors": [],
+  "frames": [
+    {
+      "id": "ERSOUTH",
+      "light": "midday",
+      "position": [
+        57,
+        0.05499999999999994,
+        -20
+      ],
+      "walkable": false,
+      "calls": 44,
+      "triangles": 632391
+    },
+    {
+      "id": "ERGAP",
+      "light": "midday",
+      "position": [
+        51.5,
+        0.14749999999999996,
+        -23
+      ],
+      "walkable": false,
+      "calls": 32,
+      "triangles": 318140
+    },
+    {
+      "id": "EREAST",
+      "light": "midday",
+      "position": [
+        75,
+        -0.09000000000000008,
+        -30
+      ],
+      "walkable": false,
+      "calls": 536,
+      "triangles": 4872944
+    },
+    {
+      "id": "ERSOUTH",
+      "light": "golden",
+      "position": [
+        57,
+        0.05499999999999994,
+        -20
+      ],
+      "walkable": false,
+      "calls": 45,
+      "triangles": 638311
+    },
+    {
+      "id": "ERGAP",
+      "light": "golden",
+      "position": [
+        51.5,
+        0.14749999999999996,
+        -23
+      ],
+      "walkable": false,
+      "calls": 32,
+      "triangles": 318140
+    },
+    {
+      "id": "EREAST",
+      "light": "golden",
+      "position": [
+        75,
+        -0.09000000000000008,
+        -30
+      ],
+      "walkable": false,
+      "calls": 536,
+      "triangles": 4872944
+    }
+  ],
+  "structure": null
+}

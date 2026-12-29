@@ -22,15 +22,16 @@ export interface HouseBlock {
 export const eastRow: HouseBlock = {
   id: "east-row",
   shells: [
+    "6465511UF1366N_part2", // X3 stops at parts starting west of x = 44; the gap table calls this one uncertain
     "6465512UF1366N_part1", "6465512UF1366N_part2",
     "6465513UF1366N_part1", "6465513UF1366N_part2",
     "6465514UF1366N_part1", "6465514UF1366N_part2",
   ],
-  // X3 draws these three neighbours, but gives no openings to walls east of x = 34.
+  // X3 draws these neighbours, but gives no openings to walls east of x = 34.
   frontsOnly: [
     "6465509UF1366N_part1", "6465509UF1366N_part2",
     "6465510UF1366N_part1", "6465510UF1366N_part2",
-    "6465511UF1366N_part1", "6465511UF1366N_part2",
+    "6465511UF1366N_part1",
   ],
   // X3's terrain stops at x = 36, with the neighbours above already standing past its edge.
   ground: { x0: 36, x1: 72, z0: -46, z1: -10, open: "x0" },

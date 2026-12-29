@@ -65,6 +65,10 @@ async function inspect() {
     if (!o.isInstancedMesh) return
     for (let p=o; p; p=p.parent) if (p.name === 'east-row-fronts') { parts[o.name] = (parts[o.name] ?? 0)+o.count; break }
   })
+  // The shared shader's endless Eva path must not cross the new ground.
+  const shader = { uniforms:{}, vertexShader:'', fragmentShader:'#include <common>' }
+  ground.material.onBeforeCompile(shader)
+  check(shader.fragmentShader.includes('if(false && abs(dot(east'), 'painted path')
   world.base.leave()
   check(!world.group.getObjectByName('east-row-massing') && !world.base.blocked(56.4,-36), 'retained')
   await world.base.mount()
