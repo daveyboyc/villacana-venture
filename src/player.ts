@@ -15,7 +15,7 @@ export type MoveWorld = {
   seaLevel?: number;
 };
 
-const RADIUS = 0.42;
+export const WALK_RADIUS = 0.42;
 
 export class Player {
   readonly group = new THREE.Group();
@@ -167,13 +167,13 @@ export class Player {
     this.x += (moving ? wishX : 0) * step;
     this.z += (moving ? wishZ : 0) * step;
 
-    const resolved = world.solids.resolve(this.x, this.z, RADIUS, this.y);
+    const resolved = world.solids.resolve(this.x, this.z, WALK_RADIUS, this.y);
     this.x = resolved.x;
     this.z = resolved.z;
     const margin = 3;
     this.x = clamp(this.x, world.bounds.minX + margin, world.bounds.maxX - margin);
     this.z = clamp(this.z, world.bounds.minZ + margin, world.bounds.maxZ - margin);
-    const again = world.solids.resolve(this.x, this.z, RADIUS, this.y);
+    const again = world.solids.resolve(this.x, this.z, WALK_RADIUS, this.y);
     this.x = again.x;
     this.z = again.z;
 

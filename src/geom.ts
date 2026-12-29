@@ -80,6 +80,39 @@ export class Solids {
     });
   }
 
+  /** Static clearance for a centre-point walker. Index once, without changing
+   * the order-dependent push-out used by Base. Test holes and their rims too. */
+  clearance(radius: number) {
+    const cells = new Map<number, number[]>();
+    const tile = (v: number) => Math.floor(v / 8);
+    const key = (i: number, j: number) => i + 65536 * j;
+    this.boxes.forEach((b, index) => {
+      for (let i = tile(b.minX - radius); i <= tile(b.maxX + radius); i++)
+        for (let j = tile(b.minZ - radius); j <= tile(b.maxZ + radius); j++) {
+          const k = key(i, j);
+          if (!cells.has(k)) cells.set(k, []);
+          cells.get(k)!.push(index);
+        }
+    });
+    const near = (x: number, z: number, ring: Vec2[]) => {
+      for (let i = 0, j = ring.length - 1; i < ring.length; j = i++)
+        if (closestOnSegment(x, z, ...ring[j], ...ring[i]).d < radius) return true;
+      return false;
+    };
+    return (x: number, z: number, height: () => number) => {
+      const candidates = cells.get(key(tile(x), tile(z)));
+      if (!candidates) return true;
+      for (const i of candidates) {
+        const b = this.boxes[i];
+        if (x < b.minX - radius || x > b.maxX + radius || z < b.minZ - radius || z > b.maxZ + radius) continue;
+        if (this.ceiling[i] !== undefined && height() > this.ceiling[i]) continue;
+        if (pointInRing(x, z, b.ring) && !b.holes.some(h => pointInRing(x, z, h))) return false;
+        if (near(x, z, b.ring) || b.holes.some(h => near(x, z, h))) return false;
+      }
+      return true;
+    };
+  }
+
   resolve(x: number, z: number, radius: number, y = -Infinity): { x: number; z: number } {
     let px = x;
     let pz = z;

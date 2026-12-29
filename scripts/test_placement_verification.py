@@ -331,7 +331,7 @@ class PlacementPolicy(unittest.TestCase):
     def test_workflow_records_are_not_geometry(self):
         for name in ('photo_requests','photo_coverage','levels_survey','path_network'):self.assertFalse(geometry_path(f'data/{name}.json'))
 
-    def test_walkable_overlay_does_not_exempt_physical_inputs(self):
+    def test_walkable_boundary_and_walls_both_require_placement(self):
         overlay = 'data/walkable_boundary.json'
         walls = 'data/lane_walls.json'
         self.write(walls, {'points': [[0, 0], [1, 0]]})
@@ -342,8 +342,9 @@ class PlacementPolicy(unittest.TestCase):
 
         before = snapshot()
         self.write(overlay, {'ring': [[0, 0], [1, 0], [0, 1]]})
-        self.assertFalse(geometry_path(overlay))
-        self.assertEqual(before, snapshot())
+        self.assertTrue(geometry_path(overlay))
+        errors = change_errors(before, snapshot(), [overlay])
+        self.assertTrue(any(overlay in e and 'geometry inputs changed' in e for e in errors), errors)
 
         self.write(walls, {'points': [[0, 0], [2, 0]]})
         errors = change_errors(before, snapshot(), [overlay, walls])

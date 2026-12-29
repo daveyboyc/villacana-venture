@@ -11,6 +11,10 @@
     "needs-photos": "Worth improving; more photos wanted."
   },
   "features": {
+    "walkable_boundary.json:walkable-boundary": {
+      "level": "inferred",
+      "why": "Visitor limit from David’s two marked Apple Maps screenshots (#783). Seven segments need confirmation. The line does not establish physical access."
+    },
     "south_pool_fronts.json:west-sea-end": {
       "level": "estimated",
       "why": "IMG_2635 and IMG_2645 show the upper windows and the one-storey extension with its door, hood and finials. Its 2 m depth and the door on its north side are read from one distant view (IMG_2188)."
