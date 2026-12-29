@@ -33,6 +33,10 @@ The three existing treads now supply player support. The lower drop remains infe
 
 [Survey and controls](reviews/guillermo-645/README.md) · [Field guide](https://daveyboyc.github.io/villacana-venture/guillermo-645.html) · [#729](https://github.com/daveyboyc/villacana-venture/pull/729). The mapped second segment admits 42 of 113 samples in Jorge. The third admits none. The first refusal at (−17.955, 129.850) is a grid sample. The [computed walking limit](reviews/guillermo-645/placement/README.md) falls between samples. The gate is separate and remains restricted. Keep both gaps open in the audit. Use the existing lane and foot requests for overlapping views and scale. No grade, placement or access change.
 
+## Ramp foot at the south pool arch · #674
+
+[Views and measurements](reviews/ramp-674/README.md) · [PR #725](https://github.com/daveyboyc/villacana-venture/pull/725). The ramp meets the asphalt level, with the photographed grooved strip. The passage floor inside the arch is not surveyed. Parking beside the ramp stays with #678 and #684.
+
 ## Silvia across Patricia · #644
 
 [Approach diagnostics](reviews/silvia-644/README.md) · [Aerial and placement review](reviews/silvia-644/placement/README.md) · [#719](https://github.com/daveyboyc/villacana-venture/pull/719) · [Live follow-up](https://github.com/daveyboyc/villacana-venture/issues/644)
