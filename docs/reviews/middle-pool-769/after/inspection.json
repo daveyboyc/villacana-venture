@@ -1,0 +1,412 @@
+{
+  "baseline": "c054507ee94f02bbbf866b3f3ef94a1f8d50db66",
+  "head": "ce90a973b79c88f7692e78eb89aa1eb745ed3c08",
+  "before": [
+    [
+      "glass",
+      0.494
+    ],
+    [
+      "stucco",
+      0.5
+    ]
+  ],
+  "leaves": [
+    {
+      "u": -0.69,
+      "y": 0.1,
+      "hits": [
+        [
+          "timberDark",
+          0.604
+        ],
+        [
+          "timberDark",
+          0.66
+        ]
+      ]
+    },
+    {
+      "u": -0.69,
+      "y": 0.65,
+      "hits": [
+        [
+          "timber",
+          0.63089
+        ],
+        [
+          "timberDark",
+          0.66
+        ]
+      ]
+    },
+    {
+      "u": -0.69,
+      "y": 1.33,
+      "hits": [
+        [
+          "timber",
+          0.62961
+        ],
+        [
+          "timberDark",
+          0.66
+        ]
+      ]
+    },
+    {
+      "u": -0.69,
+      "y": 2.05,
+      "hits": [
+        [
+          "timberDark",
+          0.604
+        ],
+        [
+          "timberDark",
+          0.66
+        ]
+      ]
+    },
+    {
+      "u": -0.69,
+      "y": 2.19,
+      "hits": [
+        [
+          "timberDark",
+          0.66
+        ]
+      ]
+    },
+    {
+      "u": -0.23,
+      "y": 0.1,
+      "hits": [
+        [
+          "timberDark",
+          0.604
+        ],
+        [
+          "timberDark",
+          0.66
+        ]
+      ]
+    },
+    {
+      "u": -0.23,
+      "y": 0.65,
+      "hits": [
+        [
+          "timber",
+          0.63089
+        ],
+        [
+          "timberDark",
+          0.66
+        ]
+      ]
+    },
+    {
+      "u": -0.23,
+      "y": 1.33,
+      "hits": [
+        [
+          "timber",
+          0.62961
+        ],
+        [
+          "timberDark",
+          0.66
+        ]
+      ]
+    },
+    {
+      "u": -0.23,
+      "y": 2.05,
+      "hits": [
+        [
+          "timberDark",
+          0.604
+        ],
+        [
+          "timberDark",
+          0.66
+        ]
+      ]
+    },
+    {
+      "u": -0.23,
+      "y": 2.19,
+      "hits": [
+        [
+          "timberDark",
+          0.66
+        ]
+      ]
+    },
+    {
+      "u": 0.23,
+      "y": 0.1,
+      "hits": [
+        [
+          "timberDark",
+          0.604
+        ],
+        [
+          "timberDark",
+          0.66
+        ]
+      ]
+    },
+    {
+      "u": 0.23,
+      "y": 0.65,
+      "hits": [
+        [
+          "timber",
+          0.63089
+        ],
+        [
+          "timberDark",
+          0.66
+        ]
+      ]
+    },
+    {
+      "u": 0.23,
+      "y": 1.33,
+      "hits": [
+        [
+          "timber",
+          0.62961
+        ],
+        [
+          "timberDark",
+          0.66
+        ]
+      ]
+    },
+    {
+      "u": 0.23,
+      "y": 2.05,
+      "hits": [
+        [
+          "timberDark",
+          0.604
+        ],
+        [
+          "timberDark",
+          0.66
+        ]
+      ]
+    },
+    {
+      "u": 0.23,
+      "y": 2.19,
+      "hits": [
+        [
+          "timberDark",
+          0.66
+        ]
+      ]
+    },
+    {
+      "u": 0.69,
+      "y": 0.1,
+      "hits": [
+        [
+          "timberDark",
+          0.604
+        ],
+        [
+          "timberDark",
+          0.66
+        ]
+      ]
+    },
+    {
+      "u": 0.69,
+      "y": 0.65,
+      "hits": [
+        [
+          "timber",
+          0.63089
+        ],
+        [
+          "timberDark",
+          0.66
+        ]
+      ]
+    },
+    {
+      "u": 0.69,
+      "y": 1.33,
+      "hits": [
+        [
+          "timber",
+          0.62961
+        ],
+        [
+          "timberDark",
+          0.66
+        ]
+      ]
+    },
+    {
+      "u": 0.69,
+      "y": 2.05,
+      "hits": [
+        [
+          "timberDark",
+          0.604
+        ],
+        [
+          "timberDark",
+          0.66
+        ]
+      ]
+    },
+    {
+      "u": 0.69,
+      "y": 2.19,
+      "hits": [
+        [
+          "timberDark",
+          0.66
+        ]
+      ]
+    }
+  ],
+  "sill": [
+    {
+      "u": -0.91,
+      "lip": [
+        [
+          "terra",
+          0.181
+        ],
+        [
+          "painted",
+          0.207
+        ]
+      ],
+      "tile": [
+        [
+          "MP1-patio-tiles",
+          0.228
+        ]
+      ]
+    },
+    {
+      "u": 0,
+      "lip": [
+        [
+          "terra",
+          0.181
+        ],
+        [
+          "painted",
+          0.207
+        ]
+      ],
+      "tile": [
+        [
+          "MP1-patio-tiles",
+          0.228
+        ]
+      ]
+    },
+    {
+      "u": 0.91,
+      "lip": [
+        [
+          "terra",
+          0.181
+        ],
+        [
+          "painted",
+          0.207
+        ]
+      ],
+      "tile": [
+        [
+          "MP1-patio-tiles",
+          0.228
+        ]
+      ]
+    }
+  ],
+  "upper": {
+    "counts": {
+      "timber": 1500,
+      "timberDark": 60,
+      "glass": 30,
+      "terra": 30
+    },
+    "sha256": "b359bbae10ee5d90d1d618789c62f1d432137feceee0b15837a8648664a35512"
+  },
+  "samples": 4284,
+  "allowed": 0,
+  "marked": [
+    [
+      "timber",
+      0.6296
+    ],
+    [
+      "timberDark",
+      0.66
+    ]
+  ],
+  "jambs": [
+    [
+      [
+        "stucco",
+        0.5
+      ]
+    ],
+    [
+      [
+        "stucco",
+        0.5
+      ]
+    ]
+  ],
+  "lamps": [
+    [
+      [
+        "lantern",
+        0.35
+      ],
+      [
+        "lantern",
+        0.46
+      ],
+      [
+        "painted",
+        0.47
+      ],
+      [
+        "stucco",
+        0.5
+      ]
+    ],
+    [
+      [
+        "lantern",
+        0.35
+      ],
+      [
+        "lantern",
+        0.46
+      ],
+      [
+        "painted",
+        0.47
+      ],
+      [
+        "stucco",
+        0.5
+      ]
+    ]
+  ]
+}

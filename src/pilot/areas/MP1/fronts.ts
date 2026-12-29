@@ -63,7 +63,35 @@ export function photographedFront(B: Builders, e: Face, front: Front, lanterns: 
     plate(o.kind === "window" ? B.glass : B.timberDark, ring, -REVEAL + 0.01);
     const head = (u: number) => o.top - r * ((u - c) / hw) ** 2;
     const front0 = -REVEAL + 0.02;
-    if (o.kind === "window") {
+    if (o.kind === "patio-louvres") {
+      // IMG_2332 / 2715. Four narrow leaves below a dark segmental head.
+      // The blade faces slope out towards their feet, with a shaded lower edge.
+      const foot = o.y + 0.004, top = o.top - r - 0.012;
+      const mid = foot + (top - foot) * 0.48;
+      const pitch = o.width / 4;
+      for (let i = 0; i < 4; i++) {
+        const left = c - hw + i * pitch + 0.006, right = left + pitch - 0.012;
+        const a = left + 0.052, b = right - 0.052;
+        for (const [lo, hi] of [[left, a], [b, right]])
+          box(B.timberDark, lo, hi, front0, front0 + 0.05, foot, top);
+        for (const [lo, hi] of [[foot, foot + 0.1], [mid, mid + 0.075], [top - 0.08, top]])
+          box(B.timberDark, a, b, front0, front0 + 0.046, lo, hi);
+        for (const [lo, hi] of [[foot + 0.1, mid], [mid + 0.075, top - 0.08]]) {
+          const count = Math.round((hi - lo) / 0.055), step = (hi - lo) / count;
+          for (let j = 0; j < count; j++) {
+            const y = lo + j * step, lip = front0 + 0.042, back = front0 + 0.012;
+            B.timberDark.quad(p(b, lip, y), p(a, lip, y), p(a, lip, y + 0.01), p(b, lip, y + 0.01));
+            B.timber.quad(p(b, lip, y + 0.01), p(a, lip, y + 0.01), p(a, back, y + step), p(b, back, y + step));
+          }
+        }
+      }
+      box(B.timberDark, c - hw, c + hw, front0, front0 + 0.04, top, top + 0.012);
+      box(B.ironB, c + 0.02, c + 0.046, front0 + 0.05, front0 + 0.085, mid, mid + 0.12);
+      // The rear tile edge is 36 mm forward of the registry face. Carry
+      // the clay lip onto it, with a white riser down to the paving.
+      box(B.painted, c - hw, c + hw, -REVEAL, 0.065, 0, o.y - 0.022);
+      box(B.terra, c - hw, c + hw, -REVEAL, 0.08, o.y - 0.022, foot);
+    } else if (o.kind === "window") {
       box(B.timberDark, c - 0.03, c + 0.03, front0, front0 + 0.03, o.y, o.top - 0.01);
       for (const k of [0.28, 0.54, 0.8]) box(B.timberDark, c - hw, c + hw, front0, front0 + 0.025, o.y + (o.top - o.y) * k, o.y + (o.top - o.y) * k + 0.03);
       for (const s of [-1, 1]) { // leaves folded back almost square to the wall

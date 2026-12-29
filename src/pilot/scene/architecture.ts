@@ -1409,7 +1409,7 @@ function parasolTrim(B: Builders, e: EdgeInfo, u: number, sill: number, head: nu
 }
 
 /** Detail one lane-facing facade edge: ground-floor grilles and doors, upper shutters and balconies, lanterns. */
-function detailFacade(B: Builders, e: EdgeInfo, rng: Rng, lanterns: LanternSpot[]): void {
+function detailFacade(B: Builders, e: EdgeInfo, rng: Rng, lanterns: LanternSpot[], groundOnly = false): void {
   const box = edgeBox(e);
   const L = e.len;
   if (L < 1.4) return;
@@ -1427,7 +1427,7 @@ function detailFacade(B: Builders, e: EdgeInfo, rng: Rng, lanterns: LanternSpot[
     const upperBase = b===0 && north ? 3.62 : 3.4;
     const annexe = westAnnexe(e);
     const ironGround = e.kind==="pool" && westIronBay(e);
-    const undoGround = ((north && b===0) || annexe || ironGround)
+    const undoGround = (groundOnly || (north && b===0) || annexe || ironGround)
       ? checkpoint([...Object.values(B).map((m:MeshBuilder)=>m.idx),IRON_SMOOTH]) : undefined;
     const r = rng();
     if (r < 0.42) {
@@ -1456,7 +1456,7 @@ function detailFacade(B: Builders, e: EdgeInfo, rng: Rng, lanterns: LanternSpot[
       undoGround();
       if (ironGround) westIronGround(B,e,box,uc);
       else if (annexe) annexeShutters(B,e,box);
-      else diningScreen(B,e,box);
+      else if (north) diningScreen(B,e,box);
     }
     const undoUpper = north || annexe ? checkpoint([...Object.values(B).map((m:MeshBuilder)=>m.idx),IRON_SMOOTH]) : undefined;
     if (twoStorey && e.kind === "pool" && rng() < 0.5) {
@@ -1762,14 +1762,15 @@ export function buildArchitecture(M: Mats): Architecture {
         } else if (kind === "lane" || kind === "pool") {
           const rng = mulberry32(hashString(p[0].toFixed(2) + "," + p[1].toFixed(2)));
           // Generated openings and climbers give way to a photographed front. Later planting keeps its random draws.
-          const generated = pictured || creamPorch(e) ? checkpoint([...Object.values(B).map((m: MeshBuilder)=>m.idx),IRON_SMOOTH,lanterns]) : undefined;
-          detailFacade(B, e, rng, lanterns);
+          const replaceAll = pictured && !pictured.groundOnly;
+          const generated = replaceAll || creamPorch(e) ? checkpoint([...Object.values(B).map((m: MeshBuilder)=>m.idx),IRON_SMOOTH,lanterns]) : undefined;
+          detailFacade(B, e, rng, lanterns, pictured?.groundOnly);
           generated?.();
           if (creamPorch(e)) {
             windowUnit(B,edgeBox(e),e.len/2,1.70,northPatioY,northPatioY+2.19);
             porchGallery(B,e);
           }
-          if (rng() < 0.35 && len > 2) climbers.push({ p, q, n, top: Math.min(H, 3.2), hidden: !!pictured || !!side, shadeHost: greyShadeHost(e) });
+          if (rng() < 0.35 && len > 2) climbers.push({ p, q, n, top: Math.min(H, 3.2), hidden: !!replaceAll || !!side, shadeHost: greyShadeHost(e) });
         }
         if (belowGallery || ring !== rings[0]) {
           /* courtyard holes keep plain walls */
