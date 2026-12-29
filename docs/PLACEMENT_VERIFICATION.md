@@ -98,23 +98,31 @@ placement stays `unreviewed`, and an outline, shared value or nested height chan
      `raise` and `raiseStart` at their own ends. A spot serves one field. If two fields move the same surface, this approval
      cannot separate them.
    - `held-out` spots (at least two) lie on another feature that did not move. Every source behind the change needs one.
-   - A camera point gives the pixel of the top and of a foot beside it (within 1 m) that did not move, so an error in the
+   - A camera point gives the pixel of the top and of a foot beside it (within 1 m, on the visible
+     surface next to the object and never under it) that did not move, so an error in the
      camera's own height cancels. The top stands at least 0.1 m above the foot, the two pixels are 5 px or more apart, and
      each ray passes within 0.3 m of its spot. The camera's own held-out check must be within 1.5 m.
    - Give a field that was not there before `was: null`, the `default` height the model drew without it, and `defaultBasis`,
      the code that sets it.
 3. **The survey needs `reference` spots:** at least three, on unmoved surfaces, spread over 2 m or more. Its zero is not the
    model's, so it is taken from them. Reference and held-out spots lie within 10 m of the change. Use the surface a visitor sees
-   and the feature meets, such as the lane's tiles. The ground sheet is refused, for feet too: it is drawn up to 0.3 m under the
-   paving. On the Elena lawn path it made a correct height look 0.27 m wrong; the tiles beside it put it within 0.02 m.
+   and the feature meets, such as the lane's tiles. A surface with any part of something else drawn 0.03 to 0.6 m above it is refused, for
+   feet too, because a visitor does not see it. The ground sheet (the site's base ground) is refused everywhere, open or
+   covered, for feet too: it is drawn about 0.3 m below the paving, and on the Elena lawn path it made a correct height look 0.27 m
+   wrong while the tiles beside it put it within 0.02 m. A feature that meets only bare ground cannot be approved this way yet.
 4. A different agent runs `python3 scripts/height_evidence.py check docs/reviews/<task>/heights.json`, opens the full-size
    photos and records its approval as for a measured approval, after checking each pixel, that every named mesh is the
-   feature claimed (a spot may lie up to 1 m off its outline), that spots are spread along a long feature, and any `default`.
+   feature claimed (a spot may lie up to 1 m off its outline), that spots are spread along a long feature,
+   that `raise` and `raiseStart` are each measured at their own end, whatever `write` listed above a spot, and any `default`.
 
-It passes only when each field is within 0.15 m rms and 0.25 m at every spot, held-out spots are within 0.25 m rms, and the new
+It passes only when each field is within 0.15 m rms and 0.25 m at every spot, held-out spots are within 0.25 m rms, reference spots
+agree within 0.15 m rms, and the new
 height fits at least 0.05 m better than the old. The validator recomputes all of this; stated `residuals` must agree to 5 mm.
-The approval goes stale when the feature, a source or a camera changes, and cannot resolve a placement report. An open
-report or stale record on the feature blocks it, and it can supersede only another height approval. Changing a height also
+The approval lapses when the feature, a source or a camera changes. A lapsed record stays in the file, approves nothing and holds
+nothing up: later work on the feature needs only its own approval. Each approval covers one pull request's change, so a height that
+changes again, even back to an approved value, needs a new one, added after the older ones. A new record that has already lapsed fails the check. A height
+approval cannot resolve a placement report. An open report or stale placement approval on the feature blocks it, it can supersede
+only another height approval, and two of them cannot use the same spots for different heights. Changing a height also
 makes an existing measured approval of that feature stale, so its outline must be measured again.
 
 The check trusts the evidence file's drawn and surveyed heights; only the reviewer's `check` run proves them. It cannot tell

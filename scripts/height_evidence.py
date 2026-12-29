@@ -78,7 +78,7 @@ def measure(feature, spots, base):
             with ThreadPoolExecutor(2) as pool: before, now = pool.map(lambda root: drawn(root, flat), (old, ROOT))
         finally: git('worktree', 'remove', '--force', str(old))
     survey, tiles = surveyed(spots)
-    def heights(id): return {'before': before[id]['y'], 'now': now[id]['y'], 'mesh': now[id]['mesh'], 'meshBefore': before[id]['mesh']}
+    def heights(id): return {'before': before[id]['y'], 'now': now[id]['y'], 'mesh': now[id]['mesh'], 'meshBefore': before[id]['mesh'], 'above': now[id]['above']}
     samples = []
     for s in spots:
         for id in (s['id'], s['id']+'/foot') if 'foot' in s else (s['id'],):
@@ -96,6 +96,8 @@ def differences(stored, fresh):
             x, y = a.get(key), b.get(key)
             same = abs(x-y) <= SAME_M if isinstance(x, (int, float)) and isinstance(y, (int, float)) else x == y
             if not same: found.append(f'{id} {key}: recorded {x}, measured {y}')
+        x, y = ({mesh: gaps for mesh, *gaps in part.get('above') or ()} for part in (a, b))
+        if x.keys() != y.keys() or any(abs(p-q) > SAME_M for k in x for p, q in zip(x[k], y[k], strict=True)): found.append(f'{id} above: recorded {x}, measured {y}')
     for a, b in zip(stored['samples'], fresh['samples']):
         compare(a['id'], a, b)
         if 'foot' in a: compare(a['id']+' foot', a['foot'], b['foot'])
@@ -117,7 +119,11 @@ def main():
     if args.command == 'write':
         result = measure(args.feature, json.loads(args.spots.read_text()), base)
         args.out.write_text(json.dumps(result, indent=1, ensure_ascii=False)+'\n')
-        for s in result['samples']: print(s['id'], s['before'], '->', s['now'], 'survey', s.get('survey'), s['mesh'])
+        for s in result['samples']:
+            print(s['id'], s['before'], '->', s['now'], 'survey', s.get('survey'), s['mesh'])
+            if 'foot' in s: print(f'  {s["id"]}/foot: {s["foot"]["before"]} -> {s["foot"]["now"]} {s["foot"]["mesh"]}')
+            for part, at in ((s['id'], s), (s['id']+'/foot', s.get('foot') or {})):
+                for mesh, low, high in at.get('above') or (): print(f'  {part}: {mesh} is drawn {low} to {high} m above it')
         return
     stored = json.loads(args.evidence.read_text())
     keep = lambda s: {k: s[k] for k in ('id', 'at', 'surface')}

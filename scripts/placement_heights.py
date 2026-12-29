@@ -26,7 +26,13 @@ MIN_SPOT_SPACING_M = 0.5
 MIN_UPRIGHT_M = 0.1  # a camera height shorter than this says nothing about the camera
 STEP_SLACK_M = 0.03
 MAX_REFERENCE_M = 10.0  # the survey's zero is taken from what the feature stands beside, not from across the resort
-HIDDEN_GROUND = 'ground sheet'  # drawn under the paving, up to 0.3 m below what a visitor sees
+# Something drawn this far above a surface hides it from a visitor, as paving hides the ground sheet 0.3 m below. Closer is a
+# finish on the surface itself; farther up is a canopy, an awning or a roof, which the reviewer judges.
+COVER_M = (0.03, 0.6)
+# height_samples.cjs gives this name to the site's base ground. It is drawn about 0.3 m below the paving even where it lies open,
+# so a survey zero or a camera foot taken from it is wrong by that much.
+BASE_GROUND = 'ground sheet'
+LAPSED = 'stale feature, source or camera snapshot'
 
 
 def height_on_ray(pose, size, pixel, at):
@@ -53,6 +59,24 @@ def off_feature(at, state):
             best = min(best, math.hypot(at[0]-a[0]-t*dx, at[1]-a[1]-t*dz))
         if kind == 'ring' and sum((a[1] > at[1]) != (b[1] > at[1]) and at[0] < (b[0]-a[0])*(at[1]-a[1])/(b[1]-a[1])+a[0] for a, b in pairs) % 2: return 0.0
     return best
+
+
+def described(part):
+    """Whether the evidence names the surface measured at a spot and lists what is drawn above it, as the tool writes them."""
+    return isinstance(part.get('mesh'), str) and isinstance(part.get('above'), list) and all(isinstance(a, list) and len(a) == 3 and isinstance(a[0], str) and finite(a[1]) and finite(a[2]) for a in part['above'])
+
+
+def cover(part):
+    """What the evidence shows drawn over a spot closely enough to hide it, or None."""
+    return next((mesh for mesh, low, high in part['above'] if low < COVER_M[1] and high > COVER_M[0]), None)
+
+
+def shared_spots(first, second, root):
+    """Changed spots of one approval that lie on those of another approval for a different height of the same feature."""
+    def spots(review):
+        drawn = {s['id']: s.get('at') for s in json.loads(safe_file(root, review['evidence']['path']).read_text())['samples']}
+        return [(p['field'], drawn[p.get('sample', p['id'])]) for p in review['points'] if p.get('use') == 'changed']
+    return [b for f, a in spots(first) for g, b in spots(second) if f != g and math.dist(a, b) < MIN_SPOT_SPACING_M]
 
 
 def rms(values):
@@ -88,10 +112,11 @@ def height_review_errors(review, feature, inventory, catalog, tasks, root, all_m
     points, listed = review.get('points'), review.get('sources')
     if not require(isinstance(points, list) and points and all(isinstance(p, dict) and isinstance(p.get('source'), str) for p in points), 'points must be a list of measurements with sources'): return errors, None
     cameras = {p['source'] for p in points}-{SURVEY}
-    if not require(isinstance(listed, list) and all(isinstance(s, str) for s in listed) and cameras <= set(listed) <= set(catalog), 'sources must list every identified photo the review relied on or inspected'): return errors, None
+    if not require(isinstance(listed, list) and all(isinstance(s, str) for s in listed) and cameras <= set(listed), 'sources must list every identified photo the review relied on or inspected'): return errors, None
+    if not set(listed) <= set(catalog): return errors+[LAPSED], None
     try:
-        require(review.get('snapshot') == {'feature': inventory['featureDigest'], 'sources': measured_sources(root, set(listed), catalog), 'cameras': camera_snapshot(root, cameras)}, 'stale feature, source or camera snapshot')
-    except (ValueError, OSError) as e: errors.append(str(e))
+        require(review.get('snapshot') == {'feature': inventory['featureDigest'], 'sources': measured_sources(root, set(listed), catalog), 'cameras': camera_snapshot(root, cameras)}, LAPSED)
+    except (ValueError, OSError): errors.append(LAPSED)  # a photo or camera it relied on is gone
     files = ('evidence', 'comparison', 'render')
     for name, description in zip(files, ('height evidence', 'source/render comparison', 'current model render')): artifact(review.get(name), description)
     reviewer = review.get('reviewer') if isinstance(review.get('reviewer'), dict) else {}
@@ -125,7 +150,9 @@ def height_review_errors(review, feature, inventory, catalog, tasks, root, all_m
         target = review['feature'] if use == 'changed' else p.get('modelFeature')
         if not require(target in all_models, label+': unknown modelFeature'): continue
         require(off_feature(at, all_models[target]) <= MAX_OFF_FEATURE_M, f'{label}: is not on {target}')
-        require(isinstance(sample.get('mesh'), str) and sample['mesh'] != HIDDEN_GROUND, f'{label}: measure a surface that is seen, such as the paving, not the ground sheet beneath it')
+        if not require(described(sample), label+': the evidence does not say what is drawn above it; write it again'): continue
+        require(sample['mesh'] != BASE_GROUND, label+': the ground sheet is drawn lower than the paving; measure a paved or named surface')
+        require(cover(sample) is None, f'{label}: {cover(sample)} covers it; measure the surface a visitor sees')
         require(sample.get('mesh') == sample.get('meshBefore'), f'{label}: before and now were measured on different objects')
         if use == 'changed' and not require(p.get('field') in fields, label+': changed points name the field they measure'): continue
         if use == 'changed':
@@ -146,7 +173,11 @@ def height_review_errors(review, feature, inventory, catalog, tasks, root, all_m
             if not require(use != 'reference', label+': only the survey needs reference points'): continue
             foot, size = sample.get('foot') or {}, poses[source]['image']
             if not require(point(foot.get('at')) and finite(foot.get('now')) and finite(foot.get('before')) and math.dist(foot['at'], at) <= MAX_OFF_FEATURE_M, label+': a camera height needs a foot beside it in the evidence'): continue
-            require(isinstance(foot.get('mesh'), str) and foot['mesh'] != HIDDEN_GROUND and foot['mesh'] == foot.get('meshBefore'), label+': the foot must stand on one surface that is seen, not the ground sheet beneath it')
+            if not require(described(foot) and foot['mesh'] == foot.get('meshBefore'), label+': the foot must stand on one surface, with what is drawn above it recorded'): continue
+            require(foot['mesh'] != BASE_GROUND, label+': its foot is on the ground sheet, drawn lower than the paving; use a paved or named surface')
+            # Under the object itself only hidden ground is drawn, lower than the paving that stops at its face.
+            require(all(part[0] != sample['mesh'] for part in foot['above']), label+': the foot must stand beside the object, not under it')
+            require(cover(foot) is None, f'{label}: {cover(foot)} covers its foot; use a foot a visitor sees')
             require(abs(foot['now']-foot['before']) < .01, label+': the foot moved, so it cannot carry the measurement')
             require(sample['now']-foot['now'] >= MIN_UPRIGHT_M, f'{label}: a camera height must stand at least {MIN_UPRIGHT_M} m above its foot')
             pair = [p.get('topPixel'), p.get('footPixel')]

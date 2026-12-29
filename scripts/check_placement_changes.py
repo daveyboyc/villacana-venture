@@ -52,17 +52,18 @@ def unmeasured(old, new, measured):
     return [list(p[1:]) for p in need if p[1:] not in done]
 
 
-def height_errors(id, old, new, placement):
+def height_errors(id, old, new, placement, used=()):
     """Problems with this feature's height approvals, and the changed fields they do not cover. An open or stale
-    report blocks them, and they never excuse a new feature, its outline or a shared value."""
+    report blocks them, and they never excuse a new feature, its outline or a shared value. An approval in `used`, already
+    on the base, covered its own change: putting that height back later is a new change."""
     if not placement.get('heights') or old is None or 'record' not in old or 'record' not in new:return [],None
-    changed=fields_changed(old,new);approved=placement['heights']
+    changed=fields_changed(old,new);approved={k:v for k,v in placement['heights'].items() if v['review'] not in used}
     if placement.get('status') in ('disputed','stale','incomplete'):return [],changed+['blocked']
     covered=[k for k in changed if k in approved and approved[k]['was']==old['record'].get(k) and approved[k]['now']==new['record'].get(k)]
     errors=[f'{id}: the height approval for {k} did not inspect cited photo {p}' for k in covered for p in approved[k]['uninspected']]
     left=[k for k in changed if k not in covered]
     if old['basis']!=new['basis']:left.append('shared values')
-    if outline(old)!=outline(new):left.append('outline')
+    if outline(old)!=outline(new) or old.get('geometry')!=new.get('geometry'):left.append('outline')
     return errors,left
 
 
@@ -129,6 +130,9 @@ def change_errors(before, after, changed):
             previous_sources={e['to'] for e in before.get('edges',[]) if e['from']==id and e['relation']=='discrepancy-source'}
             current_sources={e['to'] for e in after.get('edges',[]) if e['from']==id and e['relation']=='discrepancy-source'}
             if not previous_sources<=current_sources:errors.append(f'{id}: original discrepancy sources cannot be removed')
+    used={id.removeprefix('placement-review:') for id,n in old_nodes.items() if n.get('kind')=='placement-review'}
+    errors+=[f'placement-review:{id}: this new height approval does not match the feature, photos or cameras as they are; measure it again'
+             for n in after.get('nodes',[]) for id in n.get('placement',{}).get('lapsedHeights',[]) if id not in used]
     geometry=[p for p in changed if geometry_path(p)]
     if not geometry:
         return errors
@@ -151,11 +155,12 @@ def change_errors(before, after, changed):
                 errors += [f'{id}: retirement {e}' for e in new[id]['retirement']]
             continue
         placement=nodes.get(id,{}).get('placement',{})
-        errors_here,left=height_errors(id,old.get(id),new[id],placement)
+        errors_here,left=height_errors(id,old.get(id),new[id],placement,used)
         errors+=errors_here
         if left==[]:continue  # every change is an approved height
         if placement.get('status')!='verified':
-            errors.append(f'{id}: changed geometry has no fresh verified placement packet'+(', and its height approval does not cover: '+', '.join(left) if left and placement.get('heights') else ''))
+            errors.append(f'{id}: changed geometry has no fresh verified placement packet'+(', and its height approval does not cover: '+', '.join(left) if left and placement.get('heights') else '')
+                +(', and its height approval no longer applies: '+', '.join(placement['lapsedHeights']) if placement.get('lapsedHeights') else ''))
         elif placement.get('method')=='measured':
             errors += [f'{id}: changed corner {p} has no measurement' for p in unmeasured(old.get(id),new[id],placement.get('measuredPoints',[]))]
             errors += [f'{id}: the measured approval did not inspect cited photo {p}' for p in placement.get('uninspected',[])]

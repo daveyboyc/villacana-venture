@@ -8,6 +8,11 @@ from placement_heights import HEIGHT_RMS_M, SURVEY
 from placement_verification import FRAME, MEASURED_RMS_M, camera_snapshot, measured_sources, model_inventory, source_snapshot, packet_digest
 
 
+def feature_state(features, id):
+    # A feature's fingerprint depends on the others in its file, so take every feature, as build_references.py does.
+    return model_inventory(ROOT,[f['model'] for f in features])[id]
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     sub=parser.add_subparsers(dest='command',required=True)
@@ -29,7 +34,7 @@ def main():
     if problems:raise SystemExit('\n'.join(problems))
     features=model_features(catalog);feature=next((f for f in features if f['id']==args.feature),None)
     if feature is None:raise SystemExit('Unknown model feature')
-    state=model_inventory(ROOT,[feature['model']])[feature['id']]
+    state=feature_state(features,feature['id'])
     if args.command=='height':
         cameras=set(args.cameras);required=set(feature['photos'])|cameras
         blank=lambda source,use:{'id':'','use':use,'source':source,'sample':'','identification':'',**({'field':args.fields[0]} if use=='changed' else {'modelFeature':''}),**({} if source==SURVEY else {'topPixel':None,'footPixel':None})}
