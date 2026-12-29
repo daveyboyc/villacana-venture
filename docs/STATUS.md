@@ -23,6 +23,8 @@ David's two marked-up screenshots are now one outline in `data/walkable_boundary
 
 ## Full Base coverage · #549
 
+[Juan Gris west patios · #789](https://github.com/daveyboyc/villacana-venture/pull/789) · [Eye-height comparisons](reviews/juan-gris-754/README.md). The candidate loads eight inferred patios with their tile patterns, furniture and planting. The authored mouth and all 38 pergola parts remain. IMG_3153 and IMG_3155 show the lane and enclosure. The interiors are hidden. The [pre-regeneration review](https://github.com/daveyboyc/villacana-venture/pull/789#issuecomment-8196875738) passed inheritance only. Final review and publication remain pending. No new access or finish grade.
+
 [Wave 2 plan](resort-coverage/WAVE_2.md) · [#746](https://github.com/daveyboyc/villacana-venture/issues/746). After #747, dispatch #748–750 in separate worktrees. These issues establish the component inventory, public connectivity and protected views. Resort-wide fractions remain unassessed. No area rating changes from this plan.
 
 [Wave 1](resort-coverage/INHERITANCE.md) · #730–733 landed through #737, #735, #736 and [#734](https://github.com/daveyboyc/villacana-venture/pull/734). [Production](https://github.com/daveyboyc/villacana-venture/actions/runs/52495639880) at `4709dfc` reproduced [all four pergolas](reviews/wave1-D/README.md). Both Base modes retained all 38 parts when rollback removed them from Afterlight. Keep #650 and #651 open for the surrounding lane. No change to access or district grades.
