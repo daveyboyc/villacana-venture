@@ -19,7 +19,20 @@ export type RaycastHitSummary = {
   distance: number;
   meshName: string;
   groupPath: string[];
+  featureId?: string | null;
+  partId?: string;
+  ownerArea?: string | null;
+  ownerFile?: string | null;
+  sourceFile?: string;
+  instanceId?: number;
+  faceIndex?: number;
+  sample?: [number, number];
 };
+
+export const NOTE_CATEGORIES = [
+  "Missing object", "Wrong shape/position", "Wrong level/height",
+  "Blocked route", "Material/texture", "Other",
+] as const;
 
 export type PlayNoteMetadata = {
   version: 1;
@@ -27,8 +40,21 @@ export type PlayNoteMetadata = {
   createdAt: string;
   status: "open";
   comment: string;
+  categories?: (typeof NOTE_CATEGORIES)[number][];
   area: { id: string; name: string; distanceM: number };
+  /** First successful probe, starting at the centre of the first mark (or frame). */
+  target?: RaycastHitSummary | null;
+  capture?: {
+    width: number;
+    height: number;
+    orientation: "portrait" | "landscape" | "square";
+    timeOfDay?: string;
+    quality?: string;
+  };
   camera: {
+    eyeHeightM?: number;
+    focalLengthMm?: number;
+    aspect?: number;
     position: [number, number, number];
     lookAt: [number, number, number];
     direction: [number, number, number];
