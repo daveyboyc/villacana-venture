@@ -57,7 +57,21 @@
      "middle_pool_south_gate.json:middle-pool-south-east-hedge",
      "entrance_planters.json:silvia-pool-entry-hedge-kerb"
     ],
-    "author": "south-gate-617 builder"
+    "author": "south-gate-617 builder",
+    "review": {
+     "reviewer": "Codex",
+     "decision": "approved",
+     "date": "2026-12-29",
+     "sourcesInspected": [
+      "IMG_2334.jpg",
+      "IMG_2192.jpg"
+     ],
+     "snapshot": "f6f51dfb23120559de4466dc58fcbe64a85597b80aa59e265806964f892c9c4d",
+     "findings": {
+      "path": "docs/reviews/south-gate-617/left-border-review.md",
+      "sha256": "bff8d122ba0220bf5865bbe5742d07fa86e9a8a0f879027d8eb00264f525dbc7"
+     }
+    }
    }
   },
   {
