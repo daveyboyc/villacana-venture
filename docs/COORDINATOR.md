@@ -71,7 +71,7 @@ Hold forward until the leaf stops you, then back away. Both approaches remain av
 | --- | --- |
 | Cervantes · #765 and #766 | Check the planter and door, then the opening by the lawn. |
 | Southern Elena · #767 | Check the gap at the end of the planted wall. |
-| Middle Pool approach · #768–770 | Compare the path joint with #723 and #741. [#774](https://github.com/daveyboyc/villacana-venture/pull/774) adds the north patio doors for #769. Regenerate in the next available index slot after #785 and verify the saved view independently. The reverse view for #770 still needs a shower and paving check. |
+| Middle Pool approach · #768–770 | Compare the path joint with #723 and #741. [#774](https://github.com/daveyboyc/villacana-venture/pull/774) adds the north patio doors for #769. Verify the saved view independently on the current PR head. The reverse view for #770 still needs a shower and paving check. |
 
 | Saved view | Follow-up |
 | --- | --- |
