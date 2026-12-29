@@ -10,6 +10,12 @@
 | --- | --- | --- |
 | Performance · golden | [Barred window](main/note-performance-golden.jpg) | [Patio doors](after/note-performance-golden.jpg) |
 | Performance · midday | [Barred window](main/note-performance-midday.jpg) | [Patio doors](after/note-performance-midday.jpg) |
+| Balanced · golden | [Investigation baseline](before/note-balanced-golden.jpg) | [Patio doors](after/note-balanced-golden.jpg) |
+| Balanced · midday | [Investigation baseline](before/note-balanced-midday.jpg) | [Patio doors](after/note-balanced-midday.jpg) |
+
+The [west](after/west.jpg) and [east](after/east.jpg) views show the opening beside the gate. Balanced foliage hides more of the right leaves than Performance. From [across the water](after/across.jpg) the first arch sits behind the low white wall. [H15](after/H15.jpg), [H16](after/H16.jpg) and the [reverse view for #770](after/control-performance-golden.jpg) retain the entry and pool. The shower and paving remain separate work.
+
+[Camera readings](after/observations.json) cover 13 views. Performance before images were refreshed on c054507e. The Balanced before images are from the earlier investigation. The after run used one frozen frame per pose, resetting exposure and changing light in the same scene. Compare the geometry, allowing for differences in exposure and water. Performance uses touch emulation. No physical device test.
 
 [Front plan](../../../src/pilot/areas/MP1/frontPlan.ts) · [Recess and joinery](../../../src/pilot/areas/MP1/fronts.ts) · [Generator](../../../src/pilot/scene/architecture.ts) · [Measured scene intersections](after/inspection.json)
 
@@ -88,7 +94,7 @@ There is no traced ground door for edge 70. [Base](../../../src/slice.ts) uses t
 
 ## Reproduction and limits
 
-From the repository root after `npm ci`, use fresh output directories and run sequentially on local port 4769. Both scripts use Chromium and Mesa llvmpipe. The Base comparison retains the model’s standing surface and eye Y 1.798184. Captures are diagnostic and do not measure physical phone performance.
+From the repository root after `npm ci`, use fresh output directories. The current Afterlight capture uses port 4768. Base and the mesh comparison each use 4769, so run those separately. Both capture scripts use Chromium and Mesa llvmpipe. The Base comparison retains the model’s standing surface and eye Y 1.798184. Captures are diagnostic and do not measure physical phone performance.
 
 ```sh
 export PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium

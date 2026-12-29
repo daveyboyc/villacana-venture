@@ -20,7 +20,7 @@ async function inspect(before) {
         if (path) return git("show", baseline + ":" + path);
       },
     }] : [],
-    server: { host: "127.0.0.1", port: 0, hmr: false, watch: null },
+    server: { host: "127.0.0.1", port: 4769, strictPort: true, hmr: false, watch: null },
   });
   await server.listen();
   const page = await browser.newPage();
