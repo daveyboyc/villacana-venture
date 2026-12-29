@@ -6,6 +6,7 @@ import type { Mats } from "../scene/materials";
 import { MeshBuilder, type V3 } from "../util/mesh";
 import { pointInPoly, type P2 } from "../util/geom";
 import { x3Y } from "../areas/X3/plan";
+import type { BaseFamily } from "./baseLoader";
 import { resolveCoverage } from "./registry";
 
 const records = resolveCoverage(juanGrisPergolas.map(p => ({
@@ -14,9 +15,6 @@ const records = resolveCoverage(juanGrisPergolas.map(p => ({
   parts: ["wall", "bearer", "post-0", "post-1", ...Array.from({ length: p.beams }, (_, i) => "rafter-" + i)]
     .map(name => ({ id: p.id + ":" + name, collision: name.startsWith("post-") })),
 })));
-
-export const inheritJuanGris = typeof location === "undefined" ||
-  new URLSearchParams(location.search).get("inheritance") !== "off";
 
 // Every post is outside today's public route. Retain its actual footprint for
 // future lane work. Do not infer access from the presence of paving.
@@ -123,4 +121,18 @@ export function buildInheritedJuanGris(m: Mats, terrain: Material) {
     }
   });
   return root;
+}
+
+export function pergolaFamily(m: Mats, terrain: Material): BaseFamily {
+  return {
+    id: "juan-gris-pergolas",
+    shared: [m.painted, m.timberDark, m.ironBlack, m.terracotta, m.soil, terrain],
+    build(stage, solids) {
+      const group = buildInheritedJuanGris(m, terrain);
+      stage.add(group);
+      group.traverseVisible(o => {
+        if (o.userData.footprint) solids.push(o.userData.footprint);
+      });
+    },
+  };
 }

@@ -1,3 +1,5 @@
+import { baseLayer } from "../coverage/baseLoader";
+import { pergolaFamily } from "../coverage/juanGris";
 import { westOutline } from "./northPatios";
 import { atElenaCornerBed, atGateFrontage } from "./elenaLaneRepairs";
 import { groundBounds, streamDetails, surfaces } from "./sections";
@@ -48,6 +50,7 @@ import { buildMotes } from "./motes";
 export type Surface = "tile" | "glaze" | "pebble" | "deck" | "rubber";
 
 export interface World {
+  base?: ReturnType<typeof baseLayer>;
   sections?: ReturnType<typeof streamDetails>;
   group: THREE.Group;
   mats: Mats;
@@ -136,6 +139,9 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   group.add(buildW1(M,gmat));
   group.add(buildD2(M));
   group.add(buildE1(M, gmat));
+  const base = baseLayer(group.getObjectByName("X3")!, [
+    pergolaFamily(M, gmat),
+  ]);
   group.add(buildMP2(M,q.foliageDensity));
   group.add(buildPatios(M));
   group.add(buildNorthPoolSides(M));
@@ -317,5 +323,5 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   scene.add(group);
   progress(1, "Ready");
   const emitters = [...foliage.emitters, { x: MIDDLE_C[0], z: MIDDLE_C[1], kind: "pool" }, { x: POOL_C[0], z: POOL_C[1], kind: "pool" }];
-  return { group, sections, mats: M, arch, walkable, slide: slidePastRing, groundY, surfaceAt, coverAt, airs, lights, emitters, motes };
+  return { group, base, sections, mats: M, arch, walkable, slide: slidePastRing, groundY, surfaceAt, coverAt, airs, lights, emitters, motes };
 }
