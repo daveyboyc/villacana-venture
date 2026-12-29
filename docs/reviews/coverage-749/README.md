@@ -1,5 +1,12 @@
 # Which public routes in Afterlight join up · #749
 
+> **Not yet approved. Independent verification failed `898f1b33`. Read these corrections before using this page. The text, plan and JSON below are not fixed yet.**
+>
+> 1. **Wrong wall and owner.** The wall a visitor walks through at (−36.7, 27.5) is `picasso-recess-wall`, not the long car park wall. It belongs with #668, which reserves its data file, and #663 as neighbour. It does not belong with #666.
+> 2. **"13 of 25 streets are whole" is too high.** 11 can be walked end to end. `dali-coastal-access` is cut by the closed Dalí gate, and `silvia-north` stops 0.91 m short. The 13 only have reachable ground beside them all the way.
+> 3. **"45 drawn walls" is too high.** At least 8 are trunks, plants, posts or a pipe, and about 16 are gate-pier edges. The number counts places, not walls.
+> 4. IMG_2664 looks back up Silvia and does not show the Patricia crossing. #572 covers loading at joins, so it is a weak owner for the lawn island and the height jumps.
+
 [Issue #749](https://github.com/daveyboyc/villacana-venture/issues/749) · [Plan of the findings](../../coverage/walk/connectivity.svg) · [Every row](../../coverage/walk/connectivity.json) · [How to repeat it](../../coverage/walk/README.md#survey-the-whole-resort)
 
 **A visitor who starts at the normal entry can cross between all four Afterlight builds and get back, and is never trapped. Large parts of the mapped streets are still missing: 13 of 25 are whole, and 1,376 of 2,296 m has ground a visitor can reach.** This is a report. No access, ground, wall or gate was changed. It certifies no area, and nobody has confirmed public access for any mapped street, so "connected" means walkable in the game and nothing more.
