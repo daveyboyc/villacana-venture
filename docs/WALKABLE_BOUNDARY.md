@@ -4,11 +4,11 @@ The area David wants a visitor to be able to walk in, traced from his pen lines 
 
 ## Placement checks
 
-The ground PR removes `walkable_boundary.json` from `WORKFLOW_DATA` in `scripts/placement_verification.py`. The affected feature is `walkable_boundary.json:walkable-boundary`, declared by the geometry task `afterlight-walkable-boundary`. The ring and control points are unchanged. Seven provisional sections still need confirmation. Keep the placement gate closed pending the shared index slot after #742, #789 and #774 and independent placement review.
+The ground PR removes `walkable_boundary.json` from `WORKFLOW_DATA` in `scripts/placement_verification.py`. The affected feature is `walkable_boundary.json:walkable-boundary`, declared by the geometry task `afterlight-walkable-boundary`. The ring and control points are unchanged. Seven provisional sections still need confirmation. Follow the [shared index policy](WORKFLOW.md#shared-indexes). Keep placement blocked pending independent evidence for the outline and review of the [author packet](reviews/walkable-boundary/placement/comparison.md).
 
 ## Movement and measurement
 
-Within the line, authored walking surfaces and the five join strips take precedence. A wall, closed gate or other reserved obstruction on authored ground cannot become an opening just because Base has terrain underneath. Elsewhere Afterlight uses the same ground and solid inputs as Base. It checks the visitor radius, the water and the height of each step. A temporary surface uses the existing map image in unfinished parts of the resort. The overlay toggle only controls the line.
+Within the line, authored walking surfaces and the five join strips take precedence. A wall, closed gate or other reserved obstruction on authored ground cannot become an opening just because Base has terrain underneath. Elsewhere Afterlight uses the same ground and solid inputs as Base. Fallback also checks upright faces of Afterlight walls and clipped hedges. It checks the visitor radius, the water and the height of each step. A temporary surface uses the existing map image in unfinished parts of the resort. The overlay toggle only controls the line.
 
 Start `npm run dev -- --port 4792 --strictPort` and run the following from another shell.
 

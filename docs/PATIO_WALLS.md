@@ -35,9 +35,9 @@ inspected eight full repository photo copies and the Esri aerial. It does not
 grant measured placement approval. Concealed Elena east divisions, Cervantes
 partition joins and lightly photographed northern lanes still require evidence.
 
-Regenerate with `python3 scripts/build_patio_walls.py` after references/confidence
-are regenerated. `npm run build` does this automatically. Check freshness with
-`--check`, and run `python3 scripts/test_patio_walls.py`. This is an inventory and
+`npm run build` refreshes the patio wall inventory after confidence and references.
+Leave it to the [index workflow](WORKFLOW.md#shared-indexes). Check freshness with
+`python3 scripts/build_patio_walls.py --check`, and run `python3 scripts/test_patio_walls.py`. This is an inventory and
 estimation tool; physical tracing, wall-specific level decisions and 3D corrections
 remain work to complete against measured evidence.
 

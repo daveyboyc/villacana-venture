@@ -66,10 +66,10 @@ only explicit polylines are source **traces**. Hidden edges stay dashed/unresolv
    `data/reference_packs/<area>.json` using the public schema; move it into this
    folder only after observations are populated. An untouched seed deliberately
    fails validation.
-8. Generate and check the pack:
+8. Check the pack locally. Commit the source, review and PNG captures. Leave the [generated pack files](WORKFLOW.md#shared-indexes) to the workflow.
 
    ```bash
-   python3 scripts/build_reference_packs.py
+   npm run prebuild
    python3 scripts/build_reference_packs.py --check
    python3 scripts/test_reference_packs.py
    PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium node scripts/test_reference_pack_browser.cjs
