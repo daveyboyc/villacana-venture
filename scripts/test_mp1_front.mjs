@@ -35,6 +35,48 @@ try {
     assert.equal(ray.intersectObject(glass).length, inside ? 1 : 0, `glazing at u=${u}`);
   }
   assert.equal(lamps.length, front.lamps.length, "one lantern per planned position");
+
+  // #769. Edge 70, between the jog and the pergola. Keep the return and
+  // neighbouring patios out of this replacement, even with reversed winding.
+  const start = [-134.17, 78.50], end = [-138.19, 80.85];
+  const patio = frontOn(start, end);
+  assert.equal(patio.id, "middle-pool-north-patio-doors");
+  assert.equal(frontOn(end, start), patio);
+  assert.equal(patio.groundOnly, true);
+  assert.equal(frontOn(end, [-138.69, 79.99]), undefined);
+  assert.equal(frontOn(start, [-130.15, 76.15]), undefined);
+  const len = Math.hypot(4.02, 2.35);
+  const tangent = new Vector3(-4.02, 0, 2.35).normalize();
+  const normal = new Vector3(2.35, 0, 4.02).normalize();
+  const bay = { p: start, d: [tangent.x, tangent.z], n: [normal.x, normal.z], len, H: 5.93 };
+  const parts = new Proxy({}, { get: (target, key) => target[key] ??= new MeshBuilder() });
+  const lights = [];
+  photographedFront(parts, bay, patio, lights);
+  assert.equal(lights.length, 2);
+  assert.ok(Math.abs(lights[0].x - lights[1].x) > 2);
+  const meshes = Object.fromEntries(Object.entries(parts).map(([key, m]) => [key, new Mesh(m.build(), material)]));
+  const point = (offset, y, depth) => new Vector3(-136.18, y, 79.675)
+    .addScaledVector(tangent, offset).addScaledVector(normal, depth);
+  const inward = normal.clone().negate();
+  for (const offset of [-0.69, -0.23, 0.23, 0.69]) {
+    for (const y of [0.10, 0.65, 1.33, 2.05, 2.19]) {
+      const ray = new Raycaster(point(offset, y, 0.5), inward);
+      assert.equal(ray.intersectObject(meshes.stucco).length, 0, `plaster behind leaf ${offset} at ${y}`);
+      const [wood] = ray.intersectObjects([meshes.timber, meshes.timberDark]);
+      assert.ok(wood && wood.distance > 0.59 && wood.distance < 0.67);
+    }
+    const slats = new Raycaster(point(offset, 1.333, 0.5), inward).intersectObject(meshes.timber);
+    assert.equal(slats.length, 1, "one sloped louvre face per leaf");
+    assert.ok(slats[0].face.normal.y > 0);
+  }
+  for (const offset of [-0.96, 0.96])
+    assert.equal(new Raycaster(point(offset, 1, 0.5), inward).intersectObject(meshes.stucco).length, 1);
+  for (const offset of [-0.91, 0, 0.91]) {
+    // Rear edge of middle-pool-north-front-patio projects 36 mm off the wall.
+    const down = new Raycaster(point(offset, 0.3, 0.036), new Vector3(0, -1, 0));
+    assert.ok(Math.abs(down.intersectObject(meshes.terra)[0].point.y - 0.069) < 1e-5);
+    assert.ok(down.intersectObject(meshes.painted)[0].point.y > 0.022);
+  }
 } finally {
   await server.close();
 }

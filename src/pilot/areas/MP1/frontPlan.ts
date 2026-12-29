@@ -1,7 +1,7 @@
 import type { P2 } from "../../util/geom";
 
 /**
- * House fronts on the south and east sides of the middle pool.
+ * House fronts around the middle pool.
  *
  * South row: measured through the solved camera of the December 2020 view from an upper window across the pool
  * (reference/photos/02-pool-from-upper-floor-2020-12.png), on the mapped house line. Good to a few tenths of a metre.
@@ -16,7 +16,7 @@ export interface Opening {
   y: number;
   top: number;
   /** door: panelled pair; shutters: louvred pair; window: glazed, shutters folded back */
-  kind: "door" | "shutters" | "window";
+  kind: "door" | "shutters" | "window" | "patio-louvres";
   /** Plaster moulding over the head. */
   hood?: boolean;
   /** Shallow iron balcony rail across the opening. */
@@ -27,6 +27,8 @@ export interface Front {
   from: P2;
   to: P2;
   openings: Opening[];
+  /** Replace only the generated ground floor. Keep the upper fittings and planting. */
+  groundOnly?: boolean;
   /** Wall lanterns: [u, y]. */
   lamps: number[][];
   /** Flat plaster bay standing just proud of the wall, with a moulded top. */
@@ -47,6 +49,18 @@ const upstairs = ["reference/photos/02-pool-from-upper-floor-2020-12.png"];
 const east = ["IMG_2193.jpg", "IMG_2194.jpg", "IMG_2195.jpg"];
 
 export const fronts: Front[] = [
+  {
+    // #769, 6265601UF1366N_part1 edge 70. First arch from the pergola.
+    // Centre below the existing shutters. The hedge conceals the feet.
+    id: "middle-pool-north-patio-doors",
+    from: [-134.17, 78.5],
+    to: [-138.19, 80.85],
+    groundOnly: true,
+    openings: [{ u: 2.32825, width: 1.84, y: 0.065, top: 2.35, kind: "patio-louvres" }],
+    lamps: [[1.035, 1.57], [3.62, 1.57]],
+    confidence: "estimated",
+    evidence: ["IMG_2332.jpg", "IMG_2713.jpg", "IMG_2715.jpg", "IMG_2341.jpg"],
+  },
   {
     // Two houses as one straight wall. The map shows the balcony's roof as a projection; the wall behind it runs straight on.
     id: "middle-pool-south-west-fronts",
