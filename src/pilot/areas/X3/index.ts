@@ -1,3 +1,4 @@
+import { buildInheritedJuanGris, inheritJuanGris } from "../../coverage/juanGris";
 import { Group, Mesh, type Material } from "three";
 import { MeshBuilder } from "../../util/mesh";
 import type { Mats } from "../../scene/materials";
@@ -46,5 +47,6 @@ export function buildX3(m: Mats, terrain: Material): Group {
     mesh.name = "X3-" + (mat.name || "mesh");
     group.add(mesh);
   }
+  if (inheritJuanGris) group.add(buildInheritedJuanGris(m, terrain));
   return group;
 }
