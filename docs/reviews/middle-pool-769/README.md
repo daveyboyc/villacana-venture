@@ -2,7 +2,29 @@
 
 [Photo note #769](https://github.com/daveyboyc/villacana-venture/issues/769) · [Draft #774](https://github.com/daveyboyc/villacana-venture/pull/774) · [Wave 2 dispatch](../../resort-coverage/WAVE_2.md#dispatch-and-completion)
 
-**Evidence only.** The saved view shows a small barred window where the photos show dark louvred patio doors. The model is unchanged. Keep the note open and the patio private.
+**Built in Afterlight · independent replay pending.** The first arch behind the white parasol has four closed louvred leaves and white wall lanterns. The private patio stays closed. Keep #769 open until Villacana checks David’s camera on the final head. [Unfinished PR preview](https://daveyboyc.github.io/villacana-venture/pr-774/afterlight?cam=H1&pose=-134.610,86.510,-8.70,-16.28&autostart=1&q=performance&t=golden)
+
+## Builder comparison
+
+| David’s saved camera | Main c054507e | Candidate ce90a973 |
+| --- | --- | --- |
+| Performance · golden | [Barred window](main/note-performance-golden.jpg) | [Patio doors](after/note-performance-golden.jpg) |
+| Performance · midday | [Barred window](main/note-performance-midday.jpg) | [Patio doors](after/note-performance-midday.jpg) |
+
+[Front plan](../../../src/pilot/areas/MP1/frontPlan.ts) · [Recess and joinery](../../../src/pilot/areas/MP1/fronts.ts) · [Generator](../../../src/pilot/scene/architecture.ts) · [Measured scene intersections](after/inspection.json)
+
+* **Geometry.** The wall now wraps a shallow arch on edge 70. The generated ground window, reja, sill and backing plaster are gone. Keeping the original random draws preserves the upper window, angled shutters, downpipe and flowering climber. IMG_2341 shows the left lamp behind the small tree. IMG_2332 shows its counterpart to the right of the arch.
+* **Estimates.** The arch spans 1.84 m, reaches 2.35 m above local zero and returns 170 mm into the wall. Four leaves, blade spacing, light positions and threshold profile are provisional. The clay top at 69 mm stands 47 mm above the tiles. Its 80 mm projection carries it past their rear edge by about 44 mm. A low oblique showing both feet and a tile of known size would help resolve the unseen joint. No Base, footprint, level or placement approval.
+* **Support and occlusion.** At the marked offset a normal ray now finds a slat 129.6 mm inside the face, then dark timber. All 20 samples on the four leaves hit only wood. Both jambs are solid. At 50 mm from the wall the centre and both ends show clay, white riser and patio tile in order. All 1,620 indexed upper timber, glazing and terracotta vertex positions matched main.
+* **Access.** The assembled Performance world rejected all 4,284 patio grid points including the public join test. No new route or change to collision. The hedge and parasol still obscure part of the opening from the path.
+
+Reproduce with `node scripts/test_mp1_front.mjs` and `PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium node docs/reviews/middle-pool-769/inspect.mjs c054507e`. The [scene comparison](inspect.mjs) loads the three original renderer modules in a separate Vite session. It compares indexed triangles so discarded procedural vertices cannot count. The [original investigation](https://github.com/daveyboyc/villacana-venture/tree/c0c8cc64/docs/reviews/middle-pool-769) and its independent review below apply to the baseline only.
+
+**Checks and integration.** The MP1 test, typecheck, production build, Middle Pool checks, placement on regenerated evidence, source gate (six known failures) and scene gate (133 faults, none new or worse) passed on ce90a973. The scene retry used system Chromium because the bundled browser was absent. The isolated build changed only the three indexes reserved by #785. The Evidence graph job requires these committed before integration. See the [PR checkpoint](https://github.com/daveyboyc/villacana-venture/pull/774) for the latest checks and review status.
+
+## Baseline investigation · c0c8cc64
+
+The following records the original investigation before construction. The independent reviewer assessed the diagnosis only.
 
 ## Which opening
 
@@ -27,7 +49,7 @@ David wrote “Patio doors are missing” on build `b746d65`. The Elena south la
 
 **Confidence.** Strong evidence for this bay, dark louvres, a white recessed arch and a low tiled threshold. Full height is supported by the side return and other openings. No primary view measures the feet. None of the seven has a solved camera in [photo_poses.json](../../../data/photo_poses.json). A provisional comparison envelope is 1.6–1.9 m wide, crown 2.2–2.4 m above paving and four narrow leaves, based on the visible divisions and MP1’s existing shutter bays. Treat the 0.17 m reveal and a few centimetres of sill rise as test values only. Leaf articulation, width, depth and rise are unmeasured. No placement or height approval.
 
-## Construction dependencies
+## Construction dependencies at baseline
 
 [MP1’s north garden](../../../src/pilot/areas/MP1/northGarden.ts) reads [middle-pool-north-front-patio](../../../data/ground_plan_middle_pool.json) and the separate [middle-pool-north-terrace](../../../data/raised_terraces.json). The [patio renderer](../../../src/pilot/areas/MP1/patios.ts) draws the deck-side garden tiles at local Y 0.022. The +0.60 m soil strip under the hedge is a different surface. The two rear patio points project about 36 mm outside the wall plane. The standard MP1 sill extends only 20 mm outward. Probe that potential 16 mm gap at both jambs and the centre before accepting a sill. Preserve the floor, paths, pool, existing furniture and hedge.
 
@@ -92,6 +114,6 @@ The starting main was `29c99b4b`. Reservation `9f14d785` has the identical tree.
 
 The first SwiftShader screenshot run stalled and was stopped. The Mesa capture completed. The dev server warned about imports of public/map/skeleton.json. The Afterlight run reported no page exceptions. For the Layout retry the Chromium launcher used the Mesa options in [the MP1 helper](../../../scripts/pilot_MP1_views.cjs) with two software threads.
 
-**Handoff.** Main advanced to `c82daf05` during testing. #728 adds survey material and #778 adjusts recliner legs in the MP1 furnisher and NP2 furniture placement. Neither edits this bay. This branch stays on the reviewed baseline. Recheck the latest main, [#746 inventory handoff](https://github.com/daveyboyc/villacana-venture/issues/746#issuecomment-8184925551) and [#771 ledger handoff](https://github.com/daveyboyc/villacana-venture/pull/771#issuecomment-8184929307) before resuming. Only the coordinator controls integration. Keep #769 open.
+The original evidence handoff was at c0c8cc64. Construction resumed from c054507e for #769 by direct request. The updated review above supersedes that handoff.
 
 **Workflow lesson.** Include storey and observed vertical bounds in the inventory key for stacked openings. Use edge 70 as a negative test. An upstairs shutter-door sharing the window’s XZ must never satisfy a missing ground door.
