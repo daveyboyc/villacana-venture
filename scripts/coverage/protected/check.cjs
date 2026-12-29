@@ -138,6 +138,8 @@ function verify(report,dir,reference,blocked={}) {
   assert.deepEqual(report.views,JSON.parse(JSON.stringify(views)))
   assert.equal(report.pergolas.length,38)
   assert.equal(new Set(report.pergolas).size,38)
+  assert.equal(git('status','--porcelain','--','src','data','public','package-lock.json','vite.config.ts',
+    'pilot.html','slice.html','index.html','scripts/coverage/views.cjs'),'','dirty view inputs')
   const inputs=fingerprint()
   const refs=new Set(read('public/reference-index.json').references.map(r=>r.id))
   const expected=views.flatMap(v=>modes.flatMap(m=>lights.map(l=>[v,m,l])))
@@ -148,6 +150,11 @@ function verify(report,dir,reference,blocked={}) {
     assert.equal(row.inputHash,inputs,'stale capture '+row.id)
     assert(/^[a-f0-9]{40}$/.test(row.revision) && row.browser && row.recordedAt)
     checkCamera(v,row)
+    if (reference && !reference.partial) {
+      const old=reference.rows[i]
+      assert(Math.abs(old.camera.position[1]-row.camera.position[1])<.02,'eye moved '+v.id)
+      assert.equal(old.camera.walkable,row.camera.walkable,'walkability changed '+v.id)
+    }
     assert(refs.has(v.photo+'.jpg') && fs.statSync('public/photos-ref/'+v.photo+'.jpg').size)
     const file=path.join(dir,nameOf(v,m,l)+'.jpg')
     assert.equal(checksum(file),row.sha256,'changed image '+file)
@@ -159,7 +166,27 @@ function verify(report,dir,reference,blocked={}) {
   for (const link of base.links) for (const id of link.views) assert(views.some(v=>v.id===id))
   return {statuses,base}
 }
-module.exports={checkCamera,decode,frameStatus,checkProps,checkPerformance,collect,verify,anchor,images,read,nameOf}
+module.exports={compareImages,checkCamera,decode,frameStatus,checkProps,checkPerformance,collect,verify,anchor,images,read,nameOf}
+
+// Rank for inspection rather than using a JPEG difference to certify a scene.
+// The maximum local average keeps small changes visible in the review queue.
+function compareImages(report,reference,out) {
+  const changed=report.rows.filter((r,i)=>r.sha256!==reference.rows[i].sha256)
+    .map(r=>nameOf(r,r.mode,r.light)+'.jpg')
+  if (!changed.length) return []
+  const code=`
+import json,os,sys
+from PIL import Image,ImageChops,ImageStat
+for name in sys.argv[3:]:
+    with Image.open(os.path.join(sys.argv[1],name)) as a, Image.open(os.path.join(sys.argv[2],name)) as b:
+        diff=ImageChops.difference(a,b)
+        cells=diff.resize((24,16), Image.Resampling.BOX)
+        print(json.dumps(dict(file=name,meanRGB=ImageStat.Stat(diff).mean,
+                             peakCell=max(v for _,v in cells.getextrema()))))
+`
+  return execFileSync('python3',['-c',code,images,out,...changed],{encoding:'utf8',maxBuffer:2000000})
+    .trim().split('\n').map(line=>JSON.parse(line)).sort((a,b)=>b.peakCell-a.peakCell)
+}
 
 function runCheck({out,phase,certify,rollback}) {
   const baseline=path.join(anchor,'baseline.json')
@@ -172,11 +199,17 @@ function runCheck({out,phase,certify,rollback}) {
   const {statuses,base}=verify(report,frozen?images:out,reference,blocked)
   const gallery=require('./gallery.cjs').gallery({...report,statuses})
   if (phase==='assemble') {
-    fs.writeFileSync(path.join(out,'cameras.md'),gallery)
     assert(!frozen,'Assemble into a fresh capture directory')
+    fs.writeFileSync(path.join(out,'cameras.md'),gallery)
     fs.writeFileSync(path.join(out,'baseline.json'),JSON.stringify({...report,statuses,base},null,2)+'\n')
   } else {
     assert.deepEqual(reference.base,base,'#748 input changed')
+    if (!frozen) {
+      assert.deepEqual(statuses,reference.statuses,'sightline status changed')
+      const differences=compareImages(report,reference,out)
+      fs.writeFileSync(path.join(out,'differences.json'),JSON.stringify(differences,null,2)+'\n')
+      console.log(differences.length,'images differ. Review differences.json in order of local pixel change.')
+    }
     if (frozen) {
       assert.deepEqual(report.statuses,statuses)
       assert.equal(fs.readFileSync(path.join(images,'../cameras.md'),'utf8'),gallery,'stale camera index')

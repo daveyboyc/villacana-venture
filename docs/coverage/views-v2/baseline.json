@@ -2239,6 +2239,68 @@
       "browser": "156.0.8078.79",
       "recordedAt": "2026-12-29T13:56:19.008Z",
       "rollback": false,
+      "id": "H1",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -155.33,
+          2.482342715736041,
+          38.82
+        ],
+        "yaw": 240.29000000000002,
+        "pitch": -10,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "466a57ecbfc594132cc06c4d813df8e386e7707f6bd3efe8b4b1ababede9749c",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "H1",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -155.33,
+          2.482342715736041,
+          38.82
+        ],
+        "yaw": 240.29000000000002,
+        "pitch": -10,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "3d07b816f83d05c9c78b8bc412cc5f1270b89613137ad573f7f8ce2c42d641cb",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
       "id": "H9",
       "mode": "layout",
       "light": "midday",
@@ -2293,6 +2355,68 @@
       ],
       "dpr": 1,
       "sha256": "b91debe6e071be7f1fd8734a148a3e53a788a5f02a3a801d6507fc516e65bf19",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "H9",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -158.1,
+          2.6607000000000003,
+          42.68
+        ],
+        "yaw": 330.29,
+        "pitch": -13.000000000000002,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "27d4eceacba2a2e1b2263866619b30ed3d5f0a38949ac74508ecf35c8134834a",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "H9",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -158.1,
+          2.6607000000000003,
+          42.68
+        ],
+        "yaw": 330.29,
+        "pitch": -13.000000000000002,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "9543ccfe235073f5f06e432d71b48572f046dddfb1e02afe05425ab7f760981f",
       "findings": []
     },
     {
@@ -2363,6 +2487,68 @@
       "browser": "156.0.8078.79",
       "recordedAt": "2026-12-29T13:56:19.008Z",
       "rollback": false,
+      "id": "H2",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -153.56,
+          2.3500500000000004,
+          38.15
+        ],
+        "yaw": 240.29000000000002,
+        "pitch": -21,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "3bbe4d05a02fd4ee38cf48343ccf3d7e21c81269f14b2c1b40ec3af0f8ebad35",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "H2",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -153.56,
+          2.3500500000000004,
+          38.15
+        ],
+        "yaw": 240.29000000000002,
+        "pitch": -21,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "00f5e02982dce8468513656c724df9e20335e23ba5d1c8ca448cdaf3676912c9",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
       "id": "H12",
       "mode": "layout",
       "light": "midday",
@@ -2417,6 +2603,68 @@
       ],
       "dpr": 1,
       "sha256": "52e9a8507eb283ef2219822ddab00ae8f3b1945ec89dfb553acee1bed29f8cb3",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "H12",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -145.35,
+          2.3136500000000004,
+          52.76
+        ],
+        "yaw": 308.00000000000006,
+        "pitch": -4,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "8230466c8fc7e2962b71d06264ca3f35a1bdcd5a2a790fe2b9bf6b4e50cbe31d",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "H12",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -145.35,
+          2.3136500000000004,
+          52.76
+        ],
+        "yaw": 308.00000000000006,
+        "pitch": -4,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "f263e5ada2cddb46c8d0b37cc05ad243a0f5172d604c95397875dd7d2c76cf7b",
       "findings": []
     },
     {
@@ -2487,6 +2735,68 @@
       "browser": "156.0.8078.79",
       "recordedAt": "2026-12-29T13:56:19.008Z",
       "rollback": false,
+      "id": "H6",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -153.77,
+          2.3793000000000006,
+          38.905
+        ],
+        "yaw": 325,
+        "pitch": -8,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "7e4e95da475a9b5c1bb363ddf833d72c4a3dce9abaaedb949421abcbd500179b",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "H6",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -153.77,
+          2.3793000000000006,
+          38.905
+        ],
+        "yaw": 325,
+        "pitch": -8,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "56cb3d394068ba1389f27d188af1ded9c27bac57778b552506af75aaa15034df",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
       "id": "H14",
       "mode": "layout",
       "light": "midday",
@@ -2541,6 +2851,68 @@
       ],
       "dpr": 1,
       "sha256": "0c60948ccb20deff7f148f744e96bb66111eb3327883de3dcf6079435ae8cd01",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "H14",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -153.55,
+          2.21,
+          58.01
+        ],
+        "yaw": 148,
+        "pitch": -7,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "9962d8724edda8f144b6c6c747b55eda0cdf1a44877ea62eac0b1841e733b8d4",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "H14",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -153.55,
+          2.21,
+          58.01
+        ],
+        "yaw": 148,
+        "pitch": -7,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "525168cce44d22818842b949095bc0a8930e93199e521a76fa2012e7ec6e6a07",
       "findings": []
     },
     {
@@ -2611,6 +2983,68 @@
       "browser": "156.0.8078.79",
       "recordedAt": "2026-12-29T13:56:19.008Z",
       "rollback": false,
+      "id": "H21",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -152.46,
+          2.2142093317740876,
+          58.47
+        ],
+        "yaw": 228.99999999999997,
+        "pitch": -47,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "32328aedde414800b5d14c17ecba1b1ea7cfcc9d189287f0f77ab3bc18f13e20",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "H21",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -152.46,
+          2.2142093317740876,
+          58.47
+        ],
+        "yaw": 228.99999999999997,
+        "pitch": -47,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "8d5f4a77339b087235258c9a030517e99f521a3cd7b60d60312e323387968696",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
       "id": "H11",
       "mode": "layout",
       "light": "midday",
@@ -2665,6 +3099,68 @@
       ],
       "dpr": 1,
       "sha256": "0585d484c13b96baa7732870cf52aaf0445a21743fb1ec6bb19258dc1304476b",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "H11",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -151.8,
+          2.2498528089962315,
+          56.7
+        ],
+        "yaw": 238.99999999999997,
+        "pitch": -10.999999999999998,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "8a7afe933ea5fc4d4766cc037ca001d2dbefc74c56eeb7b32b422fd80cc93c54",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "H11",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -151.8,
+          2.2498528089962315,
+          56.7
+        ],
+        "yaw": 238.99999999999997,
+        "pitch": -10.999999999999998,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "6d1c3d68a47104f3e529fa45b359e78ee97e4937996b7b437ab98041b72c8f8d",
       "findings": []
     },
     {
@@ -2735,6 +3231,68 @@
       "browser": "156.0.8078.79",
       "recordedAt": "2026-12-29T13:56:19.008Z",
       "rollback": false,
+      "id": "H18",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -168.25,
+          2.8426,
+          66.52
+        ],
+        "yaw": 198.00000000000003,
+        "pitch": -3,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "49d6fad1b13f36e4641c18ffe914627a73c3babae4a36c844f40633e664aa5a3",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "H18",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -168.25,
+          2.8426,
+          66.52
+        ],
+        "yaw": 198.00000000000003,
+        "pitch": -3,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "dbb5bc9c89c34d8755511eea5f1522b728c2253d7a306b77729ba289c2773227",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
       "id": "H4",
       "mode": "layout",
       "light": "midday",
@@ -2789,6 +3347,68 @@
       ],
       "dpr": 1,
       "sha256": "ffa90e2fc5f8a3782d9a67b47278fe604a281eb9ccc3c8b980c5a0f59dc6622d",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "H4",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -170.18,
+          2.8622,
+          70.26
+        ],
+        "yaw": 162,
+        "pitch": -5,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "ea3b1cc00e55f40c4fbcb981ec1e1d6381f5a64aedbe9f94bd148e61b83fe7e4",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "H4",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -170.18,
+          2.8622,
+          70.26
+        ],
+        "yaw": 162,
+        "pitch": -5,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "cbc91effe75fcd89ccccb1ce080f5a01e3a54921bd4ae51d55ef3cc41a7711f6",
       "findings": []
     },
     {
@@ -2859,6 +3479,68 @@
       "browser": "156.0.8078.79",
       "recordedAt": "2026-12-29T13:56:19.008Z",
       "rollback": false,
+      "id": "H5",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -168.75,
+          2.87,
+          74.6
+        ],
+        "yaw": 342,
+        "pitch": 2,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "43f2067b6934f9cd267d5699d443dadf8eab2d5b26d478caeea01efbd4d8aceb",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "H5",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -168.75,
+          2.87,
+          74.6
+        ],
+        "yaw": 342,
+        "pitch": 2,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "66f446bf52246410b2c887cba38de74f88a1301a68af4bb395b1a62e1e32d690",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
       "id": "W1",
       "mode": "layout",
       "light": "midday",
@@ -2913,6 +3595,68 @@
       ],
       "dpr": 1,
       "sha256": "edb98a9c3a99f6ab25a27a37c97f37cc17a48c8dd49b9c2f41efc8886e3bfe7f",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "W1",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -169.79521,
+          2.847116925,
+          67.423385
+        ],
+        "yaw": 239.2,
+        "pitch": -10.999999999999998,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "e54149bc6f5658c6e486df64901f7b45ea1e0e6f08df824b6a645e6702393e7e",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "W1",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -169.79521,
+          2.847116925,
+          67.423385
+        ],
+        "yaw": 239.2,
+        "pitch": -10.999999999999998,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "176f5dac26fdd03f606d31c191343b2f0bd0d8c3167e0ea9ef5beb1913e9e524",
       "findings": []
     },
     {
@@ -2983,6 +3727,68 @@
       "browser": "156.0.8078.79",
       "recordedAt": "2026-12-29T13:56:19.008Z",
       "rollback": false,
+      "id": "W1E",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -180.18272,
+          2.8890511750000005,
+          73.824325
+        ],
+        "yaw": 59,
+        "pitch": -8,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "c7e3a8ab91e780ff4c5661bbda001b5392210254fc54b64544ca468489f49ba2",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "W1E",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -180.18272,
+          2.8890511750000005,
+          73.824325
+        ],
+        "yaw": 59,
+        "pitch": -8,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "0937c7bddf86ae020194ad5791c990facf99599a6f8e3e8ed4adfcb92cd58125",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
       "id": "H8",
       "mode": "layout",
       "light": "midday",
@@ -3037,6 +3843,68 @@
       ],
       "dpr": 1,
       "sha256": "104cf3447c0ae10efac879e834869c44acb4d972b49dcb2d38ad7448d9cbb90b",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "H8",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -183.1,
+          2.5,
+          24.6
+        ],
+        "yaw": 78,
+        "pitch": -7,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "47ba0f2c394ba1534d0ea78692e131907b3d2bbdf23ad76712b6ffa7b38eb1b2",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "H8",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -183.1,
+          2.5,
+          24.6
+        ],
+        "yaw": 78,
+        "pitch": -7,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "66c4c6b3df63662befd856cd822c834bc529095e99bed1d463da943c89635475",
       "findings": []
     },
     {
@@ -3107,6 +3975,68 @@
       "browser": "156.0.8078.79",
       "recordedAt": "2026-12-29T13:56:19.008Z",
       "rollback": false,
+      "id": "NP1",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -173.77,
+          2.5,
+          14.33
+        ],
+        "yaw": 349.99999999999994,
+        "pitch": 4,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "000a4bebb17407f42f251910b8277f5343f3ff423bd76ead75f98c4ac4fb6daa",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "NP1",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -173.77,
+          2.5,
+          14.33
+        ],
+        "yaw": 349.99999999999994,
+        "pitch": 4,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "273192f7e61ea3d0c7b86c42a7c49e38c33fb7243f431841ab47112d8f275449",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
       "id": "NP6",
       "mode": "layout",
       "light": "midday",
@@ -3161,6 +4091,68 @@
       ],
       "dpr": 1,
       "sha256": "d67c25463e43de16a2aea7e58b61e1394ef68aec5cc9a0eaea75617bac3b7c68",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "NP6",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -162.35,
+          2.4548500000000004,
+          22.56
+        ],
+        "yaw": 170,
+        "pitch": -8,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "f8db3dd301591ef3126cbfdf69c8e013aca599953f3fbb2fbe643e998ff43cf1",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "NP6",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -162.35,
+          2.4548500000000004,
+          22.56
+        ],
+        "yaw": 170,
+        "pitch": -8,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "ac7e52c2fb40d017a9f1feceb6624c74a349ae65bd38e5cf94eee6b8e1c52abc",
       "findings": []
     },
     {
@@ -3231,6 +4223,68 @@
       "browser": "156.0.8078.79",
       "recordedAt": "2026-12-29T13:56:19.008Z",
       "rollback": false,
+      "id": "NP7",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -165.09,
+          2.4309000000000003,
+          18.7
+        ],
+        "yaw": 164.99999999999997,
+        "pitch": -4,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "1b752331bdaa8a3360b02c1d44de4f53ca4109fd01f328d55f4f459ef1b15230",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "NP7",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -165.09,
+          2.4309000000000003,
+          18.7
+        ],
+        "yaw": 164.99999999999997,
+        "pitch": -4,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "a4d84698148f97e3a8a3d01a813a3020e99c5f6f772c5752204255c2432fd3c9",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
       "id": "H15",
       "mode": "layout",
       "light": "midday",
@@ -3285,6 +4339,68 @@
       ],
       "dpr": 1,
       "sha256": "bc12c2be2cf53b079f4396c456957ce3a7a38e392683a4e6dcb39b4cfc9f7584",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "H15",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -138.37,
+          2.3487999999999998,
+          82.54
+        ],
+        "yaw": 145,
+        "pitch": -6,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "8dc4ea4370cfee5ba594345e7d9cc913ce0ba90fc53307deb7ee720bf8d92317",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "H15",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -138.37,
+          2.3487999999999998,
+          82.54
+        ],
+        "yaw": 145,
+        "pitch": -6,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "1d2d73d1ba3052e4fbb2aba9c6f367d682a64bb27635598f17cae117c856b7fd",
       "findings": []
     },
     {
@@ -3355,6 +4471,68 @@
       "browser": "156.0.8078.79",
       "recordedAt": "2026-12-29T13:56:19.008Z",
       "rollback": false,
+      "id": "H16",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -136.5,
+          1.7325000000000002,
+          93
+        ],
+        "yaw": 78,
+        "pitch": -10.999999999999998,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "f640dfaae9dbb7a291b7bd39e4ea2987ab403aacc96ac7da254d570c11e350c0",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "H16",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -136.5,
+          1.7325000000000002,
+          93
+        ],
+        "yaw": 78,
+        "pitch": -10.999999999999998,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "4d8f93b283d1b467ee61de37bbc913ea6e36d09b57fff1a0b9044bb028b17e7c",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
       "id": "MP1",
       "mode": "layout",
       "light": "midday",
@@ -3409,6 +4587,68 @@
       ],
       "dpr": 1,
       "sha256": "161e6633e9202038933700f929ff995567cb3f47bf385da8c16e32397ba96143",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "MP1",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -137,
+          1.83,
+          88.24
+        ],
+        "yaw": 249,
+        "pitch": -17,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "c02803d9c7d2997580e96b29f3fc864fb78b39c3f7266e55eecb23ed28206d99",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "MP1",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -137,
+          1.83,
+          88.24
+        ],
+        "yaw": 249,
+        "pitch": -17,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "c30f5bff9e8b6bd78156fcb4d26e5245957636a8e9c1e34e98a25e09d71e1cf4",
       "findings": []
     },
     {
@@ -3479,6 +4719,68 @@
       "browser": "156.0.8078.79",
       "recordedAt": "2026-12-29T13:56:19.008Z",
       "rollback": false,
+      "id": "MP1R",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -142.29,
+          2.453101810615083,
+          90.88
+        ],
+        "yaw": 70,
+        "pitch": -19,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "b3874e49d53262b46f485ac21d0e1aa194d343e861aebe96c263d00b1526f9da",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "MP1R",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -142.29,
+          2.453101810615083,
+          90.88
+        ],
+        "yaw": 70,
+        "pitch": -19,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "8399de21cbc89aadde391ba2e9498cb8cbf11c5a223143f6e265575de44d9a6b",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
       "id": "MP2",
       "mode": "layout",
       "light": "midday",
@@ -3533,6 +4835,68 @@
       ],
       "dpr": 1,
       "sha256": "e0aa6469d0aa702299ac30b6d39bdc83e71b2c694479708557895a3b726acc5a",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "MP2",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -127.23634865638495,
+          1.612261393223808,
+          102.61289179536118
+        ],
+        "yaw": 148.56,
+        "pitch": -12,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "d89a587a1d0ca3e209a1f250f697ed9a7fbc4f92cb0c3c093d2dd5d9eb1f2334",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "MP2",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -127.23634865638495,
+          1.612261393223808,
+          102.61289179536118
+        ],
+        "yaw": 148.56,
+        "pitch": -12,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "dcf6b5921c42b846d6c1e7794d9ea56306d6098bc303f6544889ad9d3ff4f2c4",
       "findings": []
     },
     {
@@ -3603,6 +4967,68 @@
       "browser": "156.0.8078.79",
       "recordedAt": "2026-12-29T13:56:19.008Z",
       "rollback": false,
+      "id": "MP2R",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -120.34000777381387,
+          1.8182115585898595,
+          114.16116363279983
+        ],
+        "yaw": 329,
+        "pitch": -10.999999999999998,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "e07fb576d851bfbd72a6b5b84dd5073b1e7ab91708482b69e08d8e5de90852ad",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "MP2R",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -120.34000777381387,
+          1.8182115585898595,
+          114.16116363279983
+        ],
+        "yaw": 329,
+        "pitch": -10.999999999999998,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "d443f9ecad006ebe4d49c98988ee64e995a11c940b1c7267f157c09668f6e6d3",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
       "id": "D2",
       "mode": "layout",
       "light": "midday",
@@ -3657,6 +5083,68 @@
       ],
       "dpr": 1,
       "sha256": "f32a558bff523f78e7a077ebf3cc3246f2cdec6c84e2364e91081f9e41a62c19",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "D2",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -194.62,
+          3.0652,
+          82.22
+        ],
+        "yaw": 153.53,
+        "pitch": -8,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "b1e5e8f3ad368dc666b0baf21595568be381c7b4dbb4e0b14cbeb9329aa0833b",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "D2",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -194.62,
+          3.0652,
+          82.22
+        ],
+        "yaw": 153.53,
+        "pitch": -8,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "0a04321ff8cde93d6e0d74f8b99202daf91483533b24a4aa1c0cb2591deabbcc",
       "findings": []
     },
     {
@@ -3727,6 +5215,68 @@
       "browser": "156.0.8078.79",
       "recordedAt": "2026-12-29T13:56:19.008Z",
       "rollback": false,
+      "id": "D2R",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -174.072065,
+          2.7347813500000004,
+          123.487328
+        ],
+        "yaw": 333.53,
+        "pitch": -9,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "3a772032ad911e3172dce059b87cd4e3783993017612105145af01e6c352768f",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "D2R",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -174.072065,
+          2.7347813500000004,
+          123.487328
+        ],
+        "yaw": 333.53,
+        "pitch": -9,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "dd73b7e79c116a354673400c78b50b4c2a728e82f93bef2b6555a8aaff520a56",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
       "id": "X3A",
       "mode": "layout",
       "light": "midday",
@@ -3781,6 +5331,68 @@
       ],
       "dpr": 1,
       "sha256": "f01f96530b25f79c9ad8c74de2f57b3275cb65f130cca3346cd705f9bdeb2809",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "X3A",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -88.5,
+          1.9225,
+          19
+        ],
+        "yaw": 59,
+        "pitch": -8,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "ca740fa635b3e584e4d9a30b0dc2b130d4b1d2194620b8291bdafb4181ed8c87",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "X3A",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -88.5,
+          1.9225,
+          19
+        ],
+        "yaw": 59,
+        "pitch": -8,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "560af1e0eef27266f1d26596d7cc0d5592a567a5af8d0570667aeafe2307a6aa",
       "findings": []
     },
     {
@@ -3851,6 +5463,68 @@
       "browser": "156.0.8078.79",
       "recordedAt": "2026-12-29T13:56:19.008Z",
       "rollback": false,
+      "id": "X3B",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -75.2,
+          1.8296072900619713,
+          11
+        ],
+        "yaw": 238.99999999999997,
+        "pitch": -10,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "dfe43b88942a0020575d79587d0649b8dfa69e82cb30f0c563a2d660b16b4aef",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "X3B",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -75.2,
+          1.8296072900619713,
+          11
+        ],
+        "yaw": 238.99999999999997,
+        "pitch": -10,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "e3a2fa035cb5e0370152e915f5800146aff7f4990e4cc1008d082602d4cdd634",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
       "id": "X3K",
       "mode": "layout",
       "light": "midday",
@@ -3905,6 +5579,68 @@
       ],
       "dpr": 1,
       "sha256": "fcadf4f97c34cf76e174c23160feb469d6c832a69acbdcdbdb6d300c152ec36c",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "X3K",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          27.6,
+          -0.33657623786983315,
+          98.1
+        ],
+        "yaw": 321,
+        "pitch": -10.999999999999998,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "62f8271796f78f9c3dfe9799765f4fba6cd0a049267bb86d618b99916025d48f",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "X3K",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          27.6,
+          -0.33657623786983315,
+          98.1
+        ],
+        "yaw": 321,
+        "pitch": -10.999999999999998,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "0969d125dc4fb63c9147b05bb46c90a4134173efd2d51aee43730ed9c0cfd095",
       "findings": []
     },
     {
@@ -3975,6 +5711,68 @@
       "browser": "156.0.8078.79",
       "recordedAt": "2026-12-29T13:56:19.008Z",
       "rollback": false,
+      "id": "X3C",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -107.8,
+          2.9155000000000006,
+          -61.9
+        ],
+        "yaw": 258,
+        "pitch": -12,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "a5b971dd6c9642123c2f8dd5d8dcbd28c70e4b17b8b3aa039a0f586ffd6f79fd",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "X3C",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -107.8,
+          2.9155000000000006,
+          -61.9
+        ],
+        "yaw": 258,
+        "pitch": -12,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "2627c16747b6b56160375954f33d11e5dcf29ad1cc7e65783d5cf9c59a2385a8",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
       "id": "E2",
       "mode": "layout",
       "light": "midday",
@@ -4029,6 +5827,68 @@
       ],
       "dpr": 1,
       "sha256": "44437d7cd5bd6115258de64defecfcc19bcf6850f260e58b62eb28f7672e4bda",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "E2",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -110.77848750179398,
+          1.6469291766169332,
+          80.60734782159265
+        ],
+        "yaw": 59.60000000000001,
+        "pitch": -10.999999999999998,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "5817b086258e9cc4c8f3ec73f1b23b20134ffba4902f79e1ff9a4ea0be6bcadf",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "E2",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -110.77848750179398,
+          1.6469291766169332,
+          80.60734782159265
+        ],
+        "yaw": 59.60000000000001,
+        "pitch": -10.999999999999998,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "c2bafcf2c472763cb7eb4b55445b0b8929f26e56a6c3dcf9d8e8e54f828977c4",
       "findings": []
     },
     {
@@ -4099,6 +5959,68 @@
       "browser": "156.0.8078.79",
       "recordedAt": "2026-12-29T13:56:19.008Z",
       "rollback": false,
+      "id": "E2A",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -100.4211762593996,
+          1.4312590588308023,
+          74.53724660100572
+        ],
+        "yaw": 239.6,
+        "pitch": -12,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "a4c92628ae0e4139384f2b11f2afb1008979a27f87b87b108703a57ac50f8cc1",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "E2A",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -100.4211762593996,
+          1.4312590588308023,
+          74.53724660100572
+        ],
+        "yaw": 239.6,
+        "pitch": -12,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "59949da44b747f0f18edad2709967bfa9921e7fd5c0e18b784e29cb425d4ff40",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
       "id": "J2",
       "mode": "layout",
       "light": "midday",
@@ -4153,6 +6075,68 @@
       ],
       "dpr": 1,
       "sha256": "243105fb819dbfec2de8e5711a9fe25112dfea80a376777570c85de6dc160eb0",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "J2",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -37.1584554589585,
+          1.3542077227052076,
+          135.38300341946984
+        ],
+        "yaw": 239.99999999999997,
+        "pitch": -12,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "3fdfa8c6e08ade97494c3d1f218ca824c23bfafdc491a1b64f44ee4aae971591",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "J2",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -37.1584554589585,
+          1.3542077227052076,
+          135.38300341946984
+        ],
+        "yaw": 239.99999999999997,
+        "pitch": -12,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "9712245c090aa11b8079e57071bed4908a9dc0bd6b901c89d61f36bd9ff80ee3",
       "findings": []
     },
     {
@@ -4223,6 +6207,68 @@
       "browser": "156.0.8078.79",
       "recordedAt": "2026-12-29T13:56:19.008Z",
       "rollback": false,
+      "id": "J2E",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -42.35084235849908,
+          1.3274035842312433,
+          138.38951606462524
+        ],
+        "yaw": 39,
+        "pitch": -32,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "aede967d4afb10388fae7e519dad4b42e7de1bbc26cc403b4e608aadfe1caf5c",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "J2E",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -42.35084235849908,
+          1.3274035842312433,
+          138.38951606462524
+        ],
+        "yaw": 39,
+        "pitch": -32,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "618bb1cd00be9dbe6ff0cea976d0c6582afaf9ca826ae9605159ff93d37c84ea",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
       "id": "J2C",
       "mode": "layout",
       "light": "midday",
@@ -4277,6 +6323,68 @@
       ],
       "dpr": 1,
       "sha256": "9be9e69e0659838c3046460a8c2ca638129b8c3e218831f6bfcdae2639f16489",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "J2C",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -19.77569658771744,
+          1.0904477657072844,
+          127.16684287915113
+        ],
+        "yaw": 329.99999999999994,
+        "pitch": -14,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "aab2e7dd2138fc3bc26dca2c9854fb7bc22ead5c653961e6554b45fb71958a74",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "J2C",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -19.77569658771744,
+          1.0904477657072844,
+          127.16684287915113
+        ],
+        "yaw": 329.99999999999994,
+        "pitch": -14,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "309efd1cb7c2d58f1909ea7fe9358b2daa1556069e8b8d3936c34a46d8429d2a",
       "findings": []
     },
     {
@@ -4347,6 +6455,68 @@
       "browser": "156.0.8078.79",
       "recordedAt": "2026-12-29T13:56:19.008Z",
       "rollback": false,
+      "id": "J2D",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -23.583945938247602,
+          1.2676432374645663,
+          120.58981947306638
+        ],
+        "yaw": 150.00000000000003,
+        "pitch": -16,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "c86df3c43867659805ca0f8391f0d955357f2f6d0e9abf1a4fd5eaebaf7f4139",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "J2D",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -23.583945938247602,
+          1.2676432374645663,
+          120.58981947306638
+        ],
+        "yaw": 150.00000000000003,
+        "pitch": -16,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "9aaeaf39044c39e35c22d2ab61e3a0c0d98914d817e1b0b503a47ae963a75806",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
       "id": "L3",
       "mode": "layout",
       "light": "midday",
@@ -4401,6 +6571,68 @@
       ],
       "dpr": 1,
       "sha256": "3105b657580840b2eeec74a8b07565c4589fd3370cc6a4044f47e975090a2897",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "L3",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -120.92,
+          2.3778498679448963,
+          216.71
+        ],
+        "yaw": 58,
+        "pitch": -5,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "db1574f33a42f80f1fe9b78821afdf7fc3bc0b9a6a8ad3a7458b6206cbf8b34b",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "L3",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -120.92,
+          2.3778498679448963,
+          216.71
+        ],
+        "yaw": 58,
+        "pitch": -5,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "421cff53c71ca609d8e68f190973ea68ebcc2908057b86e103be4346e68c576b",
       "findings": []
     },
     {
@@ -4471,6 +6703,68 @@
       "browser": "156.0.8078.79",
       "recordedAt": "2026-12-29T13:56:19.008Z",
       "rollback": false,
+      "id": "L3R",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -94.2,
+          2.213,
+          200
+        ],
+        "yaw": 238,
+        "pitch": -7,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "6349e91c4a78d747119258cd4622797f8636d57c36ab46b09d1feae36b245a25",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "L3R",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -94.2,
+          2.213,
+          200
+        ],
+        "yaw": 238,
+        "pitch": -7,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "f93bb61ea2db82b69953437f7ea39b8f9029c53494b355948143c45521b7baa9",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
       "id": "L3D",
       "mode": "layout",
       "light": "midday",
@@ -4525,6 +6819,68 @@
       ],
       "dpr": 1,
       "sha256": "fa0d80010ff2da80a5c440ff7c1188eb50225f6dab1dee2cb4e420962c1dc274",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "L3D",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -91,
+          1.8900000000000001,
+          197
+        ],
+        "yaw": 17,
+        "pitch": -9,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "f61c1b0ca3109243a0d161046cc4bf3bb53aaf560ecee29ed45a9fe058a08830",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "L3D",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -91,
+          1.8900000000000001,
+          197
+        ],
+        "yaw": 17,
+        "pitch": -9,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "238866bdd9f13d6510fc414ddf64d4ba8adc32c5aa678388e5600ed51d12673f",
       "findings": []
     },
     {
@@ -4595,6 +6951,68 @@
       "browser": "156.0.8078.79",
       "recordedAt": "2026-12-29T13:56:19.008Z",
       "rollback": false,
+      "id": "P2",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -120.7,
+          1.7826247858315143,
+          230
+        ],
+        "yaw": 228.99999999999997,
+        "pitch": -6,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "4ca7b178debeed28a4acd8c5663dbe0233907fa791fa0e01141c0b08eb1ea76e",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "P2",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -120.7,
+          1.7826247858315143,
+          230
+        ],
+        "yaw": 228.99999999999997,
+        "pitch": -6,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "17d433a5c8354cbcfbd03ce696c98796bf0518b2f23bb41f93ddcd31ebe93269",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
       "id": "P2A",
       "mode": "layout",
       "light": "midday",
@@ -4649,6 +7067,68 @@
       ],
       "dpr": 1,
       "sha256": "4daac9bcfa043530b9a3fc182797aabc6d5194d648c9c8d92deb453922aab894",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "P2A",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -125.6,
+          1.6638925430515115,
+          234.7
+        ],
+        "yaw": 42,
+        "pitch": -10,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "a93597bc5a90be4a536ed899074c5c3518f601a7d4b98ac49c25a6f607ebb819",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "P2A",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -125.6,
+          1.6638925430515115,
+          234.7
+        ],
+        "yaw": 42,
+        "pitch": -10,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "36832c9e1f11f3709e8c07d85c58de7833216696592a07f113758152b12573d3",
       "findings": []
     },
     {
@@ -4719,6 +7199,68 @@
       "browser": "156.0.8078.79",
       "recordedAt": "2026-12-29T13:56:19.008Z",
       "rollback": false,
+      "id": "P2B",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -110.38,
+          1.2538013401385386,
+          231.98
+        ],
+        "yaw": 48,
+        "pitch": -7,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "3805d59fa5c40ca159e93b04c7325374f51c9e56c2567b78d922c1302bc7d956",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "P2B",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -110.38,
+          1.2538013401385386,
+          231.98
+        ],
+        "yaw": 48,
+        "pitch": -7,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "e575142df198e2fe1be6eb74375898b4a8aff84e59345f06fd9f879934ec3242",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
       "id": "P2C",
       "mode": "layout",
       "light": "midday",
@@ -4773,6 +7315,68 @@
       ],
       "dpr": 1,
       "sha256": "ff6a2bcfb52f1e05312e8bc0d380602333782839bf607dae79b6e6301b3c26ca",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "P2C",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -84.83,
+          0.6800000000000002,
+          213.65
+        ],
+        "yaw": 231.00000000000006,
+        "pitch": -8,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "67e912bb3baa3879babedc01f47c9bf4461c05c6a7d4e0a4212fa01db80276bf",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "P2C",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -84.83,
+          0.6800000000000002,
+          213.65
+        ],
+        "yaw": 231.00000000000006,
+        "pitch": -8,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "0315ba7c6d09f933513bcac8a9dea6e47b5aa9c1b23aa9810c80acab2cb1307d",
       "findings": []
     },
     {
@@ -4843,6 +7447,68 @@
       "browser": "156.0.8078.79",
       "recordedAt": "2026-12-29T13:56:19.008Z",
       "rollback": false,
+      "id": "P2F",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          28.7,
+          -0.31105366056717587,
+          97.4
+        ],
+        "yaw": 313.99999999999994,
+        "pitch": -27,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "eff217b23017d676617a0ce7cd1520344acd96189c354f6dd579841516b5b153",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "P2F",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          28.7,
+          -0.31105366056717587,
+          97.4
+        ],
+        "yaw": 313.99999999999994,
+        "pitch": -27,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "b4c869735717f58f237d7b5bce0f19783aadb805bcb0bf67a1e430d92afc1478",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
       "id": "P2D",
       "mode": "layout",
       "light": "midday",
@@ -4897,6 +7563,68 @@
       ],
       "dpr": 1,
       "sha256": "8000cf2c9a6161e29dd043c05cfc0137cda49dfd23493027d710c2c0e1edb048",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "P2D",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -1.6,
+          -0.10423458790041473,
+          132.5
+        ],
+        "yaw": 255,
+        "pitch": -8,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "952ab0c95d4d0daf9a850fea716402d12392607de8d4a3307ebfdd0d8c783e86",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "P2D",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -1.6,
+          -0.10423458790041473,
+          132.5
+        ],
+        "yaw": 255,
+        "pitch": -8,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "4dfcf33f136e9c1e2d1c967f3887a5737984ee05c7e4abf3153ab9e2942e258e",
       "findings": []
     },
     {
@@ -4967,6 +7695,68 @@
       "browser": "156.0.8078.79",
       "recordedAt": "2026-12-29T13:56:19.008Z",
       "rollback": false,
+      "id": "P2E",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -7.3,
+          -0.19499999999999917,
+          131.3
+        ],
+        "yaw": 133,
+        "pitch": -4,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "777b2ba8eabc2d1266e3e7d7a1cfb8df641fa83c5b4fb30e964f76da8f3d8d99",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "P2E",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -7.3,
+          -0.19499999999999917,
+          131.3
+        ],
+        "yaw": 133,
+        "pitch": -4,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "a30effcb6c124883319b1e000a0a8a9dffaab7c382a41ff02e6faf827eb1a3f8",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
       "id": "B3",
       "mode": "layout",
       "light": "midday",
@@ -5021,6 +7811,68 @@
       ],
       "dpr": 1,
       "sha256": "c59089f2ab164f3fa6ce108f46528aadfcdab3cb32a1c0fce96e2e59a1209d23",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "B3",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          30.45,
+          -0.31349953210485926,
+          99.8
+        ],
+        "yaw": 132,
+        "pitch": -13.000000000000002,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "1a16706c6059194c8d7332dbd4753a005b4185646d7513f40ff393fc64b42653",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "B3",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          30.45,
+          -0.31349953210485926,
+          99.8
+        ],
+        "yaw": 132,
+        "pitch": -13.000000000000002,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "0e3d514a403118be7883ff36279100d0db5a9e9442e6e331081fc6a9645f88b6",
       "findings": []
     },
     {
@@ -5091,6 +7943,68 @@
       "browser": "156.0.8078.79",
       "recordedAt": "2026-12-29T13:56:19.008Z",
       "rollback": false,
+      "id": "B3B",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          45,
+          -0.37856330345468026,
+          117.25
+        ],
+        "yaw": 315,
+        "pitch": -9,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "7688e7ed9a2dfbd08887e94a86bdbec4e490bc9e840280383d6bfb91736eb398",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "B3B",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          45,
+          -0.37856330345468026,
+          117.25
+        ],
+        "yaw": 315,
+        "pitch": -9,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "64967641ea2e5d3bb282ffcccfc9b5b4ea624e84fd3e7bc3a1e033330e45cb2b",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
       "id": "B3D",
       "mode": "layout",
       "light": "midday",
@@ -5145,6 +8059,68 @@
       ],
       "dpr": 1,
       "sha256": "6ce18dc23143032a72f362011b293ef1d5b094b2e0832598dc9335976be48e5e",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "B3D",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          11,
+          -0.6235338054922286,
+          117.39
+        ],
+        "yaw": 59,
+        "pitch": -5,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "98c22f34d3a86738686cc2c23185f5b0a8d77c99d3ef3f7c663fcf03a303fb45",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "B3D",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          11,
+          -0.6235338054922286,
+          117.39
+        ],
+        "yaw": 59,
+        "pitch": -5,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "ca6038741ef9d64cd35465b28dfc88bc7168308628b419367d1e1bb3bc87d3e8",
       "findings": []
     },
     {
@@ -5215,6 +8191,68 @@
       "browser": "156.0.8078.79",
       "recordedAt": "2026-12-29T13:56:19.008Z",
       "rollback": false,
+      "id": "JG-west",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -115.75,
+          3.05375,
+          -62
+        ],
+        "yaw": 245.84,
+        "pitch": 3,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "90530f14e963f103b6bc790e55df2311cd914215164faf7f315e158eb77267bb",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "JG-west",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -115.75,
+          3.05375,
+          -62
+        ],
+        "yaw": 245.84,
+        "pitch": 3,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "d628d8b9e9736372411adb1aaebb1cbfe7dfa1cb676f10ec8ff9da38cc843084",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
       "id": "JG-return",
       "mode": "layout",
       "light": "midday",
@@ -5269,6 +8307,68 @@
       ],
       "dpr": 1,
       "sha256": "54a7ee4f1f49111293395e365b2fed3fad624ca9a72dfbb6333e4deed03f7f04",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "JG-return",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -115.75,
+          3.05375,
+          -62
+        ],
+        "yaw": 65.84,
+        "pitch": -6,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "546bad55fe08ff3469622152a267c3ecc602790806cbff9cee61c75b7056cbd7",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "JG-return",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -115.75,
+          3.05375,
+          -62
+        ],
+        "yaw": 65.84,
+        "pitch": -6,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "3d6ff675f3915bb8116e8f8dd75f35d39e7c42a076ce215a4b244b2a75119843",
       "findings": []
     },
     {
@@ -5339,6 +8439,68 @@
       "browser": "156.0.8078.79",
       "recordedAt": "2026-12-29T13:56:19.008Z",
       "rollback": false,
+      "id": "Bolivia",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -96,
+          3.1080000000000005,
+          -78.8
+        ],
+        "yaw": 329.99999999999994,
+        "pitch": -5,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "7b09d5dcf38678ad06e25e6fb19a85fb7038168cfc0a0b32fbbbb93c811b5185",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "Bolivia",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -96,
+          3.1080000000000005,
+          -78.8
+        ],
+        "yaw": 329.99999999999994,
+        "pitch": -5,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "1b525ff06464871948a77f789d37a76cbd3300d41f821770eea14b05570bb99c",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
       "id": "lawn",
       "mode": "layout",
       "light": "midday",
@@ -5393,6 +8555,68 @@
       ],
       "dpr": 1,
       "sha256": "e936754443ff27103e18ac9176748a2ec82af9a16324b0d9aad61029771295e9",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "lawn",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -13,
+          -0.6590000000000003,
+          119.2
+        ],
+        "yaw": 337,
+        "pitch": -6,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "fbc487e5a980543d19dbdb2bf2042813b81faa7d61bcdb7d376e9609f9c340de",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "lawn",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -13,
+          -0.6590000000000003,
+          119.2
+        ],
+        "yaw": 337,
+        "pitch": -6,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "16f09c399ca950aec8428162bcc37d14f36097223de737fe457acd655be23d49",
       "findings": []
     },
     {
@@ -5463,6 +8687,68 @@
       "browser": "156.0.8078.79",
       "recordedAt": "2026-12-29T13:56:19.008Z",
       "rollback": false,
+      "id": "deck",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -5,
+          -1.15,
+          87
+        ],
+        "yaw": 281,
+        "pitch": -12,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "45e82ce94120c90f24b52a9b651d1e14c9e20bde8df52fb68b81201c45bcec3c",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "deck",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -5,
+          -1.15,
+          87
+        ],
+        "yaw": 281,
+        "pitch": -12,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "07b7b68e0d9055127c57aba5b8f1d5a7bfe38c31470b3d48c7b101ae02e2ee03",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
       "id": "deck-return",
       "mode": "layout",
       "light": "midday",
@@ -5517,6 +8803,68 @@
       ],
       "dpr": 1,
       "sha256": "d85999729154fc4d5c77b3cfa7cb49ef068bd5ed4f40734657769f83a141a338",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "deck-return",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -21.4,
+          -1.1119999999999992,
+          105.6
+        ],
+        "yaw": 150.00000000000003,
+        "pitch": -8,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "04890f7ad4b5e72073fcdcb44bffad11c497b55ab34991991b71d32ce7cb89ad",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "deck-return",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -21.4,
+          -1.1119999999999992,
+          105.6
+        ],
+        "yaw": 150.00000000000003,
+        "pitch": -8,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "9127421177b1419173d3921e109c37897a7ad3a2bb617031d14908b06dc53c2c",
       "findings": []
     },
     {
@@ -5587,6 +8935,68 @@
       "browser": "156.0.8078.79",
       "recordedAt": "2026-12-29T13:56:19.008Z",
       "rollback": false,
+      "id": "Miguel-low",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -170.6,
+          2.2830000000000004,
+          67.9
+        ],
+        "yaw": 94,
+        "pitch": -7,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "610156c820813cc3a7f1d893e3364d9636dd49c8dfef7ffa4010ce9d4e55e328",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "Miguel-low",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -170.6,
+          2.2830000000000004,
+          67.9
+        ],
+        "yaw": 94,
+        "pitch": -7,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "7c16c391ebb77ac37b9086daa8e418f4217808a1e59d33d5f95ac65c8218d0ed",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
       "id": "Miguel-return",
       "mode": "layout",
       "light": "midday",
@@ -5641,6 +9051,68 @@
       ],
       "dpr": 1,
       "sha256": "8b693aea61c66939e26ff4f29b2c44eab36b4ad5c41756d288488ba46d6cad96",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "Miguel-return",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -165.8,
+          2.84425,
+          65.05
+        ],
+        "yaw": 220,
+        "pitch": -10.999999999999998,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "522edb3ff8aa1e0aa0cbd3043b2c2e00dd29b0d7165f10cfe89a79d40244de81",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "Miguel-return",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -165.8,
+          2.84425,
+          65.05
+        ],
+        "yaw": 220,
+        "pitch": -10.999999999999998,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "ccfc299200c170e488e7227c26f6c24756be790b2893a7b92c7a2660b3990a72",
       "findings": []
     },
     {
@@ -5711,6 +9183,68 @@
       "browser": "156.0.8078.79",
       "recordedAt": "2026-12-29T13:56:19.008Z",
       "rollback": false,
+      "id": "hedge-west",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -138.05,
+          2.259500000000001,
+          84.9
+        ],
+        "yaw": 19.7,
+        "pitch": 2,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "af3d561f0f044eba7723b7e60467edc557d91e9a025f4875e66e429d3bf6f8d4",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "hedge-west",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -138.05,
+          2.259500000000001,
+          84.9
+        ],
+        "yaw": 19.7,
+        "pitch": 2,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "cc3cc7f80ad6efc268571dddd0c4a5ba36f9a14577244a74ac2ee3b414483c91",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
       "id": "hedge-east",
       "mode": "layout",
       "light": "midday",
@@ -5765,6 +9299,68 @@
       ],
       "dpr": 1,
       "sha256": "11e5e70b8cf79a958d7b1a1da4fb5abbcf3bfbb913c90f8c1393832e7d6cf4fd",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "hedge-east",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -131.9,
+          1.6927500000000002,
+          86.55
+        ],
+        "yaw": -31.9,
+        "pitch": 2,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "f4f8e151f9f1d4854ec02a02d18a805944061b6502f0c49f89d7e8671973c106",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "hedge-east",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -131.9,
+          1.6927500000000002,
+          86.55
+        ],
+        "yaw": -31.9,
+        "pitch": 2,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "a50da2e6ce32a269c2a761e75bf4a8c5574b0eeb32d06dd22999996fa22ae588",
       "findings": []
     },
     {
@@ -5835,6 +9431,68 @@
       "browser": "156.0.8078.79",
       "recordedAt": "2026-12-29T13:56:19.008Z",
       "rollback": false,
+      "id": "hedge-across",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -129.61,
+          1.7034000000000005,
+          98.73
+        ],
+        "yaw": -19.04,
+        "pitch": 2,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "237c1daa741e7b943d167c61e4ad1ae28d8fed4848dfd30097b3db8fe6204696",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "hedge-across",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -129.61,
+          1.7034000000000005,
+          98.73
+        ],
+        "yaw": -19.04,
+        "pitch": 2,
+        "fov": 62,
+        "aspect": 1.7777777777777777,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "sha256": "874a9ecd408d9b94bdf31534e8dd5be88a2cc2b68a806c78f60c51336ff9eb5c",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
       "id": "note7",
       "mode": "layout",
       "light": "midday",
@@ -5889,6 +9547,68 @@
       ],
       "dpr": 1,
       "sha256": "bc79840e18c52526e0e95971ede318d721ef9873a82c9dd2d19ad41de83c4512",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "note7",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -154.12120959029636,
+          2.3507927799025667,
+          37.84144401948665
+        ],
+        "yaw": 175.7508445661435,
+        "pitch": -37.24821912606146,
+        "fov": 78,
+        "aspect": 0.5814671814671815,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        753,
+        1295
+      ],
+      "dpr": 1,
+      "sha256": "200722fbba6b724438a101812b806a816312705dc51403b8e36b932f1392a80d",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "note7",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -154.12120959029636,
+          2.3507927799025667,
+          37.84144401948665
+        ],
+        "yaw": 175.7508445661435,
+        "pitch": -37.24821912606146,
+        "fov": 78,
+        "aspect": 0.5814671814671815,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        753,
+        1295
+      ],
+      "dpr": 1,
+      "sha256": "ec1176084fe3cac628299ba482cb164f8ef81117e1a8fd11fd8f05d1dcbe864a",
       "findings": []
     },
     {
@@ -5959,6 +9679,68 @@
       "browser": "156.0.8078.79",
       "recordedAt": "2026-12-29T13:56:19.008Z",
       "rollback": false,
+      "id": "note8",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -149.47162205190952,
+          2.305719938770101,
+          65.07129453915415
+        ],
+        "yaw": 120.1828916484933,
+        "pitch": -19.4096203648004,
+        "fov": 78,
+        "aspect": 0.5814671814671815,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        753,
+        1295
+      ],
+      "dpr": 1,
+      "sha256": "8491b8fdd51319e2577bbef7b9bf0642264dba3362f674355994b488c7a9e392",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "note8",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -149.47162205190952,
+          2.305719938770101,
+          65.07129453915415
+        ],
+        "yaw": 120.1828916484933,
+        "pitch": -19.4096203648004,
+        "fov": 78,
+        "aspect": 0.5814671814671815,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        753,
+        1295
+      ],
+      "dpr": 1,
+      "sha256": "e902e9508ec62a5a89bcc334d3734defc2882472e27db7b06dd07dfb1d582cfb",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
       "id": "note9",
       "mode": "layout",
       "light": "midday",
@@ -6013,6 +9795,68 @@
       ],
       "dpr": 1,
       "sha256": "b4062a7d1043b3dc21394a48f4ba6f9e0ce42041d403083d9bdffde9dc080544",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "note9",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -150.1530189262715,
+          2.3191723685940944,
+          64.28203479183631
+        ],
+        "yaw": 139.55355179250964,
+        "pitch": -18.300988120440724,
+        "fov": 78,
+        "aspect": 0.5814671814671815,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        753,
+        1295
+      ],
+      "dpr": 1,
+      "sha256": "eb839432b8d5fae28bef6b7c7eb53ee4b717b274ee6a7844ff801f1daa7b7f3f",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "note9",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -150.1530189262715,
+          2.3191723685940944,
+          64.28203479183631
+        ],
+        "yaw": 139.55355179250964,
+        "pitch": -18.300988120440724,
+        "fov": 78,
+        "aspect": 0.5814671814671815,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        753,
+        1295
+      ],
+      "dpr": 1,
+      "sha256": "cfbece437f7e906492e5d25017ccfec7c3ac50961aec118e716dc1667b62c376",
       "findings": []
     },
     {
@@ -6083,6 +9927,68 @@
       "browser": "156.0.8078.79",
       "recordedAt": "2026-12-29T13:56:19.008Z",
       "rollback": false,
+      "id": "note10",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -153.79171857566726,
+          2.3562975715605043,
+          36.53220426356646
+        ],
+        "yaw": 170.6191739486906,
+        "pitch": -24.848120855794104,
+        "fov": 78,
+        "aspect": 0.5814671814671815,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        753,
+        1295
+      ],
+      "dpr": 1,
+      "sha256": "ea90f3fdeccd6d3dc135bfe3df552743d9a4824fb1facf68496da8f76fe69392",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "note10",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -153.79171857566726,
+          2.3562975715605043,
+          36.53220426356646
+        ],
+        "yaw": 170.6191739486906,
+        "pitch": -24.848120855794104,
+        "fov": 78,
+        "aspect": 0.5814671814671815,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        753,
+        1295
+      ],
+      "dpr": 1,
+      "sha256": "10349b31f446b66c63787d0420e03ff6cbc2887de02d770e2a66c024b3f512c3",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
       "id": "note11",
       "mode": "layout",
       "light": "midday",
@@ -6137,6 +10043,68 @@
       ],
       "dpr": 1,
       "sha256": "83dfb914b32a0b60dfebf0292d175daf7ac19a355a467124fc53630b739502ff",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "note11",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -145.31293331810824,
+          2.3524420011389693,
+          72.64733339107218
+        ],
+        "yaw": 48.32706215596745,
+        "pitch": -12.265614191158537,
+        "fov": 78,
+        "aspect": 0.5814671814671815,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        753,
+        1295
+      ],
+      "dpr": 1,
+      "sha256": "339d1ac03c8fd819d392b305d53335a92a0b6e1eca55f2b0a2524fa2ea98a8dc",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "note11",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -145.31293331810824,
+          2.3524420011389693,
+          72.64733339107218
+        ],
+        "yaw": 48.32706215596745,
+        "pitch": -12.265614191158537,
+        "fov": 78,
+        "aspect": 0.5814671814671815,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        753,
+        1295
+      ],
+      "dpr": 1,
+      "sha256": "e3fcbc1e97a5976dd26ebabbf78b01efcb996cce9ca75753d686eba70eb9c8c5",
       "findings": []
     },
     {
@@ -6207,6 +10175,68 @@
       "browser": "156.0.8078.79",
       "recordedAt": "2026-12-29T13:56:19.008Z",
       "rollback": false,
+      "id": "note12",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -139.26068708867749,
+          2.375860592377159,
+          80.39200405663307
+        ],
+        "yaw": 161.6351957210389,
+        "pitch": -25.42451425170494,
+        "fov": 78,
+        "aspect": 0.5814671814671815,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        753,
+        1295
+      ],
+      "dpr": 1,
+      "sha256": "298dca8691219de7678f98f89811acf53436e7323c16b4579831d91ce2133a22",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "note12",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -139.26068708867749,
+          2.375860592377159,
+          80.39200405663307
+        ],
+        "yaw": 161.6351957210389,
+        "pitch": -25.42451425170494,
+        "fov": 78,
+        "aspect": 0.5814671814671815,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        753,
+        1295
+      ],
+      "dpr": 1,
+      "sha256": "e4d5fdbb1702dc3fb53d9ba30b47a106ba8e9f1443a8a9c01a3b7ad7542dd123",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
       "id": "note13",
       "mode": "layout",
       "light": "midday",
@@ -6261,6 +10291,68 @@
       ],
       "dpr": 1,
       "sha256": "f9a24b1e8003059c0b6de627d9f2a7ea7422abd5aba8161fe23e550190c3cbb5",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "note13",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -171.71613790315462,
+          2.8592071932861507,
+          68.12530075407552
+        ],
+        "yaw": 91.59494613432452,
+        "pitch": -23.822413191745106,
+        "fov": 78,
+        "aspect": 0.5814671814671815,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        753,
+        1295
+      ],
+      "dpr": 1,
+      "sha256": "e8246656ba67956c70a127ec2fe9d6785bbaaa17a34489abb73ce700d1379ffe",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "note13",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -171.71613790315462,
+          2.8592071932861507,
+          68.12530075407552
+        ],
+        "yaw": 91.59494613432452,
+        "pitch": -23.822413191745106,
+        "fov": 78,
+        "aspect": 0.5814671814671815,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        753,
+        1295
+      ],
+      "dpr": 1,
+      "sha256": "e2c129b52a261a07b2511f31b1342c3ec8c1f567fb4a11b12b62c91c278b5bf5",
       "findings": []
     },
     {
@@ -6331,6 +10423,68 @@
       "browser": "156.0.8078.79",
       "recordedAt": "2026-12-29T13:56:19.008Z",
       "rollback": false,
+      "id": "note14",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -158.70525642279782,
+          2.8162556370150273,
+          60.65173495624352
+        ],
+        "yaw": 103.14577528416193,
+        "pitch": -46.87334489468126,
+        "fov": 78,
+        "aspect": 0.5814671814671815,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        753,
+        1295
+      ],
+      "dpr": 1,
+      "sha256": "0851e111e52e0b8702c5751b2f60e634424fe176f4c8f6ba534e5e814bf07675",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "note14",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -158.70525642279782,
+          2.8162556370150273,
+          60.65173495624352
+        ],
+        "yaw": 103.14577528416193,
+        "pitch": -46.87334489468126,
+        "fov": 78,
+        "aspect": 0.5814671814671815,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        753,
+        1295
+      ],
+      "dpr": 1,
+      "sha256": "2c59dfeacdac52e17af33f68ff729b7918812ff89a0d153d1614cc9ca88c9159",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
       "id": "note15",
       "mode": "layout",
       "light": "midday",
@@ -6385,6 +10539,68 @@
       ],
       "dpr": 1,
       "sha256": "a7c8875e008c1e0b130b1401d327da984912136dda89d7a99d8e53a9e5b7e371",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "note15",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -145.13434650835467,
+          2.3041619451131123,
+          71.04916716486728
+        ],
+        "yaw": 168.6004737999072,
+        "pitch": -37.63431146181879,
+        "fov": 78,
+        "aspect": 0.5814671814671815,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        753,
+        1295
+      ],
+      "dpr": 1,
+      "sha256": "e57d384a9749ef866098f835559e0cf9a865f6d844bc8f43986d8ecd058ea529",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "note15",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -145.13434650835467,
+          2.3041619451131123,
+          71.04916716486728
+        ],
+        "yaw": 168.6004737999072,
+        "pitch": -37.63431146181879,
+        "fov": 78,
+        "aspect": 0.5814671814671815,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        753,
+        1295
+      ],
+      "dpr": 1,
+      "sha256": "47328384ea115a388a3e55d2e775545f0a0ce8392ce26be304d76dcf248659a0",
       "findings": []
     },
     {
@@ -6455,6 +10671,68 @@
       "browser": "156.0.8078.79",
       "recordedAt": "2026-12-29T13:56:19.008Z",
       "rollback": false,
+      "id": "note16",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -137.72081982771482,
+          2.207417031201661,
+          85.12234113849597
+        ],
+        "yaw": 160.9915942805698,
+        "pitch": -29.40471928160691,
+        "fov": 78,
+        "aspect": 0.5814671814671815,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        753,
+        1295
+      ],
+      "dpr": 1,
+      "sha256": "b646d546b49864599c35bcacf91c78c53122774f52e91c28e2f4ef23b609017d",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "note16",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -137.72081982771482,
+          2.207417031201661,
+          85.12234113849597
+        ],
+        "yaw": 160.9915942805698,
+        "pitch": -29.40471928160691,
+        "fov": 78,
+        "aspect": 0.5814671814671815,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        753,
+        1295
+      ],
+      "dpr": 1,
+      "sha256": "441ae9f829ff9a6a9a403b1779393c9922c2455b7ba9471a7397c194880b531b",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
       "id": "note17",
       "mode": "layout",
       "light": "midday",
@@ -6509,6 +10787,68 @@
       ],
       "dpr": 1,
       "sha256": "173237936e1e184423c61cd5339af78de650a0d4261204a5ffaf6afc5b32f059",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "note17",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -134.60991621283097,
+          1.7951967713949109,
+          86.50981075296126
+        ],
+        "yaw": -8.695586325374913,
+        "pitch": -16.185770508755773,
+        "fov": 78,
+        "aspect": 0.5814671814671815,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        753,
+        1295
+      ],
+      "dpr": 1,
+      "sha256": "bad63dbd27e4b62380680bd7eafb3fac98d8a8f4a2c99cfc17e4860a8951b1d6",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "note17",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -134.60991621283097,
+          1.7951967713949109,
+          86.50981075296126
+        ],
+        "yaw": -8.695586325374913,
+        "pitch": -16.185770508755773,
+        "fov": 78,
+        "aspect": 0.5814671814671815,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        753,
+        1295
+      ],
+      "dpr": 1,
+      "sha256": "9daabb0f62f840ba4cad3d3766e49c98130e1f280e02a2fd610dc64729e8badf",
       "findings": []
     },
     {
@@ -6572,13 +10912,217 @@
       "dpr": 1,
       "sha256": "6484367714d69bbf3e20992f356430f10cf3fdc8ceae17d0924f8926d95aff98",
       "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "note18",
+      "mode": "details",
+      "light": "midday",
+      "camera": {
+        "position": [
+          -134.60991960001647,
+          1.7951972005160584,
+          86.50980645942023
+        ],
+        "yaw": 117.08010886174334,
+        "pitch": -18.915215731870436,
+        "fov": 78,
+        "aspect": 0.5814671814671815,
+        "light": "daylight",
+        "details": "done",
+        "finish": "none"
+      },
+      "size": [
+        753,
+        1295
+      ],
+      "dpr": 1,
+      "sha256": "fd65a352fdd8fed3ddc62ec3ebc4b5623a0d3d33167892fc506453996a81a792",
+      "findings": []
+    },
+    {
+      "revision": "42d7e5702478c80a80c321ff693d1e151615fd36",
+      "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+      "browser": "156.0.8078.79",
+      "recordedAt": "2026-12-29T13:56:19.008Z",
+      "rollback": false,
+      "id": "note18",
+      "mode": "details",
+      "light": "golden",
+      "camera": {
+        "position": [
+          -134.60991960001647,
+          1.7951972005160584,
+          86.50980645942023
+        ],
+        "yaw": 117.08010886174334,
+        "pitch": -18.915215731870436,
+        "fov": 78,
+        "aspect": 0.5814671814671815,
+        "light": "afterlight",
+        "details": "done",
+        "finish": "afterlight"
+      },
+      "size": [
+        753,
+        1295
+      ],
+      "dpr": 1,
+      "sha256": "027bf632cb6a7e1f21bbfa85981383f3f3f3eb365dd3b507be72739c4b0e7cbd",
+      "findings": []
     }
   ],
   "statuses": [
     "captured",
     "captured",
+    "captured",
+    "captured",
     "blocked",
     "blocked",
+    "blocked",
+    "blocked",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
+    "captured",
     "captured",
     "captured",
     "captured",

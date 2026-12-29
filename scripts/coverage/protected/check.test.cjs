@@ -46,3 +46,18 @@ test('missing prop, hidden parent, duplicate and lost geometry inside a batch',(
   for (const bad of [without,[...props,p],[...without,{...p,visible:false}],[...without,{...p,hashes:['changed']}]])
     assert.throws(()=>checkProps(bad,groups,props),/authored prop/)
 })
+
+test('matching images produce an empty queue and changed pixels are ranked',t=>{
+  const path=require('node:path')
+  const {compareImages}=require('./check.cjs')
+  const out=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'protected-750-'))
+  t.after(()=>fs.rmSync(out,{recursive:true,force:true}))
+  const file='H1-layout-midday.jpg'
+  const row={id:'H1',mode:'layout',light:'midday'}
+  const ref={rows:[{...row,sha256:'unchanged'}]}
+  assert.deepEqual(compareImages(ref,ref,out),[])
+  fs.copyFileSync('docs/reviews/coverage-553/H9-layout.jpg',path.join(out,file))
+  const [change]=compareImages({rows:[{...row,sha256:'different'}]},ref,out)
+  assert.equal(change.file,file)
+  assert(change.peakCell>100)
+})

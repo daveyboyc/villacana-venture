@@ -28,7 +28,7 @@ node scripts/coverage/views.cjs --v2 --phase afterlight --rollback --ids H1,X3C,
 node scripts/coverage/views.cjs --v2 --check --rollback --out layout-checks.local/off
 ```
 
-For a short diagnostic use `--phase afterlight --ids H1,H9,note13,note17`, or substitute `layout` or `details`. The three phases can write sequentially to the same fresh directory. `--phase assemble --out layout-checks.local/fresh` builds a candidate manifest there. Never mix rollback captures with the enabled run. Check both profiles and review image differences before proposing an update. A new baseline needs independent review.
+For a short diagnostic use `--phase afterlight --ids H1,H9,note13,note17`, or substitute `layout` or `details`. The three phases can write sequentially to the same fresh directory. `--phase assemble --out layout-checks.local/fresh` builds a candidate manifest there. Never mix rollback captures with the enabled run. Check both profiles and review image differences before proposing an update. A new baseline needs independent review. The fresh check writes `differences.json`, ordered by the largest average absolute channel difference in a 24 × 16 grid. Review the original images even for a small score. The grid only orders the work.
 
 ## Reading the evidence
 
