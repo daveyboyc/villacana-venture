@@ -1,0 +1,129 @@
+{
+ "sha": "b173f2b32aebf7b14f89804eef9e682ef50e981b",
+ "browser": "Chromium 156.0.8078.79, Mesa llvmpipe",
+ "viewport": [
+  440,
+  280
+ ],
+ "records": {
+  "base-layout": {
+   "target": "/slice.html?view=overview&debugScene=1&ao=0&details=0&inspect=-154.0,155.7,10,52,-63.2",
+   "data": {
+    "engine": "three.js r170",
+    "avatarVisible": "false",
+    "finish": "none",
+    "details": "off",
+    "ready": "true",
+    "player": "-176.543,13.006",
+    "closeCamera": "false",
+    "cameraView": "overview",
+    "move": "0.00,0.00",
+    "yaw": "1.1030"
+   },
+   "inspect": {
+    "area": "whole-resort",
+    "pitch": "0.9076",
+    "maxDistance": "4440.59",
+    "distance": "10.00",
+    "bearing": "297",
+    "centre": "-154.00,155.70"
+   },
+   "reflectionPass": {
+    "camera": [
+     -159.49530701842997,
+     -16.49210753606729,
+     158.4758793189206
+    ],
+    "quaternion": [
+     -0.4709554126305789,
+     -0.3733725128714298,
+     0.7655270974804174,
+     -0.2297003025014178
+    ],
+    "fov": 50
+   },
+   "camera": [
+    -159.49530701842997,
+    9.292107536067292,
+    158.4758793189206
+   ],
+   "fov": 55,
+   "source": "Reconstructed from the Inspect controls, the 55 degree main camera in src/slice.ts and the reflected eye across sea Y = -3.6. Ground 0.912 + target 0.5 + 10 sin(52°) independently gives the same main eye elevation. Raw reflection pass retained."
+  },
+  "base-details": {
+   "target": "/slice.html?view=overview&debugScene=1&ao=0&details=1&inspect=-154.0,155.7,10,52,-63.2",
+   "data": {
+    "engine": "three.js r170",
+    "avatarVisible": "false",
+    "finish": "none",
+    "details": "done",
+    "player": "-176.543,13.006",
+    "closeCamera": "false",
+    "cameraView": "overview",
+    "move": "0.00,0.00",
+    "yaw": "1.1030",
+    "ready": "true"
+   },
+   "inspect": {
+    "area": "whole-resort",
+    "pitch": "0.9076",
+    "maxDistance": "4440.59",
+    "distance": "10.00",
+    "bearing": "297",
+    "centre": "-154.00,155.70"
+   },
+   "camera": [
+    -159.49530701842997,
+    9.29210753606722,
+    158.4758793189206
+   ],
+   "fov": 55,
+   "quaternion": [
+    -0.3733725128714324,
+    -0.47095541263058227,
+    -0.22970030250141696,
+    0.7655270974804141
+   ],
+   "source": "Main perspective camera filtered to 55 degrees and positive Y."
+  },
+  "base-lighting": {
+   "target": "/slice.html?view=overview&debugScene=1&ao=0&details=1&inspect=-154.0,155.7,10,52,-63.2",
+   "data": {
+    "engine": "three.js r170",
+    "avatarVisible": "false",
+    "finish": "afterlight",
+    "details": "done",
+    "player": "-176.543,13.006",
+    "closeCamera": "false",
+    "cameraView": "overview",
+    "move": "0.00,0.00",
+    "yaw": "1.1030",
+    "ready": "true"
+   },
+   "inspect": {
+    "area": "whole-resort",
+    "pitch": "0.9076",
+    "maxDistance": "4440.59",
+    "distance": "10.00",
+    "bearing": "297",
+    "centre": "-154.00,155.70"
+   },
+   "camera": [
+    -159.49530701842997,
+    9.29210753606722,
+    158.4758793189206
+   ],
+   "fov": 55,
+   "quaternion": [
+    -0.3733725128714324,
+    -0.47095541263058227,
+    -0.22970030250141696,
+    0.7655270974804141
+   ],
+   "source": "Main perspective camera filtered to 55 degrees and positive Y.",
+   "activeUrl": "/slice.html?view=overview&debugScene=1&ao=0&details=1&inspect=-154.0%2C155.7%2C10%2C52%2C-63.2&wallGuides=0&finish=afterlight",
+   "note": "The target field records the initial load. I pressed Afterlight in the finish switch and waited for the canvas to confirm the active finish."
+  }
+ },
+ "events": []
+}

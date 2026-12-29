@@ -1,0 +1,210 @@
+{
+ "sha": "b173f2b32aebf7b14f89804eef9e682ef50e981b",
+ "browser": "Chromium 156.0.8078.79 on Mesa llvmpipe",
+ "target": [
+  288,
+  180
+ ],
+ "sources": {
+  "W2-2549": "IMG_2549",
+  "D2E": "IMG_2552",
+  "D2R": "IMG_2556",
+  "return": "IMG_2704"
+ },
+ "note": "Estimated viewpoints. Camera sampled at draw, frame is the capture frame, frames is the later state query counter.",
+ "stats": {
+  "D2E-midday": {
+   "region": "elena",
+   "frames": 4256,
+   "player": [
+    -164.08363,
+    122.7668,
+    154,
+    -42
+   ],
+   "floor": 0.581155,
+   "camera": [
+    -164.08363,
+    2.199168,
+    122.7668
+   ],
+   "fov": 62,
+   "t": "midday",
+   "q": "performance",
+   "walk": true,
+   "yaw": 154,
+   "pitch": -42.033485,
+   "aspect": 1.6,
+   "frame": 4255
+  },
+  "D2R-midday": {
+   "region": "elena",
+   "frames": 4271,
+   "player": [
+    -174.11664,
+    123.39781,
+    154,
+    -9
+   ],
+   "floor": 0.81,
+   "camera": [
+    -174.11664,
+    2.428887,
+    123.39781
+   ],
+   "fov": 62,
+   "t": "midday",
+   "q": "performance",
+   "walk": true,
+   "yaw": 154,
+   "pitch": -9.092806,
+   "aspect": 1.6,
+   "frame": 4269
+  },
+  "W2-2549-midday": {
+   "region": "elena",
+   "frames": 4282,
+   "player": [
+    -149.723693,
+    109.98978,
+    239,
+    -11
+   ],
+   "floor": 0.6,
+   "camera": [
+    -149.723693,
+    2.218606,
+    109.98978
+   ],
+   "fov": 62,
+   "t": "midday",
+   "q": "performance",
+   "walk": true,
+   "yaw": 239,
+   "pitch": -10.894305,
+   "aspect": 1.6,
+   "frame": 4281
+  },
+  "return-midday": {
+   "region": "elena",
+   "frames": 4290,
+   "player": [
+    -163.406288,
+    123.934841,
+    329,
+    -19
+   ],
+   "floor": 0.458739,
+   "camera": [
+    -163.406288,
+    2.075699,
+    123.934841
+   ],
+   "fov": 62,
+   "t": "midday",
+   "q": "performance",
+   "walk": true,
+   "yaw": 329,
+   "pitch": -19.101344,
+   "aspect": 1.6,
+   "frame": 4288
+  },
+  "D2E-golden": {
+   "region": "elena",
+   "frames": 4346,
+   "player": [
+    -164.08363,
+    122.7668,
+    154,
+    -42
+   ],
+   "floor": 0.581155,
+   "camera": [
+    -164.08363,
+    2.197331,
+    122.7668
+   ],
+   "fov": 62,
+   "t": "golden",
+   "q": "performance",
+   "walk": true,
+   "yaw": 154,
+   "pitch": -42.030091,
+   "aspect": 1.6,
+   "frame": 4344
+  },
+  "D2R-golden": {
+   "region": "elena",
+   "frames": 4352,
+   "player": [
+    -174.11664,
+    123.39781,
+    154,
+    -9
+   ],
+   "floor": 0.81,
+   "camera": [
+    -174.11664,
+    2.432389,
+    123.39781
+   ],
+   "fov": 62,
+   "t": "golden",
+   "q": "performance",
+   "walk": true,
+   "yaw": 154,
+   "pitch": -8.916373,
+   "aspect": 1.6,
+   "frame": 4351
+  },
+  "W2-2549-golden": {
+   "region": "elena",
+   "frames": 4365,
+   "player": [
+    -149.723693,
+    109.98978,
+    239,
+    -11
+   ],
+   "floor": 0.6,
+   "camera": [
+    -149.723693,
+    2.223415,
+    109.98978
+   ],
+   "fov": 62,
+   "t": "golden",
+   "q": "performance",
+   "walk": true,
+   "yaw": 239,
+   "pitch": -11.023869,
+   "aspect": 1.6,
+   "frame": 4363
+  },
+  "return-golden": {
+   "region": "elena",
+   "frames": 4375,
+   "player": [
+    -163.406288,
+    123.934841,
+    329,
+    -19
+   ],
+   "floor": 0.458739,
+   "camera": [
+    -163.406288,
+    2.082206,
+    123.934841
+   ],
+   "fov": 62,
+   "t": "golden",
+   "q": "performance",
+   "walk": true,
+   "yaw": 329,
+   "pitch": -19.114592,
+   "aspect": 1.6,
+   "frame": 4373
+  }
+ },
+ "events": []
+}

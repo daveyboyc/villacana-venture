@@ -7,7 +7,7 @@ Updated 29 December 2026. The coordinator is not scheduled yet.
 
 ## Full Base coverage · #549
 
-[Wave 1](resort-coverage/INHERITANCE.md) owns #730–733. A registers complete replacements. B shares the Juan Gris builder. C checks the actual scene. D [verified all 38 parts locally](reviews/wave1-D/README.md) and tested rollback, with no new access. Confirm live delivery on #549. Keep the four PR checkpoints and all earlier claims. No area or access grade changes in this wave.
+[Wave 1](resort-coverage/INHERITANCE.md) · #730–733 landed through #737, #735, #736 and [#734](https://github.com/daveyboyc/villacana-venture/pull/734). [Production](https://github.com/daveyboyc/villacana-venture/actions/runs/52495639880) at `4709dfc` reproduced [all four pergolas](reviews/wave1-D/README.md). Both Base modes retained all 38 parts when rollback removed them from Afterlight. Keep #650 and #651 open for the surrounding lane. No change to access or district grades.
 
 ## Picasso west steps · #662
 
@@ -24,6 +24,12 @@ The three existing treads now supply player support. The lower drop remains infe
 [Approach diagnostics](reviews/silvia-644/README.md) · [Aerial and placement review](reviews/silvia-644/placement/README.md) · [#719](https://github.com/daveyboyc/villacana-venture/pull/719) · [Live follow-up](https://github.com/daveyboyc/villacana-venture/issues/644)
 
 **Construction on hold.** The 5.032 m offset is mapped. Neither turn has the measured placement and access evidence needed to open the route to Jorge. Keep the MP2 courses, grilles and private threshold. Preserve the separate Jorge branch. Recheck [the requests](#for-dave) and the existing `jorge-silvia-junction` request before any geometry edits.
+
+## Eva, Dalí and the Patricia mouth · #676
+
+[Probe, sources and field guide](reviews/dali-676/README.md) · [#744](https://github.com/daveyboyc/villacana-venture/pull/744) · [Issue and live replay](https://github.com/daveyboyc/villacana-venture/issues/676)
+
+The old strip ended 3.804 m short of the mapped lane start. The current Base landing includes it. Check the independent level discrepancy before construction. The survey pin misses the ramp by 12.108 m, and its comparison line samples a different section. The Eva path stop is also laterally displaced from the Base paving. Keep both approaches, #677 and the Silvia turns separate. No access, placement or finish change.
 
 ## Dalí sea gate · #675
 
@@ -185,7 +191,7 @@ The [earlier handover branch](https://github.com/daveyboyc/villacana-venture/com
 | 9 | `2026-12-28T12-57-44Z_cervantes_ku63` | Mounds crossing the kerb | #699 · The Cervantes label is the nearest anchor. The camera faces the same Elena south bed as #698. |
 | 10 | [2026-12-28T23-06-19Z_elena-north_3313](https://daveyboyc.github.io/villacana-venture/afterlight?cam=X3C&pose=-153.792,36.532,170.62,-24.85) | Why the gap here ? | [#721](https://github.com/daveyboyc/villacana-venture/issues/721) · [Planter return at the north steps](reviews/elena-721/README.md) merged in #724. The short return is provisional. |
 | 11 | [2026-12-28T23-07-00Z_elena-south_j5q0](https://daveyboyc.github.io/villacana-venture/afterlight?cam=X3C&pose=-145.313,72.647,48.33,-12.20) | Tunnel entrance is missing here | [#722](https://github.com/daveyboyc/villacana-venture/issues/722) open · [Survey and independent replay](reviews/elena-722/README.md) in #726. A generated wall fills the likely entrance bay. #147 needs both street and courtyard views before a repair. |
-| 12 | [2026-12-28T23-07-29Z_elena-south_exqv](https://daveyboyc.github.io/villacana-venture/afterlight?cam=X3C&pose=-139.261,80.392,161.64,-25.40) | Needs fixing | [#723](https://github.com/daveyboyc/villacana-venture/issues/723) open · Recheck the MP1 stone triangle against the terracotta margin at this camera after #713. |
+| 12 | [2026-12-28T23-07-29Z_elena-south_exqv](https://daveyboyc.github.io/villacana-venture/afterlight?cam=X3C&pose=-139.261,80.392,161.64,-25.40) | Needs fixing | [#723](https://github.com/daveyboyc/villacana-venture/issues/723) open · Check the MP1 stone triangle against the terracotta margin at this camera in #741 after #713. |
 
 ## Known shortfalls in live Afterlight areas
 
@@ -232,6 +238,8 @@ new branch from `main` rather than merging the old one, check it against the pho
 | Patrol of eight areas with a replay page | checks | #471, `feat/phase4` | Written for the shared page, which visitors no longer see. The routes and wall scan could be reused for Afterlight |
 
 ## For Dave
+
+- **[Eva to Patricia](reviews/dali-676/README.md)** · For `dali-eva-patricia-retaining-kerb`, photograph the Eva curve, Marta arch and change from grass to the retaining kerb in overlapping low side views. Include both kerb feet, parking stripe, angled hatch and grate at Patricia. Take the reverse towards the bays where permitted, with a measured tile width and vertical drop.
 
 - [Calle Elena 25](reviews/elena-722/README.md) · From about eight metres back, include both arch feet, adjacent doors and a tile of known width. Repeat a metre to one side. Where permitted, photograph the gate from the far arch and turn back towards the lane. These are the outstanding `elena-25-from-lane` and `elena-25-far-end` views.
 - **Silvia turns at Patricia** (`silvia-patricia-corners`). Please stand at each turn and photograph the other, with overlapping views of the covers, wall returns and drain. Include the 2–20 and 22–44 plaques, flights, a measured tile width and both paving edges in connecting views.
