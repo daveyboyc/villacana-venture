@@ -1,3 +1,4 @@
+import { portalLantern, portalHedge, portalShoot } from "../../elena-portal-profile";
 import fittings from "../../../data/elena_portal_fittings.json";
 import * as THREE from "three";
 import { pilotMaterial } from "../render/materials/common";
@@ -9,7 +10,7 @@ import { frameFrom, toLocal, toWorld, type Frame, type P2 } from "../util/geom";
 import { MeshBuilder, type V3 } from "../util/mesh";
 import type { Builders } from "./architecture";
 
-const { grilleStation, lantern, shoulderStations } = fittings;
+const { grilleStation, shoulderStations } = fittings;
 // IMG_2974/2806. The first cage is directly behind the wall light.
 // Here the pilot's gate return is at lane offset ~1.62, in front of
 // the registry wall. Keep the shutter in front of that return and
@@ -270,59 +271,11 @@ export function addElenaLaneRepairs(B: LaneBuilders): void {
     moulding(-.367,.049,.206,1.75,1.768);
   }
 
-  const { station, offset } = lantern;
-  // The fixture sits beyond the end of the pier. Wrap the anchoring
-  // strap round to the masonry and carry the lamp on a scrolled arm.
   const iron = (a:number,b:number,c:number,d:number,y:number,top:number) => {
     box(B.ironB,a,b,c,d,y,top);
     underside(B.ironB,f,y,a,b,c,d);
   };
-  iron(station-.044,station+.044,1.333,1.373,1.816,2.112);
-  for (const h of [1.86,2.046]) iron(station-.018,20.076,1.35,1.389,h,h+.032);
-  iron(station-.016,station+.016,offset-.016,1.35,1.971,2.001);
-  iron(station-.021,station+.021,offset-.021,offset+.021,1.95,2.04);
-  // A curled strip of flat iron in the plane of the bracket.
-  const scroll = (i:number,j:number):V3 => {
-    const t=i/28, a=t*Math.PI*1.7;
-    const r=.128-.105*t+(j<2?.009:-.009);
-    const [x,z]=toWorld(f,station+(j===0||j===3?.011:-.011),1.208+r*Math.cos(a));
-    return [x,1.93-r*Math.sin(a),z];
-  };
-  for (let i=0;i<28;i++) for (let j=0;j<4;j++) {
-    const k=(j+1)%4;
-    B.ironB.quad(scroll(i,j),scroll(i,k),scroll(i+1,k),scroll(i+1,j));
-  }
-  B.ironB.quad(scroll(28,0),scroll(28,1),scroll(28,2),scroll(28,3));
-  const lamp = (half:number,y:number,top:number) =>
-    iron(station-half,station+half,offset-half,offset+half,y,top);
-  lamp(.047,2.021,2.04);
-  lamp(.081,2.04,2.066);
-  lamp(.129,2.292,2.316);
-  lamp(.032,2.36,2.381);
-  lamp(.015,2.381,2.431);
-  const shade = (m: MeshBuilder, y: number, r: number, h: number, R: number, trim: number) => {
-    const corner = (i: number, radius: number, height: number, inset=0): V3 => {
-      const u = i%4 < 2 ? 1 : -1, v = (i+1)%4 < 2 ? 1 : -1;
-      const [x,z] = toWorld(f,station+u*radius-v*inset,offset+v*radius+u*inset);
-      return [x,height,z];
-    };
-    for (let j=0;j<4;j++) {
-      m.quad(corner(j,r,y),corner(j+1,r,y),corner(j+1,R,h),corner(j,R,h));
-      if (trim) {
-        for (const k of [j,j+1]) {
-          const inset = k === j ? trim : -trim;
-          const a=corner(k,r+.002,y), b=corner(k,r+.002,y,inset);
-          const c=corner(k,R+.002,h,inset), d=corner(k,R+.002,h);
-          if (inset>0) B.ironB.quad(a,b,c,d);
-          else B.ironB.quad(b,a,d,c);
-        }
-      }
-    }
-  };
-  shade(B.ceramic,2.065,.072,2.294,.112,.012);
-  shade(B.ironB,2.315,.121,2.369,.03,0);
-  shade(B.ironB,2.384,.014,2.404,.027,0);
-  shade(B.ironB,2.404,.027,2.428,.012,0);
+  portalLantern(f, B.ironB, B.ceramic, iron, 20.076);
   // Soil behind the new kerb follows the same taper as the planting.
   B.coir.obox((start[0]+end[0])/2+.15*f.cx,(start[1]+end[1])/2+.15*f.cz,
     run/span,rise/span,span,.18,0,.174);
@@ -587,13 +540,11 @@ export function addElenaGrilleClimber(group: THREE.Group, M: Mats): void {
   }
   // IMG_2974. A low hedge fills the tapered bed between the last
   // planter and the portal. Density and clipped profile provisional.
-  for (let i=0;i<13;i++) {
-    const s=18.65+.10*i, c=Math.max(1.04,1.32-.341*(s-18.55));
+  for (const {s,c} of portalHedge) {
     const root=pos(s,c,.15), fork=pos(s,c,.35+random()*.09);
     stem(root,fork,.016,.011);
     for (let j=0;j<11;j++) {
-      const angle=j*2.4+random()*.3;
-      const end=pos(s+.105*Math.cos(angle),c+.15*Math.sin(angle),.43+random()*.21);
+      const end=pos(...portalShoot(s,c,j,random));
       spray(root.clone().lerp(fork,.35+.065*j),end);
     }
   }
