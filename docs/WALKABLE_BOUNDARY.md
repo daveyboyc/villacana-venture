@@ -6,7 +6,7 @@ The area David wants a visitor to be able to walk in, traced from his pen lines 
 
 `data/walkable_boundary.json` supplies the optional Afterlight overlay, the coverage map and the report. The walk probe reads the existing collision map. At the north entrance the visitor can cross the displayed line and continue to the physical limit.
 
-Any PR that uses this outline to build barriers or control walking or collision must first remove `walkable_boundary.json` from `WORKFLOW_DATA` in `scripts/placement_verification.py`. Restore placement checks in that PR, regenerate the evidence indexes, declare the affected features and obtain independent placement review.
+Any PR that uses this outline to build barriers or control walking or collision must first remove `walkable_boundary.json` from `WORKFLOW_DATA` in `scripts/placement_verification.py`. Restore placement checks in that PR, follow the [shared index policy](WORKFLOW.md#shared-indexes), declare the affected features and obtain independent placement review.
 
 ## See it
 

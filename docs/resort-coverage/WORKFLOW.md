@@ -14,13 +14,7 @@ Run up to **three builder and verifier pairs** on disjoint scopes. One issue, on
 
 Codex and Claude Code can build or independently verify. Keep each below 90% usage. Check available budget before dispatch and reserve capacity for review and repairs. Reduce parallelism or hand off a pushed checkpoint before reaching the limit. Never assume another tool's remaining budget. Antigravity must follow the same reservations when working concurrently.
 
-Keep all claims and checkpoints in this GitHub repository. Link the draft from its issue. Record tool, owner, verifier, UTC, exact IDs, shared files, ports, evidence, pushed and reviewed revisions, blockers, next step and explicit handoff or release. A local folder, chat or inactive session is insufficient. Confirm transfer with the coordinator. Reserve the shared integration slot before regenerating indexes or editing shared logs. During integration, other workers can continue in isolated worktrees.
-
-## Shared index queue
-
-Villacana (David’s coordinator bot) maintains one queue on [#746](https://github.com/daveyboyc/villacana-venture/issues/746) for `public/path-network.json`, `public/reference-index.json` and `refs/graph.json` together. Record the ordered PRs, sole active PR and builder, base SHA and UTC grant or release. Wait for an explicit grant before regenerating any of the three files.
-
-The holder syncs main, reconciles source with owners, regenerates all three from source, pushes and repeats affected checks and review. If main changes, recheck before merging. Keep the slot through merge or explicit coordinator release. Record the outcome before granting the next PR. Other builders continue isolated work without touching the indexes.
+Keep all claims and checkpoints in this GitHub repository. Link the draft from its issue. Record tool, owner, verifier, UTC, exact IDs, shared files, ports, evidence, pushed and reviewed revisions, blockers, next step and explicit handoff or release. A local folder, chat or inactive session is insufficient. Confirm transfer with the coordinator. Coordinate shared log edits with Villacana. Follow the [shared index policy](../WORKFLOW.md#shared-indexes).
 
 ## Claim and isolate
 
@@ -125,8 +119,8 @@ For missing views keep the corresponding claim unverified and request the specif
 
 ## Integrate one PR at a time
 
-1. Fetch latest main. If it advanced, merge it into the builder branch, resolve source conflicts with the owners and regenerate derived files only in the [assigned slot](#shared-index-queue) following [Close the run](../START_HERE.md#close-the-run). Recheck both sides of joins. Never resolve generated conflicts by discarding another area's source.
-2. In the builder worktree at the candidate commit, run the checks below on the integrated revision plus issue-specific tests. Keep failure logs. Compare generated diffs and commit required outputs. A failing baseline gets a separate repair first.
+1. Fetch latest main. If it advanced, merge it into the builder branch, resolve source conflicts with the owners and leave shared indexes to the bot. Follow [Close the run](../START_HERE.md#close-the-run). Recheck both sides of joins. Never resolve generated conflicts by discarding another area's source.
+2. In the builder worktree at the candidate commit, run the checks below on the integrated revision plus issue-specific tests. Keep failure logs. Compare generated diffs and commit all evidence except the [bot outputs](../WORKFLOW.md#shared-indexes). A failing baseline gets a separate repair first.
 3. Recheck the candidate SHA and base SHA before merge. Repeat affected photo and browser checks after any relevant change. If only evidence changed, record the reviewed revision and prove the runtime diff is empty. Renew approvals when evidence or behaviour changed. Record the verifier's verdict and links in the draft. The builder and coordinator cannot sign off their own work.
 4. Update [STATUS](../STATUS.md), [RUN_LOG](../RUN_LOG.md) and the area standard if its grade changed. Mark ready after review. Require all applicable GitHub checks on the final head, including all walk suites. Only Villacana (David’s coordinator bot) may merge a reviewed, green head. Use `gh pr merge "$pr" --squash --match-head-commit "$sha"` with the PR number and exact checked SHA, targeting `main`. Never force-push. Confirm Pages deployed the intended revision, open the live camera and retest the changed route before marking delivery complete. If the live check fails, reopen the issue and record the regression.
 

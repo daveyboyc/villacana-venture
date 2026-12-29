@@ -141,7 +141,7 @@ with Show details), plus the lowered edge within 0.3 m of the survey.
   `in-progress` in `data/build_queue.json` on `main` before editing them. Order: D step 1 (the kiosk-corner
   `lowerArea` edge and its terrain cells) merges before C's integrator (C steps 4-6) starts editing these
   files; C's per-photo solves (C steps 0-3) can run alongside it. `photo_poses.json` entries may be edited in parallel, one photo per agent; rebase
-  before merging and regenerate `refs/` after the rebase.
+  before merging. Include updated contact sheets and leave [shared indexes](WORKFLOW.md#shared-indexes) to the bot.
 - Hand the PR to Villacana under the [merge rules](../AGENTS.md#merging). Record checks that also fail on `main`
   in one PR comment.
 
@@ -153,7 +153,6 @@ python3 scripts/check_pool_levels.py && python3 scripts/check_ground_plan.py
 python3 scripts/check_main_pool_lawn.py && python3 scripts/check_terrain.py && python3 scripts/check_levels.py
 python3 scripts/check_lowered_lanes.py && python3 scripts/check_paseo_wall.py && python3 scripts/check_beach_verge.py
 npm run build && npm run test:layout
-python3 scripts/build_references.py --sheets && python3 scripts/build_references.py --check
 python3 scripts/check_placement_changes.py --base origin/main
 ```
 

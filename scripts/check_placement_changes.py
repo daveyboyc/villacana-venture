@@ -3,6 +3,8 @@
 import argparse
 import json
 import subprocess
+import sys
+import tempfile
 from pathlib import Path
 from placement_verification import LOOKS_FIELDS, OUTLINE_FIELDS, UI_MODULES, WORKFLOW_DATA
 
@@ -199,9 +201,22 @@ def change_errors(before, after, changed):
     return errors
 
 
+def base_graph(base):
+    # A previous merge may still be waiting for its index commit. Use its own generators.
+    with tempfile.TemporaryDirectory() as tmp:
+        tree = Path(tmp) / 'base'
+        subprocess.run(['git', 'worktree', 'add', '--quiet', '--detach', tree, base], cwd=ROOT, check=True)
+        try:
+            for script in ('assign_photo_map.py', 'build_references.py'):
+                subprocess.run([sys.executable, 'scripts/' + script], cwd=tree, check=True)
+            return json.loads((tree / 'refs/graph.json').read_text())
+        finally:
+            subprocess.run(['git', 'worktree', 'remove', '--force', tree], cwd=ROOT, check=True)
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--base',required=True);args=parser.parse_args()
-    before=json.loads(subprocess.check_output(['git','show',args.base+':refs/graph.json'],cwd=ROOT,text=True))
+    before=base_graph(args.base)
     after=json.loads((ROOT/'refs/graph.json').read_text())
     changed=subprocess.check_output(['git','diff','--name-only',args.base,'--'],cwd=ROOT,text=True).splitlines()
     errors=change_errors(before,after,changed)

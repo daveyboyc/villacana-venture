@@ -1,0 +1,28 @@
+name: Rebuild shared indexes
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: shared-indexes-main
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      # Queued events may be superseded. Always start from the latest main.
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: ./.github/actions/rebuild-indexes
+      - name: Publish changed indexes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/publish_indexes.sh
