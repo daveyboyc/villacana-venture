@@ -157,7 +157,7 @@ Villacana (David’s coordinator bot) is the sole coordinator and the only sessi
 
 Villacana merges only when every applicable check on the current head has finished and passed, none has failed, GitHub reports the PR mergeable, and an independent verifier's PASS naming that exact head SHA is recorded on the PR. A new push needs a new pass. This includes the placement evidence check. Hold pending or failed work, even for unrelated failures. Fix existing main failures separately. Never weaken evidence, force-push or push straight to main.
 
-Leave `public/path-network.json`, `public/reference-index.json` and `refs/graph.json` out of builder PRs. Only the [index workflow](docs/WORKFLOW.md#shared-indexes) may push these three generated files directly to main. Builders do not regenerate them or wait for a reservation.
+Leave [generated evidence](docs/WORKFLOW.md#shared-indexes) out of builder PRs. Only the index workflow may push [these outputs](scripts/shared_evidence.sh) directly to main. Builders do not regenerate them or wait for a reservation.
 
 Every [checkpoint](docs/resort-coverage/WORKFLOW.md#resumable-checkpoint) names the active builder, last UTC heartbeat and explicit transfer status. Compare the remote head before resuming.
 
@@ -237,6 +237,6 @@ from the photos; see `docs/LEVELS.md` and check with `scripts/check_levels.py`.
 - Ground levels, street slopes and roof heights can be measured against the national
   laser survey (`scripts/lidar_check.py`, docs/reviews/lidar-levels). Check a level or
   height change there before building it.
-- Commit all other generated evidence. For contact sheet changes use `python3 scripts/build_references.py --sheets --check` and include the updated `reference/contact-sheets/`. Keep the three shared indexes out of the commit.
+- Commit all other generated evidence. For contact sheet changes use `python3 scripts/build_references.py --sheets --check` and include the updated `reference/contact-sheets/`. Exclude the bot outputs even when a local build rewrites them.
 - New photos: follow "Intake for a new Drive batch" in
   `docs/PHOTO_MAP_WORKFLOW.md`.

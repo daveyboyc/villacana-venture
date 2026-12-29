@@ -87,7 +87,7 @@ and confirm the file still parses. Do not re-dump the whole file.
 **Merging.** This branch's earlier PRs were squash-merged, and force-push is refused here. Start each new piece of
 work from `origin/main` (`git checkout -B <branch> origin/main`). If the remote branch still holds old history:
 1. run `git fetch origin <branch> && git merge -X ours FETCH_HEAD`;
-2. run the normal build and include any updated contact sheets. Exclude the [three shared indexes](WORKFLOW.md#shared-indexes).
+2. run the normal build and include any updated contact sheets. Exclude the [bot outputs](WORKFLOW.md#shared-indexes).
 3. push normally.
 
 **Red checks that are not ours.** These fail on `main` too: `check_seafront`, `check_seafront_fence`,

@@ -17,10 +17,10 @@ rebuild() {
 
 # Start with stale copies of every managed output and a retired issue page.
 source scripts/shared_evidence.sh
+git rm -q -- "$(git ls-files refs/issues | sed -n '1p')"
 git ls-files -z -- "${shared_evidence[@]}" | while IFS= read -r -d '' path; do
   printf '\n' >> "$path"
 done
-git rm -q -- "$(git ls-files refs/issues | sed -n '1p')"
 echo obsolete > refs/issues/obsolete-test-task.md
 git add -A -- "${shared_evidence[@]}"
 git commit -qm 'Stale evidence before both PRs'

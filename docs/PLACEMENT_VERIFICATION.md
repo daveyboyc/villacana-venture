@@ -280,7 +280,7 @@ python3 scripts/placement_packet.py status barraka_boardwalk.json:barraka-sign-p
 ```
 
 The **Evidence graph / placement-evidence** PR workflow rebuilds both graphs from source,
-checks committed evidence except the [shared indexes](WORKFLOW.md#shared-indexes), runs policy tests and rejects changed geometry without
+checks evidence outside the [bot output list](WORKFLOW.md#shared-indexes) for uncommitted changes, runs policy tests and rejects changed geometry without
 current placement approval. It also rejects deletion/reassignment of discrepancy
 history, removal of original discrepancy sources, and rewriting earlier placement
 packets, even when no geometry file changed. Follow `docs/HANDOVER.md` for all

@@ -7,7 +7,7 @@ Updated 29 December 2026. The coordinator is not scheduled yet.
 
 ## Shared indexes · #746
 
-[PR #793](https://github.com/daveyboyc/villacana-venture/pull/793) moves [three index files](WORKFLOW.md#shared-indexes) to a post-merge workflow. Check the first run on main before confirming delivery.
+[PR #793](https://github.com/daveyboyc/villacana-venture/pull/793) moves [generated placement evidence](WORKFLOW.md#shared-indexes) to a post-merge workflow. Check the first run on main before confirming delivery.
 
 ## Walkable boundary · #783
 

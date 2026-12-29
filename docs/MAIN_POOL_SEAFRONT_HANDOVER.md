@@ -246,7 +246,7 @@ This matches the PRD's order (PRD steps C 0-3 are C1 here, C 4-6 are C2, D step 
 - `data/photo_poses.json` is edited one photo per agent, and the C2 integrator writes the final entries.
 - Other in-progress tasks touch this area: `beach-gate-verge`, `main-pool-lawn-ground`, `main-pool-lawn-details`
   (Cursor) and `ground-plan-main-pool`. Rebase onto `origin/main` before merging.
-- Resolve conflicts in source, build and commit updated evidence and contact sheets. Exclude the [three shared indexes](WORKFLOW.md#shared-indexes).
+- Resolve conflicts in source, build and commit updated evidence and contact sheets. Exclude the [bot outputs](WORKFLOW.md#shared-indexes).
 
 ## 6. Definition of done and merging
 
