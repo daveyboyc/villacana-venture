@@ -1,7 +1,6 @@
 import { daliSites } from "../../scene/streetLanterns";
 import { mulberry32 } from "../../util/rng";
 import { slab } from "../../util/solid";
-import { clamp } from "../../util/geom";
 import * as THREE from "three";
 import { pilotMaterial } from "../../render/materials/common";
 import type { Mats } from "../../scene/materials";
@@ -9,7 +8,7 @@ import { MeshBuilder, type V3 } from "../../util/mesh";
 import { point } from "../W1/plan";
 import { at } from "../W2/plan";
 import { mulch, paving } from "../W2/surfaces";
-import { edgeAt, mouth, fork, grade, local, ramp, road, street } from "./plan";
+import { edgeAt, mouth, fork, grade, local, ramp, road, street, stripEdge } from "./plan";
 
 // Dedicated metric mesh. No additions to the shared ground uniform tables.
 export function buildD2(m: Mats) {
@@ -25,7 +24,8 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
   float cloud=fbm2(wp.xz*1.9);
   float tar=vnoise2(wp.xz*33.);
   float wear=smoothstep(.32,.77,cloud+.22*(tar-.5));
-  float line=abs(mod(uv.x-2.+1.24,2.48)-1.24);
+  // Base bay centres in this frame start at 2.18 m, spaced every 2.5 m.
+  float line=abs(mod(uv.x-2.18,2.5)-1.25);
   float ink=min(max(line-.035,max(2.12-uv.y,uv.y-6.4)),
                 max(line-.22,abs(uv.y-2.12)-.04));
   float paint=(1.-smoothstep(-.012,.02,ink))*step(1.75,uv.x)*step(uv.x,44.42);
@@ -179,15 +179,13 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
     if (i >= 3 && i < 40) {
       // The strip falls toward the house path near Cervantes. Its step
       // diminishes to zero near station 35.5 (dali_strip_levels).
-      const edge = (s: number) =>
-        grade(s) - 0.23 * clamp((35.5 - s) / 16, 0, 1);
       slab(
         batch(m.lawn),
         [
           v(i, 6.58, y + 0.04),
           v(i + 1, 6.58, grade(i + 1) + 0.04),
-          v(i + 1, 9.1, edge(i + 1)),
-          v(i, 9.1, edge(i)),
+          v(i + 1, 9.1, stripEdge(i + 1)),
+          v(i, 9.1, stripEdge(i)),
         ],
         0,
         0,

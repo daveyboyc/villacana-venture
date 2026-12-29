@@ -147,6 +147,14 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
       id: "dali-west-fence", standardMaterials: true, fallback: group.getObjectByName("D2-straight-edge"),
       build: async (...args) => (await import("../coverage/dali")).buildDaliFence(...args),
     },
+    {
+      id: "dali-frontages", standardMaterials: true,
+      build: async (...args) => (await import("../coverage/dali")).buildDaliFront(...args),
+    },
+    {
+      id: "dali-backdrop", standardMaterials: true,
+      build: async (...args) => (await import("../coverage/dali")).buildDaliTrees(...args),
+    },
     ...houseBlockFamilies(eastRow, gmat),
     pergolaFamily(M, gmat),
     {

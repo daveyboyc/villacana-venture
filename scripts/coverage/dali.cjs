@@ -38,11 +38,33 @@ async function probe({off, touch}) {
     check(world.walkable(...p), 'blocked road or crossing '+p)
     clear++
   }
+  const front = (await import('/data/dali_frontages.json')).default
+  for (const wall of front.walls) for (let i=1; i<wall.points.length; i++) {
+    const [x,z] = wall.points[i-1], [u,v] = wall.points[i]
+    for (let j=0; j<=50; j++) {
+      check(world.base.blocked(x+(u-x)*j/50,z+(v-z)*j/50) !== off, wall.id)
+    }
+  }
+  for (const d of front.details.wallDoors) {
+    check(world.base.blocked(...d.at) !== off && !!world.group.getObjectByName(d.id) !== off,d.id)
+  }
+  check(!world.base.blocked(-151.61,154.91),'Patricia opening')
   const views = {
     D2: [-194.62,82.22,153.53,-8], D2R: [-174.072065,123.487328,333.53,-9],
     D2E: [-171.9,123.35,59,-16], fence: [...street(19,0),222,-5],
-    bays: [...street(22,0),99,-5], south: [...street(101,1),85,0,grade(101)+1.62],
+    bays: [...street(22,0),99,-5], south: [...street(91,1),63,-6,grade(91)+1.62],
   }
+  const trees = new Set()
+  world.group.traverse(o => {
+    if (o.name.startsWith('dali-backdrop-')) for (const i of o.userData.indices) trees.add(i)
+  })
+  check(trees.size === (off ? 0 : 102), 'wrong Dalí screen size')
+  const cars = []
+  world.group.traverse(o => {
+    if (o.userData.carParkCar && o.name.startsWith('dali-car-')) cars.push(o)
+  })
+  check(cars.length === (off ? 0 : 5), 'wrong bay selection')
+  for (const car of cars) check(world.base.blocked(car.position.x,car.position.z), car.name)
   const frames = []
   for (const light of ['midday','golden']) {
     const menu = document.querySelector('#s-time')
@@ -63,7 +85,7 @@ async function probe({off, touch}) {
   await world.base.mount()
   await world.base.mount()
   check(fallback.visible === off && !!root() !== off, 'remount failed')
-  return {posts,blocked,clear,frames}
+  return {posts,blocked,clear,frames,trees:[...trees]}
 }
 async function run() {
   fs.mkdirSync(out,{recursive:true})
@@ -75,9 +97,18 @@ async function run() {
     page.on('pageerror', e => errors.push(e.message))
     page.on('console', m => { if (/GL_INVALID|WebGL:|Shader Error|Afterlight kept authored/.test(m.text())) errors.push(m.text().slice(0,300)) })
     await page.routeWebSocket('**/*', () => {})
-    await page.goto(url+'/afterlight?cam=D2&q=performance&hud=0&t=midday'+(off?'&disableFamily=dali-west-fence':''))
+    await page.goto(url+'/afterlight?cam=D2&q=performance&hud=0&t=midday'+(off?'&disableFamily=dali-west-fence&disableFamily=dali-frontages&disableFamily=dali-backdrop':''))
     await page.waitForFunction(() => window.__pilot?.frames >= 2,null,{timeout:300000})
     const report = await page.evaluate(probe,{off,touch})
+    const gaps = fs.readFileSync('docs/coverage/geometry/gaps.csv','utf8').split('\n')
+      .filter(row => row.split(',')[1] === '"dali"').join('\n')
+    for (const i of report.trees) {
+      const [kind,x,z] = require('../../data/backdrop.json').trees[i]
+      const source = JSON.stringify(['addBackdropTrees',kind,[x,z]])
+      const hash = require('node:crypto').createHash('sha256').update(source).digest('hex').slice(0,24)
+      assert.ok(gaps.includes('anchor:'+hash), source)
+    }
+    report.trees = report.trees.length
     for (const f of report.frames) {
       fs.writeFileSync(out+'/'+f.id+'-'+f.light+'.jpg', Buffer.from(f.jpeg,'base64'))
       delete f.jpeg
