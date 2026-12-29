@@ -435,7 +435,7 @@
    "middle_pool_south_gate.json:middle-pool-south-forecourt",
    "street:silvia-north",
    "backdrop.json:aerial-trees",
-   "middle_pool_south_gate.json:middle-pool-south-gate"
+   "entrance_planters.json:silvia-pool-entry-hedge-kerb"
   ],
   "subject": "The middle pool south gateway at the end of Calle Silvia north, about 28 m ahead"
  },
@@ -5183,9 +5183,9 @@
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
    "middle_pool_south_gate.json:middle-pool-south-forecourt",
-   "middle_pool_lane_frontages.json:south-lane-four-column-paving",
    "backdrop.json:aerial-trees",
-   "street:silvia-north"
+   "street:silvia-north",
+   "middle_pool_south_gate.json:middle-pool-south-gate"
   ],
   "subject": "south gate, double iron leaves and the planter to its right"
  },
@@ -5227,9 +5227,9 @@
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
    "backdrop.json:aerial-trees",
-   "middle_pool_south_gate.json:middle-pool-south-gate",
    "middle_pool_south_gate.json:middle-pool-south-forecourt",
-   "street:silvia-north"
+   "street:silvia-north",
+   "street:eva"
   ],
   "subject": "wall bench and blue/yellow tile panel in the west planter, inside the south gate"
  },
@@ -15550,10 +15550,10 @@
   ],
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
-   "middle_pool_lane_frontages.json:south-lane-four-column-paving",
-   "street:silvia-north",
    "middle_pool_south_gate.json:middle-pool-south-forecourt",
-   "middle_pool_lane_frontages.json:south-lane-right-near-bed"
+   "street:silvia-north",
+   "middle_pool_south_gate.json:middle-pool-south-gate",
+   "backdrop.json:aerial-trees"
   ],
   "subject": "south gateway of the middle pool at the end of the Silvia lane"
  },

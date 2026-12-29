@@ -333,7 +333,12 @@ const path = require("node:path");
     // Issue 39: the separate south entrance remains level and open in both directions.
     walk([middleSouthAt(-2.8),middleSouthAt(1.8)]);
     walk([middleSouthAt(1.8),middleSouthAt(-2.8)]);
-    if(Math.abs(world.groundHeight(...middleSouthAt(-2))-world.groundHeight(...middleSouthAt(1)))>.05)throw Error("South entrance gained an unsupported step");
+    {
+      // The level stretch keeps its place in the lane's own frame; the gate now stands further up the gentle slope.
+      const {laneAt}=await import('/src/middle-pool-lane-frontages.ts');
+      if(Math.abs(world.groundHeight(...laneAt(-2))-world.groundHeight(...laneAt(1)))>.05)throw Error("South entrance gained an unsupported step");
+      for(let a=-5;a<3;a+=.1)if(Math.abs(world.groundHeight(...middleSouthAt(a+.1))-world.groundHeight(...middleSouthAt(a)))>.01)throw Error("Step in the ground at the south gate, along "+a.toFixed(1));
+    }
     {
       const {laneAt,laneBeds,laneBedRing,laneFrontageRings,laneOpenings,laneGrilleRing,laneDoorway,lanePaving,outsideLanePaving,addLaneFrontages,replacesLaneGroundOpening}=await import('/src/middle-pool-lane-frontages.ts');
       for(const bed of laneBeds){
@@ -355,13 +360,13 @@ const path = require("node:path");
       // Weathered patches can alter one pixel; sample the central tile region.
       const redMinusGreen=x=>{const samples=[];for(const dx of [-8,0,8])for(const y of [40,64,88]){const p=pixels.getImageData(x+dx,y,1,1).data;samples.push(p[0]-p[1]);}return samples.sort((a,b)=>a-b)[4];};
       if(![64,192,320,448].every(x=>redMinusGreen(x)>30)||![128,256,384].every(x=>{const p=pixels.getImageData(x,64,1,1).data;return Math.abs(p[0]-p[1])<10;}))throw Error('Tile atlas must have four terracotta courses and three internal grout joints');
-      if(outsideLanePaving([laneAt(1,-.5),laneAt(2,-.5),laneAt(2,.5),laneAt(1,.5)]).length)throw Error('Generic paving still covers the four-column surface');
+      if(outsideLanePaving([laneAt(4,-.5),laneAt(5,-.5),laneAt(5,.5),laneAt(4,.5)]).length)throw Error('Generic paving still covers the four-column surface');
       const area=ring=>Math.abs(ring.reduce((v,p,i)=>{const q=ring[(i+1)%ring.length];return v+p[0]*q[1]-q[0]*p[1];},0))/2;
-      const rectangle=[laneAt(1,-2),laneAt(2,-2),laneAt(2,3),laneAt(1,3)],outside=outsideLanePaving(rectangle);
-      if(Math.abs(outside.reduce((sum,r)=>sum+area(r),0)-(5-2.52))>.0001)throw Error('Lane paving clip removes or retains wrong surface area');
-      const floorAt=laneAt(2,0),pavingRay=new THREE.Raycaster(new THREE.Vector3(floorAt[0],5,floorAt[1]),new THREE.Vector3(0,-1,0));
+      const rectangle=[laneAt(4,-2),laneAt(5,-2),laneAt(5,3),laneAt(4,3)],outside=outsideLanePaving(rectangle);
+      if(Math.abs(outside.reduce((sum,r)=>sum+area(r),0)-(5-2.40393))>.0001)throw Error('Lane paving clip removes or retains wrong surface area');
+      const floorAt=laneAt(4.5,0),pavingRay=new THREE.Raycaster(new THREE.Vector3(floorAt[0],5,floorAt[1]),new THREE.Vector3(0,-1,0));
       const floorHit=pavingRay.intersectObjects(details.children,true).find(h=>h.object.name===lanePaving.id);
-      if(!floorHit||Math.abs(floorHit.point.y-world.groundHeight(...laneAt(2,0)))>.05)throw Error('Four-column surface is not a flush visual ground layer');
+      if(!floorHit||Math.abs(floorHit.point.y-world.groundHeight(...laneAt(4.5,0)))>.05)throw Error('Four-column surface is not a flush visual ground layer');
       let plants=0;details.traverse(mesh=>{if(!mesh.isInstancedMesh)return;const matrix=new THREE.Matrix4();for(let i=0;i<mesh.count;i++){mesh.getMatrixAt(i,matrix);const pos=new THREE.Vector3(),rot=new THREE.Quaternion(),scale=new THREE.Vector3();matrix.decompose(pos,rot,scale);if(!routeClearance(routes,pos.x,pos.z,mesh.userData.spriteWidth*scale.x/2))throw Error('Lane plant footprint blocks route');plants++;}});
       if(plants<12)throw Error('Lane planted borders are missing');
       const ray=new THREE.Raycaster();
@@ -466,9 +471,23 @@ const path = require("node:path");
     {
       const source=middleSouthRect(-7,2,-2,2),parts=outsideMiddleSouthForecourt(source);
       const area=ring=>Math.abs(ring.reduce((sum,p,i)=>{const q=ring[(i+1)%ring.length];return sum+p[0]*q[1]-q[0]*p[1];},0))/2;
-      if(Math.abs(parts.reduce((sum,p)=>sum+area(p),0)-(36-5.15*2.12))>1e-6)throw Error("Forecourt clipping loses road surface outside its bounded patch");
+      if(Math.abs(parts.reduce((sum,p)=>sum+area(p),0)-(36-7.15*2.07))>1e-6)throw Error("Forecourt clipping loses road surface outside its bounded patch");
       if(outsideMiddleSouthForecourt(middleSouthRect(-4,-1,-.5,.5)).length)throw Error("Terracotta ribbon still covers the forecourt");
       const scene=new THREE.Scene();scene.userData.layoutOnly=true;addBoundaryReference(scene,s.boundaryReference);addMiddleSouthGate(scene);scene.updateMatrixWorld(true);
+      {
+        const {siteY}=await import('/src/terrain.ts');
+        // What is seen, not only the ground under it: stone and tiles meet flush under the arch, and no ground shows by the planter.
+        const seen=(a,c)=>{const [x,z]=middleSouthAt(a,c);return new THREE.Raycaster(new THREE.Vector3(x,.6,z),new THREE.Vector3(0,-1,0)).intersectObjects(scene.children,true)[0]?.point.y;};
+        for(let c=-.85;c<.86;c+=.05){
+          const stone=seen(.14,c),tile=seen(.17,c);
+          if(stone===undefined||tile===undefined||Math.abs(stone-tile)>.015)throw Error(`Lip between stone and tiles at the south gate, across ${c.toFixed(2)}: ${stone} to ${tile}`);
+        }
+        for(let a=-4.8;a<.05;a+=.1){
+          if(a>-2.75&&a<-1.65)continue; // the bench plinth stands here
+          const y=seen(a,1.135),ground=siteY(...middleSouthAt(a,1.135)); // the drawn ground, not the walking height
+          if(y===undefined||y<ground+.02)throw Error(`Ground shows beside the south gate planter, along ${a.toFixed(1)}: ${y} against ${ground}`);
+        }
+      }
       const at=middleSouthAt(-4.2),ray=new THREE.Raycaster(new THREE.Vector3(at[0],4,at[1]),new THREE.Vector3(0,-1,0));
       const hit=ray.intersectObjects(scene.children,true)[0];
       if(hit?.object.name!=="middle-pool-south-gate"||Math.abs(hit.point.y-.08)>.005)throw Error("Forecourt stone is hidden under crossing tiles or has gained a raised slab");

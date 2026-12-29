@@ -29,13 +29,27 @@ function build(): string {
   catch { return "unknown"; }
 }
 
+// Keep the geometry extension independent of the boundary overlay's entry point.
+function coverageGeometry(): Plugin {
+  return {
+    name: "coverage-geometry",
+    transformIndexHtml: {
+      order: "pre",
+      handler(html, ctx) {
+        if (ctx.path !== "/coverage.html") return html;
+        return html.replace("</body>", '<script type="module" src="./scripts/coverage-geometry/index.ts"></script></body>');
+      },
+    },
+  };
+}
+
 export default defineConfig({
   define: {
     __BUILD__: JSON.stringify(build()),
     ...JSON.parse(execFileSync(process.execPath, ["scripts/dashboard-current.cjs"], { encoding: "utf8" })),
   },
   base: "./",
-  plugins: [addresses()],
+  plugins: [addresses(), coverageGeometry()],
   build: { rollupOptions: { input: ["coverage.html", "index.html", "blueprint.html", "slice.html", "roam.html", "shared.html", "photos.html", "silvia-ramp.html", "pilot.html", "notes-export.html"] } },
   server: { port: 4731, host: "0.0.0.0", strictPort: true },
   preview: { port: 4731, host: "0.0.0.0", strictPort: true },

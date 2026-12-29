@@ -1,5 +1,7 @@
 # Villacana Afterlight · session handover
 
+**End goal (David, 2026-12-29)** · One Afterlight mode for the whole resort, with a zoomed-out overview inside Afterlight. Base is retired once Afterlight covers everything Base draws and nothing on the [geometry gap map](resort-coverage/WAVE_2.md#end-goal) still depends on it. Every session works toward this, and no session removes Base before then.
+
 **Current priority · Wave 2** · Follow the [full Base inheritance PRD](resort-coverage/WAVE_2.md) and [tracker #746](https://github.com/daveyboyc/villacana-venture/issues/746) under #549. Wave 1 verified the pergolas only. Account for all Base content and protect richer work. Score geometry, public connectivity and Elena finish independently. A passing walk never proves visual parity. Defer new finish-only work. Preserve existing claims and follow the [recovery plan](resort-coverage/INHERITANCE.md).
 
 For every improvement follow the [three-step workflow](WORKFLOW.md#build-verify-merge-and-record). Resume the existing PR before opening another one.

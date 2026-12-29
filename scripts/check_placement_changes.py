@@ -52,6 +52,12 @@ def unmeasured(old, new, measured):
     return [list(p[1:]) for p in need if p[1:] not in done]
 
 
+def owner_estimated(old, new, placement):
+    """The owner accepted exactly this change as an estimate: from the base's feature to the one here, nothing else."""
+    estimate=placement.get('ownerEstimate')
+    return bool(old and estimate) and estimate['was']==old['featureDigest'] and estimate['now'] in (new['featureDigest'],new.get('unreviewedDigest'))
+
+
 def height_errors(id, old, new, placement):
     """Problems with this feature's height approvals, and the changed fields they do not cover. An open or stale
     report blocks them, and they never excuse a new feature, its outline or a shared value."""
@@ -81,6 +87,9 @@ def reordered(old, new):
 def review_notes(before, after, changed):
     """What the gate does not judge, for the reviewer to look at. Never an approval."""
     old,new=before.get('modelState',{}),after.get('modelState',{})
+    placements={n['featureId']:n.get('placement',{}) for n in after.get('nodes',[]) if n.get('kind')=='model-feature'}
+    notes_estimate=[f"{id}: OWNER-APPROVED ESTIMATE, not verified; awaiting field correction. Read the decision: {placements[id]['ownerEstimate']['decision']}"
+                    for id,s in sorted(new.items()) if id in placements and s!=old.get(id) and owner_estimated(old.get(id),s,placements[id])]
     renderers=[p for p in changed if p.startswith('src/') and geometry_path(p)]
     notes=[f'{id}: fields changed: '+', '.join(fields_changed(old[id],s) or ['shared values'])
            for id,s in sorted(new.items()) if 'record' in s and 'record' in old.get(id,{}) and s['featureDigest']!=old[id]['featureDigest']]
@@ -88,6 +97,7 @@ def review_notes(before, after, changed):
               for id,s in sorted(new.items()) if 'record' in s and id not in old]
     notes += [f'{id}: retired. Check in Inspect that nothing draws it any more, and that no other code or data still relies on it'
               for id,s in sorted(new.items()) if 'retirement' in s and 'retirement' not in old.get(id,{})]
+    notes+=notes_estimate
     if renderers:notes.append('Renderer code changed; feature data cannot show whether it moved anything. Compare before/after renders: '+', '.join(renderers))
     files=before.get('modelFiles',{}),after.get('modelFiles',{})
     loose=[p for p in sorted(set(files[0])|set(files[1])) if files[0].get(p)!=files[1].get(p)]
@@ -118,6 +128,9 @@ def change_errors(before, after, changed):
                 if old_review and old_review!=current.get('review') and old_review not in current.get('reviewHistory',[]):
                     errors.append(f'{id}: preserve the previous review in reviewHistory before re-reviewing')
             continue
+        if kind=='owner-estimate':
+            if current!=node:errors.append(f'{id}: an owner-approved estimate cannot be deleted or rewritten; a correction needs its own approval')
+            continue
         if kind not in ('placement-review','placement-discrepancy'):continue
         if current is None:
             errors.append(f'{id}: evidence/discrepancy history cannot be deleted; retain and explicitly supersede or resolve it')
@@ -142,6 +155,10 @@ def change_errors(before, after, changed):
     nodes={n['featureId']:n for n in after['nodes'] if n.get('kind')=='model-feature'}
     affected={id for id,state in new.items() if id not in old or state['featureDigest']!=old[id]['featureDigest']}
     for id in sorted(affected):
+        if owner_estimated(old.get(id),new[id],nodes.get(id,{}).get('placement',{})):
+            # An estimate accepts where things stand. That something is not there still needs a second agent's review.
+            if new[id].get('retirement','reviewed')!='reviewed':errors += [f'{id}: retirement {e}' for e in new[id]['retirement']]
+            continue
         if id in old and looks_only(old[id],new[id]):
             if not looks_accepted(id,after):
                 errors.append(f'{id}: changed appearance has no accepted independent side-by-side review (data/discrepancies.json, kind appearance)')

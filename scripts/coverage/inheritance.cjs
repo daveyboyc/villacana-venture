@@ -182,9 +182,15 @@ async function capture(root, afterlight, data) {
 
 async function main() {
   const { values } = parseArgs({options: {
+    inventory: {type:'string'}, production: {type:'string'},
     out: {type:'string'}, read: {type:'string'}, afterlight: {type:'string', default:'afterlight'},
     'allow-absent': {type:'boolean'}, plan: {type:'string'},
   }});
+  if (values.inventory || values.production) {
+    if (!values.inventory || !values.production || !values.out || values.read || values.plan || values['allow-absent'])
+      throw Error('Use --inventory <v2.gz> --production <bundle.gz> --out <directory>');
+    return require('./inheritance-inventory.cjs').compareInventory(values.inventory, values.production, values.out);
+  }
   const data = read(source), confidence = read('data/confidence.json');
   const plan = values.plan ? read(values.plan) : [];
   const { createServer } = await import('vite');

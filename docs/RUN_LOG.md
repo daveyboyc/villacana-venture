@@ -47,6 +47,16 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 29 December 2026 · Middle Pool south arch and gate (#617)
+- **Asked for:** the missing arch, double gate and bench planter at the pool end of Calle Silvia.
+- **Evidence:** IMG_2334, IMG_2335, IMG_2192.
+- **Built:** arch, leaves, bench planter, tile picture, planting and drain in Afterlight. The gate moved 3.2 m into the lane in Base and Afterlight, from the shared record. [Comparison](reviews/south-gate-617/README.md).
+- **Verifier:** first round rejected, four faults: metal ribs no photo shows (copied from an old note in the record), a slit beside the arch, floating scrolls, a planter half its photographed length. All fixed; second round in #742.
+- **Possible lesson:** when a new piece and the model disagree, measure one photo with something of known size in it before choosing.
+- **Went wrong:** the old walking corridor was tied to the gate's position, so moving it closed the lawn edge. The circuit test caught it.
+- **Left open:** low border on the left beyond the gate; a solved camera for the gate's exact place.
+- **Owner decision:** David approved the gate at the best photo estimate. Recorded as an [owner-approved estimate](PLACEMENT_VERIFICATION.md#owner-approved-estimate-david-2026-12-29) for 11 features, still unverified. Photo request `south-gate-position` stays open.
+
 ### 29 December 2026 · Eva and Dalí toward Patricia (#676)
 
 - **Result** · [#744](https://github.com/daveyboyc/villacana-venture/pull/744) distinguishes the old 3.804 m gap from the [current landing and survey pin](reviews/dali-676/README.md). The new evidence explains why extending the path by that amount would be wrong. No change to either scene or access. Keep [#676](https://github.com/daveyboyc/villacana-venture/issues/676) open.
