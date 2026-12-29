@@ -49,6 +49,8 @@ jobs:
           cache: npm
       - run: python3 -m pip install Pillow==11.3.0
       - run: npm ci
+      # photo_loop builds references from the assignments before the first tests.
+      - run: python3 scripts/assign_photo_map.py
       - name: Refresh work and evidence requests
         env:
           LOOP_AREA: ${{ inputs.area || 'north-pool' }}
