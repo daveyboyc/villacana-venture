@@ -32,7 +32,8 @@ async function sample({ id, ids, box, step }) {
     const x = box.x0 + (i + 0.5) * step, z = box.z0 + (j + 0.5) * step;
     if (!app.world.walkable(x, z)) continue;
     const c = crossing(id, x, z);
-    out[j * box.nx + i] = c ? 2 + ids.indexOf(c.to) : 1;
+    const to = c?.to ?? app.world.transfer?.(x, z);
+    out[j * box.nx + i] = to ? 2 + ids.indexOf(to) : 1;
   }
   let text = "";
   for (let i = 0; i < out.length; i += 8192) text += String.fromCharCode(...out.subarray(i, i + 8192));
@@ -47,7 +48,7 @@ async function sample({ id, ids, box, step }) {
   const began = Date.now();
   const measured = await Promise.all(ids.map(async id => {
     const page = await browser.newPage({ viewport: { width: 160, height: 120 } });
-    page.setDefaultTimeout(240000);
+    page.setDefaultTimeout(600000);
     await page.goto(values.url + "/pilot.html?hud=0&q=performance&cam=" + starts[id]);
     await page.waitForFunction(() => window.__pilot);
     const loaded = Date.now();
@@ -128,4 +129,4 @@ async function sample({ id, ids, box, step }) {
   fs.writeFileSync(path.join(root, "docs/reviews/walkable-boundary/walk-probe.json"), JSON.stringify(out).replace(/("rows":\[|",)"/g, '$1\n"') + "\n");
   console.log("joined to the entry", main);
   for (const p of pieces.slice(0, 40)) console.log(p);
-})().catch(e => { console.error(e); process.exitCode = 1; });
+})().catch(e => { console.error(e); process.exit(1); });

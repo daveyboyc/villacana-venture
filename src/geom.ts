@@ -99,7 +99,7 @@ export class Solids {
         if (closestOnSegment(x, z, ...ring[j], ...ring[i]).d < radius) return true;
       return false;
     };
-    return (x: number, z: number, height: () => number) => {
+    return (x: number, z: number, height: () => number = () => -Infinity) => {
       const candidates = cells.get(key(tile(x), tile(z)));
       if (!candidates) return true;
       for (const i of candidates) {

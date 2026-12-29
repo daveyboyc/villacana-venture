@@ -271,8 +271,7 @@ const { chromium } = require("playwright");
     assert.ok(result.stops[1] < -1);
     result.ramp.forEach((y, i) => assert.ok(Math.abs(y - 0.4 * [0.5, 1, 1.25, 1.65][i] / 1.65) < 0.001));
     result.steps.forEach((y, i) => assert.ok(Math.abs(y - 0.4 * (i + 1) / 3) < 0.001));
-    // At the north entrance the walkable ground extends beyond David's
-    // outline. Cross the line and hit the same physical limit in both runs.
+    // At the north entrance both runs must stop on the inner side of the line.
     const crossing = await page.evaluate(async () => {
       const { scene, world, player } = window.__pilot;
       const { mountBoundary } = await import("/src/walkable-boundary.ts");
@@ -295,13 +294,14 @@ const { chromium } = require("playwright");
         before, after, held: view?.held,
         visible: !!scene.getObjectByName("walkable-boundary")?.visible,
         startedInside: pointInPoly(...before[0], ring),
-        endedOutside: !pointInPoly(player.x, player.z, ring),
+        stayedInside: before.every(p => pointInPoly(...p, ring)),
+        reachedLine: !pointInPoly(player.x, player.z - 0.1, ring),
         blockedAhead: !world.walkable(player.x, player.z - 0.1),
       };
     });
     assert.equal(crossing.visible, true);
     assert.equal(crossing.held, false);
-    assert.ok(crossing.startedInside && crossing.endedOutside, "walk must cross the displayed outline");
+    assert.ok(crossing.startedInside && crossing.stayedInside && crossing.reachedLine, "walk must stop just inside the outline");
     assert.ok(crossing.blockedAhead, "walk must reach the existing collision limit");
     assert.deepEqual(crossing.after, crossing.before, "overlay changed walking or collision");
     assert.deepEqual(errors, []);

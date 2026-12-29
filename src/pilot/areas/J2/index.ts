@@ -388,6 +388,12 @@ export async function buildJorge(
     group,
     groundY: (x, z) => y(...local(x, z)),
     walkable,
+    reserved: (x, z) => {
+      const [s, d] = local(x, z);
+      return (s >= 0 && s < g.along + 1.6 && Math.abs(d) < 1.5) ||
+        (Math.abs(s - g.along) < g.half + 0.3 && d >= -g.to && d <= -g.from) ||
+        (d > -5 && d < 0 && branches.some(p => Math.abs(s - p) < 0.75));
+    },
     surfaceAt: () => "tile",
     coverAt: () => 0,
     airs: [],

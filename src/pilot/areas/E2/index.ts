@@ -415,6 +415,11 @@ export async function buildEva(
     group,
     groundY: (x, z) => grade(...local(x, z)),
     walkable,
+    reserved: (x, z) => {
+      const [s, d] = local(x, z);
+      return (s > -17 && s < 53 && Math.abs(d) < 1.5) ||
+        (d > 0 && d < 80 && Math.abs(s) < 1.5);
+    },
     surfaceAt: () => "tile",
     coverAt: () => 0,
     airs: [],

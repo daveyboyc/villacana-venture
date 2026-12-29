@@ -1,3 +1,5 @@
+import { x3Blocked } from "../areas/X3/plan";
+import { station } from "../areas/W1/plan";
 import { westOutline } from "./northPatios";
 import { atElenaCornerBed, atGateFrontage } from "./elenaLaneRepairs";
 import { groundBounds, streamDetails, surfaces } from "./sections";
@@ -54,6 +56,10 @@ export interface World {
   arch: Architecture;
   /** can the player stand here (centre point, metres)? */
   walkable: (x: number, z: number) => boolean;
+  /** Collision owned by this build even where the centre cannot stand. */
+  reserved?: (x: number, z: number) => boolean;
+  transfer?: (x: number, z: number) => import("../joins").RegionId | undefined;
+  onBase?: (x: number, z: number) => boolean;
   slide?: typeof slidePastRing;
   groundY: (x: number, z: number) => number;
   surfaceAt: (x: number, z: number) => Surface;
@@ -317,5 +323,18 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   scene.add(group);
   progress(1, "Ready");
   const emitters = [...foliage.emitters, { x: MIDDLE_C[0], z: MIDDLE_C[1], kind: "pool" }, { x: POOL_C[0], z: POOL_C[1], kind: "pool" }];
-  return { group, sections, mats: M, arch, walkable, slide: slidePastRing, groundY, surfaceAt, coverAt, airs, lights, emitters, motes };
+  const reserved = (x: number, z: number) => {
+    if (x3Blocked(x, z) || patioWalk(x, z) === false || atElenaCornerBed(x, z)) return true;
+    if (x < -200 || x > -72 || z < -10 || z > 135) return false;
+    const [s, d] = station(x, z);
+    const [a, c] = frontageLocal(x, z);
+    return (s > 2 && s < 134 && Math.abs(d) < 1.15) ||
+      (a > -3 && a < 33 && Math.abs(c) < 2.5) ||
+      access(x, z) === false || RECTS.some(r => inRect(r, x, z, r.f === WALK ? 1.2 : 0.2)) ||
+      LANES.some(l => laneProject(l, x, z).d < l.hw + 0.25) ||
+      (x > DECK.x0 && x < DECK.x1 && z > DECK.z0 && z < DECK.z1) ||
+      (x > -138 && x < -119 && z > 85 && z < 100) ||
+      obstacles.some(o => Math.hypot(x - o.x, z - o.z) < o.r + 0.2);
+  };
+  return { group, sections, mats: M, arch, reserved, walkable, slide: slidePastRing, groundY, surfaceAt, coverAt, airs, lights, emitters, motes };
 }
