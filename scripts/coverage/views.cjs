@@ -61,7 +61,7 @@ async function screenshot(page,dir,file) {
   const bytes = await page.screenshot({path:path.join(dir,file),type:'jpeg',quality:87})
   return { file, sha256:hash(bytes) }
 }
-async function profile(browser,url,dir,touch,findings) {
+async function profile(browser,url,dir,touch,findings,measure=false) {
   const page = await auditPage(browser,touch,findings)
   const name = touch ? 'touch-emulation':'desktop'
   console.error('Profiling',name)
@@ -83,6 +83,19 @@ async function profile(browser,url,dir,touch,findings) {
     const ext = gl.getExtension('WEBGL_debug_renderer_info')
     return { dpr:devicePixelRatio,renderer:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):null }
   })
+  if (measure) await page.evaluate(()=>{
+    // Three resets its counters between passes. Count the whole pipeline instead.
+    const {pipeline}=window.__pilot
+    const {info}=pipeline.renderer
+    info.autoReset=false
+    const draw=pipeline.render.bind(pipeline)
+    pipeline.render=(...args)=>{
+      info.reset()
+      draw(...args)
+      const {calls,triangles}=info.render
+      window.run?.draws.push([calls,triangles])
+    }
+  })
   const stick = touch ? await page.locator('#stick').boundingBox() : null
   const trips=[]
   for (let n=1;n<=3;n++) {
@@ -91,7 +104,7 @@ async function profile(browser,url,dir,touch,findings) {
     for (const to of ['elena','eva']) {
       const forward = to==='elena'
       await page.evaluate(()=>{
-        const run = window.run = { times:[],pauses:[],prev:performance.now(),frames:window.__pilot.frames }
+        const run = window.run = { times:[],pauses:[],draws:[],prev:performance.now(),frames:window.__pilot.frames }
         const veil = document.querySelector('#veil')
         run.listener = new MutationObserver(()=>{
           if (veil.classList.contains('on')) run.open = performance.now()
@@ -122,7 +135,7 @@ async function profile(browser,url,dir,touch,findings) {
         await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
         cancelAnimationFrame(run.token)
         run.listener.disconnect()
-        return { framesMs:run.times.slice(1), veilMs:run.pauses, jsHeapBytes:performance.memory?.usedJSHeapSize??null }
+        return { ...(run.draws.length ? {draws:run.draws} : {}), framesMs:run.times.slice(1), veilMs:run.pauses, jsHeapBytes:performance.memory?.usedJSHeapSize??null }
       })
       legs.push({to, end:await actual(page), ...samples})
       if (forward && n===1) captures.push(await screenshot(page,dir,name+'-pool.jpg'))
@@ -372,6 +385,9 @@ function record(views,profiles,findings,browser,out,dir) {
   if (report.errors.length) throw Error(report.errors.join('\n'))
 }
 async function main() {
+  if (process.argv.includes('--v2')) return require('./protected/run.cjs').main({
+    launch, profile, fingerprint, desktopTurn, pilot, auditPage, readCamera, stats, git, hash, desktop, tier, cameraMatches
+  })
   const {values:{url,out,images,check}}=parseArgs({options:{
     url:{type:'string',default:'http://localhost:4553'},out:{type:'string',default:'layout-checks.local/views.json'},
     images:{type:'string'},check:{type:'boolean'}
