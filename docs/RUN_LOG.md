@@ -47,6 +47,8 @@ From run 1 (25 December 2026):
 
 ### 29 December 2026 · Walking inside David’s boundary (#783)
 
+- **[X3 review](reviews/walkable-boundary/ground.md#x3-collision-review--29-december)** · After the failed review of `48ef6e3a`, merged main through #774 and #790. Replaced collision name matching with construction tags. The Player stopped at the gate, hedge and ironwork. The terrace test exposed an extra full-height extrusion in X3. Using the existing Base cutout kept the stair approach open. Test the gate centre separately from its piers, and scan the geometry independently of the tags being tested.
+
 - **Main integration** · Merged #789 and the automatic index update at `98592ec1`. Preserved the region loader, Juan Gris wall checks, eight off-route patio interiors and all 53 protected meshes. [David's estimate](https://github.com/daveyboyc/villacana-venture/pull/791#issuecomment-8200810005) covers the original overlay and its first promotion to a barrier only. The placement suite rejects reuse. Keep the bridge photo request and all five questions open for field correction. Villacana owns independent review.
 
 - **Failed review follow-up** · Afterlight now checks its own drawn walls and hedge cores on fallback ground. The regression caught a full-height terrace block across Enrique’s steps, now drawn using Base’s cutout. West sand follows the paseo end tangent. [New flood](reviews/walkable-boundary/REPORT.md) at aa34a037 reaches 75,155 m² inside, zero outside. The Player passed all 20 directed trips and stopped at nine collision targets. [Physical measurement limits](reviews/walkable-boundary/placement/comparison.md) persist independently of #793. Test drawn walls from both sides when extending terrain.
