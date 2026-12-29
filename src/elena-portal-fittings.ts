@@ -1,3 +1,5 @@
+import { MeshBuilder } from "./pilot/util/mesh";
+import { portalLantern } from "./elena-portal-profile";
 import fittings from "../data/elena_portal_fittings.json";
 import * as THREE from "three";
 import north from "../data/elena_north.json";
@@ -5,7 +7,7 @@ import { frameFrom, toLocal, type P2 } from "./pilot/util/geom";
 
 const { from, to } = north.lane;
 const lane = frameFrom(from as P2, [to[0] - from[0], to[1] - from[1]]);
-const { lantern, grilleStation, shoulderStations } = fittings;
+const { grilleStation, shoulderStations } = fittings;
 
 // The two street-facing ground openings flanking the arch are drawn below.
 // Only take over these centres. The upstairs openings and return remain intact.
@@ -65,25 +67,16 @@ export function addPortalFittings(kit: Batch, root: THREE.Group, lift: number, p
     }
   }
 
-  // IMG_2806 and 2974. The black bracket reaches the north pier from
-  // the tapered light. This is separate from the pendant over the pebble mat.
-  const { station: s, offset: c } = lantern;
+  // The Base pier is recessed. Fold both straps back onto the same
+  // measured pilaster as the old upper bracket, clear of the pendant.
   const name = "elena-portal-wall-lantern";
-  box(name, black, s, 0.1, 1.36, 1.46, 2.12, 2.435);
-  box(name, black, s + 0.34, 0.72, 1.37, 1.424, 2.364, 2.394);
-  box(name, black, s + 0.67, 0.10, 1.37, 1.50, 2.31, 2.432);
-  box(name, black, s, 0.04, c, 1.39, 2.364, 2.395);
-  box(name, black, s, 0.162, c - 0.081, c + 0.081, 2.04, 2.066);
-  box(name, black, s, 0.258, c - 0.129, c + 0.129, 2.292, 2.316);
-  const taper = (bottom: number, top: number, y: number, h: number, mat: THREE.Material) =>
-    attach(new THREE.CylinderGeometry(top * Math.SQRT2, bottom * Math.SQRT2, h, 4).rotateY(Math.PI / 4)
-      .translate(s, y + h / 2, c), mat, name);
-  taper(0.072, 0.112, 2.065, 0.229, new THREE.MeshStandardMaterial({ color: "#e2dfcf", roughness: 0.34 }));
-  taper(0.121, 0.03, 2.315, 0.054, black);
-  attach(new THREE.CylinderGeometry(0.022, 0.032, 0.07, 10).translate(s, 2.396, c), black, name);
-  for (const u of [-1, 1]) for (const v of [-1, 1]) {
-    const path = new THREE.LineCurve3(new THREE.Vector3(s + u * 0.072, 2.064, c + v * 0.072),
-      new THREE.Vector3(s + u * 0.112, 2.296, c + v * 0.112));
-    attach(new THREE.TubeGeometry(path, 1, 0.009, 5), black, name);
-  }
+  const metal = new MeshBuilder(), glass = new MeshBuilder();
+  const strapEnd = fittings.lantern.station + .67;
+  portalLantern(frameFrom([0, 0], [1, 0]), metal, glass, (a, b, c, d, y, top) => {
+    metal.box(a, y, c, b, top, d);
+  }, strapEnd);
+  for (const y of [1.86, 2.046]) metal.box(strapEnd - .032, y, 1.389, strapEnd, y + .032, 1.50);
+  // The walkway merges each material with ordinary position/normal/UV meshes.
+  attach(metal.build().deleteAttribute("aSeed"), black, name);
+  attach(glass.build().deleteAttribute("aSeed"), new THREE.MeshStandardMaterial({ color: "#e2dfcf", roughness: .34 }), name);
 }

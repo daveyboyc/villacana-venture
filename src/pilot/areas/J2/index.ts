@@ -1,3 +1,4 @@
+import { batchJorgePosts } from "../../scene/streetLanterns";
 import * as THREE from "three";
 import { walls } from "../../../../data/lane_walls.json";
 import map from "../../../../public/map/skeleton.json";
@@ -379,6 +380,7 @@ export async function buildJorge(
     plan.buildings.filter((b) => group.getObjectByName(b.id)),
     (b) => group.getObjectByName(b.id)!.position.y + 2,
   );
+  batchJorgePosts(group, (x, z) => y(...local(x, z)) - 0.055);
   bindCoastMaterials(group);
   group.add(new THREE.HemisphereLight(0xfffaff, 0xe4caa8, 1.8));
   scene.add(group);

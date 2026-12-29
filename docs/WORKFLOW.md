@@ -23,7 +23,7 @@ While [tracker #549](https://github.com/daveyboyc/villacana-venture/issues/549) 
 
 | Role | Does | Does not |
 |---|---|---|
-| Coordinator | Picks the next piece, starts one builder and then one verifier, merges, updates STATUS.md | Build, or approve what it asked for |
+| Villacana (sole coordinator) | Picks the next piece, starts one builder and then one verifier, merges, updates STATUS.md | Build, or approve what it asked for |
 | Builder | One small group of items in one area, on one branch and PR | Approve its own work, or edit another area |
 | Verifier | Starts fresh, makes its own renders, compares them with the full-size photos | Edit the model, or read the builder's notes first |
 | Dave | Looks at finished pieces, leaves notes, takes requested photos, settles conflicts and rule changes | |
@@ -35,8 +35,7 @@ A run starts with nothing but the repository. Chat history is not a record; the 
 1. **Read** AGENTS.md, ELENA_STANDARD.md, STATUS.md, the lessons and last three entries of [RUN_LOG.md](RUN_LOG.md),
    the open pull requests and recent branches.
 2. **Read new notes** (below).
-3. **Finish before starting.** For pull requests this workflow opened: merge those that meet the merging rule in
-   AGENTS.md, and fix those that fail. Leave other sessions' pull requests to them.
+3. **Finish before starting.** Villacana merges reviewed work that meets the merge rules. Builders fix failures and never merge. Leave other sessions' pull requests to them.
 4. **Pick one piece**, in this order: a note from Dave about an area in progress, then a fault in an area in progress, then
    the next item in the first unfinished area of the ELENA_STANDARD.md table. Skip any area another open pull request or
    active branch is changing. One piece a run. If this workflow already has a piece open, finish that instead.
@@ -46,8 +45,7 @@ A run starts with nothing but the repository. Chat history is not a record; the 
    generator) has one editor at a time: check no open pull request touches the same file.
 7. **Verify** with a fresh agent. A rejection goes back to the builder once more. After a second rejection, park the
    piece with a specific request in `data/photo_requests.json`.
-8. **Close the run.** Merge only if every check passes, or if only the placement check is red and the limits under
-   **Merging** in AGENTS.md are met. Never merge past any other red check. Update STATUS.md in the same pull request as the work. Leave before and
+8. **Close the run.** Follow the [shared index queue](resort-coverage/WORKFLOW.md#shared-index-queue) and [merge rules](../AGENTS.md#merging). Update STATUS.md in the same pull request as the work. Leave before and
    after pictures, beside the photo, in `docs/reviews/<piece>/`. Add an entry to RUN_LOG.md, failed runs included.
 
 A run that finds nothing to do ends without a commit.
