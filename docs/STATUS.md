@@ -178,7 +178,7 @@ The [earlier handover branch](https://github.com/daveyboyc/villacana-venture/com
 
 ## Notes
 
-[Delivery and automatic intake](WORKFLOW.md#notes-from-dave) · #609 and #691. See #700 and #704 for the three earlier planting notes. The 23:06–23:07 UTC uploads are tracked separately below.
+[Delivery and automatic intake](WORKFLOW.md#notes-from-dave) · #609 and #691. [Inbox](https://github.com/daveyboyc/villacana-venture/tree/ca5e13a7/feedback/play-notes) · 18 uploads. [Intake](https://github.com/daveyboyc/villacana-venture/actions/runs/52505276927) recovered notes 13–18. Follow the issue links for photographs and scope.
 
 | # | Note | Said | State |
 |---|---|---|---|
@@ -188,12 +188,18 @@ The [earlier handover branch](https://github.com/daveyboyc/villacana-venture/com
 | 4 | `2026-12-23T12-33-41Z_elena-north_6gs1` | Sync test only | Closed, no change asked for |
 | 5 | `2026-12-24T20-22-45Z_elena-north_6ew7` | Why is the top of the entrance floating? | Closed: the top rests on full piers and side walls. Verifier compared the same view, `after-note-5.jpg` |
 | 6 | `2026-12-24T20-23-47Z_elena-north_fklb` | The model does not match Afterlight; it should be its clay version | [Saved view](reviews/elena-739/README.md) · #740 shares the scroll, lamp, hedge stations and spray profile after #538. Leaf detail and strap reach differ by renderer. This addresses the entrance only. |
-| 7 | `2026-12-26T11-32-00Z_elena-north_5o2l` | Plant through the entrance wall | #697 · Recheck both jambs and the first step against the older preview and IMG_2459. |
-| 8 | `2026-12-27T09-36-30Z_elena-south_iwcw` | Planting outside the container | #698 · Check the narrow kerb strip and nearby beds from both saved angles. |
-| 9 | `2026-12-28T12-57-44Z_cervantes_ku63` | Mounds crossing the kerb | #699 · The Cervantes label is the nearest anchor. The camera faces the same Elena south bed as #698. |
+| 7 | `2026-12-26T11-32-00Z_elena-north_5o2l` | Plant through the entrance wall | [#697](https://github.com/daveyboyc/villacana-venture/issues/697) closed after #700. Plants clear both jambs and the step. |
+| 8 | `2026-12-27T09-36-30Z_elena-south_iwcw` | Planting outside the container | [#698](https://github.com/daveyboyc/villacana-venture/issues/698) closed after #700. Planting stays inside the narrow strip. |
+| 9 | `2026-12-28T12-57-44Z_cervantes_ku63` | Mounds crossing the kerb | [#699](https://github.com/daveyboyc/villacana-venture/issues/699) closed after #700. Soil stays inside the same Elena south bed as #698. The edging offset remains. |
 | 10 | [2026-12-28T23-06-19Z_elena-north_3313](https://daveyboyc.github.io/villacana-venture/afterlight?cam=X3C&pose=-153.792,36.532,170.62,-24.85) | Why the gap here ? | [#721](https://github.com/daveyboyc/villacana-venture/issues/721) · [Planter return at the north steps](reviews/elena-721/README.md) merged in #724. The short return is provisional. |
 | 11 | [2026-12-28T23-07-00Z_elena-south_j5q0](https://daveyboyc.github.io/villacana-venture/afterlight?cam=X3C&pose=-145.313,72.647,48.33,-12.20) | Tunnel entrance is missing here | [#722](https://github.com/daveyboyc/villacana-venture/issues/722) open · [Survey and independent replay](reviews/elena-722/README.md) in #726. A generated wall fills the likely entrance bay. #147 needs both street and courtyard views before a repair. |
 | 12 | [2026-12-28T23-07-29Z_elena-south_exqv](https://daveyboyc.github.io/villacana-venture/afterlight?cam=X3C&pose=-139.261,80.392,161.64,-25.40) | Needs fixing | [#723](https://github.com/daveyboyc/villacana-venture/issues/723) open · Check the MP1 stone triangle against the terracotta margin at this camera in #741 after #713. |
+| 13 | [`2026-12-29T10-43-01Z_cervantes_2u3z`](https://daveyboyc.github.io/villacana-venture/afterlight?cam=H1&pose=-171.716,68.125,91.59,-23.79) | Complete planter and check door | [#765](https://github.com/daveyboyc/villacana-venture/issues/765) open · Cervantes by the Miguel approach. Check the timber sill and bed against #157. |
+| 14 | [`2026-12-29T10-43-32Z_cervantes_ca0k`](https://daveyboyc.github.io/villacana-venture/afterlight?cam=H1&pose=-158.705,60.652,103.15,-46.89) | Close and finish the open ends | [#766](https://github.com/daveyboyc/villacana-venture/issues/766) open · Cervantes ramp at lawn 1. Reconcile the offset kerbs with #567. |
+| 15 | [`2026-12-29T10-43-55Z_elena-south_xhw5`](https://daveyboyc.github.io/villacana-venture/afterlight?cam=H1&pose=-145.134,71.049,168.60,-37.54) | Close this end too | [#767](https://github.com/daveyboyc/villacana-venture/issues/767) open · Elena south at the cypress wall. Check the lawn return separately from the #722 passage. |
+| 16 | [`2026-12-29T10-45-00Z_elena-south_7qjt`](https://daveyboyc.github.io/villacana-venture/afterlight?cam=H1&pose=-137.721,85.122,160.99,-29.29) | Fix the marked path join | [#768](https://github.com/daveyboyc/villacana-venture/issues/768) open · Middle Pool west cross path. Check turf and stone against #615 after #741. This is inside the fork, away from note 12. |
+| 17 | [`2026-12-29T10-45-28Z_elena-south_ajkz`](https://daveyboyc.github.io/villacana-venture/afterlight?cam=H1&pose=-134.610,86.510,-8.70,-16.28) | Missing patio doors | [#769](https://github.com/daveyboyc/villacana-venture/issues/769) open · Middle Pool north row. Check the bay behind the hedge and parasol against Base and the photographs. |
+| 18 | [`2026-12-29T10-46-10Z_elena-south_1r58`](https://daveyboyc.github.io/villacana-venture/afterlight?cam=H1&pose=-134.610,86.510,117.08,-19.03) | Is there a shower here? Floor differs from photos | [#770](https://github.com/daveyboyc/villacana-venture/issues/770) open · Middle Pool northwest deck. Check the surface and any near shower separately from the existing east pair. |
 
 ## Known shortfalls in live Afterlight areas
 
