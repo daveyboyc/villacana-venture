@@ -37,7 +37,7 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
   return s;
 }`,
   });
-  const batches = new Map<THREE.Material, MeshBuilder>();
+  let batches = new Map<THREE.Material, MeshBuilder>();
   function batch(mat: THREE.Material) {
     if (!batches.has(mat)) batches.set(mat, new MeshBuilder());
     return batches.get(mat)!;
@@ -89,6 +89,12 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
     const [x, z] = street((a + b) / 2, (l + r) / 2);
     batch(mat).obox(x, z, road.ax, road.az, b - a, r - l, lo, hi);
   }
+  // Keep the original straight edge for rollback without hiding any street or planting batches.
+  const fallback = new THREE.Group();
+  fallback.name = "D2-straight-edge";
+  group.add(fallback);
+  const streetBatches = batches;
+  batches = new Map();
   // IMG_2269/70, 2277. White toe, low plinth and clipped outer hedge.
   for (let i = -70; i < 105; i++) {
     const y = grade(i);
@@ -104,6 +110,13 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
       y + 1.96 + 0.05 * Math.sin(i),
     );
   }
+
+  for (const [material, builder] of batches) {
+    const mesh = new THREE.Mesh(builder.build(), material);
+    mesh.castShadow = mesh.receiveShadow = true;
+    fallback.add(mesh);
+  }
+  batches = streetBatches;
 
   // Estimated eucalyptus screen behind the hedge (dali_car_park_details).
   // Cluster overlapping crowns around rooted trunks, outside the aisle.

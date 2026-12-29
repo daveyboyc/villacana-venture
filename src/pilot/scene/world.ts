@@ -143,6 +143,10 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   group.add(buildD2(M));
   group.add(buildE1(M, gmat));
   const base = baseLayer(group.getObjectByName("X3")!, [
+    {
+      id: "dali-west-fence", standardMaterials: true, fallback: group.getObjectByName("D2-straight-edge"),
+      build: async (...args) => (await import("../coverage/dali")).buildDaliFence(...args),
+    },
     ...houseBlockFamilies(eastRow, gmat),
     pergolaFamily(M, gmat),
     {
