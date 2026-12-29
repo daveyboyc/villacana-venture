@@ -333,7 +333,12 @@ const path = require("node:path");
     // Issue 39: the separate south entrance remains level and open in both directions.
     walk([middleSouthAt(-2.8),middleSouthAt(1.8)]);
     walk([middleSouthAt(1.8),middleSouthAt(-2.8)]);
-    if(Math.abs(world.groundHeight(...middleSouthAt(-2))-world.groundHeight(...middleSouthAt(1)))>.05)throw Error("South entrance gained an unsupported step");
+    {
+      // The level stretch keeps its place in the lane's own frame; the gate now stands further up the gentle slope.
+      const {laneAt}=await import('/src/middle-pool-lane-frontages.ts');
+      if(Math.abs(world.groundHeight(...laneAt(-2))-world.groundHeight(...laneAt(1)))>.05)throw Error("South entrance gained an unsupported step");
+      for(let a=-5;a<3;a+=.1)if(Math.abs(world.groundHeight(...middleSouthAt(a+.1))-world.groundHeight(...middleSouthAt(a)))>.01)throw Error("Step in the ground at the south gate, along "+a.toFixed(1));
+    }
     {
       const {laneAt,laneBeds,laneBedRing,laneFrontageRings,laneOpenings,laneGrilleRing,laneDoorway,lanePaving,outsideLanePaving,addLaneFrontages,replacesLaneGroundOpening}=await import('/src/middle-pool-lane-frontages.ts');
       for(const bed of laneBeds){
