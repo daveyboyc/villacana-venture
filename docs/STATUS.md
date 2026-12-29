@@ -7,7 +7,7 @@ Updated 29 December 2026. The coordinator is not scheduled yet.
 
 ## Full Base coverage · #549
 
-[Wave 1](resort-coverage/INHERITANCE.md) owns #730–733. A registers complete replacements. B shares the Juan Gris builder. C checks the actual scene. D must prove the first inherited family and rollback before delivery. Keep the four PR checkpoints and all earlier claims. No area or access grade changes in A.
+[Wave 1](resort-coverage/INHERITANCE.md) owns #730–733. A registers complete replacements. B shares the Juan Gris builder. C checks the actual scene. D [verified all 38 parts locally](reviews/wave1-D/README.md) and tested rollback, with no new access. Confirm live delivery on #549. Keep the four PR checkpoints and all earlier claims. No area or access grade changes in this wave.
 
 ## Silvia across Patricia · #644
 

@@ -47,6 +47,13 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 29 December 2026 · First full Base family (#731–733)
+
+- B preserved all 38 parts and eight post footprints in Layout and Details. C proved that pre-integration Afterlight omitted all 38. D passed the same check with 38 present and the explicit rollback with zero. See [comparisons and review](reviews/wave1-D/README.md).
+- Checked both directions at the existing barrier on keyboard and emulated touch. Walkability was identical at 35,532 samples. The exposed western end of a cap needed local bedding. Probe both ends of future supports on slopes.
+- After #713 the integrated local build passed 21 two-way Layout routes and eight Afterlight patrols including Middle Pool. The extra North comparison passed at 44360791 with higher draw counts than historical #593. Check physical phone performance separately.
+- Resolve generated conflicts by rebuilding from combined source. Check #549 and the individual PRs for deployment. Keep the other frontages, route permissions, estimates and finish separate from component presence.
+
 ### 29 December 2026 · Full Base coverage and preservation (#730)
 
 - Dispatched four independent builder and verifier pairs against 77d20fee. Recorded the seven existing draft tips in [the handover](resort-coverage/INHERITANCE.md).
