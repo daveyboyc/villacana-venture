@@ -1,0 +1,269 @@
+{
+  "url": "http://127.0.0.1:4869/afterlight?cam=H1&pose=-134.610,86.510,-8.70,-16.28&hud=0&t=midday&q=performance",
+  "summary": {
+    "origin": [
+      -134.61,
+      1.62,
+      86.51
+    ],
+    "region": "elena",
+    "runs": [
+      {
+        "x": -137.8,
+        "intervals": [
+          [
+            82.6,
+            83.4
+          ],
+          [
+            83.6,
+            87.5
+          ],
+          [
+            88.8,
+            89
+          ]
+        ]
+      },
+      {
+        "x": -137,
+        "intervals": [
+          [
+            83.1,
+            83.9
+          ],
+          [
+            85.7,
+            89
+          ]
+        ]
+      },
+      {
+        "x": -136,
+        "intervals": [
+          [
+            83.7,
+            84.6
+          ],
+          [
+            86.4,
+            89
+          ]
+        ]
+      },
+      {
+        "x": -135,
+        "intervals": [
+          [
+            84.4,
+            85.2
+          ],
+          [
+            86.4,
+            89
+          ]
+        ]
+      },
+      {
+        "x": -134.61,
+        "intervals": [
+          [
+            84.6,
+            85.4
+          ],
+          [
+            86.4,
+            89
+          ]
+        ]
+      },
+      {
+        "x": -133.5,
+        "intervals": [
+          [
+            85,
+            89
+          ]
+        ]
+      },
+      {
+        "x": -132.5,
+        "intervals": [
+          [
+            85.2,
+            86.1
+          ],
+          [
+            86.4,
+            88.9
+          ]
+        ]
+      },
+      {
+        "x": -131.5,
+        "intervals": [
+          [
+            84.9,
+            85.7
+          ],
+          [
+            86.4,
+            88.9
+          ]
+        ]
+      }
+    ],
+    "transect": [
+      [
+        86.51,
+        true
+      ],
+      [
+        85.5,
+        false
+      ],
+      [
+        85,
+        true
+      ],
+      [
+        84.5,
+        false
+      ],
+      [
+        84.25,
+        false
+      ],
+      [
+        84,
+        false
+      ],
+      [
+        83.5,
+        false
+      ],
+      [
+        83,
+        false
+      ],
+      [
+        82.5,
+        false
+      ],
+      [
+        82,
+        false
+      ],
+      [
+        81,
+        false
+      ],
+      [
+        80.5,
+        false
+      ],
+      [
+        80,
+        false
+      ]
+    ],
+    "stop": [
+      -134.61,
+      0,
+      86.3062426214221
+    ],
+    "reverse": [
+      -134.61,
+      0,
+      90.21355615457091
+    ]
+  },
+  "captures": [
+    {
+      "id": "midday",
+      "camera": [
+        -134.61,
+        1.622984,
+        86.51
+      ],
+      "fov": 78,
+      "yaw": -8.7,
+      "pitch": -16.280000000000005,
+      "frames": 1,
+      "time": "midday",
+      "tier": "performance",
+      "width": 753,
+      "height": 1295,
+      "touch": true
+    },
+    {
+      "id": "golden",
+      "camera": [
+        -134.61,
+        1.622984,
+        86.51
+      ],
+      "fov": 78,
+      "yaw": -8.7,
+      "pitch": -16.280000000000005,
+      "frames": 2,
+      "time": "golden",
+      "tier": "performance",
+      "width": 753,
+      "height": 1295,
+      "touch": true
+    },
+    {
+      "id": "west",
+      "camera": [
+        -137,
+        1.62,
+        83.45
+      ],
+      "fov": 78,
+      "yaw": 18,
+      "pitch": -3,
+      "frames": 3,
+      "time": "midday",
+      "tier": "performance",
+      "width": 753,
+      "height": 1295,
+      "touch": true
+    },
+    {
+      "id": "east",
+      "camera": [
+        -132.5,
+        1.62,
+        85.55
+      ],
+      "fov": 78,
+      "yaw": -27,
+      "pitch": -3,
+      "frames": 4,
+      "time": "midday",
+      "tier": "performance",
+      "width": 753,
+      "height": 1295,
+      "touch": true
+    },
+    {
+      "id": "low",
+      "camera": [
+        -134.61,
+        1.05,
+        85
+      ],
+      "fov": 78,
+      "yaw": -10,
+      "pitch": 7,
+      "frames": 5,
+      "time": "midday",
+      "tier": "performance",
+      "width": 753,
+      "height": 1295,
+      "touch": true
+    }
+  ],
+  "errs": []
+}
