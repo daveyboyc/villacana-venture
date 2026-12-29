@@ -1,5 +1,6 @@
 import { areas, global, map, paths, gardens, unplaced } from "./snapshot.json";
 import { accessStatus, finishStatus, current } from "./status";
+import { boundaryKey, boundarySvg, boundaryView } from "./boundary";
 declare const __COVERAGE_DATE__: string;
 declare const __COVERAGE_REVISION__: string;
 
@@ -175,7 +176,9 @@ function finding(path: Route) {
 }
 
 // Map coordinates are metres east and south, shared by the plan and the patrol.
-const bounds = { left: -260, top: -100, width: 435, height: 365 };
+const resort = { left: -260, top: -100, width: 435, height: 365 };
+let bounds = resort;
+const outline = el("boundary") as HTMLInputElement;
 function marker(a: Area) {
   const { left, top, width, height } = bounds;
   const status = layer.value === "finish" ? finishStatus(a) : accessStatus(a);
@@ -214,6 +217,7 @@ function drawMap(selected?: Route) {
   const { left, top, width, height } = bounds;
   const labels = layer.value === "access" ? walking : finish;
   const start = selected?.points[0];
+  viewport.style.aspectRatio = `${width}/${height}`;
   el("map").innerHTML = `
     <svg viewBox="${left} ${top} ${width} ${height}" aria-label="Registry buildings, pools and streets, north up">
       <path fill="#c4d4c8" stroke="#a4bdb1" stroke-width=".4" d="${map.houses}"/>
@@ -228,6 +232,7 @@ function drawMap(selected?: Route) {
           : ""
       }
       ${selected ? line(selected, true) : ""}
+      ${outline.checked ? boundarySvg() : ""}
     </svg>
     <div class="north" aria-hidden="true">N</div>
     <div class="scale" style="width:${(100 * 50) / width}%">50 m</div>
@@ -239,6 +244,7 @@ function drawMap(selected?: Route) {
         .join("") +
       `<p>${current ? "" : "Hatched ? marks stale or unchecked records. Small badges show issues at audit. "}Pins mark areas. Select a line or a path below. Blue ring marks the selected start.</p>`
     : "";
+  boundaryKey(el("boundary-key"), el("map"), outline.checked);
   el("routes").hidden = !overlay;
   if (layer.value === "sources")
     void showEvidence(el("map").querySelector("svg")!);
@@ -353,6 +359,7 @@ function draw() {
     areas.find((a) => a.area === "main-pool")!;
   area.value = a.area;
   const selected = routes.find((p) => p.id === route.value);
+  bounds = outline.checked ? boundaryView : resort;
   drawMap(selected);
   if (selected) finding(selected);
   else el("finding").replaceChildren();
@@ -376,6 +383,7 @@ function selectRoute(id: string) {
 
 el("map").onclick = (event) => {
   const target = event.target as Element;
+  if (target.closest("[data-boundary]")) return;
   const pin = target.closest<HTMLAnchorElement>("a");
   const path = target.closest("[data-route]");
   if (pin) {
@@ -395,8 +403,17 @@ layer.onchange = () => {
   if (layer.value === "off" || layer.value === "sources") route.value = "";
   draw();
 };
+outline.onchange = () => {
+  const url = new URL(location.href);
+  if (outline.checked) url.searchParams.set("boundary", "1");
+  else url.searchParams.delete("boundary");
+  history.replaceState(null, "", url);
+  draw();
+};
 function restore() {
-  const query = new URLSearchParams(location.search).get("layer");
+  const search = new URLSearchParams(location.search);
+  const query = search.get("layer");
+  outline.checked = search.get("boundary") === "1";
   layer.value = query === "evidence" ? "sources" : query || "access";
   if (!layer.value) layer.value = "access";
   route.value = "";

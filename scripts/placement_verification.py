@@ -57,6 +57,8 @@ WORKFLOW_DATA = {'areas.json', 'build_queue.json', 'photo_checks.json', 'photo_p
                  'photo_annotations.json', 'reference_tags.json', 'placement_reviews.json', 'photo_poses.json',
                  'confidence.json', 'acceptance_standard.json', 'discrepancies.json', 'evidence_requests.json',
                  'geometry_baseline.json',
+                 # Optional display overlay and report only. Restore placement checks before using it for barriers or collision.
+                 'walkable_boundary.json',
                  # Requests, coverage grades and surveys: shown or checked, never drawn.
                  'photo_requests.json', 'photo_coverage.json', 'levels_survey.json', 'path_network.json'}
 

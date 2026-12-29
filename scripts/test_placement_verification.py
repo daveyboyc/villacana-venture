@@ -331,6 +331,24 @@ class PlacementPolicy(unittest.TestCase):
     def test_workflow_records_are_not_geometry(self):
         for name in ('photo_requests','photo_coverage','levels_survey','path_network'):self.assertFalse(geometry_path(f'data/{name}.json'))
 
+    def test_walkable_overlay_does_not_exempt_physical_inputs(self):
+        overlay = 'data/walkable_boundary.json'
+        walls = 'data/lane_walls.json'
+        self.write(walls, {'points': [[0, 0], [1, 0]]})
+
+        def snapshot():
+            return {'modelFiles': model_files(self.root), 'modelState': model_inventory(self.root, self.models),
+                    'modelOrder': model_order(self.root, self.models), 'nodes': [], 'edges': []}
+
+        before = snapshot()
+        self.write(overlay, {'ring': [[0, 0], [1, 0], [0, 1]]})
+        self.assertFalse(geometry_path(overlay))
+        self.assertEqual(before, snapshot())
+
+        self.write(walls, {'points': [[0, 0], [2, 0]]})
+        errors = change_errors(before, snapshot(), [overlay, walls])
+        self.assertTrue(any(walls in e and 'geometry inputs changed' in e for e in errors), errors)
+
     def test_approved_house_does_not_excuse_the_rest_of_the_skeleton(self):
         base={'origin':{'lat':0,'lon':0},'buildings':[{'id':'h','floors':2,'ring':[[0,0],[1,0],[1,1]]}],'gardenWalls':[[0,0]]}
         def remainder(edit):
