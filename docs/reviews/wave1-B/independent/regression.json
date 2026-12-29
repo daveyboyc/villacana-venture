@@ -1,0 +1,43 @@
+{
+  "base": "77d20fee",
+  "head": "2ef89fe31de99c63f7844f99f9c7daa0d1c5d12f",
+  "comparison": "all rings, source records, geometry positions, matrices, names, shadow flags, color and roughness with siteY on both versions",
+  "previous": {
+    "hash": "3bfd0bf38f5ffbf367929b4252770c0fb1e98246eda7658f47548613b044f392",
+    "pieces": 38,
+    "rings": 8,
+    "controls": []
+  },
+  "current": {
+    "hash": "3bfd0bf38f5ffbf367929b4252770c0fb1e98246eda7658f47548613b044f392",
+    "pieces": 38,
+    "rings": 8,
+    "controls": [
+      {
+        "beams": 1
+      },
+      {
+        "beams": 1.5
+      },
+      {
+        "id": ""
+      },
+      {
+        "wall": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "juan-gris-pergola-grille"
+      }
+    ]
+  },
+  "verticalDatumDelta": -0.54
+}

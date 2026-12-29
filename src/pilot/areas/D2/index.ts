@@ -1,3 +1,4 @@
+import { daliSites } from "../../scene/streetLanterns";
 import { mulberry32 } from "../../util/rng";
 import { slab } from "../../util/solid";
 import { clamp } from "../../util/geom";
@@ -181,47 +182,11 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
     }
   }
 
-  // The three house-side lanterns in dali_street. Their positions are
-  // estimates behind the walking line, not survey marks for the bays.
-  for (const [x, z] of [
-    [-186.42, 86.57],
-    [-178.4, 102.68],
-    [-173.2, 113.1],
-  ]) {
-    // Preserve longitudinal station, but the nominal 5.4 m offset now
-    // falls inside a stall. Seat the base in turf beyond the 6.58 m kerb.
-    const [s] = local(x, z);
-    const r = 6.78,
-      y = grade(s);
-    block(
-      m.stucco,
-      s - 0.14,
-      s + 0.14,
-      r - 0.14,
-      r + 0.14,
-      y - 0.04,
-      y + 0.052,
-    );
-    const post = (mat: THREE.Material, w: number, a: number, b: number) =>
-      block(mat, s - w, s + w, r - w, r + w, y + a, y + b);
-    post(m.ironBlack, 0.1, 0, 0.29);
-    post(m.ironBlack, 0.049, 0.27, 2.65);
-    post(m.ironBlack, 0.17, 2.65, 2.72);
-    post(m.lanternPane, 0.135, 2.72, 3.09);
-    for (const ds of [-0.14, 0.14])
-      for (const dr of [-0.14, 0.14]) {
-        block(
-          m.ironBlack,
-          s + ds - 0.013,
-          s + ds + 0.013,
-          r + dr - 0.013,
-          r + dr + 0.013,
-          y + 2.72,
-          y + 3.09,
-        );
-      }
-    post(m.ironBlack, 0.2, 3.09, 3.15);
-    post(m.ironBlack, 0.13, 3.15, 3.2);
+  // Keep the original three turf supports, shared with the instanced posts.
+  for (const { s, pad } of daliSites) {
+    if (!pad) continue;
+    const { r, half, top } = pad;
+    block(m.stucco, s - half, s + half, r - half, r + half, grade(s) - 0.04, grade(s) + top);
   }
 
   // Return the parking shoulder against the sides of the W1 inset.

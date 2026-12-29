@@ -1,0 +1,614 @@
+{
+  "records": [
+    {
+      "id": "elena-south-lamp:post",
+      "x": -151.92837524414062,
+      "y": 0.1080000028014183,
+      "z": 58.49637985229492,
+      "road": [
+        -2.207932585860817,
+        48.79047049275093
+      ],
+      "walkable": false,
+      "hits": [],
+      "parts": [
+        "elena-south-lamp:post",
+        "elena-south-lamp:frame",
+        "elena-south-lamp:roof",
+        "elena-south-lamp:lamp",
+        "elena-south-lamp:glass"
+      ],
+      "confidence": "estimated",
+      "evidence": [
+        "IMG_2196.jpg",
+        "IMG_2330.jpg",
+        "IMG_2358.jpg",
+        "IMG_2367.jpg"
+      ]
+    },
+    {
+      "id": "cervantes-west-pad:post",
+      "x": -187.35342407226562,
+      "y": 1.0540000200271606,
+      "z": 75.70020294189453,
+      "road": [
+        -2.597428974127521,
+        9.410857671688184
+      ],
+      "walkable": false,
+      "hits": [],
+      "parts": [
+        "cervantes-west-pad:post",
+        "cervantes-west-pad:frame",
+        "cervantes-west-pad:roof",
+        "cervantes-west-pad:lamp",
+        "cervantes-west-pad:glass"
+      ],
+      "confidence": "estimated",
+      "evidence": [
+        "IMG_2471.jpg",
+        "IMG_3086.jpg"
+      ]
+    },
+    {
+      "id": "cervantes-east-further-lantern:post",
+      "x": -111.71503448486328,
+      "y": -0.27000001072883606,
+      "z": 31.466384887695312,
+      "road": [
+        -8.48026588125527,
+        96.83619077915648
+      ],
+      "walkable": false,
+      "hits": [],
+      "parts": [
+        "cervantes-east-further-lantern:post",
+        "cervantes-east-further-lantern:frame",
+        "cervantes-east-further-lantern:roof",
+        "cervantes-east-further-lantern:lamp",
+        "cervantes-east-further-lantern:glass"
+      ],
+      "confidence": "estimated",
+      "evidence": [
+        "IMG_2446.jpg"
+      ]
+    },
+    {
+      "id": "cervantes-east-junction-lantern:post",
+      "x": -78.30000305175781,
+      "y": 0.21647901833057404,
+      "z": 10.300000190734863,
+      "road": [
+        -12.533850549024436,
+        136.18271055100385
+      ],
+      "walkable": false,
+      "hits": [],
+      "parts": [
+        "cervantes-east-junction-lantern:post",
+        "cervantes-east-junction-lantern:frame",
+        "cervantes-east-junction-lantern:roof",
+        "cervantes-east-junction-lantern:lamp",
+        "cervantes-east-junction-lantern:glass"
+      ],
+      "confidence": "estimated",
+      "evidence": [
+        "IMG_2444.jpg",
+        "IMG_3202.jpg"
+      ]
+    },
+    {
+      "id": "plinth-lantern:post",
+      "x": -117.2699966430664,
+      "y": 0.7824500203132629,
+      "z": -60.2400016784668,
+      "road": [
+        -93.04904133010268,
+        132.73941014293854
+      ],
+      "walkable": false,
+      "hits": [],
+      "parts": [
+        "plinth-lantern:post",
+        "plinth-lantern:frame",
+        "plinth-lantern:roof",
+        "plinth-lantern:lamp",
+        "plinth-lantern:glass"
+      ],
+      "confidence": "estimated",
+      "evidence": [
+        "IMG_3131.jpg"
+      ]
+    },
+    {
+      "id": "eva-west-lantern:post",
+      "x": -167.39405822753906,
+      "y": 0.8781999945640564,
+      "z": 117.87383270263672,
+      "road": [
+        44.051524778566844,
+        8.48002691436489
+      ],
+      "walkable": false,
+      "hits": [],
+      "parts": [
+        "eva-west-lantern:post",
+        "eva-west-lantern:frame",
+        "eva-west-lantern:roof",
+        "eva-west-lantern:lamp",
+        "eva-west-lantern:glass"
+      ],
+      "confidence": "estimated",
+      "evidence": [
+        "IMG_2551.jpg",
+        "IMG_2552.jpg"
+      ]
+    },
+    {
+      "id": "dali-house-lanterns-0:post",
+      "x": -226.99000549316406,
+      "y": 0,
+      "z": 5.429999828338623,
+      "road": [
+        -83.16821909422991,
+        5.25059184144034
+      ],
+      "walkable": false,
+      "hits": [],
+      "parts": [
+        "dali-house-lanterns-0:post",
+        "dali-house-lanterns-0:frame",
+        "dali-house-lanterns-0:roof",
+        "dali-house-lanterns-0:lamp",
+        "dali-house-lanterns-0:glass"
+      ],
+      "confidence": "estimated",
+      "evidence": [
+        "IMG_2269.jpg",
+        "IMG_2270.jpg",
+        "IMG_2276.jpg",
+        "IMG_2278.jpg",
+        "IMG_2279.jpg",
+        "IMG_2280.jpg"
+      ]
+    },
+    {
+      "id": "dali-house-lanterns-1:post",
+      "x": -219.57000732421875,
+      "y": 0.8500000238418579,
+      "z": 20.510000228881836,
+      "road": [
+        -66.36177735603984,
+        5.17121295030206
+      ],
+      "walkable": false,
+      "hits": [],
+      "parts": [
+        "dali-house-lanterns-1:post",
+        "dali-house-lanterns-1:frame",
+        "dali-house-lanterns-1:roof",
+        "dali-house-lanterns-1:lamp",
+        "dali-house-lanterns-1:glass"
+      ],
+      "confidence": "estimated",
+      "evidence": [
+        "IMG_2269.jpg",
+        "IMG_2270.jpg",
+        "IMG_2276.jpg",
+        "IMG_2278.jpg",
+        "IMG_2279.jpg",
+        "IMG_2280.jpg"
+      ]
+    },
+    {
+      "id": "dali-house-lanterns-2:post",
+      "x": -209.69000244140625,
+      "y": 0.8500000238418579,
+      "z": 37.95000076293945,
+      "road": [
+        -46.34624759862449,
+        6.242046103668756
+      ],
+      "walkable": false,
+      "hits": [],
+      "parts": [
+        "dali-house-lanterns-2:post",
+        "dali-house-lanterns-2:frame",
+        "dali-house-lanterns-2:roof",
+        "dali-house-lanterns-2:lamp",
+        "dali-house-lanterns-2:glass"
+      ],
+      "confidence": "estimated",
+      "evidence": [
+        "IMG_2269.jpg",
+        "IMG_2270.jpg",
+        "IMG_2276.jpg",
+        "IMG_2278.jpg",
+        "IMG_2279.jpg",
+        "IMG_2280.jpg"
+      ]
+    },
+    {
+      "id": "dali-house-lanterns-3:post",
+      "x": -201.97000122070312,
+      "y": 0.8500000238418579,
+      "z": 54.209999084472656,
+      "road": [
+        -28.349788407343926,
+        5.90526599663453
+      ],
+      "walkable": false,
+      "hits": [],
+      "parts": [
+        "dali-house-lanterns-3:post",
+        "dali-house-lanterns-3:frame",
+        "dali-house-lanterns-3:roof",
+        "dali-house-lanterns-3:lamp",
+        "dali-house-lanterns-3:glass"
+      ],
+      "confidence": "estimated",
+      "evidence": [
+        "IMG_2269.jpg",
+        "IMG_2270.jpg",
+        "IMG_2276.jpg",
+        "IMG_2278.jpg",
+        "IMG_2279.jpg",
+        "IMG_2280.jpg"
+      ]
+    },
+    {
+      "id": "dali-house-lanterns-4:post",
+      "x": -194.25,
+      "y": 0.8500000238418579,
+      "z": 70.4800033569336,
+      "road": [
+        -10.344372190893104,
+        5.5640259844368
+      ],
+      "walkable": false,
+      "hits": [],
+      "parts": [
+        "dali-house-lanterns-4:post",
+        "dali-house-lanterns-4:frame",
+        "dali-house-lanterns-4:roof",
+        "dali-house-lanterns-4:lamp",
+        "dali-house-lanterns-4:glass"
+      ],
+      "confidence": "estimated",
+      "evidence": [
+        "IMG_2269.jpg",
+        "IMG_2270.jpg",
+        "IMG_2276.jpg",
+        "IMG_2278.jpg",
+        "IMG_2279.jpg",
+        "IMG_2280.jpg"
+      ]
+    },
+    {
+      "id": "dali-house-lanterns-5:post",
+      "x": -185.18600463867188,
+      "y": 0.8967152833938599,
+      "z": 85.95555877685547,
+      "road": [
+        7.548929547954014,
+        6.7799948770577565
+      ],
+      "walkable": false,
+      "hits": [
+        {
+          "dx": 0,
+          "dz": 0,
+          "support": "D2-",
+          "gap": 0
+        },
+        {
+          "dx": -0.119,
+          "dz": -0.119,
+          "support": "D2-",
+          "gap": 0
+        },
+        {
+          "dx": -0.119,
+          "dz": 0.119,
+          "support": "D2-",
+          "gap": 0
+        },
+        {
+          "dx": 0.119,
+          "dz": -0.119,
+          "support": "D2-",
+          "gap": 0
+        },
+        {
+          "dx": 0.119,
+          "dz": 0.119,
+          "support": "D2-",
+          "gap": 0
+        }
+      ],
+      "parts": [
+        "dali-house-lanterns-5:post",
+        "dali-house-lanterns-5:frame",
+        "dali-house-lanterns-5:roof",
+        "dali-house-lanterns-5:lamp",
+        "dali-house-lanterns-5:glass"
+      ],
+      "confidence": "estimated",
+      "evidence": [
+        "IMG_2269.jpg",
+        "IMG_2270.jpg",
+        "IMG_2276.jpg",
+        "IMG_2278.jpg",
+        "IMG_2279.jpg",
+        "IMG_2280.jpg"
+      ]
+    },
+    {
+      "id": "dali-house-lanterns-6:post",
+      "x": -177.16476440429688,
+      "y": 0.8795763254165649,
+      "z": 102.06494903564453,
+      "road": [
+        25.54483878887398,
+        6.780004659236592
+      ],
+      "walkable": false,
+      "hits": [
+        {
+          "dx": 0,
+          "dz": 0,
+          "support": "D2-",
+          "gap": 0
+        },
+        {
+          "dx": -0.119,
+          "dz": -0.119,
+          "support": "D2-",
+          "gap": 0
+        },
+        {
+          "dx": -0.119,
+          "dz": 0.119,
+          "support": "D2-",
+          "gap": 0
+        },
+        {
+          "dx": 0.119,
+          "dz": -0.119,
+          "support": "D2-",
+          "gap": 0
+        },
+        {
+          "dx": 0.119,
+          "dz": 0.119,
+          "support": "D2-",
+          "gap": 0
+        }
+      ],
+      "parts": [
+        "dali-house-lanterns-6:post",
+        "dali-house-lanterns-6:frame",
+        "dali-house-lanterns-6:roof",
+        "dali-house-lanterns-6:lamp",
+        "dali-house-lanterns-6:glass"
+      ],
+      "confidence": "estimated",
+      "evidence": [
+        "IMG_2269.jpg",
+        "IMG_2270.jpg",
+        "IMG_2276.jpg",
+        "IMG_2278.jpg",
+        "IMG_2279.jpg",
+        "IMG_2280.jpg"
+      ]
+    },
+    {
+      "id": "dali-house-lanterns-7:post",
+      "x": -171.97410583496094,
+      "y": 0.8684854507446289,
+      "z": 112.4896011352539,
+      "road": [
+        37.19028029107605,
+        6.779994638103766
+      ],
+      "walkable": false,
+      "hits": [
+        {
+          "dx": 0,
+          "dz": 0,
+          "support": "D2-",
+          "gap": 0
+        },
+        {
+          "dx": -0.119,
+          "dz": -0.119,
+          "support": "D2-",
+          "gap": 0
+        },
+        {
+          "dx": -0.119,
+          "dz": 0.119,
+          "support": "D2-",
+          "gap": 0
+        },
+        {
+          "dx": 0.119,
+          "dz": -0.119,
+          "support": "D2-",
+          "gap": 0
+        },
+        {
+          "dx": 0.119,
+          "dz": 0.119,
+          "support": "D2-",
+          "gap": 0
+        }
+      ],
+      "parts": [
+        "dali-house-lanterns-7:post",
+        "dali-house-lanterns-7:frame",
+        "dali-house-lanterns-7:roof",
+        "dali-house-lanterns-7:lamp",
+        "dali-house-lanterns-7:glass"
+      ],
+      "confidence": "estimated",
+      "evidence": [
+        "IMG_2269.jpg",
+        "IMG_2270.jpg",
+        "IMG_2276.jpg",
+        "IMG_2278.jpg",
+        "IMG_2279.jpg",
+        "IMG_2280.jpg"
+      ]
+    },
+    {
+      "id": "dali-house-lanterns-8:post",
+      "x": -164.0800018310547,
+      "y": 0.8100000023841858,
+      "z": 135.77000427246094,
+      "road": [
+        61.54879592266876,
+        3.469894264879244
+      ],
+      "walkable": false,
+      "hits": [],
+      "parts": [
+        "dali-house-lanterns-8:post",
+        "dali-house-lanterns-8:frame",
+        "dali-house-lanterns-8:roof",
+        "dali-house-lanterns-8:lamp",
+        "dali-house-lanterns-8:glass"
+      ],
+      "confidence": "estimated",
+      "evidence": [
+        "IMG_2269.jpg",
+        "IMG_2270.jpg",
+        "IMG_2276.jpg",
+        "IMG_2278.jpg",
+        "IMG_2279.jpg",
+        "IMG_2280.jpg"
+      ]
+    },
+    {
+      "id": "dali-house-lanterns-9:post",
+      "x": -155.10000610351562,
+      "y": 0.8100000023841858,
+      "z": 151.41000366210938,
+      "road": [
+        79.55186217899188,
+        4.537372388900298
+      ],
+      "walkable": false,
+      "hits": [],
+      "parts": [
+        "dali-house-lanterns-9:post",
+        "dali-house-lanterns-9:frame",
+        "dali-house-lanterns-9:roof",
+        "dali-house-lanterns-9:lamp",
+        "dali-house-lanterns-9:glass"
+      ],
+      "confidence": "estimated",
+      "evidence": [
+        "IMG_2269.jpg",
+        "IMG_2270.jpg",
+        "IMG_2276.jpg",
+        "IMG_2278.jpg",
+        "IMG_2279.jpg",
+        "IMG_2280.jpg"
+      ]
+    },
+    {
+      "id": "dali-house-lanterns-10:post",
+      "x": -145.91000366210938,
+      "y": 0.8100000023841858,
+      "z": 167.25999450683594,
+      "road": [
+        97.83651174474466,
+        5.699243684950723
+      ],
+      "walkable": false,
+      "hits": [],
+      "parts": [
+        "dali-house-lanterns-10:post",
+        "dali-house-lanterns-10:frame",
+        "dali-house-lanterns-10:roof",
+        "dali-house-lanterns-10:lamp",
+        "dali-house-lanterns-10:glass"
+      ],
+      "confidence": "estimated",
+      "evidence": [
+        "IMG_2269.jpg",
+        "IMG_2270.jpg",
+        "IMG_2276.jpg",
+        "IMG_2278.jpg",
+        "IMG_2279.jpg",
+        "IMG_2280.jpg"
+      ]
+    },
+    {
+      "id": "dali-house-lanterns-11:post",
+      "x": -137.77999877929688,
+      "y": -0.11999999731779099,
+      "z": 183.32000732421875,
+      "road": [
+        115.83669894304848,
+        5.81862506990921
+      ],
+      "walkable": false,
+      "hits": [],
+      "parts": [
+        "dali-house-lanterns-11:post",
+        "dali-house-lanterns-11:frame",
+        "dali-house-lanterns-11:roof",
+        "dali-house-lanterns-11:lamp",
+        "dali-house-lanterns-11:glass"
+      ],
+      "confidence": "estimated",
+      "evidence": [
+        "IMG_2269.jpg",
+        "IMG_2270.jpg",
+        "IMG_2276.jpg",
+        "IMG_2278.jpg",
+        "IMG_2279.jpg",
+        "IMG_2280.jpg"
+      ]
+    }
+  ],
+  "route": [
+    {
+      "end": 41,
+      "steps": 363,
+      "error": 0.08000000000300247,
+      "mismatch": 0.00010000000000010001
+    },
+    {
+      "end": 3,
+      "steps": 364,
+      "error": 0.09000000000004077,
+      "mismatch": 0.00010000000000010001
+    }
+  ],
+  "protected": [
+    {
+      "pair": [
+        7.549,
+        5.4
+      ],
+      "walkable": false
+    },
+    {
+      "pair": [
+        25.545,
+        6.78
+      ],
+      "walkable": false
+    },
+    {
+      "pair": [
+        37.19,
+        5.41
+      ],
+      "walkable": false
+    }
+  ]
+}

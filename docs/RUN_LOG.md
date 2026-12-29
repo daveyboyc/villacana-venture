@@ -56,6 +56,73 @@ From run 1 (25 December 2026):
 - **Went wrong:** the old walking corridor was tied to the gate's position, so moving it closed the lawn edge. The circuit test caught it.
 - **Left open:** low border on the left beyond the gate; a solved camera for the gate's exact place.
 
+### 29 December 2026 · Eva and Dalí toward Patricia (#676)
+
+- **Result** · [#744](https://github.com/daveyboyc/villacana-venture/pull/744) distinguishes the old 3.804 m gap from the [current landing and survey pin](reviews/dali-676/README.md). The new evidence explains why extending the path by that amount would be wrong. No change to either scene or access. Keep [#676](https://github.com/daveyboyc/villacana-venture/issues/676) open.
+- **Evidence** · Nine originals including IMG_2552, IMG_2291–93 and IMG_2701. The [player trace](reviews/dali-676/replay/routes.json) reproduced both stops, successful retreats and missing reverse starts on `b173f2b`. The first software render timed out. Keyboard and emulated touch checked 131 supported samples with drawing off. The first local Layout and scene scans timed out. A diagnostic log polluted the second scan’s JSON. With longer software renderer timeouts and clean output, Layout passed 21 routes and the scene scan found no new or worse faults. The [independent reviewer](reviews/dali-676/independent/README.md) confirmed support at 44 endpoints and reproduced both breaks at midday and golden hour. Survey accepted. No route, placement or Elena finish approval. The verifier also caught a requested light being mistaken for the rendered finish. The revised comparison checks the active finish. All 18 Afterlight views loaded on walkable ground and the route trace matched exactly. The [independent overhead](reviews/dali-676/independent/patricia/README.md) confirms the hatch, five-tile ramp and grate in all three Inspect modes. At 4709dfc both public stops and retreats passed on keys and emulated touch. See the PR for the latest visual verdict and delivery state.
+- **Next** · Capture the [requested profiles](STATUS.md#for-dave), check the Eva curve around the island and register the ramp and drain together before construction. Do not infer a route to Jorge.
+- **Possible lesson** · The survey builder found a passing rise sampled well beyond this ramp. Trial a location check for the comparison line against its named support. It should flag Patricia and accept an independently located control before anyone proposes a gate change.
+
+### 29 December 2026 · Wave 2 planning (#746)
+
+- Checked current claims and play notes at 2a6394db. Preserved existing reservations. The 59 module registrations at b746d658 are discovery inputs. The Juan Gris checker covers 38 parts in one family.
+- [Requirements and dispatch](resort-coverage/WAVE_2.md) separate component, route and finish verdicts. #748–763 cover tools, shared loading, first batches and certification. B3 must assign the rest. No construction or release credit in #747.
+
+### 29 December 2026 · Juan Gris release replay (#549)
+
+- **Delivery** · The [#734 owner](https://github.com/daveyboyc/villacana-venture/pull/734) merged reviewed `4ddcee1` at `4709dfc` after all eight checks. The trees match. [Pages](https://github.com/daveyboyc/villacana-venture/actions/runs/52495928888) served `pilot-ByfWS9C5.js` with the published blob ID `87ab9f3e`.
+- **Evidence** · [Originals and inspection views](reviews/wave1-D/README.md) support four groups. Separation and height are estimates. The public approach shows the first rafters. Independent reviewers passed 25 views, six Elena controls, 648 support probes, 2,523 Picasso tread samples and 14 focused tests. The owner recorded the protected 120-frame review.
+- **Checks** · Typecheck, build, placement, source, scene, Layout and eight local walks passed. Middle Pool timed out during concurrent rendering and passed all 1,221 samples alone. [Hosted patrol](https://github.com/daveyboyc/villacana-venture/actions/runs/52495639987) passed. Production Layout, Details and Afterlight matched 38/38/38. Rollback matched 38/38/0. All 99,997 sampled walking decisions agreed. Touch emulation and keyboard stopped on opposite sides of the barrier and returned.
+- **Handoff** · 09:33–10:13 UTC. Rechecking after #743 and waiting for Pages took most of the run. Compare the served file with the publication before replay. All 12 uploads at 2a6394db were complete. Hold #722 for evidence and leave #723 with #741. Keep #650 and #651 open. Physical phone performance remains unmeasured.
+
+### 29 December 2026 · Elena to Middle Pool · #723
+
+The approach was walkable while one stone branch cut diagonally across tile. [#741](https://github.com/daveyboyc/villacana-venture/pull/741) joins both branches at the existing pergola and records verification and deployment. [Saved camera comparisons](reviews/elena-723/README.md) show the threshold. Check the rendered support surface as well as collision at material transitions. The original surface missed 200 of 432 stone probes. The new surface covers all 432. Keep the post fit provisional.
+
+### 29 December 2026 · Calle Elena entrance · note 6
+
+[PR #740](https://github.com/daveyboyc/villacana-venture/pull/740) records the shared lantern and planting profile for #739. Compare [the saved Base camera](reviews/elena-739/README.md) against the finished entrance. Shared positions alone had allowed different support shapes and planting patterns. Preserve the Afterlight random sequence and test the longer return needed to touch the recessed pier in Base. Keep the scope local.
+
+### 29 December 2026 · First full Base family (#731–733)
+
+- B preserved all 38 parts and eight post footprints in Layout and Details. C proved that pre-integration Afterlight omitted all 38. D passed the same check with 38 present and the explicit rollback with zero. See [comparisons and review](reviews/wave1-D/README.md).
+- Checked both directions at the existing barrier on keyboard and emulated touch. Walkability was identical at 35,532 samples. The exposed western end of a cap needed local bedding. Probe both ends of future supports on slopes.
+- After #713 the integrated local build passed 21 two-way Layout routes and eight Afterlight patrols including Middle Pool. The extra North comparison passed at 44360791 with higher draw counts than historical #593. Check physical phone performance separately.
+- Resolve generated conflicts by rebuilding from combined source. Check #549 and the individual PRs for deployment. Keep the other frontages, route permissions, estimates and finish separate from component presence.
+
+### 29 December 2026 · Picasso west tread support (#662)
+
+- **Scope** · Match support to the three existing slabs. Preserve the smooth side, patio boundary and flush crossing.
+- **Evidence** · [Ray checks and replay](reviews/picasso-662/README.md) cover the 192 mm discrepancy. IMG_3202 constrains only the crossing.
+- **Review** · [#743](https://github.com/daveyboyc/villacana-venture/pull/743) holds the independent verdict and exact checked revision. Confirm deployment on [#662](https://github.com/daveyboyc/villacana-venture/issues/662).
+- **Lesson** · Check surface rays on both sides of a split path. A successful walk along the centre missed all three risers.
+- **Open** · Scaled photos of both drops and the rounded path near the foot.
+
+### 29 December 2026 · North Pool patio openings (#627)
+
+- **TLDR** · [#728](https://github.com/daveyboyc/villacana-venture/pull/728) surveyed two flights up to the raised patio and the separate iron lane gate. No scene or access change. [#627](https://github.com/daveyboyc/villacana-venture/issues/627) remains open for the production record and field evidence.
+- **Evidence** · [Photos and plan](reviews/np1-627/photos/README.md) · [Base](reviews/np1-627/README.md#base-views) · [Probe](reviews/np1-627/probe/README.md) · [Independent review](reviews/np1-627/independent/README.md). Both full approaches and returns passed on keyboard and emulated touch. All 18 stair samples matched. An oblique aim stays at grade. No entry through either house door or into water. One short touch return was inconclusive due to repeated observer samples. No physical handset, height, placement or Elena finish approval.
+- **Checks** · Started from f9cb834, integrated 77d20fe, 8cb8a4d, c169cf4, defc6f9, 91099db, b514c16, bfd0642, 00e5ff0 and 4709dfc. Independent review passed all 82 gates at 8/10 or higher and 38 extra views on 9be9f0b, c0a8844 and 3ab53ec before the NP2 integration. Stopped the obsolete visual run at 09ddad7 when #713 landed. Reviewer checked c7d6f5b. The first full probe exceeded 480 seconds at startup. The compact retry passed 20 round trips. Local layout passed 21 routes in both directions and 482 segments with more startup time. Build, typecheck, references, levels, placement and scene passed. Six known source failures remain. The first coverage export detected changing requests. [Isolated runs](reviews/np1-627/README.md#coverage-baseline) reproduced the stale global inputs on main with no new area findings. The PR checkpoint tracks exact checks and deployment.
+- **Next** · Obtain authorised reverse views, offset shots of the dark loop, a readable gate notice and confirmation of who may use each stair. Coordinate with #451 and #543 after #569. #729 documented Guillermo. Picasso #743 merged. Check #746 for Wave 2. Routed the six new saved views to Cervantes, Elena and Middle Pool in the ledger. #765–770 remain open.
+- **Possible lesson** · Match originals by manifest ID before opening them. Pair a blocked point with an adjacent climb and a return. Capture coverage on a fixed revision while regenerating references elsewhere.
+
+### 29 December 2026 · Full Base coverage and preservation (#730)
+
+- Dispatched four independent builder and verifier pairs against 77d20fee. Recorded the seven existing draft tips in [the handover](resort-coverage/INHERITANCE.md).
+- [A evidence](reviews/wave1-A/README.md) includes six Elena controls, X3 and 17 independent challenges. The registry is unused by the scene until D. No grade change.
+- The initial sparse build omitted historic media. Restored the full checkout for generation. Serial browser runs recovered from GPU memory contention. Seven original patrols and 21 two-way Layout routes passed. Integrated #713 by rebuilding all three generated indexes, preserving the Middle Pool circuit and its extra patrol. Check PR #737 for final CI and deployment.
+
+### 29 December 2026 · Lower Guillermo (#645)
+
+- **TLDR** · [#729](https://github.com/daveyboyc/villacana-venture/pull/729) adds a [phone and print survey guide](https://daveyboyc.github.io/villacana-venture/guillermo-645.html) to the existing lower lane requests. The approach stops before the bend. The gate stays closed. [#645](https://github.com/daveyboyc/villacana-venture/issues/645) holds the delivery record and remains open.
+- **Evidence** · [Three keyboard traces](reviews/guillermo-645/README.md) and [aerial comparison](reviews/guillermo-645/placement/README.md). The mapped lane runs 9.716 m past the walking limit. Ten photos lack solved placement controls. Neither a straight exit nor public access through the separate gate is established.
+- **Review** · [Independent pass](reviews/guillermo-645/independent/README.md) at 8c0e294 for the guide and diagnostics only. Keyboard and emulated touch returned with all 284 samples supported. One paired Base angle, both lights, six Elena controls and A4 print checked. The 12 notes at 2a6394db were complete. Intake dry run empty.
+- **Checks** · Photo loop and wall audits ran in the three adjoining areas. On the unchanged player, layout passed 21 routes and 482 segments with extra loading time. Typecheck, build, placement, source and scene passed at 6ad45d9. Six known source failures remain. No new or worse scene faults.
+- **Integration** · All eight walks, both gate sides and the touch replay passed on 733ac5b after #713. The 1,221-point Middle Pool walk first timed out at startup, then passed individually and in the full rerun. The saved #723 view still shows the stone overlap. #741 has the repair.
+- **Historical audit** · An additional resort export rejected stale walk, view and Base inventory inputs on both aeef887 and unchanged 77d20fe. All 19,315 records and 11,484 findings matched. Refresh those sources separately before changing grades.
+- **Next** · Capture the slot, round cover, both turns, fence and separate gate with scale and reverse views. Record visitor permissions. Continue the reserved Base coverage work in #731–733 before older repairs.
+- **Possible lesson** · Record a centreline limit separately from the first blocked grid sample. Test an approach with positive travel and a return so a completely closed route cannot pass a gate check.
+
 ### 28 December 2026 · Middle Pool stone circuit, round three (#615)
 - **Asked for:** Dave approved a third round after two rejections, to fix the four listed faults.
 - **Evidence:** IMG_2192, IMG_2505 and IMG_2678, with overhead drawings of both gate corners from the running scene.
@@ -527,3 +594,7 @@ Integrated the visitor-facing changes from #545, #546, #550, #578, #579, #581, #
 [PR #603](https://github.com/daveyboyc/villacana-venture/pull/603) separates cut stone from the horizontal joint pattern. The standard phone crop missed the steps. The independent reviewer kept the NP6 eye position and turned towards the flight for the [matched comparison](reviews/north-pool-step-edges/README.md). Include a direct view whenever the protected camera misses the changed detail. See the PR checkpoint for final checks and deployment.
 
 The first #603 evidence job failed because the generated context digests were stale despite a passing placement check. Run `npm run build` before freezing the capture commit. Review and commit any regenerated evidence, then start the full set. Only context digests changed in this repair.
+
+## North Pool · #715 · east fronts and south-west walled patio
+
+Two independent reviews rejected the piece before the last fixes; Dave then allowed a third. The verdicts are on #715. Faults that passed every automatic check: overhanging boxes have no underside, so copings, balconies and parapets showed sky from below. Two walls butted at the same height let sky through in single pixels, so lap them. Look up at rooflines on a phone view in the first round.

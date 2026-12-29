@@ -1,0 +1,424 @@
+[
+ {
+  "pos": [
+   -100.14,
+   1.7900931429409495,
+   -23.94
+  ],
+  "fov": 62,
+  "pose": [
+   -100.14,
+   -23.94,
+   329,
+   -37
+  ],
+  "yaw": 329,
+  "pitch": -37,
+  "walk": true,
+  "q": "performance",
+  "t": "midday",
+  "errors": [],
+  "file": "before-up.jpg"
+ },
+ {
+  "pos": [
+   -102.35,
+   2.24,
+   -27.63
+  ],
+  "fov": 62,
+  "pose": [
+   -102.35,
+   -27.63,
+   149,
+   -37
+  ],
+  "yaw": 149,
+  "pitch": -37,
+  "walk": true,
+  "q": "performance",
+  "t": "midday",
+  "errors": [],
+  "file": "before-down.jpg"
+ },
+ {
+  "file": "before-low.jpg",
+  "pos": [
+   -100.14,
+   1.18,
+   -23.94
+  ],
+  "fov": 62,
+  "pose": [
+   -100.14,
+   -23.94,
+   329,
+   -16,
+   1.18
+  ],
+  "yaw": 329,
+  "pitch": -16,
+  "walk": true,
+  "q": "performance",
+  "t": "midday",
+  "errors": []
+ },
+ {
+  "file": "before-cross.jpg",
+  "pos": [
+   -78.62,
+   1.3,
+   12.13
+  ],
+  "fov": 62,
+  "pose": [
+   -78.62,
+   12.13,
+   329,
+   -31
+  ],
+  "yaw": 329,
+  "pitch": -31,
+  "walk": true,
+  "q": "performance",
+  "t": "midday",
+  "errors": []
+ },
+ {
+  "file": "before-back.jpg",
+  "pos": [
+   -80.93,
+   1.7200000000000002,
+   8.27
+  ],
+  "fov": 62,
+  "pose": [
+   -80.93,
+   8.27,
+   149,
+   -31
+  ],
+  "yaw": 149,
+  "pitch": -31,
+  "walk": true,
+  "q": "performance",
+  "t": "midday",
+  "errors": []
+ },
+ {
+  "file": "before-corner.jpg",
+  "pos": [
+   -81.9,
+   1.2881639473355935,
+   15
+  ],
+  "fov": 62,
+  "pose": [
+   -81.9,
+   15,
+   271,
+   -17
+  ],
+  "yaw": 271,
+  "pitch": -17,
+  "walk": true,
+  "q": "performance",
+  "t": "midday",
+  "errors": []
+ },
+ {
+  "file": "before-phone-up.jpg",
+  "pos": [
+   -100.14,
+   1.7900931429409495,
+   -23.94
+  ],
+  "fov": 78,
+  "pose": [
+   -100.14,
+   -23.94,
+   329,
+   -37
+  ],
+  "yaw": 329,
+  "pitch": -37,
+  "walk": true,
+  "q": "performance",
+  "t": "golden",
+  "errors": []
+ },
+ {
+  "file": "before-phone-down.jpg",
+  "pos": [
+   -102.35,
+   2.24,
+   -27.63
+  ],
+  "fov": 78,
+  "pose": [
+   -102.35,
+   -27.63,
+   149,
+   -37
+  ],
+  "yaw": 149,
+  "pitch": -37,
+  "walk": true,
+  "q": "performance",
+  "t": "golden",
+  "errors": []
+ },
+ {
+  "file": "before-sun-up.jpg",
+  "pos": [
+   -100.14,
+   1.7900931429409495,
+   -23.94
+  ],
+  "fov": 62,
+  "pose": [
+   -100.14,
+   -23.94,
+   329,
+   -37
+  ],
+  "yaw": 329,
+  "pitch": -37,
+  "walk": true,
+  "q": "balanced",
+  "t": "golden",
+  "errors": []
+ },
+ {
+  "file": "before-sun-down.jpg",
+  "pos": [
+   -102.35,
+   2.24,
+   -27.63
+  ],
+  "fov": 62,
+  "pose": [
+   -102.35,
+   -27.63,
+   149,
+   -37
+  ],
+  "yaw": 149,
+  "pitch": -37,
+  "walk": true,
+  "q": "balanced",
+  "t": "golden",
+  "errors": []
+ },
+ {
+  "file": "after-up.jpg",
+  "pos": [
+   -100.14,
+   1.7900931429409495,
+   -23.94
+  ],
+  "fov": 62,
+  "pose": [
+   -100.14,
+   -23.94,
+   329,
+   -37
+  ],
+  "yaw": 329,
+  "pitch": -37,
+  "walk": true,
+  "q": "performance",
+  "t": "midday",
+  "errors": []
+ },
+ {
+  "file": "after-down.jpg",
+  "pos": [
+   -102.35,
+   2.24,
+   -27.63
+  ],
+  "fov": 62,
+  "pose": [
+   -102.35,
+   -27.63,
+   149,
+   -37
+  ],
+  "yaw": 149,
+  "pitch": -37,
+  "walk": true,
+  "q": "performance",
+  "t": "midday",
+  "errors": []
+ },
+ {
+  "file": "after-low.jpg",
+  "pos": [
+   -100.14,
+   1.18,
+   -23.94
+  ],
+  "fov": 62,
+  "pose": [
+   -100.14,
+   -23.94,
+   329,
+   -16,
+   1.18
+  ],
+  "yaw": 329,
+  "pitch": -16,
+  "walk": true,
+  "q": "performance",
+  "t": "midday",
+  "errors": []
+ },
+ {
+  "file": "after-cross.jpg",
+  "pos": [
+   -78.62,
+   1.3,
+   12.13
+  ],
+  "fov": 62,
+  "pose": [
+   -78.62,
+   12.13,
+   329,
+   -31
+  ],
+  "yaw": 329,
+  "pitch": -31,
+  "walk": true,
+  "q": "performance",
+  "t": "midday",
+  "errors": []
+ },
+ {
+  "file": "after-back.jpg",
+  "pos": [
+   -80.93,
+   1.7200000000000002,
+   8.27
+  ],
+  "fov": 62,
+  "pose": [
+   -80.93,
+   8.27,
+   149,
+   -31
+  ],
+  "yaw": 149,
+  "pitch": -31,
+  "walk": true,
+  "q": "performance",
+  "t": "midday",
+  "errors": []
+ },
+ {
+  "file": "after-corner.jpg",
+  "pos": [
+   -81.9,
+   1.2881639473355935,
+   15
+  ],
+  "fov": 62,
+  "pose": [
+   -81.9,
+   15,
+   271,
+   -17
+  ],
+  "yaw": 271,
+  "pitch": -17,
+  "walk": true,
+  "q": "performance",
+  "t": "midday",
+  "errors": []
+ },
+ {
+  "file": "phone-up.jpg",
+  "pos": [
+   -100.14,
+   1.7900931429409495,
+   -23.94
+  ],
+  "fov": 78,
+  "pose": [
+   -100.14,
+   -23.94,
+   329,
+   -37
+  ],
+  "yaw": 329,
+  "pitch": -37,
+  "walk": true,
+  "q": "performance",
+  "t": "golden",
+  "errors": []
+ },
+ {
+  "file": "phone-down.jpg",
+  "pos": [
+   -102.35,
+   2.24,
+   -27.63
+  ],
+  "fov": 78,
+  "pose": [
+   -102.35,
+   -27.63,
+   149,
+   -37
+  ],
+  "yaw": 149,
+  "pitch": -37,
+  "walk": true,
+  "q": "performance",
+  "t": "golden",
+  "errors": []
+ },
+ {
+  "file": "sun-up.jpg",
+  "pos": [
+   -100.14,
+   1.7900931429409495,
+   -23.94
+  ],
+  "fov": 62,
+  "pose": [
+   -100.14,
+   -23.94,
+   329,
+   -37
+  ],
+  "yaw": 329,
+  "pitch": -37,
+  "walk": true,
+  "q": "balanced",
+  "t": "golden",
+  "errors": []
+ },
+ {
+  "file": "sun-down.jpg",
+  "pos": [
+   -102.35,
+   2.24,
+   -27.63
+  ],
+  "fov": 62,
+  "pose": [
+   -102.35,
+   -27.63,
+   149,
+   -37
+  ],
+  "yaw": 149,
+  "pitch": -37,
+  "walk": true,
+  "q": "balanced",
+  "t": "golden",
+  "errors": []
+ }
+]

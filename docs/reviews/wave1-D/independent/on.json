@@ -1,0 +1,1465 @@
+{
+ "sha": "9bde9a55746c01f95fb0e3844068aea214778229",
+ "viewport": {
+  "width": 768,
+  "height": 432
+ },
+ "browser": "156.0.8078.79",
+ "mode": "on",
+ "errors": [],
+ "captures": [
+  {
+   "file": "on-east-midday.jpg",
+   "pose": [
+    "east",
+    -128.0476,
+    -56.7497,
+    240.255,
+    9
+   ],
+   "pos": [
+    -128.0476,
+    2.4976674999999995,
+    -56.7497
+   ],
+   "yaw": 240.255,
+   "pitch": 9,
+   "fov": 62,
+   "seen": 38,
+   "walk": false,
+   "light": "midday",
+   "tier": "performance"
+  },
+  {
+   "file": "on-middle-midday.jpg",
+   "pose": [
+    "middle",
+    -161.4927,
+    -35.7376,
+    233.78,
+    9
+   ],
+   "pos": [
+    -161.4927,
+    2.5392425,
+    -35.7376
+   ],
+   "yaw": 233.78000000000003,
+   "pitch": 9,
+   "fov": 62,
+   "seen": 38,
+   "walk": false,
+   "light": "midday",
+   "tier": "performance"
+  },
+  {
+   "file": "on-grille-midday.jpg",
+   "pose": [
+    "grille",
+    -180.1866,
+    -23.9164,
+    238.325,
+    9
+   ],
+   "pos": [
+    -180.1866,
+    2.543538,
+    -23.9164
+   ],
+   "yaw": 238.325,
+   "pitch": 9,
+   "fov": 62,
+   "seen": 38,
+   "walk": false,
+   "light": "midday",
+   "tier": "performance"
+  },
+  {
+   "file": "on-west-midday.jpg",
+   "pose": [
+    "west",
+    -194.371,
+    -15.6943,
+    248.058,
+    9
+   ],
+   "pos": [
+    -194.371,
+    2.5815030000000005,
+    -15.6943
+   ],
+   "yaw": 248.05799999999996,
+   "pitch": 9,
+   "fov": 62,
+   "seen": 38,
+   "walk": false,
+   "light": "midday",
+   "tier": "performance"
+  },
+  {
+   "file": "on-west-seat-midday.jpg",
+   "pose": [
+    "west-seat",
+    -196.5,
+    -14.45,
+    341,
+    20
+   ],
+   "pos": [
+    -196.5,
+    2.6160000000000005,
+    -14.45
+   ],
+   "yaw": 340.99999999999994,
+   "pitch": 20,
+   "fov": 62,
+   "seen": 38,
+   "walk": false,
+   "light": "midday",
+   "tier": "performance"
+  },
+  {
+   "file": "on-reverse-midday.jpg",
+   "pose": [
+    "reverse",
+    -202,
+    -12.62,
+    68,
+    6
+   ],
+   "pos": [
+    -202,
+    3.0762,
+    -12.62
+   ],
+   "yaw": 68,
+   "pitch": 6,
+   "fov": 62,
+   "seen": 38,
+   "walk": false,
+   "light": "midday",
+   "tier": "performance"
+  },
+  {
+   "file": "on-low-midday.jpg",
+   "pose": [
+    "low",
+    -166.9,
+    -31.85,
+    50,
+    14,
+    0.78
+   ],
+   "pos": [
+    -166.9,
+    1.7440000000000002,
+    -31.85
+   ],
+   "yaw": 50,
+   "pitch": 14,
+   "fov": 62,
+   "seen": 38,
+   "walk": false,
+   "light": "midday",
+   "tier": "performance"
+  },
+  {
+   "file": "on-mouth-midday.jpg",
+   "pose": [
+    "mouth",
+    -115.75,
+    -62,
+    245.84,
+    3,
+    0
+   ],
+   "pos": [
+    -115.75,
+    2.4537500000000003,
+    -62
+   ],
+   "yaw": 245.84,
+   "pitch": 3,
+   "fov": 62,
+   "seen": 38,
+   "walk": true,
+   "light": "midday",
+   "tier": "performance"
+  },
+  {
+   "file": "on-X3A-midday.jpg",
+   "pose": {
+    "id": "X3A",
+    "label": "Cervantes → Car Park",
+    "photo": "IMG_2444",
+    "x": -88.5,
+    "z": 19,
+    "yaw": 59,
+    "pitch": -8,
+    "fov": 62,
+    "time": "midday",
+    "note": "Approach from E1 s123 east along Cervantes across Calle de Picasso into the main car park"
+   },
+   "pos": [
+    -88.5,
+    1.3471170322340211,
+    19
+   ],
+   "yaw": 59,
+   "pitch": -8,
+   "fov": 62,
+   "seen": 38,
+   "walk": true,
+   "light": "midday",
+   "tier": "performance"
+  },
+  {
+   "file": "on-X3C-midday.jpg",
+   "pose": {
+    "id": "X3C",
+    "label": "Car park north entrance",
+    "photo": "IMG_3131",
+    "x": -107.8,
+    "z": -61.9,
+    "yaw": 258,
+    "pitch": -12,
+    "fov": 62,
+    "time": "midday",
+    "note": "North entry barrier, bollard, asphalt apron, brick path and white plinth"
+   },
+   "pos": [
+    -107.8,
+    2.3155,
+    -61.9
+   ],
+   "yaw": 258,
+   "pitch": -12,
+   "fov": 62,
+   "seen": 38,
+   "walk": true,
+   "light": "midday",
+   "tier": "performance"
+  },
+  {
+   "file": "on-H1-midday.jpg",
+   "pose": {
+    "id": "H1",
+    "label": "Calle Elena",
+    "photo": "IMG_2520",
+    "x": -155.33,
+    "z": 38.82,
+    "yaw": 240.29,
+    "pitch": -10,
+    "fov": 65,
+    "shafts": 0.32,
+    "ev": 0.45,
+    "note": "Covered walkway from the portal steps, looking west to the arch"
+   },
+   "pos": [
+    -155.33,
+    1.7533333333333334,
+    38.82
+   ],
+   "yaw": 240.29000000000002,
+   "pitch": -10,
+   "fov": 62,
+   "seen": 38,
+   "walk": true,
+   "light": "midday",
+   "tier": "performance"
+  },
+  {
+   "file": "on-H2-midday.jpg",
+   "pose": {
+    "id": "H2",
+    "label": "Portal steps",
+    "photo": "IMG_2459",
+    "x": -153.56,
+    "z": 38.15,
+    "yaw": 240.29,
+    "pitch": -21,
+    "fov": 65,
+    "shafts": 0.32,
+    "ev": 0.45,
+    "note": "White-nosed steps and the red ramp at the walkway portal"
+   },
+   "pos": [
+    -153.56,
+    1.62,
+    38.15
+   ],
+   "yaw": 240.29000000000002,
+   "pitch": -21,
+   "fov": 62,
+   "seen": 38,
+   "walk": true,
+   "light": "midday",
+   "tier": "performance"
+  },
+  {
+   "file": "on-H6-midday.jpg",
+   "pose": {
+    "id": "H6",
+    "label": "Elena north",
+    "photo": "IMG_2974",
+    "x": -153.77,
+    "z": 38.905,
+    "yaw": 325,
+    "pitch": -8,
+    "fov": 67,
+    "note": "Calle Elena from the walkway mouth toward the north pool"
+   },
+   "pos": [
+    -153.77,
+    1.62,
+    38.905
+   ],
+   "yaw": 325,
+   "pitch": -8,
+   "fov": 62,
+   "seen": 38,
+   "walk": true,
+   "light": "midday",
+   "tier": "performance"
+  },
+  {
+   "file": "on-H9-midday.jpg",
+   "pose": {
+    "id": "H9",
+    "label": "Elena doorways",
+    "photo": "IMG_2537",
+    "x": -158.1,
+    "z": 42.68,
+    "yaw": 330.29,
+    "pitch": -13,
+    "fov": 62,
+    "shafts": 0.32,
+    "ev": 0.45,
+    "note": "Across the hallway from one recessed entrance to its opposite"
+   },
+   "pos": [
+    -158.1,
+    2.107,
+    42.68
+   ],
+   "yaw": 330.29,
+   "pitch": -13.000000000000002,
+   "fov": 62,
+   "seen": 38,
+   "walk": true,
+   "light": "midday",
+   "tier": "performance"
+  },
+  {
+   "file": "on-H11-midday.jpg",
+   "pose": {
+    "id": "H11",
+    "label": "Cervantes steps",
+    "photo": "IMG_2286",
+    "x": -151.8,
+    "z": 56.7,
+    "yaw": 239,
+    "pitch": -11,
+    "fov": 62,
+    "ev": 0.25,
+    "note": "Three risers and the ramp towards Miguel"
+   },
+   "pos": [
+    -151.8,
+    1.62,
+    56.7
+   ],
+   "yaw": 238.99999999999997,
+   "pitch": -10.999999999999998,
+   "fov": 62,
+   "seen": 38,
+   "walk": true,
+   "light": "midday",
+   "tier": "performance"
+  },
+  {
+   "file": "on-H12-midday.jpg",
+   "pose": {
+    "id": "H12",
+    "label": "Elena corner",
+    "photo": "IMG_2800",
+    "x": -145.35,
+    "z": 52.76,
+    "yaw": 308,
+    "pitch": -4,
+    "fov": 62,
+    "ev": 0.3,
+    "note": "Fan palms and street tiles at the turn into Elena"
+   },
+   "pos": [
+    -145.35,
+    1.62,
+    52.76
+   ],
+   "yaw": 308.00000000000006,
+   "pitch": -4,
+   "fov": 62,
+   "seen": 38,
+   "walk": true,
+   "light": "midday",
+   "tier": "performance"
+  },
+  {
+   "file": "on-east-golden.jpg",
+   "pose": [
+    "east",
+    -128.0476,
+    -56.7497,
+    240.255,
+    9
+   ],
+   "pos": [
+    -128.0476,
+    2.4976674999999995,
+    -56.7497
+   ],
+   "yaw": 240.255,
+   "pitch": 9,
+   "fov": 62,
+   "seen": 38,
+   "walk": false,
+   "light": "golden",
+   "tier": "performance"
+  },
+  {
+   "file": "on-middle-golden.jpg",
+   "pose": [
+    "middle",
+    -161.4927,
+    -35.7376,
+    233.78,
+    9
+   ],
+   "pos": [
+    -161.4927,
+    2.5392425,
+    -35.7376
+   ],
+   "yaw": 233.78000000000003,
+   "pitch": 9,
+   "fov": 62,
+   "seen": 38,
+   "walk": false,
+   "light": "golden",
+   "tier": "performance"
+  },
+  {
+   "file": "on-grille-golden.jpg",
+   "pose": [
+    "grille",
+    -180.1866,
+    -23.9164,
+    238.325,
+    9
+   ],
+   "pos": [
+    -180.1866,
+    2.543538,
+    -23.9164
+   ],
+   "yaw": 238.325,
+   "pitch": 9,
+   "fov": 62,
+   "seen": 38,
+   "walk": false,
+   "light": "golden",
+   "tier": "performance"
+  },
+  {
+   "file": "on-west-golden.jpg",
+   "pose": [
+    "west",
+    -194.371,
+    -15.6943,
+    248.058,
+    9
+   ],
+   "pos": [
+    -194.371,
+    2.5815030000000005,
+    -15.6943
+   ],
+   "yaw": 248.05799999999996,
+   "pitch": 9,
+   "fov": 62,
+   "seen": 38,
+   "walk": false,
+   "light": "golden",
+   "tier": "performance"
+  },
+  {
+   "file": "on-west-seat-golden.jpg",
+   "pose": [
+    "west-seat",
+    -196.5,
+    -14.45,
+    341,
+    20
+   ],
+   "pos": [
+    -196.5,
+    2.6160000000000005,
+    -14.45
+   ],
+   "yaw": 340.99999999999994,
+   "pitch": 20,
+   "fov": 62,
+   "seen": 38,
+   "walk": false,
+   "light": "golden",
+   "tier": "performance"
+  },
+  {
+   "file": "on-reverse-golden.jpg",
+   "pose": [
+    "reverse",
+    -202,
+    -12.62,
+    68,
+    6
+   ],
+   "pos": [
+    -202,
+    3.0762,
+    -12.62
+   ],
+   "yaw": 68,
+   "pitch": 6,
+   "fov": 62,
+   "seen": 38,
+   "walk": false,
+   "light": "golden",
+   "tier": "performance"
+  },
+  {
+   "file": "on-low-golden.jpg",
+   "pose": [
+    "low",
+    -166.9,
+    -31.85,
+    50,
+    14,
+    0.78
+   ],
+   "pos": [
+    -166.9,
+    1.7440000000000002,
+    -31.85
+   ],
+   "yaw": 50,
+   "pitch": 14,
+   "fov": 62,
+   "seen": 38,
+   "walk": false,
+   "light": "golden",
+   "tier": "performance"
+  },
+  {
+   "file": "on-mouth-golden.jpg",
+   "pose": [
+    "mouth",
+    -115.75,
+    -62,
+    245.84,
+    3,
+    0
+   ],
+   "pos": [
+    -115.75,
+    2.4537500000000003,
+    -62
+   ],
+   "yaw": 245.84,
+   "pitch": 3,
+   "fov": 62,
+   "seen": 38,
+   "walk": true,
+   "light": "golden",
+   "tier": "performance"
+  },
+  {
+   "file": "on-X3A-golden.jpg",
+   "pose": {
+    "id": "X3A",
+    "label": "Cervantes → Car Park",
+    "photo": "IMG_2444",
+    "x": -88.5,
+    "z": 19,
+    "yaw": 59,
+    "pitch": -8,
+    "fov": 62,
+    "time": "midday",
+    "note": "Approach from E1 s123 east along Cervantes across Calle de Picasso into the main car park"
+   },
+   "pos": [
+    -88.5,
+    1.3471170322340211,
+    19
+   ],
+   "yaw": 59,
+   "pitch": -8,
+   "fov": 62,
+   "seen": 38,
+   "walk": true,
+   "light": "golden",
+   "tier": "performance"
+  },
+  {
+   "file": "on-X3C-golden.jpg",
+   "pose": {
+    "id": "X3C",
+    "label": "Car park north entrance",
+    "photo": "IMG_3131",
+    "x": -107.8,
+    "z": -61.9,
+    "yaw": 258,
+    "pitch": -12,
+    "fov": 62,
+    "time": "midday",
+    "note": "North entry barrier, bollard, asphalt apron, brick path and white plinth"
+   },
+   "pos": [
+    -107.8,
+    2.3155,
+    -61.9
+   ],
+   "yaw": 258,
+   "pitch": -12,
+   "fov": 62,
+   "seen": 38,
+   "walk": true,
+   "light": "golden",
+   "tier": "performance"
+  }
+ ],
+ "probe": {
+  "result": [
+   {
+    "id": "juan-gris-pergola-east:wall",
+    "samples": [
+     {
+      "pos": [
+       -132.7783,
+       2.6789,
+       -55.0024
+      ],
+      "hits": [
+       [
+        "X3-x3-plaster-clean",
+        0.07350483782671446
+       ],
+       [
+        "X3-x3-plaster-clean",
+        0.03290476828807254
+       ],
+       [
+        "X3-x3-plaster-clean",
+        0.003516957274227739
+       ]
+      ],
+      "walk": false
+     },
+     {
+      "pos": [
+       -131.715,
+       2.6789,
+       -55.61
+      ],
+      "hits": [
+       [
+        "X3-x3-plaster-clean",
+        0.07804514028577714
+       ],
+       [
+        "X3-x3-plaster-clean",
+        0.03744507020672705
+       ],
+       [
+        "X3-x3-plaster-clean",
+        0.008074788023505253
+       ]
+      ],
+      "walk": false
+     },
+     {
+      "pos": [
+       -130.6517,
+       2.6789,
+       -56.2176
+      ],
+      "hits": [
+       [
+        "X3-x3-plaster-clean",
+        0.08258544274483981
+       ],
+       [
+        "X3-x3-plaster-clean",
+        0.041985372125382
+       ],
+       [
+        "X3-x3-plaster-clean",
+        0.012632618772782322
+       ]
+      ],
+      "walk": false
+     }
+    ]
+   },
+   {
+    "id": "juan-gris-pergola-east:post-0",
+    "samples": [
+     {
+      "pos": [
+       -131.97640936232767,
+       0.6040103212312444,
+       -53.548716384073394
+      ],
+      "hits": [
+       [
+        "inherited-juan-gris",
+        0.0015077073435167954
+       ],
+       [
+        "X3-mesh",
+        -0.12011796055307106
+       ]
+      ],
+      "walk": false
+     }
+    ]
+   },
+   {
+    "id": "juan-gris-pergola-east:post-1",
+    "samples": [
+     {
+      "pos": [
+       -129.80640936232766,
+       0.612112836159266,
+       -54.78871638407339
+      ],
+      "hits": [
+       [
+        "inherited-juan-gris",
+        6.706775579345958e-9
+       ],
+       [
+        "X3-mesh",
+        -0.1290344907680615
+       ]
+      ],
+      "walk": false
+     }
+    ]
+   },
+   {
+    "id": "juan-gris-pergola-middle:wall",
+    "samples": [
+     {
+      "pos": [
+       -167.66299999999998,
+       2.7322,
+       -32.2471
+      ],
+      "hits": [
+       [
+        "loira-resort-wall",
+        0.08960159277410407
+       ]
+      ],
+      "walk": false
+     },
+     {
+      "pos": [
+       -165.85,
+       2.7322,
+       -33.575
+      ],
+      "hits": [
+       [
+        "loira-resort-wall",
+        0.08398468924838376
+       ]
+      ],
+      "walk": false
+     },
+     {
+      "pos": [
+       -164.037,
+       2.7322,
+       -34.9029
+      ],
+      "hits": [
+       [
+        "loira-resort-wall",
+        0.0783677857226639
+       ]
+      ],
+      "walk": false
+     }
+    ]
+   },
+   {
+    "id": "juan-gris-pergola-middle:post-0",
+    "samples": [
+     {
+      "pos": [
+       -166.71912105623937,
+       0.6991701005458892,
+       -30.880792586009512
+      ],
+      "hits": [
+       [
+        "inherited-juan-gris",
+        -0.0005035806038786728
+       ]
+      ],
+      "walk": false
+     }
+    ]
+   },
+   {
+    "id": "juan-gris-pergola-middle:post-1",
+    "samples": [
+     {
+      "pos": [
+       -163.01912105623938,
+       0.658996468858708,
+       -33.59079258600951
+      ],
+      "hits": [
+       [
+        "inherited-juan-gris",
+        -2.149750422120178e-8
+       ]
+      ],
+      "walk": false
+     }
+    ]
+   },
+   {
+    "id": "juan-gris-pergola-grille:wall",
+    "samples": [
+     {
+      "pos": [
+       -185.0765,
+       2.74545,
+       -21.8745
+      ],
+      "hits": [
+       [
+        "loira-resort-wall",
+        0.03665651125912017
+       ]
+      ],
+      "walk": false
+     },
+     {
+      "pos": [
+       -183.925,
+       2.74545,
+       -22.585
+      ],
+      "hits": [
+       [
+        "loira-resort-wall",
+        0.03369995670361181
+       ]
+      ],
+      "walk": false
+     },
+     {
+      "pos": [
+       -182.7735,
+       2.74545,
+       -23.2955
+      ],
+      "hits": [
+       [
+        "loira-resort-wall",
+        0.030743402148103893
+       ]
+      ],
+      "walk": false
+     }
+    ]
+   },
+   {
+    "id": "juan-gris-pergola-grille:post-0",
+    "samples": [
+     {
+      "pos": [
+       -184.2283218371026,
+       0.7475827507911463,
+       -20.447280218752542
+      ],
+      "hits": [
+       [
+        "inherited-juan-gris",
+        -1.5910802675378477e-8
+       ]
+      ],
+      "walk": false
+     }
+    ]
+   },
+   {
+    "id": "juan-gris-pergola-grille:post-1",
+    "samples": [
+     {
+      "pos": [
+       -181.87832183710262,
+       0.7108376139959753,
+       -21.89728021875254
+      ],
+      "hits": [
+       [
+        "inherited-juan-gris",
+        0.0002031490315892448
+       ]
+      ],
+      "walk": false
+     }
+    ]
+   },
+   {
+    "id": "juan-gris-pergola-west:wall",
+    "samples": [
+     {
+      "pos": [
+       -200.465,
+       2.929125,
+       -14.1341
+      ],
+      "hits": [
+       [
+        "loira-resort-wall",
+        0.13405008202617763
+       ]
+      ],
+      "walk": false
+     },
+     {
+      "pos": [
+       -198.75,
+       2.929125,
+       -14.825
+      ],
+      "hits": [
+       [
+        "loira-resort-wall",
+        0.05621200516989555
+       ]
+      ],
+      "walk": false
+     },
+     {
+      "pos": [
+       -197.035,
+       2.929125,
+       -15.515899999999998
+      ],
+      "hits": [
+       [
+        "loira-coping-bed",
+        0.001499998807906966
+       ],
+       [
+        "loira-resort-wall",
+        -0.04724556018810455
+       ]
+      ],
+      "walk": false
+     }
+    ]
+   },
+   {
+    "id": "juan-gris-pergola-west:post-0",
+    "samples": [
+     {
+      "pos": [
+       -199.87970085681738,
+       1.0934607713358724,
+       -12.580250353801988
+      ],
+      "hits": [
+       [
+        "inherited-juan-gris",
+        -1.7801739637945957e-8
+       ]
+      ],
+      "walk": false
+     }
+    ]
+   },
+   {
+    "id": "juan-gris-pergola-west:post-1",
+    "samples": [
+     {
+      "pos": [
+       -196.37970085681738,
+       0.729375028688789,
+       -13.990250353801988
+      ],
+      "hits": [
+       [
+        "inherited-juan-gris",
+        0.0023375259569968776
+       ]
+      ],
+      "walk": false
+     }
+    ]
+   }
+  ],
+  "meshIds": [
+   "juan-gris-pergola-east:wall",
+   "juan-gris-pergola-east:bearer",
+   "juan-gris-pergola-east:post-0",
+   "juan-gris-pergola-east:post-1",
+   "juan-gris-pergola-east:rafter-0",
+   "juan-gris-pergola-east:rafter-1",
+   "juan-gris-pergola-east:rafter-2",
+   "juan-gris-pergola-east:rafter-3",
+   "juan-gris-pergola-east:rafter-4",
+   "juan-gris-pergola-middle:wall",
+   "juan-gris-pergola-middle:bearer",
+   "juan-gris-pergola-middle:post-0",
+   "juan-gris-pergola-middle:post-1",
+   "juan-gris-pergola-middle:rafter-0",
+   "juan-gris-pergola-middle:rafter-1",
+   "juan-gris-pergola-middle:rafter-2",
+   "juan-gris-pergola-middle:rafter-3",
+   "juan-gris-pergola-middle:rafter-4",
+   "juan-gris-pergola-middle:rafter-5",
+   "juan-gris-pergola-middle:rafter-6",
+   "juan-gris-pergola-middle:rafter-7",
+   "juan-gris-pergola-middle:rafter-8",
+   "juan-gris-pergola-grille:wall",
+   "juan-gris-pergola-grille:bearer",
+   "juan-gris-pergola-grille:post-0",
+   "juan-gris-pergola-grille:post-1",
+   "juan-gris-pergola-grille:rafter-0",
+   "juan-gris-pergola-grille:rafter-1",
+   "juan-gris-pergola-grille:rafter-2",
+   "juan-gris-pergola-west:wall",
+   "juan-gris-pergola-west:bearer",
+   "juan-gris-pergola-west:post-0",
+   "juan-gris-pergola-west:post-1",
+   "juan-gris-pergola-west:rafter-0",
+   "juan-gris-pergola-west:rafter-1",
+   "juan-gris-pergola-west:rafter-2",
+   "juan-gris-pergola-west:rafter-3",
+   "juan-gris-pergola-west:rafter-4"
+  ],
+  "others": 71,
+  "walkable": 990,
+  "hash": "2125bd7f7ab820d6a26f769ff9d5aa290fa7f993d85485bda1c9d42c3f0b3740"
+ },
+ "w": {
+  "trace": [
+   [
+    -107.8,
+    0.7639749508309284,
+    -65.8273827804,
+    true,
+    [
+     -107.80520666779782,
+     2.3965397282156093,
+     -65.8273827804
+    ]
+   ],
+   [
+    -107.8,
+    0.75885216501,
+    -65.6340866004,
+    true,
+    [
+     -107.80977057347631,
+     2.40797257399421,
+     -65.6340866004
+    ]
+   ],
+   [
+    -107.8,
+    0.7537274436599994,
+    -65.42909774639998,
+    true,
+    [
+     -107.81195518582109,
+     2.407768318006841,
+     -65.42909774639998
+    ]
+   ],
+   [
+    -107.8,
+    0.7485150272549999,
+    -65.22060109019999,
+    true,
+    [
+     -107.8107757506316,
+     2.4011140568586606,
+     -65.22060109019999
+    ]
+   ],
+   [
+    -107.8,
+    0.7432763023335003,
+    -65.01105209334,
+    true,
+    [
+     -107.80647889893108,
+     2.3877802708896962,
+     -65.01105209334
+    ]
+   ],
+   [
+    -107.8,
+    0.7380296848570502,
+    -64.80118739428201,
+    true,
+    [
+     -107.80029612848074,
+     2.355199023412883,
+     -64.80118739428201
+    ]
+   ],
+   [
+    -107.8,
+    0.7327806996141155,
+    -64.59122798456461,
+    true,
+    [
+     -107.79402479424907,
+     2.3732765805435707,
+     -64.59122798456461
+    ]
+   ],
+   [
+    -107.8,
+    0.727531004041235,
+    -64.3812401616494,
+    true,
+    [
+     -107.78948986624057,
+     2.381733622058491,
+     -64.3812401616494
+    ]
+   ],
+   [
+    -107.8,
+    0.722281095369371,
+    -64.17124381477484,
+    true,
+    [
+     -107.78801077329985,
+     2.3794589068373417,
+     -64.17124381477484
+    ]
+   ],
+   [
+    -107.8,
+    0.7174186736606869,
+    -63.96124491071246,
+    true,
+    [
+     -107.79001787099749,
+     2.3726105265248267,
+     -63.96124491071246
+    ]
+   ],
+   [
+    -107.8,
+    0.7145124523949378,
+    -63.75124523949375,
+    true,
+    [
+     -107.79492759535869,
+     2.346879000239638,
+     -63.75124523949375
+    ]
+   ],
+   [
+    -107.8,
+    0.7124124533812815,
+    -63.54124533812813,
+    true,
+    [
+     -107.80131229194885,
+     2.3391201933222177,
+     -63.54124533812813
+    ]
+   ],
+   [
+    -107.8,
+    0.7103124536771848,
+    -63.33124536771845,
+    true,
+    [
+     -107.80731539826256,
+     2.354044337023068,
+     -63.33124536771845
+    ]
+   ],
+   [
+    -107.8,
+    0.7082124537659558,
+    -63.12124537659555,
+    true,
+    [
+     -107.81119131113944,
+     2.361960601522781,
+     -63.12124537659555
+    ]
+   ],
+   [
+    -107.8,
+    0.7068124537837099,
+    -62.98124537837097,
+    true,
+    [
+     -107.81199983653391,
+     2.36364314860841,
+     -62.98124537837097
+    ]
+   ],
+   [
+    -107.8,
+    0.7065149537843758,
+    -62.95149537843755,
+    true,
+    [
+     -107.80593452839015,
+     2.334818630914908,
+     -62.95149537843755
+    ]
+   ],
+   [
+    -107.8,
+    0.7065149537843758,
+    -62.95149537843755,
+    true,
+    [
+     -107.8,
+     2.328176899899762,
+     -62.95149537843755
+    ]
+   ],
+   [
+    -107.8,
+    0.7065149537843758,
+    -62.95149537843755,
+    true,
+    [
+     -107.8,
+     2.32855889182453,
+     -62.95149537843755
+    ]
+   ],
+   [
+    -107.8,
+    0.7065149537843758,
+    -62.95149537843755,
+    true,
+    [
+     -107.8,
+     2.323535592277216,
+     -62.95149537843755
+    ]
+   ],
+   [
+    -107.8,
+    0.7065149537843758,
+    -62.95149537843755,
+    true,
+    [
+     -107.8,
+     2.3235964036091,
+     -62.95149537843755
+    ]
+   ]
+  ],
+  "last": [
+   -107.8,
+   -62.95149537843755,
+   false,
+   [
+    -107.8,
+    2.3235964036091,
+    -62.95149537843755
+   ]
+  ]
+ },
+ "s": {
+  "trace": [
+   [
+    -107.8,
+    0.7078657895043219,
+    -63.08657895043218,
+    true,
+    [
+     -107.81094062535139,
+     2.3610938733795566,
+     -63.08657895043218
+    ]
+   ],
+   [
+    -107.8,
+    0.7097410402203059,
+    -63.27410402203056,
+    true,
+    [
+     -107.80735629749313,
+     2.356257336698457,
+     -63.27410402203056
+    ]
+   ],
+   [
+    -107.8,
+    0.7117736154351011,
+    -63.47736154351008,
+    true,
+    [
+     -107.80157243196786,
+     2.3367171304547463,
+     -63.47736154351008
+    ]
+   ],
+   [
+    -107.8,
+    0.7138533879995395,
+    -63.68533879995394,
+    true,
+    [
+     -107.79522409635148,
+     2.3451680143882165,
+     -63.68533879995394
+    ]
+   ],
+   [
+    -107.8,
+    0.7164209796533065,
+    -63.894731976887094,
+    true,
+    [
+     -107.79021291237335,
+     2.368572369651293,
+     -63.894731976887094
+    ]
+   ],
+   [
+    -107.8,
+    0.7206137482491761,
+    -64.10454992996704,
+    true,
+    [
+     -107.78803067795764,
+     2.3826490837264602,
+     -64.10454992996704
+    ]
+   ],
+   [
+    -107.8,
+    0.7258623828972757,
+    -64.31449531589102,
+    true,
+    [
+     -107.7893248542031,
+     2.378790516073636,
+     -64.31449531589102
+    ]
+   ],
+   [
+    -107.8,
+    0.7311119732917055,
+    -64.52447893166821,
+    true,
+    [
+     -107.79372262498207,
+     2.3675683650771457,
+     -64.52447893166821
+    ]
+   ],
+   [
+    -107.8,
+    0.7363618504100342,
+    -64.73447401640136,
+    true,
+    [
+     -107.79994583050888,
+     2.358261820217757,
+     -64.73447401640136
+    ]
+   ],
+   [
+    -107.8,
+    0.741611813545533,
+    -64.94447254182131,
+    true,
+    [
+     -107.8061848788827,
+     2.3847999752994524,
+     -64.94447254182131
+    ]
+   ],
+   [
+    -107.8,
+    0.7468618024861826,
+    -65.1544720994473,
+    true,
+    [
+     -107.81062550853505,
+     2.397860490427026,
+     -65.1544720994473
+    ]
+   ],
+   [
+    -107.8,
+    0.7521117991683774,
+    -65.3644719667351,
+    true,
+    [
+     -107.81197643186178,
+     2.4078200943325156,
+     -65.3644719667351
+    ]
+   ],
+   [
+    -107.8,
+    0.7573617981730356,
+    -65.57447192692142,
+    true,
+    [
+     -107.80984481372461,
+     2.4080213897292553,
+     -65.57447192692142
+    ]
+   ],
+   [
+    -107.8,
+    0.7626117978744331,
+    -65.78447191497733,
+    true,
+    [
+     -107.80485049030247,
+     2.4021225358774863,
+     -65.78447191497733
+    ]
+   ]
+  ],
+  "last": [
+   -107.8,
+   -65.80778191365154,
+   false,
+   [
+    -107.80001461872975,
+    2.3871409792059897,
+    -65.80778191365154
+   ]
+  ]
+ }
+}

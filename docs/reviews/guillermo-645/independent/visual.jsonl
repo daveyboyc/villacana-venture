@@ -1,0 +1,16 @@
+{"tag":"open","addr":"http://localhost:4647/afterlight?q=performance&t=midday&cam=J2D","region":"jorge","frames":4,"player":[-23.58395,-0.18361,120.58982,150,-16],"camera":[-23.58395,1.43606,120.58982,62],"ok":true,"ground":-0.18361,"surface":"tile","light":"midday","tier":"performance"}
+{"tag":"J2D","region":"jorge","frames":7,"player":[-23.58395,-0.18361,120.58982,150,-16],"camera":[-23.58395,1.44025,120.58982,62],"ok":true,"ground":-0.18361,"surface":"tile","light":"midday","tier":"performance"}
+{"tag":"drain","region":"jorge","frames":17,"player":[-20.07635,-0.21742,126.6476,149.94,-17],"camera":[-20.07635,1.39882,126.6476,62],"ok":true,"ground":-0.21742,"surface":"tile","light":"midday","tier":"performance"}
+{"tag":"drain-golden","region":"jorge","frames":27,"player":[-20.07635,-0.21742,126.6476,149.94,-17],"camera":[-20.07635,1.40319,126.6476,62],"ok":true,"ground":-0.21742,"surface":"tile","light":"golden","tier":"performance"}
+{"tag":"open","addr":"http://localhost:4647/afterlight?q=performance&t=midday&cam=P2D","region":"coast","frames":4,"player":[-1.6,-1.73052,132.5,255,-8],"camera":[-1.6,-0.11073,132.5,62],"ok":true,"ground":-1.73052,"surface":"tile","light":"midday","tier":"performance"}
+{"tag":"P2D","region":"coast","frames":7,"player":[-1.6,-1.73052,132.5,255,-8],"camera":[-1.6,-0.11,132.5,62],"ok":true,"ground":-1.73052,"surface":"tile","light":"midday","tier":"performance"}
+{"tag":"gate","region":"coast","frames":16,"player":[-3.59942,-1.52363,134.81885,-45.39553,-14],"camera":[-3.59942,0.09727,134.81885,62],"ok":true,"ground":-1.52363,"surface":"tile","light":"midday","tier":"performance"}
+{"tag":"gate-golden","region":"coast","frames":26,"player":[-3.59942,-1.52363,134.81885,-45.39553,-14],"camera":[-3.59942,0.09269,134.81885,62],"ok":true,"ground":-1.52363,"surface":"tile","light":"golden","tier":"performance"}
+{"tag":"open","addr":"http://localhost:4647/afterlight?q=performance&t=midday&cam=H1","region":"elena","frames":4,"player":[-155.33,0.13333,38.82,240.29,-10],"camera":[-155.33,1.74951,38.82,62],"ok":true,"ground":0.13333,"surface":"glaze","light":"midday","tier":"performance"}
+{"tag":"H1","region":"elena","frames":8,"player":[-155.33,0.13333,38.82,240.29,-10],"camera":[-155.33,1.75706,38.82,62],"ok":true,"ground":0.13333,"surface":"glaze","light":"midday","tier":"performance"}
+{"tag":"H9","region":"elena","frames":15,"player":[-158.1,0.487,42.68,330.29,-13],"camera":[-158.1,2.11012,42.68,62],"ok":true,"ground":0.487,"surface":"tile","light":"midday","tier":"performance"}
+{"tag":"H2","region":"elena","frames":22,"player":[-153.56,0,38.15,240.29,-21],"camera":[-153.56,1.62334,38.15,62],"ok":true,"ground":0,"surface":"tile","light":"midday","tier":"performance"}
+{"tag":"H12","region":"elena","frames":31,"player":[-145.35,0,52.76,308,-4],"camera":[-145.35,1.61694,52.76,62],"ok":true,"ground":0,"surface":"tile","light":"midday","tier":"performance"}
+{"tag":"H11","region":"elena","frames":38,"player":[-151.8,0,56.7,239,-11],"camera":[-151.8,1.61662,56.7,62],"ok":true,"ground":0,"surface":"tile","light":"midday","tier":"performance"}
+{"tag":"H6","region":"elena","frames":45,"player":[-153.77,0,38.905,325,-8],"camera":[-153.77,1.62342,38.905,62],"ok":true,"ground":0,"surface":"tile","light":"midday","tier":"performance"}
+{"tag":"done","errors":[]}

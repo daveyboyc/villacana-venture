@@ -1,3 +1,4 @@
+import { portalHedge, portalShoot } from "./elena-portal-profile";
 import * as THREE from "three";
 import north from "../data/elena_north.json";
 import { Foliage, looseShrub, seeded } from "./clipped-plants";
@@ -95,16 +96,47 @@ export function addLowerBedPlants(scene: THREE.Scene, bed: { id: string; ring: V
   if (!guard || guard(...root, 0.52)) place(scene, trainedCane(2461), bed.id + "-cane", root, soil);
 }
 
-
-// IMG_2974. Carry the low foliage to the arch end of the existing strip.
-// The centreline of the last few clumps follows the taper in Afterlight.
+// IMG_2974. Keep the first shrub leading into the return. The tapered
+// section shares Afterlight's roots and spray profile, with cheaper Base
+// leaf cards and one instanced bark batch. Density and colour estimated.
 export function addPortalReturn(scene: THREE.Scene, soil: number) {
   const guard = scene.userData.decorationClearance as ((x: number, z: number, r: number) => boolean) | undefined;
-  for (let i = 0; i < 4; i++) {
-    const s = 18.19 + i * 0.49;
-    const p = toWorld(lane, s, Math.max(1.15, 1.32 - 0.34 * (s - 18.55)));
-    if (!guard || guard(...p, 0.35)) {
-      place(scene, shrub(2974 + i, 0.59, 0.44, 0.4 + 0.04 * Math.sin(i * 2)), "elena-north-portal-shrub-" + i, p, soil);
+  const lead = toWorld(lane, 18.19, 1.32 - .34 * (18.19 - 18.55));
+  if (!guard || guard(...lead, .35)) place(scene, shrub(2974, .59, .44, .4), "elena-north-portal-shrub-0", lead, soil);
+
+  const roots = portalHedge.filter(({ s, c }) => !guard || guard(...toWorld(lane, s, c), .24));
+  if (!roots.length) return;
+  const origin = roots[0];
+  const pos = (s: number, c: number, y: number) => new THREE.Vector3(s - origin.s, y - soil, c - origin.c);
+  const random = seeded(2974), hedge = new Foliage(random);
+  const wood = new THREE.InstancedMesh(new THREE.CylinderGeometry(.5, 1, 1, 5, 1, true),
+    new THREE.MeshStandardMaterial({ color: "#5b4a38", roughness: 1 }), roots.length * 12);
+  const up = new THREE.Vector3(0, 1, 0);
+  let index = 0;
+  function stem(a: THREE.Vector3, b: THREE.Vector3, radius: number) {
+    const axis = b.clone().sub(a);
+    const scale = new THREE.Vector3(radius, axis.length(), radius);
+    const turn = new THREE.Quaternion().setFromUnitVectors(up, axis.normalize());
+    wood.setMatrixAt(index++, new THREE.Matrix4().compose(a.clone().lerp(b, .5), turn, scale));
+  }
+  for (const { s, c } of roots) {
+    const root = pos(s, c, soil - .025), fork = pos(s, c, .35 + random() * .09);
+    stem(root, fork, .016);
+    for (let j = 0; j < 11; j++) {
+      const start = root.clone().lerp(fork, .35 + .065 * j);
+      const end = pos(...portalShoot(s, c, j, random));
+      stem(start, end, .007);
+      for (let k = 0; k < 7; k++) {
+        const bud = start.clone().lerp(end, .16 + .14 * k);
+        const angle = k * 2.4 + random() * .5;
+        const normal = new THREE.Vector3(Math.cos(angle), random() - .24, Math.sin(angle));
+        const length = .068 + .038 * random();
+        const tint = new THREE.Color(.066, .147, .031).multiplyScalar(.58 + random() * .83);
+        hedge.leaf("glossy", bud, normal, [length, length * .75], tint);
+      }
     }
   }
+  wood.castShadow = true;
+  hedge.add(wood);
+  place(scene, hedge.build("portal-hedge"), "elena-north-portal-shrub-return", toWorld(lane, origin.s, origin.c), soil);
 }

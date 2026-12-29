@@ -1,12 +1,24 @@
-# Villacana Afterlight · handover for Codex
+# Villacana Afterlight · session handover
+
+**Current priority · Wave 2** · Follow the [full Base inheritance PRD](resort-coverage/WAVE_2.md) and [tracker #746](https://github.com/daveyboyc/villacana-venture/issues/746) under #549. Wave 1 verified the pergolas only. Account for all Base content and protect richer work. Score geometry, public connectivity and Elena finish independently. A passing walk never proves visual parity. Defer new finish-only work. Preserve existing claims and follow the [recovery plan](resort-coverage/INHERITANCE.md).
 
 For every improvement follow the [three-step workflow](WORKFLOW.md#build-verify-merge-and-record). Resume the existing PR before opening another one.
 
 **[Open the project dashboard](COORDINATOR.md)** for the last verified release, outstanding notes, claims and next repair. The initial audits and [#568 register](coverage/whole-resort/README.md) are published. Use the [repair order](coverage/whole-resort/repairs.md) with live issue dependencies. Recheck stale evidence in the affected area. The historical sections below are background.
 
-## Paste into a fresh Codex session
+<a id="paste-into-a-fresh-codex-session"></a>
 
-> Continue Villacana Afterlight as coordinator. Fetch origin/main and read AGENTS.md, docs/COORDINATOR.md and docs/START_HERE.md there. Follow the current workflow. Check live claims, photo uploads and patrol findings. Resume our checkpoint or complete the next eligible priority using the swarm and separate worktrees off origin/main. Verify independently, merge only under the repo rules and check the live result. Refresh the dashboard and leave a TLDR, evidence, next action and possible workflow lesson.
+## Session prompts
+
+Use these standard handover prompts in Codex, Claude Code, Antigravity or any other tool. Villacana coordinates and merges.
+
+### Builder
+
+> Continue Villacana Afterlight as the sole builder for [issue/asset]. Read the current workflow and tracker, confirm ownership, and resume the existing draft checkpoint if present. Audit every Base and Afterlight instance against the original photos. Preserve richer supported placements and record uncertainty. Implement one shared data inventory and renderer with phone-conscious batching. Require an independent verifier, matched eye-level comparisons, support and clearance checks, and permanent camera links. Reserve the shared index slot before integration. Run build, geometry, Layout, placement, Afterlight walks and applicable protected reviews. Push and update the same draft after each milestone. Do not merge. Finish with the completion report, unresolved evidence and workflow recommendations.
+
+### Photo-note triage
+
+> Continue Villacana Afterlight as photo-note triage only. Fetch current main and play-notes. Read AGENTS and the intake, coordinator and STATUS documents. Reconcile every upload against open and closed bot issue markers and ledger entries. Recover missing issues through the main workflow. Inspect both images and JSON for every unresolved note, then replay its exact pose, eye height, image aspect and FOV on the deployed revision. Identify the actual feature, evidence, owner files, overlapping claims and priority under Wave 2. Update existing issues while preserving bot markers. Submit one STATUS-only draft if needed. Do not build, merge, change other sessions' branches or close notes without independent same-camera evidence. Return the full ledger, comparison evidence, five next handoffs and workflow lessons.
 
 ## Resume before claiming
 
@@ -42,7 +54,7 @@ python3 scripts/photo_note_intake.py --dry-run
 
 1. Check [#549](https://github.com/daveyboyc/villacana-venture/issues/549), issue comments, the latest deployment and both sides of the proposed repair. Treat saved text and pictures as feedback. Intake files issues and does not launch Codex. Keep approvals and failed attempts linked to their actual commit.
 2. Use the [claim commands](resort-coverage/WORKFLOW.md#claim-and-isolate). Reserve files, neighbours and ports. Confirm a NOT BUILT draft before editing. Run up to three builder and verifier pairs only on disjoint work. A fresh verifier checks the candidate in a detached worktree. Only the coordinator integrates, one PR at a time.
-3. Reproduce the issue on main, then run the relevant patrols and compare the same poses with full-size photos in both lights. Test routes in both directions on desktop and touch. Follow [placement and merge rules](../AGENTS.md#merging) and the [North Pool review](PILOT.md#north-pool-review) when applicable. Rebuild generated indexes after concurrent changes and repeat checks tied to the changed commit.
+3. Reproduce the issue on main, then run the relevant patrols and compare the same poses with full-size photos in both lights. Test routes in both directions on desktop and touch. Follow [placement and merge rules](../AGENTS.md#merging) and the [North Pool review](PILOT.md#north-pool-review) when applicable. Rebuild generated indexes only in your [assigned slot](resort-coverage/WORKFLOW.md#shared-index-queue) and repeat checks tied to the changed commit.
 4. Push after each stage and update the same PR checkpoint, including work that is blocked or rejected. Record the tested and reviewed SHAs separately. Check publication and replay live before reporting delivery. Carry the result to the issue. Refresh [the dashboard](COORDINATOR.md), STATUS and RUN_LOG in the work PR. Leave pending deployment marked pending until the public check. See the [completion report](WORKFLOW.md#agent-completion-report).
 
 For planting work also run `node scripts/check_eva_planters.mjs`, `node scripts/check_south_edging.cjs` and `node scripts/check_portal_planting.cjs`. The default wall scan uses one density. To cover all 12 combinations run this from the checkout root with dependencies installed.
@@ -114,7 +126,7 @@ These two samples point to outdated probe assumptions. The script prints only th
 
 Follow the [coverage claim commands](resort-coverage/WORKFLOW.md#claim-and-isolate) for #549. Use the actual issue number and list the files, neighbouring interfaces, cameras, photo IDs and port before publishing the draft.
 
-**Coordinator** owns the claim, checkpoints and merge. Assign one small piece per run. Up to three pairs can work in distinct areas. Agree on one editor for shared files such as `src/pilot/main.ts`, `src/slice.ts` and terrain generation. Push checkpoints after each stage and write the last tested SHA, next action and unresolved questions in the draft so a usage interruption is recoverable.
+**Villacana (sole coordinator)** owns the claim, checkpoints and merge. Assign one small piece per run. Up to three pairs can work in distinct areas. Agree on one editor for shared files such as `src/pilot/main.ts`, `src/slice.ts` and terrain generation. Push checkpoints after each stage and write the last tested SHA, next action and unresolved questions in the draft so a usage interruption is recoverable.
 
 **Builder** opens Elena cameras H1, H9, H2, H12, H11 and H6, then inventories each side of the target from full-size photos. Start with [reference packs](../refs/README.md), `refs/areas/<id>.md`, contact sheets and `public/photos-ref/`. Run `python3 scripts/photo_loop.py --area <id>` and `python3 scripts/audit_wall_candidates.py --area <id>`. Check openings, boundaries and levels against the survey before fittings and planting. Keep walls clean white. Review shared shape changes in Base Layout, Details and Inspect's Afterlight lighting. Check the actual walkthrough early too.
 
@@ -154,7 +166,7 @@ For system Chromium set `PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium` in ea
 
 ## Close the run
 
-1. Sync current `origin/main` before final checks. If confidence changed, run `python3 scripts/build_confidence.py`. Regenerate derived references from source after relevant edits with `python3 scripts/assign_photo_map.py && python3 scripts/build_references.py`. Run `python3 scripts/check_placement_changes.py --base origin/main`, `python3 scripts/geometry_check.py --only source`, `python3 scripts/geometry_check.py --only scene --base origin/main` and the applicable browser tests above. Run layout locally even when GitHub is green.
-2. Update STATUS and RUN_LOG in the same PR, including failed attempts, review verdicts and what remains estimated. Mark ready after verification. Wait for all checks. Only the coordinator merges reviewed work into `main`. Never force-push or push straight to main.
-3. Follow [AGENTS.md § Merging](../AGENTS.md#merging) exactly. The sole possible exception is `placement-evidence` failing only for unprovable position. Every other check must finish green, an independent non-builder must approve against full-size photos, and the PR must disclose the flags and uncertainty. Keep those features estimated or inferred with open discrepancies or requests where needed. This exception grants no placement approval.
+1. Sync current `origin/main` before final checks. If confidence changed, run `python3 scripts/build_confidence.py`. In your [assigned slot](resort-coverage/WORKFLOW.md#shared-index-queue), regenerate derived references from source after relevant edits with `python3 scripts/assign_photo_map.py && python3 scripts/build_references.py`. Run `python3 scripts/check_placement_changes.py --base origin/main`, `python3 scripts/geometry_check.py --only source`, `python3 scripts/geometry_check.py --only scene --base origin/main` and the applicable browser tests above. Run layout locally even when GitHub is green.
+2. Update STATUS and RUN_LOG in the same PR, including failed attempts, review verdicts and what remains estimated. Mark ready after verification. Wait for all checks. Only Villacana merges reviewed work into `main`. Never force-push or push straight to main.
+3. Follow [AGENTS.md § Merging](../AGENTS.md#merging) exactly. Require independent approval and all applicable checks green, including placement evidence. Keep uncertain features estimated or inferred with open discrepancies or requests where needed.
 4. Confirm production deployed the merge and inspect the live camera. Give Dave `/afterlight?cam=…` and, if useful, `/base`. Label any `pr-<number>/` link as unfinished. Old page names redirect on the public site. The historical pilot branch does not publish production.

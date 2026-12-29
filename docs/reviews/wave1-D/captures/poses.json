@@ -1,0 +1,239 @@
+{
+  "views": [
+    {
+      "file": "east-on-midday.jpg",
+      "position": [
+        -128.0476,
+        2.4976674999999995,
+        -56.7497
+      ],
+      "yaw": 240.255,
+      "pitch": 8,
+      "fov": 62,
+      "walkable": false,
+      "light": "midday"
+    },
+    {
+      "file": "middle-on-midday.jpg",
+      "position": [
+        -161.4927,
+        2.5392425,
+        -35.7376
+      ],
+      "yaw": 233.78000000000003,
+      "pitch": 8,
+      "fov": 62,
+      "walkable": false,
+      "light": "midday"
+    },
+    {
+      "file": "grille-on-midday.jpg",
+      "position": [
+        -180.1866,
+        2.543538,
+        -23.9164
+      ],
+      "yaw": 238.325,
+      "pitch": 8,
+      "fov": 62,
+      "walkable": false,
+      "light": "midday"
+    },
+    {
+      "file": "west-on-midday.jpg",
+      "position": [
+        -194.371,
+        2.5815030000000005,
+        -15.6943
+      ],
+      "yaw": 248.05799999999996,
+      "pitch": 8,
+      "fov": 62,
+      "walkable": false,
+      "light": "midday"
+    },
+    {
+      "file": "reverse-on-midday.jpg",
+      "position": [
+        -182,
+        2.5680000000000005,
+        -23.6
+      ],
+      "yaw": 59.99999999999999,
+      "pitch": 6,
+      "fov": 62,
+      "walkable": false,
+      "light": "midday"
+    },
+    {
+      "file": "approach-on-midday.jpg",
+      "position": [
+        -115.75,
+        2.4537500000000003,
+        -62
+      ],
+      "yaw": 245.84,
+      "pitch": 3,
+      "fov": 62,
+      "walkable": true,
+      "light": "midday"
+    },
+    {
+      "file": "east-on-golden.jpg",
+      "position": [
+        -128.0476,
+        2.4976674999999995,
+        -56.7497
+      ],
+      "yaw": 240.255,
+      "pitch": 8,
+      "fov": 62,
+      "walkable": false,
+      "light": "golden"
+    },
+    {
+      "file": "middle-on-golden.jpg",
+      "position": [
+        -161.4927,
+        2.5392425,
+        -35.7376
+      ],
+      "yaw": 233.78000000000003,
+      "pitch": 8,
+      "fov": 62,
+      "walkable": false,
+      "light": "golden"
+    },
+    {
+      "file": "grille-on-golden.jpg",
+      "position": [
+        -180.1866,
+        2.543538,
+        -23.9164
+      ],
+      "yaw": 238.325,
+      "pitch": 8,
+      "fov": 62,
+      "walkable": false,
+      "light": "golden"
+    },
+    {
+      "file": "west-on-golden.jpg",
+      "position": [
+        -194.371,
+        2.5815030000000005,
+        -15.6943
+      ],
+      "yaw": 248.05799999999996,
+      "pitch": 8,
+      "fov": 62,
+      "walkable": false,
+      "light": "golden"
+    },
+    {
+      "file": "reverse-on-golden.jpg",
+      "position": [
+        -182,
+        2.5680000000000005,
+        -23.6
+      ],
+      "yaw": 59.99999999999999,
+      "pitch": 6,
+      "fov": 62,
+      "walkable": false,
+      "light": "golden"
+    },
+    {
+      "file": "approach-on-golden.jpg",
+      "position": [
+        -115.75,
+        2.4537500000000003,
+        -62
+      ],
+      "yaw": 245.84,
+      "pitch": 3,
+      "fov": 62,
+      "walkable": true,
+      "light": "golden"
+    },
+    {
+      "file": "east-off-midday.jpg",
+      "position": [
+        -128.0476,
+        2.4976674999999995,
+        -56.7497
+      ],
+      "yaw": 240.255,
+      "pitch": 8,
+      "fov": 62,
+      "walkable": false,
+      "light": "midday"
+    },
+    {
+      "file": "middle-off-midday.jpg",
+      "position": [
+        -161.4927,
+        2.5392425,
+        -35.7376
+      ],
+      "yaw": 233.78000000000003,
+      "pitch": 8,
+      "fov": 62,
+      "walkable": false,
+      "light": "midday"
+    },
+    {
+      "file": "grille-off-midday.jpg",
+      "position": [
+        -180.1866,
+        2.543538,
+        -23.9164
+      ],
+      "yaw": 238.325,
+      "pitch": 8,
+      "fov": 62,
+      "walkable": false,
+      "light": "midday"
+    },
+    {
+      "file": "west-off-midday.jpg",
+      "position": [
+        -194.371,
+        2.5815030000000005,
+        -15.6943
+      ],
+      "yaw": 248.05799999999996,
+      "pitch": 8,
+      "fov": 62,
+      "walkable": false,
+      "light": "midday"
+    },
+    {
+      "file": "reverse-off-midday.jpg",
+      "position": [
+        -182,
+        2.5680000000000005,
+        -23.6
+      ],
+      "yaw": 59.99999999999999,
+      "pitch": 6,
+      "fov": 62,
+      "walkable": false,
+      "light": "midday"
+    },
+    {
+      "file": "approach-off-midday.jpg",
+      "position": [
+        -115.75,
+        2.4537500000000003,
+        -62
+      ],
+      "yaw": 245.84,
+      "pitch": 3,
+      "fov": 62,
+      "walkable": true,
+      "light": "midday"
+    }
+  ],
+  "errors": []
+}

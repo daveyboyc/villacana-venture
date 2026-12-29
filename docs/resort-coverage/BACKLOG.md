@@ -1,8 +1,16 @@
 # Coverage delivery queue
 
+**Current priority · Wave 2** · Follow the [full Base inheritance PRD](WAVE_2.md) and [tracker #746](https://github.com/daveyboyc/villacana-venture/issues/746) under #549. Wave 1 verified the pergolas only. Account for all Base content and protect richer work. Score geometry, public connectivity and Elena finish independently. A passing walk never proves visual parity. Defer new finish-only work. Preserve existing claims and follow the [recovery plan](INHERITANCE.md).
+
 [Live tracker](https://github.com/daveyboyc/villacana-venture/issues/549) · [Requirements](PRD.md) · [Claim, verify and merge](WORKFLOW.md)
 
-**First wave** — After #548, dispatch A, B and C in separate worktrees. Each produces a read-only tool, a reproducible fixture and a demonstrated result. They can read the same model but must only edit their own paths. Agree the [record format](PRD.md#coverage-records) before merging. D owns the combined command.
+## Active dispatch
+
+Use the [Wave 2 dependency table](WAVE_2.md#dispatch-and-completion). Check the three starting issues for existing claims. Main Pool #569 remains scoped to that family.
+
+## Historical audit and construction order
+
+**Historical audit wave** — After #548, dispatch A, B and C in separate worktrees. Each produces a read-only tool, a reproducible fixture and a demonstrated result. They can read the same model but must only edit their own paths. Agree the [record format](PRD.md#coverage-records) before merging. D owns the combined command.
 
 **Area audit** — After D, take up to three unclaimed areas at once. Start with Z01–Z03 if available. Nominate one owner per boundary, even for audit findings. A neighbour can supply observations without editing that record. Each audit covers the entire referenced area. E also reconciles the whole-resort records.
 

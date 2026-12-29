@@ -1,0 +1,192 @@
+[
+  {
+    "id": "west",
+    "cam": "H1",
+    "pose": [
+      -162.558,
+      117.754,
+      270,
+      2
+    ],
+    "xyz": [
+      -162.558,
+      2.424000084940059,
+      117.754
+    ],
+    "fov": 62,
+    "light": "midday",
+    "tier": "performance",
+    "walkable": true
+  },
+  {
+    "id": "cervantes",
+    "cam": "H1",
+    "pose": [
+      -115.163,
+      34.861,
+      45,
+      3
+    ],
+    "xyz": [
+      -115.163,
+      1.4737258401140174,
+      34.861
+    ],
+    "fov": 62,
+    "light": "midday",
+    "tier": "performance",
+    "walkable": true
+  },
+  {
+    "id": "dali",
+    "cam": "H1",
+    "pose": [
+      -191.5,
+      88.486,
+      67,
+      2
+    ],
+    "xyz": [
+      -191.5,
+      2.465238288710306,
+      88.486
+    ],
+    "fov": 62,
+    "light": "midday",
+    "tier": "performance",
+    "walkable": true
+  },
+  {
+    "id": "lane",
+    "cam": "H1",
+    "pose": [
+      -190.067,
+      79.506,
+      36,
+      6
+    ],
+    "xyz": [
+      -190.067,
+      2.5450120169046544,
+      79.506
+    ],
+    "fov": 62,
+    "light": "midday",
+    "tier": "performance",
+    "walkable": true
+  },
+  {
+    "id": "elena",
+    "cam": "H1",
+    "pose": [
+      -149.472,
+      65.071,
+      340,
+      2
+    ],
+    "xyz": [
+      -149.472,
+      1.62,
+      65.071
+    ],
+    "fov": 62,
+    "light": "midday",
+    "tier": "performance",
+    "walkable": true
+  },
+  {
+    "id": "picasso",
+    "cam": "H1",
+    "pose": [
+      -115.75,
+      -62,
+      220,
+      12
+    ],
+    "xyz": [
+      -115.75,
+      2.4537500000000003,
+      -62
+    ],
+    "fov": 62,
+    "light": "midday",
+    "tier": "performance",
+    "walkable": true
+  },
+  {
+    "id": "eva",
+    "cam": "E2",
+    "pose": [
+      -105.636,
+      77.594,
+      44,
+      2
+    ],
+    "xyz": [
+      -105.636,
+      1.6167074168629707,
+      77.594
+    ],
+    "fov": 62,
+    "light": "midday",
+    "tier": "performance",
+    "walkable": true
+  },
+  {
+    "id": "jorge",
+    "cam": "J2",
+    "pose": [
+      -27.639,
+      129.871,
+      41,
+      5
+    ],
+    "xyz": [
+      -27.639,
+      1.60193480283398,
+      129.871
+    ],
+    "fov": 62,
+    "light": "midday",
+    "tier": "performance",
+    "walkable": true
+  },
+  {
+    "id": "phone",
+    "cam": "E2D",
+    "pose": [
+      -90.538,
+      68.745,
+      74,
+      3
+    ],
+    "xyz": [
+      -90.538,
+      1.48,
+      68.745
+    ],
+    "fov": 78,
+    "light": "golden",
+    "tier": "performance",
+    "walkable": true
+  },
+  {
+    "id": "reverse",
+    "cam": "E2",
+    "pose": [
+      -100.46,
+      74.56,
+      279,
+      22
+    ],
+    "xyz": [
+      -100.46,
+      1.48,
+      74.56
+    ],
+    "fov": 62,
+    "light": "golden",
+    "tier": "balanced",
+    "walkable": true
+  }
+]
