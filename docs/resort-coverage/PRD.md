@@ -1,5 +1,7 @@
 # Walk the whole of Villacana
 
+**Current priority · 29 December 2026** · [Full Base coverage and recovery plan](INHERITANCE.md). Start or resume #730–733 before older dispatch suggestions. Inherit every Base component by default and preserve verified richer replacements. Keep estimated geometry visible with its confidence. New access or relocation needs evidence. Site coverage, walking access and Elena finish are separate decisions. The parked Main Pool trial does not block unrelated inheritance. Preserve current worktrees and push a recoverable checkpoint at each milestone.
+
 [Tracker #549](https://github.com/daveyboyc/villacana-venture/issues/549) · [PR queue](BACKLOG.md) · [Agent workflow](WORKFLOW.md)
 
 **Decision, 27 December 2026.** Give visitors the whole resort in [Afterlight](https://daveyboyc.github.io/villacana-venture/afterlight?cam=H1). Everything modelled in [Base](https://daveyboyc.github.io/villacana-venture/base) is the minimum coverage. Preserve every richer Afterlight area. Make it easy to see what still needs [Calle Elena quality](../ELENA_STANDARD.md).
@@ -7,6 +9,8 @@
 A visitor should be able to leave the Elena tunnel, choose a side lane, walk to a communal pool, continue to the beach and return by a different public route where one exists. They should never need a camera menu, a page switch or a reset to finish the trip. A reviewer should be able to reopen a specific defect at eye level, see its evidence and tell which part of the work remains.
 
 ## Delivery order
+
+The 13-area inventory and register are complete. Stage 2 is active. Deliver shared construction in Wave 1, then migrate every remaining family across all regions. Keep public route validation independent of visual inheritance. No coverage credit for a report alone.
 
 1. **Audit the whole resort.** First produce the comparison and baseline tools, then audit every area. Identify actual obstacles, features absent from either page, and areas below Elena. Publish the combined report and prioritised repair queue before starting new scene construction. A documented gap is a successful audit finding.
 2. **Restore coverage and public access.** Prioritise broken protected routes, then links that unlock the most unreachable public destinations. Count features as well as paths. Opening one narrow corridor through empty scenery does not complete an area. Deliver working slices without waiting for the last pool or the last photographic detail.

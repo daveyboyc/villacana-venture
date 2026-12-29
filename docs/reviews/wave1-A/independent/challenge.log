@@ -1,0 +1,18 @@
+rejected owner collision
+rejected double replace
+rejected unknown source
+rejected double base
+rejected duplicate part
+rejected {"owner":"b"}
+rejected {"sourceId":""}
+rejected {"source":"unrelated"}
+rejected {"access":"public"}
+rejected {"confidence":"photographed"}
+rejected {"parts":[]}
+rejected {"parts":[{"id":"a:1","collision":true}]}
+rejected {"parts":[{"id":"a:1","collision":true},{"id":"a:1","collision":true}]}
+rejected {"parts":[{"id":"a:1","collision":true},{"id":"a:2","collision":true}]}
+rejected {"evidence":["A","C"]}
+rejected {}
+rejected stale after Base revision
+PASS
