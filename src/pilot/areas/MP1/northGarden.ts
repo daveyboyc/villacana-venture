@@ -1,7 +1,7 @@
 import clipping, { type MultiPolygon } from "polygon-clipping";
 import plan from "../../../../data/ground_plan_middle_pool.json";
 import raised from "../../../../data/raised_terraces.json";
-import { offsetLine, outlineRing, roundCorners, smoothLine, smoothUnion } from "../../../smooth-path";
+import { offsetLine, outlineRing, roundCorners, smoothLine } from "../../../smooth-path";
 import { middleDeck } from "../../scene/poolRings";
 import { distToPolyline, type P2 } from "../../util/geom";
 
@@ -23,8 +23,8 @@ const pathSurface = surface("middle-pool-north-path");
 const lines = (pathSurface.lines as P2[][]).map((l) => smoothLine(l));
 const half = pathSurface.width! / 2;
 
-/** Outer ring first, then holes. */
-export const northPath: P2[][][] = smoothUnion(lines.map((l) => outlineRing(l, half)), pathSurface.joins, 0.2);
+/** Its stone, piece by piece; patios.ts joins it to the rest of the circuit. */
+export const northPathRings: P2[][] = lines.map((l) => outlineRing(l, half));
 export const northLawn = (clipping.difference([closed(outline("middle-pool-north-lawn"))], [closed(middleDeck)]) as MultiPolygon)
   .map((poly) => poly.map((ring) => ring.slice(0, -1) as P2[]));
 export const northGarden = outline("middle-pool-north-garden");
