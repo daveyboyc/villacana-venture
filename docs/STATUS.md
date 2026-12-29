@@ -7,7 +7,7 @@ Updated 29 December 2026. The coordinator is not scheduled yet.
 
 ## North lanes · #757 / #758
 
-[Draft #796](https://github.com/daveyboyc/villacana-venture/pull/796) adds two solid houses and outdoor details through the Base loader. The authored Bolivia villa remains in place. [Review scope and checks](reviews/north-lanes-796/README.md) are pending independent verification.
+[Draft #796](https://github.com/daveyboyc/villacana-venture/pull/796) adds two solid houses and outdoor details through the Base loader. The Calle Bolivia revision grounds the plants, replaces detached crowns and closes the terrain seams around the retained villa. [Review scope and checks](reviews/north-lanes-796/README.md) are pending independent verification.
 
 ## Shared indexes · #746
 

@@ -3,8 +3,9 @@ import gregorio from "../../../data/gregorio_surroundings.json";
 import { addLisaOutdoorDetails, lisaShopDetailsData as lisa } from "../../lisa-shop-details";
 import { plantModel, plantYaw, type SpriteKind } from "../../sprites";
 import { batchStatic } from "../../static-batch";
-import { BufferAttribute, Group, InstancedMesh, Matrix4, Mesh, MeshStandardMaterial, Texture, Vector3, type Material, type Scene } from "three";
-import { drapedSurface } from "../../mesh-kit";
+import { Raycaster, type Object3D, Group, InstancedMesh, Matrix4, Mesh, MeshStandardMaterial, Texture, Vector3, type Material, type Scene } from "three";
+import { drapedPolygon } from "../areas/X3/ground";
+import { MeshBuilder } from "../util/mesh";
 import { siteY } from "../../terrain";
 import { B0_OFFSET } from "../areas/X3/plan";
 import { distToPolyline, type P2 } from "../util/geom";
@@ -22,10 +23,12 @@ export function buildNorthHouses(stage: Scene, solids: P2[][], shared: Set<objec
 // Follow X3's notched north edge and meet the flat B0 horizon west of it.
 // Only the shoulder behind Juan Gris rises above the old plane. No new access.
 export function buildNorthGround(stage: Scene, terrain: Material) {
-  const surface = drapedSurface(ring, northY, pathFree(terrain), "north-lanes-ground");
-  const geo = surface.geometry;
-  geo.computeVertexNormals();
-  geo.setAttribute("aSeed", new BufferAttribute(new Float32Array(geo.getAttribute("position").count), 1));
+  // Clip adjacent triangles to the same grid, including the steep court bank.
+  const grid = new MeshBuilder();
+  drapedPolygon(grid, ring, 1, northY);
+  const surface = new Mesh(grid.build(), pathFree(terrain));
+  surface.name = "north-lanes-ground";
+  surface.receiveShadow = true;
   stage.add(surface);
 }
 
@@ -55,7 +58,9 @@ function northPlants(): Plant[] {
   }
   for (const i of [0, 1, 9, 10, 11, 13, 14, 17, 18, 19, 20, 21, 22, 23, 24]) {
     const { kind, at, scale } = lisa.planting[i];
-    plants.push({ kind: kind as SpriteKind, at, scale, source: "lisa_shop_details.json:planting/" + i });
+    // The estimated shop palm would intersect the west parapet of the X3 villa.
+    const anchor = i === 0 ? [at[0] - 2.8, at[1]] : at;
+    plants.push({ kind: kind as SpriteKind, at: anchor, scale, source: "lisa_shop_details.json:planting/" + i });
   }
   const { trees, palms } = gregorio.planting;
   for (const i of [0, 2]) plants.push({ ...trees[i], kind: "tree", source: "gregorio_surroundings.json:trees/" + i });
@@ -63,7 +68,7 @@ function northPlants(): Plant[] {
   return plants;
 }
 
-export async function buildNorthOutdoors(stage: Scene, _solids: P2[][], shared: Set<object>) {
+export async function buildNorthOutdoors(stage: Scene, _solids: P2[][], shared: Set<object>, x3: Object3D, terrain: Material) {
   // X3 already has the photographed Bolivia villa (IMG_3125/3129). Its arch,
   // balcony and wall overlap the Base storefront. Keep its frontage intact.
   const garden = new Group();
@@ -75,9 +80,22 @@ export async function buildNorthOutdoors(stage: Scene, _solids: P2[][], shared: 
 
   // Resolve the actual Base models before binding the two-target shaders.
   // An asynchronous sprite swap after mount would bypass the material binder.
-  const plants = northPlants();
+  // X3 drops its ground beside roads. Seat each instance once on its actual
+  // triangle, converting the hit back to Base metres before the family offset.
+  const surfaces = x3.children.filter(o => o instanceof Mesh && o.material === terrain);
+  const ground = x3.getObjectByName("north-lanes-ground");
+  if (ground) surfaces.push(ground);
+  for (const mesh of surfaces) mesh.updateWorldMatrix(true, false);
+  const ray = new Raycaster();
+  ray.ray.direction.set(0, -1, 0);
+  const plants = northPlants().map(p => {
+    const [x, z] = p.at;
+    ray.ray.origin.set(x, 40, z);
+    const hit = ray.intersectObjects(surfaces, false)[0];
+    return { ...p, y: hit ? hit.point.y - B0_OFFSET : northY(x, z) };
+  });
   const kinds = [...new Set(plants.map(p => p.kind))];
-  const models = await Promise.all(kinds.map(kind => plantModel(kind, true)));
+  const models = await Promise.all(kinds.map(kind => plantModel(kind, kind !== "tree")));
   for (const [i, kind] of kinds.entries()) {
     const model = models[i];
     if (!model) throw Error("Missing north-lanes model " + kind);
@@ -88,9 +106,9 @@ export async function buildNorthOutdoors(stage: Scene, _solids: P2[][], shared: 
       const mesh = new InstancedMesh(o.geometry, o.material, rows.length);
       mesh.name = "plant:" + kind;
       mesh.userData = { sources: rows.map(p => p.source), confidence: "estimated" };
-      rows.forEach(({ at: [x, z], scale }, index) => {
+      rows.forEach(({ at: [x, z], scale, y }, index) => {
         const m = new Matrix4().makeRotationY(plantYaw(x, z)).scale(new Vector3(scale, scale, scale));
-        m.setPosition(x, northY(x, z), z);
+        m.setPosition(x, y, z);
         mesh.setMatrixAt(index, m.multiply(o.matrixWorld));
       });
       stage.add(mesh);

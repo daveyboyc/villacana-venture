@@ -5,7 +5,7 @@ const fs = require('node:fs')
 const assert = require('node:assert/strict')
 const out = process.argv[2] || 'layout-checks.local/north-lanes'
 const off = process.argv.includes('--off'), touch = process.argv.includes('--touch')
-const views = process.argv.find(a => a.startsWith('--views='))?.slice(8).split(',') ?? ['NLWEST','NLEAST','NLLOIRA','NLBOLIVIA']
+const views = process.argv.find(a => a.startsWith('--views='))?.slice(8).split(',') ?? ['NLWEST','NLEAST','NLLOIRA','NLBOLIVIA','NLCROWNS','NLSEAMS']
 const url = process.env.PILOT_BASE || 'http://127.0.0.1:4857'
 
 async function inspect(off) {
@@ -40,6 +40,62 @@ async function inspect(off) {
   }
   const ray = new Raycaster(), down = new Vector3(0,-1,0)
   const result = { openings, plants:sources.size, houses:[], roads:[] }
+  if (ground) {
+    // Pair edges by actual XYZ, even if neighbouring triangles duplicate vertices.
+    // A T-junction leaves both the long edge and its shorter neighbours unpaired.
+    const {index,attributes:{position}} = ground.geometry
+    const edges = new Map()
+    const point = i => new Vector3().fromBufferAttribute(position, index ? index.getX(i) : i)
+    for (let i=0; i<(index?.count ?? position.count); i+=3) {
+      const tri = [point(i),point(i+1),point(i+2)]
+      tri.forEach((a,k) => {
+        const b = tri[(k+1)%3]
+        const key = [a.toArray().join(','),b.toArray().join(',')].sort().join('/')
+        if (!edges.delete(key)) edges.set(key, Math.hypot(a.x-b.x,a.z-b.z))
+      })
+    }
+    // Plan perimeter of the notched north-lanes footprint, in metres.
+    result.exposed = [...edges.values()].reduce((a,b) => a+b,0)
+    check(Math.abs(result.exposed-715.009745)<.01, 'ground cracks, exposed edges '+result.exposed)
+
+    const roots = new Map(), trunks = new Map(), crowns = new Map()
+    world.group.traverse(o => {
+      if (!o.isInstancedMesh || !o.userData.sources) return
+      o.geometry.computeBoundingBox()
+      o.userData.sources.forEach((id,i) => {
+        const m = new Matrix4()
+        o.getMatrixAt(i,m)
+        m.premultiply(o.matrixWorld)
+        const box = o.geometry.boundingBox.clone().applyMatrix4(m)
+        const {x,z} = new Vector3().setFromMatrixPosition(m)
+        if (o.name==='plant:tree') {
+          if (o.material.name==='tree-bark') trunks.set(id,box.max.y)
+          else crowns.set(id,Math.min(crowns.get(id) ?? Infinity,box.min.y))
+        }
+        if (o.name==='plant:tree' || o.name==='plant:palm') {
+          if (!roots.has(id) || roots.get(id).y>box.min.y) roots.set(id,{x,z,y:box.min.y})
+        }
+        if (id==='lisa_shop_details.json:planting/0') {
+          // Villa west return at 5.5 m along Calle Bolivia (X3 architecture).
+          const pos = o.geometry.attributes.position
+          for (let j=0; j<pos.count; j++) {
+            const v = new Vector3().fromBufferAttribute(pos,j).applyMatrix4(m)
+            check(.918*(v.x+108.34)-.397*(v.z+73.47)<5.5, 'palm crosses villa return')
+          }
+        }
+      })
+    })
+    result.crowns = crowns.size
+    check(crowns.size===16 && trunks.size===16,'broadleaf count '+crowns.size+'/'+trunks.size)
+    for (const [id,y] of crowns) check(trunks.get(id)>=y,'detached crown '+id)
+    result.roots = roots.size
+    check(roots.size===26, "tree and palm count "+roots.size)
+    for (const [id,{x,y,z}] of roots) {
+      ray.set(new Vector3(x,40,z),down)
+      const hit = ray.intersectObjects(surfaces,false)[0]
+      check(hit && Math.abs(y-hit.point.y)<.04, 'root '+id+' gap '+(y-hit?.point.y))
+    }
+  }
   for (const id of ['6165502UF1366N_part1','6265501UF1366N_part1']) {
     const mesh = find('building:'+id)
     check(!!mesh !== off, 'house toggle '+id)

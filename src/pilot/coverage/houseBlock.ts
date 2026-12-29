@@ -42,7 +42,7 @@ function found(mesh: Mesh, b: SkeletonBuilding) {
   mesh.geometry.computeBoundingSphere();
 }
 
-export async function buildHouses(block: Pick<HouseBlock, "id" | "shells" | "frontsOnly">, stage: Scene, solids: P2[][], shared: Set<object>) {
+export async function buildHouses(block: Pick<HouseBlock, "id" | "shells" | "frontsOnly" | "patios">, stage: Scene, solids: P2[][], shared: Set<object>) {
   const shells = pick(block.shells), dressed = pick(block.frontsOnly ?? []);
   const blocks = [...shells, ...pick(block.patios ?? [], true)];
   const records = new Map(resolveCoverage(blocks.map((b) => ({

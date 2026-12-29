@@ -229,6 +229,8 @@ export function northLanesReview(id?: string): HeroCam | null {
     NLEAST: [-157, -35, 69],
     NLLOIRA: [-169, -39, 68],
     NLBOLIVIA: [-102, -76, 336],
+    NLCROWNS: [-103.5, -74.5, 308],
+    NLSEAMS: [-100, -72, 315],
   };
   if (!id || !Object.hasOwn(poses, id)) return null;
   const [x, z, yaw] = poses[id];
