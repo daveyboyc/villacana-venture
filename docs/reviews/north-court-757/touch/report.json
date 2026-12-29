@@ -1,0 +1,151 @@
+{
+  "off": false,
+  "touch": true,
+  "errors": [],
+  "frames": [
+    {
+      "id": "NCEAST",
+      "light": "midday",
+      "position": [
+        -4,
+        1.2200000000000002,
+        -88
+      ],
+      "walkable": false,
+      "calls": 93,
+      "triangles": 752296
+    },
+    {
+      "id": "NCAPPROACH",
+      "light": "midday",
+      "position": [
+        -87,
+        2.515,
+        -82
+      ],
+      "walkable": true,
+      "calls": 76,
+      "triangles": 444997
+    },
+    {
+      "id": "NCEAST",
+      "light": "golden",
+      "position": [
+        -4,
+        1.2200000000000002,
+        -88
+      ],
+      "walkable": false,
+      "calls": 93,
+      "triangles": 752296
+    },
+    {
+      "id": "NCAPPROACH",
+      "light": "golden",
+      "position": [
+        -87,
+        2.515,
+        -82
+      ],
+      "walkable": true,
+      "calls": 76,
+      "triangles": 444997
+    }
+  ],
+  "structure": {
+    "below": 0.349999936711788,
+    "above": -0.06528750447034981,
+    "step": 0.0036000029370208964,
+    "parts": {
+      "model-porch": 189,
+      "facade-kit:shutter-door": 46,
+      "facade-kit:iron-balcony": 4,
+      "facade-kit:wood-balcony": 6,
+      "facade-kit:shutter-window": 45,
+      "facade-kit:arched-window": 28,
+      "facade-kit:far": 52
+    },
+    "levels": {
+      "6466326UF1366N_part2": {
+        "roof": 3.494,
+        "floor": 0.494
+      },
+      "6466327UF1366N_part2": {
+        "roof": 6.408,
+        "floor": 0.408
+      },
+      "6466328UF1366N_part2": {
+        "roof": 6.423,
+        "floor": 0.423
+      },
+      "6466329UF1366N_part1": {
+        "roof": 6.529,
+        "floor": 0.529
+      },
+      "6466329UF1366N_part2": {
+        "roof": 5.943,
+        "floor": -0.057
+      },
+      "6466330UF1366N_part1": {
+        "roof": 6.528,
+        "floor": 0.528
+      },
+      "6466330UF1366N_part2": {
+        "roof": 5.855,
+        "floor": -0.145
+      },
+      "6466331UF1366N_part2": {
+        "roof": 2.743,
+        "floor": -0.257
+      },
+      "6466332UF1366N_part2": {
+        "roof": 2.757,
+        "floor": -0.243
+      },
+      "6466333UF1366N_part2": {
+        "roof": 2.712,
+        "floor": -0.288
+      },
+      "6466350UF1366N_part2": {
+        "roof": 2.81,
+        "floor": -0.19
+      },
+      "6466331UF1366N_part1": {
+        "roof": -0.24,
+        "floor": -0.275
+      },
+      "6466332UF1366N_part1": {
+        "roof": -0.216,
+        "floor": -0.251
+      },
+      "6466333UF1366N_part1": {
+        "roof": -0.257,
+        "floor": -0.292
+      },
+      "6466334UF1366N_part1": {
+        "roof": -0.288,
+        "floor": -0.323
+      },
+      "6466335UF1366N_part1": {
+        "roof": -0.26,
+        "floor": -0.295
+      },
+      "6466336UF1366N_part1": {
+        "roof": -0.253,
+        "floor": -0.288
+      },
+      "6466348UF1366N_part1": {
+        "roof": -0.168,
+        "floor": -0.203
+      },
+      "6466349UF1366N_part1": {
+        "roof": -0.168,
+        "floor": -0.203
+      },
+      "6466350UF1366N_part1": {
+        "roof": -0.152,
+        "floor": -0.187
+      }
+    }
+  }
+}

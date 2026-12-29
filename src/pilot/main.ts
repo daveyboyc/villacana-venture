@@ -21,7 +21,7 @@ import type { PlayNotesController } from "../play-notes";
 import { bootstrapRelayFromUrl } from "../play-notes-store";
 import { afterlightHref, baseHref, markPreview, readPose } from "../site-links";
 import { MAIN_PARKING_RING, NORTH_ENTRANCE_RING, X3_CARPARK_SHADOW, X3_SOUTH_SHADOW, serviceLocal } from "./areas/X3/plan";
-import { findX3View, juanGrisReview, x3Views } from "./areas/X3/views";
+import { findX3View, juanGrisReview, NORTH_COURT_BOUNDS, northCourtReview, x3Views } from "./areas/X3/views";
 import { pointInPoly } from "./util/geom";
 import { crossing, onJoin, type RegionId } from "./joins";
 import { mountBoundary } from "../walkable-boundary";
@@ -133,9 +133,10 @@ async function boot(): Promise<void> {
   let x3ShadowZone: 0 | 1 | 2 = 0;
   pipeline.viewEV = start().ev ?? 0;
   let skyState: SkyState = applyLook(store.value.time);
-  const review = !params.hud ? juanGrisReview(wanted) : null;
+  const northCourt = !params.hud ? northCourtReview(wanted) : null;
+  const review = northCourt ?? (!params.hud ? juanGrisReview(wanted) : null);
   // The off-route western row lies outside the ordinary visitor shadow boxes.
-  const reviewBounds = review ? { x0: -229, x1: -187, z0: -22, z1: 10 } : undefined;
+  const reviewBounds = northCourt ? NORTH_COURT_BOUNDS : review ? { x0: -229, x1: -187, z0: -22, z1: 10 } : undefined;
   const shadowBounds = () => REGIONS[region].bounds ?? reviewBounds ?? (nearNorthPool ? poolBounds : [undefined, X3_CARPARK_SHADOW, X3_SOUTH_SHADOW][x3ShadowZone]);
   const refitShadow = (): void => {
     fitSunShadow(sun, skyState.dir, PRESETS[store.value.quality].shadowSize, shadowBounds());

@@ -1,0 +1,128 @@
+{
+  "off": true,
+  "touch": false,
+  "errors": [],
+  "frames": [
+    {
+      "id": "NCNORTH",
+      "light": "midday",
+      "position": [
+        1.5,
+        1.2325,
+        -86.5
+      ],
+      "walkable": false,
+      "calls": 49,
+      "triangles": 692706
+    },
+    {
+      "id": "NCEAST",
+      "light": "midday",
+      "position": [
+        -4,
+        1.2200000000000002,
+        -88
+      ],
+      "walkable": false,
+      "calls": 30,
+      "triangles": 319472
+    },
+    {
+      "id": "NCREAR",
+      "light": "midday",
+      "position": [
+        25,
+        1.1500000000000001,
+        -101
+      ],
+      "walkable": false,
+      "calls": 169,
+      "triangles": 599997
+    },
+    {
+      "id": "NCWEST",
+      "light": "midday",
+      "position": [
+        -9,
+        1.2200000000000002,
+        -84
+      ],
+      "walkable": false,
+      "calls": 414,
+      "triangles": 4018681
+    },
+    {
+      "id": "NCAPPROACH",
+      "light": "midday",
+      "position": [
+        -87,
+        2.515,
+        -82
+      ],
+      "walkable": true,
+      "calls": 53,
+      "triangles": 421803
+    },
+    {
+      "id": "NCNORTH",
+      "light": "golden",
+      "position": [
+        1.5,
+        1.2325,
+        -86.5
+      ],
+      "walkable": false,
+      "calls": 49,
+      "triangles": 692706
+    },
+    {
+      "id": "NCEAST",
+      "light": "golden",
+      "position": [
+        -4,
+        1.2200000000000002,
+        -88
+      ],
+      "walkable": false,
+      "calls": 30,
+      "triangles": 319472
+    },
+    {
+      "id": "NCREAR",
+      "light": "golden",
+      "position": [
+        25,
+        1.1500000000000001,
+        -101
+      ],
+      "walkable": false,
+      "calls": 169,
+      "triangles": 599997
+    },
+    {
+      "id": "NCWEST",
+      "light": "golden",
+      "position": [
+        -9,
+        1.2200000000000002,
+        -84
+      ],
+      "walkable": false,
+      "calls": 414,
+      "triangles": 4018681
+    },
+    {
+      "id": "NCAPPROACH",
+      "light": "golden",
+      "position": [
+        -87,
+        2.515,
+        -82
+      ],
+      "walkable": true,
+      "calls": 53,
+      "triangles": 421803
+    }
+  ],
+  "structure": null
+}

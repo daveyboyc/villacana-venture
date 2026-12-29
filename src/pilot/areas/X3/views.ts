@@ -178,3 +178,22 @@ export function juanGrisReview(id?: string): HeroCam | null {
     note: "Diagnostic eye height only. Photos show the lane, patios behind the wall are inferred.",
   };
 }
+
+/** Off-route inspection of the inherited north courtyard houses (#757). NCAPPROACH alone is on walkable ground. */
+export const NORTH_COURT_BOUNDS = { x0: -36, x1: 38, z0: -124, z1: -72 };
+export function northCourtReview(id?: string): HeroCam | null {
+  const poses: Record<string, [number, number, number, number]> = {
+    NCNORTH: [1.5, -86.5, 338, 6],
+    NCEAST: [-4, -88, 78, 3],
+    NCREAR: [25, -101, 285, 4],
+    NCWEST: [-9, -84, 262, 2],
+    NCAPPROACH: [-87, -82, 100, 3],
+  };
+  if (!id || !Object.hasOwn(poses, id)) return null;
+  const [x, z, yaw, pitch] = poses[id];
+  return {
+    id, x, z, yaw, pitch, y: x3Y(x, z) - 0.1 + 1.62, fov: 62, time: "midday",
+    label: "North courtyard", photo: "",
+    note: "Diagnostic eye height only. No photograph shows these fronts. Openings are Base's generated ones.",
+  };
+}
