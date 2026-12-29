@@ -3,7 +3,7 @@ import data from "../data/juan_gris_west_patios.json";
 import { fanPalm, looseShrub, roundClippedTree, wallClimber } from "./clipped-plants";
 import { seawardPavingCanvas } from "./seaward-paving";
 import { silviaPavingMaterial } from "./silvia-paving";
-import { siteY } from "./terrain";
+import { refine, siteY } from "./terrain";
 import type { Vec2 } from "./types";
 
 /**
@@ -57,7 +57,7 @@ function tunnelTileMaterial(): THREE.MeshStandardMaterial {
 }
 
 /** Densified terrain-following patio slab with UVs rotated square to the house row. */
-function patioSlabMesh(ring: Vec2[], period: number, material: THREE.Material, name: string): THREE.Mesh {
+function patioSlabMesh(ring: Vec2[], period: number, material: THREE.Material, name: string, followFacets: boolean): THREE.Mesh {
   const dense: Vec2[] = [];
   ring.forEach((a, i) => {
     const b = ring[(i + 1) % ring.length];
@@ -72,13 +72,17 @@ function patioSlabMesh(ring: Vec2[], period: number, material: THREE.Material, n
   const uv = geometry.getAttribute("uv");
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i), z = pos.getZ(i);
-    pos.setY(i, siteY(x, z) + SLAB_LIFT);
+    pos.setY(i, followFacets ? SLAB_LIFT : siteY(x, z) + SLAB_LIFT);
     const u = (x * ROW_COS - z * ROW_SIN) / period;
     const v = (x * ROW_SIN + z * ROW_COS) / period;
     uv.setXY(i, u, v);
   }
   geometry.computeVertexNormals();
-  const mesh = new THREE.Mesh(geometry, material);
+  // Long diagonals between perimeter samples can bridge a hollow. At eye
+  // level split them on the same survey facets that support the props.
+  const surface = followFacets ? refine(geometry, siteY, new THREE.Matrix4()) : geometry;
+  if (surface !== geometry) geometry.dispose();
+  const mesh = new THREE.Mesh(surface, material);
   mesh.name = name;
   mesh.receiveShadow = true;
   mesh.userData.noDrape = true;
@@ -87,7 +91,7 @@ function patioSlabMesh(ring: Vec2[], period: number, material: THREE.Material, n
 }
 
 /** Structural patio floor slabs (visible in Layout & Show details). */
-export function addJuanGrisWestPatios(scene: THREE.Scene): void {
+export function addJuanGrisWestPatios(scene: THREE.Scene, followFacets = false): void {
   const group = new THREE.Group();
   group.name = data.id;
   group.userData.noDrape = true;
@@ -96,7 +100,7 @@ export function addJuanGrisWestPatios(scene: THREE.Scene): void {
   const octagonMat = octagonalTileMaterial();
   for (const p of data.patios as PatioSpec[]) {
     const isOct = p.tile === "octagonal";
-    group.add(patioSlabMesh(p.ring as Vec2[], isOct ? OCTAGON_PERIOD : TUNNEL_PERIOD, isOct ? octagonMat : tunnelMat, p.id));
+    group.add(patioSlabMesh(p.ring as Vec2[], isOct ? OCTAGON_PERIOD : TUNNEL_PERIOD, isOct ? octagonMat : tunnelMat, p.id, followFacets));
   }
   scene.add(group);
 }

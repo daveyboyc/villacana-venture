@@ -1,3 +1,4 @@
+import { bindCoastMaterials } from "../areas/P2/materials";
 import { Group, InstancedMesh, Mesh, Scene, Texture, type Material, type Object3D } from "three";
 import { pointInPoly, type P2 } from "../util/geom";
 
@@ -8,13 +9,14 @@ export interface BaseFamily {
   id: string;
   /** Base metres to region metres. Omit for an adapter using a local ground function. */
   offsetY?: number;
-  build: (stage: Scene, solids: P2[][]) => void | Promise<void>;
+  /** Supply the second render target for ordinary Three.js materials. */
+  standardMaterials?: boolean;
+  build: (stage: Scene, solids: P2[][], shared: Set<object>) => void | Promise<void>;
   /** Region materials are borrowed, as are any other explicitly shared resources. */
   shared?: readonly object[];
 }
 
-function release(root: Group | Scene, shared: readonly object[] = []) {
-  const keep = new Set(shared);
+function release(root: Group | Scene, keep: Set<object>) {
   const resources = new Set<{ dispose(): void }>();
   function collect(material: Material) {
     if (keep.has(material) || resources.has(material)) return;
@@ -38,7 +40,7 @@ function release(root: Group | Scene, shared: readonly object[] = []) {
 export function baseLayer(parent: Object3D, families: BaseFamily[], search = globalThis.location?.search) {
   const params = new URLSearchParams(search);
   const disabled = new Set(params.getAll("disableFamily"));
-  const active = new Map<string, { root: Group; solids: P2[][] }>();
+  const active = new Map<string, { root: Group; solids: P2[][]; shared: Set<object> }>();
   return {
     // The player serialises load and leave behind the region transition veil.
     async mount() {
@@ -46,18 +48,21 @@ export function baseLayer(parent: Object3D, families: BaseFamily[], search = glo
       for (const family of families) {
         if (disabled.has(family.id) || active.has(family.id)) continue;
         const stage = new Scene();
+        const root = new Group();
+        const shared = new Set(family.shared);
         const solids: P2[][] = [];
         try {
-          await family.build(stage, solids);
+          await family.build(stage, solids, shared);
           if (!stage.children.length) throw Error("Empty Base family");
-          const root = new Group();
           root.userData.baseFamily = family.id;
           root.position.y = family.offsetY ?? 0;
           root.add(...stage.children);
+          if (family.standardMaterials) bindCoastMaterials(root);
           parent.add(root);
-          active.set(family.id, { root, solids });
+          active.set(family.id, { root, solids, shared });
         } catch (error) {
-          release(stage, family.shared);
+          release(root, shared);
+          release(stage, shared);
           console.warn("Afterlight kept authored scene without " + family.id, error);
         }
       }
@@ -71,7 +76,7 @@ export function baseLayer(parent: Object3D, families: BaseFamily[], search = glo
     leave() {
       for (const family of families) {
         const entry = active.get(family.id);
-        if (entry) release(entry.root, family.shared);
+        if (entry) release(entry.root, entry.shared);
       }
       active.clear();
     },

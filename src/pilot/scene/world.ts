@@ -1,3 +1,4 @@
+import { B0_OFFSET } from "../areas/X3/plan";
 import { baseLayer } from "../coverage/baseLoader";
 import { pergolaFamily } from "../coverage/juanGris";
 import { westOutline } from "./northPatios";
@@ -141,6 +142,13 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   group.add(buildE1(M, gmat));
   const base = baseLayer(group.getObjectByName("X3")!, [
     pergolaFamily(M, gmat),
+    {
+      id: "juan-gris-west-patios", offsetY: B0_OFFSET, standardMaterials: true,
+      async build(...args) {
+        const { buildWestPatios } = await import("../coverage/westPatios");
+        buildWestPatios(...args);
+      },
+    },
   ]);
   group.add(buildMP2(M,q.foliageDensity));
   group.add(buildPatios(M));
