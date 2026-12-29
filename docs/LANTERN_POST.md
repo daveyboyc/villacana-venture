@@ -1,7 +1,7 @@
 # The lantern post
 
 Task `lantern-post-asset` (11 November 2026). `src/lantern-post.ts` is one shared model of the
-resort's traditional lamp post. It replaces five different stand-in lamps.
+resort's traditional lamp post. Afterlight now instances the same five parts from the [street inventory](../data/street_lanterns.ts).
 
 ## The real fitting
 
@@ -32,41 +32,35 @@ The fitting has:
   for the roof, and reflective frosted glass.
 - The lamp inside glows only faintly, as in daylight photos. Night lighting is not modelled.
 
-`docs/reviews/lantern-post-asset/asset-sheet.jpg` puts the model beside the photo crops.
+`docs/reviews/lantern-post-asset/asset-sheet.jpg` puts the November model beside the photo crops.
 
 ## Where it is used
 
-| Place | Module | Before |
-| --- | --- | --- |
-| Calle Jorge: the plinth lamp and three along the lane | `src/jorge-lane.ts` | a thin post with a grey box |
-| Calle Eva west: the lawn-island lamp | `src/eva-lane.ts` | a green post with a cream four-sided head and cone |
-| Calle Eva: the lawn lamp by the Teodoro Rojo junction | `src/eva-walled-lawn.ts` | the same |
-| Pintor Dalí: ten house-side lanterns | `src/dali-street.ts` | a black post with a glowing yellow box and cone |
-| The one generic `lamp_post` prop | `src/slice.ts` | a dark post with a flat yellow box |
+The [street light audit](reviews/street-lanterns/README.md) lists the original models, coordinates, photos and open questions.
+Base uses the kit in Jorge and Guillermo, Eva lane and lawn, Dalí and the generic `lamp_post` prop.
+Afterlight batches six traditional posts around Elena, Cervantes and Picasso, twelve on Dalí, four in Eva and five in Jorge and Guillermo.
+The North Elena entrance belongs to a separate portal assembly (#740).
+Passage, bracket, wall, bollard, solar and flat-headed lights keep their own shapes.
 
-Positions are unchanged. Only the model at each position changed.
+## Adding a station
 
-## Not replaced
+Read the existing record in [data/street_lanterns.ts](../data/street_lanterns.ts) in its original coordinate frame.
+Use the existing collection for repeated stations. Dalí points and Jorge and Guillermo arrays automatically reach the renderer.
+For a new coordinate frame, convert its points and support height in
+[streetLanterns.ts](../src/pilot/scene/streetLanterns.ts) and attach the batch once to the owning world.
+Avoid emitting a second post inside a streamed planting or facade section.
+Provide the source photo IDs, check the support and update the browser inventory expectation.
+The registry records the placement as estimated or, for the inherited Teodoro sighting, inferred.
 
-These are different fittings and keep their own models:
+## Fitting and checks
 
-- the hanging lanterns in the covered passages (Elena walkway, Silvia passages);
-- the wall lanterns;
-- the green bollard lights;
-- the modern flat-headed solar lamps on the paseo.
+The December pass narrows the lower sleeve, seats the lamp on the holder, simplifies the curved cradle and adds a scalloped edge.
+Eva west and Jorge west retain their separate camera fittings. Sizes come from photo proportions.
+The glass has a single outward face per pane. The day presets use a gently emissive bulb without adding point lights.
 
-## Limits
-
-- Sizes are read from photo proportions, not measured.
-- The security camera clamped to the IMG_2552 post is not modelled.
-- The real roof edge has a fine scalloped trim that is left out.
-
-## Checks
-
-- `python3 scripts/check_lantern_post.py` checks:
-  - the asset cites its photos and has all five parts;
-  - it is built once and shared;
-  - all five places use it, and none still builds a stand-in lamp;
-  - the Dalí route-guard radius covers the lantern's footprint.
-- Before and after renders through four photo cameras are in `docs/reviews/lantern-post-asset/`
-  and recorded in `data/photo_checks.json`.
+- Run `python3 scripts/check_lantern_post.py` for the five Base users, shared kit, evidence and Dalí radius.
+- With `npm run dev -- --port 4749 --strictPort` running, use `node scripts/check_street_lanterns.cjs` to count instances,
+  compare all five transforms, test the ground beneath each plate and check stations against the painted bays.
+  Set `PILOT_BASE` and `PLAYWRIGHT_CHROMIUM_EXECUTABLE` for a different port or browser.
+- The original four Base photo diagnostics are in `docs/reviews/lantern-post-asset/` and `data/photo_checks.json`.
+  For the current Afterlight views run `node scripts/street_lantern_views.cjs ../lantern-captures`.

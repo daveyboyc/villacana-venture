@@ -1,0 +1,38 @@
+# Independent street lantern review · draft #764
+
+I worked from the clean detached revision ce308da596001937b8c0fbf5721a8a395db77c0b, with b746d658af8608e44e1334751800d91b8e0a165a as the before reference. I reviewed the original full-size images and all six Elena controls from docs/reviews/elena-standard/standard.jpg before looking at the implementation. None of these camera checks is a solved photo overlay or metric approval. The North Elena portal is outside this review.
+
+## Evidence and initial verdict
+
+The original draft needs a Dalí repair. In the active D2 mesh the marked parking bays span r = 2.12 to 6.4, then a kerb from 6.46 to 6.58. Projecting the unchanged data/dali_street.json records 5, 6 and 7 onto the active road gives (s, r) in metres of (7.549, 5.401), (25.545, 5.400) and (37.190, 5.411). The draft puts the three poles on the asphalt inside these marked bays. The previous version seated the same three longitudinal stations on the grass side at r = 6.78 with pads. IMG_2269 and 2270 show the parked cars, and IMG_2276, 2278 and 2279 show the post by the lawn or planting on the house side. They support keeping the richer local mounting arrangement. No station or distance here is surveyed. A positive contact ray on asphalt alone would miss this defect.
+
+- Eva and Teodoro. The matched Eva approach under both lights now has one slim green pole in the low border in front of the tree, a much better match for IMG_2336 and the reverse IMG_2503 than the square block and heavy foot on open grass. The inherited lawn point is the original estimate from data/eva_walled_lawn.json. The tighter dark cradle, four-sided taper, glass, pale bulb, cap and finial follow IMG_2336 and 2552. The outward and return views show the same single post. The near return cuts off the head at the top of the frame. The approach shows it whole. At E2D the plate on grass after the bench reads like IMG_2732. The mosaic, paving drains, clipped trees and house detail are still much simpler than the photographs.
+- Jorge. At the east plinth IMG_2597 shows an open bowed cradle drawn up beneath the lantern. The narrower draft cradle and shaft are consistent in the paired views. The plinth blocks the foot in this composition. The photo cuts off the top and cannot on its own prove the cap shape. The rough olive, building backdrop, lawn service cover and crossing grates remain incomplete. IMG_2280 supports an individual CCTV head at the west entrance. It does not imply CCTV on every light.
+- Fittings. IMG_3202 shows a low bolted plate, metal sleeve and access hatch in the raised corner. The shared mesh has a plate and four bolts, with no separate access hatch. IMG_2446 and IMG_3086 support a slim green standard beside the curb or planted return. IMG_2196 supports a green taper with a rounded black neck and open cradle. IMG_2552 shows the individual camera fitting. These observations do not fix foot positions, attachments or heights for the entire family.
+
+## How to read the captures
+
+The independent verifier supplied the initial matched Performance images for Eva and Jorge. I stopped it after saving both pairs to retarget the follow-up at Dalí. The supplementary set includes supplementary frames with the same frozen time, 1.62 m eye height for custom standing poses and a separate 0.88 m low inspection. JSON beside each set records actual camera coordinates, light, lens, renderer tier and main camera draw statistics. The latter exclude shadows, postprocessing and GPU time. They are camera-specific rather than a frame rate claim. The first Performance views at midday and golden had 440 to 418 calls for Eva and 184 to 183 for Jorge. Jorge main-camera triangles increased from 383,996 to 387,528.
+
+
+## Revised verdict · 16e665c2f61a68ec9327b55ca5b652affa32e6d3
+
+**Pass for the Dalí mounting repair and retention of the existing estimated support arrangement.** The revised version restores the three posts to the turf pads behind the kerb. The earlier candidate visibly puts all three in marked parking spaces. The negative control reproduces this error despite good contact with the asphalt. The supported slender lanterns in the repaired version are consistent with the local photo evidence. This is a draft review. Neither measured placement nor Elena finish has been established.
+
+The D2 test rendered the same midday poses at Dalí posts 5, 6 and 7 and golden hour at 6 for all three revisions. The renders use the actual D2 builder, Player and Afterlight renderer, shadow and sky modules at 640 × 480 Performance with a 62° standing camera. See D2/{baseline,candidate,revised}/view.json for camera records and probe.json for support and movement results. This is a local diagnostic. I left out unrelated terrain and buildings, so distant posts outside the D2 surface may appear unsupported. The full H1 region startup exceeded 240 seconds on shared software rendering. I have no complete H1 or protected North Pool result here.
+
+- Coverage and supports. Of 18 unique estimated post IDs in this batch, 12 belong to D2. All 18 have five distinct part IDs. The 12 D2 stations match their source within 0.1 mm in the model, with unchanged lateral offsets for the other nine. At stations 7.5489, 25.5448 and 37.1903 m, the restored 6.78 m lateral offset leaves 0.06 m between the 0.14 m pad half-width and kerb back at 6.58 m. All 15 centre and near-corner rays on these three posts hit the uppermost sampled D2 mesh with zero gap. Other mounts were outside the scope of these rays.
+- Movement. On all three D2 revisions the player went from station 3 to 41 m and back without resetting, finishing each leg within 0.09 m. Three off-route points remained inaccessible. In the original Eva candidate, both Balanced and Performance portrait touch emulation had clear views of the plate and four bolts in the low inspection, and passed 25 m each way and the off-route checks. These are Player input tests. No physical handset or touch gesture testing was performed.
+- Limits. Only D2 was rendered again on the corrected SHA. Eva and Jorge are earlier paired evidence. The changed Jorge source selection preserves the coordinates on inspection. IMG_2552 and IMG_2280 show the CCTV clamps down the shaft beneath the rounded collar. The modeled attachments are very near the lantern floor. Their exact height remains open. IMG_2281 and IMG_2297 distinguish a separate flatter lamp behind the seaward fence. I did not assess the coast in a render. The missing IMG_3202 access hatch and local scene detail gaps remain. This does not certify the family across the resort, Base Inspect, other walks, production integration, live release or merge.
+- Next action. Keep the draft open for the separate protected review and full integration checks. Retain the estimated confidence and attachment discrepancy.
+- Workflow lesson. Pair support rays with a check of which side of the kerb the whole pad occupies. Both the parking surface and the turf can report a sound contact. See verify.py and validation.txt for the reproduced failure and passing repair.
+
+## Replay of recorded measurements
+
+Run `python3 verify.py` in this directory to check the recorded contact, pose, draw count and return tests against the repository data. The coordinate reads have been made relative to this review directory. The raw measurements and JPEGs are unchanged. The developer capture scripts were local to the independent reviewer.
+
+| Dalí station 6 | Mount |
+| --- | --- |
+| Original Afterlight | ![Original](D2/baseline/Dali6-midday.jpg) |
+| Rejected first rollout | ![In the bay](D2/candidate/Dali6-midday.jpg) |
+| Corrected | ![On the turf](D2/revised/Dali6-midday.jpg) |

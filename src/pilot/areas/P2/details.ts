@@ -1,7 +1,9 @@
+import { streetLanterns } from "../../../../data/street_lanterns";
+import { buildSeawardLamp } from "../../../dali-car-park-details";
 import * as THREE from "three";
 import { crossing } from "../../../../data/barraka_frontage.json";
 import { seawardEnd } from "../../../../data/dali_car_park_details.json";
-import { features } from "../../../../data/paseo_details.json";
+import { inheritStreetLanterns } from "../../scene/streetLanterns";
 import { mouth } from "../../../../data/picasso_beach_lane.json";
 import { paseoDetailStation } from "../../../paseo-details";
 import { paseoWallFace } from "../../../paseo-wall";
@@ -30,7 +32,7 @@ export function addDetails(
   const dark = new THREE.MeshStandardMaterial({ color: 0x333632 });
   const box = (w: number, h: number, d: number, mat: THREE.Material) =>
     new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
-  for (const f of features) {
+  for (const f of streetLanterns.modern.features) {
     const { x, z, tx, tz } = paseoDetailStation(f.along[0], f.inland);
     const part = new THREE.Group();
     part.name = f.id;
@@ -77,6 +79,16 @@ export function addDetails(
       o.castShadow = o.receiveShadow = true;
     });
     group.add(part);
+  }
+  // The Dalí turning head is a flat fixture, distinct from the lane lantern.
+  const light = streetLanterns.modern.seaward;
+  const [lx, lz] = light.at;
+  if (inheritStreetLanterns && routeClearance(clear, lx, lz, 0.49)) {
+    const lamp = buildSeawardLamp(light.height);
+    lamp.name = "dali-seaward-lamp";
+    lamp.position.set(lx, floor(lx, lz), lz);
+    lamp.rotation.y = THREE.MathUtils.degToRad(light.yawDeg);
+    group.add(lamp);
   }
   seawardEnd.coastalPalms.forEach(({ id, at, scale }, i) => {
     const [x, z] = at;

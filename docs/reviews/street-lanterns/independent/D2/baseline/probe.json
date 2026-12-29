@@ -1,0 +1,40 @@
+{
+  "records": [],
+  "route": [
+    {
+      "end": 41,
+      "steps": 363,
+      "error": 0.08000000000300247,
+      "mismatch": 0.00010000000000010001
+    },
+    {
+      "end": 3,
+      "steps": 364,
+      "error": 0.09000000000004077,
+      "mismatch": 0.00010000000000010001
+    }
+  ],
+  "protected": [
+    {
+      "pair": [
+        7.549,
+        5.4
+      ],
+      "walkable": false
+    },
+    {
+      "pair": [
+        25.545,
+        6.78
+      ],
+      "walkable": false
+    },
+    {
+      "pair": [
+        37.19,
+        5.41
+      ],
+      "walkable": false
+    }
+  ]
+}

@@ -136,7 +136,7 @@ function buildCctvPost(height: number): THREE.Group {
   return g;
 }
 
-function buildSeawardLamp(height: number): THREE.Group {
+export function buildSeawardLamp(height: number): THREE.Group {
   const g = new THREE.Group();
   const poleMat = new THREE.MeshStandardMaterial({ color: "#e8e7e2", roughness: 0.55, metalness: 0.2 });
   const headMat = new THREE.MeshStandardMaterial({ color: "#cfd3d6", roughness: 0.45, metalness: 0.35 });

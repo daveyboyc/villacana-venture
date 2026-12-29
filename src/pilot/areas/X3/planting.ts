@@ -1963,61 +1963,6 @@ function buildCypressColumn(
 }
 
 /**
- * Traditional Villacana dark-green iron lantern post bolted with a square baseplate
- * (`IMG_3202`, `IMG_3131`).
- */
-function buildLanternPost(
-  mats: X3Mats,
-  batch: (mat: Material) => MeshBuilder,
-  x: number,
-  z: number,
-  height: number,
-  kerbLift = 0,
-): void {
-  const iron = batch(mats.base.ironGreen);
-  const steel = batch(mats.base.steel);
-  const opal = batch(mats.base.ceramicWhite);
-  const baseY = x3Y(x, z) + kerbLift;
-
-  // Rooted subterranean anchor & square bolted baseplate
-  rod(iron, v3(x, baseY - 0.18 - kerbLift, z), v3(x, baseY + 0.04, z), 0.075, 0.075, 8);
-  obox6(iron, x, z, 1, 0, -0.14, 0.14, -0.14, 0.14, baseY - 0.02, baseY + 0.035);
-  for (const bx of [-0.1, 0.1]) {
-    for (const bz of [-0.1, 0.1]) {
-      rod(steel, v3(x + bx, baseY + 0.03, z + bz), v3(x + bx, baseY + 0.055, z + bz), 0.012, 0.012, 6);
-    }
-  }
-
-  // Stepped pedestal & tapered column
-  const postTop = baseY + height - 0.56;
-  rod(iron, v3(x, baseY + 0.035, z), v3(x, baseY + 0.52, z), 0.095, 0.068, 10);
-  rod(iron, v3(x, baseY + 0.52, z), v3(x, postTop, z), 0.056, 0.038, 10);
-  // Decorative collar ring
-  rod(iron, v3(x, baseY + 0.49, z), v3(x, baseY + 0.55, z), 0.088, 0.078, 10);
-
-  // Hexagonal carriage lantern head
-  const collarTop = postTop + 0.09;
-  const glassTop = collarTop + 0.28;
-  const roofTop = glassTop + 0.19;
-  rod(iron, v3(x, postTop, z), v3(x, collarTop, z), 0.065, 0.14, 6);
-  rod(opal, v3(x, collarTop, z), v3(x, glassTop, z), 0.135, 0.195, 6);
-  // 6 vertical corner mullions framing the opal lantern glass
-  for (let i = 0; i < 6; i++) {
-    const a = (i / 6) * Math.PI * 2;
-    rod(
-      iron,
-      v3(x + Math.cos(a) * 0.142, collarTop, z + Math.sin(a) * 0.142),
-      v3(x + Math.cos(a) * 0.202, glassTop, z + Math.sin(a) * 0.202),
-      0.011,
-      0.011,
-      4,
-    );
-  }
-  rod(iron, v3(x, glassTop, z), v3(x, roofTop, z), 0.25, 0.025, 6);
-  rod(iron, v3(x, roofTop, z), v3(x, roofTop + 0.08, z), 0.024, 0.008, 6);
-}
-
-/**
  * Smooth 20-segment red-and-white cylindrical safety bollard (`IMG_3131`, `IMG_3098`)
  * with beveled domed top and clean vertical UV mapping (`u <= 1.0`, `v = 0..1`) so
  * `mats.redStripe` renders crisp horizontal red-white-red bands.
@@ -3171,12 +3116,6 @@ export function buildX3PlantingAndProps(
     const [bpx, bpz] = cervantesPt(jl.birdOfParadise.s, jl.birdOfParadise.o);
     buildBirdOfParadise(stemGreen, leaf, rng, bpx, bpz, 0.8);
 
-    // Dark-green iron lamp post bolted cleanly atop the foreground-right white planter wall at Cervantes mouth (IMG_3202)
-    // Well clear of walkable Cervantes paving (o = -2.22 vs walk limit 1.55)
-    const [lx, lz] = cervantesEastDetails.junctionLantern.at as P2;
-    const lanternKerbLift = Math.max(0.14, westLawnY(lx, lz) + 0.055 - x3Y(lx, lz));
-    buildLanternPost(mats, batch, lx, lz, cervantesEastDetails.junctionLantern.height, lanternKerbLift);
-
     // West-strip trees along the raised picasso-access west lawn (picasso_car_park_details.json)
     for (const item of carParkDetails.westStripTrees.items) {
       const [tx, tz] = item.at as P2;
@@ -3716,9 +3655,6 @@ export function buildX3PlantingAndProps(
       buildRedWhiteBollard(mats, batch, entryB.bollard[0], entryB.bollard[1], 0.87);
     }
     buildBarrier(mats, batch, EXIT_BARRIER);
-
-    const [plLanX, plLanZ] = entranceDetails.lantern.at as P2;
-    buildLanternPost(mats, batch, plLanX, plLanZ, 3.55, 0.05);
 
     // X3C (IMG_3131): Neat trimmed green hedge sitting atop/behind the low white garden wall immediately left of CALLE DE PICASSO plinth
     {
