@@ -23,7 +23,7 @@ const balconyFront: Front = {
     { u: 2, width: 0.75, y: 2.78, top: 4.95, kind: "shutters" },
     { u: 3.2, width: 0.72, y: 2.78, top: 4.95, kind: "shutters" },
   ],
-  balcony: { from: 0.05, to: 3.95, floor: 2.75, depth: 0.95 },
+  balcony: { from: 0.05, to: 3.95, floor: 2.75, depth: 0.95, tiled: true },
   lamps: [], confidence: "estimated", evidence: east,
 };
 const fronts: Front[] = [
@@ -61,12 +61,13 @@ const fronts: Front[] = [
     openings: [
       { u: 0.95, width: 1.4, y: 0.06, top: 2.2, kind: "shutters" },
       { u: 3.27, width: 0.85, y: 1.1, top: 2.1, kind: "shutters" },
+      { u: 4.5, width: 0.7, y: 1.1, top: 2.1, kind: "shutters" }, // half behind the climber in IMG_2206
       { u: 6.1, width: 0.85, y: 0.06, top: 2.15, kind: "shutters" },
       { u: 0.95, width: 0.9, y: 3.15, top: 5.1, kind: "shutters", rail: true },
       { u: 6.3, width: 0.85, y: 3.15, top: 5.1, kind: "shutters", rail: true },
     ],
-    strips: [[0, 0.22, 0, 0, 0.06], [2.25, 2.5, 0, 0, 0.06], [8.58, 8.82, 0, 0, 0.06]],
-    lamps: [[2, 1.75], [4.35, 1.75]], confidence: "estimated", evidence: ["IMG_2206.jpg"],
+    bays: [{ from: 0, to: 2.4, out: 0.07, low: 5.35, high: 5.85, cap: 6.25 }, { from: 5.4, to: 8.4, out: 0.07, low: 5.35, high: 5.85, cap: 6.25 }],
+    lamps: [[5.2, 1.75]], confidence: "estimated", evidence: ["IMG_2206.jpg"],
   },
 ];
 
@@ -114,9 +115,9 @@ export const patioWalls = [
  */
 export const groundPatches: { stone: boolean; ring: P2[] }[] = [
   { stone: false, ring: eastLawn },
-  { stone: false, ring: [[-190.8, 25], [-186.6, 25.2], [-184, 28], [-181, 29.3], [-177.6, 29.3], [-177.6, 33], [-180.35, 34.2], [-183.3, 30.1], [-184, 29.85], [-187, 29.8], [-187.1, 32.3], [-189, 32.3]] },
+  { stone: false, ring: [[-190.4, 24.3], [-186.6, 24.4], [-184, 28], [-181, 29.3], [-177.6, 29.3], [-177.6, 33], [-180.35, 34.2], [-183.3, 30.1], [-184, 29.85], [-187, 29.8], [-187.1, 32.3], [-189, 32.3]] },
   { stone: true, ring: eastPatio },
-  { stone: true, ring: [[-194.4, 25.05], [-190, 32.5], [-187, 32.4], [-187, 29.8], [-188.6, 28.6], [-190.7, 25.05]] },
+  { stone: true, ring: [[-194.5, 24.6], [-194.4, 25.05], [-190, 32.5], [-187, 32.4], [-187, 29.8], [-188.6, 28.6], [-190.2, 26.2], [-189.3, 25.2], [-189.6, 23.4], [-190.6, 23.4], [-190.9, 24.3]] },
   { stone: true, ring: [[-182.72, 30.75], [-181.2, 30.2], [-179.7, 29.9], [-179.7, 31.2], [-181, 31.35], [-182.1, 31.75]] },
 ];
 
@@ -172,11 +173,11 @@ const trained = (points: number[][], spread: number, leaves: number) => ({
   out: face, spread, leaves, pink: 0, stem: 2,
 });
 export const vines = [
-  climb([-193.36, 26.84], [0.86, -0.51], 0.1, 3.0, 0.42, 1100, 0), // IMG_2206: between the west doors
-  climb([-191.9, 29.3], [0.86, -0.51], 0.1, 3.3, 0.42, 1100, 0),
+  climb([-193.2, 27], [0.86, -0.51], 0, 3.0, 0.42, 1100, 0), // IMG_2206: between the west doors
+  climb([-191.95, 29.2], [0.86, -0.51], 0, 3.3, 0.42, 1100, 0),
   // IMG_3168: two old vines trained up the porch columns and across under its beam.
   trained([[0.95, 0.75, 0], [0.8, 0.8, 0.9], [0.95, 0.8, 1.9], [1.35, 0.8, 2.7], [2.2, 0.8, 3.05], [3.1, 0.8, 2.85]], 0.34, 1500),
   trained([[3.6, 0.75, 0], [3.75, 0.8, 1], [3.6, 0.8, 1.9], [3.7, 0.8, 2.7], [3.2, 0.8, 3.0]], 0.3, 900),
-  climb(eastAt([8.6, 0]), face, 0.1, 2.9, 0.42, 1100, 0.04),
-  climb(eastAt([15.9, 0]), face, 0.1, 2.6, 0.42, 900, 0),
+  climb(eastAt([8.6, 0]), face, 0, 2.9, 0.42, 1100, 0.04),
+  climb(eastAt([15.9, 0]), face, 0, 2.6, 0.42, 900, 0),
 ];

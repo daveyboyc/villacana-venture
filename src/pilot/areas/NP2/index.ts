@@ -51,6 +51,7 @@ export function buildNorthPoolSides(M: Mats) {
     }
     const plank = gate.width / 6;
     for (let i = 0; i < 6; i++) bar(timber, c - h + plank * i + 0.006, c - h + plank * (i + 1) - 0.006, 0.025, 0.05, gate.height);
+    bar(timber, c - h, c + h, 0.012, 0.05, gate.height); // tongues behind the joints: IMG_2208 shows tight boards
     for (const y of [0.3, gate.height - 0.3]) bar(timber, c - h, c + h, 0.045, y, y + 0.1);
   }
 

@@ -9,7 +9,9 @@ data = json.loads((ROOT/'data/middle_pool_lane_frontages.json').read_text())
 gate = json.loads((ROOT/'data/middle_pool_south_gate.json').read_text())
 skeleton = json.loads((ROOT/'public/map/skeleton.json').read_text())
 photos = {p['file'] for p in json.loads((ROOT/'public/photos-ref/manifest.json').read_text())}
-ux, uz = gate['forward']; cx, cz = gate['center']
+ux, uz = gate['forward']; cx, cz = data['origin']['center']  # the lane's own frame, not the gate's
+data['beds'] = [b for b in data['beds'] if 'retired' not in b]
+gate_along = (gate['center'][0]-cx)*ux+(gate['center'][1]-cz)*uz
 def at(a, c): return [cx+ux*a-uz*c, cz+uz*a+ux*c]
 def sample(ring):
     for a,b in zip(ring,ring[1:]+ring[:1]):
@@ -52,7 +54,7 @@ for c in [i*.1 for i in range(17)]:
     for bed in data['beds']:
         ring=[at(*q) for q in bed['outline']]
         assert not inside(p,ring) and nearest(p,ring+[ring[0]])[0]>=.42,'Doorway approach blocks a player'
-assert max(p[0] for p in data['beds'][0]['outline'])<3.33,'Left fragment must stop before unresolved house/route conflict'
+assert [b['id'] for b in data['beds']]==['south-lane-right-near-bed','south-lane-right-far-bed'],'Only the two right-hand beds are built; the left border is an open gap'
 paving=data['paving']
 assert paving['columns']==4 and set(paving['evidence'])<=photos
 assert 'estimat' in paving['trust'] and paving['tilePitch']>0
@@ -68,5 +70,5 @@ for first,last in zip(paving['sections'],paving['sections'][1:]):
             p=at(a,across)
             assert not any(inside(p,b['ring']) for b in skeleton['buildings'] if b['floors']>0),'Paving enters an original house'
             assert not any(inside(p,[at(*q) for q in bed['outline']]) for bed in data['beds']),f'Paving enters a planted bed at local {[a,across]}'
-assert paving['sections'][0][0]>=gate['forecourt']['along'][1],'Lane tiles cover courtyard crazy paving'
+assert paving['sections'][0][0]>=gate_along+gate['forecourt']['along'][1]-.002,'Lane tiles cover courtyard crazy paving'
 print('Lane frontages: bounded beds and four-course paving clear original houses; plant footprints clear streets; rectangular grilles face lane; doorway stays open PASS')

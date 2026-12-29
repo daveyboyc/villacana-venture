@@ -11,6 +11,14 @@
     "needs-photos": "Worth improving; more photos wanted."
   },
   "features": {
+    "entrance_planters.json:silvia-pool-entry-hedge-kerb": {"level": "estimated", "why": "Seen in the cited photos; its position follows the south gate, which is an estimate.", "decision": "needs-photos", "note": "Owner-approved estimate, 29 December 2026. Awaiting a photo or tape measurement (south-gate-position)."},
+    "middle_pool_lane_frontages.json:south-lane-left-border": {"level": "estimated", "why": "Seen in the cited photos; its position follows the south gate, which is an estimate.", "decision": "needs-photos", "note": "Owner-approved estimate, 29 December 2026. Awaiting a photo or tape measurement (south-gate-position)."},
+    "middle_pool_lane_frontages.json:south-lane-right-far-bed": {"level": "estimated", "why": "Seen in the cited photos; its position follows the south gate, which is an estimate.", "decision": "needs-photos", "note": "Owner-approved estimate, 29 December 2026. Awaiting a photo or tape measurement (south-gate-position)."},
+    "middle_pool_lane_frontages.json:south-lane-right-far-grille": {"level": "estimated", "why": "Seen in the cited photos; its position follows the south gate, which is an estimate.", "decision": "needs-photos", "note": "Owner-approved estimate, 29 December 2026. Awaiting a photo or tape measurement (south-gate-position)."},
+    "middle_pool_lane_frontages.json:south-lane-right-near-bed": {"level": "estimated", "why": "Seen in the cited photos; its position follows the south gate, which is an estimate.", "decision": "needs-photos", "note": "Owner-approved estimate, 29 December 2026. Awaiting a photo or tape measurement (south-gate-position)."},
+    "middle_pool_lane_frontages.json:south-lane-right-near-grille": {"level": "estimated", "why": "Seen in the cited photos; its position follows the south gate, which is an estimate.", "decision": "needs-photos", "note": "Owner-approved estimate, 29 December 2026. Awaiting a photo or tape measurement (south-gate-position)."},
+    "middle_pool_south_gate.json:middle-pool-south-east-hedge": {"level": "estimated", "why": "Seen in the cited photos; its position follows the south gate, which is an estimate.", "decision": "needs-photos", "note": "Owner-approved estimate, 29 December 2026. Awaiting a photo or tape measurement (south-gate-position)."},
+    "middle_pool_south_gate.json:middle-pool-south-forecourt": {"level": "estimated", "why": "Seen in the cited photos; its position follows the south gate, which is an estimate.", "decision": "needs-photos", "note": "Owner-approved estimate, 29 December 2026. Awaiting a photo or tape measurement (south-gate-position)."},
     "south_pool_fronts.json:west-sea-end": {
       "level": "estimated",
       "why": "IMG_2635 and IMG_2645 show the upper windows and the one-storey extension with its door, hood and finials. Its 2 m depth and the door on its north side are read from one distant view (IMG_2188)."
@@ -732,10 +740,7 @@
       "level": "photographed",
       "why": "Paired iron gates, lintel and paving clear in three photos; position about 0.5-1 m."
     },
-    "middle_pool_south_gate.json:middle-pool-south-gate": {
-      "level": "photographed",
-      "why": "Gate, bench and planter clear in three photos, measured by perspective from the gate opening."
-    },
+    "middle_pool_south_gate.json:middle-pool-south-gate": {"level": "estimated", "why": "Gate, bench, planter and tile panel are clear in IMG_2334, IMG_2335 and IMG_2192. The position is set from the drain's scale in IMG_2192, good to about 2 m along the lane.", "decision": "needs-photos", "note": "Owner-approved estimate, 29 December 2026. Awaiting a photo or tape measurement (south-gate-position)."},
     "middle_pool.json:middle-pool-east-gateway": {
       "level": "photographed",
       "why": "Gateway clear from both sides (IMG_2340, IMG_2244); sizes from the manhole cover and tiles."
@@ -825,18 +830,12 @@
       "level": "photographed",
       "why": "Tiled cross path between the lawns, kerbs both sides, ending at the lawn door; its west end measured through the solved roof camera (17 Nov 2026)."
     },
-    "middle_pool_lane_frontages.json:south-lane-four-column-paving": {
-      "level": "photographed",
-      "why": "Four tile columns identified by the owner and rechecked in IMG_2189."
-    },
+    "middle_pool_lane_frontages.json:south-lane-four-column-paving": {"level": "estimated", "why": "Four tile columns identified by the owner and rechecked in IMG_2189. Its end by the gate follows the gate's estimated position.", "decision": "needs-photos", "note": "Owner-approved estimate, 29 December 2026. Awaiting a photo or tape measurement (south-gate-position)."},
     "frontage_divisions.json:cervantes-front-patio": {
       "level": "inferred",
       "why": "Provisional paved enclosure from registry and satellite; the photos do not confirm its use or boundary."
     },
-    "middle_pool_lane_frontages.json:silvia-outdoor-apron": {
-      "level": "inferred",
-      "why": "Material seen, but no photo shows this connecting shape; the connection is estimated."
-    },
+    "middle_pool_lane_frontages.json:silvia-outdoor-apron": {"level": "inferred", "why": "Material seen, but no photo shows this connecting shape; the connection is estimated.", "decision": "needs-photos", "note": "Owner-approved estimate, 29 December 2026. Awaiting a photo or tape measurement (south-gate-position)."},
     "entrance_planters.json:silvia-exit-left-planting-fragment": {
       "level": "inferred",
       "why": "Greenery seen, but too hidden to tell what bed or boundary is there; an estimated region only."
@@ -1847,6 +1846,7 @@
     }
   },
   "gaps": [
+    {"id": "gap:south-lane-left-border", "name": "Low planted border on the left just beyond the south gate", "at": [-123.6, 107.7], "photos": ["IMG_2334.jpg"], "why": "IMG_2334 shows it, but the mapped street and the registry house leave about 15 cm. It needs a photo from the lane looking at the east house wall by the gate."},
     {
       "id": "gap:south-pool-unphotographed-fronts",
       "name": "South pool row ends and paseo-side fronts still generated",

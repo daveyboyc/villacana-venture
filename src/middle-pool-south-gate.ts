@@ -2,12 +2,18 @@ import * as THREE from "three";
 import f from "../data/middle_pool_south_gate.json";
 import {photoTexture, plasterMaterial } from "./materials";
 import type { Vec2 } from "./types";
-import { addLaneFrontages,laneFrontageRings } from "./middle-pool-lane-frontages";
+import { addLaneFrontages,laneFrontageRings,LANE_PAVING_LIFT } from "./middle-pool-lane-frontages";
 import {addSouthBenchPlanting} from "./middle-south-planting";
 import { addSprites } from "./sprites";
 import {roundedBedRing,planterBed} from './planter-bed';
 import {addEntranceBeds,entranceBedRings} from './entrance-planters';
 import {routeClearance} from './route-clearance';
+import {siteY} from './terrain';
+
+/** How far the forecourt stone stands above the ground where the ground rises past the flat slab. */
+const STONE_LIFT=.03;
+/** Over its last half metre the stone comes up to the lane's tiles, so the two meet flush under the arch. */
+const JOIN=.5;
 
 // Local +along points south into the lane; +across is the planter on the photo's right.
 export const middleSouthAt = (along: number, across = 0): Vec2 => [f.center[0]+f.forward[0]*along-f.forward[1]*across,f.center[1]+f.forward[1]*along+f.forward[0]*across];
@@ -50,6 +56,7 @@ export function middleSouthRings(includeLaneBeds=true):Vec2[][] {
   ...middleSouthPlanterParts().map(ring=>ring.map(([c,a])=>middleSouthAt(a,c))),
   middleSouthRect(s.along[0],s.along[1],s.plinth.across[0],s.seat.across[1]),
   middleSouthRect(...panel.wallAlong as [number,number],panel.across,panel.across+.16),
+  middleSouthRect(...f.returnWall.along as [number,number],...f.returnWall.across as [number,number]),
   ...(includeLaneBeds?laneFrontageRings():[]),
   ...entranceBedRings('pool'),
  ]);
@@ -66,30 +73,28 @@ export function addMiddleSouthGate(scene:THREE.Scene):void {
  for(const side of [-1,1]) {
   box(0,side*(w+p/2),p,f.height+.2,p,0,plaster);
   for(const a of [-f.leafLength,0])box(a,side*w,.035,f.height-.08,.035,0,iron);
-  for(const y of [.06,1.05,f.height-.08])box(-f.leafLength/2,side*w,.04,.035,f.leafLength,y,iron);
-  for(let a=.12;a<f.leafLength;a+=.12)box(-a,side*w,.018,f.height-.08,.018,0,iron);
-  // Paired middle-band scrolls are visible in IMG_2334; the ironwork stays inside each open leaf.
+  for(const y of [.06,.78,1.38,f.height-.08])box(-f.leafLength/2,side*w,.04,.035,f.leafLength,y,iron);
+  for(let n=1;n<8;n++)box(-n*f.leafLength/8,side*w,.018,f.height-.08,.018,0,iron);
+  // IMG_2334: a pointed lozenge round the middle bar, reaching the rails above and below.
   for(const curl of [-1,1]){
-   const points=Array.from({length:29},(_,i)=>{const t=i/28;return new THREE.Vector3(side*w,.8+t*.55,-f.leafLength/2+curl*(.1+.085*Math.sin(t*Math.PI*2)));});
+   const points=Array.from({length:29},(_,i)=>{const t=i/28;return new THREE.Vector3(side*w,.8+t*.59,-f.leafLength/2+curl*.115*Math.sin(t*Math.PI)**.8);});
    group.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),28,.012,5,false),iron));
   }
  }
  const shape=new THREE.Shape();shape.moveTo(-w-p,f.height);shape.lineTo(w+p,f.height);shape.lineTo(w+p,f.height+.2);shape.quadraticCurveTo(0,f.height+.2+2*f.crownRise,-w-p,f.height+.2);shape.closePath();
  const head=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:f.headDepth,bevelEnabled:false,curveSegments:24}),plaster);head.position.z=-f.headDepth/2;group.add(head);
- // Three thin curved metal ribs above the rendered head; no invented solid pergola roof.
- for(const a of [-.25,0,.25]) {
-  const points=Array.from({length:25},(_,i)=>{const x=-w+i*2*w/24;return new THREE.Vector3(x,f.height+.26+f.crownRise*(1-(x/w)**2),a);});
-  group.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),24,.014,5,false),iron));
- }
+ const r=f.returnWall;box((r.along[0]+r.along[1])/2,(r.across[0]+r.across[1])/2,r.across[1]-r.across[0],r.height,r.along[1]-r.along[0],0,plaster);
  const b=f.planter,s=f.bench,bm=(s.along[0]+s.along[1])/2,bl=s.along[1]-s.along[0];
  for(const ring of middleSouthPlanterParts())planterBed(group,ring,b.height,b.wall,plaster,'middle-south-bench-planter',0);
  // IMG_2335: a seat-height block recessed into the planter, with a low plinth in front of it.
  for(const part of [s.seat,s.plinth])box(bm,(part.across[0]+part.across[1])/2,part.across[1]-part.across[0],part.height,bl,0,plaster);
- // IMG_2192: small pale vented cabinet on the existing planter end; services unknown.
+ // IMG_2192: pale vented utility box standing in the planter; services unknown.
  const cabinet=f.cabinet,paint=new THREE.MeshStandardMaterial({color:'#e5e6dc',roughness:.9});
- const face=box(cabinet.along-.003,cabinet.across,cabinet.width,cabinet.height,.008,cabinet.bottom,paint);face.userData.component='bench-end-cabinet';
+ const [front,back]=cabinet.across,mid=(front+back)/2,top=cabinet.bottom+cabinet.height;
+ box(cabinet.along,mid,back-front,cabinet.height,cabinet.width,cabinet.bottom,paint).userData.component='bench-end-cabinet';
+ box(cabinet.along,mid,back-front+.06,.04,cabinet.width+.06,top,paint);
  const ventPaint=new THREE.MeshStandardMaterial({color:'#a5ada4',roughness:1});
- for(let n=0;n<6;n++)box(cabinet.along-.008,cabinet.across,cabinet.width*.64,.008,.004,cabinet.bottom+.06+n*.026,ventPaint);
+ for(const y of [cabinet.bottom+.12,top-.26])for(let n=0;n<6;n++)box(cabinet.along,front-.002,.006,.008,cabinet.width*.6,y+n*.026,ventPaint);
  const panel=f.panel,pa=(panel.along[0]+panel.along[1])/2;
  box((panel.wallAlong[0]+panel.wallAlong[1])/2,panel.across+.08,.16,panel.wallHeight,panel.wallAlong[1]-panel.wallAlong[0],0,plaster);
  const canvas=document.createElement("canvas");canvas.width=384;canvas.height=256;const g=canvas.getContext("2d")!;
@@ -102,10 +107,23 @@ export function addMiddleSouthGate(scene:THREE.Scene):void {
  const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;
  box(pa,panel.across-.006,.012,panel.height,panel.width,panel.bottom,new THREE.MeshStandardMaterial({map:texture,roughness:.8}));
  // Original gate paving is extended as a bounded surface, not a new raised slab.
- const paving=f.forecourt,wide=paving.across[1]-paving.across[0],long=paving.along[1]-paving.along[0];
- const slab=box((paving.along[0]+paving.along[1])/2,(paving.across[0]+paving.across[1])/2,wide,.014,long,.006,stone),slabUv=slab.geometry.getAttribute("uv");
- // The stone picture is laid in metres, at the same scale as the paths that meet it.
- for(let i=0;i<slabUv.count;i++)slabUv.setXY(i,slabUv.getX(i)*wide,slabUv.getY(i)*long);
+ const paving=f.forecourt,[near,far]=[paving.along[0],paving.along[1]];
+ // Flat as before, but rising with the ground beside the planter, where grass used to come up through the slab.
+ const floor=(a0:number,a1:number,c0:number,c1:number)=>{
+  const g=new THREE.PlaneGeometry(c1-c0,a1-a0,Math.ceil((c1-c0)/.1),Math.ceil((a1-a0)/.1)).rotateX(-Math.PI/2).translate((c0+c1)/2,0,(a0+a1)/2);
+  const p=g.getAttribute("position"),uv=g.getAttribute("uv");
+  for(let i=0;i<p.count;i++){
+   const c=p.getX(i),a=p.getZ(i);
+   p.setY(i,Math.max(.02,siteY(...middleSouthAt(a,c))+THREE.MathUtils.lerp(STONE_LIFT,LANE_PAVING_LIFT,THREE.MathUtils.smoothstep(a,far-JOIN,far))-group.position.y));
+   // The stone picture is laid in metres, at the same scale as the paths that meet it.
+   uv.setXY(i,c-paving.across[0],far-a);
+  }
+  g.computeVertexNormals();group.add(new THREE.Mesh(g,stone));
+ };
+ floor(near,far,paving.across[0],paving.across[1]);
+ // The stone runs on under the planter, so nothing shows along its foot or round its corners (IMG_2334).
+ floor(f.planter.along[0]+f.planter.cornerRadius,far,paving.across[1],f.planter.across[0]+f.planter.cornerRadius+.06);
+ const lid=f.cover;box(lid.along,lid.across,lid.width,.012,lid.length,.023,new THREE.MeshStandardMaterial({color:"#7a463b",roughness:.9}));
  const drain=f.drain;box(drain.along,drain.across,drain.width,.02,drain.length,.023,iron);
  for(let a=-drain.length/2+.04;a<drain.length/2;a+=.055)box(drain.along+a,drain.across,drain.width-.035,.012,.015,.045,new THREE.MeshStandardMaterial({color:"#65716d"}));
  group.traverse(m=>{m.name=f.id;m.userData.noDrape=true;if(m instanceof THREE.Mesh)m.castShadow=m.receiveShadow=true;});scene.add(group);

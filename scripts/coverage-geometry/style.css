@@ -1,0 +1,139 @@
+.geometry-active #summary,
+.geometry-active #audit {
+  display: none;
+}
+#geometry-summary {
+  font-variant-numeric: tabular-nums;
+}
+#geometry-summary strong {
+  font-size: 18px;
+}
+#geometry h2,
+#geometry h3 {
+  margin-top: 0;
+}
+#geometry label,
+#geometry .pages {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 8px 0;
+}
+#geometry input,
+#geometry select {
+  width: 70%;
+  min-width: 0;
+}
+#geometry input {
+  border: 1px solid #c6d7cc;
+  border-radius: 9px;
+  padding: 8px;
+  font: inherit;
+  font-size: 16px;
+  min-height: 44px;
+}
+#geometry-detail:not(:empty) {
+  background: #eff5f1;
+  padding: 14px;
+  margin-top: 16px;
+  border-radius: 12px;
+}
+#geometry-detail a {
+  display: inline-block;
+  margin-right: 6px;
+  padding-block: 6px;
+}
+#geometry-detail details {
+  max-height: 180px;
+  overflow: auto;
+}
+#geometry-list button {
+  width: 100%;
+  text-align: left;
+  background: white;
+  padding: 11px;
+  margin: 3px 0;
+  overflow-wrap: anywhere;
+}
+#geometry-list button:hover,
+#geometry-list button[aria-pressed="true"] {
+  background: #e9f3ef;
+  border-color: #13655b;
+}
+#geometry-list span {
+  display: block;
+  color: #566966;
+  font-size: 13px;
+  font-weight: normal;
+}
+#geometry-count {
+  font-size: 13px;
+}
+#geometry-table table {
+  width: 100%;
+  margin-bottom: 14px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  border-collapse: collapse;
+}
+#geometry-table td {
+  border-bottom: 1px solid var(--line);
+}
+#geometry-table :is(th, td):first-child {
+  text-align: left;
+  width: 45%;
+}
+#geometry-table button {
+  text-align: left;
+  color: var(--green);
+  background: transparent;
+  border: 0;
+  padding: 4px 0;
+}
+#geometry-table button:hover {
+  text-decoration: underline;
+}
+#map g.geometry-pins,
+#map .geometry-pin {
+  stroke: none;
+}
+#map .geometry-pin text {
+  pointer-events: none;
+  text-anchor: middle;
+  font-weight: bold;
+  fill: white;
+}
+#map .geometry-pin .pin-count {
+  font-size: 8px;
+  fill: #16302c;
+  stroke: white;
+  stroke-width: 2px;
+  paint-order: stroke;
+}
+#map .geometry-pin:hover circle {
+  stroke: #005d98;
+  stroke-width: 2px;
+}
+.geometry-active #legend b {
+  color: #b64b08;
+}
+@media (max-width: 900px) {
+  .geometry-active main {
+    display: contents;
+  }
+  .geometry-active {
+    display: flex;
+    flex-direction: column;
+  }
+  .geometry-active #geometry {
+    margin-top: 12px;
+  }
+  #geometry-table {
+    max-height: 200px;
+    overflow: auto;
+  }
+}
+#geometry-list small {
+  display: block;
+  font-weight: normal;
+}

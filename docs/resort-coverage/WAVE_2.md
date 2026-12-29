@@ -2,6 +2,10 @@
 
 [Master #746](https://github.com/daveyboyc/villacana-venture/issues/746) · [Parent #549](https://github.com/daveyboyc/villacana-venture/issues/549) · [Resort PRD](PRD.md) · [Recovery](INHERITANCE.md) · [Agent workflow](WORKFLOW.md)
 
+## End goal
+
+David decided on 2026-12-29 that Villacana Roam ends up with a single Afterlight mode you can zoom out of, and no separate Base mode. Wave 2 parity is the precondition. Retiring Base and adding the zoomed-out overview to Afterlight are a later, separate step. They start only after the gap map shows nothing in Base is left uncovered, and they need David's go-ahead.
+
 ## Visitor outcome
 
 Walk from the normal Afterlight entrance along every established public route, see at least the physical content already modelled in Base, and return continuously. A visitor can use the map to identify missing scenery, broken connections and areas awaiting Elena detail independently. An attractive isolated courtyard still fails access. A walkable street with missing houses still fails geometry.
@@ -70,5 +74,5 @@ Do not supersede Main Pool #569 or its #694 draft. Coordinate pool, Patricia, El
 
 - Before construction, use the parent [performance protocol](PRD.md#architecture-and-performance). A3 records named devices and measured limits. B2 compares like-for-like cold load, p95 frame time, pauses, memory and three repeated trips. Track calls and triangles separately. Never substitute emulation for physical phone certification.
 - Follow the [review and merge workflow](WORKFLOW.md). Preserve original photo IDs, eye-height matched captures in both lights, return and neighbour views, desktop and touch traces and six Elena controls. Require full North Pool review where triggered. Exercise a known failure and a valid control for each tool. Run existing placement, geometry, build, Layout and Afterlight gates. Keep failures in the report.
-- Push branch and checkpoint at each milestone. Record base, tested and reviewed SHA, reservations, findings, outstanding debt and next action. Integrate one green reviewed head at a time. Resolve shared source first, regenerate derived indexes and repeat affected checks. Follow the [recovery procedure](INHERITANCE.md#recovery-and-handoff) if interrupted.
+- Push branch and checkpoint at each milestone. Record base, tested and reviewed SHA, reservations, findings, outstanding debt and next action. Integrate one green reviewed head at a time. Resolve shared source first and repeat affected checks. Leave [shared indexes](../WORKFLOW.md#shared-indexes) to the bot. Follow the [recovery procedure](INHERITANCE.md#recovery-and-handoff) if interrupted.
 - F1 compares one deployed revision with the inventory, public graph and authored controls. Replay the production cameras, real out-and-back journeys, rollback and all map filters. Verify that a later superseding build actually contains the merge. Reopen failures and update #746 and #549. No unresolved public edge, unowned physical gap, protected regression or missing device test may pass certification.

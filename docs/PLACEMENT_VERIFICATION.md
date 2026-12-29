@@ -122,6 +122,27 @@ that a reference surface was itself drawn at the right height, so say in `limita
 `ground` values are text, and `raise` in the `ground_plan_*.json` files is a level surface the survey rule does not accept yet;
 neither can be approved this way.
 
+## Owner-approved estimate (David, 2026-12-29)
+
+David can accept a named change at the best photo estimate when the photos cannot measure it. Agents cannot. The record goes in
+`ownerEstimates` in `data/placement_reviews.json` and needs:
+
+- `decision`: David's words, the date and the GitHub comment that records them.
+- `features`: only the ones the decision covers, each with the feature's digest before (`was`) and after (`now`) the change.
+- `basis`, `limitations`, `status: awaiting-field-correction` and `correctionRequest`, the photo request that would settle it.
+
+The decision and its exact changes must also be registered in `OWNER_ESTIMATES` in `scripts/placement_verification.py`. A record that
+is not there, or that lists other changes, is rejected, so one decision cannot be reused for another feature. Adding an entry is a
+policy change: the verifier checks it against David's comment.
+
+An estimate never covers a retirement. A `retired` feature still needs its `retired.review` by a second agent, below; recording that
+review does not count as a new change.
+
+The PR check accepts exactly that change. A later edit, another feature in the same file, a new feature or a different base still
+fails. The placement stays `unreviewed` or `disputed`, never `verified`, open reports stay open, and the record cannot be deleted
+or rewritten. The verifier opens the cited comment, because the check cannot read it. When the photo or tape measurement arrives,
+correct the feature through a measured or full approval.
+
 ## What the PR check asks for
 
 `scripts/check_placement_changes.py` compares each feature's own record, plus the
@@ -272,15 +293,15 @@ history but receive no automatic placement approval. Tooling/audit completion is
 exempt; this does not exempt their geometry edits from the PR change check.
 
 ```bash
-python3 scripts/build_references.py --check
+npm run build
 python3 scripts/test_reference_index.py
 python3 scripts/test_placement_verification.py
 python3 scripts/check_placement_changes.py --base origin/main
 python3 scripts/placement_packet.py status barraka_boardwalk.json:barraka-sign-planter
 ```
 
-The **Evidence graph / placement-evidence** PR workflow regenerates the graph,
-checks committed outputs, runs policy tests and rejects changed geometry without
+The **Evidence graph / placement-evidence** PR workflow rebuilds both graphs from source,
+checks evidence outside the [bot output list](WORKFLOW.md#shared-indexes) for uncommitted changes, runs policy tests and rejects changed geometry without
 current placement approval. It also rejects deletion/reassignment of discrepancy
 history, removal of original discrepancy sources, and rewriting earlier placement
 packets, even when no geometry file changed. Follow `docs/HANDOVER.md` for all
