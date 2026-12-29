@@ -154,6 +154,14 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
       },
     },
     ...picassoFamilies,
+    {
+      id: "north-court-ground", offsetY: B0_OFFSET, shared: [gmat],
+      build: async (...args) => (await import("../coverage/northCourt")).buildNorthCourtGround(gmat)(...args),
+    },
+    {
+      id: "north-court-houses", offsetY: B0_OFFSET, standardMaterials: true,
+      build: async (...args) => (await import("../coverage/northCourt")).buildNorthCourtHouses(...args),
+    },
   ]);
   group.add(buildMP2(M,q.foliageDensity));
   group.add(buildPatios(M));
