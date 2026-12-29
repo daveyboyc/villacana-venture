@@ -8,7 +8,7 @@ import { buildD2 } from "../areas/D2";
 import { daliWalk } from "../areas/D2/plan";
 import { buildMP2 } from "../areas/MP2";
 import { onNorthPath } from "../areas/MP1/northGarden";
-import { buildPatios } from "../areas/MP1/patios";
+import { buildPatios, onSouthPath, patioObstacles } from "../areas/MP1/patios";
 import { buildWestFronts } from "../areas/MP1/westFronts";
 import { buildGatewayPatio } from "../areas/NP1";
 import { patioWalk } from "../areas/NP1/plan";
@@ -188,7 +188,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   group.add(props.group);
   await tick();
 
-  const obstacles = [...pool.obstacles, ...props.obstacles];
+  const obstacles = [...pool.obstacles, ...props.obstacles, ...patioObstacles];
   const walkable = (x: number, z: number): boolean => {
     // The shared junction apron overlaps the planted returns at both corners.
     if (atElenaCornerBed(x, z)) return false;
@@ -211,7 +211,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     if (!ok && x > -137.65 && x < -119.7 && z > 85.8 && z < 99.3) {
       ok = onPoolDeck(x,z) || (x > -137.58 + Math.max(0,z-89.43)*0.45 && x < -121 && z > 86.3 && z < 98);
     }
-    if (onNorthPath(x,z)) ok = true;
+    if (onNorthPath(x,z) || onSouthPath(x,z)) ok = true;
     const [stair, offset] = toLocal(SIDE_STAIR,x,z);
     if (stair >= -0.56 && stair < landingEnd - 0.22 && Math.abs(offset) < 0.31) ok = true;
     const [eva,side] = toLocal(EVA,x,z);

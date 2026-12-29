@@ -2,7 +2,7 @@
 
 [Play Afterlight](https://daveyboyc.github.io/villacana-venture/afterlight) · [Access map](https://daveyboyc.github.io/villacana-venture/coverage.html?layer=access#seaward-lanes) · [Finish map](https://daveyboyc.github.io/villacana-venture/coverage.html?layer=finish#elena) · [Start a new session](START_HERE.md#paste-into-a-fresh-codex-session)
 
-**29 December 2026 · 07:09 UTC.** [Alberto and Silvia photo requests](https://github.com/daveyboyc/villacana-venture/pull/720) went live at `f9cb834`. [Height approval](https://github.com/daveyboyc/villacana-venture/pull/727) merged in `77d20fe`, with the same public player bundle. Guillermo stops before the lower bend. [Elena 25](#calle-elena-25) needs both views of the entrance. Main Pool still needs the two views below.
+**29 December 2026 · 07:23 UTC.** [Alberto and Silvia photo requests](https://github.com/daveyboyc/villacana-venture/pull/720) went live at `f9cb834`. [Height approval](https://github.com/daveyboyc/villacana-venture/pull/727) merged in `77d20fe`, with the same public player bundle. [The Middle Pool stone circuit](reviews/middle-pool-615/README.md) merged in 8cb8a4d. Guillermo stops before the lower bend. [Elena 25](#calle-elena-25) needs both views of the entrance. Main Pool still needs the two views below.
 
 **Check live changes** · [Open claims and drafts][claims] · [Open photo notes][notes] · [Upload inbox][inbox] · [Latest deployments][deploy] · [Resort tracker #549][tracker]
 
@@ -47,7 +47,7 @@ All 12 uploads at [2a6394db](https://github.com/daveyboyc/villacana-venture/tree
 | --- | --- |
 | [#721](https://github.com/daveyboyc/villacana-venture/issues/721) · north steps | [#724](https://github.com/daveyboyc/villacana-venture/pull/724) closed the planter end at the pier in [cc02023](reviews/elena-721/README.md). Its length remains provisional. |
 | [#722](https://github.com/daveyboyc/villacana-venture/issues/722) · missing entrance | [#726](https://github.com/daveyboyc/villacana-venture/pull/726) located the likely entrance. [The live check](https://github.com/daveyboyc/villacana-venture/issues/722) found the wall still closed. #147 needs the shifted and reverse views. |
-| [#723](https://github.com/daveyboyc/villacana-venture/issues/723) · stone triangle | The rays hit MP1 paving. Check the north approach with [#615](https://github.com/daveyboyc/villacana-venture/issues/615) and [#713](https://github.com/daveyboyc/villacana-venture/pull/713) before a separate repair. |
+| [#723](https://github.com/daveyboyc/villacana-venture/issues/723) · stone triangle | The rays hit MP1 paving. Replay the saved camera after [#713](https://github.com/daveyboyc/villacana-venture/pull/713) before closing this note. |
 
 The [intake job](https://github.com/daveyboyc/villacana-venture/actions/workflows/photo-notes.yml) is scheduled every 15 minutes and can run late. It files issues for complete uploads. A person still starts Codex to investigate and fix them. Only the originating browser can report a note still waiting to upload. Check the inbox even if the issue list is empty.
 
@@ -58,8 +58,7 @@ The [intake job](https://github.com/daveyboyc/villacana-venture/actions/workflow
 | PR and branch | Scope | Resume or hold |
 | --- | --- | --- |
 | [#694](https://github.com/daveyboyc/villacana-venture/pull/694) · `codex/main-deck` | Main and toddler pools · #569 | **Parked** after two rejected reviews. The paving join shows grass and P2M is disconnected. Obtain the two views below before retrying. |
-| [#713](https://github.com/daveyboyc/villacana-venture/pull/713) · `coverage/issue-615` | Middle Pool stone circuit · #615 | Third review under way. Recheck the bin, hedge ends, soil, south kerb and #723 at its saved camera. |
-| [#715](https://github.com/daveyboyc/villacana-venture/pull/715) · `claude/north-pool-east-southwest-1798492935` | North Pool east house fronts and south-west walled patio · #451 | **Parked** after two reviews. Read the NP2 checkpoint before revisiting the fronts or shared architecture and foliage. |
+| [#715](https://github.com/daveyboyc/villacana-venture/pull/715) · `claude/north-pool-east-southwest-1798492935` | North Pool east house fronts and south-west walled patio · #451 | Active again. Check the latest NP2 review and shared parapet work. |
 | [#725](https://github.com/daveyboyc/villacana-venture/pull/725) · `claude/youthful-dijkstra-yioq8z` | #674 · L3 ramp foot | The ramp foot repair is in review. Coordinate P2, L3 and the sill data with this owner. |
 | [#728](https://github.com/daveyboyc/villacana-venture/pull/728) · `coverage/issue-627` | North Pool patio openings | Survey of both approaches. Leave access unclassified pending #569 and field evidence. |
 | [#696](https://github.com/daveyboyc/villacana-venture/pull/696) · `codex/review-modes` | Clay and Material views, shared builders and proposed workflow | Check for new instructions on main after integration. Draft instructions do not govern other sessions. |

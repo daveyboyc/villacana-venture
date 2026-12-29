@@ -53,8 +53,18 @@ From run 1 (25 December 2026):
 - **Evidence** · [Three keyboard traces](reviews/guillermo-645/README.md) and [aerial comparison](reviews/guillermo-645/placement/README.md). The mapped lane runs 9.716 m past the walking limit. Ten photos lack solved placement controls. Neither a straight exit nor public access through the separate gate is established.
 - **Review** · [Independent pass](reviews/guillermo-645/independent/README.md) at 8c0e294 for the guide and diagnostics only. Keyboard and emulated touch returned with all 284 samples supported. One paired Base angle, both lights, six Elena controls and A4 print checked. The 12 notes at 2a6394db were complete. Intake dry run empty.
 - **Checks** · Photo loop and wall audits ran in the three adjoining areas. On the unchanged player, layout passed 21 routes and 482 segments with extra loading time. Typecheck, build, placement, source and scene passed at 6ad45d9. Six known source failures remain. No new or worse scene faults.
+- **Historical audit** · An additional resort export rejected stale walk, view and Base inventory inputs on both aeef887 and unchanged 77d20fe. All 19,315 records and 11,484 findings matched. Refresh those sources separately before changing grades.
 - **Next** · Capture the slot, round cover, both turns, fence and separate gate with scale and reverse views. Record visitor permissions. Check #662 and the X3 reservations before dispatch.
 - **Possible lesson** · Record a centreline limit separately from the first blocked grid sample. Test an approach with positive travel and a return so a completely closed route cannot pass a gate check.
+
+### 28 December 2026 · Middle Pool stone circuit, round three (#615)
+- **Asked for:** Dave approved a third round after two rejections, to fix the four listed faults.
+- **Evidence:** IMG_2192, IMG_2505 and IMG_2678, with overhead drawings of both gate corners from the running scene.
+- **Built:** solid bin, meter box and hedge ends; hedges tight to the kerb at the east gate; kerb and hedge at the south gate; #713.
+- **Verifier:** first look rejected for a white bin lid and for tiles where IMG_2192 and IMG_2334 show stone at the south gate; both fixed. See #713 for the final verdict.
+- **Possible lesson:** find a photo taken the other way before trusting an earlier note about where paving changes.
+- **Went wrong before:** the bin could be walked through because the pool to Eva link in `joins.ts` overrides every obstacle.
+- **Left open:** photo of the bin and hedge end from inside the east gate; the bank by the ramp (#618); the pool is not drawn from the Eva side (#572, #616).
 
 ### 28 December 2026 · Alberto turn at Cervantes (#652)
 
