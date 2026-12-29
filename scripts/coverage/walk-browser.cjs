@@ -11,6 +11,9 @@ async function sites() {
   const threshold = (doorway.along[0] + doorway.along[1]) / 2;
   const [a, b] = coastalGate.points;
   const span = Math.hypot(a[0] - b[0], a[1] - b[1]);
+  const { beachGate } = await import("/src/seafront-fence.ts");
+  const guillermo = base.streets.find(s => s.id === "guillermo").points;
+  const leaf = [-1, 1].map(d => beachGate.at.map((v, i) => v + d * beachGate.along[i] * 0.625));
   const side = d => [(a[0] + b[0]) / 2 + d * (b[1] - a[1]) / span,
     (a[1] + b[1]) / 2 - d * (b[0] - a[0]) / span];
   return {
@@ -21,6 +24,15 @@ async function sites() {
     silvia: [at(28, 0), at(station, 0)],
     threshold: [at(threshold, 0), at(threshold, doorway.across[1])],
     dali: [side(1.55), side(-1.55)],
+    // Jorge's paving stops on the way to this bend (#645).
+    guillermo: [guillermo[1], guillermo[2]],
+    barriers: [
+      { id: "mp2-threshold", access: "restricted", source: "data/middle_pool_lane_frontages.json",
+        line: doorway.along.map(s => at(s, doorway.across[1])), inside: at(threshold, doorway.across[1]), insideRadius: 0.5 },
+      { id: "dali-gate", access: "unknown", source: "data/coastal_gate.json", line: coastalGate.points },
+      { id: "guillermo-beach-gate", access: "restricted", source: "data/seafront_fence.json",
+        line: leaf, inside: [-7.3, 131.3], insideRadius: 0.5 },
+    ],
   };
 }
 
@@ -72,7 +84,17 @@ function driveLeg([code, target, targetRegion, limit]) {
     const distance = s => Math.hypot(target[0] - s.x, target[1] - s.z);
     let lastFrame = trace[0].frame, activeFrames = 0;
     let best = distance(trace[0]), stalled = 0, settling = 0, reason;
-    const key = type => window.dispatchEvent(new KeyboardEvent(type, { code }));
+    const stick = code.startsWith("Touch") && document.querySelector("#stick");
+    const key = type => {
+      if (!stick) return window.dispatchEvent(new KeyboardEvent(type, { code }));
+      // Hold the on-screen stick just short of the edge, which would switch to running.
+      const r = stick.getBoundingClientRect(), way = code === "TouchW" ? -1 : 1;
+      const touch = new Touch({ identifier: 749, target: stick, clientX: r.left + r.width / 2,
+        clientY: r.top + r.height / 2 + way * r.height * 0.45 });
+      const down = type === "keydown";
+      stick.dispatchEvent(new TouchEvent(down ? "touchstart" : "touchend",
+        { bubbles: true, cancelable: true, changedTouches: [touch], touches: down ? [touch] : [] }));
+    };
     function tick() {
       try {
         const s = sample();
@@ -101,8 +123,110 @@ function driveLeg([code, target, targetRegion, limit]) {
   });
 }
 
+// Read-only survey of where each build lets a visitor stand (#749). Executed in the page.
+async function openBuilds() {
+  const app = window.__pilot;
+  const { evaViews } = await import("/src/pilot/areas/E2/views.ts");
+  const { jorgeViews } = await import("/src/pilot/areas/J2/views.ts");
+  const { coastViews } = await import("/src/pilot/areas/P2/views.ts");
+  const { HEROES } = await import("/src/pilot/area.ts");
+  const { x3Views } = await import("/src/pilot/areas/X3/views.ts");
+  // A camera button only loads the build here. Its position never counts as reached.
+  const settled = async region => {
+    while (app.region !== region || app.moving) await new Promise(r => setTimeout(r, 200));
+  };
+  for (const [region, view] of [["eva", evaViews[0]], ["jorge", jorgeViews[0]], ["coast", coastViews[0]]]) {
+    if (app.builds()[region]) continue;
+    const button = [...document.querySelectorAll("#photo-views button")].find(b => b.querySelector("b").textContent === view.id);
+    button.click();
+    await settled(region);
+  }
+  const views = [["elena", HEROES], ["elena", x3Views], ["eva", evaViews], ["jorge", jorgeViews], ["coast", coastViews]]
+    .flatMap(([region, list]) => list.map(v => ({ id: v.id, label: v.label, region, point: [v.x, v.z] })));
+  // Every build is ready. Stop drawing, which would otherwise share the page's time with the survey.
+  window.requestAnimationFrame = () => 0;
+  return { views, entry: { region: "elena", view: HEROES[0].id, point: [HEROES[0].x, HEROES[0].z] } };
+}
+
+async function surveyBuild([region, step, coarse, box]) {
+  const { crossing } = await import("/src/pilot/joins.ts");
+  const { walkable, groundY } = window.__pilot.builds()[region];
+  // Find the ground on a coarse grid, then measure every block that touches it.
+  const block = 2, blocks = new Set(), started = performance.now();
+  let i0 = Infinity, k0 = Infinity, i1 = -Infinity, k1 = -Infinity;
+  for (let x = box[0]; x <= box[2]; x += coarse) for (let z = box[1]; z <= box[3]; z += coarse) {
+    if (!walkable(x, z)) continue;
+    const i = Math.floor(x / block), k = Math.floor(z / block);
+    for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) blocks.add((i + a) + ":" + (k + b));
+    i0 = Math.min(i0, i - 1); i1 = Math.max(i1, i + 1); k0 = Math.min(k0, k - 1); k1 = Math.max(k1, k + 1);
+  }
+  const per = Math.round(block / step), w = (i1 - i0 + 1) * per, h = (k1 - k0 + 1) * per, x0 = i0 * block, z0 = k0 * block;
+  const bits = new Uint8Array(w * h), y = new Int16Array(w * h), cross = [];
+  const X = i => x0 + i * step, Z = k => z0 + k * step;
+  for (const id of blocks) {
+    const [bi, bk] = id.split(":").map(Number);
+    for (let k = (bk - k0) * per; k < (bk - k0 + 1) * per; k++) for (let i = (bi - i0) * per; i < (bi - i0 + 1) * per; i++) {
+      if (!walkable(X(i), Z(k))) continue;
+      const c = k * w + i;
+      // The player checks every 8 cm. Test between the spots so a thin barrier still counts.
+      bits[c] = 1 | (walkable(X(i + 0.5), Z(k)) ? 2 : 0) | (walkable(X(i), Z(k + 0.5)) ? 4 : 0);
+      y[c] = Math.round(groundY(X(i), Z(k)) * 1000);
+      const j = crossing(region, X(i), Z(k));
+      if (j) cross.push([c, j.to, ...j.spot]);
+    }
+  }
+  const pack = bytes => {
+    let s = "";
+    for (let i = 0; i < bytes.length; i += 32768) s += String.fromCharCode(...bytes.subarray(i, i + 32768));
+    return btoa(s);
+  };
+  return { x0, z0, w, h, bits: pack(bits), y: pack(new Uint8Array(y.buffer)), cross, ms: Math.round(performance.now() - started) };
+}
+
+// The visitor's own Player class over a planned path, with real collision and joins but no drawing.
+async function driveRoutes(routes) {
+  const { Player } = await import("/src/pilot/camera/player.ts");
+  const { crossing } = await import("/src/pilot/joins.ts");
+  const builds = window.__pilot.builds();
+  return routes.map(({ id, path }) => {
+    let region = path[0][0], next = 0, still = 0, best = 0, frames = 0, handovers = 0, metres = 0, worstStep = 0;
+    const env = name => (x, z) => builds[region][name]?.(x, z);
+    const player = new Player({ walkable: env("walkable"), groundY: env("groundY"), slide: env("slide") });
+    player.teleport(path[0][1], path[0][2], 0, 0);
+    const inp = { move: { x: 0, y: 1 }, run: false, crouch: false, lookDX: 0, lookDY: 0 };
+    const last = path.length - 1;
+    while (true) {
+      const { x, z } = player, floor = builds[region].groundY(x, z);
+      // Aim a short way ahead, but only within this build.
+      while (next < last && path[next][0] === region && Math.hypot(path[next][1] - x, path[next][2] - z) < 0.3) next++;
+      if (next === last && path[last][0] === region && Math.hypot(path[last][1] - x, path[last][2] - z) < 0.3)
+        return { id, outcome: "arrived", frames, metres, handovers, worstStep };
+      if (next > best) { best = next; still = 0; } else if (++still > 120)
+        return { id, outcome: "stalled", at: [x, z], region, waypoint: path[next], frames, metres, handovers, worstStep };
+      let aim = path[next];
+      if (aim[0] !== region) {
+        // Hand over at the join: keep heading past the last spot planned on this side.
+        const a = path[Math.max(0, next - 6)], b = path[next - 1];
+        aim = [region, b[1] + (b[1] - a[1]) * 2, b[2] + (b[2] - a[2]) * 2];
+      }
+      player.yaw = Math.atan2(aim[1] - x, z - aim[2]);
+      player.update(1 / 30, inp, 0);
+      frames++;
+      metres += Math.hypot(player.x - x, player.z - z);
+      worstStep = Math.max(worstStep, Math.abs(builds[region].groundY(player.x, player.z) - floor));
+      const step = crossing(region, player.x, player.z);
+      if (step) {
+        region = step.to;
+        handovers++;
+        player.teleport(...step.spot, 0, 0);
+        while (next < last && path[next][0] !== region) next++;
+      }
+    }
+  });
+}
+
 const cameras = { elena: "MP2R", eva: "E2", jorge: "J2A", coast: "P2" };
-async function attempt(page, url, edge, back, captures) {
+async function attempt(page, url, edge, back, captures, touch = false) {
   const [start, target] = back ? [...edge.points].reverse() : edge.points;
   const [region, end] = back ? [...edge.regions].reverse() : edge.regions;
   const yaw = Math.atan2(target[0] - start[0], start[1] - target[1]) * 180 / Math.PI;
@@ -129,12 +253,12 @@ async function attempt(page, url, edge, back, captures) {
   await capture("entry");
   const limit = Math.ceil(Math.hypot(start[0] - target[0], start[1] - target[1]) * 150 + 100);
   const leg = (...args) => page.evaluate(driveLeg, args);
-  const result = await leg("KeyW", target, end, limit);
+  const result = await leg(touch ? "TouchW" : "KeyW", target, end, limit);
   await capture("exit");
   // Back away without resetting, including when a closed gate stops the approach.
-  const retreat = await leg("KeyS", start, region, limit);
+  const retreat = await leg(touch ? "TouchS" : "KeyS", start, region, limit);
   const canStandAtTarget = await page.evaluate(([x, z]) => window.__pilot.world.walkable(x, z), target);
   return { ...meta, ...result, retreat, canStandAtTarget };
 }
 
-module.exports = { sites, attempt, driveLeg };
+module.exports = { sites, attempt, driveLeg, openBuilds, surveyBuild, driveRoutes };
