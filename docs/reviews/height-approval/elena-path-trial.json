@@ -1,0 +1,175 @@
+{
+ "feature": "frontage_divisions.json:cervantes-lawn-door-path",
+ "fields": {
+  "lift": {
+   "before": null,
+   "now": 0.27
+  }
+ },
+ "base": "b30714856edbeeba6e2f960ae97f1e8139f31067",
+ "head": "bbef8609c566084420ea5051bced5efedc869836",
+ "edited": false,
+ "surveyTiles": {
+  "mdt2021_314-4036.tif": "9e55828fc70c8ab8aba61effa258d110c9ebd83b32c3ebaf578e4219ccd12358",
+  "mdt2021_314-4038.tif": "52a3e94c7b33e9b9260cbbba0d37a81d6a9ae54985340e4d9876c8edb7988cbd",
+  "mdt2021_316-4038.tif": "bea69f73fd1c6da45a529db7d538599bd34ba65c0ebe93c47132abb0840ee79d"
+ },
+ "samples": [
+  {
+   "id": "r1",
+   "at": [
+    -151.57,
+    61.21
+   ],
+   "surface": "elena-south",
+   "before": 0.832,
+   "now": 0.832,
+   "mesh": "elena-south-three-column",
+   "meshBefore": "elena-south-three-column",
+   "survey": 5.6
+  },
+  {
+   "id": "r2",
+   "at": [
+    -149.46,
+    64.61
+   ],
+   "surface": "elena-south",
+   "before": 0.881,
+   "now": 0.881,
+   "mesh": "elena-south-three-column",
+   "meshBefore": "elena-south-three-column",
+   "survey": 5.61
+  },
+  {
+   "id": "r3",
+   "at": [
+    -145.25,
+    71.42
+   ],
+   "surface": "elena-south",
+   "before": 0.908,
+   "now": 0.908,
+   "mesh": "elena-south-three-column",
+   "meshBefore": "elena-south-three-column",
+   "survey": 5.67
+  },
+  {
+   "id": "r4",
+   "at": [
+    -143.15,
+    74.82
+   ],
+   "surface": "elena-south",
+   "before": 0.945,
+   "now": 0.945,
+   "mesh": "elena-south-three-column",
+   "meshBefore": "elena-south-three-column",
+   "survey": 5.68
+  },
+  {
+   "id": "h1",
+   "at": [
+    -150.51,
+    62.91
+   ],
+   "surface": "elena-south",
+   "before": 0.891,
+   "now": 0.891,
+   "mesh": "elena-south-three-column",
+   "meshBefore": "elena-south-three-column",
+   "survey": 5.6
+  },
+  {
+   "id": "h2",
+   "at": [
+    -144.2,
+    73.12
+   ],
+   "surface": "elena-south",
+   "before": 0.932,
+   "now": 0.932,
+   "mesh": "elena-south-three-column",
+   "meshBefore": "elena-south-three-column",
+   "survey": 5.67
+  },
+  {
+   "id": "g0",
+   "at": [
+    -151.57,
+    61.21
+   ],
+   "surface": "ground sheet",
+   "before": 0.562,
+   "now": 0.562,
+   "mesh": "ground sheet",
+   "meshBefore": "ground sheet",
+   "survey": 5.6
+  },
+  {
+   "id": "g1",
+   "at": [
+    -147.36,
+    68.01
+   ],
+   "surface": "ground sheet",
+   "before": 0.597,
+   "now": 0.597,
+   "mesh": "ground sheet",
+   "meshBefore": "ground sheet",
+   "survey": 5.63
+  },
+  {
+   "id": "g2",
+   "at": [
+    -143.15,
+    74.82
+   ],
+   "surface": "ground sheet",
+   "before": 0.675,
+   "now": 0.675,
+   "mesh": "ground sheet",
+   "meshBefore": "ground sheet",
+   "survey": 5.68
+  },
+  {
+   "id": "c1",
+   "at": [
+    -148.9,
+    68.05
+   ],
+   "surface": "door-path",
+   "before": 0.671,
+   "now": 0.916,
+   "mesh": "cervantes-lawn-door-path",
+   "meshBefore": "cervantes-lawn-door-path",
+   "survey": 5.69
+  },
+  {
+   "id": "c2",
+   "at": [
+    -150.1,
+    68.7
+   ],
+   "surface": "door-path",
+   "before": 0.737,
+   "now": 0.983,
+   "mesh": "cervantes-lawn-door-path",
+   "meshBefore": "cervantes-lawn-door-path",
+   "survey": 5.76
+  },
+  {
+   "id": "c3",
+   "at": [
+    -151.3,
+    69.35
+   ],
+   "surface": "door-path",
+   "before": 0.813,
+   "now": 1.058,
+   "mesh": "cervantes-lawn-door-path",
+   "meshBefore": "cervantes-lawn-door-path",
+   "survey": 5.8
+  }
+ ]
+}
