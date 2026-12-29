@@ -1,0 +1,77 @@
+{
+ "inputOnly": true,
+ "addr": "http://localhost:4676/afterlight?cam=D2R&pose=-174.11664,123.39781,154,-9&t=midday&q=performance&autostart=1&w=192&h=112",
+ "entry": "same scene",
+ "device": "keys",
+ "viewport": {
+  "width": 720,
+  "height": 420
+ },
+ "browser": "156.0.8078.79",
+ "info": {
+  "start": {
+   "frame": 77,
+   "x": -174.11664,
+   "z": 123.39781,
+   "y": 0.8099999999999999,
+   "camera": [
+    -174.11664,
+    2.432443925156625,
+    123.39781
+   ],
+   "surface": "D2-",
+   "delta": 2.3841858487472223e-9
+  },
+  "fov": 62,
+  "yaw": 154.00000000000003,
+  "pitch": -8.89516624186296,
+  "time": "midday",
+  "tier": "performance",
+  "bundle": [
+   "http://localhost:4676/@vite/client",
+   "http://localhost:4676/old-page.js",
+   "http://localhost:4676/src/pilot/main.ts"
+  ]
+ },
+ "errors": [],
+ "forward": {
+  "last": {
+   "frame": 125,
+   "x": -173.20456694311994,
+   "z": 125.07909099707291,
+   "y": 0.8099999999999999,
+   "camera": [
+    -173.20464177701007,
+    2.4280096799241844,
+    125.07912749599984
+   ],
+   "surface": "D2-",
+   "delta": 2.3841858487472223e-9
+  },
+  "closest": 0,
+  "frames": 19,
+  "travel": 1.9127422858830119,
+  "maxDelta": 2.3841858487472223e-9,
+  "missing": 0
+ },
+ "return": {
+  "last": {
+   "frame": 148,
+   "x": -174.08565017274734,
+   "z": 123.27260266661665,
+   "y": 0.8099999999999999,
+   "camera": [
+    -174.08264641133582,
+    2.436958483748747,
+    123.27113763428797
+   ],
+   "surface": "D2-",
+   "delta": 2.3841858487472223e-9
+  },
+  "closest": 0.12898544773004686,
+  "frames": 11,
+  "travel": 0.12898544773004686,
+  "maxDelta": 2.3841858487472223e-9,
+  "missing": 0
+ }
+}
