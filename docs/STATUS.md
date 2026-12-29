@@ -5,6 +5,10 @@ Start with the [coordinator dashboard](COORDINATOR.md) for the release, claims a
 Use the [PR checkpoint](resort-coverage/WORKFLOW.md#resumable-checkpoint) to restart and the [completion report](WORKFLOW.md#agent-completion-report) at handoff.
 Updated 29 December 2026. The coordinator is not scheduled yet.
 
+## Full Base coverage · #549
+
+[Wave 1](resort-coverage/INHERITANCE.md) owns #730–733. A registers complete replacements. B shares the Juan Gris builder. C checks the actual scene. D must prove the first inherited family and rollback before delivery. Keep the four PR checkpoints and all earlier claims. No area or access grade changes in A.
+
 ## Lower Guillermo · #645
 
 [Survey and controls](reviews/guillermo-645/README.md) · [Field guide](https://daveyboyc.github.io/villacana-venture/guillermo-645.html) · [#729](https://github.com/daveyboyc/villacana-venture/pull/729). The mapped second segment admits 42 of 113 samples in Jorge. The third admits none. The first refusal at (−17.955, 129.850) is a grid sample. The [computed walking limit](reviews/guillermo-645/placement/README.md) falls between samples. The gate is separate and remains restricted. Keep both gaps open in the audit. Use the existing lane and foot requests for overlapping views and scale. No grade, placement or access change.
