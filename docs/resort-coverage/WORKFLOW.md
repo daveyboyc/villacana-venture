@@ -10,6 +10,12 @@ The coordinator reads [START_HERE](../START_HERE.md), [STATUS](../STATUS.md), th
 
 Run up to **three builder and verifier pairs** on disjoint scopes. One issue, one builder branch and one draft PR per piece. Reserve shared files individually, including terrain, shared data, map controls and region joins. A crossing needs agreement from both sides and one editor. Serialize work if owners overlap. Keep reports separate by issue. The coordinator integrates shared status and log entries.
 
+## Cross-agent coordination
+
+Codex and Claude Code can build or independently verify. Keep each below 90% usage. Check available budget before dispatch and reserve capacity for review and repairs. Reduce parallelism or hand off a pushed checkpoint before reaching the limit. Never assume another tool's remaining budget. Antigravity must follow the same reservations when working concurrently.
+
+Keep all claims and checkpoints in this GitHub repository. Link the draft from its issue. Record tool, owner, verifier, UTC, exact IDs, shared files, ports, evidence, pushed and reviewed revisions, blockers, next step and explicit handoff or release. A local folder, chat or inactive session is insufficient. Confirm transfer with the coordinator. Reserve the shared integration slot before regenerating indexes or editing shared logs. During integration, other workers can continue in isolated worktrees.
+
 ## Claim and isolate
 
 Run the commands in a fresh Bash shell at the repository root with GitHub CLI authenticated. Stop on any error. Use a separate port per running server.
