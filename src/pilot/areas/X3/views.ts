@@ -162,8 +162,13 @@ export function findX3View(id: string | null): HeroCam | null {
 
 /** Off-route inspection of the inherited east row houses (#757). */
 export const EAST_ROW_BOUNDS = { x0: 28, x1: 76, z0: -50, z1: -8 };
+export const SOUTHEAST_ROW_BOUNDS = { x0: 30, x1: 95, z0: 8, z1: 52 };
 export function eastRowReview(id?: string): HeroCam | null {
   const poses: Record<string, [number, number, number, number]> = {
+    SESOUTH: [72, 47, 0, 0],
+    SENORTH: [71, 19, 174, 0],
+    SEWEST: [45, 33, 6, 0],
+    SEGAP: [58, 28, 307, 0],
     ERSOUTH: [57, -20, 8, 2],
     ERNORTH: [66, -48, 215, 2],
     ERGAP: [51.5, -23, 25, 2],
@@ -174,8 +179,8 @@ export function eastRowReview(id?: string): HeroCam | null {
   const [x, z, yaw, pitch] = poses[id];
   return {
     id, x, z, yaw, pitch, y: x3Y(x, z) - 0.1 + 1.62, fov: 62, time: "midday",
-    label: "East row", photo: "",
-    note: "Diagnostic eye height only. No photograph shows these fronts. Openings are Base's generated ones.",
+    label: id.startsWith("SE") ? "South-east row" : "East row", photo: "",
+    note: "Diagnostic eye height only. No matched photograph of these fronts. Openings are Base's generated ones.",
   };
 }
 

@@ -15,10 +15,10 @@ import { resolveCoverage } from "./registry";
 const DROP = 0.1;
 const skeleton = map as unknown as Skeleton;
 
-function pick(ids: readonly string[]) {
+function pick(ids: readonly string[], patio = false) {
   return ids.map((id) => {
     const b = skeleton.buildings.find((o) => o.id === id);
-    if (!b?.floors) throw Error("Changed registry part " + id);
+    if (!b || (patio ? b.floors !== 0 : !(b.floors > 0))) throw Error("Changed registry part " + id);
     return b;
   });
 }
@@ -44,14 +44,15 @@ function found(mesh: Mesh, b: SkeletonBuilding) {
 
 export async function buildHouses(block: HouseBlock, stage: Scene, solids: P2[][], shared: Set<object>) {
   const shells = pick(block.shells), dressed = pick(block.frontsOnly ?? []);
-  const records = new Map(resolveCoverage(shells.map((b) => ({
+  const blocks = [...shells, ...pick(block.patios ?? [], true)];
+  const records = new Map(resolveCoverage(blocks.map((b) => ({
     sourceId: "building:" + b.id, source: "public/map/skeleton.json", confidence: "registry" as const,
-    evidence: [], access: "unknown" as const, parts: [{ id: "building:" + b.id, collision: true }],
+    evidence: [], access: "unknown" as const, parts: [{ id: "building:" + b.id, collision: b.floors > 0 }],
   }))).map((r) => [r.sourceId, r]));
 
   const massing = new Group();
   massing.name = block.id + "-massing";
-  addBuildings(stage, shells, skeleton.floorHeight, { silviaDatum: { x: 0, z: 0 } });
+  addBuildings(stage, blocks, skeleton.floorHeight, { silviaDatum: { x: 0, z: 0 } });
   for (const o of stage.children.slice()) {
     if (!(o instanceof Mesh)) {
       // Base's drawn roof outline is a plan aid, not part of the house.
@@ -61,7 +62,7 @@ export async function buildHouses(block: HouseBlock, stage: Scene, solids: P2[][
       (line.material as Material).dispose();
       continue;
     }
-    const b = shells.find((p) => o.name === "building:" + p.id);
+    const b = blocks.find((p) => o.name === "building:" + p.id);
     const record = records.get(o.name);
     if (!b || !record) throw Error("Unexpected part " + o.name);
     records.delete(o.name);

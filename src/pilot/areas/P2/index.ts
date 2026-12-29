@@ -1,3 +1,5 @@
+import { baseLayer } from "../../coverage/baseLoader";
+import { coastHouses, southeastRow } from "../../coverage/houseBlocks";
 import { southGarden } from "../L3";
 import { addBeach } from "../B3";
 import { addDetails } from "./details";
@@ -227,6 +229,7 @@ export async function buildCoast(
   };
   return {
     group,
+    base: baseLayer(group, [coastHouses(southeastRow)]),
     groundY,
     walkable,
     surfaceAt,
