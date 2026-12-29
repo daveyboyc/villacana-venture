@@ -7,7 +7,7 @@ Updated 29 December 2026. The coordinator is not scheduled yet.
 
 ## Full Base coverage · #549
 
-[Wave 1](resort-coverage/INHERITANCE.md) owns #730–733. A registers complete replacements. B shares the Juan Gris builder. C checks the actual scene. D [verified all 38 parts locally](reviews/wave1-D/README.md) and tested rollback, with no new access. Confirm live delivery on #549. Keep the four PR checkpoints and all earlier claims. No area or access grade changes in this wave.
+[Wave 1](resort-coverage/INHERITANCE.md) · #730–733 landed through #737, #735, #736 and [#734](https://github.com/daveyboyc/villacana-venture/pull/734). [Production](https://github.com/daveyboyc/villacana-venture/actions/runs/52495639880) at `4709dfc` reproduced [all four pergolas](reviews/wave1-D/README.md). Both Base modes retained all 38 parts when rollback removed them from Afterlight. Keep #650 and #651 open for the surrounding lane. No change to access or district grades.
 
 ## Picasso west steps · #662
 
