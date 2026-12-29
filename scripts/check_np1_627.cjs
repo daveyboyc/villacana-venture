@@ -5,6 +5,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const out = process.argv[2];
+assert(out, "Pass an output directory for the captures and reports");
 const base = process.env.PILOT_BASE || "http://127.0.0.1:4627";
 const np6 = [-162.35, 22.56], west = [-171.4514, 27.2117], deck = [-183.1, 24.6], lawn = [-170, 21.5];
 // Endpoints from NP1/plan.ts stairFrame and notchFrame, and #605 neighbour controls.
@@ -74,24 +75,29 @@ async function replay(browser, touch) {
       const start = position(), length = distance(start, target);
       const levels = [pose().ground];
       let blocked = 0, frames = 0, contact = false;
+      function sample() {
+        const p = position();
+        if (!world.walkable(...p)) blocked++;
+        const h = round(world.groundY(...p));
+        if (levels.at(-1) !== h) levels.push(h);
+        return p;
+      }
       player.yaw = forward ? heading(start, target) : heading(target, start);
       input(forward, true);
       try {
         while (++frames < 900) {
           await frame();
-          const p = position();
-          if (!world.walkable(...p)) blocked++;
-          const h = round(world.groundY(...p));
-          if (levels.at(-1) !== h) levels.push(h);
+          const p = sample();
           const progress = ((p[0]-start[0])*(target[0]-start[0]) + (p[1]-start[1])*(target[1]-start[1])) / length;
-          if (stop && !world.walkable(p[0]+.04*Math.sin(player.yaw), p[1]-.04*Math.cos(player.yaw))) {
+          // One collision substep ahead. Hold input until movement actually slows at the obstruction.
+          if (stop && player.speed < 1.5 && !world.walkable(p[0]+.08*Math.sin(player.yaw), p[1]-.08*Math.cos(player.yaw))) {
             contact = true;
             break;
           }
-          if (progress >= length-.12 || (frames > 3 && player.speed < .005)) break;
+          if ((!stop && progress >= length-.12) || progress >= length+.3 || (frames > 3 && player.speed < .005)) break;
         }
       } finally { input(forward, false); }
-      for (let i = 0; i < 90 && player.speed > .005; i++) await frame();
+      for (let i = 0; i < 90 && player.speed > .005; i++) { await frame(); sample(); }
       return { ...pose(), levels, frames, blocked, contact, remaining: round(distance(position(), target)) };
     }
     const walks = {}, shots = {};
@@ -150,7 +156,7 @@ function check({ walks, shots, errors }) {
     for (const leg of [outward, back]) assert(!leg.blocked && leg.frames < 900, name + " incomplete or blocked sample");
     assert(back.remaining < .25 && back.ground === start.ground, name + " return");
     if (kind === "stop") {
-      assert(outward.contact && outward.remaining > .15 && outward.remaining < Math.hypot(start.xyz[0]-walks[name].to[0],
+      assert(outward.contact && outward.remaining > .03 && outward.remaining < Math.hypot(start.xyz[0]-walks[name].to[0],
         start.xyz[2]-walks[name].to[1])-.1, name + " expected approach and stop");
     } else {
       assert(outward.remaining < .25, name + " approach");
