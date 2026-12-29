@@ -201,7 +201,7 @@ function unpack(survey) {
   for (const [id, g] of Object.entries(survey.regions)) {
     const bits = Buffer.from(g.bits, "base64"), raw = Buffer.from(g.y, "base64");
     const pick = bit => Uint8Array.from(bits, b => (b & bit ? 1 : 0));
-    regions[id] = { ...g, walk: pick(1), right: pick(2), down: pick(4),
+    regions[id] = { ...g, walk: pick(1), right: pick(2), down: pick(4), wallRight: pick(8), wallDown: pick(16),
       y: Float32Array.from({ length: bits.length }, (_, i) => raw.readInt16LE(i * 2) / 1000) };
   }
   return { step: survey.step, regions };
@@ -307,15 +307,18 @@ function connectivity(raw) {
   }
   // Drops no visitor could step down. Repeat the search without them to see what depends on one.
   const flat = graph.analyse(survey, raw.entry, { ledges: false });
+  const solid = graph.analyse(survey, raw.entry, { throughWalls: false });
   const size = (x, region) => x.comps.filter(c => c.region === region && c.status === "connected").reduce((n, c) => n + c.cells.length, 0) * raw.step ** 2;
   const area = Object.keys(raw.regions).map(region => ({ region, connected: Math.round(size(a, region)),
-    withoutLedges: Math.round(size(flat, region)),
+    withoutDrops: Math.round(size(flat, region)), withoutWallSteps: Math.round(size(solid, region)),
     isolated: Math.round(list.filter(i => i.region === region && i.kind === "isolated").reduce((n, i) => n + i.area, 0) * 10) / 10,
     pastAJoin: Math.round(list.filter(i => i.region === region && i.kind === "past-a-join").reduce((n, i) => n + i.area, 0) * 10) / 10 }));
   const drops = graph.drops(a).map(d => ({ ...d, owner: owner(d.at) }));
-  // Ground that is only reached over one of those drops.
-  const beyondDrops = graph.islands(flat, { minArea: 1 }).list.filter(i => graph.statusAt(a, i.region, ...i.centre) === "connected")
+  const walls = graph.throughWalls(a).map(d => ({ ...d, owner: owner(d.at) }));
+  // Ground that is only reached over one of those drops, or through one of those walls.
+  const onlyBy = other => graph.islands(other, { minArea: 1 }).list.filter(i => graph.statusAt(a, i.region, ...i.centre) === "connected")
     .map(i => ({ region: i.region, area: i.area, centre: i.centre, bounds: i.bounds, owner: owner(i.centre) }));
+  const beyondDrops = onlyBy(flat), beyondWalls = onlyBy(solid);
 
   const probes = inv.edges.filter(e => ["lead", "threshold", "closed-gate"].includes(e.kind)).map(e => ({
     id: e.id, kind: e.kind, access: e.access, areas: [e.area, ...e.neighbours], points: e.points,
@@ -323,6 +326,8 @@ function connectivity(raw) {
     end: graph.nearest(a, e.points[1], 0.3) ? "connected" : "not-connected",
     forward: graph.follow(a, e.points, 1), reverse: graph.follow(a, e.points, 1, true) }));
   const barriers = graph.boundaries(a, raw.sites.barriers);
+  // Ground the walk reaches although nobody has confirmed that the public may use it.
+  const unconfirmed = raw.sites.unconfirmed.map(u => ({ ...u, reached: graph.nearest(a, u.point, 0.5) !== null }));
   const controls = injected(survey, raw);
   const placed = routes.filter(r => r.status !== "unplaced");
   const report = { version: 1, revision: git("rev-parse", "HEAD"), base: git("rev-parse", "origin/main"),
@@ -340,8 +345,9 @@ function connectivity(raw) {
         directionsFollowed: placed.flatMap(r => [r.forward, r.reverse]).filter(x => x.outcome === "followed").length,
         accessUnknown: routes.filter(r => r.access === "unknown").length },
       destinations: { total: destinations.length, ...tally(destinations, "status"), accessUnknown: destinations.filter(d => d.access === "unknown").length },
-      barriers: tally(barriers, "outcome"), badLandings: a.bad.length },
-    joins, streets, routes, destinations, islands: list, drops, beyondDrops, views, barriers, probes, controls };
+      barriers: tally(barriers, "outcome"), badLandings: a.bad.length,
+      drops: drops.length, throughWalls: walls.length, groundBeyondWalls: Math.round(beyondWalls.reduce((n, w) => n + w.area, 0) * 10) / 10 },
+    joins, streets, routes, destinations, islands: list, drops, beyondDrops, throughWalls: walls, beyondWalls, views, barriers, unconfirmed, probes, controls };
   return { report, a };
 }
 
@@ -368,13 +374,15 @@ function injected(survey, raw) {
   return rows.map(r => ({ ...r, passed: r.expected === r.found }));
 }
 
-/** Walk to every reached place, join and named view and back, with the visitor's own Player and collision. */
+/** Walk to every reached place, join and named view and back, through no drawn wall, with the visitor's own Player and collision. */
 async function journeys(page, { report, a }) {
   const { point, region } = report.entry, entry = { region, point };
   const goals = [
     ...report.destinations.filter(d => d.status === "reached").map(d => ({ id: d.id, region: d.nearest.region, point: d.nearest.at })),
     ...report.joins.flatMap(j => j.regions.map((r, i) => ({ id: j.id + ":" + r, region: r, point: j.points[i] }))),
-    ...report.views.filter(v => v.status === "connected").map(v => ({ id: "view:" + v.id, region: v.region, point: v.point })),
+    ...report.views.filter(v => v.status === "connected").map(v => ({ id: "view:" + v.id, region: v.region,
+      // A camera can stand a little off the ground it looks along. Start from the ground beside it.
+      point: graph.nearest(a, v.point, 0.5, undefined, v.region).at })),
   ];
   const routes = goals.flatMap(g => [["out", entry, g], ["back", g, entry]].map(([way, u, v]) =>
     ({ id: g.id + ":" + way, path: graph.route(a, u, v) })));

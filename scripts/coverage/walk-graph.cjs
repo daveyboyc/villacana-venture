@@ -12,7 +12,7 @@ const LEDGE = 0.25; // a height change over one grid step that no visitor could 
  * survey = { step, regions: { [id]: { x0, z0, w, h, walk, right, down, y, cross: [[cell, to, x, z]] } } }
  * walk/right/down are 0/1 per cell. right and down say the step to the neighbour is open. y is metres.
  */
-function analyse(survey, entry, { ledges = true } = {}) {
+function analyse(survey, entry, { ledges = true, throughWalls = true } = {}) {
   const { step, regions } = survey;
   const comps = []; // { id, region, cells, bounds, sample, out: Map(component -> crossing count) }
   const label = {};
@@ -20,7 +20,7 @@ function analyse(survey, entry, { ledges = true } = {}) {
     const mark = (label[region] = new Int32Array(g.w * g.h).fill(-1));
     const crossing = new Map(g.cross.map((c) => [c[0], c]));
     g.crossing = crossing;
-    const open = (a, b, gate) => gate && g.walk[b] && (ledges || Math.abs(g.y[a] - g.y[b]) <= LEDGE);
+    const open = (a, b, gate) => gate && g.walk[b] && (throughWalls || !inWall(g, a, b)) && (ledges || Math.abs(g.y[a] - g.y[b]) <= LEDGE);
     for (let start = 0; start < mark.length; start++) {
       if (!g.walk[start] || mark[start] >= 0 || crossing.has(start)) continue;
       const id = comps.length, cells = [start], exits = new Set();
@@ -81,6 +81,12 @@ function analyse(survey, entry, { ledges = true } = {}) {
   for (const c of comps)
     c.status = there.has(c.id) ? (back.has(c.id) ? "connected" : "one-way-trap") : back.has(c.id) ? "exit-only" : "island";
   return { step, regions, label, comps, root, bad, land, entry };
+}
+
+/** Does the step between two neighbouring cells pass through a drawn wall? */
+function inWall(g, a, b) {
+  const [low, high] = a < b ? [a, b] : [b, a];
+  return (high === low + 1 ? g.wallRight : g.wallDown)?.[low];
 }
 
 function neighbours(g, c, open) {
@@ -285,6 +291,17 @@ function drops(a) {
   return found;
 }
 
+/** Places where an open step passes through a drawn wall, grouped by place. */
+function throughWalls(a) {
+  const found = [];
+  for (const [region, g] of Object.entries(a.regions)) for (const [c, n] of g.through || []) {
+    const at = spot(g, c, a.step), group = found.find((f) => f.region === region && dist(f.at, at) < 5);
+    if (!group) found.push({ region, at, steps: 1, objects: [g.meshes[n]] });
+    else if (++group.steps && !group.objects.includes(g.meshes[n])) group.objects.push(g.meshes[n]);
+  }
+  return found.sort((p, q) => q.steps - p.steps);
+}
+
 /** Barriers that must hold. A leak is an open step across the line, or connected ground on the private side. */
 function boundaries(a, barriers) {
   return barriers.map((b) => {
@@ -311,40 +328,56 @@ function boundaries(a, barriers) {
   });
 }
 
-/** Shortest open path between two spots, as [region, x, z] points, for a real walk over it. */
+/** Every open step as flat cell numbers, once per analysis. Steps through a drawn wall are kept apart. */
+function mesh(a) {
+  if (a.mesh) return a.mesh;
+  const base = {}, names = Object.keys(a.regions);
+  let size = 0;
+  for (const r of names) { base[r] = size; size += a.regions[r].walk.length; }
+  const links = new Int32Array(size * 4).fill(-1), walled = new Uint8Array(size * 4), snug = new Uint8Array(size);
+  for (const r of names) {
+    const g = a.regions[r];
+    for (let c = 0; c < g.walk.length; c++) {
+      if (!g.walk[c]) continue;
+      const near = neighbours(g, c, (_, b, gate) => gate && g.walk[b]);
+      snug[base[r] + c] = near.length < 4 ? 1 : 0;
+      near.forEach((n, i) => {
+        const cross = g.crossing.get(n), at = cross ? a.land(cross[1], cross[2], cross[3]) : n;
+        if (at < 0) return;
+        links[(base[r] + c) * 4 + i] = base[cross ? cross[1] : r] + at;
+        walled[(base[r] + c) * 4 + i] = inWall(g, c, n) ? 1 : 0;
+      });
+    }
+  }
+  return (a.mesh = { base, names, size, links, walled, snug });
+}
+
+/** Shortest open path between two spots that passes through no drawn wall, as [region, x, z] points. */
 function route(a, from, to) {
   const start = a.land(from.region, ...from.point), goal = a.land(to.region, ...to.point);
   if (start < 0 || goal < 0) return null;
-  const key = (r, c) => r + ":" + c, prev = new Map([[key(from.region, start), null]]);
+  const { base, names, size, links, walled, snug } = mesh(a);
+  const prev = new Int32Array(size).fill(-1), first = base[from.region] + start, end = base[to.region] + goal;
+  prev[first] = first;
   // Keep off the edges where possible: skim cells beside a blocked one only when there is no other way.
-  const snug = {};
-  for (const [r, g] of Object.entries(a.regions)) {
-    snug[r] = (c) => {
-      let n = 0;
-      neighbours(g, c, (_, b, gate) => { if (gate && g.walk[b]) n++; return false; });
-      return n < 4;
-    };
-  }
-  let now = [[from.region, start]], later = [];
+  let now = [first], later = [];
   while (now.length || later.length) {
     if (!now.length) { now = later; later = []; }
     const next = [];
-    for (const [region, c] of now) {
-      if (region === to.region && c === goal) {
+    for (const c of now) {
+      if (c === end) {
         const path = [];
-        for (let k = key(region, c); k; k = prev.get(k)) {
-          const [r, n] = k.split(":");
-          path.push([r, ...spot(a.regions[r], Number(n), a.step)]);
+        for (let k = c; ; k = prev[k]) {
+          const r = names.findLast((n) => base[n] <= k);
+          path.push([r, ...spot(a.regions[r], k - base[r], a.step)]);
+          if (k === first) return path.reverse();
         }
-        return path.reverse();
       }
-      const g = a.regions[region];
-      for (const n of neighbours(g, c, (_, b, gate) => gate && g.walk[b])) {
-        const cross = g.crossing.get(n);
-        const at = cross ? [cross[1], a.land(cross[1], cross[2], cross[3])] : [region, n];
-        if (at[1] < 0 || prev.has(key(...at))) continue;
-        prev.set(key(...at), key(region, c));
-        (snug[at[0]](at[1]) ? later : next).push(at);
+      for (let i = c * 4; i < c * 4 + 4; i++) {
+        const n = links[i];
+        if (n < 0 || walled[i] || prev[n] >= 0) continue;
+        prev[n] = c;
+        (snug[n] ? later : next).push(n);
       }
     }
     now = next;
@@ -384,4 +417,4 @@ function edit(survey, region, change) {
   return { ...survey, regions: { ...survey.regions, [region]: next } };
 }
 
-module.exports = { analyse, islands, nearest, statusAt, follow, coverageOf, gaps, drops, boundaries, route, inject, project, spot, LEDGE };
+module.exports = { analyse, islands, nearest, statusAt, follow, coverageOf, gaps, drops, throughWalls, boundaries, route, inject, project, spot, LEDGE };

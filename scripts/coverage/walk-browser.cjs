@@ -12,6 +12,7 @@ async function sites() {
   const [a, b] = coastalGate.points;
   const span = Math.hypot(a[0] - b[0], a[1] - b[1]);
   const { beachGate } = await import("/src/seafront-fence.ts");
+  const { stairFrame, stair } = await import("/src/pilot/areas/NP1/plan.ts");
   const guillermo = base.streets.find(s => s.id === "guillermo").points;
   const leaf = [-1, 1].map(d => beachGate.at.map((v, i) => v + d * beachGate.along[i] * 0.625));
   const side = d => [(a[0] + b[0]) / 2 + d * (b[1] - a[1]) / span,
@@ -26,6 +27,10 @@ async function sites() {
     dali: [side(1.55), side(-1.55)],
     // Jorge's paving stops on the way to this bend (#645).
     guillermo: [guillermo[1], guillermo[2]],
+    unconfirmed: [
+      { id: "north-pool-gateway-patio", source: "data/raised_terraces.json", issue: 627,
+        point: toWorld(stairFrame, stair.run + 0.6, 0) },
+    ],
     barriers: [
       { id: "mp2-threshold", access: "restricted", source: "data/middle_pool_lane_frontages.json",
         line: doorway.along.map(s => at(s, doorway.across[1])), inside: at(threshold, doorway.across[1]), insideRadius: 0.5 },
@@ -175,12 +180,68 @@ async function surveyBuild([region, step, coarse, box]) {
       if (j) cross.push([c, j.to, ...j.spot]);
     }
   }
+  // Drawn walls the collision ignores. Slice every tall opaque face a metre above the ground and flag the steps
+  // that cross one. Faces under 0.6 m high and instanced copies (leaves, tiles, rails) are left out.
+  const { group } = window.__pilot.builds()[region];
+  const walls = new Map(), names = [];
+  group.updateMatrixWorld(true);
+  group.traverseVisible(o => {
+    if (!o.isMesh || o.isInstancedMesh || !o.geometry.getAttribute("position")) return;
+    const solid = [o.material].flat().every(m => m.visible && m.colorWrite && m.opacity >= 0.95 && !m.alphaTest);
+    if (!solid) return;
+    const at = o.geometry.getAttribute("position"), index = o.geometry.index, m = o.matrixWorld.elements;
+    const count = index ? index.count : at.count, owner = [];
+    for (let n = o; n && n !== group; n = n.parent) if (n.name) owner.push(n.name);
+    const name = names.push(owner.slice(0, 2).join(" in ") || "unnamed") - 1;
+    const v = n => {
+      const i = index ? index.getX(n) : n, a = at.getX(i), b = at.getY(i), c = at.getZ(i);
+      return [m[0] * a + m[4] * b + m[8] * c + m[12], m[1] * a + m[5] * b + m[9] * c + m[13], m[2] * a + m[6] * b + m[10] * c + m[14]];
+    };
+    for (let n = 0; n + 2 < count; n += 3) {
+      const t = [v(n), v(n + 1), v(n + 2)], ys = t.map(q => q[1]);
+      const top = Math.max(...ys), foot = Math.min(...ys);
+      if (top - foot < 0.6) continue;
+      const mx = (t[0][0] + t[1][0] + t[2][0]) / 3, mz = (t[0][2] + t[1][2] + t[2][2]) / 3;
+      if (mx < X(-20) || mx > X(w + 20) || mz < Z(-20) || mz > Z(h + 20)) continue;
+      const level = groundY(mx, mz) + 1;
+      if (!(foot < level && top > level)) continue;
+      const cut = [];
+      for (let e = 0; e < 3; e++) {
+        const p = t[e], q = t[(e + 1) % 3];
+        if ((p[1] < level) === (q[1] < level)) continue;
+        const f = (level - p[1]) / (q[1] - p[1]);
+        cut.push(p[0] + f * (q[0] - p[0]), p[2] + f * (q[2] - p[2]));
+      }
+      if (cut.length !== 4) continue;
+      const seg = [...cut, name], long = Math.max(1, Math.ceil(Math.hypot(cut[2] - cut[0], cut[3] - cut[1]) * 4)), cells = new Set();
+      for (let i = 0; i <= long; i++) cells.add(Math.floor(cut[0] + (cut[2] - cut[0]) * i / long) + ":" + Math.floor(cut[1] + (cut[3] - cut[1]) * i / long));
+      for (const key of cells) walls.has(key) ? walls.get(key).push(seg) : walls.set(key, [seg]);
+    }
+  });
+  const turn = (ax, az, bx, bz, cx, cz) => (bx - ax) * (cz - az) - (bz - az) * (cx - ax);
+  const wallBetween = (ax, az, bx, bz) => {
+    for (const key of new Set([Math.floor(ax) + ":" + Math.floor(az), Math.floor(bx) + ":" + Math.floor(bz)]))
+      for (const [px, pz, qx, qz, name] of walls.get(key) || [])
+        if (turn(ax, az, bx, bz, px, pz) * turn(ax, az, bx, bz, qx, qz) < 0 && turn(px, pz, qx, qz, ax, az) * turn(px, pz, qx, qz, bx, bz) < 0) return name;
+    return -1;
+  };
+  const through = [];
+  for (let c = 0; c < bits.length; c++) if (bits[c] & 1) {
+    const x = X(c % w), z = Z(Math.floor(c / w));
+    for (const [open, n, dx, dz, flag] of [[2, c + 1, step, 0, 8], [4, c + w, 0, step, 16]]) {
+      if (!(bits[c] & open) || !(bits[n] & 1)) continue;
+      const name = wallBetween(x, z, x + dx, z + dz);
+      if (name >= 0) { bits[c] |= flag; through.push([c, name]); }
+    }
+  }
+  const used = [...new Set(through.map(t => t[1]))];
   const pack = bytes => {
     let s = "";
     for (let i = 0; i < bytes.length; i += 32768) s += String.fromCharCode(...bytes.subarray(i, i + 32768));
     return btoa(s);
   };
-  return { x0, z0, w, h, bits: pack(bits), y: pack(new Uint8Array(y.buffer)), cross, ms: Math.round(performance.now() - started) };
+  return { x0, z0, w, h, bits: pack(bits), y: pack(new Uint8Array(y.buffer)), cross,
+    through: through.map(([c, n]) => [c, used.indexOf(n)]), meshes: used.map(n => names[n]), ms: Math.round(performance.now() - started) };
 }
 
 // The visitor's own Player class over a planned path, with real collision and joins but no drawing.

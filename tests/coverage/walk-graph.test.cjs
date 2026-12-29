@@ -146,3 +146,12 @@ test("a drop the walk allows is listed once with its height, and a normal step i
   g.y = g.y.map(v => v * 0.17);
   assert.equal(graph.drops(graph.analyse(survey({ a: g }), entry)).length, 0);
 });
+
+test("ground reached only through a drawn wall is separated on request and the wall is named", () => {
+  const g = build(["......"]);
+  Object.assign(g, { wallRight: Uint8Array.from([0, 0, 1, 0, 0, 0]), wallDown: new Uint8Array(6), through: [[2, 0]], meshes: ["long wall"] });
+  const s = survey({ a: g }), a = graph.analyse(s, entry);
+  assert.equal(status(a, "a", 5, 0), "connected");
+  assert.equal(status(graph.analyse(s, entry, { throughWalls: false }), "a", 5, 0), "island");
+  assert.deepEqual(graph.throughWalls(a), [{ region: "a", at: [2, 0], steps: 1, objects: ["long wall"] }]);
+});
