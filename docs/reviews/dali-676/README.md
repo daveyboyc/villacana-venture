@@ -4,11 +4,11 @@
 
 **Keep #676 open.** The historical gap was between an older model edge and a mapped lane. Today's Base landing reaches that lane in plan. The survey samples used for the ramp height are elsewhere. Afterlight still stops near Eva. Preserve the Eva turn, raised parking, island, drain and private thresholds. This investigation changes no geometry, permissions or grades.
 
-[Independent review and both lights](independent/README.md) · [Reproduce both approaches](replay/README.md) · [Trace the Eva turn and return](replay/routes.json)
+[Inspect the ramp](independent/patricia/README.md) · [Independent review and both lights](independent/README.md) · [Reproduce both approaches](replay/README.md) · [Trace the Eva turn and return](replay/routes.json)
 
 ## Where the 3.7 m came from
 
-Run `node docs/reviews/dali-676/mouth.mjs` after `npm ci`. The [probe](mouth.mjs) uses [Base's kerb frame](../../../src/door-sills.ts), with metres along Dalí towards Jorge (`s`) and across towards the houses (`c`). It inverts the rounded axes of `kerbPoint`. The coordinates below describe the model at `c169cf4`. The [street map](../../../data/street_layout.json) gives only about 1–2 m precision.
+Run `node docs/reviews/dali-676/mouth.mjs` after `npm ci`. The [probe](mouth.mjs) uses [Base's kerb frame](../../../src/door-sills.ts), with metres along Dalí towards Jorge (`s`) and across towards the houses (`c`). It inverts the rounded axes of `kerbPoint`. The coordinates below describe the model at `c169cf4`. The probe returned identical measurements at the `4709dfc` integration. The [street map](../../../data/street_layout.json) gives only about 1–2 m precision.
 
 | Landmark | Station s | What to compare |
 |---|---:|---|

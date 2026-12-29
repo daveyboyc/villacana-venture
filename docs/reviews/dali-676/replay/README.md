@@ -1,6 +1,6 @@
 # Replaying the Eva and Dalí stops
 
-[Field guide](../README.md) · [#676](https://github.com/daveyboyc/villacana-venture/issues/676) · [Original Dalí audit](../../../coverage/areas/dali/README.md)
+[Field guide](../README.md) · [Independent Inspect comparison](../independent/patricia/README.md) · [#676](https://github.com/daveyboyc/villacana-venture/issues/676) · [Original Dalí audit](../../../coverage/areas/dali/README.md)
 
 The [browser check](check.cjs) expects **two failed approaches and two successful retreats**. A successful test reproduces these limits. It grants no walking access.
 
@@ -74,3 +74,18 @@ All six Elena controls loaded on walkable ground in both lights. At golden hour 
 | H12 | [2800](../../../../public/photos-ref/IMG_2800.jpg) | [Corner](H12-midday.jpg) | [Corner](H12-golden.jpg) | Fan palms below the street sign |
 | H11 | [2286](../../../../public/photos-ref/IMG_2286.jpg) | [Cervantes](H11-midday.jpg) | [Cervantes](H11-golden.jpg) | Drain across the foot of ramp and steps |
 | H6 | [2974](../../../../public/photos-ref/IMG_2974.jpg) | [North](H6-midday.jpg) | [North](H6-golden.jpg) | Open view to the gate past the side grille |
+
+## Inspect at the turn and the ramp
+
+The [Inspect camera log](base.json) records the rendered mode, lens, bearing and position. At the two stops the same X/Z and angles show different ground. Each scene uses its own standing surface and vertical datum. Use the [field checks](../README.md) to resolve levels. All nine frames matched without page errors. The three lighting checks confirmed the Afterlight finish on the detailed scene. Low sunlight throws long shadows across the Eva tiles and puts the Patricia grate in shade.
+
+| View | Layout | Details | Lighting | What to compare |
+|---|---|---|---|---|
+| Eva descent | [D2E](D2E-layout.jpg) | [D2E](D2E-details.jpg) | [D2E](D2E-lighting.jpg) | Broad diagonal paving and a raised bed with two bushes at right. The player stops at the short run of tiles in Afterlight. |
+| Dalí aisle | [D2R](D2R-layout.jpg) | [D2R](D2R-details.jpg) | [D2R](D2R-lighting.jpg) | The lower strip and verge run along the left towards a lamp and parked cars. The dashed line in Layout gives no evidence of walking access. |
+| Patricia | [Mouth](Patricia-layout.jpg) | [Mouth](Patricia-details.jpg) | [Mouth](Patricia-lighting.jpg) | The green hatch lies between the lamp and the ramp. A transverse grate spans the white edges. Compare [2701](../../../../public/photos-ref/IMG_2701.jpg) and [2293](../../../../public/photos-ref/IMG_2293.jpg). |
+
+
+## Integration checks
+
+A fresh browser at `bfd0642` after the North Pool changes repeated both input diagnostics and the mapped trace. The full trace matched [routes.json](routes.json) byte for byte. The later Picasso steps and Juan Gris integrations change X3. All 13 Dalí, Patricia and Eva west footpath records still match at `4709dfc`. The frames above belong to the named earlier checkouts. See [the issue](https://github.com/daveyboyc/villacana-venture/issues/676) for the production build and replay.

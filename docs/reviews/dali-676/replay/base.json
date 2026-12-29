@@ -1,0 +1,186 @@
+{
+ "browser": "156.0.8078.79",
+ "cameras": [
+  {
+   "pose": [
+    -164.08363,
+    122.7668,
+    154,
+    -42
+   ],
+   "file": "D2E-layout.jpg",
+   "position": [
+    -164.08363,
+    2.948884650000002,
+    122.7668
+   ],
+   "yaw": 154.00000000000003,
+   "pitch": -42,
+   "fov": 62,
+   "light": "daylight",
+   "details": "off",
+   "finish": "none"
+  },
+  {
+   "pose": [
+    -174.11664,
+    123.39781,
+    154,
+    -9
+   ],
+   "file": "D2R-layout.jpg",
+   "position": [
+    -174.11664,
+    2.739721400000002,
+    123.39781
+   ],
+   "yaw": 154.00000000000003,
+   "pitch": -9,
+   "fov": 62,
+   "light": "daylight",
+   "details": "off",
+   "finish": "none"
+  },
+  {
+   "pose": [
+    -157,
+    157,
+    60,
+    -13
+   ],
+   "file": "Patricia-layout.jpg",
+   "position": [
+    -157,
+    2.64212782394684,
+    157
+   ],
+   "yaw": 59.99999999999999,
+   "pitch": -13.000000000000002,
+   "fov": 62,
+   "light": "daylight",
+   "details": "off",
+   "finish": "none"
+  },
+  {
+   "pose": [
+    -164.08363,
+    122.7668,
+    154,
+    -42
+   ],
+   "file": "D2E-details.jpg",
+   "position": [
+    -164.08363,
+    2.948884650000002,
+    122.7668
+   ],
+   "yaw": 154.00000000000003,
+   "pitch": -42,
+   "fov": 62,
+   "light": "daylight",
+   "details": "done",
+   "finish": "none"
+  },
+  {
+   "pose": [
+    -174.11664,
+    123.39781,
+    154,
+    -9
+   ],
+   "file": "D2R-details.jpg",
+   "position": [
+    -174.11664,
+    2.739721400000002,
+    123.39781
+   ],
+   "yaw": 154.00000000000003,
+   "pitch": -9,
+   "fov": 62,
+   "light": "daylight",
+   "details": "done",
+   "finish": "none"
+  },
+  {
+   "pose": [
+    -157,
+    157,
+    60,
+    -13
+   ],
+   "file": "Patricia-details.jpg",
+   "position": [
+    -157,
+    2.64212782394684,
+    157
+   ],
+   "yaw": 59.99999999999999,
+   "pitch": -13.000000000000002,
+   "fov": 62,
+   "light": "daylight",
+   "details": "done",
+   "finish": "none"
+  },
+  {
+   "pose": [
+    -164.08363,
+    122.7668,
+    154,
+    -42
+   ],
+   "file": "D2E-lighting.jpg",
+   "position": [
+    -164.08363,
+    2.948884650000002,
+    122.7668
+   ],
+   "yaw": 154.00000000000003,
+   "pitch": -42,
+   "fov": 62,
+   "light": "afterlight",
+   "details": "done",
+   "finish": "afterlight"
+  },
+  {
+   "pose": [
+    -174.11664,
+    123.39781,
+    154,
+    -9
+   ],
+   "file": "D2R-lighting.jpg",
+   "position": [
+    -174.11664,
+    2.739721400000002,
+    123.39781
+   ],
+   "yaw": 154.00000000000003,
+   "pitch": -9,
+   "fov": 62,
+   "light": "afterlight",
+   "details": "done",
+   "finish": "afterlight"
+  },
+  {
+   "pose": [
+    -157,
+    157,
+    60,
+    -13
+   ],
+   "file": "Patricia-lighting.jpg",
+   "position": [
+    -157,
+    2.64212782394684,
+    157
+   ],
+   "yaw": 59.99999999999999,
+   "pitch": -13.000000000000002,
+   "fov": 62,
+   "light": "afterlight",
+   "details": "done",
+   "finish": "afterlight"
+  }
+ ],
+ "errors": []
+}
