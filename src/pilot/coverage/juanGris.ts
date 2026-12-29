@@ -1,4 +1,4 @@
-import { BufferAttribute, Group, Mesh, type Material } from "three";
+import { BoxGeometry, BufferAttribute, Group, Mesh, type Material } from "three";
 import groundPlan from "../../../data/ground_plan_north_lanes.json";
 import { buildJuanGrisPergolas, juanGrisPergolas, juanGrisPergolaPostRings } from "../../shared/juanGrisPergolas";
 import { buildLoiraWall, wallData } from "../../shared/loiraGeometry";
@@ -101,6 +101,19 @@ export function buildInheritedJuanGris(m: Mats, terrain: Material) {
   const seam = wallData.points.findIndex(([x,z]) => x === -153 && z === -43);
   if (seam < 1) throw Error("Missing Loira wall handoff");
   const wall = buildLoiraWall(x3Y, { plaster:m.painted, iron:m.ironBlack, tile:m.terracotta }, seam);
+  // The Loira coping falls away by 45 mm near the east end of the west
+  // cap. Bed that end in plaster without moving or resizing any Base part.
+  const cap = beams.children.find(o => o.userData.partId === "juan-gris-pergola-west:wall");
+  if (cap instanceof Mesh && cap.visible) {
+    const { width, height, depth } = cap.geometry.parameters;
+    const bed = new Mesh(new BoxGeometry(width * 0.30, 0.065, depth - 0.02), m.painted);
+    bed.name = "loira-coping-bed";
+    bed.rotation.copy(cap.rotation);
+    bed.position.copy(cap.position);
+    bed.translateX(width * 0.35);
+    bed.translateY(-height / 2 - 0.031);
+    wall.add(bed);
+  }
   root.add(beams, wall, ...supportStrip(m,terrain));
   root.traverse(obj => {
     if (obj instanceof Mesh) {

@@ -34,8 +34,13 @@ test("Juan Gris inherits every component and preserves off-route supports", asyn
     // The east cap sits on X3's authored wall and is checked in the complete browser scene.
     if (partId.endsWith(":wall") && !sourceId.endsWith("-east")) {
       caps++;
-      const hit = ray.intersectObject(wall)[0];
-      assert(hit && hit.point.y >= bottom.y && hit.point.y < bottom.y + 0.15, partId);
+      for (const fraction of [-0.48, -0.25, 0, 0.25, 0.48]) {
+        const {width, height} = mesh.geometry.parameters;
+        const p = mesh.localToWorld(new Vector3(fraction * width, -height / 2, 0));
+        ray.ray.origin.copy(p).y += 1;
+        const hit = ray.intersectObject(wall)[0];
+        assert(hit && hit.point.y >= p.y - 0.001 && hit.point.y < p.y + 0.15, partId + " at " + fraction);
+      }
     }
   }
   assert.equal(ids.size, 38);
