@@ -236,6 +236,8 @@ export function buildE1(m: Mats, terrain: Material) {
     mesh.receiveShadow = true;
     mesh.castShadow = mat !== terrain;
     mesh.name = "E1-" + mat.name;
+    mesh.userData.walkSolid = mat === m.stucco || mat === m.painted || mat === m.timber || mat === m.timberDark ||
+      mat === m.bark || mat === m.timberGreen || mat === m.foliageCore;
     group.add(mesh);
   }
   group.add(buildX3(m, terrain));

@@ -62,6 +62,7 @@ export function addSeafrontFence(scene: THREE.Scene, groundAt: (x: number, z: nu
     const meshPaint = new THREE.MeshStandardMaterial({ color: data.rampWall.mesh.paint, roughness: 0.6 });
     const panels = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), meshPaint, wires.length);
     wires.forEach((m, i) => panels.setMatrixAt(i, m)); panels.castShadow = true; panels.name = "seafront-mesh-fence"; group.add(panels);
+    panels.userData.walkSolid = true;
   }
   // Railings: a low sandstone plinth, square posts, a top rail and close vertical bars between them, all dark green.
   const rail = pieces[3], bars: THREE.Matrix4[] = [];

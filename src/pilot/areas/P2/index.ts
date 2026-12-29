@@ -16,7 +16,7 @@ import {
   coastalParkingEnd,
   coastalOuterApron,
 } from "../../../coastal-gate";
-import { closestOnSegment, pointInRing } from "../../../geom";
+import { closestOnSegment, pointInRing, Solids } from "../../../geom";
 import { laneDrop, loweredRoads } from "../../../lowered-lanes";
 import { addPaseoWall, paseoWallRings } from "../../../paseo-wall";
 import { poolGroundY } from "../../../pool-levels";
@@ -76,7 +76,7 @@ export async function buildCoast(
     throw new Error("Missing coastal boundaries");
   const sf = map.seafront;
   const line = sf.paseo.points.slice(1, 65); // D2 apron through Picasso mouth
-  const sea = makeSeaside(sf, map.viewRotation);
+  const sea = makeSeaside(sf, map.viewRotation, { gradeWest: true });
   const roads = loweredRoads(map.boundaryReference);
   const inland = (x: number, z: number) => {
     const h = siteY(x, z) + poolGroundY(x, z) + laneDrop(roads, x, z);
@@ -176,7 +176,8 @@ export async function buildCoast(
     ...coastalClosedGateRings(),
     ...seafrontFenceRings(),
     ...paseoWallRings(),
-  ].map((ring) => [...ring, ring[0]]);
+  ];
+  const clearWalls = new Solids(walls).clearance(0.23);
   const [gx, gz] = beachGate.at,
     [ax, az] = beachGate.along;
   // Bridge the 0.5 m recess between the garden apron and the crossfall.
@@ -207,6 +208,12 @@ export async function buildCoast(
   bindCoastMaterials(group);
   south.basin(group);
   group.add(new THREE.HemisphereLight(0xfffaff, 0xe4caa8, 0.9));
+  const blocked = (x: number, z: number) => {
+    const dx = x - gx, dz = z - gz;
+    return (Math.abs(dz * ax - dx * az) < 0.44 && Math.abs(dx * ax + dz * az) < 1.1) ||
+      posts.some(([u, v]) => Math.hypot(u - x, v - z) < 0.32) ||
+      !clearWalls(x, z);
+  };
   const walkable = (x: number, z: number) => {
     const dx = x - gx,
       dz = z - gz;
@@ -222,12 +229,7 @@ export async function buildCoast(
       !pointInRing(x, z, coastalParkingEnd)
     )
       return false;
-    if (Math.abs(across) < 0.44 && Math.abs(dx * ax + dz * az) < 1.1)
-      return false;
-    if (posts.some(([u, v]) => Math.hypot(u - x, v - z) < 0.32)) return false;
-    return !walls.some(
-      (ring) => pointInRing(x, z, ring) || distance(ring, x, z) < 0.23,
-    );
+    return !blocked(x, z);
   };
   return {
     group,
@@ -266,6 +268,7 @@ export async function buildCoast(
     ]),
     groundY,
     walkable,
+    reserved: (x, z) => south.reserved(x, z) || beach.reserved(x, z) || blocked(x, z),
     surfaceAt,
     coverAt: () => 0,
     airs: [],

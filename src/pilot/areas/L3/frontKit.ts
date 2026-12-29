@@ -68,6 +68,7 @@ export class FrontKit {
     for (const [finish, list] of this.parts) {
       const mesh = new T.Mesh(mergeGeometries(list)!, finishes[finish]);
       mesh.name = `${name}:${finish}`;
+      mesh.userData.walkSolid = finish === "white";
       mesh.castShadow = mesh.receiveShadow = true;
       group.add(mesh);
     }

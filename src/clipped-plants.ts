@@ -116,6 +116,7 @@ export type ClippedHedgeOptions = { length: number; depth: number; height: numbe
 export function clippedHedge(o: ClippedHedgeOptions): THREE.Group {
   const rng = seeded(o.seed), f = new Foliage(rng);
   const { mesh, surface } = hull(o.length * 0.56, o.height, o.depth * 0.5, o.clip ?? 4.5, rng, o.inside ?? "#24391f", 0.035);
+  mesh.userData.walkSolid = true;
   f.add(mesh);
   const greens = o.greens ?? ["#3b5631", "#4b6a37", "#58783f"], area = 2 * o.length * o.height + o.length * o.depth + 2 * o.depth * o.height;
   for (let i = 0, n = Math.round(area * (o.density ?? 260)); i < n; i++) {

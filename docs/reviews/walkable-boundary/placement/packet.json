@@ -1,0 +1,1032 @@
+{
+  "id": "boundary-791-20261229",
+  "feature": "walkable_boundary.json:walkable-boundary",
+  "task": "afterlight-walkable-boundary",
+  "author": "Codex b405818f",
+  "checked": "2026-12-29",
+  "frame": "map-metres-east-south",
+  "toleranceM": 2,
+  "limitations": "Unapproved. The outline reproduces the owner trace. Section uncertainty exceeds 2 m. Nulls are missing observations.",
+  "snapshot": {
+    "model": "0f61beb6fa409929fd6f3c5ba9b241b981771abed3bbfabecdabb59ab90ec6d7",
+    "context": "82500c265b52623baeeb23af20299f91c8e080df3162283b938b04ca6c459335",
+    "sources": {
+      "map:ground": {
+        "bounds": "751567801539d3b746957cf657426e2ca5138072b1b8c7687365799fbcac3b29",
+        "pixels": "1de68eeff912ac3de2f4fc411df6bdbfccc74e41054cb06ce2eb2e3fefad5815"
+      }
+    }
+  },
+  "overlay": {
+    "path": "docs/reviews/walkable-boundary/overlay-aerial.jpg",
+    "sha256": "f3dcf5fd2a2e607b25a69ede4f7d62116c37be875e137940c9cf2325853b1c37"
+  },
+  "comparison": {
+    "path": "docs/reviews/walkable-boundary/placement/comparison.md",
+    "sha256": "cd070bda6769e43cd861fe34667e01e12309399b8fa685489f8a429ce73c26b6"
+  },
+  "render": {
+    "path": "docs/reviews/walkable-boundary/placement/west-road.png",
+    "sha256": "d8b5429d0579840ec25587a6f0cb0f2875ed1ed56f01021405513e44d946b230"
+  },
+  "mapRender": {
+    "path": "docs/reviews/walkable-boundary/placement/coverage.png",
+    "sha256": "8aeb9b21909e959ec535ddcd4fd14d94dbeee000d67a28c7bb2784fa0a7f280f"
+  },
+  "traceInputs": [
+    {
+      "path": "data/walkable_boundary.json",
+      "sha256": "d81c5fcf6529787b6af98c6e3108261310a7bbe7a8adfe675cba5cf537cbc7f7"
+    },
+    {
+      "path": "scripts/build_walkable_boundary.py",
+      "sha256": "a144c488d94a56512499c4c5587a6145e1815bf4d23985add4bf57d8b8f502c4"
+    },
+    {
+      "path": "docs/reviews/walkable-boundary/markup-1.jpg",
+      "sha256": "c096c0ee536cd9c575bd73c8a03dcfbf326e913688e0cc53349f04be04888250"
+    },
+    {
+      "path": "docs/reviews/walkable-boundary/markup-2-paseo-east.jpg",
+      "sha256": "2c7d515d0bd7c7ed74d06f720e0f88ddca5b3cbd7bf7934379b8c189cc12d29d"
+    },
+    {
+      "path": "docs/reviews/walkable-boundary/overlay-markup-1.jpg",
+      "sha256": "9ce53c82f868e82d40aea19867b795a7ef88d4406847b61725fcf4223757fc07"
+    },
+    {
+      "path": "docs/reviews/walkable-boundary/overlay-markup-2.jpg",
+      "sha256": "ce5045fb9f3ea9177fa7b83376b8d5bddee52afe7c437c0ec8a53e018039c1a5"
+    }
+  ],
+  "sourceAssessments": [
+    {
+      "source": "map:ground",
+      "result": "limited",
+      "canEstablish": "Pool landmarks, visible roads and the wet sand band within the Esri frame.",
+      "cannotEstablish": "David's virtual line at physical accuracy, hidden kerbs, off-image bridge, sea or northern closure."
+    }
+  ],
+  "registration": {
+    "method": "georeferenced",
+    "source": "map:ground",
+    "transform": [
+      0.24015625000000002,
+      0,
+      0,
+      0.24016183035714286,
+      -332.27,
+      -98.38
+    ],
+    "controls": [
+      {
+        "id": "north-west",
+        "source": "map:ground",
+        "modelFeature": "pool:north",
+        "identification": "north pool, west extremity of water against coping",
+        "sourcePixel": [
+          620,
+          507
+        ],
+        "sourcePoint": [
+          -183.37312499999996,
+          23.38204799107143
+        ],
+        "mapPoint": [
+          -182.5,
+          22.78
+        ],
+        "uncertaintyM": 0.73
+      },
+      {
+        "id": "middle-south",
+        "source": "map:ground",
+        "modelFeature": "pool:middle",
+        "identification": "middle pool, south extremity of water against coping",
+        "sourcePixel": [
+          849,
+          813
+        ],
+        "sourcePoint": [
+          -128.37734374999997,
+          96.87156808035715
+        ],
+        "mapPoint": [
+          -127.29,
+          96.31
+        ],
+        "uncertaintyM": 0.73
+      },
+      {
+        "id": "south-north",
+        "source": "map:ground",
+        "modelFeature": "pool:south",
+        "identification": "south pool, north extremity of water against coping",
+        "sourcePixel": [
+          997,
+          1174
+        ],
+        "sourcePoint": [
+          -92.83421874999996,
+          183.5699888392857
+        ],
+        "mapPoint": [
+          -92.12,
+          182.77
+        ],
+        "uncertaintyM": 0.73
+      }
+    ],
+    "validation": [
+      {
+        "id": "toddler-south",
+        "source": "map:ground",
+        "modelFeature": "pool:toddler",
+        "identification": "toddler pool, south extremity of water against coping",
+        "sourcePixel": [
+          1340,
+          769
+        ],
+        "sourcePoint": [
+          -10.460624999999936,
+          86.30444754464287
+        ],
+        "mapPoint": [
+          -9.67,
+          86.43
+        ],
+        "uncertaintyM": 0.73
+      },
+      {
+        "id": "south-west",
+        "source": "map:ground",
+        "modelFeature": "pool:south",
+        "identification": "south pool, west extremity of water against coping",
+        "sourcePixel": [
+          988,
+          1205
+        ],
+        "sourcePoint": [
+          -94.99562499999996,
+          191.01500558035718
+        ],
+        "mapPoint": [
+          -94.51,
+          190.54
+        ],
+        "uncertaintyM": 0.73
+      }
+    ]
+  },
+  "measurements": [
+    {
+      "featurePoint": "ring[0] north-road",
+      "modelPoint": [
+        -239.36,
+        -6.37
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 3,
+      "basis": "No independent aerial identification. follows section."
+    },
+    {
+      "featurePoint": "ring[1] north-road",
+      "modelPoint": [
+        -229.92,
+        -14.24
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 3,
+      "basis": "No independent aerial identification. follows section."
+    },
+    {
+      "featurePoint": "ring[2] north-road",
+      "modelPoint": [
+        -173.52,
+        -38.73
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 3,
+      "basis": "No independent aerial identification. follows section."
+    },
+    {
+      "featurePoint": "ring[3] gregorio-road",
+      "modelPoint": [
+        -110.85,
+        -78.93
+      ],
+      "source": "map:ground",
+      "sourcePixel": [
+        922,
+        81
+      ],
+      "sourcePoint": [
+        -110.84593749999996,
+        -78.92689174107142
+      ],
+      "uncertaintyM": 5,
+      "basis": "Original aerial trace only. pen section."
+    },
+    {
+      "featurePoint": "ring[4] gregorio-road",
+      "modelPoint": [
+        -105.5,
+        -81.48
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 5,
+      "basis": "No independent aerial identification. pen section."
+    },
+    {
+      "featurePoint": "ring[5] gregorio-road",
+      "modelPoint": [
+        -90.9,
+        -81.69
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 5,
+      "basis": "No independent aerial identification. pen section."
+    },
+    {
+      "featurePoint": "ring[6] gregorio-road",
+      "modelPoint": [
+        -84.25,
+        -84.22
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 5,
+      "basis": "No independent aerial identification. pen section."
+    },
+    {
+      "featurePoint": "ring[7] gregorio-road",
+      "modelPoint": [
+        -74.81,
+        -96.61
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 5,
+      "basis": "No independent aerial identification. pen section."
+    },
+    {
+      "featurePoint": "ring[8] gregorio-road",
+      "modelPoint": [
+        -73.35,
+        -107.23
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 5,
+      "basis": "Outside aerial extent. pen section."
+    },
+    {
+      "featurePoint": "ring[9] north-east-link",
+      "modelPoint": [
+        -74.94,
+        -134.09
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 6,
+      "basis": "Outside aerial extent. pen section."
+    },
+    {
+      "featurePoint": "ring[10] north-east-link",
+      "modelPoint": [
+        -58.41,
+        -134.34
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 6,
+      "basis": "Outside aerial extent. pen section."
+    },
+    {
+      "featurePoint": "ring[11] eastern-barrier",
+      "modelPoint": [
+        -48.18,
+        -130.88
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 5,
+      "basis": "Outside aerial extent. pen section."
+    },
+    {
+      "featurePoint": "ring[12] eastern-barrier",
+      "modelPoint": [
+        -48.49,
+        -116.5
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 5,
+      "basis": "Outside aerial extent. pen section."
+    },
+    {
+      "featurePoint": "ring[13] eastern-barrier",
+      "modelPoint": [
+        -52.77,
+        -103.99
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 5,
+      "basis": "Outside aerial extent. pen section."
+    },
+    {
+      "featurePoint": "ring[14] eastern-barrier",
+      "modelPoint": [
+        -55.21,
+        -88.13
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 5,
+      "basis": "No independent aerial identification. pen section."
+    },
+    {
+      "featurePoint": "ring[15] eastern-barrier",
+      "modelPoint": [
+        -56.0,
+        -60.48
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 5,
+      "basis": "No independent aerial identification. pen section."
+    },
+    {
+      "featurePoint": "ring[16] eastern-barrier",
+      "modelPoint": [
+        -55.89,
+        -38.46
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 5,
+      "basis": "No independent aerial identification. pen section."
+    },
+    {
+      "featurePoint": "ring[17] eastern-barrier",
+      "modelPoint": [
+        -52.74,
+        -26.81
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 5,
+      "basis": "No independent aerial identification. pen section."
+    },
+    {
+      "featurePoint": "ring[18] hotel-road",
+      "modelPoint": [
+        -47.97,
+        -10.01
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 4,
+      "basis": "No independent aerial identification. follows section."
+    },
+    {
+      "featurePoint": "ring[19] hotel-road",
+      "modelPoint": [
+        -29.68,
+        20.09
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 4,
+      "basis": "No independent aerial identification. follows section."
+    },
+    {
+      "featurePoint": "ring[20] hotel-road",
+      "modelPoint": [
+        -10.47,
+        43.34
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 4,
+      "basis": "No independent aerial identification. follows section."
+    },
+    {
+      "featurePoint": "ring[21] hotel-road",
+      "modelPoint": [
+        -6.19,
+        51.26
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 4,
+      "basis": "No independent aerial identification. follows section."
+    },
+    {
+      "featurePoint": "ring[22] hotel-road",
+      "modelPoint": [
+        0.93,
+        60.26
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 4,
+      "basis": "No independent aerial identification. follows section."
+    },
+    {
+      "featurePoint": "ring[23] hotel-road",
+      "modelPoint": [
+        5.63,
+        65.41
+      ],
+      "source": "map:ground",
+      "sourcePixel": [
+        1407,
+        682
+      ],
+      "sourcePoint": [
+        5.6298437500000205,
+        65.41036830357143
+      ],
+      "uncertaintyM": 4,
+      "basis": "Original aerial trace only. follows section."
+    },
+    {
+      "featurePoint": "ring[24] paseo-fence",
+      "modelPoint": [
+        29.41,
+        93.75
+      ],
+      "source": "map:ground",
+      "sourcePixel": [
+        1506,
+        800
+      ],
+      "sourcePoint": [
+        29.405312500000036,
+        93.74946428571428
+      ],
+      "uncertaintyM": 3,
+      "basis": "Original aerial trace only. follows section."
+    },
+    {
+      "featurePoint": "ring[25] paseo-fence",
+      "modelPoint": [
+        31.26,
+        94.51
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 3,
+      "basis": "No independent aerial identification. follows section."
+    },
+    {
+      "featurePoint": "ring[26] paseo-fence",
+      "modelPoint": [
+        33.12,
+        94.4
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 3,
+      "basis": "No independent aerial identification. follows section."
+    },
+    {
+      "featurePoint": "ring[27] paseo-fence",
+      "modelPoint": [
+        67.21,
+        60.01
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 3,
+      "basis": "No independent aerial identification. follows section."
+    },
+    {
+      "featurePoint": "ring[28] paseo-fence",
+      "modelPoint": [
+        92.25,
+        33.93
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 3,
+      "basis": "No independent aerial identification. follows section."
+    },
+    {
+      "featurePoint": "ring[29] paseo-fence",
+      "modelPoint": [
+        132.93,
+        -5.94
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 3,
+      "basis": "Outside aerial extent. follows section."
+    },
+    {
+      "featurePoint": "ring[30] paseo-fence",
+      "modelPoint": [
+        144.84,
+        -31.56
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 3,
+      "basis": "Outside aerial extent. follows section."
+    },
+    {
+      "featurePoint": "ring[31] bridge-to-sea",
+      "modelPoint": [
+        149.21,
+        -35.54
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 10,
+      "basis": "Outside aerial extent. inferred section."
+    },
+    {
+      "featurePoint": "ring[32] sea-east",
+      "modelPoint": [
+        214.54,
+        39.37
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 22,
+      "basis": "Outside aerial extent. follows section."
+    },
+    {
+      "featurePoint": "ring[33] sea-east",
+      "modelPoint": [
+        145.92,
+        99.16
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 22,
+      "basis": "Outside aerial extent. follows section."
+    },
+    {
+      "featurePoint": "ring[34] sea-east",
+      "modelPoint": [
+        135.3,
+        108.68
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 22,
+      "basis": "Outside aerial extent. follows section."
+    },
+    {
+      "featurePoint": "ring[35] sea-east",
+      "modelPoint": [
+        121.65,
+        120.3
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 22,
+      "basis": "Outside aerial extent. follows section."
+    },
+    {
+      "featurePoint": "ring[36] sea-east",
+      "modelPoint": [
+        109.85,
+        129.52
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 22,
+      "basis": "Outside aerial extent. follows section."
+    },
+    {
+      "featurePoint": "ring[37] sea-east",
+      "modelPoint": [
+        93.6,
+        140.2
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 22,
+      "basis": "No independent aerial identification. follows section."
+    },
+    {
+      "featurePoint": "ring[38] sea-west",
+      "modelPoint": [
+        27.96,
+        211.43
+      ],
+      "source": "map:ground",
+      "sourcePixel": [
+        1500,
+        1294
+      ],
+      "sourcePoint": [
+        27.964375000000018,
+        212.38940848214287
+      ],
+      "uncertaintyM": 12,
+      "basis": "Dark wet-sand band, diagnostic transect. follows section."
+    },
+    {
+      "featurePoint": "ring[39] sea-west",
+      "modelPoint": [
+        3.95,
+        230.16
+      ],
+      "source": "map:ground",
+      "sourcePixel": [
+        1400,
+        1364
+      ],
+      "sourcePoint": [
+        3.948750000000018,
+        229.20073660714286
+      ],
+      "uncertaintyM": 12,
+      "basis": "Dark wet-sand band, diagnostic transect. follows section."
+    },
+    {
+      "featurePoint": "ring[40] sea-west",
+      "modelPoint": [
+        -20.07,
+        252.26
+      ],
+      "source": "map:ground",
+      "sourcePixel": [
+        1300,
+        1448
+      ],
+      "sourcePoint": [
+        -20.066874999999982,
+        249.37433035714287
+      ],
+      "uncertaintyM": 12,
+      "basis": "Dark wet-sand band, diagnostic transect. follows section."
+    },
+    {
+      "featurePoint": "ring[41] sea-west",
+      "modelPoint": [
+        -44.08,
+        259.46
+      ],
+      "source": "map:ground",
+      "sourcePixel": [
+        1200,
+        1479
+      ],
+      "sourcePoint": [
+        -44.08249999999998,
+        256.8193470982143
+      ],
+      "uncertaintyM": 12,
+      "basis": "Dark wet-sand band, diagnostic transect. follows section."
+    },
+    {
+      "featurePoint": "ring[42] sea-west",
+      "modelPoint": [
+        -68.1,
+        276.27
+      ],
+      "source": "map:ground",
+      "sourcePixel": [
+        1100,
+        1553
+      ],
+      "sourcePoint": [
+        -68.09812499999998,
+        274.5913225446429
+      ],
+      "uncertaintyM": 12,
+      "basis": "Dark wet-sand band, diagnostic transect. follows section."
+    },
+    {
+      "featurePoint": "ring[43] sea-west",
+      "modelPoint": [
+        -92.11,
+        296.69
+      ],
+      "source": "map:ground",
+      "sourcePixel": [
+        1000,
+        1648
+      ],
+      "sourcePoint": [
+        -92.11374999999995,
+        297.4066964285714
+      ],
+      "uncertaintyM": 12,
+      "basis": "Dark wet-sand band, diagnostic transect. follows section."
+    },
+    {
+      "featurePoint": "ring[44] sea-west",
+      "modelPoint": [
+        -99.5,
+        305.4
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 12,
+      "basis": "No independent aerial identification. follows section."
+    },
+    {
+      "featurePoint": "ring[45] sea-west",
+      "modelPoint": [
+        -131.2,
+        330.9
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 12,
+      "basis": "No independent aerial identification. follows section."
+    },
+    {
+      "featurePoint": "ring[46] sea-west",
+      "modelPoint": [
+        -164.8,
+        342.0
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 12,
+      "basis": "Outside aerial extent. follows section."
+    },
+    {
+      "featurePoint": "ring[47] dune-line",
+      "modelPoint": [
+        -205.55,
+        341.52
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 5,
+      "basis": "Outside aerial extent. pen section."
+    },
+    {
+      "featurePoint": "ring[48] dune-line",
+      "modelPoint": [
+        -205.52,
+        338.85
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 5,
+      "basis": "Outside aerial extent. pen section."
+    },
+    {
+      "featurePoint": "ring[49] dune-line",
+      "modelPoint": [
+        -211.91,
+        321.91
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 5,
+      "basis": "No independent aerial identification. pen section."
+    },
+    {
+      "featurePoint": "ring[50] dune-line",
+      "modelPoint": [
+        -218.61,
+        300.95
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 5,
+      "basis": "No independent aerial identification. pen section."
+    },
+    {
+      "featurePoint": "ring[51] dune-line",
+      "modelPoint": [
+        -226.94,
+        273.2
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 5,
+      "basis": "No independent aerial identification. pen section."
+    },
+    {
+      "featurePoint": "ring[52] dune-top",
+      "modelPoint": [
+        -242.05,
+        268.23
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 5,
+      "basis": "No independent aerial identification. pen section."
+    },
+    {
+      "featurePoint": "ring[53] dune-top",
+      "modelPoint": [
+        -246.14,
+        204.64
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 5,
+      "basis": "No independent aerial identification. pen section."
+    },
+    {
+      "featurePoint": "ring[54] dune-top",
+      "modelPoint": [
+        -245.84,
+        190.91
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 5,
+      "basis": "No independent aerial identification. pen section."
+    },
+    {
+      "featurePoint": "ring[55] dune-top",
+      "modelPoint": [
+        -242.91,
+        181.16
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 5,
+      "basis": "No independent aerial identification. pen section."
+    },
+    {
+      "featurePoint": "ring[56] dune-top",
+      "modelPoint": [
+        -238.75,
+        171.31
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 5,
+      "basis": "No independent aerial identification. pen section."
+    },
+    {
+      "featurePoint": "ring[57] dune-top",
+      "modelPoint": [
+        -232.42,
+        157.09
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 5,
+      "basis": "No independent aerial identification. pen section."
+    },
+    {
+      "featurePoint": "ring[58] dune-top",
+      "modelPoint": [
+        -228.25,
+        145.59
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 5,
+      "basis": "No independent aerial identification. pen section."
+    },
+    {
+      "featurePoint": "ring[59] dune-top",
+      "modelPoint": [
+        -222.12,
+        138.31
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 5,
+      "basis": "No independent aerial identification. pen section."
+    },
+    {
+      "featurePoint": "ring[60] dune-top",
+      "modelPoint": [
+        -211.88,
+        134.99
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 5,
+      "basis": "No independent aerial identification. pen section."
+    },
+    {
+      "featurePoint": "ring[61] dune-top",
+      "modelPoint": [
+        -194.95,
+        134.5
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 5,
+      "basis": "No independent aerial identification. pen section."
+    },
+    {
+      "featurePoint": "ring[62] dune-top",
+      "modelPoint": [
+        -185.82,
+        132.35
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 5,
+      "basis": "No independent aerial identification. pen section."
+    },
+    {
+      "featurePoint": "ring[63] west-road",
+      "modelPoint": [
+        -175.02,
+        126.97
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 3,
+      "basis": "No independent aerial identification. follows section."
+    },
+    {
+      "featurePoint": "ring[64] west-road",
+      "modelPoint": [
+        -175.17,
+        126.67
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 3,
+      "basis": "No independent aerial identification. follows section."
+    },
+    {
+      "featurePoint": "ring[65] west-road",
+      "modelPoint": [
+        -197.51,
+        81.81
+      ],
+      "source": "map:ground",
+      "sourcePixel": null,
+      "sourcePoint": null,
+      "uncertaintyM": 3,
+      "basis": "No independent aerial identification. follows section."
+    }
+  ],
+  "resolves": [],
+  "supersedes": [],
+  "reviewer": {}
+}

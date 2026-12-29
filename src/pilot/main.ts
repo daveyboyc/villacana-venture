@@ -23,7 +23,11 @@ import { afterlightHref, baseHref, markPreview, readPose } from "../site-links";
 import { MAIN_PARKING_RING, NORTH_ENTRANCE_RING, X3_CARPARK_SHADOW, X3_SOUTH_SHADOW, serviceLocal } from "./areas/X3/plan";
 import { EAST_ROW_BOUNDS, SOUTHEAST_ROW_BOUNDS, eastRowReview, findX3View, juanGrisReview, NORTH_COURT_BOUNDS, northCourtReview, x3Views } from "./areas/X3/views";
 import { pointInPoly } from "./util/geom";
-import { crossing, onJoin, type RegionId } from "./joins";
+import { groundPatch } from "./groundPatch";
+import { MAX_GROUND_STEP } from "../base-walk";
+import { extendGround } from "./baseGround";
+import { groundRegion } from "./groundRegions";
+import { crossing, type RegionId } from "./joins";
 import { mountBoundary } from "../walkable-boundary";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -80,6 +84,8 @@ async function boot(): Promise<void> {
   const params = readParams();
   const wanted = params.cam?.toUpperCase();
   let region = (["eva", "jorge", "coast"] as const).find((id) => REGIONS[id].views.some((h) => h.id === wanted)) ?? "elena" as RegionId;
+  const pose = readPose(location.search);
+  if (pose && !wanted) region = groundRegion(pose[0], pose[1]);
   const start = () => REGIONS[region].views[0];
   installPCSS();
   {
@@ -203,21 +209,30 @@ async function boot(): Promise<void> {
       return known;
     }
     const built = await builders[id]();
-    const own = built.walkable;
-    await built.base?.mount();
-    built.walkable = (x, z) => (own(x, z) || onJoin(id, x, z)) && !built.base?.blocked(x, z);
+    await extendGround(id, built);
     return (builds[id] = built);
   };
   let world = await load(region);
   pipeline.setAirBoxes(world.airs);
   renderer.shadowMap.needsUpdate = true;
 
+  // The neighbouring build can own a wall or a higher floor in the overlap.
+  // Once loaded, test it before moving or showing another transition.
+  const accepts = (next: Build, x: number, z: number) =>
+    next.walkable(x, z) && Math.abs(world.groundY(x, z) - next.groundY(x, z)) <= MAX_GROUND_STEP;
   const player = new Player({
     walkable: (x, z) => world.walkable(x, z),
+    canStep: (x, z, nx, nz) => {
+      if (!world.canStep!(x, z, nx, nz)) return false;
+      const to = world.transfer?.(nx, nz);
+      return !to || !builds[to] || accepts(builds[to], nx, nz);
+    },
     groundY: (x, z) => world.groundY(x, z),
     slide: (x, z) => world.slide?.(x, z),
   });
+  const support = groundPatch(scene);
   function updateSections(direct = false) {
+    support(world, player.x, player.z);
     const inX3 = region === "elena" && (x3ShadowZone > 0 ? player.x > -103 || player.z < -15 : player.x > -95 || player.z < -25);
     const south = x3ShadowZone === 2 ? player.z > 22 && player.x > -48 : player.z > 28 && player.x > -42;
     const zone = !inX3 ? 0 : south ? 2 : 1;
@@ -277,7 +292,6 @@ async function boot(): Promise<void> {
   const initialView = hero ?? start();
   goHero(initialView, !!hero);
   // Arriving from Base at a particular spot: stand there if this scene has ground there, else stay at the view.
-  const pose = readPose(location.search);
   const posed = !!pose && world.walkable(pose[0], pose[1]);
   if (posed) {
     player.teleport(...pose);
@@ -638,7 +652,7 @@ async function boot(): Promise<void> {
       veil.classList.remove("on");
     }
   };
-  const enter = (to: RegionId, place: () => void, fail?: () => void): Promise<void> =>
+  const enter = (to: RegionId, place: () => void, fail?: () => void, sameGround = false): Promise<void> =>
     behindVeil(builds[to] ? "" : "Opening " + REGIONS[to].name, async () => {
       let next: Build;
       try {
@@ -649,6 +663,13 @@ async function boot(): Promise<void> {
         console.warn("Could not open " + to, error);
         fail?.();
         showToast("Could not open " + REGIONS[to].name + ". Check your connection");
+        return;
+      }
+      if (sameGround && !accepts(next, player.x, player.z)) {
+        if (next !== world) {
+          next.base?.leave();
+          scene.remove(next.group);
+        }
         return;
       }
       // Keep the current families alive if the destination failed to open.
@@ -673,8 +694,14 @@ async function boot(): Promise<void> {
   const face = (x: number, z: number) => player.teleport(x, z, (player.yaw * 180) / Math.PI, (player.pitch * 180) / Math.PI);
   const walkOver = (): void => {
     if (moving) return;
-    const step = crossing(region, player.x, player.z);
-    if (step) void enter(step.to, () => face(...step.spot), () => face(...step.back));
+    const { x, z } = player;
+    const step = crossing(region, x, z);
+    if (step) {
+      if (world.walkable(...step.spot)) void enter(step.to, () => face(...step.spot), () => face(...step.back));
+    } else {
+      const to = world.transfer?.(x, z);
+      if (to && (!builds[to] || accepts(builds[to], x, z))) void enter(to, () => face(x, z), undefined, true);
+    }
   };
 
   // ---------- loop ----------

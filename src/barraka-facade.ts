@@ -183,7 +183,10 @@ export function addBarrakaFacade(scene: THREE.Scene, ring: Vec2[], baseY: number
     for (let i = 0; i < pts.length - 1; i++) {
       const length = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]);
       const a = Math.max(from, run), b = Math.min(to, run + length);
-      if (b - a > 0.15) put(name, b - a, height, depth, on(pts, (a + b) / 2, out), height / 2, mat);
+      if (b - a > 0.15) {
+        const wall = put(name, b - a, height, depth, on(pts, (a + b) / 2, out), height / 2, mat);
+        wall.userData.walkSolid = true;
+      }
       run += length;
     }
   };

@@ -35,6 +35,13 @@ OWNER_DECISION = re.compile(r'https://github\.com/daveyboyc/villacana-venture/(?
 # Each owner decision and the exact changes it covers, kept apart from the data that claims it. A record in
 # placement_reviews.json counts only when it matches its entry here; adding an entry is a policy change to review.
 OWNER_ESTIMATES = {
+    # The former overlay was excluded from the graph. Pin its actual file
+    # bytes on the base side and the promoted feature digest on the PR side.
+    'walkable-boundary-791': {'source': 'https://github.com/daveyboyc/villacana-venture/pull/791#issuecomment-8200810005', 'changes': {
+        'walkable_boundary.json:walkable-boundary':
+            ('f867d160198ab0da65d5adefc8db62d18f1fddae36d0a04a4f089cae00ffba2b',
+             '06c9fbf1728d151d8cf71188a2f3c5bd7fd77e782b84fed7dbce872071010fb9'),
+    }},
     'south-gate-617': {'source': 'https://github.com/daveyboyc/villacana-venture/pull/742#issuecomment-8194740704', 'changes': {
         'entrance_planters.json:silvia-pool-entry-hedge-kerb':
             ('bb4a8ddad4b85adc5e2cf213cd9c21b65f7a9e93912483b927c59273846e14fa',
@@ -99,8 +106,6 @@ WORKFLOW_DATA = {'areas.json', 'build_queue.json', 'photo_checks.json', 'photo_p
                  'photo_annotations.json', 'reference_tags.json', 'placement_reviews.json', 'photo_poses.json',
                  'confidence.json', 'acceptance_standard.json', 'discrepancies.json', 'evidence_requests.json',
                  'geometry_baseline.json',
-                 # Optional display overlay and report only. Restore placement checks before using it for barriers or collision.
-                 'walkable_boundary.json',
                  # Requests, coverage grades and surveys: shown or checked, never drawn.
                  'photo_requests.json', 'photo_coverage.json', 'levels_survey.json', 'path_network.json'}
 

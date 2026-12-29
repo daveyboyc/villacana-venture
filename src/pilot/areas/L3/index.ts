@@ -115,6 +115,13 @@ export function southGarden(map: Skeleton, inland: Height) {
     return inland(x, z) + (atPath(x, z) ? 0.028 : 0);
   }
   const projections = [...frontObstacles(map), ...plantObstacles(map)];
+  function reserved(x: number, z: number) {
+    if (!near(x, z)) return false;
+    const [s, q] = local(x, z);
+    return (s >= -FOOT && s <= apronEnd && Math.abs(q) < 1.5) ||
+      south.apron(x, z) || lawns.some(r => pointInPoly(x, z, r)) || atPath(x, z) ||
+      walls.some(line => distToPolyline(x, z, line) < 0.56);
+  }
   function walk(x: number, z: number) {
     if (!near(x, z)) return false;
     const [s, q] = local(x, z);
@@ -385,5 +392,5 @@ export function southGarden(map: Skeleton, inland: Height) {
     group.add(kit.group);
   }
   // build() replaces the arcade house's block, so say where its floor is.
-  return { walk, floor, build, basin, backing, south, host: { id: host.id, floor: block } };
+  return { walk, reserved, floor, build, basin, backing, south, host: { id: host.id, floor: block } };
 }

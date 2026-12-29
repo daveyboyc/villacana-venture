@@ -1,4 +1,5 @@
 import { baseLayer } from "../../coverage/baseLoader";
+import { LOWER_POOL_Y, POOL_TERRACE_ID, poolTerraceRing } from "../../../pool-levels";
 import { batchJorgePosts } from "../../scene/streetLanterns";
 import * as THREE from "three";
 import { walls } from "../../../../data/lane_walls.json";
@@ -20,13 +21,15 @@ import type { World } from "../../scene/world";
 
 const g = data.guillermoPaving;
 const join = g.along - g.half;
+const laneClearance = 0.31;
+const onGuillermo = (s: number) => Math.abs(s - g.along) < g.half - laneClearance;
 const branches = [50.94, 93.415];
 const local = (x: number, z: number) => toLocal(axis, x, z);
 
 function walkable(x: number, z: number) {
   const [s, d] = local(x, z);
   if (
-    Math.abs(s - g.along) < g.half - 0.31 &&
+    onGuillermo(s) &&
     d > -g.to + 0.25 &&
     d < -g.from - 0.25
   )
@@ -162,6 +165,7 @@ function houses(group: THREE.Group, y: (s: number, d: number) => number) {
       plaster,
     );
     box.name = w.id;
+    box.userData.walkSolid = true;
     box.rotation.y = Math.atan2(u - x, v - z);
     box.position.set(
       (x + u) / 2,
@@ -176,18 +180,22 @@ function houses(group: THREE.Group, y: (s: number, d: number) => number) {
     const [s, d] = local(b.ring[0][0], b.ring[0][1]);
     if (s < -25 || s > 170 || Math.abs(d) > 45) continue;
     const ring = (r: number[][]) => r.map(([x, z]) => new THREE.Vector2(x, -z));
-    const shape = new THREE.Shape(ring(b.ring));
+    // Base cuts Enrique's flight out of the terrace. Extruding the full
+    // registry block would put a house wall across the stairs (IMG_2777).
+    const terrace = b.id === POOL_TERRACE_ID;
+    const shape = new THREE.Shape(ring(terrace ? poolTerraceRing : b.ring));
     for (const hole of b.holes ?? [])
       shape.holes.push(new THREE.Path(ring(hole)));
     const block = new THREE.Mesh(
       new THREE.ExtrudeGeometry(shape, {
-        depth: map.floorHeight * b.floors + 2,
+        depth: map.floorHeight * b.floors + (terrace ? 0 : 2),
         bevelEnabled: false,
       }).rotateX(-Math.PI / 2),
       plaster,
     );
     block.name = b.id;
-    block.position.y = y(s, d) - 2;
+    block.userData.walkSolid = true;
+    block.position.y = terrace ? LOWER_POOL_Y : y(s, d) - 2;
     block.castShadow = block.receiveShadow = true;
     group.add(block);
   }
@@ -304,6 +312,7 @@ export async function buildJorge(
     material("guillermo-planter"),
   );
   end.name = "J2 planter return";
+  end.userData.walkSolid = true;
   end.rotation.y = -Math.atan2(axis.az, axis.ax);
   const [x, z] = at(wall.along, -(wall.from + g.from) / 2);
   end.position.set(x, y(wall.along, -wall.from) + (wall.height - 0.35) / 2, z);
@@ -397,6 +406,17 @@ export async function buildJorge(
     group,
     groundY: (x, z) => y(...local(x, z)),
     walkable,
+    reserved: (x, z) => {
+      const [s, d] = local(x, z);
+      return (s >= 0 && s < g.along + 1.6 && Math.abs(d) < 1.5) ||
+        // The 25 cm inset at each end belongs to the isolated paving mesh.
+        // IMG_2822/2488 and 2776 show the lane continuing across both drains.
+        // Allow Base to test the centre only. Protect both sides and the
+        // full planter return, including its deck side beside Enrique's steps.
+        (d >= -g.to && d <= -g.from && !onGuillermo(s) &&
+          s > join - laneClearance && s < wall.along + wall.thickness / 2 + laneClearance) ||
+        (d > -5 && d < 0 && branches.some(p => Math.abs(s - p) < 0.75));
+    },
     surfaceAt: () => "tile",
     coverAt: () => 0,
     airs: [],
