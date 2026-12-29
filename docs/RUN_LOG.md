@@ -45,6 +45,21 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 29 December 2026 · Walking inside David’s boundary (#783)
+
+- **[X3 review](reviews/walkable-boundary/ground.md#x3-collision-review--29-december)** · After the failed review of `48ef6e3a`, merged main through #774 and #790. Replaced collision name matching with construction tags. The Player stopped at the gate, hedge and ironwork. The terrace test exposed an extra full-height extrusion in X3. Using the existing Base cutout kept the stair approach open. Test the gate centre separately from its piers, and scan the geometry independently of the tags being tested.
+
+- **Main integration** · Merged #789 and the automatic index update at `98592ec1`. Preserved the region loader, Juan Gris wall checks, eight off-route patio interiors and all 53 protected meshes. [David's estimate](https://github.com/daveyboyc/villacana-venture/pull/791#issuecomment-8200810005) covers the original overlay and its first promotion to a barrier only. The placement suite rejects reuse. Keep the bridge photo request and all five questions open for field correction. Villacana owns independent review.
+
+- **Failed review follow-up** · Afterlight now checks its own drawn walls and hedge cores on fallback ground. The regression caught a full-height terrace block across Enrique’s steps, now drawn using Base’s cutout. West sand follows the paseo end tangent. [New flood](reviews/walkable-boundary/REPORT.md) at aa34a037 reaches 75,155 m² inside, zero outside. The Player passed all 20 directed trips and stopped at nine collision targets. [Physical measurement limits](reviews/walkable-boundary/placement/comparison.md) persist independently of #793. Test drawn walls from both sides when extending terrain.
+
+- **Follow-up** · [Photo comparison and collision tests](reviews/walkable-boundary/ground.md#why-the-two-approaches-stopped). Guillermo’s paving had a 25 cm exclusion at each end. Two generated rails obstructed the shop landing and pool steps. The combined player now completes all four trips both ways and stops at the closed gate from both sides. Keep the unresolved placement estimates. The earlier isolated paving check grouped both ends with private locations. Check the actual barrier and vertical support before interpreting a refusal as a private entrance.
+
+- **Result** · [Draft #791](https://github.com/daveyboyc/villacana-venture/pull/791) shares Base ground and solids with Afterlight outside authored floors. The boundary clips movement with the display on or off.
+- **Evidence** · [Measurements and limits](reviews/walkable-boundary/ground.md). All five joins passed in both directions. The beach walk caught a gap at the Barraka sign planter. Its existing geometry now blocks fallback walking. The #750 meshes and camera walkability match. Historical H1 is stale on main too.
+- **Next** · Keep lower Guillermo #645 open for placement evidence. Villacana coordinates missing evidence and independent review. No merge or placement approval.
+- **Possible lesson** · Check a blocked point beside every authored path when adding fallback terrain. A successful trip down the centre missed the planter.
+
 ### 29 December 2026 · South-east rows (#757)
 
 - [Draft #797](https://github.com/daveyboyc/villacana-venture/pull/797) inherits parcels 6465541–6465550. [Builder evidence](reviews/southeast-row-757/README.md) includes the sightline from Barraka beach.

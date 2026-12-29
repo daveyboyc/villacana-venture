@@ -33,6 +33,9 @@ def nearest(p,points):
 def features(s):
     result=[]
     def add(id,name,kind,source,**geometry):result.append(dict(id=id,name=name,kind=kind,source=source,**geometry))
+    boundary=json.loads((ROOT/'data/walkable_boundary.json').read_text())
+    add('walkable_boundary.json:'+boundary['id'], 'David’s Afterlight walking limit', 'boundary',
+        'David’s marked Apple Maps views (#783), provisional fit', ring=boundary['ring'])
     for r in s['boundaryReference']['roads']:add('street:'+r['id'],r['name'],'street','map layout',points=r['points'],width=r['width'])
     for f in json.loads((ROOT/'data/elena_lane_paving.json').read_text())['features']:
         r=next(r for r in s['boundaryReference']['roads'] if r['id']==f['roadId'])

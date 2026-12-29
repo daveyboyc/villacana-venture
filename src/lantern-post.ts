@@ -202,6 +202,7 @@ export function instanceLanternPosts(posts: readonly { id: string; matrix: THREE
   for (const [geometry, material, part] of kit.parts) {
     const mesh = new THREE.InstancedMesh(geometry, material, posts.length);
     mesh.name = group.name + "-" + part;
+    mesh.userData.walkSolid = part === "post";
     mesh.userData.partIds = posts.map(({ id }) => id + ":" + part);
     posts.forEach(({ matrix }, i) => mesh.setMatrixAt(i, matrix));
     mesh.castShadow = part !== "glass" && part !== "lamp";

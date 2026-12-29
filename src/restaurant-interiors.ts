@@ -528,9 +528,9 @@ export function restaurantFloorHoles(centre: { x: number; z: number }, span: num
   return restaurantFloorRings().filter((ring) => ring.some(([x, z]) => Math.abs(x - centre.x) < span + 2 && Math.abs(z - centre.z) < span + 2));
 }
 
-export function restaurantFixtureRings(): Vec2[][] {
+export function restaurantFixtureRings(rails = restaurantLayout().rails): Vec2[][] {
   const layout = restaurantLayout();
-  const rings: Vec2[][] = [...layout.rails, ...layout.venues.flatMap(partitionRings)];
+  const rings: Vec2[][] = [...rails, ...layout.venues.flatMap(partitionRings)];
   for (const v of layout.venues) {
     rings.push(foot(v.frame, v.bar.local[0], v.bar.local[1], v.bar.size[0], v.bar.size[2]));
     rings.push(foot(v.frame, v.backbar.local[0], v.backbar.local[1], v.backbar.size[0], v.backbar.size[2]));
