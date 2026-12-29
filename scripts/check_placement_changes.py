@@ -55,7 +55,7 @@ def unmeasured(old, new, measured):
 def owner_estimated(old, new, placement):
     """The owner accepted exactly this change as an estimate: from the base's feature to the one here, nothing else."""
     estimate=placement.get('ownerEstimate')
-    return bool(old and estimate) and (estimate['was'],estimate['now'])==(old['featureDigest'],new['featureDigest'])
+    return bool(old and estimate) and estimate['was']==old['featureDigest'] and estimate['now'] in (new['featureDigest'],new.get('unreviewedDigest'))
 
 
 def height_errors(id, old, new, placement):
@@ -155,7 +155,10 @@ def change_errors(before, after, changed):
     nodes={n['featureId']:n for n in after['nodes'] if n.get('kind')=='model-feature'}
     affected={id for id,state in new.items() if id not in old or state['featureDigest']!=old[id]['featureDigest']}
     for id in sorted(affected):
-        if owner_estimated(old.get(id),new[id],nodes.get(id,{}).get('placement',{})):continue
+        if owner_estimated(old.get(id),new[id],nodes.get(id,{}).get('placement',{})):
+            # An estimate accepts where things stand. That something is not there still needs a second agent's review.
+            if new[id].get('retirement','reviewed')!='reviewed':errors += [f'{id}: retirement {e}' for e in new[id]['retirement']]
+            continue
         if id in old and looks_only(old[id],new[id]):
             if not looks_accepted(id,after):
                 errors.append(f'{id}: changed appearance has no accepted independent side-by-side review (data/discrepancies.json, kind appearance)')

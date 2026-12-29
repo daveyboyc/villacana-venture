@@ -131,6 +131,13 @@ David can accept a named change at the best photo estimate when the photos canno
 - `features`: only the ones the decision covers, each with the feature's digest before (`was`) and after (`now`) the change.
 - `basis`, `limitations`, `status: awaiting-field-correction` and `correctionRequest`, the photo request that would settle it.
 
+The decision and its exact changes must also be registered in `OWNER_ESTIMATES` in `scripts/placement_verification.py`. A record that
+is not there, or that lists other changes, is rejected, so one decision cannot be reused for another feature. Adding an entry is a
+policy change: the verifier checks it against David's comment.
+
+An estimate never covers a retirement. A `retired` feature still needs its `retired.review` by a second agent, below; recording that
+review does not count as a new change.
+
 The PR check accepts exactly that change. A later edit, another feature in the same file, a new feature or a different base still
 fails. The placement stays `unreviewed` or `disputed`, never `verified`, open reports stay open, and the record cannot be deleted
 or rewritten. The verifier opens the cited comment, because the check cannot read it. When the photo or tape measurement arrives,

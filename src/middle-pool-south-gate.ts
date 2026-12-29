@@ -8,6 +8,10 @@ import { addSprites } from "./sprites";
 import {roundedBedRing,planterBed} from './planter-bed';
 import {addEntranceBeds,entranceBedRings} from './entrance-planters';
 import {routeClearance} from './route-clearance';
+import {siteY} from './terrain';
+
+/** How far the forecourt stone stands above the ground where the ground rises past the flat slab. */
+const STONE_LIFT=.03;
 
 // Local +along points south into the lane; +across is the planter on the photo's right.
 export const middleSouthAt = (along: number, across = 0): Vec2 => [f.center[0]+f.forward[0]*along-f.forward[1]*across,f.center[1]+f.forward[1]*along+f.forward[0]*across];
@@ -101,10 +105,22 @@ export function addMiddleSouthGate(scene:THREE.Scene):void {
  const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;
  box(pa,panel.across-.006,.012,panel.height,panel.width,panel.bottom,new THREE.MeshStandardMaterial({map:texture,roughness:.8}));
  // Original gate paving is extended as a bounded surface, not a new raised slab.
- const paving=f.forecourt,wide=paving.across[1]-paving.across[0],long=paving.along[1]-paving.along[0];
- const slab=box((paving.along[0]+paving.along[1])/2,(paving.across[0]+paving.across[1])/2,wide,.014,long,.006,stone),slabUv=slab.geometry.getAttribute("uv");
- // The stone picture is laid in metres, at the same scale as the paths that meet it.
- for(let i=0;i<slabUv.count;i++)slabUv.setXY(i,slabUv.getX(i)*wide,slabUv.getY(i)*long);
+ const paving=f.forecourt,[near,far]=[paving.along[0],paving.along[1]];
+ // Flat as before, but rising with the ground beside the planter, where grass used to come up through the slab.
+ const floor=(a0:number,a1:number,c0:number,c1:number)=>{
+  const g=new THREE.PlaneGeometry(c1-c0,a1-a0,Math.ceil((c1-c0)/.1),Math.ceil((a1-a0)/.1)).rotateX(-Math.PI/2).translate((c0+c1)/2,0,(a0+a1)/2);
+  const p=g.getAttribute("position"),uv=g.getAttribute("uv");
+  for(let i=0;i<p.count;i++){
+   const c=p.getX(i),a=p.getZ(i);
+   p.setY(i,Math.max(.02,siteY(...middleSouthAt(a,c))+STONE_LIFT-group.position.y));
+   // The stone picture is laid in metres, at the same scale as the paths that meet it.
+   uv.setXY(i,c-paving.across[0],far-a);
+  }
+  g.computeVertexNormals();group.add(new THREE.Mesh(g,stone));
+ };
+ floor(near,far,paving.across[0],paving.across[1]);
+ // The stone runs on under the planter, so nothing shows along its foot or round its corners (IMG_2334).
+ floor(f.planter.along[0]+f.planter.cornerRadius,far,paving.across[1],f.planter.across[0]+f.planter.cornerRadius+.06);
  const lid=f.cover;box(lid.along,lid.across,lid.width,.012,lid.length,.023,new THREE.MeshStandardMaterial({color:"#7a463b",roughness:.9}));
  const drain=f.drain;box(drain.along,drain.across,drain.width,.02,drain.length,.023,iron);
  for(let a=-drain.length/2+.04;a<drain.length/2;a+=.055)box(drain.along+a,drain.across,drain.width-.035,.012,.015,.045,new THREE.MeshStandardMaterial({color:"#65716d"}));

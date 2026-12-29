@@ -694,10 +694,47 @@ class PlacementPolicy(unittest.TestCase):
                 'status':'awaiting-field-correction','correctionRequest':'gate-photo',
                 'features':{'sample.json:object':{'was':was,'now':self.inventory['sample.json:object']['featureDigest']}},**edit}
 
-    def run_estimate(self,record,reports=None):
-        self.write('data/placement_reviews.json',{'reviews':[],'reports':reports or [],'ownerEstimates':[record]})
-        errors=[];states,_,_=evaluate(self.root,self.features,self.catalog,copy.deepcopy(self.tasks),[],self.inventory,errors)
+    def run_estimate(self,record,reports=None,registered=None):
+        records=record if isinstance(record,list) else [record]
+        self.write('data/placement_reviews.json',{'reviews':[],'reports':reports or [],'ownerEstimates':records})
+        good=self.owner_estimate() if registered is None else registered
+        trusted={good['id']:{'source':good['decision']['source'],'changes':{f:(c['was'],c['now']) for f,c in good['features'].items()}}} if good else {}
+        with patch.dict('placement_verification.OWNER_ESTIMATES',trusted,clear=True):
+            errors=[];states,_,_=evaluate(self.root,self.features,self.catalog,copy.deepcopy(self.tasks),[],self.inventory,errors)
         return states,errors
+
+    def test_owner_estimate_must_match_the_registered_decision(self):
+        good=self.owner_estimate();id='sample.json:object';now=good['features'][id]['now']
+        self.assertEqual(self.run_estimate(good)[1],[])
+        # A second record that borrows the same decision and photo request, as the #742 verifier tried on a disputed wall.
+        states,errors=self.run_estimate({**good,'id':'wall'})
+        self.assertTrue(any('not registered' in e for e in errors));self.assertNotIn('ownerEstimate',states[id])
+        other=self.owner_estimate(features={id:{'was':'c'*64,'now':'d'*64}})
+        states,errors=self.run_estimate([other,{**good,'id':'wall'}],registered=other)
+        self.assertEqual(len(errors),1);self.assertNotIn('ownerEstimate',states[id])
+        for edit in ({'features':{id:{'was':'e'*64,'now':now}}},{'decision':{**good['decision'],'source':good['decision']['source']+'2'}}):
+            states,errors=self.run_estimate({**good,**edit})
+            self.assertTrue(any('OWNER_ESTIMATES' in e for e in errors),edit);self.assertNotIn('ownerEstimate',states[id])
+        self.assertTrue(self.run_estimate(good,registered={})[1])                       # nothing registered at all
+
+    def test_owner_estimate_does_not_excuse_an_unreviewed_retirement(self):
+        wall={'id':'dup','points':[[0,0],[4,0]],'height':1,'evidence':['P1.jpg']}
+        def state(record,origin):  # the shared origin changes too, so this is not a retirement alone
+            self.write('data/sample.json',{'origin':origin,'walls':[record,{'id':'real','points':[[9,9],[8,9]]}]})
+            return model_inventory(self.root,[{'id':'sample.json:'+i,'kind':'reference feature','points':[[0,0],[4,0]]} for i in ('dup','real')])['sample.json:dup']
+        retired={'date':'2026-12-24','author':'builder','why':'Not there.','by':['sample.json:real']}
+        review={'reviewer':'verifier','decision':'approved','date':'2026-12-24','sourcesInspected':['P1.jpg'],'snapshot':retirement_snapshot(wall),'findings':self.artifact('independent.md')}
+        old,bare,done=state(wall,1),state({**wall,'retired':retired},2),state({**wall,'retired':{**retired,'review':review}},2)
+        estimate={'id':'e','was':old['featureDigest'],'now':bare['featureDigest'],'decision':'url'}
+        def gate(new):
+            graph=lambda s:{'modelFiles':{},'modelOrder':{},'modelState':{'sample.json:dup':s},'edges':[],
+                            'nodes':[{'id':'m','kind':'model-feature','featureId':'sample.json:dup','placement':{'status':'unreviewed','ownerEstimate':estimate}}]}
+            return change_errors(graph(old),graph(new),['data/sample.json'])
+        self.assertEqual(gate(bare),['sample.json:dup: retirement needs a review by a second agent'])
+        self.assertNotEqual(done['featureDigest'],bare['featureDigest']);self.assertEqual(done['unreviewedDigest'],bare['featureDigest'])
+        self.assertEqual(gate(done),[])                                                 # the review itself is not a new change
+        self.assertTrue(gate(state({**wall,'retired':{**retired,'review':{**review,'snapshot':'0'}}},2)))
+        self.assertTrue(gate(state({**wall,'height':2,'retired':{**retired,'review':review}},2)))
 
     def test_owner_estimate_never_verifies(self):
         states,errors=self.run_estimate(self.owner_estimate(),[self.report()])
@@ -715,7 +752,7 @@ class PlacementPolicy(unittest.TestCase):
             states,errors=self.run_estimate({**good,**edit})
             self.assertTrue(errors,edit);self.assertNotIn('ownerEstimate',states['sample.json:object'],edit)
         # A feature edited after the decision is no longer what the owner accepted.
-        states,errors=self.run_estimate(self.owner_estimate(features={'sample.json:object':{'was':'a'*64,'now':'b'*64}}))
+        moved=self.owner_estimate(features={"sample.json:object":{"was":"a"*64,"now":"b"*64}});states,errors=self.run_estimate(moved,registered=moved)
         self.assertEqual(errors,[]);self.assertNotIn('ownerEstimate',states['sample.json:object'])
 
     def test_gate_accepts_only_the_change_the_owner_estimated(self):

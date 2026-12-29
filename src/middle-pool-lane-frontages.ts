@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import data from "../data/middle_pool_lane_frontages.json";
+import { LANE_ROW_START } from "./lane-tile-grid";
 import { plasterMaterial } from "./materials";
 import {refine,siteY} from './terrain';
 import {outdoorPavingMaterial} from './silvia-outdoor-paving';
@@ -135,13 +136,12 @@ function shutterTexture(): THREE.CanvasTexture {
 
 function addPaving(scene: THREE.Scene): void {
   const positions: number[] = [], uv: number[] = [], indices: number[] = [];
-  const start = lanePaving.sections[0][0];
   lanePaving.sections.forEach(([a, left, right], i) => {
     for (const [side, across] of [left, right].entries()) {
       const [x, z] = laneAt(a, across);
       positions.push(x, .086, z);
       // The original atlas has four columns and four rows. One full width = four tiles.
-      uv.push(side, (a - start) / (lanePaving.columns * lanePaving.tilePitch));
+      uv.push(side, (a - LANE_ROW_START) / (lanePaving.columns * lanePaving.tilePitch));
     }
     if (i && a > lanePaving.sections[i - 1][0]) {
       const l = (i - 1) * 2, r = l + 1, next = i * 2;
