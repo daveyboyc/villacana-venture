@@ -3,7 +3,11 @@
 Kept by the coordinator ([WORKFLOW.md](WORKFLOW.md)). Area progress is in the table in [ELENA_STANDARD.md](ELENA_STANDARD.md).
 Start with the [coordinator dashboard](COORDINATOR.md) for the release, claims and priorities. See the [Codex handover](START_HERE.md) for the restart checklist and active patrol coverage.
 Use the [PR checkpoint](resort-coverage/WORKFLOW.md#resumable-checkpoint) to restart and the [completion report](WORKFLOW.md#agent-completion-report) at handoff.
-Updated 28 December 2026. The coordinator is not scheduled yet.
+Updated 29 December 2026. The coordinator is not scheduled yet.
+
+## Lower Guillermo · #645
+
+[Survey and controls](reviews/guillermo-645/README.md) · [Field guide](https://daveyboyc.github.io/villacana-venture/guillermo-645.html) · [#729](https://github.com/daveyboyc/villacana-venture/pull/729). The mapped second segment admits 42 of 113 samples in Jorge. The third admits none. The first refusal at (−17.955, 129.850) is a grid sample. The [computed walking limit](reviews/guillermo-645/placement/README.md) falls between samples. The gate is separate and remains restricted. Keep both gaps open in the audit. Use the existing lane and foot requests for overlapping views and scale. No grade, placement or access change.
 
 ## Silvia across Patricia · #644
 
