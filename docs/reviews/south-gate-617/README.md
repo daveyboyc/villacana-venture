@@ -41,3 +41,43 @@ near right-hand bed start at the new gate instead of 3.2 m earlier.
 2. A see-through slit between the side wall and the west house: the wall now reaches the house.
 3. The scrolls floated between the rails. The leaves now have a middle bar and a lozenge that reaches both rails.
 4. The planter was about half its photographed length: 3.1 m, now 5 m, with the utility box standing in it.
+
+## Placement: tried and not proven, 29 December 2026
+
+The lane photos IMG_2666 and IMG_2189 show the gate from outside, with the west house's porch. The porch corners in the registry
+(`6264401UF1366S_part3`, corners 30 and 33, 3.1 m apart) give the scale. [The trial solve](lane_camera_attempt.py) lists every
+pixel used. Distances are from the gate as now modelled: minus is towards the pool, plus is west.
+
+| Camera | Gate along the lane | Gate centre across | Opening width |
+|---|---:|---:|---:|
+| IMG_2666 | -3.8 m, ± 1.2 | +0.9 m | 2.0 m |
+| IMG_2189 | -0.4 m, ± 1.4 | +0.9 m | 1.7 m |
+| Modelled now | 0 | 0 | 1.85 m |
+| Position on main | -3.3 m | -0.2 m | 1.85 m |
+
+- The cameras disagree by 3.4 m along the lane: one fits main's position, the other fits this one. The limit is 0.3 m rms.
+- Both put the gate about 0.9 m **west** of the model. The photos show a planted strip on the east side that the registry outline
+  leaves no room for. This is a lead, not a correction: the registry fronts have not been checked against the photos.
+- IMG_2671 was not solved. It shows only one end of the porch, so it has no known length along the lane.
+- No approval packet was written and no pose was saved.
+
+### What each flagged feature is missing
+
+| Feature | Missing |
+|---|---|
+| South gate | Its position from two solved cameras that agree. Report `middle-south-pool-spacing` is open. The changed bench, drain, box and planter are not outline points, so a measured approval does not cover them; the full packet does |
+| Forecourt | Its ends and width are estimates, and the aerial shows them in shade. Report `middle-south-forecourt-trace` is open |
+| East hedge | Its far end is hidden. Report `middle-south-hedge-continuation` is open |
+| Hedge kerb | Four corners in two solved cameras. No solved camera sees any |
+| Near bed, lane paving, apron | The new end by the gate depends on the gate's position. The paving edges have not been measured |
+| Far bed, both grilles | Nothing moved. They are flagged because the shared `origin` was added to their file |
+| Left border (retired) | A second agent's review of the retirement. A builder cannot give it |
+
+Every packet also needs a second agent's approval.
+
+### Photos that would settle it
+
+1. From the pool lawn, 8 to 10 m back, looking straight at the gate, with both house corners and the ground at both gate posts in view.
+2. The same from the lane, 6 to 8 m back, with the porch's two pier bases and both gate posts on the ground.
+3. From an upstairs window or roof over the lane end, looking down on the gate, planter, drain and hedge kerb.
+4. A tape measure: porch pier to gate post, gate post to each house corner, and the planter's length.
