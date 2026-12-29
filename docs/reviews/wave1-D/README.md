@@ -24,3 +24,9 @@ At the mouth of the lane, look past the white corner beside the street sign. The
 ## Builder replay
 
 The default [comparison](captures/scene.json) found 38 tagged parts in all three modes. [Rollback](captures/rollback.json) left 38 and 38 in Base and zero in Afterlight. The capture revision ab6200d0 differs from the independent review by evidence alone. A separate [keyboard approach](captures/after-keys-south.json) and [touch approach](captures/after-touch-north.json) challenged the opposite sides of the closed barrier. Both returned without a reset.
+
+## Additional North Pool control after #713
+
+[Visual review](D-visual.md) · [Technical review](D-technical.md) · [Receipt](run.json)
+
+This comparison is specific to 44360791 with the Middle Pool circuit. The optional full set passed the file check and independent reviews. It does not certify future revisions. The changes here are confined to Juan Gris geometry and its local X3 adapter. No North Pool area, global shader, material or shared rendering pipeline was edited. The historical draw-call difference needs profiling on hardware.
