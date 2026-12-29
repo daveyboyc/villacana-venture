@@ -54,6 +54,11 @@ From run 1 (25 December 2026):
 - **Next** · Capture the [requested profiles](STATUS.md#for-dave), check the Eva curve around the island and register the ramp and drain together before construction. Do not infer a route to Jorge.
 - **Possible lesson** · The survey builder found a passing rise sampled well beyond this ramp. Trial a location check for the comparison line against its named support. It should flag Patricia and accept an independently located control before anyone proposes a gate change.
 
+### 29 December 2026 · Wave 2 planning (#746)
+
+- Checked current claims and play notes at 2a6394db. Preserved existing reservations. The 59 module registrations at b746d658 are discovery inputs. The Juan Gris checker covers 38 parts in one family.
+- [Requirements and dispatch](resort-coverage/WAVE_2.md) separate component, route and finish verdicts. #748–763 cover tools, shared loading, first batches and certification. B3 must assign the rest. No construction or release credit in #747.
+
 ### 29 December 2026 · Juan Gris release replay (#549)
 
 - **Delivery** · The [#734 owner](https://github.com/daveyboyc/villacana-venture/pull/734) merged reviewed `4ddcee1` at `4709dfc` after all eight checks. The trees match. [Pages](https://github.com/daveyboyc/villacana-venture/actions/runs/52495928888) served `pilot-ByfWS9C5.js` with the published blob ID `87ab9f3e`.
