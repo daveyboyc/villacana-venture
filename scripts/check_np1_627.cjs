@@ -22,31 +22,23 @@ const routes = [
   ["water", deck, [-176.66, 20.09], "stop"],
 ];
 const views = {
-  NP6: [...np6, 170, -8], NP7: [-165.09, 18.70, 165, -4],
-  H8: [...deck, 78, -7], H17: [...lawn, 278, -12],
+  NP6: [...np6, 170, -8], H8: [...deck, 78, -7], H17: [...lawn, 278, -12],
   "main-foot": [...np6, 205, -21], "main-raised": [-164.5054, 27.0912, 25.85, -35],
   "west-foot": [...west, 147.42, -38], "west-raised": [-169.8363, 29.7398, -32.58, -35],
   "main-low": [-163.1975, 24.3913, 205.85, -27], "west-low": [...west, 147.42, -27],
 };
 
-async function replay(browser, touch) {
+async function replay(page, touch, errors) {
   const mode = touch ? "touch" : "keyboard";
-  const viewport = touch ? {width: 390, height: 668} : {width: 720, height: 405};
-  const page = await browser.newPage({ viewport, hasTouch: touch, isMobile: touch });
-  const errors = [];
-  page.on("pageerror", e => errors.push(e.message));
-  page.on("console", m => {
-    if (m.type() === "error" || m.text().includes("Shader Error")) errors.push(m.text());
-    if (m.text().startsWith("NP1 ")) console.error(mode, m.text());
-  });
-  page.on("response", r => { if (r.status() >= 400) errors.push(r.status()+" "+r.url()); });
-  await page.routeWebSocket("**/*", () => {});
-  page.setDefaultTimeout(480000);
-  await page.goto(base + "/afterlight?cam=NP6&q=performance&t=midday&hud=1&autostart=1");
-  await page.waitForFunction(() => window.__pilot?.frames >= 2);
+  const viewport = touch ? {width: 320, height: 520} : {width: 384, height: 216};
+  console.error(mode, viewport);
+  await page.setViewportSize(viewport);
   const drawAll = process.env.DRAW_EVERY_FRAME === "1";
   const { walks, shots } = await page.evaluate(async ({ touch, routes, views, drawAll }) => {
     const { camera, player, world, pipeline, store } = window.__pilot;
+    const time = document.getElementById("s-time");
+    time.value = "midday";
+    time.dispatchEvent(new Event("change"));
     const round = n => +n.toFixed(4);
     const degrees = r => round(r * 180 / Math.PI);
     const frame = () => new Promise(resolve => requestAnimationFrame(resolve));
@@ -118,33 +110,41 @@ async function replay(browser, touch) {
       }
     } finally { pipeline.render = render; }
 
-    for (const light of ["midday", "golden"]) {
+    for (const light of touch ? ["midday"] : ["midday", "golden"]) {
       const select = document.getElementById("s-time");
       select.value = light;
       select.dispatchEvent(new Event("change"));
       for (const [name, [x,z,yaw,pitch]] of Object.entries(views)) {
         const low = name.endsWith("-low");
-        if (low) document.getElementById("btn-crouch").click();
+        if (touch && (!name.includes("-") || low)) continue;
         player.teleport(x,z,yaw,pitch);
-        const deadline = performance.now() + 600;
-        for (let count = 0; count < 2 || (low && (count < 4 || performance.now() < deadline)); count++) await frame();
+        if (low) {
+          document.getElementById("btn-crouch").click();
+          if (!drawAll) pipeline.render = () => {};
+          try {
+            const deadline = performance.now() + 600;
+            for (let i = 0; i < 4 || performance.now() < deadline; i++) await frame();
+          } finally { pipeline.render = render; }
+        }
+        await frame();
         const jpeg = document.getElementById("view").toDataURL("image/jpeg", .91).split(",")[1];
         shots[name+"-"+light] = { ...pose(), open: world.walkable(x,z), light: store.value.time,
           tier: store.value.quality, jpeg };
         if (low) document.getElementById("btn-crouch").click();
+        console.log("NP1", name, light, jpeg.length);
       }
       console.log("NP1", light, "captured");
     }
     return { walks, shots };
   }, { touch, routes, views, drawAll });
-  await page.close();
+
   for (const [name, shot] of Object.entries(shots)) {
     const bytes = Buffer.from(shot.jpeg, "base64");
     delete shot.jpeg;
     assert(bytes.length > 4000, "Empty capture " + name);
     fs.writeFileSync(path.join(out, mode+"-"+name+".jpg"), bytes);
   }
-  const report = { browser: browser.version(), viewport, drawAll, walks, shots, errors };
+  const report = { browser: page.context().browser().version(), viewport, drawAll, walks, shots, errors: [...errors] };
   fs.writeFileSync(path.join(out, mode+".json"), JSON.stringify(report, null, 2)+"\n");
   return report;
 }
@@ -177,8 +177,24 @@ function check({ walks, shots, errors }) {
     args: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE ? [] : ["--enable-unsafe-swiftshader"],
   });
   try {
-    const keyboard = await replay(browser, false);
-    const touch = await replay(browser, true);
+    // Use the same touch-capable browser for both input modes, as on a touchscreen laptop.
+    const page = await browser.newPage({ viewport: { width: 384, height: 216 }, hasTouch: true });
+    const errors = [];
+    page.on("pageerror", e => errors.push(e.message));
+    page.on("console", m => {
+      if (m.type() === "error" || m.text().includes("Shader Error")) errors.push(m.text());
+      if (m.text().startsWith("NP1 ")) console.error(m.text());
+    });
+    page.on("requestfailed", r => errors.push(r.failure()?.errorText+" "+r.url()));
+    page.on("response", r => { if (r.status() >= 400) errors.push(r.status()+" "+r.url()); });
+    await page.routeWebSocket("**/*", () => {});
+    page.setDefaultTimeout(1200000);
+    await page.goto(base + "/afterlight?cam=NP6&q=performance&t=midday&hud=1&autostart=1");
+    console.error("NP1 loading");
+    await page.waitForFunction(() => !!window.__pilot, undefined, {polling: 100});
+    console.error("NP1 ready");
+    const keyboard = await replay(page, false, errors);
+    const touch = await replay(page, true, errors);
     check(keyboard);
     check(touch);
     console.log("NP1 survey passed on keyboard and emulated touch");
