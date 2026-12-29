@@ -47,6 +47,13 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 29 December 2026 · Eva and Dalí toward Patricia (#676)
+
+- **Result** · [#744](https://github.com/daveyboyc/villacana-venture/pull/744) distinguishes the old 3.804 m gap from the [current landing and survey pin](reviews/dali-676/README.md). The new evidence explains why extending the path by that amount would be wrong. No change to either scene or access. Keep [#676](https://github.com/daveyboyc/villacana-venture/issues/676) open.
+- **Evidence** · Nine originals including IMG_2552, IMG_2291–93 and IMG_2701. The [player trace](reviews/dali-676/replay/routes.json) reproduced both stops, successful retreats and missing reverse starts on `b173f2b`. The first software render timed out. The separate keyboard diagnostic suppressed drawing and checked the actual player and support. See the PR for the latest visual verdict and delivery state.
+- **Next** · Capture the [requested profiles](STATUS.md#for-dave), check the Eva curve around the island and register the ramp and drain together before construction. Do not infer a route to Jorge.
+- **Possible lesson** · The survey builder found a passing rise sampled well beyond this ramp. Trial a location check for the comparison line against its named support. It should flag Patricia and accept an independently located control before anyone proposes a gate change.
+
 ### 29 December 2026 · Full Base coverage and preservation (#730)
 
 - Dispatched four independent builder and verifier pairs against 77d20fee. Recorded the seven existing draft tips in [the handover](resort-coverage/INHERITANCE.md).

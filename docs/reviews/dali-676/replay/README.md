@@ -1,0 +1,40 @@
+# Replaying the Eva and Dalí stops
+
+[Field guide](../README.md) · [#676](https://github.com/daveyboyc/villacana-venture/issues/676) · [Original Dalí audit](../../../coverage/areas/dali/README.md)
+
+The [browser check](check.cjs) expects **two failed approaches and two successful retreats**. A successful test reproduces these limits. It grants no walking access.
+
+## Run it
+
+Use the checkout's dependencies and Chromium. Start Vite with `npm run dev -- --port 4676 --strictPort`. In a second shell at the project root, choose a fresh output directory.
+
+```bash
+export PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium
+export DALI_OUTPUT="$(mktemp -d)"
+check=docs/reviews/dali-676/replay/check.cjs
+node "$check" walk
+node "$check" compare
+node "$check" base
+```
+
+For a public replay use only `walk`, with `PILOT_BASE=https://daveyboyc.github.io/villacana-venture`. The [mapped lines and image checks](local.cjs) use Vite source imports and the local Inspect comparison host.
+
+* **Walk.** Chromium sends W then S, and separately sends touch events to the on-screen stick. Each input test starts at the [Eva descent](https://daveyboyc.github.io/villacana-venture/afterlight?cam=D2E&pose=-164.08363,122.7668,154,-42) and checks the [Dalí aisle](https://daveyboyc.github.io/villacana-venture/afterlight?cam=D2R&pose=-174.11664,123.39781,154,-9) as a second independent pose in that scene. No reset between going out and backing up. Check position and camera direction, reject a region change, probe the top opaque upward-facing surface on ordinary meshes within 40 cm of floor level, and require support within 3 cm at each sample. Stop after five intervals with under 1 mm displacement. Retreat must pass within 23 cm of the start. The rendering resolution is reduced for input tests. Touch is emulated.
+* **Input diagnostic.** `node "$check" walk --input-only --trace` omits the pipeline's render call on slow software GPUs. It exercises the same controls, collision, camera updates and mesh tests. It cannot evaluate appearance or frame rate. Omit `--trace` on the public site.
+* **Compare.** Capture W2-2549, the two approaches and six Elena controls at midday and golden hour. Trace the mapped lines and the turn from W2 station 21 through 0 and back with the actual player stepped at 20 Hz. A separate reverse requires a walkable start. An out-and-back continues from wherever the first attempt ended. These traces isolate the loaded Elena scene and exclude frame-driven transfers.
+* **Base.** Check Layout and Details, then Inspect lighting from the two approaches and the [Patricia audit viewpoint](../../../coverage/areas/dali/captures/patricia-details.jpg). This last pose is a comparison camera only.
+
+## Results at b173f2b
+
+[Player traces](routes.json) in the Elena scene reproduced the #558 findings. On the W2-2549 route, 554 updates took the player from Eva station 21 through station 0 to the descent, up against the missing extension, then back by the same way. The largest floor change on that trip was 0.00952 m per 50 ms update.
+
+| Line | Forward result in X, Z metres | Back from stop | Separate reverse |
+|---|---|---|---|
+| Dalí 5 | Stops at −173.22519, 125.09416 | Reaches start | Unavailable |
+| Dalí 6, Dalí 7 and Eva west footpath 1 | No start | — | Unavailable |
+| W2 station 2.1 to cross-offset 4.8 | Reaches | Reaches start | Reaches |
+| From that offset toward Patricia | Stops at −163.27957, 124.08392 | Reaches start | Unavailable |
+| Across the Patricia ramp | No start | — | Unavailable |
+| Into the parking bays at Dalí station 20 | Stops at −184.18811, 99.32107 | Reaches start | Unavailable |
+
+The [Marta arch centre](../../../../data/dali_frontages.json) is also unavailable. This checks one point, not individual gate leaves. The diagonal below Eva is a diagnostic heading, distinct from the mapped axis.
