@@ -45,6 +45,10 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 29 December 2026 · North lanes (#796)
+
+The first eye-height check showed bare space below 6265501. Restoring the corner of the X3 terrain cutout and banking down to the horizon fixed it. The vertex mean also fell outside its concave footprint. The revised probe checks interior points, both terrain meshes at the feet, four facade anchors and three Bolivia road samples. Independent review pending. The frozen #750 H1 capture already reports stale on main.
+
 ### 29 December 2026 · Juan Gris west patio integration (#754, #756)
 - [#789](https://github.com/daveyboyc/villacana-venture/pull/789) adds a per-region loader and all eight inferred west patios. [Lane and patio comparisons](reviews/juan-gris-754/README.md) include both rollback modes. The independent review passed inheritance on `1953ecfb` and left Elena finish open.
 - Villacana granted the index slot after #742. Merged `e85ed226` into the builder branch. The source patch matches the reviewed patch. Regenerated the three shared indexes. Reference and placement checks passed. The archived #787 scene digest also fails its freshness test on unmodified `e85ed226`.

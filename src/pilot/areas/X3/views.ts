@@ -221,8 +221,8 @@ export function northCourtReview(id?: string): HeroCam | null {
 export function northLanesReview(id?: string): HeroCam | null {
   const poses: Record<string, [number, number, number]> = {
     NLWEST: [-204, -26, 142],
-    NLEAST: [-158, -33, 62],
-    NLLOIRA: [-169, -39, 292],
+    NLEAST: [-157, -35, 69],
+    NLLOIRA: [-169, -39, 68],
     NLBOLIVIA: [-102, -76, 336],
   };
   if (!id || !Object.hasOwn(poses, id)) return null;
