@@ -6,12 +6,18 @@
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 795,
+  "features": 796,
   "photosCitedByModel": 341,
   "modelFeaturesWithPhotoCitations": 509
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "nodes": [
+  {
+   "id": "walkable_boundary.json:walkable-boundary",
+   "name": "David’s Afterlight walking limit",
+   "kind": "boundary",
+   "source": "David’s marked Apple Maps views (#783), provisional fit"
+  },
   {
    "id": "street:dali",
    "name": "Calle Pintor Dalí",
