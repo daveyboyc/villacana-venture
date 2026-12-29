@@ -1,0 +1,539 @@
+{
+  "revision": "aa76032147f559d33949553f5995ceef1056f266",
+  "inputHash": "87ca689146e7df02ffa4f2e24085dc3f2aa5a09bff9922f507d0af6f0adaef01",
+  "browser": "156.0.8078.79",
+  "recordedAt": "2026-12-29T14:21:48.161Z",
+  "rollback": true,
+  "region": "elena",
+  "props": [
+    {
+      "path": "world/W1/W1-paving",
+      "visible": true,
+      "vertices": 20,
+      "indices": 30,
+      "instances": 1,
+      "range": {
+        "start": 0,
+        "count": null
+      },
+      "transform": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "hashes": [
+        "3ecfc8bb6a9ecdc6534bd065bfaae41e20d508fba7a3e36e8cd782b15139e90f",
+        "14487d2e9c074c17573aff8e3a4fe0b83a01793a8535123fdbc4c966ce385918"
+      ]
+    },
+    {
+      "path": "world/W1/W1-sign",
+      "visible": true,
+      "vertices": 52,
+      "indices": 78,
+      "instances": 1,
+      "range": {
+        "start": 0,
+        "count": null
+      },
+      "transform": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "hashes": [
+        "51365f011352afc2d5c740ed3691b491d65c2d7aa7f398d3a31512614d71b6b8",
+        "775dab81267e9c6350128b0b68da25225ca29bfda940d2028ce539e3af9fea4e"
+      ]
+    },
+    {
+      "path": "world/W1/W1-timberDark",
+      "visible": true,
+      "vertices": 3144,
+      "indices": 4716,
+      "instances": 1,
+      "range": {
+        "start": 0,
+        "count": null
+      },
+      "transform": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "hashes": [
+        "dce2497c83f338b96fd649ac74330622b0d2a97578cfd224db25720a0e5aedff",
+        "521598f58d8edaae50e952aa7c5374905d13d31a95d15bd27b8487e9aadc5dbf"
+      ]
+    },
+    {
+      "path": "world/W1/W1-timberBench",
+      "visible": true,
+      "vertices": 144,
+      "indices": 216,
+      "instances": 1,
+      "range": {
+        "start": 0,
+        "count": null
+      },
+      "transform": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "hashes": [
+        "0f8deeb69270d8d81f8a42b536b2f98e093bac0630768edceef331ab313b2f92",
+        "ef79b3ef2fdd7e9151b97ed1d7597049d77f5c9ace8316da009f2f32cbad9b6c"
+      ]
+    },
+    {
+      "path": "world/W1/W1-steel",
+      "visible": true,
+      "vertices": 744,
+      "indices": 1116,
+      "instances": 1,
+      "range": {
+        "start": 0,
+        "count": null
+      },
+      "transform": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "hashes": [
+        "5d99888ff7fe147a598f50e83d4a344f08ac9e6fb659a24acc5a2b09ca3f1b8e",
+        "c891acd27e2f6e04f5db501b226552f71fea8e875719fa6e7782c9dbb3edafdf"
+      ]
+    },
+    {
+      "path": "world/W1/W1-pot",
+      "visible": true,
+      "vertices": 20,
+      "indices": 30,
+      "instances": 1,
+      "range": {
+        "start": 0,
+        "count": null
+      },
+      "transform": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "hashes": [
+        "960cc01d7be44290bfb334adb2b06c7736f156f101e35f4bf27d70bf310aad3a",
+        "14487d2e9c074c17573aff8e3a4fe0b83a01793a8535123fdbc4c966ce385918"
+      ]
+    },
+    {
+      "path": "world/MP1-patios/MP1-patio-wood",
+      "visible": true,
+      "vertices": 2488,
+      "indices": 3624,
+      "instances": 1,
+      "range": {
+        "start": 0,
+        "count": null
+      },
+      "transform": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "hashes": [
+        "0485f1a9b5ec917cb857963e3ba32da80ec3a15d9f8276badd0fdf6f410f5f55",
+        "75b18bf87a2f81f82e8e5e2822b4e80711cf0cc01d5975f0461ac7af52cc40a9"
+      ]
+    },
+    {
+      "path": "world/MP1-west-fronts/MP1-west-shutters",
+      "visible": true,
+      "vertices": 27321,
+      "indices": 41145,
+      "instances": 1,
+      "range": {
+        "start": 0,
+        "count": null
+      },
+      "transform": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "hashes": [
+        "f4ee57020d0df699001c2b75381e574b535c80807b1117e656ed2f7687290419",
+        "0740bbec92a8e70d92c84d20413d4b9fca465fddfb075fa6f67b5f53043255f6"
+      ]
+    },
+    {
+      "path": "world/architecture/elena-door-grilles",
+      "visible": true,
+      "vertices": 1536,
+      "indices": 2880,
+      "instances": 1,
+      "range": {
+        "start": 0,
+        "count": null
+      },
+      "transform": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "hashes": [
+        "bb1a841f459ce7da609c0964c25028d01cb14c0c77600d2401a37a0126ca300a",
+        "6bf2eff0991814b2de4a5485931f02c536c4f2e49ad5b289be9d5aeb33880f88"
+      ]
+    },
+    {
+      "path": "world/architecture/elena-grille-shutter",
+      "visible": true,
+      "vertices": 2820,
+      "indices": 4230,
+      "instances": 1,
+      "range": {
+        "start": 0,
+        "count": null
+      },
+      "transform": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "hashes": [
+        "be5b9787f47f8a2d2503c69fe07e99e0900ce140b8e7a0f02177549201e1f5df",
+        "9b949237347bb6409c8b7946eb740c5c458577ae5163fd194e4597af869f5bd7"
+      ]
+    },
+    {
+      "path": "world/NP1-gateway-patio/NP1-shutters",
+      "visible": true,
+      "vertices": 9284,
+      "indices": 14268,
+      "instances": 1,
+      "range": {
+        "start": 0,
+        "count": null
+      },
+      "transform": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "hashes": [
+        "f281eca6bf37a371dc07a4f9a46a96e6c482b9cf16c8302529c754f735612134",
+        "c9aa5bf0f1523b9a3c0d9430471605585366295a835b9f58bf0f7c32a1f5d135"
+      ]
+    },
+    {
+      "path": "world/pool-gardens/np-shower-north-w",
+      "visible": true,
+      "vertices": 1219,
+      "indices": 4728,
+      "instances": 1,
+      "range": {
+        "start": 0,
+        "count": null
+      },
+      "transform": [
+        0.984807753012208,
+        0,
+        -0.17364817766693033,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.17364817766693033,
+        0,
+        0.984807753012208,
+        0,
+        -178.65,
+        0,
+        14.55,
+        1
+      ],
+      "hashes": [
+        "09596bccd618106fdcd6fb4252d3838b0c97b0509a09bbff43409d17af7660ba",
+        "9ee0e33713dfa42c5f7121be012b400c50b3307745f92dd44eee04ac07f0a91c"
+      ]
+    },
+    {
+      "path": "world/pool-gardens/np-shower-north-w",
+      "visible": true,
+      "vertices": 100,
+      "indices": 192,
+      "instances": 1,
+      "range": {
+        "start": 0,
+        "count": null
+      },
+      "transform": [
+        0.984807753012208,
+        0,
+        -0.17364817766693033,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.17364817766693033,
+        0,
+        0.984807753012208,
+        0,
+        -178.65,
+        0,
+        14.55,
+        1
+      ],
+      "hashes": [
+        "be2661e28324fadb3eb2741518acbd77f847ab1de63adcd125a04a0a00347a7b",
+        "3f27db3c82335426a4ada7c44a906def2cf55c4b40c82185ee2d7c2a45220fd3"
+      ]
+    },
+    {
+      "path": "world/pool-gardens/np-shower-north-e",
+      "visible": true,
+      "vertices": 1219,
+      "indices": 4728,
+      "instances": 1,
+      "range": {
+        "start": 0,
+        "count": null
+      },
+      "transform": [
+        0.984807753012208,
+        0,
+        -0.17364817766693033,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.17364817766693033,
+        0,
+        0.984807753012208,
+        0,
+        -178.15,
+        0,
+        14.3,
+        1
+      ],
+      "hashes": [
+        "fdce04628a1b3438dc0e33d1f9cb33b8e855f29fa8472aa3c3f2a6577dc555c1",
+        "9ee0e33713dfa42c5f7121be012b400c50b3307745f92dd44eee04ac07f0a91c"
+      ]
+    },
+    {
+      "path": "world/pool-gardens/np-shower-north-e",
+      "visible": true,
+      "vertices": 100,
+      "indices": 192,
+      "instances": 1,
+      "range": {
+        "start": 0,
+        "count": null
+      },
+      "transform": [
+        0.984807753012208,
+        0,
+        -0.17364817766693033,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.17364817766693033,
+        0,
+        0.984807753012208,
+        0,
+        -178.15,
+        0,
+        14.3,
+        1
+      ],
+      "hashes": [
+        "9a25f639a34d90f1b60e8f7f3378f7831bba5e89ca9f995c1cf3d7a6a8280d26",
+        "3f27db3c82335426a4ada7c44a906def2cf55c4b40c82185ee2d7c2a45220fd3"
+      ]
+    },
+    {
+      "path": "world/props/elena-lawn-cover",
+      "visible": true,
+      "vertices": 1154,
+      "indices": 6912,
+      "instances": 1,
+      "range": {
+        "start": 0,
+        "count": null
+      },
+      "transform": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -154.68,
+        0.098,
+        61.42,
+        1
+      ],
+      "hashes": [
+        "8211899d4f3cd14f97c7ea6495717a342a198e3b344612378da9f469c63a7935",
+        "df73a8a6eaa364bfca13111b1e64309c889ef39dd5649c24936dfdbb621179d5"
+      ]
+    }
+  ],
+  "pergolas": []
+}
