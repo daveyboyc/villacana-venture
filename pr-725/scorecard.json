@@ -2004,7 +2004,7 @@
     "Facades: 0 of 147 kit parts traced from photos.",
     "How sure: 18 photographed, 39 estimated, 2 inferred, 8 known gaps.",
     "Placement: 0 of 61 features verified, 2 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 7 still open; 11 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 7 still open; 12 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
@@ -2015,6 +2015,24 @@
      "accepted": 0
     },
     "requests": [
+     {
+      "id": "alberto-cervantes-reverse",
+      "area": "cervantes",
+      "ask": "From the public side of the Alberto mouth, look back towards Cervantes. Include both step corners, both paving seams, the smooth ramp, hedge foot, signs and opposite wall in one frame. If access is restricted, stay on Cervantes and show the restriction and both corners from there.",
+      "why": "IMG_2448 and IMG_2449 look along Cervantes. The reverse is needed to place both edges where Alberto meets the crossing.",
+      "status": "open",
+      "kind": "photo",
+      "photoRequest": "alberto-cervantes-reverse",
+      "features": [
+       "street:alberto",
+       "steps:cervantes-alberto-steps"
+      ],
+      "sources": [
+       "IMG_2448.jpg",
+       "IMG_2449.jpg"
+      ],
+      "state": "open"
+     },
      {
       "id": "cervantes-garden-door-bed-soil",
       "area": "cervantes",
@@ -2172,8 +2190,24 @@
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 8 spots",
+    "headline": "Photos needed: 9 spots",
     "requests": [
+     {
+      "id": "alberto-cervantes-reverse",
+      "at": [
+       -114.16,
+       30.69
+      ],
+      "look": [
+       -112.59,
+       33.32
+      ],
+      "ask": "From the public side of the Alberto mouth, look back towards Cervantes. Include both step corners, both paving seams, the smooth ramp, hedge foot, signs and opposite wall in one frame. If access is restricted, stay on Cervantes and show the restriction and both corners from there.",
+      "why": "IMG_2448 and IMG_2449 look along Cervantes. The reverse is needed to place both edges where Alberto meets the crossing.",
+      "priority": 1,
+      "state": "open",
+      "photos": []
+     },
      {
       "id": "cervantes-brown-door-east-of-elena",
       "at": [
@@ -3359,25 +3393,32 @@
       "state": "open"
      },
      {
+      "id": "alberto",
+      "area": "north-lanes",
+      "ask": "From public paving take an overlapping eye-level sequence in both directions between the signed Juan Gris junction and the Cervantes steps. Keep both paving edges, wall feet, gates, side turns and signs in consecutive frames. Include the ground beyond the CALLE DE ALBERTO plaque at Juan Gris. Stop at any restriction and photograph it from the public side.",
+      "why": "IMG_3143 and IMG_3144 show the Juan Gris end and IMG_2448 and IMG_2449 show Cervantes. The intervening margins and continuity of the public path are unverified.",
+      "status": "open",
+      "kind": "photo",
+      "photoRequest": "alberto",
+      "features": [
+       "street:alberto",
+       "steps:cervantes-alberto-steps"
+      ],
+      "sources": [
+       "IMG_2448.jpg",
+       "IMG_2449.jpg",
+       "IMG_3143.jpg",
+       "IMG_3144.jpg"
+      ],
+      "state": "open"
+     },
+     {
       "id": "photo-juan-gris-house-side",
       "area": "north-lanes",
       "kind": "photo",
       "ask": "From the Alberto junction, photograph both directions along the house side of Juan Gris. Include the kerb ends, side passages and pergola posts in overlapping views.",
       "why": "Locate the endpoints and setbacks of the stepped wall and planting borders relative to the tiled walk.",
       "photoRequest": "juan-gris-house-side",
-      "status": "open",
-      "sources": [],
-      "features": [],
-      "tasks": [],
-      "state": "open"
-     },
-     {
-      "id": "photo-alberto",
-      "area": "north-lanes",
-      "kind": "photo",
-      "ask": "Calle Alberto: one photo along the lane from each end.",
-      "why": "no photos at all in the north lanes",
-      "photoRequest": "alberto",
       "status": "open",
       "sources": [],
       "features": [],
@@ -3466,8 +3507,8 @@
        -130.0,
        3.0
       ],
-      "ask": "Calle Alberto: one photo along the lane from each end.",
-      "why": "no photos at all in the north lanes",
+      "ask": "From public paving take an overlapping eye-level sequence in both directions between the signed Juan Gris junction and the Cervantes steps. Keep both paving edges, wall feet, gates, side turns and signs in consecutive frames. Include the ground beyond the CALLE DE ALBERTO plaque at Juan Gris. Stop at any restriction and photograph it from the public side.",
+      "why": "IMG_3143 and IMG_3144 show the Juan Gris end and IMG_2448 and IMG_2449 show Cervantes. The intervening margins and continuity of the public path are unverified.",
       "priority": 1,
       "state": "open",
       "photos": []
@@ -3827,7 +3868,7 @@
     "Facades: 0 of 597 kit parts traced from photos.",
     "How sure: 1 photographed, 17 estimated, 4 inferred, 5 known gaps.",
     "Placement: 0 of 22 features verified, 4 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 1 still open; 14 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 1 still open; 16 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
@@ -3838,6 +3879,47 @@
      "accepted": 0
     },
     "requests": [
+     {
+      "id": "silvia-patricia-corners",
+      "area": "seaward-lanes",
+      "kind": "photo",
+      "ask": "From the Middle Pool side of Silvia at Patricia, photograph along Patricia towards the other Silvia turn. Repeat from that turn looking back. Overlap the paving edges, concrete and red covers, wall returns and doorways. Include the 2–20 and 22–44 plaques and their steps or ramps in connecting views, plus one measured tile width.",
+      "why": "IMG_2661 and IMG_2662 show the paving and wall but do not locate both turns of the mapped five-metre offset. IMG_2669 shows a gate beyond the arch, without a view of both turns.",
+      "photoRequest": "silvia-patricia-corners",
+      "features": [
+       "street:silvia-north",
+       "street:patricia",
+       "street:silvia-south"
+      ],
+      "status": "open",
+      "sources": [
+       "IMG_2661.jpg",
+       "IMG_2662.jpg",
+       "IMG_2664.jpg",
+       "IMG_2669.jpg",
+       "IMG_2671.jpg"
+      ],
+      "state": "open"
+     },
+     {
+      "id": "silvia-south-fork",
+      "area": "seaward-lanes",
+      "kind": "photo",
+      "ask": "From the south turn off Patricia, take overlapping views along Silvia towards Jorge and back. At the green mesh and oleander fork show both arms, paving edges, steps, gateposts and both leaves of any gate from public ground. Include posted access and hours or confirm who can pass and when. Tie the last view to the Jorge junction requested in jorge-silvia-junction.",
+      "why": "The fork photographs do not establish which arm continues to Jorge or whether a gate allows public through travel. The existing Jorge request covers the far junction only.",
+      "photoRequest": "silvia-south-fork",
+      "features": [
+       "street:silvia-south"
+      ],
+      "status": "open",
+      "sources": [
+       "IMG_2571.jpg",
+       "IMG_2572.jpg",
+       "IMG_2651.jpg",
+       "IMG_2653.jpg"
+      ],
+      "state": "open"
+     },
      {
       "id": "photo-guillermo-lane-walk",
       "area": "seaward-lanes",
@@ -4028,7 +4110,7 @@
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 13 spots",
+    "headline": "Photos needed: 15 spots",
     "requests": [
      {
       "id": "guillermo-lane-walk",
@@ -4122,6 +4204,38 @@
       ],
       "ask": "Where the Calle Silvia lane crosses: one photo along Calle Jorge towards the sea showing the second white portal seen through the gateway, and one down each arm of the cross lane.",
       "why": "The second portal is photographed only through the gateway; where it stands is a guess",
+      "priority": 1,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "silvia-patricia-corners",
+      "at": [
+       -110.64,
+       129.76
+      ],
+      "look": [
+       -114.93,
+       132.39
+      ],
+      "ask": "From the Middle Pool side of Silvia at Patricia, photograph along Patricia towards the other Silvia turn. Repeat from that turn looking back. Overlap the paving edges, concrete and red covers, wall returns and doorways. Include the 2–20 and 22–44 plaques and their steps or ramps in connecting views, plus one measured tile width.",
+      "why": "IMG_2661 and IMG_2662 show the paving and wall but do not locate both turns of the mapped five-metre offset. IMG_2669 shows a gate beyond the arch, without a view of both turns.",
+      "priority": 1,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "silvia-south-fork",
+      "at": [
+       -114.93,
+       132.39
+      ],
+      "look": [
+       -94.33,
+       168.48
+      ],
+      "ask": "From the south turn off Patricia, take overlapping views along Silvia towards Jorge and back. At the green mesh and oleander fork show both arms, paving edges, steps, gateposts and both leaves of any gate from public ground. Include posted access and hours or confirm who can pass and when. Tie the last view to the Jorge junction requested in jorge-silvia-junction.",
+      "why": "The fork photographs do not establish which arm continues to Jorge or whether a gate allows public through travel. The existing Jorge request covers the far junction only.",
       "priority": 1,
       "state": "open",
       "photos": []
@@ -5040,7 +5154,7 @@
     "Facades: 30 of 2482 kit parts traced from photos.",
     "How sure: 130 photographed, 358 estimated, 69 inferred, 60 known gaps.",
     "Placement: 0 of 795 features verified, 73 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 63 still open; 94 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 63 still open; 97 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
@@ -5411,6 +5525,44 @@
       "state": "open"
      },
      {
+      "id": "alberto",
+      "area": "north-lanes",
+      "ask": "From public paving take an overlapping eye-level sequence in both directions between the signed Juan Gris junction and the Cervantes steps. Keep both paving edges, wall feet, gates, side turns and signs in consecutive frames. Include the ground beyond the CALLE DE ALBERTO plaque at Juan Gris. Stop at any restriction and photograph it from the public side.",
+      "why": "IMG_3143 and IMG_3144 show the Juan Gris end and IMG_2448 and IMG_2449 show Cervantes. The intervening margins and continuity of the public path are unverified.",
+      "status": "open",
+      "kind": "photo",
+      "photoRequest": "alberto",
+      "features": [
+       "street:alberto",
+       "steps:cervantes-alberto-steps"
+      ],
+      "sources": [
+       "IMG_2448.jpg",
+       "IMG_2449.jpg",
+       "IMG_3143.jpg",
+       "IMG_3144.jpg"
+      ],
+      "state": "open"
+     },
+     {
+      "id": "alberto-cervantes-reverse",
+      "area": "cervantes",
+      "ask": "From the public side of the Alberto mouth, look back towards Cervantes. Include both step corners, both paving seams, the smooth ramp, hedge foot, signs and opposite wall in one frame. If access is restricted, stay on Cervantes and show the restriction and both corners from there.",
+      "why": "IMG_2448 and IMG_2449 look along Cervantes. The reverse is needed to place both edges where Alberto meets the crossing.",
+      "status": "open",
+      "kind": "photo",
+      "photoRequest": "alberto-cervantes-reverse",
+      "features": [
+       "street:alberto",
+       "steps:cervantes-alberto-steps"
+      ],
+      "sources": [
+       "IMG_2448.jpg",
+       "IMG_2449.jpg"
+      ],
+      "state": "open"
+     },
+     {
       "id": "cervantes-garden-door-bed-soil",
       "area": "cervantes",
       "kind": "photo",
@@ -5425,6 +5577,47 @@
        "IMG_2286.jpg",
        "IMG_2327.jpg",
        "IMG_2328.jpg"
+      ],
+      "state": "open"
+     },
+     {
+      "id": "silvia-patricia-corners",
+      "area": "seaward-lanes",
+      "kind": "photo",
+      "ask": "From the Middle Pool side of Silvia at Patricia, photograph along Patricia towards the other Silvia turn. Repeat from that turn looking back. Overlap the paving edges, concrete and red covers, wall returns and doorways. Include the 2–20 and 22–44 plaques and their steps or ramps in connecting views, plus one measured tile width.",
+      "why": "IMG_2661 and IMG_2662 show the paving and wall but do not locate both turns of the mapped five-metre offset. IMG_2669 shows a gate beyond the arch, without a view of both turns.",
+      "photoRequest": "silvia-patricia-corners",
+      "features": [
+       "street:silvia-north",
+       "street:patricia",
+       "street:silvia-south"
+      ],
+      "status": "open",
+      "sources": [
+       "IMG_2661.jpg",
+       "IMG_2662.jpg",
+       "IMG_2664.jpg",
+       "IMG_2669.jpg",
+       "IMG_2671.jpg"
+      ],
+      "state": "open"
+     },
+     {
+      "id": "silvia-south-fork",
+      "area": "seaward-lanes",
+      "kind": "photo",
+      "ask": "From the south turn off Patricia, take overlapping views along Silvia towards Jorge and back. At the green mesh and oleander fork show both arms, paving edges, steps, gateposts and both leaves of any gate from public ground. Include posted access and hours or confirm who can pass and when. Tie the last view to the Jorge junction requested in jorge-silvia-junction.",
+      "why": "The fork photographs do not establish which arm continues to Jorge or whether a gate allows public through travel. The existing Jorge request covers the far junction only.",
+      "photoRequest": "silvia-south-fork",
+      "features": [
+       "street:silvia-south"
+      ],
+      "status": "open",
+      "sources": [
+       "IMG_2571.jpg",
+       "IMG_2572.jpg",
+       "IMG_2651.jpg",
+       "IMG_2653.jpg"
       ],
       "state": "open"
      },
@@ -5646,19 +5839,6 @@
       "features": [],
       "tasks": [],
       "state": "received"
-     },
-     {
-      "id": "photo-alberto",
-      "area": "north-lanes",
-      "kind": "photo",
-      "ask": "Calle Alberto: one photo along the lane from each end.",
-      "why": "no photos at all in the north lanes",
-      "photoRequest": "alberto",
-      "status": "open",
-      "sources": [],
-      "features": [],
-      "tasks": [],
-      "state": "open"
      },
      {
       "id": "photo-isabel",
@@ -6421,7 +6601,7 @@
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 79 spots",
+    "headline": "Photos needed: 82 spots",
     "requests": [
      {
       "id": "alberto",
@@ -6433,8 +6613,24 @@
        -130.0,
        3.0
       ],
-      "ask": "Calle Alberto: one photo along the lane from each end.",
-      "why": "no photos at all in the north lanes",
+      "ask": "From public paving take an overlapping eye-level sequence in both directions between the signed Juan Gris junction and the Cervantes steps. Keep both paving edges, wall feet, gates, side turns and signs in consecutive frames. Include the ground beyond the CALLE DE ALBERTO plaque at Juan Gris. Stop at any restriction and photograph it from the public side.",
+      "why": "IMG_3143 and IMG_3144 show the Juan Gris end and IMG_2448 and IMG_2449 show Cervantes. The intervening margins and continuity of the public path are unverified.",
+      "priority": 1,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "alberto-cervantes-reverse",
+      "at": [
+       -114.16,
+       30.69
+      ],
+      "look": [
+       -112.59,
+       33.32
+      ],
+      "ask": "From the public side of the Alberto mouth, look back towards Cervantes. Include both step corners, both paving seams, the smooth ramp, hedge foot, signs and opposite wall in one frame. If access is restricted, stay on Cervantes and show the restriction and both corners from there.",
+      "why": "IMG_2448 and IMG_2449 look along Cervantes. The reverse is needed to place both edges where Alberto meets the crossing.",
       "priority": 1,
       "state": "open",
       "photos": []
@@ -6787,6 +6983,38 @@
       ],
       "ask": "From the big-pool lawn, the long white wall on the Calle Pintor Picasso side, square-on, with a person beside it for height. Then from the street, the same wall, and any gate or opening in it down to the coastal path.",
       "why": "IMG_2764 shows the wall along the lawn but not square-on, and not from the street. The line is the aerial edge, good to about 1 m.",
+      "priority": 1,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "silvia-patricia-corners",
+      "at": [
+       -110.64,
+       129.76
+      ],
+      "look": [
+       -114.93,
+       132.39
+      ],
+      "ask": "From the Middle Pool side of Silvia at Patricia, photograph along Patricia towards the other Silvia turn. Repeat from that turn looking back. Overlap the paving edges, concrete and red covers, wall returns and doorways. Include the 2–20 and 22–44 plaques and their steps or ramps in connecting views, plus one measured tile width.",
+      "why": "IMG_2661 and IMG_2662 show the paving and wall but do not locate both turns of the mapped five-metre offset. IMG_2669 shows a gate beyond the arch, without a view of both turns.",
+      "priority": 1,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "silvia-south-fork",
+      "at": [
+       -114.93,
+       132.39
+      ],
+      "look": [
+       -94.33,
+       168.48
+      ],
+      "ask": "From the south turn off Patricia, take overlapping views along Silvia towards Jorge and back. At the green mesh and oleander fork show both arms, paving edges, steps, gateposts and both leaves of any gate from public ground. Include posted access and hours or confirm who can pass and when. Tie the last view to the Jorge junction requested in jorge-silvia-junction.",
+      "why": "The fork photographs do not establish which arm continues to Jorge or whether a gate allows public through travel. The existing Jorge request covers the far junction only.",
       "priority": 1,
       "state": "open",
       "photos": []
