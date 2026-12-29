@@ -1,0 +1,398 @@
+{
+  "browser": "156.0.8078.79",
+  "desktop": {
+    "width": 840,
+    "height": 480
+  },
+  "errors": [],
+  "views": [
+    {
+      "id": "E1",
+      "photo": "IMG_2449",
+      "pose": [
+        -118.16995561958218,
+        36.65256958932022,
+        59.2,
+        -22
+      ],
+      "captures": [
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -118.16995561958218,
+              1.62,
+              36.65256958932022
+            ],
+            "yaw": 59.19999999999999,
+            "pitch": -21.999999999999996,
+            "fov": 62,
+            "light": "midday",
+            "tier": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "E1-midday.jpg",
+          "sha256": "b59f491201ca5b9f8543cdb9687477985e2e1b65a77ac444dc9515ae2a66e639"
+        },
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -118.16995561958218,
+              1.62,
+              36.65256958932022
+            ],
+            "yaw": 59.19999999999999,
+            "pitch": -21.999999999999996,
+            "fov": 62,
+            "light": "golden",
+            "tier": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "E1-golden.jpg",
+          "sha256": "a95268a42a8d0e5ed529125a7810e3a453ff6b4b4fc21365d52d346091c1b2f1"
+        },
+        {
+          "mode": "layout",
+          "camera": {
+            "position": [
+              -118.16995561958218,
+              2.230238226413409,
+              36.65256958932022
+            ],
+            "yaw": 59.19999999999999,
+            "pitch": -21.999999999999996,
+            "fov": 62,
+            "light": "daylight",
+            "details": "off"
+          },
+          "file": "E1-layout.jpg",
+          "sha256": "a4f92bb586b58a804c42e2ccf00961e3f08cb9c7c96c2a52fb5edd5f164edbf9"
+        },
+        {
+          "mode": "details",
+          "camera": {
+            "position": [
+              -118.16995561958218,
+              2.230238226413409,
+              36.65256958932022
+            ],
+            "yaw": 59.19999999999999,
+            "pitch": -21.999999999999996,
+            "fov": 62,
+            "light": "daylight",
+            "details": "done"
+          },
+          "file": "E1-details.jpg",
+          "sha256": "a35a28ddb5520c0110fe52a41ba5910ae9347ea24532a505b8313ab14d4a4842"
+        },
+        {
+          "mode": "lighting",
+          "camera": {
+            "position": [
+              -118.16995561958218,
+              2.230238226413409,
+              36.65256958932022
+            ],
+            "yaw": 59.19999999999999,
+            "pitch": -21.999999999999996,
+            "fov": 62,
+            "light": "afterlight",
+            "details": "done"
+          },
+          "file": "E1-lighting.jpg",
+          "sha256": "a35a28ddb5520c0110fe52a41ba5910ae9347ea24532a505b8313ab14d4a4842"
+        }
+      ]
+    },
+    {
+      "id": "E1R",
+      "photo": "IMG_2448",
+      "pose": [
+        -111.29804151797158,
+        32.55662078836024,
+        239.2,
+        -20
+      ],
+      "captures": [
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -111.29804151797158,
+              1.35,
+              32.55662078836024
+            ],
+            "yaw": 239.2,
+            "pitch": -20,
+            "fov": 62,
+            "light": "midday",
+            "tier": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "E1R-midday.jpg",
+          "sha256": "33a65f15e6e577d29bfab921541e1d6472c91ae0cc975b38ef847830a1461c99"
+        },
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -111.29804151797158,
+              1.35,
+              32.55662078836024
+            ],
+            "yaw": 239.2,
+            "pitch": -20,
+            "fov": 62,
+            "light": "golden",
+            "tier": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "E1R-golden.jpg",
+          "sha256": "fdfd16fb06dd64346d25d3f12f550309d979b9f6fc6652c8755a346e094bdec0"
+        },
+        {
+          "mode": "layout",
+          "camera": {
+            "position": [
+              -111.29804151797158,
+              1.9397627359107477,
+              32.55662078836024
+            ],
+            "yaw": 239.2,
+            "pitch": -20,
+            "fov": 62,
+            "light": "daylight",
+            "details": "off"
+          },
+          "file": "E1R-layout.jpg",
+          "sha256": "939ac58fa8b96d154ef8641f0b944feab5fa994181a8fafa5fa137d36d3ab293"
+        },
+        {
+          "mode": "details",
+          "camera": {
+            "position": [
+              -111.29804151797158,
+              1.9397627359107477,
+              32.55662078836024
+            ],
+            "yaw": 239.2,
+            "pitch": -20,
+            "fov": 62,
+            "light": "daylight",
+            "details": "done"
+          },
+          "file": "E1R-details.jpg",
+          "sha256": "3c31184f1b7e12ab0d5fdf9ce52f66e281b22e46f89ba3d2cec771a53e22cdc7"
+        },
+        {
+          "mode": "lighting",
+          "camera": {
+            "position": [
+              -111.29804151797158,
+              1.9397627359107477,
+              32.55662078836024
+            ],
+            "yaw": 239.2,
+            "pitch": -20,
+            "fov": 62,
+            "light": "afterlight",
+            "details": "done"
+          },
+          "file": "E1R-lighting.jpg",
+          "sha256": "3c31184f1b7e12ab0d5fdf9ce52f66e281b22e46f89ba3d2cec771a53e22cdc7"
+        }
+      ]
+    },
+    {
+      "id": "H1",
+      "photo": "IMG_2520",
+      "pose": [
+        -155.33,
+        38.82,
+        240.29,
+        -10
+      ],
+      "captures": [
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -155.33,
+              1.7533333333333334,
+              38.82
+            ],
+            "yaw": 240.29000000000002,
+            "pitch": -10,
+            "fov": 62,
+            "light": "midday",
+            "tier": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "H1-midday.jpg",
+          "sha256": "d8ce79cdfa1c510a306bd2231b0feb0b3cabe405e5fc18cb44543af496dd09c5"
+        }
+      ]
+    },
+    {
+      "id": "H9",
+      "photo": "IMG_2537",
+      "pose": [
+        -158.1,
+        42.68,
+        330.29,
+        -13
+      ],
+      "captures": [
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -158.1,
+              2.107,
+              42.68
+            ],
+            "yaw": 330.29,
+            "pitch": -13.000000000000002,
+            "fov": 62,
+            "light": "midday",
+            "tier": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "H9-midday.jpg",
+          "sha256": "db5b9ad5221b9f84fb4991e06b874fa9ccfa09d824f26fd2ba3b5800c14612ba"
+        }
+      ]
+    },
+    {
+      "id": "H2",
+      "photo": "IMG_2459",
+      "pose": [
+        -153.56,
+        38.15,
+        240.29,
+        -21
+      ],
+      "captures": [
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -153.56,
+              1.62,
+              38.15
+            ],
+            "yaw": 240.29000000000002,
+            "pitch": -21,
+            "fov": 62,
+            "light": "midday",
+            "tier": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "H2-midday.jpg",
+          "sha256": "62a6e696d1ac7745ef34456f319b8145926ab832aa0d224a188f3c2fccfe474f"
+        }
+      ]
+    },
+    {
+      "id": "H12",
+      "photo": "IMG_2800",
+      "pose": [
+        -145.35,
+        52.76,
+        308,
+        -4
+      ],
+      "captures": [
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -145.35,
+              1.62,
+              52.76
+            ],
+            "yaw": 308.00000000000006,
+            "pitch": -4,
+            "fov": 62,
+            "light": "midday",
+            "tier": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "H12-midday.jpg",
+          "sha256": "c2a624599155c3e19e023349631eeae7357afd03bac8f5343a32dcfa02b01ce4"
+        }
+      ]
+    },
+    {
+      "id": "H11",
+      "photo": "IMG_2286",
+      "pose": [
+        -151.8,
+        56.7,
+        239,
+        -11
+      ],
+      "captures": [
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -151.8,
+              1.62,
+              56.7
+            ],
+            "yaw": 238.99999999999997,
+            "pitch": -10.999999999999998,
+            "fov": 62,
+            "light": "midday",
+            "tier": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "H11-midday.jpg",
+          "sha256": "7e81299ea6cd379463b5feea69d5cdfa5bcc95b2b26797d5e79e6019f125f479"
+        }
+      ]
+    },
+    {
+      "id": "H6",
+      "photo": "IMG_2974",
+      "pose": [
+        -153.77,
+        38.905,
+        325,
+        -8
+      ],
+      "captures": [
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -153.77,
+              1.62,
+              38.905
+            ],
+            "yaw": 325,
+            "pitch": -8,
+            "fov": 62,
+            "light": "midday",
+            "tier": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "H6-midday.jpg",
+          "sha256": "9f708255084215ea1c820a3e5695298756eb35640b6cfcc10dfa2748ddef1554"
+        }
+      ]
+    }
+  ]
+}
