@@ -9,6 +9,12 @@ Updated 29 December 2026. The coordinator is not scheduled yet.
 
 [Wave 1](resort-coverage/INHERITANCE.md) owns #730–733. A registers complete replacements. B shares the Juan Gris builder. C checks the actual scene. D must prove the first inherited family and rollback before delivery. Keep the four PR checkpoints and all earlier claims. No area or access grade changes in A.
 
+## Picasso west steps · #662
+
+[Check the upper flight and ramp](reviews/picasso-662/README.md) · [#743](https://github.com/daveyboyc/villacana-venture/pull/743) · [Live checks](https://github.com/daveyboyc/villacana-venture/issues/662)
+
+The three existing treads now supply player support. The lower drop remains inferred and absent from Afterlight. Keep the crossing flush and the patio closed. Both flights still need scaled views from each end. No change to coverage grades.
+
 ## Lower Guillermo · #645
 
 [Survey and controls](reviews/guillermo-645/README.md) · [Field guide](https://daveyboyc.github.io/villacana-venture/guillermo-645.html) · [#729](https://github.com/daveyboyc/villacana-venture/pull/729). The mapped second segment admits 42 of 113 samples in Jorge. The third admits none. The first refusal at (−17.955, 129.850) is a grid sample. The [computed walking limit](reviews/guillermo-645/placement/README.md) falls between samples. The gate is separate and remains restricted. Keep both gaps open in the audit. Use the existing lane and foot requests for overlapping views and scale. No grade, placement or access change.
@@ -117,6 +123,7 @@ The [gate planter soil](reviews/north-701/README.md) uses darker earth beneath t
 
 | Piece | Area | Where | State |
 |---|---|---|---|
+| East house fronts and patios, south-west walled patio and west house front (areas/NP2) | north-pool | #451 | Built in #715, which holds the three independent verdicts. Pictures: docs/reviews/north-pool-sides. Built from IMG_3168, IMG_2206 and IMG_2208. Openings good to about 0.5 m. Inferred: the floor behind the walled patio and the level at the west house. #523 and #530 are unchanged. |
 | [Elena north Afterlight photos](reviews/elena-543/README.md) | elena | #544 · #543 | Iterative review of the planting, paired patio doors, lamp, pier and clay paving. Stair, grille and gate seam checks passed. Photographic approval remains open at the lamp pier and stair margin. |
 | Elena north, saved notes 2 and 6 | elena | #538 | Base planting, white planters, lamp and window grilles. Positions provisional. #542 checks the lower kerb from the lane and the bed in isolation. |
 | [South upper window](reviews/mp1-south-window/README.md) | middle-pool | #534 | Each face now cuts its own openings. The window is clear and the two lamps draw once each. The pointed trim below the sill is missing and the glass is darker than in the photo. |

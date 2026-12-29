@@ -50,9 +50,17 @@ From run 1 (25 December 2026):
 ### 29 December 2026 · Eva and Dalí toward Patricia (#676)
 
 - **Result** · [#744](https://github.com/daveyboyc/villacana-venture/pull/744) distinguishes the old 3.804 m gap from the [current landing and survey pin](reviews/dali-676/README.md). The new evidence explains why extending the path by that amount would be wrong. No change to either scene or access. Keep [#676](https://github.com/daveyboyc/villacana-venture/issues/676) open.
-- **Evidence** · Nine originals including IMG_2552, IMG_2291–93 and IMG_2701. The [player trace](reviews/dali-676/replay/routes.json) reproduced both stops, successful retreats and missing reverse starts on `b173f2b`. The first software render timed out. Keyboard and emulated touch checked 131 supported samples with drawing off. The first local Layout and scene scans timed out. The [independent reviewer](reviews/dali-676/independent/README.md) confirmed support at 44 endpoints and reproduced both breaks at midday and golden hour. Survey accepted. No route, placement or Elena finish approval. The verifier also caught a requested light being mistaken for the rendered finish. The revised comparison checks the active finish. See the PR for the latest visual verdict and delivery state.
+- **Evidence** · Nine originals including IMG_2552, IMG_2291–93 and IMG_2701. The [player trace](reviews/dali-676/replay/routes.json) reproduced both stops, successful retreats and missing reverse starts on `b173f2b`. The first software render timed out. Keyboard and emulated touch checked 131 supported samples with drawing off. The first local Layout and scene scans timed out. A diagnostic log polluted the second scan’s JSON. With longer software renderer timeouts and clean output, Layout passed 21 routes and the scene scan found no new or worse faults. The [independent reviewer](reviews/dali-676/independent/README.md) confirmed support at 44 endpoints and reproduced both breaks at midday and golden hour. Survey accepted. No route, placement or Elena finish approval. The verifier also caught a requested light being mistaken for the rendered finish. The revised comparison checks the active finish. All 18 Afterlight views loaded on walkable ground and the repeated route trace matched exactly. See the PR for the latest visual verdict and delivery state.
 - **Next** · Capture the [requested profiles](STATUS.md#for-dave), check the Eva curve around the island and register the ramp and drain together before construction. Do not infer a route to Jorge.
 - **Possible lesson** · The survey builder found a passing rise sampled well beyond this ramp. Trial a location check for the comparison line against its named support. It should flag Patricia and accept an independently located control before anyone proposes a gate change.
+
+### 29 December 2026 · Picasso west tread support (#662)
+
+- **Scope** · Match support to the three existing slabs. Preserve the smooth side, patio boundary and flush crossing.
+- **Evidence** · [Ray checks and replay](reviews/picasso-662/README.md) cover the 192 mm discrepancy. IMG_3202 constrains only the crossing.
+- **Review** · [#743](https://github.com/daveyboyc/villacana-venture/pull/743) holds the independent verdict and exact checked revision. Confirm deployment on [#662](https://github.com/daveyboyc/villacana-venture/issues/662).
+- **Lesson** · Check surface rays on both sides of a split path. A successful walk along the centre missed all three risers.
+- **Open** · Scaled photos of both drops and the rounded path near the foot.
 
 ### 29 December 2026 · Full Base coverage and preservation (#730)
 
@@ -542,3 +550,7 @@ Integrated the visitor-facing changes from #545, #546, #550, #578, #579, #581, #
 [PR #603](https://github.com/daveyboyc/villacana-venture/pull/603) separates cut stone from the horizontal joint pattern. The standard phone crop missed the steps. The independent reviewer kept the NP6 eye position and turned towards the flight for the [matched comparison](reviews/north-pool-step-edges/README.md). Include a direct view whenever the protected camera misses the changed detail. See the PR checkpoint for final checks and deployment.
 
 The first #603 evidence job failed because the generated context digests were stale despite a passing placement check. Run `npm run build` before freezing the capture commit. Review and commit any regenerated evidence, then start the full set. Only context digests changed in this repair.
+
+## North Pool · #715 · east fronts and south-west walled patio
+
+Two independent reviews rejected the piece before the last fixes; Dave then allowed a third. The verdicts are on #715. Faults that passed every automatic check: overhanging boxes have no underside, so copings, balconies and parapets showed sky from below. Two walls butted at the same height let sky through in single pixels, so lap them. Look up at rooflines on a phone view in the first round.

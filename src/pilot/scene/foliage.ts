@@ -7,6 +7,7 @@ import { floor as patioFloor, onPatio, patioFront, patioWest } from "../areas/NP
 import { checkpoint, replaceBeds, station } from "../areas/W1/plan";
 import { gateHedges, patioHedges, patioShrubs, patioTrees } from "../areas/MP1/patios";
 import { poolWestFront, westVines } from "../areas/MP1/westFronts";
+import * as northSides from "../areas/NP2/plan";
 import walls from "../../../data/lane_walls.json";
 import junction from "../../../data/elena_junction_details.json";
 import north from "../../../data/elena_north.json";
@@ -2322,7 +2323,11 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   tallPalm(-188.4,75.6,9); // superseded by the low fan palm in IMG_3088
   discardPalm();
   // Set the palm near z=92 back from the stucco face along its outward normal.
-  for (const [x, z, h] of [[-197.6, 59.5, 12], [-186.0, 31.0, 11.5], [-136.0, 30.0, 12.5], [-171.4, 92.24, 10.5], [-152.0, 90.0, 12]] as const) tallPalm(x, z, h);
+  for (const [x, z, h] of [[-197.6, 59.5, 12], [-186.0, 31.0, 11.5], [-136.0, 30.0, 12.5], [-171.4, 92.24, 10.5], [-152.0, 90.0, 12]] as const) {
+    const underPatio = northSides.clearOfPalms(x, z) ? discardPlant() : undefined;
+    tallPalm(x, z, h);
+    underPatio?.();
+  }
   // IMG_2204/2206 show a spreading crown over the dining table. The
   // procedural palm emerged through the roof and the two cypresses cut
   // across the lawn. Preserve their random draws for adjacent gardens.
@@ -4280,12 +4285,13 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   for (const t of patioTrees) if (t.pollard) tree(...t.at, t.height, t.crown, true); else featheryTree(...t.at, t.height, t.crown, t.lean);
   for (const h of gateHedges) hedgeRow(...h.from, ...h.to, h.height, h.depth);
   // Climbers on the traced west fronts, replacing the generated ones above.
-  const vine = mulberry32(2680);
-  for (const v of westVines) {
+  const climb = (vines: (Pick<typeof westVines[number], "path" | "out" | "spread" | "leaves" | "pink"> & { stem?: number })[], vine: () => number) => {
+  for (const v of vines) {
     const line = new THREE.CatmullRomCurve3(v.path.map((p) => new THREE.Vector3(...p)));
     for (let i = 0; i < 12; i++) {
       const a = line.getPoint(i / 12), b = line.getPoint((i + 1) / 12);
-      trunk(a.x, a.y, a.z, b.x, b.y, b.z, 0.03 - i * 0.0018, 0.0282 - i * 0.0018);
+      const thick = v.stem ?? 1;
+      trunk(a.x, a.y, a.z, b.x, b.y, b.z, (0.03 - i * 0.0018) * thick, (0.0282 - i * 0.0018) * thick);
     }
     const [nx, nz] = v.out;
     for (let i = 0; i < v.leaves * D; i++) {
@@ -4298,6 +4304,8 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       else place(leafS, x, y, z, vine() * 6, vine() * 6, vine() * 6, range(vine, 0.1, 0.16), green(vine));
     }
   }
+  };
+  climb(westVines, mulberry32(2680));
 
   // IMG_2206 x800–1050 and IMG_2204 x405–825. Young olive tips
   // rise unevenly out of the existing clipped bank. Leave the flight
@@ -5630,6 +5638,75 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       }
     }
   }
+  // North pool, east side and south-west corner (areas/NP2). Last, so all the planting above keeps its random draws.
+  const vineTone = mulberry32(2208);
+  {
+    // IMG_3168: clipped by hand, with rounded shoulders and leaf to the ground. Leaves grow on every face of the core.
+    const leaf = mulberry32(31681);
+    for (const { from, to, height, depth } of northSides.hedges) {
+      const len = Math.hypot(to[0] - from[0], to[1] - from[1]), ux = (to[0] - from[0]) / len, uz = (to[1] - from[1]) / len;
+      const [cx, cz] = [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2];
+      const half = new THREE.Vector3(len / 2, height / 2, depth / 2), round = 0.2;
+      const skin = (q: THREE.Vector3, grow: number) => {
+        // Pull the corners in to a radius, then let the clipped face wander a few centimetres.
+        const inner = new THREE.Vector3(Math.max(-half.x + round, Math.min(half.x - round, q.x)), Math.min(half.y - round, q.y), Math.max(-half.z + round, Math.min(half.z - round, q.z)));
+        const out = q.clone().sub(inner);
+        const n = out.lengthSq() > 1e-8 ? out.normalize() : new THREE.Vector3(0, 1, 0);
+        const wave = 0.035 * Math.sin(q.x * 5.1 + q.y * 2.3) + 0.025 * Math.sin(q.y * 7.7 + q.z * 4 + q.x * 1.7);
+        return { at: inner.addScaledVector(n, round + wave + grow), n };
+      };
+      const core = new THREE.BoxGeometry(len, height, depth, Math.ceil(len / 0.2), 7, 5), pos = core.getAttribute("position");
+      for (let i = 0; i < pos.count; i++) { const { at } = skin(new THREE.Vector3().fromBufferAttribute(pos, i), -0.07); pos.setXYZ(i, at.x, at.y, at.z); }
+      core.computeVertexNormals();
+      core.rotateY(-Math.atan2(uz, ux));
+      core.translate(cx, height / 2, cz);
+      cores.push(core);
+      const areas = [len * depth, len * height, len * height, depth * height, depth * height], total = areas.reduce((a, b) => a + b);
+      for (let i = 0; i < total * 230 * D; i++) {
+        let pick = leaf() * total, f = 0;
+        while (pick > areas[f] && f < 4) pick -= areas[f++];
+        const [a, b] = [leaf() * 2 - 1, leaf() * 2 - 1];
+        const q = f === 0 ? new THREE.Vector3(a * half.x, half.y, b * half.z)
+          : f < 3 ? new THREE.Vector3(a * half.x, b * half.y, (f === 1 ? 1 : -1) * half.z)
+          : new THREE.Vector3((f === 3 ? 1 : -1) * half.x, a * half.y, b * half.z);
+        const { at, n } = skin(q, range(leaf, -0.05, 0.03)), y = at.y + height / 2;
+        if (y < 0.05) continue;
+        const nx = ux * n.x - uz * n.z, nz = uz * n.x + ux * n.z;
+        place(leafS, cx + ux * at.x - uz * at.z, y, cz + uz * at.x + ux * at.z, Math.acos(Math.max(-1, Math.min(1, n.y))) + range(leaf, -0.55, 0.55), Math.atan2(nx, nz) + range(leaf, -0.6, 0.6), range(leaf, -0.6, 0.6), range(leaf, 0.07, 0.115), green(leaf, 1));
+      }
+      for (let s = 0.3; s < len; s += 0.6) obstacles.push({ x: from[0] + ux * s, z: from[1] + uz * s, r: depth / 2 + 0.05 });
+    }
+  }
+  // Loose shrubs: a small dark heart inside, then sprays of leaf thrown well past it so the outline stays ragged.
+  for (const { at, bloom } of northSides.mounds) for (const [x, z, a, b, h] of at) {
+    const heart = new THREE.IcosahedronGeometry(1, 3), pos = heart.getAttribute("position");
+    const lobe = (nx: number, ny: number, nz: number) => 1 + 0.13 * Math.sin(nx * 5 + ny * 3 + x) + 0.1 * Math.sin(nz * 6 - ny * 5 + z);
+    // Full to the ground: the lower half keeps the width of the middle.
+    const skirt = (ny: number) => ny < 0 ? 0.92 / Math.max(0.3, Math.sqrt(1 - ny * ny)) : 1;
+    for (let i = 0; i < pos.count; i++) {
+      const [nx, ny, nz] = [pos.getX(i), pos.getY(i), pos.getZ(i)], r = 0.36 * lobe(nx, ny, nz) * skirt(ny);
+      pos.setXYZ(i, x + nx * r * a, Math.max(0, h * (0.38 + 0.36 * ny)), z + nz * r * b);
+    }
+    heart.computeVertexNormals();
+    cores.push(heart);
+    const full = Math.max(D, 0.8), n = 1500 * (a + b) * h * full; // never thin enough to show the heart
+    for (let i = 0; i < n; i++) {
+      const u = vineTone() * 2 - 1, turn = vineTone() * Math.PI * 2, w = Math.sqrt(1 - u * u);
+      const [nx, ny, nz] = [w * Math.cos(turn), u, w * Math.sin(turn)], deep = Math.pow(vineTone(), 0.6);
+      const r = lobe(nx, ny, nz) * (0.3 + 0.7 * deep) * skirt(ny);
+      const y = h * (0.44 + 0.52 * ny * (0.6 + 0.4 * deep) * lobe(nx, ny, nz));
+      if (y < 0.04) continue;
+      const px = x + nx * r * a, pz = z + nz * r * b;
+      if (bloom && deep > 0.35 && ny > -0.45 && vineTone() < bloom.share * (0.6 + 0.8 * Math.max(0, Math.sin(nx * 7 + nz * 5 + ny * 6)))) {
+        const tone = new THREE.Color(...bloom.colour).multiplyScalar(range(vineTone, 0.7, 1.35));
+        place(bloom.share > 0.3 ? bractS : flowerS, px, y, pz, vineTone() * 6, vineTone() * 6, vineTone() * 6, range(vineTone, 0.05, 0.075), tone);
+      } else place(leafS, px, y, pz, Math.acos(u) + range(vineTone, -0.9, 0.9), Math.atan2(nx, nz) + range(vineTone, -0.9, 0.9), range(vineTone, -0.9, 0.9), range(vineTone, 0.08, 0.135), green(vineTone, 0));
+    }
+    obstacles.push({ x, z, r: Math.min(a, b) * 0.8 });
+  }
+  for (const t of northSides.trees) tree(...t.at, t.height, t.crown, t.pollard);
+  climb(northSides.vines, mulberry32(3168));
+
   // Restore one-based instance IDs across gaps left by trimmed lawn blades.
   while (turfSeeds.length < tuftS.mats.length) turfSeeds.push(++turfSeed);
   tuftS.geo.setAttribute("aSeed",new THREE.InstancedBufferAttribute(Uint16Array.from(turfSeeds),1));
