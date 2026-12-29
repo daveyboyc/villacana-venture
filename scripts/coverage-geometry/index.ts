@@ -1,6 +1,6 @@
 import { gunzipSync, strFromU8 } from "fflate";
-import { areas } from "../coverage-dashboard/snapshot.json";
-import { accessStatus, finishStatus } from "../coverage-dashboard/status";
+import { areas } from "../../src/coverage-dashboard/snapshot.json";
+import { accessStatus, finishStatus } from "../../src/coverage-dashboard/status";
 import "./style.css";
 
 declare const __GEOMETRY_CURRENT__: boolean;

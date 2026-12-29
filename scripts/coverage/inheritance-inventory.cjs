@@ -39,7 +39,6 @@ function sceneDigest() {
       "scripts/coverage/base-runtime.js",
       archive,
       controls,
-      ":(exclude)src/coverage-geometry",
     ],
     { encoding: "utf8" },
   )

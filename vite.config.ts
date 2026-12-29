@@ -37,7 +37,7 @@ function coverageGeometry(): Plugin {
       order: "pre",
       handler(html, ctx) {
         if (ctx.path !== "/coverage.html") return html;
-        return html.replace("</body>", '<script type="module" src="./src/coverage-geometry/index.ts"></script></body>');
+        return html.replace("</body>", '<script type="module" src="./scripts/coverage-geometry/index.ts"></script></body>');
       },
     },
   };
