@@ -9,3 +9,12 @@ Reviewed detached f13bcfdd3b36ceaaa52111df9b5095a510acfd38 against 8cb8a4d2 with
 **Matched views.** Both midday approaches and the low close-up retain three white risers and speckled nosings beside an uninterrupted tiled ramp and timber gate. A dark transverse seam at the upper landing is visible downhill in both versions. Both lower directions still show a smooth path with the lamp, covers and grass edge. The near end of the lamp wall appears to float in both lower reverse views, outside the support change. The sparse path-side walls and planting remain below Elena finish. No new crossing, patio access or lower flight appeared. The reviewed diff changes only X3 plan and ground plus the regression test. The shared Base data and renderer are unchanged. Re-ran node scripts/check_picasso_steps.cjs after the independent checks, passing 30 tread hits and 100 controls.
 
 **Afterlight pass.** [Camera records](cameras.json) covers all 20 independent Chromium images. Desktop 844×504 midday Performance, both approaches and low upper view, both lower directions, and the corner looking west at the hedge return. Desktop Balanced and touch-enabled portrait 390×844 Performance at golden hour show both upper approaches. All actual positions, lens and angles matched and no page errors occurred. No loss of gate, ramp, nosings or lawn. The white planter face at the corner still ends short of the IMG_3202 hedge return. The phone views use a touch-enabled Chromium context with the phone viewport, separate from the input test.
+
+**Base preservation passed.** The [Layout camera](base-upper-layout.jpg) centred on (−101.28, −25.83) at 8 m, pitch 49°, bearing 329° and lens 55°. Deferred Details timed out twice in SwiftShader. Inspect's comparison camera then loaded the complete scene before drawing. [Camera and finish flags](compare.jsonl) record both approaches at 1.62 m above the floor, bearing 329°, pitch −37° and vertical field of view 62°. The 404 was isolated to the standalone photo's favicon. No application exceptions occurred.
+
+| Flight | Details | Afterlight lighting |
+| --- | --- | --- |
+| Upper | [Steps and gate](inspect-upper-details.jpg) | [Paving joins](inspect-upper-afterlight.jpg) |
+| Lower | [Inferred flight](inspect-lower-details.jpg) | [Base only](inspect-lower-afterlight.jpg) |
+
+The upper gate, risers and ramp survive. Base includes the inferred second flight and X3 omits it. Both scaled viewpoints are still needed.
