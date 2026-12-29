@@ -1,0 +1,2565 @@
+{
+  "version": 2,
+  "revision": "6b90de3f04c28b1b27f60799db63829dd234649b",
+  "base": "6debd93d1111a1124a6a5e41143d7c9187d2daea",
+  "inputDigest": "357ab65ffa79e0ab5ed472c95e38f812fdfcb28258fee41cde8a5f9b3dea823b",
+  "originalsDigest": "13828f1513810af54aabbb7e6c29bcc243d2643cf276b28858e21cbcc4dd908f",
+  "issue": 748,
+  "columns": [
+    "candidateId",
+    "partId",
+    "variant",
+    "sourceCandidates",
+    "boundsXYZ",
+    "matrixWorld",
+    "facadeSlot"
+  ],
+  "datum": "World metres +X east +Z south. Base and Afterlight retain their native Y datums.",
+  "modes": {
+    "layout": {
+      "observations": 7183,
+      "excluded": 1471,
+      "unlinked": 4279,
+      "hidden": 0,
+      "explicit": 38,
+      "kit": 0
+    },
+    "details": {
+      "observations": 1008940,
+      "excluded": 254,
+      "unlinked": 850358,
+      "hidden": 0,
+      "explicit": 38,
+      "kit": 2519
+    },
+    "small": {
+      "observations": 1004954,
+      "excluded": 254,
+      "unlinked": 848114,
+      "hidden": 0,
+      "explicit": 38,
+      "kit": 93
+    },
+    "elena": {
+      "observations": 493104,
+      "excluded": 0,
+      "unlinked": 493003,
+      "hidden": 0,
+      "explicit": 128
+    },
+    "eva": {
+      "observations": 4062,
+      "excluded": 0,
+      "unlinked": 3999,
+      "hidden": 688,
+      "explicit": 20
+    },
+    "jorge": {
+      "observations": 93812,
+      "excluded": 0,
+      "unlinked": 93769,
+      "hidden": 502,
+      "explicit": 25
+    },
+    "coast": {
+      "observations": 156814,
+      "excluded": 0,
+      "unlinked": 114359,
+      "hidden": 1306,
+      "explicit": 0
+    }
+  },
+  "modules": 59,
+  "collisionRings": 808,
+  "registrations": {
+    "added": [],
+    "removed": []
+  },
+  "producers": [
+    {
+      "id": "area/north-pool-frontages/structure",
+      "module": "north-pool-frontages",
+      "dependencies": [
+        "excludesGeneratedWalls",
+        "excludesGeneratedGates"
+      ],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 63,
+        "details": 63,
+        "small": 63
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/north-pool-frontages/detail",
+      "module": "north-pool-frontages",
+      "dependencies": [
+        "excludesGeneratedWalls",
+        "excludesGeneratedGates"
+      ],
+      "source": "src/slice-areas.ts",
+      "label": "north pool frontages",
+      "invoked": [
+        "details",
+        "small"
+      ],
+      "observations": {
+        "details": 396,
+        "small": 366
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/north-pool-frontages/dependencies",
+      "module": "north-pool-frontages",
+      "dependencies": [
+        "excludesGeneratedWalls",
+        "excludesGeneratedGates"
+      ],
+      "source": "src/slice-areas.ts",
+      "reason": "No drawable callback in this role. Supplies excludesGeneratedWalls, excludesGeneratedGates",
+      "invoked": [],
+      "observations": {},
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/reviewed-frontage/dependencies",
+      "module": "reviewed-frontage",
+      "dependencies": [
+        "excludesGeneratedWalls",
+        "excludesGeneratedGates"
+      ],
+      "source": "src/slice-areas.ts",
+      "reason": "No drawable callback in this role. Supplies excludesGeneratedWalls, excludesGeneratedGates",
+      "invoked": [],
+      "observations": {},
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/boundary-reference/structure",
+      "module": "boundary-reference",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 496,
+        "details": 496,
+        "small": 496
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/boundary-reference/dependencies",
+      "module": "boundary-reference",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "reason": "No drawable callback in this role. Supplies solidRings",
+      "invoked": [],
+      "observations": {},
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/ground-plan-solids/dependencies",
+      "module": "ground-plan-solids",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "reason": "No drawable callback in this role. Supplies solidRings",
+      "invoked": [],
+      "observations": {},
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/dali-street/structure",
+      "module": "dali-street",
+      "dependencies": [],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 13,
+        "details": 333,
+        "small": 333
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/lowered-lanes/structure",
+      "module": "lowered-lanes",
+      "dependencies": [],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {},
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/dali-threshold/structure",
+      "module": "dali-threshold",
+      "dependencies": [],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 79,
+        "details": 79,
+        "small": 79
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/dali-strip-levels/structure",
+      "module": "dali-strip-levels",
+      "dependencies": [],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 17,
+        "details": 17,
+        "small": 17
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/cervantes-patio-walls/structure",
+      "module": "cervantes-patio-walls",
+      "dependencies": [
+        "solidRings",
+        "excludesGeneratedWalls",
+        "excludesGeneratedGates"
+      ],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 5,
+        "details": 5,
+        "small": 5
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/cervantes-patio-walls/dependencies",
+      "module": "cervantes-patio-walls",
+      "dependencies": [
+        "solidRings",
+        "excludesGeneratedWalls",
+        "excludesGeneratedGates"
+      ],
+      "source": "src/slice-areas.ts",
+      "reason": "No drawable callback in this role. Supplies solidRings, excludesGeneratedWalls, excludesGeneratedGates",
+      "invoked": [],
+      "observations": {},
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/ramp-steps/structure",
+      "module": "ramp-steps",
+      "dependencies": [
+        "groundOffset"
+      ],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 29,
+        "details": 29,
+        "small": 29
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/ramp-steps/dependencies",
+      "module": "ramp-steps",
+      "dependencies": [
+        "groundOffset"
+      ],
+      "source": "src/slice-areas.ts",
+      "reason": "No drawable callback in this role. Supplies groundOffset",
+      "invoked": [],
+      "observations": {},
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/cervantes-garden-door/structure",
+      "module": "cervantes-garden-door",
+      "dependencies": [
+        "solidRings",
+        "groundOffset"
+      ],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 31,
+        "details": 55,
+        "small": 39
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/cervantes-garden-door/dependencies",
+      "module": "cervantes-garden-door",
+      "dependencies": [
+        "solidRings",
+        "groundOffset"
+      ],
+      "source": "src/slice-areas.ts",
+      "reason": "No drawable callback in this role. Supplies solidRings, groundOffset",
+      "invoked": [],
+      "observations": {},
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/elena-north/structure",
+      "module": "elena-north",
+      "dependencies": [
+        "solidRings",
+        "excludesGeneratedProps",
+        "excludesGeneratedWalls",
+        "excludesGeneratedGates"
+      ],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 63,
+        "details": 12398,
+        "small": 12376
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/elena-north/dependencies",
+      "module": "elena-north",
+      "dependencies": [
+        "solidRings",
+        "excludesGeneratedProps",
+        "excludesGeneratedWalls",
+        "excludesGeneratedGates"
+      ],
+      "source": "src/slice-areas.ts",
+      "reason": "No drawable callback in this role. Supplies solidRings, excludesGeneratedProps, excludesGeneratedWalls, excludesGeneratedGates",
+      "invoked": [],
+      "observations": {},
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/cervantes-north-patios/structure",
+      "module": "cervantes-north-patios",
+      "dependencies": [
+        "solidRings",
+        "excludesGeneratedWalls",
+        "excludesGeneratedGates"
+      ],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 25,
+        "details": 49,
+        "small": 31
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/cervantes-north-patios/dependencies",
+      "module": "cervantes-north-patios",
+      "dependencies": [
+        "solidRings",
+        "excludesGeneratedWalls",
+        "excludesGeneratedGates"
+      ],
+      "source": "src/slice-areas.ts",
+      "reason": "No drawable callback in this role. Supplies solidRings, excludesGeneratedWalls, excludesGeneratedGates",
+      "invoked": [],
+      "observations": {},
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/door-sills/structure",
+      "module": "door-sills",
+      "dependencies": [
+        "excludesGeneratedWalls",
+        "excludesGeneratedGates",
+        "groundOffset"
+      ],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 16,
+        "details": 16,
+        "small": 16
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/door-sills/dependencies",
+      "module": "door-sills",
+      "dependencies": [
+        "excludesGeneratedWalls",
+        "excludesGeneratedGates",
+        "groundOffset"
+      ],
+      "source": "src/slice-areas.ts",
+      "reason": "No drawable callback in this role. Supplies excludesGeneratedWalls, excludesGeneratedGates, groundOffset",
+      "invoked": [],
+      "observations": {},
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/middle-pool/structure",
+      "module": "middle-pool",
+      "dependencies": [
+        "suppress",
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 33,
+        "details": 100,
+        "small": 67
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/middle-pool/dependencies",
+      "module": "middle-pool",
+      "dependencies": [
+        "suppress",
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "reason": "No drawable callback in this role. Supplies suppress, solidRings",
+      "invoked": [],
+      "observations": {},
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/middle-pool-south-gate/structure",
+      "module": "middle-pool-south-gate",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 126,
+        "details": 280,
+        "small": 214
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/middle-pool-south-gate/dependencies",
+      "module": "middle-pool-south-gate",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "reason": "No drawable callback in this role. Supplies solidRings",
+      "invoked": [],
+      "observations": {},
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/elena-gated-entry/structure",
+      "module": "elena-gated-entry",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 21,
+        "details": 35,
+        "small": 23
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/elena-gated-entry/dependencies",
+      "module": "elena-gated-entry",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "reason": "No drawable callback in this role. Supplies solidRings",
+      "invoked": [],
+      "observations": {},
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/elena-walkway/structure",
+      "module": "elena-walkway",
+      "dependencies": [
+        "groundOffset"
+      ],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 73,
+        "details": 8758,
+        "small": 8758
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/elena-walkway/dependencies",
+      "module": "elena-walkway",
+      "dependencies": [
+        "groundOffset"
+      ],
+      "source": "src/slice-areas.ts",
+      "reason": "No drawable callback in this role. Supplies groundOffset",
+      "invoked": [],
+      "observations": {},
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/elena-east-patios/structure",
+      "module": "elena-east-patios",
+      "dependencies": [
+        "solidRings",
+        "excludesGeneratedProps",
+        "excludesGeneratedWalls",
+        "excludesGeneratedGates"
+      ],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 18,
+        "details": 53,
+        "small": 23
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/elena-east-patios/dependencies",
+      "module": "elena-east-patios",
+      "dependencies": [
+        "solidRings",
+        "excludesGeneratedProps",
+        "excludesGeneratedWalls",
+        "excludesGeneratedGates"
+      ],
+      "source": "src/slice-areas.ts",
+      "reason": "No drawable callback in this role. Supplies solidRings, excludesGeneratedProps, excludesGeneratedWalls, excludesGeneratedGates",
+      "invoked": [],
+      "observations": {},
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/cervantes-east-south-patios/structure",
+      "module": "cervantes-east-south-patios",
+      "dependencies": [
+        "solidRings",
+        "excludesGeneratedProps",
+        "excludesGeneratedWalls",
+        "excludesGeneratedGates"
+      ],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 70,
+        "details": 83,
+        "small": 73
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/cervantes-east-south-patios/dependencies",
+      "module": "cervantes-east-south-patios",
+      "dependencies": [
+        "solidRings",
+        "excludesGeneratedProps",
+        "excludesGeneratedWalls",
+        "excludesGeneratedGates"
+      ],
+      "source": "src/slice-areas.ts",
+      "reason": "No drawable callback in this role. Supplies solidRings, excludesGeneratedProps, excludesGeneratedWalls, excludesGeneratedGates",
+      "invoked": [],
+      "observations": {},
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/eva-walled-lawn/structure",
+      "module": "eva-walled-lawn",
+      "dependencies": [
+        "suppress",
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 3,
+        "details": 5302,
+        "small": 5302
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/eva-walled-lawn/dependencies",
+      "module": "eva-walled-lawn",
+      "dependencies": [
+        "suppress",
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "reason": "No drawable callback in this role. Supplies suppress, solidRings",
+      "invoked": [],
+      "observations": {},
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/eva-lane/structure",
+      "module": "eva-lane",
+      "dependencies": [
+        "suppress"
+      ],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 21,
+        "details": 44275,
+        "small": 44273
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/eva-lane/dependencies",
+      "module": "eva-lane",
+      "dependencies": [
+        "suppress"
+      ],
+      "source": "src/slice-areas.ts",
+      "reason": "No drawable callback in this role. Supplies suppress",
+      "invoked": [],
+      "observations": {},
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/eva-west-frontages/structure",
+      "module": "eva-west-frontages",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 61,
+        "details": 61,
+        "small": 61
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/eva-west-frontages/detail",
+      "module": "eva-west-frontages",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "label": "Calle Eva west frontages",
+      "invoked": [
+        "details",
+        "small"
+      ],
+      "observations": {
+        "details": 21909,
+        "small": 21907
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/eva-west-frontages/dependencies",
+      "module": "eva-west-frontages",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "reason": "No drawable callback in this role. Supplies solidRings",
+      "invoked": [],
+      "observations": {},
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/alberto-passage/structure",
+      "module": "alberto-passage",
+      "dependencies": [
+        "suppress"
+      ],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 11,
+        "details": 2777,
+        "small": 2777
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/alberto-passage/dependencies",
+      "module": "alberto-passage",
+      "dependencies": [
+        "suppress"
+      ],
+      "source": "src/slice-areas.ts",
+      "reason": "No drawable callback in this role. Supplies suppress",
+      "invoked": [],
+      "observations": {},
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/south-pool-passage/structure",
+      "module": "south-pool-passage",
+      "dependencies": [
+        "excludesGeneratedWalls"
+      ],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 18,
+        "details": 46,
+        "small": 46
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/south-pool-passage/dependencies",
+      "module": "south-pool-passage",
+      "dependencies": [
+        "excludesGeneratedWalls"
+      ],
+      "source": "src/slice-areas.ts",
+      "reason": "No drawable callback in this role. Supplies excludesGeneratedWalls",
+      "invoked": [],
+      "observations": {},
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/jorge-lane/structure",
+      "module": "jorge-lane",
+      "dependencies": [],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 135,
+        "details": 150813,
+        "small": 150799
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/loira-boundary/structure",
+      "module": "loira-boundary",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 85,
+        "details": 85,
+        "small": 85
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/loira-boundary/dependencies",
+      "module": "loira-boundary",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "reason": "No drawable callback in this role. Supplies solidRings",
+      "invoked": [],
+      "observations": {},
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/gregorio-restaurant/structure",
+      "module": "gregorio-restaurant",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 287,
+        "details": 555,
+        "small": 551
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/gregorio-restaurant/dependencies",
+      "module": "gregorio-restaurant",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "reason": "No drawable callback in this role. Supplies solidRings",
+      "invoked": [],
+      "observations": {},
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/gregorio-surroundings/structure",
+      "module": "gregorio-surroundings",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 74,
+        "details": 132,
+        "small": 117
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/gregorio-surroundings/dependencies",
+      "module": "gregorio-surroundings",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "reason": "No drawable callback in this role. Supplies solidRings",
+      "invoked": [],
+      "observations": {},
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/loira-north-outlines/structure",
+      "module": "loira-north-outlines",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 375,
+        "details": 375,
+        "small": 375
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/loira-north-outlines/dependencies",
+      "module": "loira-north-outlines",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "reason": "No drawable callback in this role. Supplies solidRings",
+      "invoked": [],
+      "observations": {},
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/lisa-shop-ne-outlines/structure",
+      "module": "lisa-shop-ne-outlines",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 472,
+        "details": 472,
+        "small": 472
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/lisa-shop-ne-outlines/dependencies",
+      "module": "lisa-shop-ne-outlines",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "reason": "No drawable callback in this role. Supplies solidRings",
+      "invoked": [],
+      "observations": {},
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/lisa-shop-details/structure",
+      "module": "lisa-shop-details",
+      "dependencies": [],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 129,
+        "details": 129,
+        "small": 129
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/lisa-shop-details/detail",
+      "module": "lisa-shop-details",
+      "dependencies": [],
+      "source": "src/slice-areas.ts",
+      "label": "Lisa's shop & frontage",
+      "invoked": [
+        "details",
+        "small"
+      ],
+      "observations": {
+        "details": 285,
+        "small": 214
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/juan-gris-pergolas/structure",
+      "module": "juan-gris-pergolas",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 38,
+        "details": 38,
+        "small": 38
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/juan-gris-pergolas/detail",
+      "module": "juan-gris-pergolas",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "label": "Calle Juan Gris details",
+      "spatial": true,
+      "invoked": [
+        "details",
+        "small"
+      ],
+      "observations": {
+        "details": 67607,
+        "small": 67607
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/juan-gris-pergolas/dependencies",
+      "module": "juan-gris-pergolas",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "reason": "No drawable callback in this role. Supplies solidRings",
+      "invoked": [],
+      "observations": {},
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/juan-gris-west-patios/structure",
+      "module": "juan-gris-west-patios",
+      "dependencies": [],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 8,
+        "details": 8,
+        "small": 8
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/juan-gris-west-patios/detail",
+      "module": "juan-gris-west-patios",
+      "dependencies": [],
+      "source": "src/slice-areas.ts",
+      "label": "Juan Gris west patios",
+      "invoked": [
+        "details",
+        "small"
+      ],
+      "observations": {
+        "details": 15216,
+        "small": 15216
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/lane-walls/structure",
+      "module": "lane-walls",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 139,
+        "details": 139,
+        "small": 139
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/lane-walls/dependencies",
+      "module": "lane-walls",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "reason": "No drawable callback in this role. Supplies solidRings",
+      "invoked": [],
+      "observations": {},
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/cervantes-lane-edges/structure",
+      "module": "cervantes-lane-edges",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 85,
+        "details": 85,
+        "small": 85
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/cervantes-lane-edges/dependencies",
+      "module": "cervantes-lane-edges",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "reason": "No drawable callback in this role. Supplies solidRings",
+      "invoked": [],
+      "observations": {},
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/cervantes-east/structure",
+      "module": "cervantes-east",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 27,
+        "details": 27,
+        "small": 27
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/cervantes-east/detail",
+      "module": "cervantes-east",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "label": "Calle Cervantes east",
+      "invoked": [
+        "details",
+        "small"
+      ],
+      "observations": {
+        "details": 203,
+        "small": 176
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/cervantes-east/dependencies",
+      "module": "cervantes-east",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "reason": "No drawable callback in this role. Supplies solidRings",
+      "invoked": [],
+      "observations": {},
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/cervantes-lane-planting/detail",
+      "module": "cervantes-lane-planting",
+      "dependencies": [],
+      "source": "src/slice-areas.ts",
+      "label": "Cervantes lane planting",
+      "spatial": true,
+      "invoked": [
+        "details",
+        "small"
+      ],
+      "observations": {
+        "details": 175175,
+        "small": 175175
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/elena-junction-details/detail",
+      "module": "elena-junction-details",
+      "dependencies": [],
+      "source": "src/slice-areas.ts",
+      "label": "Calle Elena junction",
+      "spatial": true,
+      "invoked": [
+        "details",
+        "small"
+      ],
+      "observations": {
+        "details": 24197,
+        "small": 24197
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/elena-north-corner-details/detail",
+      "module": "elena-north-corner-details",
+      "dependencies": [],
+      "source": "src/slice-areas.ts",
+      "label": "Calle Elena north corner",
+      "spatial": true,
+      "invoked": [
+        "details",
+        "small"
+      ],
+      "observations": {
+        "details": 7601,
+        "small": 7601
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/picasso-service-road/structure",
+      "module": "picasso-service-road",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 8,
+        "details": 12,
+        "small": 12
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/picasso-service-road/dependencies",
+      "module": "picasso-service-road",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "reason": "No drawable callback in this role. Supplies solidRings",
+      "invoked": [],
+      "observations": {},
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/picasso-car-park/structure",
+      "module": "picasso-car-park",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 21,
+        "details": 21,
+        "small": 21
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/picasso-car-park/dependencies",
+      "module": "picasso-car-park",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "reason": "No drawable callback in this role. Supplies solidRings",
+      "invoked": [],
+      "observations": {},
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/picasso-formal-garden/structure",
+      "module": "picasso-formal-garden",
+      "dependencies": [],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 7,
+        "details": 7,
+        "small": 7
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/picasso-service-frontage/structure",
+      "module": "picasso-service-frontage",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 15,
+        "details": 15,
+        "small": 15
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/picasso-service-frontage/dependencies",
+      "module": "picasso-service-frontage",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "reason": "No drawable callback in this role. Supplies solidRings",
+      "invoked": [],
+      "observations": {},
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/picasso-beach-lane/structure",
+      "module": "picasso-beach-lane",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 6,
+        "details": 6,
+        "small": 6
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/picasso-beach-lane/detail",
+      "module": "picasso-beach-lane",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "label": "Picasso beach lane",
+      "spatial": true,
+      "invoked": [
+        "details",
+        "small"
+      ],
+      "observations": {
+        "details": 7,
+        "small": 7
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/picasso-beach-lane/dependencies",
+      "module": "picasso-beach-lane",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "reason": "No drawable callback in this role. Supplies solidRings",
+      "invoked": [],
+      "observations": {},
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/picasso-forecourt/structure",
+      "module": "picasso-forecourt",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 3,
+        "details": 3,
+        "small": 3
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/picasso-forecourt/detail",
+      "module": "picasso-forecourt",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "label": "Picasso forecourt",
+      "spatial": true,
+      "invoked": [
+        "details",
+        "small"
+      ],
+      "observations": {
+        "details": 14,
+        "small": 14
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/picasso-forecourt/dependencies",
+      "module": "picasso-forecourt",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "reason": "No drawable callback in this role. Supplies solidRings",
+      "invoked": [],
+      "observations": {},
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/picasso-bin-store-details/detail",
+      "module": "picasso-bin-store-details",
+      "dependencies": [],
+      "source": "src/slice-areas.ts",
+      "label": "Picasso bin store",
+      "spatial": true,
+      "invoked": [
+        "details",
+        "small"
+      ],
+      "observations": {
+        "details": 28902,
+        "small": 28902
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/picasso-west-lawn/structure",
+      "module": "picasso-west-lawn",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 8,
+        "details": 8,
+        "small": 8
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/picasso-west-lawn/dependencies",
+      "module": "picasso-west-lawn",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "reason": "No drawable callback in this role. Supplies solidRings",
+      "invoked": [],
+      "observations": {},
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/picasso-front-patios/structure",
+      "module": "picasso-front-patios",
+      "dependencies": [
+        "solidRings",
+        "excludesGeneratedWalls",
+        "excludesGeneratedGates"
+      ],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 218,
+        "details": 218,
+        "small": 218
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/picasso-front-patios/detail",
+      "module": "picasso-front-patios",
+      "dependencies": [
+        "solidRings",
+        "excludesGeneratedWalls",
+        "excludesGeneratedGates"
+      ],
+      "source": "src/slice-areas.ts",
+      "label": "Picasso front patios",
+      "invoked": [
+        "details",
+        "small"
+      ],
+      "observations": {
+        "details": 123234,
+        "small": 123234
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/picasso-front-patios/dependencies",
+      "module": "picasso-front-patios",
+      "dependencies": [
+        "solidRings",
+        "excludesGeneratedWalls",
+        "excludesGeneratedGates"
+      ],
+      "source": "src/slice-areas.ts",
+      "reason": "No drawable callback in this role. Supplies solidRings, excludesGeneratedWalls, excludesGeneratedGates",
+      "invoked": [],
+      "observations": {},
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/picasso-entrance/structure",
+      "module": "picasso-entrance",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 4,
+        "details": 4,
+        "small": 4
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/picasso-entrance/detail",
+      "module": "picasso-entrance",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "label": "Picasso north entrance",
+      "spatial": true,
+      "invoked": [
+        "details",
+        "small"
+      ],
+      "observations": {
+        "details": 1194,
+        "small": 1170
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/picasso-entrance/dependencies",
+      "module": "picasso-entrance",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "reason": "No drawable callback in this role. Supplies solidRings",
+      "invoked": [],
+      "observations": {},
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/picasso-car-park-details/detail",
+      "module": "picasso-car-park-details",
+      "dependencies": [],
+      "source": "src/slice-areas.ts",
+      "label": "Picasso car park",
+      "invoked": [
+        "details",
+        "small"
+      ],
+      "observations": {
+        "details": 342,
+        "small": 250
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/dali-car-park-details/detail",
+      "module": "dali-car-park-details",
+      "dependencies": [],
+      "source": "src/slice-areas.ts",
+      "label": "Dalí car park",
+      "invoked": [
+        "details",
+        "small"
+      ],
+      "observations": {
+        "details": 22681,
+        "small": 22599
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/dali-coastal-patios/structure",
+      "module": "dali-coastal-patios",
+      "dependencies": [
+        "solidRings",
+        "excludesGeneratedWalls",
+        "excludesGeneratedGates"
+      ],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 58,
+        "details": 58,
+        "small": 58
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/dali-coastal-patios/detail",
+      "module": "dali-coastal-patios",
+      "dependencies": [
+        "solidRings",
+        "excludesGeneratedWalls",
+        "excludesGeneratedGates"
+      ],
+      "source": "src/slice-areas.ts",
+      "label": "Dalí coastal patios",
+      "invoked": [
+        "details",
+        "small"
+      ],
+      "observations": {
+        "details": 29777,
+        "small": 29777
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/dali-coastal-patios/dependencies",
+      "module": "dali-coastal-patios",
+      "dependencies": [
+        "solidRings",
+        "excludesGeneratedWalls",
+        "excludesGeneratedGates"
+      ],
+      "source": "src/slice-areas.ts",
+      "reason": "No drawable callback in this role. Supplies solidRings, excludesGeneratedWalls, excludesGeneratedGates",
+      "invoked": [],
+      "observations": {},
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/dali-frontages/structure",
+      "module": "dali-frontages",
+      "dependencies": [
+        "solidRings",
+        "excludesGeneratedWalls",
+        "excludesGeneratedGates"
+      ],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 33,
+        "details": 33,
+        "small": 33
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/dali-frontages/detail",
+      "module": "dali-frontages",
+      "dependencies": [
+        "solidRings",
+        "excludesGeneratedWalls",
+        "excludesGeneratedGates"
+      ],
+      "source": "src/slice-areas.ts",
+      "label": "Dalí frontages, archways & planting",
+      "invoked": [
+        "details",
+        "small"
+      ],
+      "observations": {
+        "details": 5028,
+        "small": 5025
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/dali-frontages/dependencies",
+      "module": "dali-frontages",
+      "dependencies": [
+        "solidRings",
+        "excludesGeneratedWalls",
+        "excludesGeneratedGates"
+      ],
+      "source": "src/slice-areas.ts",
+      "reason": "No drawable callback in this role. Supplies solidRings, excludesGeneratedWalls, excludesGeneratedGates",
+      "invoked": [],
+      "observations": {},
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/picasso-formal-garden-details/detail",
+      "module": "picasso-formal-garden-details",
+      "dependencies": [],
+      "source": "src/slice-areas.ts",
+      "label": "Picasso formal garden",
+      "invoked": [
+        "details",
+        "small"
+      ],
+      "observations": {
+        "details": 564,
+        "small": 550
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/middle-pool-sw-gateway/structure",
+      "module": "middle-pool-sw-gateway",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 24,
+        "details": 24,
+        "small": 24
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/middle-pool-sw-gateway/dependencies",
+      "module": "middle-pool-sw-gateway",
+      "dependencies": [
+        "solidRings"
+      ],
+      "source": "src/slice-areas.ts",
+      "reason": "No drawable callback in this role. Supplies solidRings",
+      "invoked": [],
+      "observations": {},
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/north-west-canopies/structure",
+      "module": "north-west-canopies",
+      "dependencies": [],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 3,
+        "details": 3,
+        "small": 3
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/ground-plan-open-ground/dependencies",
+      "module": "ground-plan-open-ground",
+      "dependencies": [
+        "suppress"
+      ],
+      "source": "src/slice-areas.ts",
+      "reason": "No drawable callback in this role. Supplies suppress",
+      "invoked": [],
+      "observations": {},
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/raised-terraces/structure",
+      "module": "raised-terraces",
+      "dependencies": [
+        "suppress",
+        "solidRings",
+        "groundOffset"
+      ],
+      "source": "src/slice-areas.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 174,
+        "details": 115016,
+        "small": 115000
+      },
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "area/raised-terraces/dependencies",
+      "module": "raised-terraces",
+      "dependencies": [
+        "suppress",
+        "solidRings",
+        "groundOffset"
+      ],
+      "source": "src/slice-areas.ts",
+      "reason": "No drawable callback in this role. Supplies suppress, solidRings, groundOffset",
+      "invoked": [],
+      "observations": {},
+      "sourceHash": "ecefd9eb2195c8780e6940d07edf7b6182576cb67ddc9b56deb6c9d953a7b7c3"
+    },
+    {
+      "id": "addBackdropTrees",
+      "source": "src/slice.ts",
+      "invoked": [
+        "details",
+        "small"
+      ],
+      "observations": {
+        "details": 2297,
+        "small": 1099
+      },
+      "sourceHash": "68fda1954df628cf45828392f9ff4eaa844f1391c9e42a348c2096d1d7ff1b0d"
+    },
+    {
+      "id": "addBarrakaBoardwalk",
+      "source": "src/slice.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 81,
+        "details": 1039,
+        "small": 1039
+      },
+      "sourceHash": "68fda1954df628cf45828392f9ff4eaa844f1391c9e42a348c2096d1d7ff1b0d"
+    },
+    {
+      "id": "addBarrakaFacade",
+      "source": "src/slice.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 206,
+        "details": 329,
+        "small": 329
+      },
+      "sourceHash": "68fda1954df628cf45828392f9ff4eaa844f1391c9e42a348c2096d1d7ff1b0d"
+    },
+    {
+      "id": "addBarrakaFrontage",
+      "source": "src/slice.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "details": 131,
+        "small": 131
+      },
+      "sourceHash": "68fda1954df628cf45828392f9ff4eaa844f1391c9e42a348c2096d1d7ff1b0d"
+    },
+    {
+      "id": "addBeachVerge",
+      "source": "src/slice.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 1,
+        "details": 41904,
+        "small": 41904
+      },
+      "sourceHash": "68fda1954df628cf45828392f9ff4eaa844f1391c9e42a348c2096d1d7ff1b0d"
+    },
+    {
+      "id": "addBuildings",
+      "source": "src/slice.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 470,
+        "details": 470,
+        "small": 470
+      },
+      "sourceHash": "68fda1954df628cf45828392f9ff4eaa844f1391c9e42a348c2096d1d7ff1b0d"
+    },
+    {
+      "id": "addClubhouseFront",
+      "source": "src/slice.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 118,
+        "details": 138,
+        "small": 138
+      },
+      "sourceHash": "68fda1954df628cf45828392f9ff4eaa844f1391c9e42a348c2096d1d7ff1b0d"
+    },
+    {
+      "id": "addCoastalGate",
+      "source": "src/slice.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 160,
+        "details": 160,
+        "small": 160
+      },
+      "sourceHash": "68fda1954df628cf45828392f9ff4eaa844f1391c9e42a348c2096d1d7ff1b0d"
+    },
+    {
+      "id": "addFacadeKit",
+      "source": "src/slice.ts",
+      "invoked": [
+        "details",
+        "small"
+      ],
+      "observations": {
+        "details": 8041,
+        "small": 276
+      },
+      "sourceHash": "68fda1954df628cf45828392f9ff4eaa844f1391c9e42a348c2096d1d7ff1b0d"
+    },
+    {
+      "id": "addFrontageDivisions",
+      "source": "src/slice.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 8,
+        "details": 8,
+        "small": 8
+      },
+      "sourceHash": "68fda1954df628cf45828392f9ff4eaa844f1391c9e42a348c2096d1d7ff1b0d"
+    },
+    {
+      "id": "addGardenGates",
+      "source": "src/slice.ts",
+      "invoked": [
+        "details",
+        "small"
+      ],
+      "observations": {
+        "details": 4,
+        "small": 4
+      },
+      "sourceHash": "68fda1954df628cf45828392f9ff4eaa844f1391c9e42a348c2096d1d7ff1b0d"
+    },
+    {
+      "id": "addGardenWalls",
+      "source": "src/slice.ts",
+      "invoked": [
+        "details",
+        "small"
+      ],
+      "observations": {
+        "details": 523,
+        "small": 364
+      },
+      "sourceHash": "68fda1954df628cf45828392f9ff4eaa844f1391c9e42a348c2096d1d7ff1b0d"
+    },
+    {
+      "id": "addGround",
+      "source": "src/slice.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 4,
+        "details": 4,
+        "small": 4
+      },
+      "sourceHash": "68fda1954df628cf45828392f9ff4eaa844f1391c9e42a348c2096d1d7ff1b0d"
+    },
+    {
+      "id": "addGroundPlan",
+      "source": "src/slice.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 44,
+        "details": 65186,
+        "small": 65186
+      },
+      "sourceHash": "68fda1954df628cf45828392f9ff4eaa844f1391c9e42a348c2096d1d7ff1b0d"
+    },
+    {
+      "id": "addLayoutRoutes",
+      "source": "src/slice.ts",
+      "reason": "Survey markers only (src/layout-routes.ts)",
+      "invoked": [
+        "layout"
+      ],
+      "observations": {
+        "layout": 1217
+      },
+      "sourceHash": "68fda1954df628cf45828392f9ff4eaa844f1391c9e42a348c2096d1d7ff1b0d"
+    },
+    {
+      "id": "addMainPoolLawn",
+      "source": "src/slice.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 44,
+        "details": 2826,
+        "small": 2824
+      },
+      "sourceHash": "68fda1954df628cf45828392f9ff4eaa844f1391c9e42a348c2096d1d7ff1b0d"
+    },
+    {
+      "id": "addMainPoolTerraces",
+      "source": "src/slice.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 48,
+        "details": 96,
+        "small": 96
+      },
+      "sourceHash": "68fda1954df628cf45828392f9ff4eaa844f1391c9e42a348c2096d1d7ff1b0d"
+    },
+    {
+      "id": "addPaseoDetails",
+      "source": "src/slice.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "details": 346,
+        "small": 338
+      },
+      "sourceHash": "68fda1954df628cf45828392f9ff4eaa844f1391c9e42a348c2096d1d7ff1b0d"
+    },
+    {
+      "id": "addPaseoWall",
+      "source": "src/slice.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 50,
+        "details": 50,
+        "small": 50
+      },
+      "sourceHash": "68fda1954df628cf45828392f9ff4eaa844f1391c9e42a348c2096d1d7ff1b0d"
+    },
+    {
+      "id": "addPicassoLawnWall",
+      "source": "src/slice.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 2,
+        "details": 6740,
+        "small": 6740
+      },
+      "sourceHash": "68fda1954df628cf45828392f9ff4eaa844f1391c9e42a348c2096d1d7ff1b0d"
+    },
+    {
+      "id": "addPoolAccess",
+      "source": "src/slice.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 148,
+        "details": 148,
+        "small": 148
+      },
+      "sourceHash": "68fda1954df628cf45828392f9ff4eaa844f1391c9e42a348c2096d1d7ff1b0d"
+    },
+    {
+      "id": "addPoolDecks",
+      "source": "src/slice.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 6,
+        "details": 6,
+        "small": 6
+      },
+      "sourceHash": "68fda1954df628cf45828392f9ff4eaa844f1391c9e42a348c2096d1d7ff1b0d"
+    },
+    {
+      "id": "addPools",
+      "source": "src/slice.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 40,
+        "details": 40,
+        "small": 40
+      },
+      "sourceHash": "68fda1954df628cf45828392f9ff4eaa844f1391c9e42a348c2096d1d7ff1b0d"
+    },
+    {
+      "id": "addPorches",
+      "source": "src/slice.ts",
+      "invoked": [
+        "details",
+        "small"
+      ],
+      "observations": {
+        "details": 3657,
+        "small": 3477
+      },
+      "sourceHash": "68fda1954df628cf45828392f9ff4eaa844f1391c9e42a348c2096d1d7ff1b0d"
+    },
+    {
+      "id": "addProps",
+      "source": "src/slice.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 27,
+        "details": 228,
+        "small": 134
+      },
+      "sourceHash": "68fda1954df628cf45828392f9ff4eaa844f1391c9e42a348c2096d1d7ff1b0d"
+    },
+    {
+      "id": "addRestaurantInteriors",
+      "source": "src/slice.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 27,
+        "details": 45,
+        "small": 45
+      },
+      "sourceHash": "68fda1954df628cf45828392f9ff4eaa844f1391c9e42a348c2096d1d7ff1b0d"
+    },
+    {
+      "id": "addRidge",
+      "source": "src/slice.ts",
+      "reason": "Distant mountain panorama (src/backdrop.ts)",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 1,
+        "details": 1,
+        "small": 1
+      },
+      "sourceHash": "68fda1954df628cf45828392f9ff4eaa844f1391c9e42a348c2096d1d7ff1b0d"
+    },
+    {
+      "id": "addRoofFins",
+      "source": "src/slice.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 3,
+        "details": 3,
+        "small": 3
+      },
+      "sourceHash": "68fda1954df628cf45828392f9ff4eaa844f1391c9e42a348c2096d1d7ff1b0d"
+    },
+    {
+      "id": "addSeaWall",
+      "source": "src/slice.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 26,
+        "details": 26,
+        "small": 26
+      },
+      "sourceHash": "68fda1954df628cf45828392f9ff4eaa844f1391c9e42a348c2096d1d7ff1b0d"
+    },
+    {
+      "id": "addSeafront",
+      "source": "src/slice.ts",
+      "invoked": [],
+      "observations": {},
+      "sourceHash": "68fda1954df628cf45828392f9ff4eaa844f1391c9e42a348c2096d1d7ff1b0d"
+    },
+    {
+      "id": "addSeafrontFence",
+      "source": "src/slice.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 566,
+        "details": 566,
+        "small": 566
+      },
+      "sourceHash": "68fda1954df628cf45828392f9ff4eaa844f1391c9e42a348c2096d1d7ff1b0d"
+    },
+    {
+      "id": "addSeafrontOutlines",
+      "source": "src/slice.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 4,
+        "details": 4,
+        "small": 4
+      },
+      "sourceHash": "68fda1954df628cf45828392f9ff4eaa844f1391c9e42a348c2096d1d7ff1b0d"
+    },
+    {
+      "id": "addSeaside",
+      "source": "src/slice.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 4,
+        "details": 4,
+        "small": 4
+      },
+      "sourceHash": "68fda1954df628cf45828392f9ff4eaa844f1391c9e42a348c2096d1d7ff1b0d"
+    },
+    {
+      "id": "addShutters",
+      "source": "src/slice.ts",
+      "invoked": [
+        "details",
+        "small"
+      ],
+      "observations": {
+        "small": 6317
+      },
+      "sourceHash": "68fda1954df628cf45828392f9ff4eaa844f1391c9e42a348c2096d1d7ff1b0d"
+    },
+    {
+      "id": "addSky",
+      "source": "src/slice.ts",
+      "reason": "Sky dome, no site geometry (src/sky.ts)",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 1,
+        "details": 1,
+        "small": 1
+      },
+      "sourceHash": "68fda1954df628cf45828392f9ff4eaa844f1391c9e42a348c2096d1d7ff1b0d"
+    },
+    {
+      "id": "addSouthPoolPassageFloor",
+      "source": "src/slice.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 1,
+        "details": 1,
+        "small": 1
+      },
+      "sourceHash": "68fda1954df628cf45828392f9ff4eaa844f1391c9e42a348c2096d1d7ff1b0d"
+    },
+    {
+      "id": "addStationParapets",
+      "source": "src/slice.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 2,
+        "details": 2,
+        "small": 2
+      },
+      "sourceHash": "68fda1954df628cf45828392f9ff4eaa844f1391c9e42a348c2096d1d7ff1b0d"
+    },
+    {
+      "id": "apron",
+      "source": "src/slice.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 1,
+        "details": 1,
+        "small": 1
+      },
+      "sourceHash": "68fda1954df628cf45828392f9ff4eaa844f1391c9e42a348c2096d1d7ff1b0d"
+    },
+    {
+      "id": "planting",
+      "source": "src/slice.ts",
+      "invoked": [
+        "details",
+        "small"
+      ],
+      "observations": {
+        "details": 4118,
+        "small": 3824
+      },
+      "sourceHash": "68fda1954df628cf45828392f9ff4eaa844f1391c9e42a348c2096d1d7ff1b0d"
+    },
+    {
+      "id": "player.group",
+      "source": "src/slice.ts",
+      "reason": "Legacy Walk avatar, not a resort fixture",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 20,
+        "details": 20,
+        "small": 20
+      },
+      "sourceHash": "68fda1954df628cf45828392f9ff4eaa844f1391c9e42a348c2096d1d7ff1b0d"
+    },
+    {
+      "id": "tunnel",
+      "source": "src/slice.ts",
+      "invoked": [
+        "layout",
+        "details",
+        "small"
+      ],
+      "observations": {
+        "layout": 125,
+        "details": 1849,
+        "small": 1849
+      },
+      "sourceHash": "68fda1954df628cf45828392f9ff4eaa844f1391c9e42a348c2096d1d7ff1b0d"
+    }
+  ],
+  "features": 900,
+  "authored": 1385,
+  "originals": 687,
+  "observedIds": 17792,
+  "distinctParts": 1017026,
+  "unresolvedIds": 14097,
+  "perArea": {
+    "north-pool": 186,
+    "middle-pool": 40,
+    "south-pool": 963,
+    "main-pool": 1988,
+    "elena": 33,
+    "cervantes": 58,
+    "dali": 771,
+    "picasso": 1926,
+    "north-lanes": 427,
+    "eva": 35,
+    "seaward-lanes": 284,
+    "barraka-beach": 125,
+    "paseo": 77,
+    "whole-resort": 10879
+  },
+  "counts": {
+    "review-exclusion": 5,
+    "unmatched-authored": 802,
+    "skipped": 6,
+    "empty-producer": 1,
+    "inactive-producer": 1,
+    "unmatched-source": 298,
+    "duplicate-part": 19
+  },
+  "control": {
+    "base:building:6265601UF1366N_part1/edge/70/bay/0/storey/1/porch": {
+      "details": [
+        "porch"
+      ],
+      "small": [
+        "porch"
+      ]
+    },
+    "base:building:6265801UF1366N_part5/edge/29/bay/0/storey/1/opening": {
+      "details": [
+        "shutter-door"
+      ],
+      "small": [
+        "window"
+      ]
+    },
+    "base:building:6265801UF1366N_part5/edge/29/bay/0/storey/0/opening": {
+      "details": [
+        "shutter-window"
+      ],
+      "small": [
+        "window"
+      ]
+    },
+    "base:building:6265601UF1366N_part1/edge/70/bay/0/storey/1/opening": {
+      "details": [
+        "shutter-door"
+      ],
+      "small": [
+        "window"
+      ]
+    },
+    "base:building:6265601UF1366N_part1/edge/70/bay/0/storey/0/opening": {
+      "details": [
+        "shutter-window"
+      ],
+      "small": [
+        "window"
+      ]
+    }
+  },
+  "inventoryComplete": false,
+  "parity": "unassessed",
+  "changes": null
+}

@@ -1,0 +1,429 @@
+{
+  "revision": "6b90de3f04c28b1b27f60799db63829dd234649b",
+  "modes": {
+    "layout": {
+      "modules": 59,
+      "kit": 0,
+      "observations": 7183,
+      "pergolas": [
+        "juan-gris-pergola-east:wall",
+        "juan-gris-pergola-east:bearer",
+        "juan-gris-pergola-east:post-0",
+        "juan-gris-pergola-east:post-1",
+        "juan-gris-pergola-east:rafter-0",
+        "juan-gris-pergola-east:rafter-1",
+        "juan-gris-pergola-east:rafter-2",
+        "juan-gris-pergola-east:rafter-3",
+        "juan-gris-pergola-east:rafter-4",
+        "juan-gris-pergola-middle:wall",
+        "juan-gris-pergola-middle:bearer",
+        "juan-gris-pergola-middle:post-0",
+        "juan-gris-pergola-middle:post-1",
+        "juan-gris-pergola-middle:rafter-0",
+        "juan-gris-pergola-middle:rafter-1",
+        "juan-gris-pergola-middle:rafter-2",
+        "juan-gris-pergola-middle:rafter-3",
+        "juan-gris-pergola-middle:rafter-4",
+        "juan-gris-pergola-middle:rafter-5",
+        "juan-gris-pergola-middle:rafter-6",
+        "juan-gris-pergola-middle:rafter-7",
+        "juan-gris-pergola-middle:rafter-8",
+        "juan-gris-pergola-grille:wall",
+        "juan-gris-pergola-grille:bearer",
+        "juan-gris-pergola-grille:post-0",
+        "juan-gris-pergola-grille:post-1",
+        "juan-gris-pergola-grille:rafter-0",
+        "juan-gris-pergola-grille:rafter-1",
+        "juan-gris-pergola-grille:rafter-2",
+        "juan-gris-pergola-west:wall",
+        "juan-gris-pergola-west:bearer",
+        "juan-gris-pergola-west:post-0",
+        "juan-gris-pergola-west:post-1",
+        "juan-gris-pergola-west:rafter-0",
+        "juan-gris-pergola-west:rafter-1",
+        "juan-gris-pergola-west:rafter-2",
+        "juan-gris-pergola-west:rafter-3",
+        "juan-gris-pergola-west:rafter-4"
+      ],
+      "patios": {
+        "jg-west-patio-1": {
+          "slab": 1,
+          "furnishing": 0,
+          "planting": 0,
+          "unlinked": 0
+        },
+        "jg-west-patio-2": {
+          "slab": 1,
+          "furnishing": 0,
+          "planting": 0,
+          "unlinked": 0
+        },
+        "jg-west-patio-3": {
+          "slab": 1,
+          "furnishing": 0,
+          "planting": 0,
+          "unlinked": 0
+        },
+        "jg-west-patio-4": {
+          "slab": 1,
+          "furnishing": 0,
+          "planting": 0,
+          "unlinked": 0
+        },
+        "jg-west-patio-5": {
+          "slab": 1,
+          "furnishing": 0,
+          "planting": 0,
+          "unlinked": 0
+        },
+        "jg-west-patio-6": {
+          "slab": 1,
+          "furnishing": 0,
+          "planting": 0,
+          "unlinked": 0
+        },
+        "jg-west-patio-7": {
+          "slab": 1,
+          "furnishing": 0,
+          "planting": 0,
+          "unlinked": 0
+        },
+        "jg-west-patio-8": {
+          "slab": 1,
+          "furnishing": 0,
+          "planting": 0,
+          "unlinked": 0
+        }
+      }
+    },
+    "details": {
+      "modules": 59,
+      "kit": 2519,
+      "observations": 1008940,
+      "pergolas": [
+        "juan-gris-pergola-east:wall",
+        "juan-gris-pergola-east:bearer",
+        "juan-gris-pergola-east:post-0",
+        "juan-gris-pergola-east:post-1",
+        "juan-gris-pergola-east:rafter-0",
+        "juan-gris-pergola-east:rafter-1",
+        "juan-gris-pergola-east:rafter-2",
+        "juan-gris-pergola-east:rafter-3",
+        "juan-gris-pergola-east:rafter-4",
+        "juan-gris-pergola-middle:wall",
+        "juan-gris-pergola-middle:bearer",
+        "juan-gris-pergola-middle:post-0",
+        "juan-gris-pergola-middle:post-1",
+        "juan-gris-pergola-middle:rafter-0",
+        "juan-gris-pergola-middle:rafter-1",
+        "juan-gris-pergola-middle:rafter-2",
+        "juan-gris-pergola-middle:rafter-3",
+        "juan-gris-pergola-middle:rafter-4",
+        "juan-gris-pergola-middle:rafter-5",
+        "juan-gris-pergola-middle:rafter-6",
+        "juan-gris-pergola-middle:rafter-7",
+        "juan-gris-pergola-middle:rafter-8",
+        "juan-gris-pergola-grille:wall",
+        "juan-gris-pergola-grille:bearer",
+        "juan-gris-pergola-grille:post-0",
+        "juan-gris-pergola-grille:post-1",
+        "juan-gris-pergola-grille:rafter-0",
+        "juan-gris-pergola-grille:rafter-1",
+        "juan-gris-pergola-grille:rafter-2",
+        "juan-gris-pergola-west:wall",
+        "juan-gris-pergola-west:bearer",
+        "juan-gris-pergola-west:post-0",
+        "juan-gris-pergola-west:post-1",
+        "juan-gris-pergola-west:rafter-0",
+        "juan-gris-pergola-west:rafter-1",
+        "juan-gris-pergola-west:rafter-2",
+        "juan-gris-pergola-west:rafter-3",
+        "juan-gris-pergola-west:rafter-4"
+      ],
+      "patios": {
+        "jg-west-patio-1": {
+          "slab": 1,
+          "furnishing": 17,
+          "planting": 3406,
+          "unlinked": 0
+        },
+        "jg-west-patio-2": {
+          "slab": 1,
+          "furnishing": 36,
+          "planting": 985,
+          "unlinked": 0
+        },
+        "jg-west-patio-3": {
+          "slab": 1,
+          "furnishing": 19,
+          "planting": 1837,
+          "unlinked": 0
+        },
+        "jg-west-patio-4": {
+          "slab": 1,
+          "furnishing": 17,
+          "planting": 991,
+          "unlinked": 0
+        },
+        "jg-west-patio-5": {
+          "slab": 1,
+          "furnishing": 36,
+          "planting": 3400,
+          "unlinked": 0
+        },
+        "jg-west-patio-6": {
+          "slab": 1,
+          "furnishing": 19,
+          "planting": 985,
+          "unlinked": 0
+        },
+        "jg-west-patio-7": {
+          "slab": 1,
+          "furnishing": 17,
+          "planting": 2430,
+          "unlinked": 0
+        },
+        "jg-west-patio-8": {
+          "slab": 1,
+          "furnishing": 36,
+          "planting": 985,
+          "unlinked": 0
+        }
+      }
+    },
+    "small": {
+      "modules": 59,
+      "kit": 93,
+      "observations": 1004954,
+      "pergolas": [
+        "juan-gris-pergola-east:wall",
+        "juan-gris-pergola-east:bearer",
+        "juan-gris-pergola-east:post-0",
+        "juan-gris-pergola-east:post-1",
+        "juan-gris-pergola-east:rafter-0",
+        "juan-gris-pergola-east:rafter-1",
+        "juan-gris-pergola-east:rafter-2",
+        "juan-gris-pergola-east:rafter-3",
+        "juan-gris-pergola-east:rafter-4",
+        "juan-gris-pergola-middle:wall",
+        "juan-gris-pergola-middle:bearer",
+        "juan-gris-pergola-middle:post-0",
+        "juan-gris-pergola-middle:post-1",
+        "juan-gris-pergola-middle:rafter-0",
+        "juan-gris-pergola-middle:rafter-1",
+        "juan-gris-pergola-middle:rafter-2",
+        "juan-gris-pergola-middle:rafter-3",
+        "juan-gris-pergola-middle:rafter-4",
+        "juan-gris-pergola-middle:rafter-5",
+        "juan-gris-pergola-middle:rafter-6",
+        "juan-gris-pergola-middle:rafter-7",
+        "juan-gris-pergola-middle:rafter-8",
+        "juan-gris-pergola-grille:wall",
+        "juan-gris-pergola-grille:bearer",
+        "juan-gris-pergola-grille:post-0",
+        "juan-gris-pergola-grille:post-1",
+        "juan-gris-pergola-grille:rafter-0",
+        "juan-gris-pergola-grille:rafter-1",
+        "juan-gris-pergola-grille:rafter-2",
+        "juan-gris-pergola-west:wall",
+        "juan-gris-pergola-west:bearer",
+        "juan-gris-pergola-west:post-0",
+        "juan-gris-pergola-west:post-1",
+        "juan-gris-pergola-west:rafter-0",
+        "juan-gris-pergola-west:rafter-1",
+        "juan-gris-pergola-west:rafter-2",
+        "juan-gris-pergola-west:rafter-3",
+        "juan-gris-pergola-west:rafter-4"
+      ],
+      "patios": {
+        "jg-west-patio-1": {
+          "slab": 1,
+          "furnishing": 17,
+          "planting": 3406,
+          "unlinked": 0
+        },
+        "jg-west-patio-2": {
+          "slab": 1,
+          "furnishing": 36,
+          "planting": 985,
+          "unlinked": 0
+        },
+        "jg-west-patio-3": {
+          "slab": 1,
+          "furnishing": 19,
+          "planting": 1837,
+          "unlinked": 0
+        },
+        "jg-west-patio-4": {
+          "slab": 1,
+          "furnishing": 17,
+          "planting": 991,
+          "unlinked": 0
+        },
+        "jg-west-patio-5": {
+          "slab": 1,
+          "furnishing": 36,
+          "planting": 3400,
+          "unlinked": 0
+        },
+        "jg-west-patio-6": {
+          "slab": 1,
+          "furnishing": 19,
+          "planting": 985,
+          "unlinked": 0
+        },
+        "jg-west-patio-7": {
+          "slab": 1,
+          "furnishing": 17,
+          "planting": 2430,
+          "unlinked": 0
+        },
+        "jg-west-patio-8": {
+          "slab": 1,
+          "furnishing": 36,
+          "planting": 985,
+          "unlinked": 0
+        }
+      }
+    }
+  },
+  "sourceAreaCount": 13,
+  "photoCount": 687,
+  "afterlight": {
+    "pergolas": [
+      "juan-gris-pergola-east:wall",
+      "juan-gris-pergola-east:bearer",
+      "juan-gris-pergola-east:post-0",
+      "juan-gris-pergola-east:post-1",
+      "juan-gris-pergola-east:rafter-0",
+      "juan-gris-pergola-east:rafter-1",
+      "juan-gris-pergola-east:rafter-2",
+      "juan-gris-pergola-east:rafter-3",
+      "juan-gris-pergola-east:rafter-4",
+      "juan-gris-pergola-middle:wall",
+      "juan-gris-pergola-middle:bearer",
+      "juan-gris-pergola-middle:post-0",
+      "juan-gris-pergola-middle:post-1",
+      "juan-gris-pergola-middle:rafter-0",
+      "juan-gris-pergola-middle:rafter-1",
+      "juan-gris-pergola-middle:rafter-2",
+      "juan-gris-pergola-middle:rafter-3",
+      "juan-gris-pergola-middle:rafter-4",
+      "juan-gris-pergola-middle:rafter-5",
+      "juan-gris-pergola-middle:rafter-6",
+      "juan-gris-pergola-middle:rafter-7",
+      "juan-gris-pergola-middle:rafter-8",
+      "juan-gris-pergola-grille:wall",
+      "juan-gris-pergola-grille:bearer",
+      "juan-gris-pergola-grille:post-0",
+      "juan-gris-pergola-grille:post-1",
+      "juan-gris-pergola-grille:rafter-0",
+      "juan-gris-pergola-grille:rafter-1",
+      "juan-gris-pergola-grille:rafter-2",
+      "juan-gris-pergola-west:wall",
+      "juan-gris-pergola-west:bearer",
+      "juan-gris-pergola-west:post-0",
+      "juan-gris-pergola-west:post-1",
+      "juan-gris-pergola-west:rafter-0",
+      "juan-gris-pergola-west:rafter-1",
+      "juan-gris-pergola-west:rafter-2",
+      "juan-gris-pergola-west:rafter-3",
+      "juan-gris-pergola-west:rafter-4"
+    ],
+    "patios": []
+  },
+  "registrations": {
+    "added": [],
+    "removed": []
+  },
+  "uniqueModules": 59,
+  "rings": 808,
+  "sample": [
+    {
+      "id": "base:juan_gris_pergolas.json:juan-gris-pergola-east",
+      "sourceId": "base:juan_gris_pergolas.json:juan-gris-pergola-east",
+      "access": "unknown",
+      "supportIds": null,
+      "collisionIds": null,
+      "confidence": "estimated",
+      "observed": {
+        "layout": 9,
+        "details": 9,
+        "small": 9
+      },
+      "bounds": [
+        -132.9,
+        1.144,
+        -56.33,
+        -129.707,
+        3.709,
+        -53.464
+      ],
+      "producers": [
+        "area/juan-gris-pergolas/structure"
+      ],
+      "area": "north-lanes",
+      "owner": "north-lanes",
+      "areas": [
+        "north-lanes"
+      ],
+      "areaBasis": "graph",
+      "regionCandidates": [
+        "elena"
+      ],
+      "status": "candidate",
+      "evidence": [
+        "IMG_3135.jpg",
+        "IMG_3136.jpg"
+      ],
+      "hashBasis": "feature-file",
+      "sourceHash": "8f35603fbfd334ffd5d87b2b09c8ceb67415f187cdb43127cab4e1355282105b",
+      "dependencies": [
+        "area/juan-gris-pergolas/dependencies"
+      ]
+    },
+    {
+      "id": "base:juan_gris_west_patios.json:jg-west-patio-1",
+      "sourceId": "base:juan_gris_west_patios.json:jg-west-patio-1",
+      "access": "unknown",
+      "supportIds": null,
+      "collisionIds": null,
+      "confidence": "inferred",
+      "observed": {
+        "layout": 1,
+        "details": 32,
+        "small": 32
+      },
+      "bounds": [
+        -227.09,
+        1.787,
+        0.93,
+        -221.69,
+        2.727,
+        8.06
+      ],
+      "producers": [
+        "area/juan-gris-west-patios/detail",
+        "area/juan-gris-west-patios/structure"
+      ],
+      "owner": "dali",
+      "area": "dali",
+      "areas": [
+        "dali"
+      ],
+      "areaBasis": "candidate",
+      "regionCandidates": [
+        "eva",
+        "coast"
+      ],
+      "status": "candidate",
+      "evidence": [
+        "IMG_3153.jpg",
+        "IMG_3155.jpg"
+      ],
+      "hashBasis": "feature-file",
+      "sourceHash": "19903f64bcff7922ad4662b36c885052c7754c6f20391df5b04e56ac75eef5d4",
+      "dependencies": []
+    }
+  ]
+}
