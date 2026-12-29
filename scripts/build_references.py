@@ -542,7 +542,7 @@ def main():
         if not isinstance(review,dict) or not review.get('id') or not isinstance(review.get('feature'),str) or review['feature'] not in placements:continue
         id='placement-review:'+review['id']
         nodes.append({'id':id,'kind':'placement-review','feature':review['feature'],'task':review.get('task'),'recordPath':'data/placement_reviews.json',
-                      **{k:review.get(k) for k in ('author','checked','frame','snapshot','toleranceM','limitations','sourceAssessments','overlay','comparison','render','registration','measurements','reviewer','supersedes','resolves')},**{k:review[k] for k in ('method','sources','points','residuals') if k in review}})
+                      **{k:review.get(k) for k in ('author','checked','frame','snapshot','toleranceM','limitations','sourceAssessments','overlay','comparison','render','registration','measurements','reviewer','supersedes','resolves')},**{k:review[k] for k in ('method','sources','points','residuals','fields','evidence') if k in review}})
         edges.append({'from':'model:'+review['feature'],'to':id,'relation':'placement-reviewed-by'})
         for source in (review.get('snapshot') or {}).get('sources',{}):
             edges.append({'from':id,'to':source if source.startswith(('ref:','map:')) else 'ref:'+source,'relation':'placement-source'})

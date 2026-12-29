@@ -1,6 +1,6 @@
 import type { MeshBuilder } from "../util/mesh";
-import { toWorld } from "../util/geom";
-import { BAY_DEPTH, BAY_WIDTH, ELENA_SIDES, WALK, WALK_CEIL, WALK_HW, rectRing } from "./site";
+import { frameFrom, toWorld } from "../util/geom";
+import { BAY_DEPTH, BAY_WIDTH, ELENA_SIDES, LANES, WALK, WALK_CEIL, WALK_HW, rectRing } from "./site";
 
 /**
  * Close the voids between the registry cutouts and the hall shell.
@@ -37,4 +37,13 @@ export function addElenaRepairs(B: { painted: MeshBuilder; stucco: MeshBuilder }
     close(B.painted, -.32, .035, WALK_HW-.115, shell+.018, 0, .74);
     close(B.painted, -.33, .048, WALK_HW-.126, shell+.028, .74, .776);
   }
+
+  // IMG_3173, with the reverse in IMG_2517. Return the stair-side
+  // planter into the pier foot above. The generated kerb starts at
+  // station 23.70 and ends at offset .87. Its short return is estimated
+  // to match the 120 mm kerb and tuck inside the pier at offset 1.10.
+  const [a,b] = LANES.find(l => l.id === "elena-north")!.pts;
+  const lane = frameFrom(a,[b[0]-a[0],b[1]-a[1]]);
+  const [x,z] = toWorld(lane,23.70+.06,(.87+1.12)/2);
+  B.painted.obox(x,z,lane.ax,lane.az,.12,1.12-.87,0,.20);
 }

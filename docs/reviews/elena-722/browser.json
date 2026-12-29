@@ -1,0 +1,201 @@
+{
+  "candidate": "521f8df",
+  "touch": {
+    "viewport": {
+      "width": 420,
+      "height": 722
+    },
+    "start": {
+      "position": [
+        -145.313,
+        1.6163,
+        72.647
+      ],
+      "direction": [
+        0.73,
+        -0.2122,
+        -0.6497
+      ],
+      "fov": 78,
+      "time": "midday",
+      "tier": "performance",
+      "onPath": true,
+      "ground": 0,
+      "architecture": {
+        "name": "stucco",
+        "point": [
+          -143.7434,
+          1.1601,
+          71.25
+        ],
+        "walkable": false
+      }
+    },
+    "views": {
+      "midday": {
+        "position": [
+          -145.313,
+          1.6167,
+          72.647
+        ],
+        "direction": [
+          0.7298,
+          -0.2131,
+          -0.6496
+        ],
+        "fov": 78,
+        "time": "midday",
+        "tier": "performance",
+        "onPath": true,
+        "ground": 0,
+        "architecture": {
+          "name": "stucco",
+          "point": [
+            -143.7434,
+            1.1584,
+            71.25
+          ],
+          "walkable": false
+        }
+      },
+      "golden": {
+        "position": [
+          -145.313,
+          1.6239,
+          72.647
+        ],
+        "direction": [
+          0.7303,
+          -0.2102,
+          -0.65
+        ],
+        "fov": 78,
+        "time": "golden",
+        "tier": "performance",
+        "onPath": true,
+        "ground": 0,
+        "architecture": {
+          "name": "stucco",
+          "point": [
+            -143.7434,
+            1.1721,
+            71.25
+          ],
+          "walkable": false
+        }
+      }
+    },
+    "legs": [
+      [
+        -144.1338,
+        1.6238,
+        74.4724
+      ],
+      [
+        -145.3837,
+        1.6236,
+        72.4511
+      ]
+    ],
+    "errors": []
+  },
+  "desktop": {
+    "viewport": {
+      "width": 720,
+      "height": 405
+    },
+    "start": {
+      "position": [
+        -145.313,
+        1.6216,
+        72.647
+      ],
+      "direction": [
+        0.7303,
+        -0.21,
+        -0.65
+      ],
+      "fov": 62,
+      "time": "midday",
+      "tier": "performance",
+      "onPath": true,
+      "ground": 0,
+      "architecture": {
+        "name": "stucco",
+        "point": [
+          -143.7434,
+          1.1703,
+          71.25
+        ],
+        "walkable": false
+      }
+    },
+    "views": {
+      "from-junction": {
+        "position": [
+          -146.8913,
+          1.6236,
+          70.0958
+        ],
+        "direction": [
+          0.9249,
+          -0.1721,
+          0.3391
+        ],
+        "fov": 62,
+        "time": "midday",
+        "tier": "performance",
+        "onPath": true,
+        "ground": 0,
+        "architecture": {
+          "name": "stucco",
+          "point": [
+            -143.7434,
+            1.038,
+            71.25
+          ],
+          "walkable": false
+        }
+      },
+      "from-pool": {
+        "position": [
+          -143.7347,
+          1.6163,
+          75.1982
+        ],
+        "direction": [
+          -0.0022,
+          -0.1742,
+          -0.9847
+        ],
+        "fov": 62,
+        "time": "midday",
+        "tier": "performance",
+        "onPath": true,
+        "ground": 0,
+        "architecture": {
+          "name": "stucco",
+          "point": [
+            -143.7434,
+            0.9177,
+            71.2501
+          ],
+          "walkable": false
+        }
+      }
+    },
+    "legs": [
+      [
+        -144.2252,
+        1.6176,
+        74.2467
+      ],
+      [
+        -145.1841,
+        1.621,
+        72.6959
+      ]
+    ],
+    "errors": []
+  }
+}

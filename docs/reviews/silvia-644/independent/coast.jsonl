@@ -1,0 +1,4 @@
+{"tag":"open","addr":"http://localhost:4645/afterlight?q=performance&t=midday&cam=L3&pose=-114.93,132.39,150,-15","region":"coast","frames":4,"player":[-120.92,0.44809,216.71,58,-5],"camera":[-120.92,2.06717,216.71,62],"ok":true,"ground":0.44809,"surface":"tile","light":"midday","tier":"performance"}
+{"tag":"fallback","region":"coast","frames":7,"player":[-120.92,0.44809,216.71,58,-5],"camera":[-120.92,2.07195,216.71,62],"ok":true,"ground":0.44809,"surface":"tile","light":"midday","tier":"performance"}
+{"tag":"sample","counts":{"north":0,"offset":0,"south":3,"private":0,"jorge":1}}
+{"tag":"done","errors":[]}
