@@ -32,6 +32,10 @@ export function buildX3(m: Mats, terrain: Material): Group {
   for (const [mat, b] of batches) {
     if (b.vertexCount === 0) continue;
     const mesh = new Mesh(b.build(), mat);
+    // X3 batches by material across ground, architecture and planting.
+    // Include unnamed gates, piers, trunks, props and clipped hedge cores.
+    // Only loose leaves and continuous ground/water sheets are non-solid.
+    mesh.userData.walkSolid = mat !== mats.leaf && mat !== terrain && mat !== mats.sea;
     mesh.receiveShadow = true;
     mesh.castShadow =
       mat !== terrain &&

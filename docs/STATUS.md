@@ -21,7 +21,7 @@ Updated 29 December 2026. The coordinator is not scheduled yet.
 
 [Guide and links](WALKABLE_BOUNDARY.md) · [What is inside and blocked](reviews/walkable-boundary/REPORT.md) · [#784](https://github.com/daveyboyc/villacana-venture/pull/784)
 
-David's two marked-up screenshots are now one outline in `data/walkable_boundary.json`. It shows in Afterlight with `?boundary=1` and on the coverage map. Seven of its twelve segments need his confirmation. It changes no walking, collision, access or grade.
+David's two marked-up screenshots are now one outline in `data/walkable_boundary.json`. It shows in Afterlight with `?boundary=1` and on the coverage map. Seven of its twelve segments need his confirmation. [Draft #791](reviews/walkable-boundary/ground.md) constrains Afterlight movement to the line and uses Base ground beyond authored floors. The 25 cm flood at `befd81f1` reached 74,561 m² inside and zero outside with all five joins open. The X3 gate, cypress hedge and Elena ironwork now stop the Player from both sides. The six west-beach crossings pass both ways. [David accepted the outline as an estimate](https://github.com/daveyboyc/villacana-venture/pull/791#issuecomment-8200810005). [Physical placement](reviews/walkable-boundary/placement/comparison.md) remains unverified. The integrated branch checks Juan Gris walls and keeps the eight patios off-route with the scenery loaded or unloaded. No access or finish grade changes.
 
 ## North Pool patio · #627
 
@@ -44,6 +44,8 @@ David's two marked-up screenshots are now one outline in `data/walkable_boundary
 The three existing treads now supply player support. The lower drop remains inferred and absent from Afterlight. Keep the crossing flush and the patio closed. Both flights still need scaled views from each end. No change to coverage grades.
 
 ## Lower Guillermo · #645
+
+[Draft #791 follow-up](reviews/walkable-boundary/ground.md#why-the-two-approaches-stopped) · The combined walkthrough now follows Base past the isolated paving ends and inside the mesh to the lawn. The terrace and the flight to the deck also work in both directions. Keep the keypad gate closed and the placement requests open. The following survey describes the earlier isolated builds.
 
 [Survey and controls](reviews/guillermo-645/README.md) · [Field guide](https://daveyboyc.github.io/villacana-venture/guillermo-645.html) · [#729](https://github.com/daveyboyc/villacana-venture/pull/729). The mapped second segment admits 42 of 113 samples in Jorge. The third admits none. The first refusal at (−17.955, 129.850) is a grid sample. The [computed walking limit](reviews/guillermo-645/placement/README.md) falls between samples. The gate is separate and remains restricted. Keep both gaps open in the audit. Use the existing lane and foot requests for overlapping views and scale. No grade, placement or access change.
 

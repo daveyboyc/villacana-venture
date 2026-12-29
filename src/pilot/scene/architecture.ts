@@ -3159,6 +3159,8 @@ export function buildArchitecture(M: Mats): Architecture {
     m.castShadow = cast;
     m.receiveShadow = true;
     m.name = name;
+    m.userData.walkSolid = mb === evaWalls || mb === sill || mb === B.stucco || mb === B.painted ||
+      mb === B.timber || mb === B.timberDark || mb === B.ironB || mb === B.ironG || mb === B.glass;
     group.add(m);
   };
   // IMG_2537: worn whitewash immediately below the clay edge. Rubbing
@@ -3335,6 +3337,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
   add(B.rubber, M.rubber, false, "rubber");
   for (const [index, g] of archGeoms.entries()) {
     const m = new THREE.Mesh(g, index < 2 || paintedArches.has(g) ? M.painted : M.stucco);
+    m.userData.walkSolid = true;
     m.castShadow = true;
     m.receiveShadow = true;
     group.add(m);

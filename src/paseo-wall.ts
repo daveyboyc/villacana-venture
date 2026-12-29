@@ -99,6 +99,7 @@ function surface(positions: number[], uvs: number[] | undefined, material: THREE
   geometry.computeVertexNormals();
   const mesh = new THREE.Mesh(geometry, material);
   mesh.name = name; mesh.castShadow = mesh.receiveShadow = true;
+  mesh.userData.walkSolid = true;
   return mesh;
 }
 
@@ -167,6 +168,7 @@ export function addPaseoWall(scene: THREE.Scene, sf: Seafront, seaside: Seaside,
     const post = new THREE.Mesh(new THREE.BoxGeometry(0.06, h + 0.05, 0.06), green);
     post.position.set(fence[k][0], top[k] + (h + 0.05) / 2, fence[k][1]);
     post.name = PASEO_WALL_ID + "-post";
+    post.userData.walkSolid = true;
     group.add(post);
   }
 

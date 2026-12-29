@@ -264,7 +264,7 @@ def build():
     return {
         "id": "walkable-boundary", "version": 1, "issue": 783, "author": "David", "drawn": "2026-12-29",
         "about": "Where David wants a visitor to be able to walk. Inside is walkable and the line is the barrier. "
-                 "It is intent, not proof that a gate or lane is open, and nothing in the walk reads it yet.",
+                 "Afterlight limits walking to this area. Inclusion alone does not open a gate or lane.",
         "datum": "Afterlight and Base map metres, x east and z south",
         "method": "One ground-plane homography per screenshot. Mapped features replace the pen where it follows them.",
         "ring": outline, "segments": segments,

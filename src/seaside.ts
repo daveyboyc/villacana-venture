@@ -31,7 +31,7 @@ export type Seaside = {
 /** Where the retaining wall stands, the zone reaches the foot of its face; it blends back to EDGE over this length past each end. */
 const WALL_BLEND = 2;
 
-export function makeSeaside(sf: Seafront, rotation: number): Seaside {
+export function makeSeaside(sf: Seafront, rotation: number, { gradeWest = false } = {}): Seaside {
   const paseo = sf.paseo.points, coast = shoreline(sf), sea: Vec2[] = [...coast, [1500, 1500], [-1500, 1500]];
   const cos = Math.cos(rotation * Math.PI / 180), sin = Math.sin(rotation * Math.PI / 180);
   const profile = levels.profile as number[][];
@@ -62,6 +62,13 @@ export function makeSeaside(sf: Seafront, rotation: number): Seaside {
     for (let i = 0; i < paseo.length - 1; i++) {
       const [ax, az] = paseo[i], [bx, bz] = paseo[i + 1], hit = closestOnSegment(x, z, ax, az, bx, bz);
       if (hit.d < best) { best = hit.d; px = hit.x; pz = hit.z; arc = run[i] + Math.hypot(hit.x - ax, hit.z - az); signed = (-(bz - az) * (x - ax) + (bx - ax) * (z - az)) >= 0 ? hit.d : -hit.d; }
+    }
+    // Beyond the west end, signed radial distance flips by twice the
+    // distance to the endpoint across open sand. Continue only the grade
+    // along its tangent, with no extension of the actual paved ribbon.
+    if (gradeWest && arc === 0) {
+      const [ax, az] = paseo[0], [bx, bz] = paseo[1];
+      signed = ((bx - ax) * (z - az) - (bz - az) * (x - ax)) / run[1];
     }
     return { signed, px, pz, arc };
   };

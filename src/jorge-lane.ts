@@ -264,6 +264,7 @@ function bar(a: number[], b: number[], width: number, height: number, material: 
   const mid: Vec2 = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
   mesh.position.set(mid[0], height / 2, mid[1]); mesh.rotation.y = Math.atan2(q[0] - p[0], q[1] - p[1]);
   mesh.userData.base = mid; mesh.castShadow = mesh.receiveShadow = true; mesh.name = name;
+  mesh.userData.walkSolid = true;
   return mesh;
 }
 /** Red brick laid in rows across the patio thresholds (IMG_2230, IMG_2182). Schematic. */
@@ -460,6 +461,7 @@ function guillermoPlanter(top: (d: number) => number, material: THREE.Material):
   const mesh = new THREE.Mesh(g, material.clone());
   (mesh.material as THREE.MeshStandardMaterial).side = THREE.DoubleSide;
   mesh.name = "jorge-guillermo-planter"; mesh.userData.noDrape = true; mesh.castShadow = mesh.receiveShadow = true;
+  mesh.userData.walkSolid = true;
   return mesh;
 }
 
@@ -491,6 +493,7 @@ function fallingWall(a: number[], b: number[], thickness: number, h0: number, h1
   const mesh = new THREE.Mesh(g, material);
   mesh.position.set(p[0], guillermoGround((a[1] + b[1]) / 2), p[1]); mesh.rotation.y = -Math.atan2(q[1] - p[1], q[0] - p[0]);
   mesh.name = name; mesh.userData.noDrape = true; mesh.castShadow = mesh.receiveShadow = true;
+  mesh.userData.walkSolid = true;
   return mesh;
 }
 /** The no-dogs sign on the wall end (IMG_2773): a red ring and bar over a dark dog shape on a white plate. Schematic. */

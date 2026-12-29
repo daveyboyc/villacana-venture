@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Measures where a visitor can walk in Afterlight today, against David's outline (issue #783).
  *   npm run dev -- --port 4792 --strictPort
- *   node scripts/probe_walkable_boundary.cjs [--url http://127.0.0.1:4792] [--step 0.25]
+ *   node scripts/probe_walkable_boundary.cjs [--url http://127.0.0.1:4792] [--step 0.25] [--geometry]
  * Asks each build's own walkable() on a grid, joins the builds at their real crossings and floods from the
  * normal entry. Read only: it never moves the visitor. It finds ground that is cut off. It does not prove a
  * route is comfortable or one-way free: scripts/coverage/walk.cjs (#749) walks routes with the keyboard. */
@@ -11,7 +11,7 @@ const { execFileSync } = require("node:child_process");
 const { parseArgs } = require("node:util");
 const { chromium } = require("playwright");
 
-const { values } = parseArgs({ options: { url: { type: "string", default: "http://127.0.0.1:4792" }, step: { type: "string", default: "0.25" } } });
+const { values } = parseArgs({ options: { geometry: { type: "boolean" }, url: { type: "string", default: "http://127.0.0.1:4792" }, step: { type: "string", default: "0.25" } } });
 const root = path.resolve(__dirname, "..");
 const step = Number(values.step);
 const { ring } = JSON.parse(fs.readFileSync(path.join(root, "data/walkable_boundary.json")));
@@ -23,16 +23,21 @@ const starts = { elena: "H1", eva: "E2", jorge: "J2", coast: "P2B" };
 const ids = Object.keys(starts);
 
 // Runs in the page. 0 blocked, 1 walkable, 2 + n walkable and crossing into build n.
-async function sample({ id, ids, box, step }) {
+async function sample({ id, ids, box, step, geometry, controls }) {
   const { crossing } = await import("/src/pilot/joins.ts");
-  const app = window.__pilot;
+  const app = geometry ? await (await import("/scripts/boundary_world.ts")).measureWorld(id) : window.__pilot;
+  for (const { camera: { position: [x, , z], walkable } } of controls) {
+    if (app.world.walkable(x, z) !== walkable) throw Error("Protected view walkability changed at " + [id, x, z]);
+  }
+  console.log(id, controls.length, "protected positions agree");
   if (app.region !== id) throw Error("Opened " + app.region + " instead of " + id);
   const out = new Uint8Array(box.nx * box.nz);
   for (let j = 0; j < box.nz; j++) for (let i = 0; i < box.nx; i++) {
     const x = box.x0 + (i + 0.5) * step, z = box.z0 + (j + 0.5) * step;
     if (!app.world.walkable(x, z)) continue;
     const c = crossing(id, x, z);
-    out[j * box.nx + i] = c ? 2 + ids.indexOf(c.to) : 1;
+    const to = c?.to ?? app.world.transfer?.(x, z);
+    out[j * box.nx + i] = to ? 2 + ids.indexOf(to) : 1;
   }
   let text = "";
   for (let i = 0; i < out.length; i += 8192) text += String.fromCharCode(...out.subarray(i, i + 8192));
@@ -45,13 +50,21 @@ async function sample({ id, ids, box, step }) {
     args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--no-sandbox"],
   });
   const began = Date.now();
+  const revision = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+  const controls = require("../docs/coverage/views-v2/baseline.json").rows.filter(r => r.mode === "afterlight" && r.light === "midday");
   const measured = await Promise.all(ids.map(async id => {
     const page = await browser.newPage({ viewport: { width: 160, height: 120 } });
-    page.setDefaultTimeout(240000);
-    await page.goto(values.url + "/pilot.html?hud=0&q=performance&cam=" + starts[id]);
-    await page.waitForFunction(() => window.__pilot);
+    page.setDefaultTimeout(600000);
+    if (values.geometry) {
+      await page.route("**/probe-ground", route => route.fulfill({ contentType: "text/html", body: "<!doctype html><body></body>" }));
+      await page.goto(values.url + "/probe-ground");
+    } else {
+      await page.goto(values.url + "/pilot.html?hud=0&q=performance&cam=" + starts[id]);
+      await page.waitForFunction(() => window.__pilot);
+    }
+    page.on("console", m => { if (m.text().includes("protected positions")) console.log(m.text()); });
     const loaded = Date.now();
-    const m = await page.evaluate(sample, { id, ids, box, step });
+    const m = await page.evaluate(sample, { id, ids, box, step, geometry: values.geometry, controls: controls.filter(r => r.camera.region === id) });
     await page.close();
     console.log(id, "loaded in", Math.round((loaded - began) / 1000) + " s, sampled in", Math.round((Date.now() - loaded) / 1000) + " s");
     return { grid: Buffer.from(m.grid, "base64"), entry: m.entry };
@@ -122,10 +135,10 @@ async function sample({ id, ids, box, step }) {
     rows.push(row);
   }
   const git = (...a) => execFileSync("git", a, { cwd: root, encoding: "utf8" }).trim();
-  const out = { issue: 783, measuredAt: git("rev-parse", "HEAD"), runtimeBase: git("merge-base", "HEAD", "origin/main"),
+  const out = { issue: 783, measuredAt: revision, runtimeBase: git("merge-base", revision, "origin/main"),
     note: "Afterlight walkable() on a grid, flooded from the normal entry. m joined to the entry, i walkable but cut off.",
     ...box, step, entry: measured[0].entry, main, pieces, rows };
   fs.writeFileSync(path.join(root, "docs/reviews/walkable-boundary/walk-probe.json"), JSON.stringify(out).replace(/("rows":\[|",)"/g, '$1\n"') + "\n");
   console.log("joined to the entry", main);
   for (const p of pieces.slice(0, 40)) console.log(p);
-})().catch(e => { console.error(e); process.exitCode = 1; });
+})().catch(e => { console.error(e); process.exit(1); });

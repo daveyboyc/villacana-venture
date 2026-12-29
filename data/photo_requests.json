@@ -1606,6 +1606,24 @@
       "radius": 6,
       "since": "2026-12-29",
       "status": "open"
+    },
+    {
+      "id": "walkable-boundary-bridge-end",
+      "area": "whole-resort",
+      "at": [
+        150.39,
+        -34.25
+      ],
+      "look": [
+        214.54,
+        39.37
+      ],
+      "ask": "From the public approach at the west end of the bridge, photograph the end of the fence, the path and the shore in overlapping views. Include the bridge threshold and a fixed landmark on the beach side.",
+      "why": "Check the inferred closure from the near bridge end to the water. David accepted the walkable outline as an estimate on 29 December. Keep all five questions in walkable_boundary.json open until the relevant evidence or his answers arrive.",
+      "priority": 1,
+      "radius": 6,
+      "since": "2026-12-29",
+      "status": "open"
     }
   ]
 }

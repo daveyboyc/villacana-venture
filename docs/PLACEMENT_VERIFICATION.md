@@ -143,6 +143,12 @@ fails. The placement stays `unreviewed` or `disputed`, never `verified`, open re
 or rewritten. The verifier opens the cited comment, because the check cannot read it. When the photo or tape measurement arrives,
 correct the feature through a measured or full approval.
 
+### Original visit boundary · #791
+
+[David's decision](https://github.com/daveyboyc/villacana-venture/pull/791#issuecomment-8200810005) covers the first use of the existing #783 overlay as a movement limit. The base revision excluded the overlay from model fingerprints. For this one transition, `was` is the SHA-256 of the base revision’s actual `data/walkable_boundary.json` bytes and `now` is the ordinary feature digest for `walkable_boundary.json:walkable-boundary`. The checker reads the old file from the base checkout. An absent source, a different base file, an existing model entry, another feature or a later edit cannot use this approval. Other estimates still require an earlier model feature digest.
+
+Check the [source comparison](reviews/walkable-boundary/placement/comparison.md), all five open questions, the owner comment and the one registered digest pair during review. Keep placement unverified and the field request open.
+
 ## What the PR check asks for
 
 `scripts/check_placement_changes.py` compares each feature's own record, plus the

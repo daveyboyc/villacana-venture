@@ -39,6 +39,7 @@ export function buildW1(M: Mats, ground: THREE.Material) {
   function add(name: string, b: MeshBuilder, mat: THREE.Material, cast = true) {
     const mesh = new THREE.Mesh(b.build(), mat);
     mesh.name = name;
+    mesh.userData.walkSolid = mat === M.stucco;
     mesh.receiveShadow = true;
     mesh.castShadow = cast;
     group.add(mesh);

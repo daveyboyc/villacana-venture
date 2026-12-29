@@ -1,4 +1,6 @@
-import { B0_OFFSET } from "../areas/X3/plan";
+import westPatios from "../../../data/juan_gris_west_patios.json";
+import { B0_OFFSET, x3Blocked } from "../areas/X3/plan";
+import { station } from "../areas/W1/plan";
 import { baseLayer } from "../coverage/baseLoader";
 import { eastRow, houseBlockFamilies, southeastRow } from "../coverage/houseBlocks";
 import { pergolaFamily } from "../coverage/juanGris";
@@ -13,7 +15,7 @@ import { buildD2 } from "../areas/D2";
 import { daliWalk } from "../areas/D2/plan";
 import { buildMP2 } from "../areas/MP2";
 import { onNorthPath } from "../areas/MP1/northGarden";
-import { buildPatios, onSouthPath, patioObstacles } from "../areas/MP1/patios";
+import { buildPatios, onPrivateGround, onSouthPath, patioObstacles } from "../areas/MP1/patios";
 import { buildWestFronts } from "../areas/MP1/westFronts";
 import { buildGatewayPatio } from "../areas/NP1";
 import { patioWalk } from "../areas/NP1/plan";
@@ -38,7 +40,7 @@ import { checkCapacity, limits } from "./surfaceTable";
 import { groundMaterial } from "../render/materials/surfaces";
 import { MeshBuilder } from "../util/mesh";
 import { westPlanter } from "./south";
-import { pointInPoly, distToPolyline, frameFrom, toLocal, toWorld, type Frame } from "../util/geom";
+import { pointInPoly, distToPolyline, frameFrom, toLocal, toWorld, type Frame, type P2 } from "../util/geom";
 import { buildArchitecture, onPaving, type Architecture } from "./architecture";
 import { buildFoliage } from "./foliage";
 import { makeMats, type Mats } from "./materials";
@@ -61,6 +63,12 @@ export interface World {
   arch: Architecture;
   /** can the player stand here (centre point, metres)? */
   walkable: (x: number, z: number) => boolean;
+  /** Collision owned by this build even where the centre cannot stand. */
+  reserved?: (x: number, z: number) => boolean;
+  transfer?: (x: number, z: number) => import("../joins").RegionId | undefined;
+  canStep?: (x: number, z: number, nx: number, nz: number) => boolean;
+  terrainY?: (x: number, z: number) => number;
+  onBase?: (x: number, z: number) => boolean;
   slide?: typeof slidePastRing;
   groundY: (x: number, z: number) => number;
   surfaceAt: (x: number, z: number) => Surface;
@@ -358,5 +366,22 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   scene.add(group);
   progress(1, "Ready");
   const emitters = [...foliage.emitters, { x: MIDDLE_C[0], z: MIDDLE_C[1], kind: "pool" }, { x: POOL_C[0], z: POOL_C[1], kind: "pool" }];
-  return { group, base, sections, mats: M, arch, walkable, slide: slidePastRing, groundY, surfaceAt, coverAt, airs, lights, emitters, motes };
+  const reserved = (x: number, z: number) => {
+    if (x3Blocked(x, z) || patioWalk(x, z) === false || atElenaCornerBed(x, z)) return true;
+    // #789 treats the eight enclosed patios as off-route even when
+    // their scenery is disabled or fails to mount.
+    if (westPatios.patios.some(p => pointInPoly(x, z, p.ring as P2[]))) return true;
+    if (x < -200 || x > -72 || z < -10 || z > 135) return false;
+    const [s, d] = station(x, z);
+    const [a, c] = frontageLocal(x, z);
+    return (s > 2 && s < 134 && Math.abs(d) < 1.15) ||
+      (a > -3 && a < 33 && Math.abs(c) < 2.5) ||
+      access(x, z) === false || RECTS.some(r => inRect(r, x, z, r.f === WALK ? 1.2 : 0.2)) ||
+      LANES.some(l => laneProject(l, x, z).d < l.front) ||
+      (x > DECK.x0 && x < DECK.x1 && z > DECK.z0 && z < DECK.z1) ||
+      (x > -148 && x < -105 && z > 72 && z < 108 &&
+        (onPrivateGround(x, z) || bank.height(x, z) !== undefined || onPoolDeck(x, z))) ||
+      obstacles.some(o => Math.hypot(x - o.x, z - o.z) < o.r + 0.2);
+  };
+  return { group, base, sections, mats: M, arch, reserved, walkable, slide: slidePastRing, groundY, surfaceAt, coverAt, airs, lights, emitters, motes };
 }

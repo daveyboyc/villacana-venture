@@ -20,6 +20,7 @@ function leafy(core: T.BufferGeometry | null, count: number, rng: () => number, 
   if (core) {
     const inside = new T.Mesh(core, new T.MeshStandardMaterial({ color: 0x1f2f1a, roughness: 1 }));
     inside.castShadow = inside.receiveShadow = true;
+    inside.userData.walkSolid = true;
     group.add(inside);
   }
   // One leaf: a shallow fold along the midrib.

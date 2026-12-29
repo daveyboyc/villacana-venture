@@ -12,6 +12,7 @@ const walks = {
   joins: "pilot_joins.cjs", // the loop round the whole resort, through every join
   eva: "pilot_E2.cjs",
   jorge: "pilot_J2.cjs",
+  "main-pool": "check_pool_approaches.cjs", // Guillermo, terrace, Enrique stairs, lawn and closed gate
   "south-pool": "pilot_L3.cjs",
   paseo: "pilot_P2_route.cjs",
   beach: "pilot_B3.cjs",
