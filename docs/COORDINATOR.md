@@ -1,6 +1,6 @@
 # Villacana Afterlight · project dashboard
 
-**Current priority · 29 December 2026** · [Full Base coverage and recovery plan](resort-coverage/INHERITANCE.md). Start or resume #730–733 before older dispatch suggestions. Inherit every Base component by default and preserve verified richer replacements. Keep estimated geometry visible with its confidence. New access or relocation needs evidence. Site coverage, walking access and Elena finish are separate decisions. The parked Main Pool trial does not block unrelated inheritance. Preserve current worktrees and push a recoverable checkpoint at each milestone.
+**Current priority · 29 December 2026** · [Full Base coverage and recovery plan](resort-coverage/INHERITANCE.md). Check #549 and resume any unfinished Wave 1 checkpoint (#730–733). Once verified live, claim the next absent Base family under the recovery plan. Inherit every Base component by default and preserve verified richer replacements. Keep estimated geometry visible with its confidence. New access or relocation needs evidence. Site coverage, walking access and Elena finish are separate decisions. The parked Main Pool trial does not block unrelated inheritance. Preserve current worktrees and push a recoverable checkpoint at each milestone.
 
 [Play Afterlight](https://daveyboyc.github.io/villacana-venture/afterlight) · [Access map](https://daveyboyc.github.io/villacana-venture/coverage.html?layer=access#seaward-lanes) · [Finish map](https://daveyboyc.github.io/villacana-venture/coverage.html?layer=finish#elena) · [Start a new session](START_HERE.md#paste-into-a-fresh-codex-session)
 
@@ -22,6 +22,8 @@ Independent review of #743 found the 192 mm support discrepancy resolved on the 
 | [Middle Pool](https://daveyboyc.github.io/villacana-venture/afterlight?pose=-138.3,89.4,171,-32), [Eva](https://daveyboyc.github.io/villacana-venture/afterlight?cam=E2D&pose=-85.362,65.711,106,-40) and [Teodoro](https://daveyboyc.github.io/villacana-venture/afterlight?cam=E2D&pose=-82.535,105.144,192.18,-39) | Released in [5cd65927](https://github.com/daveyboyc/villacana-venture/commit/5cd65927) · [#709](https://github.com/daveyboyc/villacana-venture/pull/709) · [before and after](reviews/planting-708/README.md). All 11 public camera positions checked. |
 | [Elena south edging](https://daveyboyc.github.io/villacana-venture/afterlight?pose=-149.472,65.071,120.18,-19.44) and resort planting | [#704](https://github.com/daveyboyc/villacana-venture/pull/704) · [close views](reviews/planting-703/README.md). Joined the edging and corrected soil, leaves and trunks through walls. Some side texture repetition and chunky flowers remain at Middle Pool. |
 | [Coverage map in the game](reviews/coverage-571/README.md) | In **Camera & light**, enable **Show area status and map links**. Access and Finish are separate. The map shows the last audit. It does not update after each repair. |
+
+**Wave 1 handover** · Registry #737 and shared geometry #735 landed on c169cf4a and defc6f97. [Comparison](reviews/wave1-C/independent/README.md) and [first inherited family](reviews/wave1-D/README.md) cover the four Juan Gris pergolas. Check #736 and #734 for final CI, Pages and live verification. No public route or district grade changes.
 
 ## Lower Guillermo · #645
 
