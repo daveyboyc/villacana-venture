@@ -35,12 +35,13 @@ Hold forward until the leaf stops you, then back away. Both approaches remain av
 
 ## Photo notes
 
-**29 December 2026 · 07:26 UTC** · [#713](https://github.com/daveyboyc/villacana-venture/pull/713) has landed. Follow the north threshold in #741 and the shared entrance fittings in #740. Keep #722 open for measured views of both ends.
+**29 December 2026 · 07:29 UTC** · Note 6 and #723 have separate repairs in #740 and #741. The Middle Pool circuit #713 is on main. The tunnel still needs measured views of both ends.
 
 All 12 uploads at [2a6394db](https://github.com/daveyboyc/villacana-venture/tree/2a6394db/feedback/play-notes) include JSON and both images. [Intake](https://github.com/daveyboyc/villacana-venture/actions/runs/52405892581) filed the three latest issues. The dry run found no further uploads. See the [ledger](STATUS.md#notes) for all twelve.
 
 | Saved view | Follow-up |
 | --- | --- |
+| [Note 6](reviews/elena-739/README.md) · north entrance | [#740](https://github.com/daveyboyc/villacana-venture/pull/740) shares the lamp and hedge profile locally. Keep the missing south passage #722 separate. |
 | [#721](https://github.com/daveyboyc/villacana-venture/issues/721) · north steps | [#724](https://github.com/daveyboyc/villacana-venture/pull/724) closed the planter end at the pier in [cc02023](reviews/elena-721/README.md). Its length remains provisional. |
 | [#722](https://github.com/daveyboyc/villacana-venture/issues/722) · missing entrance | [#726](https://github.com/daveyboyc/villacana-venture/pull/726) investigates the south passage. The survey and construction are separate. |
 | [#723](https://github.com/daveyboyc/villacana-venture/issues/723) · stone triangle | [North gate comparison](reviews/elena-723/README.md) · [#741](https://github.com/daveyboyc/villacana-venture/pull/741) follows #713 at the terracotta boundary. |

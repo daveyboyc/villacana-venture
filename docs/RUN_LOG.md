@@ -51,6 +51,10 @@ From run 1 (25 December 2026):
 
 The approach was walkable while one stone branch cut diagonally across tile. [#741](https://github.com/daveyboyc/villacana-venture/pull/741) joins both branches at the existing pergola and records verification and deployment. [Saved camera comparisons](reviews/elena-723/README.md) show the threshold. Check the rendered support surface as well as collision at material transitions. The original surface missed 200 of 432 stone probes. The new surface covers all 432. Keep the post fit provisional.
 
+### 29 December 2026 · Calle Elena entrance · note 6
+
+[PR #740](https://github.com/daveyboyc/villacana-venture/pull/740) records the shared lantern and planting profile for #739. Compare [the saved Base camera](reviews/elena-739/README.md) against the finished entrance. Shared positions alone had allowed different support shapes and planting patterns. Preserve the Afterlight random sequence and test the longer return needed to touch the recessed pier in Base. Keep the scope local.
+
 ### 28 December 2026 · Middle Pool stone circuit, round three (#615)
 - **Asked for:** Dave approved a third round after two rejections, to fix the four listed faults.
 - **Evidence:** IMG_2192, IMG_2505 and IMG_2678, with overhead drawings of both gate corners from the running scene.
