@@ -10,13 +10,40 @@ const { chromium } = require("playwright");
   try {
     const page = await browser.newPage({ viewport: { width: 320, height: 240 } });
     await page.goto((process.env.PILOT_BASE || "http://localhost:4731") + "/pilot.html?cam=H20&hud=0&q=performance");
-    await page.waitForFunction(() => window.__pilot?.frames > 0, undefined, { timeout: 100000 });
+    await page.waitForFunction(() => window.__pilot?.frames > 0, undefined, { timeout: Number(process.env.PILOT_READY_TIMEOUT_MS || 100000) });
     const result = await page.evaluate(async () => {
       const { world } = window.__pilot;
       const { default: plan } = await import("/src/pilot/areas/MP1/patioPlan.ts");
       const { smoothLine, offsetLine } = await import("/src/smooth-path.ts");
       const south = plan.sides.find((s) => s.path);
       const lines = [south.path, ...south.links.map((l) => l.line)].map((l) => smoothLine(l, 0.1));
+      // Note 12: check the actual joined mesh, since the lane was walkable
+      // even when the branch ended diagonally on top of terracotta.
+      const { Raycaster, Vector3 } = await import("/node_modules/three/build/three.module.js");
+      const stone = world.group.getObjectByName("MP1-patio-stone");
+      const lawn = world.group.getObjectByName("MP1-patio-lawns");
+      const ray = new Raycaster(new Vector3(), new Vector3(0, -1, 0));
+      const over = (mesh, x, z) => {
+        ray.ray.origin.set(x, 1, z);
+        return ray.intersectObject(mesh, false).length > 0;
+      };
+      const fork = [
+        [[-139.1, 82.04], [-138.05, 84.9], [-137.2, 87], [-136.95, 88.5]],
+        [[-139.1, 82.04], [-138.75, 82.35], [-136.85, 83.55], [-135.2, 84.7]],
+        [[-136.95, 88.5], [-136.2, 88.1], [-135.1, 87.5]],
+      ].map((line) => smoothLine(line, 0.1));
+      const gaps = [];
+      let stoneSamples = 0;
+      for (const line of fork) {
+        for (const off of [-0.4, 0, 0.4]) for (const [x, z] of offsetLine(line, off)) {
+          stoneSamples++;
+          if (!over(stone, x, z)) gaps.push([x, z]);
+        }
+      }
+      const island = [[-137.1, 84.6], [-136.35, 85.5], [-135.6, 86.1]];
+      for (const [x, z] of island) if (over(stone, x, z) || !over(lawn, x, z)) gaps.push([x, z]);
+      if (over(stone, -139.26, 81.6)) gaps.push("stone across Elena tiles");
+      lines.push(...fork);
       const blocked = [], steps = [];
       let samples = 0;
       for (const line of lines) {
@@ -34,12 +61,12 @@ const { chromium } = require("playwright");
       // water, both hedges, the tree and private ground must stay closed
       const shut = { water: [-127, 90], "west hedge": [-118.75, 89], "east hedge": [-116.75, 89], "pollarded tree": [-118.45, 94.75], bin: [-120.2, 85.2], "hedge by the bin": [-119.6, 85.41], "hedge corner": [-118.95, 85.8],
         "meter box": [-119.48, 86.75], "east gate, left hedge": [-115.7, 84.91], "east gate, right hedge": [-116.94, 82.8], "south gate hedge": [-125.0, 104.7], "west bank": [-131.5, 103.3], "south patio": [-117, 101], "east patio": [-113.5, 88] };
-      return { samples, blocked, steps,
+      return { samples, stoneSamples, blocked, steps, gaps,
         closed: Object.entries(open).filter(([, p]) => !world.walkable(...p)).map(([k]) => k),
         leaks: Object.entries(shut).filter(([, p]) => world.walkable(...p)).map(([k]) => k) };
     });
-    console.log(JSON.stringify({ ...result, blocked: result.blocked.length, firstBlocked: result.blocked.slice(0, 8) }));
-    assert.deepEqual([result.blocked, result.steps, result.closed, result.leaks], [[], [], [], []]);
-    console.log("Middle pool circuit: open from the south-west ramp past the south gate to the east gate");
+    console.log(JSON.stringify({ ...result, gaps: result.gaps.length, firstGaps: result.gaps.slice(0, 8), blocked: result.blocked.length, firstBlocked: result.blocked.slice(0, 8) }));
+    assert.deepEqual([result.blocked, result.steps, result.closed, result.leaks, result.gaps], [[], [], [], [], []]);
+    console.log("Middle pool circuit passes at the north-west pergola, south-west ramp, south gate and east gate");
   } finally { await browser.close(); }
 })().catch((e) => { console.error(e.message.slice(0, 600)); process.exit(1); });
