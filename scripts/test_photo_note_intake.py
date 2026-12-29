@@ -91,6 +91,15 @@ class Intake(unittest.TestCase):
         api.assert_called_with("git/blobs/2")
 
     @patch("photo_note_intake.api")
+    def test_refuse_local_filing_before_api_access(self, api):
+        for env in ({}, {"GITHUB_ACTIONS": "false"}):
+            with patch.dict("os.environ", env, clear=True):
+                with self.assertRaisesRegex(SystemExit, "--file requires GitHub Actions"):
+                    run(False)
+        api.assert_not_called()
+
+    @patch("photo_note_intake.api")
+    @patch.dict("os.environ", {"GITHUB_ACTIONS": "true"})
     def test_dry_run_then_file_then_repeat(self, api):
         inbox = tree(123)
         raw = {"content": base64.b64encode(b'{"version":1}').decode()}

@@ -166,6 +166,8 @@ def pending(tree, status, existing, read=load_note, report=print):
 
 
 def run(dry_run):
+    if not dry_run and os.getenv("GITHUB_ACTIONS") != "true":
+        raise SystemExit("--file requires GitHub Actions. Use --dry-run locally.")
     messages = []
 
     def report(message):
@@ -188,5 +190,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--dry-run", action="store_true", help="Report gaps without creating issues (default)")
-    mode.add_argument("--file", action="store_true", help="File new issues as the workflow bot")
+    mode.add_argument("--file", action="store_true", help="File new issues as the workflow bot (GitHub Actions only)")
     run(not parser.parse_args().file)

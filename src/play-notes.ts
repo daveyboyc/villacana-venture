@@ -41,7 +41,7 @@ export type PlayNotesContextSnapshot = {
   viewport: PlayNoteMetadata["viewport"];
   focalLengthMm: number;
   resolveTarget?: Promise<{
-    resolveTarget(hit: RaycastHitSummary): void;
+    resolveTarget(hit: RaycastHitSummary, intersection: THREE.Intersection): void;
     visibleSurface(name: string, point: THREE.Vector3): boolean;
   } | null>;
   cameraPosition: [number, number, number];
@@ -182,7 +182,7 @@ function raycastHighlights(
     const path = objectGroupPath(hit.object);
     const meshName = hit.object.name || path[path.length - 1] || "unnamed-mesh";
     meshNameSet.add(meshName);
-    hits.push({
+    const summary: RaycastHitSummary = {
       point: p,
       distance: Number(hit.distance.toFixed(2)),
       meshName,
@@ -191,7 +191,9 @@ function raycastHighlights(
       instanceId: hit.instanceId,
       faceIndex: hit.faceIndex ?? undefined,
       ...featureTags(hit.object),
-    });
+    };
+    resolver?.resolveTarget(summary, hit);
+    hits.push(summary);
     if (p[0] < minX) minX = p[0];
     if (p[1] < minY) minY = p[1];
     if (p[2] < minZ) minZ = p[2];
@@ -950,7 +952,6 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
       scene.updateMatrixWorld(true);
       const resolver = await snap.resolveTarget;
       const raycast = raycastHighlights(snap, shapes, raycastTargets, resolver);
-      if (resolver) raycast.hits.forEach(resolver.resolveTarget);
       const meta: PlayNoteMetadata = {
         version: 1,
         id,

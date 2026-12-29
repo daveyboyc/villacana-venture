@@ -130,7 +130,7 @@ export async function loadTargetResolver() {
 
   /** Narrow aggregate meshes with the same plan used to build them. Never promote
    * a material name, a nearby camera anchor or an instance index to a physical ID. */
-  function resolveTarget(hit: RaycastHitSummary) {
+  function resolveTarget(hit: RaycastHitSummary, intersection?: THREE.Intersection) {
     const { meshName: name, groupPath: path, point: [x, , z] } = hit;
     const inside = (ring: P2[]) => pointInPoly(x, z, ring);
     function owner(area: string | null, file: string, id?: string) {
@@ -171,9 +171,18 @@ export async function loadTargetResolver() {
         : id === "pool-link" ? "north-pool" : id === "eva-west" ? "eva" : id ? "cervantes" : null;
       owner(area, id ? "scene/site" : "scene/world", id);
     } else if (path.includes("architecture")) {
-      // Walls are clipped unions. Keep a registry ID only inside a single footprint.
-      const parts = name === "stucco" ? REGISTRY.filter(b => inside(b.ring) && !b.holes.some(inside)) : [];
-      owner(null, "scene/architecture", parts.length === 1 ? parts[0].id : undefined);
+      owner(null, "scene/architecture");
+      if (name === "stucco" && !hit.featureId && intersection?.face) {
+        // The surface lies on a registry edge. Sample 5 cm into the wall in
+        // world space, keeping the recorded hit on the original surface.
+        const normalMatrix = new THREE.Matrix3().getNormalMatrix(intersection.object.matrixWorld);
+        const outward = intersection.face.normal.clone().applyNormalMatrix(normalMatrix);
+        const probe = intersection.point.clone().addScaledVector(outward, -0.05);
+        const contains = (ring: P2[]) => pointInPoly(probe.x, probe.z, ring);
+        const parts = REGISTRY.filter(b => contains(b.ring) && !b.holes.some(contains));
+        hit.featureId = parts.length === 1 ? parts[0].id : null;
+        return;
+      }
     } else if (path.includes("foliage") || path.includes("props")) {
       owner(null, path.includes("foliage") ? "scene/foliage" : "scene/props");
     } else {
