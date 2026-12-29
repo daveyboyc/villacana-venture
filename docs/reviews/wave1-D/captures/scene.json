@@ -1,0 +1,2443 @@
+{
+  "scope": "Juan Gris pergolas only. Scene eligibility, not image, placement or public access approval.",
+  "sourceRevision": "ab6200d0f8ee291187290c8bb9679f835b6795a1",
+  "expectedParts": 38,
+  "expectAbsent": false,
+  "observed": {
+    "browser": "156.0.8078.79",
+    "urls": {
+      "layout": "http://127.0.0.1:4733/slice.html?view=overview&embedded=1&inspect=-164%2C-35%2C90%2C60%2C0&ao=0&debugScene=1&batch=0&export=kit&details=0&wallGuides=0",
+      "details": "http://127.0.0.1:4733/slice.html?view=overview&embedded=1&inspect=-164%2C-35%2C90%2C60%2C0&ao=0&debugScene=1&batch=0&export=kit&details=1&wallGuides=0",
+      "afterlight": "http://127.0.0.1:4733/afterlight?cam=X3C&t=midday&q=performance&w=320&h=180"
+    },
+    "errors": [],
+    "layout": [
+      {
+        "name": "juan-gris-pergola-east",
+        "sourceId": "juan-gris-pergola-east",
+        "partId": "juan-gris-pergola-east:wall",
+        "owner": "juan-gris-pergola-east",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3135.jpg",
+          "IMG_3136.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -132.857056,
+          3.2189,
+          -56.329848,
+          -130.572944,
+          3.5539,
+          -54.890152
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-east",
+        "sourceId": "juan-gris-pergola-east",
+        "partId": "juan-gris-pergola-east:bearer",
+        "owner": "juan-gris-pergola-east",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3135.jpg",
+          "IMG_3136.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -132.008658,
+          3.4189,
+          -54.845152,
+          -129.77416,
+          3.5489,
+          -53.492281
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-east",
+        "sourceId": "juan-gris-pergola-east",
+        "partId": "juan-gris-pergola-east:post-0",
+        "owner": "juan-gris-pergola-east",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3135.jpg",
+          "IMG_3136.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -132.061409,
+          1.14401,
+          -53.633716,
+          -131.891409,
+          3.4189,
+          -53.463716
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-east",
+        "sourceId": "juan-gris-pergola-east",
+        "partId": "juan-gris-pergola-east:post-1",
+        "owner": "juan-gris-pergola-east",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3135.jpg",
+          "IMG_3136.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -129.891409,
+          1.152113,
+          -54.873716,
+          -129.721409,
+          3.4189,
+          -54.703716
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-east",
+        "sourceId": "juan-gris-pergola-east",
+        "partId": "juan-gris-pergola-east:rafter-0",
+        "owner": "juan-gris-pergola-east",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3135.jpg",
+          "IMG_3136.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -132.899848,
+          3.5489,
+          -55.047056,
+          -131.876561,
+          3.7089,
+          -53.49166
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-east",
+        "sourceId": "juan-gris-pergola-east",
+        "partId": "juan-gris-pergola-east:rafter-1",
+        "owner": "juan-gris-pergola-east",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3135.jpg",
+          "IMG_3136.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -132.357348,
+          3.5489,
+          -55.357056,
+          -131.334061,
+          3.7089,
+          -53.80166
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-east",
+        "sourceId": "juan-gris-pergola-east",
+        "partId": "juan-gris-pergola-east:rafter-2",
+        "owner": "juan-gris-pergola-east",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3135.jpg",
+          "IMG_3136.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -131.814848,
+          3.5489,
+          -55.667056,
+          -130.791561,
+          3.7089,
+          -54.11166
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-east",
+        "sourceId": "juan-gris-pergola-east",
+        "partId": "juan-gris-pergola-east:rafter-3",
+        "owner": "juan-gris-pergola-east",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3135.jpg",
+          "IMG_3136.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -131.272348,
+          3.5489,
+          -55.977056,
+          -130.249061,
+          3.7089,
+          -54.42166
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-east",
+        "sourceId": "juan-gris-pergola-east",
+        "partId": "juan-gris-pergola-east:rafter-4",
+        "owner": "juan-gris-pergola-east",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3135.jpg",
+          "IMG_3136.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -130.729848,
+          3.5489,
+          -56.287056,
+          -129.706561,
+          3.7089,
+          -54.73166
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-middle",
+        "sourceId": "juan-gris-pergola-middle",
+        "partId": "juan-gris-pergola-middle:wall",
+        "owner": "juan-gris-pergola-middle",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3146.jpg",
+          "IMG_3147.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -167.767952,
+          3.2722,
+          -35.022776,
+          -163.932048,
+          3.6072,
+          -32.127224
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-middle",
+        "sourceId": "juan-gris-pergola-middle",
+        "partId": "juan-gris-pergola-middle:bearer",
+        "owner": "juan-gris-pergola-middle",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3146.jpg",
+          "IMG_3147.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -166.757529,
+          3.4722,
+          -33.643231,
+          -162.980713,
+          3.6022,
+          -30.828354
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-middle",
+        "sourceId": "juan-gris-pergola-middle",
+        "partId": "juan-gris-pergola-middle:post-0",
+        "owner": "juan-gris-pergola-middle",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3146.jpg",
+          "IMG_3147.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -166.804121,
+          1.23917,
+          -30.965793,
+          -166.634121,
+          3.4722,
+          -30.795793
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-middle",
+        "sourceId": "juan-gris-pergola-middle",
+        "partId": "juan-gris-pergola-middle:post-1",
+        "owner": "juan-gris-pergola-middle",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3146.jpg",
+          "IMG_3147.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -163.104121,
+          1.198996,
+          -33.675793,
+          -162.934121,
+          3.4722,
+          -33.505793
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-middle",
+        "sourceId": "juan-gris-pergola-middle",
+        "partId": "juan-gris-pergola-middle:rafter-0",
+        "owner": "juan-gris-pergola-middle",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3146.jpg",
+          "IMG_3147.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -167.792776,
+          3.6022,
+          -32.287952,
+          -166.626345,
+          3.7622,
+          -30.81284
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-middle",
+        "sourceId": "juan-gris-pergola-middle",
+        "partId": "juan-gris-pergola-middle:rafter-1",
+        "owner": "juan-gris-pergola-middle",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3146.jpg",
+          "IMG_3147.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -167.330276,
+          3.6022,
+          -32.626702,
+          -166.163845,
+          3.7622,
+          -31.15159
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-middle",
+        "sourceId": "juan-gris-pergola-middle",
+        "partId": "juan-gris-pergola-middle:rafter-2",
+        "owner": "juan-gris-pergola-middle",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3146.jpg",
+          "IMG_3147.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -166.867776,
+          3.6022,
+          -32.965452,
+          -165.701345,
+          3.7622,
+          -31.49034
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-middle",
+        "sourceId": "juan-gris-pergola-middle",
+        "partId": "juan-gris-pergola-middle:rafter-3",
+        "owner": "juan-gris-pergola-middle",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3146.jpg",
+          "IMG_3147.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -166.405276,
+          3.6022,
+          -33.304202,
+          -165.238845,
+          3.7622,
+          -31.82909
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-middle",
+        "sourceId": "juan-gris-pergola-middle",
+        "partId": "juan-gris-pergola-middle:rafter-4",
+        "owner": "juan-gris-pergola-middle",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3146.jpg",
+          "IMG_3147.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -165.942776,
+          3.6022,
+          -33.642952,
+          -164.776345,
+          3.7622,
+          -32.16784
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-middle",
+        "sourceId": "juan-gris-pergola-middle",
+        "partId": "juan-gris-pergola-middle:rafter-5",
+        "owner": "juan-gris-pergola-middle",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3146.jpg",
+          "IMG_3147.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -165.480276,
+          3.6022,
+          -33.981702,
+          -164.313845,
+          3.7622,
+          -32.50659
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-middle",
+        "sourceId": "juan-gris-pergola-middle",
+        "partId": "juan-gris-pergola-middle:rafter-6",
+        "owner": "juan-gris-pergola-middle",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3146.jpg",
+          "IMG_3147.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -165.017776,
+          3.6022,
+          -34.320452,
+          -163.851345,
+          3.7622,
+          -32.84534
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-middle",
+        "sourceId": "juan-gris-pergola-middle",
+        "partId": "juan-gris-pergola-middle:rafter-7",
+        "owner": "juan-gris-pergola-middle",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3146.jpg",
+          "IMG_3147.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -164.555276,
+          3.6022,
+          -34.659202,
+          -163.388845,
+          3.7622,
+          -33.18409
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-middle",
+        "sourceId": "juan-gris-pergola-middle",
+        "partId": "juan-gris-pergola-middle:rafter-8",
+        "owner": "juan-gris-pergola-middle",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3146.jpg",
+          "IMG_3147.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -164.092776,
+          3.6022,
+          -34.997952,
+          -162.926345,
+          3.7622,
+          -33.52284
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-grille",
+        "sourceId": "juan-gris-pergola-grille",
+        "partId": "juan-gris-pergola-grille:wall",
+        "owner": "juan-gris-pergola-grille",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3149.jpg",
+          "IMG_3152.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -185.160387,
+          3.28545,
+          -23.407869,
+          -182.689613,
+          3.62045,
+          -21.762131
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-grille",
+        "sourceId": "juan-gris-pergola-grille",
+        "partId": "juan-gris-pergola-grille:bearer",
+        "owner": "juan-gris-pergola-grille",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3149.jpg",
+          "IMG_3152.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -184.262454,
+          3.48545,
+          -21.952598,
+          -181.84419,
+          3.61545,
+          -20.391963
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-grille",
+        "sourceId": "juan-gris-pergola-grille",
+        "partId": "juan-gris-pergola-grille:post-0",
+        "owner": "juan-gris-pergola-grille",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3149.jpg",
+          "IMG_3152.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -184.313322,
+          1.287583,
+          -20.53228,
+          -184.143322,
+          3.48545,
+          -20.36228
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-grille",
+        "sourceId": "juan-gris-pergola-grille",
+        "partId": "juan-gris-pergola-grille:post-1",
+        "owner": "juan-gris-pergola-grille",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3149.jpg",
+          "IMG_3152.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -181.963322,
+          1.250838,
+          -21.98228,
+          -181.793322,
+          3.48545,
+          -21.81228
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-grille",
+        "sourceId": "juan-gris-pergola-grille",
+        "partId": "juan-gris-pergola-grille:rafter-0",
+        "owner": "juan-gris-pergola-grille",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3149.jpg",
+          "IMG_3152.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -185.197869,
+          3.61545,
+          -21.920387,
+          -184.130453,
+          3.77545,
+          -20.386893
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-grille",
+        "sourceId": "juan-gris-pergola-grille",
+        "partId": "juan-gris-pergola-grille:rafter-1",
+        "owner": "juan-gris-pergola-grille",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3149.jpg",
+          "IMG_3152.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -184.022869,
+          3.61545,
+          -22.645387,
+          -182.955453,
+          3.77545,
+          -21.111893
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-grille",
+        "sourceId": "juan-gris-pergola-grille",
+        "partId": "juan-gris-pergola-grille:rafter-2",
+        "owner": "juan-gris-pergola-grille",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3149.jpg",
+          "IMG_3152.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -182.847869,
+          3.61545,
+          -23.370387,
+          -181.780453,
+          3.77545,
+          -21.836893
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-west",
+        "sourceId": "juan-gris-pergola-west",
+        "partId": "juan-gris-pergola-west:wall",
+        "owner": "juan-gris-pergola-west",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3152.jpg",
+          "IMG_3153.jpg",
+          "IMG_3155.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -200.542973,
+          3.469125,
+          -15.636669,
+          -196.957027,
+          3.804125,
+          -14.013331
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-west",
+        "sourceId": "juan-gris-pergola-west",
+        "partId": "juan-gris-pergola-west:bearer",
+        "owner": "juan-gris-pergola-west",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3152.jpg",
+          "IMG_3153.jpg",
+          "IMG_3155.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -199.90399,
+          3.669125,
+          -14.050542,
+          -196.355412,
+          3.799125,
+          -12.519959
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-west",
+        "sourceId": "juan-gris-pergola-west",
+        "partId": "juan-gris-pergola-west:post-0",
+        "owner": "juan-gris-pergola-west",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3152.jpg",
+          "IMG_3153.jpg",
+          "IMG_3155.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -199.964701,
+          1.633461,
+          -12.66525,
+          -199.794701,
+          3.669125,
+          -12.49525
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-west",
+        "sourceId": "juan-gris-pergola-west",
+        "partId": "juan-gris-pergola-west:post-1",
+        "owner": "juan-gris-pergola-west",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3152.jpg",
+          "IMG_3153.jpg",
+          "IMG_3155.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -196.464701,
+          1.269375,
+          -14.07525,
+          -196.294701,
+          3.669125,
+          -13.90525
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-west",
+        "sourceId": "juan-gris-pergola-west",
+        "partId": "juan-gris-pergola-west:rafter-0",
+        "owner": "juan-gris-pergola-west",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3152.jpg",
+          "IMG_3153.jpg",
+          "IMG_3155.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -200.606669,
+          3.799125,
+          -14.162973,
+          -199.773031,
+          3.959125,
+          -12.537278
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-west",
+        "sourceId": "juan-gris-pergola-west",
+        "partId": "juan-gris-pergola-west:rafter-1",
+        "owner": "juan-gris-pergola-west",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3152.jpg",
+          "IMG_3153.jpg",
+          "IMG_3155.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -199.731669,
+          3.799125,
+          -14.515473,
+          -198.898031,
+          3.959125,
+          -12.889778
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-west",
+        "sourceId": "juan-gris-pergola-west",
+        "partId": "juan-gris-pergola-west:rafter-2",
+        "owner": "juan-gris-pergola-west",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3152.jpg",
+          "IMG_3153.jpg",
+          "IMG_3155.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -198.856669,
+          3.799125,
+          -14.867973,
+          -198.023031,
+          3.959125,
+          -13.242278
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-west",
+        "sourceId": "juan-gris-pergola-west",
+        "partId": "juan-gris-pergola-west:rafter-3",
+        "owner": "juan-gris-pergola-west",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3152.jpg",
+          "IMG_3153.jpg",
+          "IMG_3155.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -197.981669,
+          3.799125,
+          -15.220473,
+          -197.148031,
+          3.959125,
+          -13.594778
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-west",
+        "sourceId": "juan-gris-pergola-west",
+        "partId": "juan-gris-pergola-west:rafter-4",
+        "owner": "juan-gris-pergola-west",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3152.jpg",
+          "IMG_3153.jpg",
+          "IMG_3155.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -197.106669,
+          3.799125,
+          -15.572973,
+          -196.273031,
+          3.959125,
+          -13.947278
+        ]
+      }
+    ],
+    "details": [
+      {
+        "name": "juan-gris-pergola-east",
+        "sourceId": "juan-gris-pergola-east",
+        "partId": "juan-gris-pergola-east:wall",
+        "owner": "juan-gris-pergola-east",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3135.jpg",
+          "IMG_3136.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -132.857056,
+          3.2189,
+          -56.329848,
+          -130.572944,
+          3.5539,
+          -54.890152
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-east",
+        "sourceId": "juan-gris-pergola-east",
+        "partId": "juan-gris-pergola-east:bearer",
+        "owner": "juan-gris-pergola-east",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3135.jpg",
+          "IMG_3136.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -132.008658,
+          3.4189,
+          -54.845152,
+          -129.77416,
+          3.5489,
+          -53.492281
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-east",
+        "sourceId": "juan-gris-pergola-east",
+        "partId": "juan-gris-pergola-east:post-0",
+        "owner": "juan-gris-pergola-east",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3135.jpg",
+          "IMG_3136.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -132.061409,
+          1.14401,
+          -53.633716,
+          -131.891409,
+          3.4189,
+          -53.463716
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-east",
+        "sourceId": "juan-gris-pergola-east",
+        "partId": "juan-gris-pergola-east:post-1",
+        "owner": "juan-gris-pergola-east",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3135.jpg",
+          "IMG_3136.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -129.891409,
+          1.152113,
+          -54.873716,
+          -129.721409,
+          3.4189,
+          -54.703716
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-east",
+        "sourceId": "juan-gris-pergola-east",
+        "partId": "juan-gris-pergola-east:rafter-0",
+        "owner": "juan-gris-pergola-east",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3135.jpg",
+          "IMG_3136.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -132.899848,
+          3.5489,
+          -55.047056,
+          -131.876561,
+          3.7089,
+          -53.49166
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-east",
+        "sourceId": "juan-gris-pergola-east",
+        "partId": "juan-gris-pergola-east:rafter-1",
+        "owner": "juan-gris-pergola-east",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3135.jpg",
+          "IMG_3136.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -132.357348,
+          3.5489,
+          -55.357056,
+          -131.334061,
+          3.7089,
+          -53.80166
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-east",
+        "sourceId": "juan-gris-pergola-east",
+        "partId": "juan-gris-pergola-east:rafter-2",
+        "owner": "juan-gris-pergola-east",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3135.jpg",
+          "IMG_3136.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -131.814848,
+          3.5489,
+          -55.667056,
+          -130.791561,
+          3.7089,
+          -54.11166
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-east",
+        "sourceId": "juan-gris-pergola-east",
+        "partId": "juan-gris-pergola-east:rafter-3",
+        "owner": "juan-gris-pergola-east",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3135.jpg",
+          "IMG_3136.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -131.272348,
+          3.5489,
+          -55.977056,
+          -130.249061,
+          3.7089,
+          -54.42166
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-east",
+        "sourceId": "juan-gris-pergola-east",
+        "partId": "juan-gris-pergola-east:rafter-4",
+        "owner": "juan-gris-pergola-east",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3135.jpg",
+          "IMG_3136.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -130.729848,
+          3.5489,
+          -56.287056,
+          -129.706561,
+          3.7089,
+          -54.73166
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-middle",
+        "sourceId": "juan-gris-pergola-middle",
+        "partId": "juan-gris-pergola-middle:wall",
+        "owner": "juan-gris-pergola-middle",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3146.jpg",
+          "IMG_3147.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -167.767952,
+          3.2722,
+          -35.022776,
+          -163.932048,
+          3.6072,
+          -32.127224
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-middle",
+        "sourceId": "juan-gris-pergola-middle",
+        "partId": "juan-gris-pergola-middle:bearer",
+        "owner": "juan-gris-pergola-middle",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3146.jpg",
+          "IMG_3147.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -166.757529,
+          3.4722,
+          -33.643231,
+          -162.980713,
+          3.6022,
+          -30.828354
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-middle",
+        "sourceId": "juan-gris-pergola-middle",
+        "partId": "juan-gris-pergola-middle:post-0",
+        "owner": "juan-gris-pergola-middle",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3146.jpg",
+          "IMG_3147.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -166.804121,
+          1.23917,
+          -30.965793,
+          -166.634121,
+          3.4722,
+          -30.795793
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-middle",
+        "sourceId": "juan-gris-pergola-middle",
+        "partId": "juan-gris-pergola-middle:post-1",
+        "owner": "juan-gris-pergola-middle",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3146.jpg",
+          "IMG_3147.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -163.104121,
+          1.198996,
+          -33.675793,
+          -162.934121,
+          3.4722,
+          -33.505793
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-middle",
+        "sourceId": "juan-gris-pergola-middle",
+        "partId": "juan-gris-pergola-middle:rafter-0",
+        "owner": "juan-gris-pergola-middle",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3146.jpg",
+          "IMG_3147.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -167.792776,
+          3.6022,
+          -32.287952,
+          -166.626345,
+          3.7622,
+          -30.81284
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-middle",
+        "sourceId": "juan-gris-pergola-middle",
+        "partId": "juan-gris-pergola-middle:rafter-1",
+        "owner": "juan-gris-pergola-middle",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3146.jpg",
+          "IMG_3147.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -167.330276,
+          3.6022,
+          -32.626702,
+          -166.163845,
+          3.7622,
+          -31.15159
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-middle",
+        "sourceId": "juan-gris-pergola-middle",
+        "partId": "juan-gris-pergola-middle:rafter-2",
+        "owner": "juan-gris-pergola-middle",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3146.jpg",
+          "IMG_3147.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -166.867776,
+          3.6022,
+          -32.965452,
+          -165.701345,
+          3.7622,
+          -31.49034
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-middle",
+        "sourceId": "juan-gris-pergola-middle",
+        "partId": "juan-gris-pergola-middle:rafter-3",
+        "owner": "juan-gris-pergola-middle",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3146.jpg",
+          "IMG_3147.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -166.405276,
+          3.6022,
+          -33.304202,
+          -165.238845,
+          3.7622,
+          -31.82909
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-middle",
+        "sourceId": "juan-gris-pergola-middle",
+        "partId": "juan-gris-pergola-middle:rafter-4",
+        "owner": "juan-gris-pergola-middle",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3146.jpg",
+          "IMG_3147.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -165.942776,
+          3.6022,
+          -33.642952,
+          -164.776345,
+          3.7622,
+          -32.16784
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-middle",
+        "sourceId": "juan-gris-pergola-middle",
+        "partId": "juan-gris-pergola-middle:rafter-5",
+        "owner": "juan-gris-pergola-middle",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3146.jpg",
+          "IMG_3147.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -165.480276,
+          3.6022,
+          -33.981702,
+          -164.313845,
+          3.7622,
+          -32.50659
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-middle",
+        "sourceId": "juan-gris-pergola-middle",
+        "partId": "juan-gris-pergola-middle:rafter-6",
+        "owner": "juan-gris-pergola-middle",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3146.jpg",
+          "IMG_3147.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -165.017776,
+          3.6022,
+          -34.320452,
+          -163.851345,
+          3.7622,
+          -32.84534
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-middle",
+        "sourceId": "juan-gris-pergola-middle",
+        "partId": "juan-gris-pergola-middle:rafter-7",
+        "owner": "juan-gris-pergola-middle",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3146.jpg",
+          "IMG_3147.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -164.555276,
+          3.6022,
+          -34.659202,
+          -163.388845,
+          3.7622,
+          -33.18409
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-middle",
+        "sourceId": "juan-gris-pergola-middle",
+        "partId": "juan-gris-pergola-middle:rafter-8",
+        "owner": "juan-gris-pergola-middle",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3146.jpg",
+          "IMG_3147.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -164.092776,
+          3.6022,
+          -34.997952,
+          -162.926345,
+          3.7622,
+          -33.52284
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-grille",
+        "sourceId": "juan-gris-pergola-grille",
+        "partId": "juan-gris-pergola-grille:wall",
+        "owner": "juan-gris-pergola-grille",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3149.jpg",
+          "IMG_3152.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -185.160387,
+          3.28545,
+          -23.407869,
+          -182.689613,
+          3.62045,
+          -21.762131
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-grille",
+        "sourceId": "juan-gris-pergola-grille",
+        "partId": "juan-gris-pergola-grille:bearer",
+        "owner": "juan-gris-pergola-grille",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3149.jpg",
+          "IMG_3152.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -184.262454,
+          3.48545,
+          -21.952598,
+          -181.84419,
+          3.61545,
+          -20.391963
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-grille",
+        "sourceId": "juan-gris-pergola-grille",
+        "partId": "juan-gris-pergola-grille:post-0",
+        "owner": "juan-gris-pergola-grille",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3149.jpg",
+          "IMG_3152.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -184.313322,
+          1.287583,
+          -20.53228,
+          -184.143322,
+          3.48545,
+          -20.36228
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-grille",
+        "sourceId": "juan-gris-pergola-grille",
+        "partId": "juan-gris-pergola-grille:post-1",
+        "owner": "juan-gris-pergola-grille",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3149.jpg",
+          "IMG_3152.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -181.963322,
+          1.250838,
+          -21.98228,
+          -181.793322,
+          3.48545,
+          -21.81228
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-grille",
+        "sourceId": "juan-gris-pergola-grille",
+        "partId": "juan-gris-pergola-grille:rafter-0",
+        "owner": "juan-gris-pergola-grille",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3149.jpg",
+          "IMG_3152.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -185.197869,
+          3.61545,
+          -21.920387,
+          -184.130453,
+          3.77545,
+          -20.386893
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-grille",
+        "sourceId": "juan-gris-pergola-grille",
+        "partId": "juan-gris-pergola-grille:rafter-1",
+        "owner": "juan-gris-pergola-grille",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3149.jpg",
+          "IMG_3152.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -184.022869,
+          3.61545,
+          -22.645387,
+          -182.955453,
+          3.77545,
+          -21.111893
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-grille",
+        "sourceId": "juan-gris-pergola-grille",
+        "partId": "juan-gris-pergola-grille:rafter-2",
+        "owner": "juan-gris-pergola-grille",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3149.jpg",
+          "IMG_3152.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -182.847869,
+          3.61545,
+          -23.370387,
+          -181.780453,
+          3.77545,
+          -21.836893
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-west",
+        "sourceId": "juan-gris-pergola-west",
+        "partId": "juan-gris-pergola-west:wall",
+        "owner": "juan-gris-pergola-west",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3152.jpg",
+          "IMG_3153.jpg",
+          "IMG_3155.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -200.542973,
+          3.469125,
+          -15.636669,
+          -196.957027,
+          3.804125,
+          -14.013331
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-west",
+        "sourceId": "juan-gris-pergola-west",
+        "partId": "juan-gris-pergola-west:bearer",
+        "owner": "juan-gris-pergola-west",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3152.jpg",
+          "IMG_3153.jpg",
+          "IMG_3155.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -199.90399,
+          3.669125,
+          -14.050542,
+          -196.355412,
+          3.799125,
+          -12.519959
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-west",
+        "sourceId": "juan-gris-pergola-west",
+        "partId": "juan-gris-pergola-west:post-0",
+        "owner": "juan-gris-pergola-west",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3152.jpg",
+          "IMG_3153.jpg",
+          "IMG_3155.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -199.964701,
+          1.633461,
+          -12.66525,
+          -199.794701,
+          3.669125,
+          -12.49525
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-west",
+        "sourceId": "juan-gris-pergola-west",
+        "partId": "juan-gris-pergola-west:post-1",
+        "owner": "juan-gris-pergola-west",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3152.jpg",
+          "IMG_3153.jpg",
+          "IMG_3155.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -196.464701,
+          1.269375,
+          -14.07525,
+          -196.294701,
+          3.669125,
+          -13.90525
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-west",
+        "sourceId": "juan-gris-pergola-west",
+        "partId": "juan-gris-pergola-west:rafter-0",
+        "owner": "juan-gris-pergola-west",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3152.jpg",
+          "IMG_3153.jpg",
+          "IMG_3155.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -200.606669,
+          3.799125,
+          -14.162973,
+          -199.773031,
+          3.959125,
+          -12.537278
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-west",
+        "sourceId": "juan-gris-pergola-west",
+        "partId": "juan-gris-pergola-west:rafter-1",
+        "owner": "juan-gris-pergola-west",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3152.jpg",
+          "IMG_3153.jpg",
+          "IMG_3155.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -199.731669,
+          3.799125,
+          -14.515473,
+          -198.898031,
+          3.959125,
+          -12.889778
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-west",
+        "sourceId": "juan-gris-pergola-west",
+        "partId": "juan-gris-pergola-west:rafter-2",
+        "owner": "juan-gris-pergola-west",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3152.jpg",
+          "IMG_3153.jpg",
+          "IMG_3155.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -198.856669,
+          3.799125,
+          -14.867973,
+          -198.023031,
+          3.959125,
+          -13.242278
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-west",
+        "sourceId": "juan-gris-pergola-west",
+        "partId": "juan-gris-pergola-west:rafter-3",
+        "owner": "juan-gris-pergola-west",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3152.jpg",
+          "IMG_3153.jpg",
+          "IMG_3155.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -197.981669,
+          3.799125,
+          -15.220473,
+          -197.148031,
+          3.959125,
+          -13.594778
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-west",
+        "sourceId": "juan-gris-pergola-west",
+        "partId": "juan-gris-pergola-west:rafter-4",
+        "owner": "juan-gris-pergola-west",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3152.jpg",
+          "IMG_3153.jpg",
+          "IMG_3155.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -197.106669,
+          3.799125,
+          -15.572973,
+          -196.273031,
+          3.959125,
+          -13.947278
+        ]
+      }
+    ],
+    "afterlight": [
+      {
+        "name": "juan-gris-pergola-east",
+        "sourceId": "juan-gris-pergola-east",
+        "partId": "juan-gris-pergola-east:wall",
+        "owner": "juan-gris-pergola-east",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3135.jpg",
+          "IMG_3136.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -132.857056,
+          2.6789,
+          -56.329848,
+          -130.572944,
+          3.0139,
+          -54.890152
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-east",
+        "sourceId": "juan-gris-pergola-east",
+        "partId": "juan-gris-pergola-east:bearer",
+        "owner": "juan-gris-pergola-east",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3135.jpg",
+          "IMG_3136.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -132.008658,
+          2.8789,
+          -54.845152,
+          -129.77416,
+          3.0089,
+          -53.492281
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-east",
+        "sourceId": "juan-gris-pergola-east",
+        "partId": "juan-gris-pergola-east:post-0",
+        "owner": "juan-gris-pergola-east",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3135.jpg",
+          "IMG_3136.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -132.061409,
+          0.60401,
+          -53.633716,
+          -131.891409,
+          2.8789,
+          -53.463716
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-east",
+        "sourceId": "juan-gris-pergola-east",
+        "partId": "juan-gris-pergola-east:post-1",
+        "owner": "juan-gris-pergola-east",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3135.jpg",
+          "IMG_3136.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -129.891409,
+          0.612113,
+          -54.873716,
+          -129.721409,
+          2.8789,
+          -54.703716
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-east",
+        "sourceId": "juan-gris-pergola-east",
+        "partId": "juan-gris-pergola-east:rafter-0",
+        "owner": "juan-gris-pergola-east",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3135.jpg",
+          "IMG_3136.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -132.899848,
+          3.0089,
+          -55.047056,
+          -131.876561,
+          3.1689,
+          -53.49166
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-east",
+        "sourceId": "juan-gris-pergola-east",
+        "partId": "juan-gris-pergola-east:rafter-1",
+        "owner": "juan-gris-pergola-east",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3135.jpg",
+          "IMG_3136.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -132.357348,
+          3.0089,
+          -55.357056,
+          -131.334061,
+          3.1689,
+          -53.80166
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-east",
+        "sourceId": "juan-gris-pergola-east",
+        "partId": "juan-gris-pergola-east:rafter-2",
+        "owner": "juan-gris-pergola-east",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3135.jpg",
+          "IMG_3136.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -131.814848,
+          3.0089,
+          -55.667056,
+          -130.791561,
+          3.1689,
+          -54.11166
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-east",
+        "sourceId": "juan-gris-pergola-east",
+        "partId": "juan-gris-pergola-east:rafter-3",
+        "owner": "juan-gris-pergola-east",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3135.jpg",
+          "IMG_3136.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -131.272348,
+          3.0089,
+          -55.977056,
+          -130.249061,
+          3.1689,
+          -54.42166
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-east",
+        "sourceId": "juan-gris-pergola-east",
+        "partId": "juan-gris-pergola-east:rafter-4",
+        "owner": "juan-gris-pergola-east",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3135.jpg",
+          "IMG_3136.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -130.729848,
+          3.0089,
+          -56.287056,
+          -129.706561,
+          3.1689,
+          -54.73166
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-middle",
+        "sourceId": "juan-gris-pergola-middle",
+        "partId": "juan-gris-pergola-middle:wall",
+        "owner": "juan-gris-pergola-middle",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3146.jpg",
+          "IMG_3147.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -167.767952,
+          2.7322,
+          -35.022776,
+          -163.932048,
+          3.0672,
+          -32.127224
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-middle",
+        "sourceId": "juan-gris-pergola-middle",
+        "partId": "juan-gris-pergola-middle:bearer",
+        "owner": "juan-gris-pergola-middle",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3146.jpg",
+          "IMG_3147.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -166.757529,
+          2.9322,
+          -33.643231,
+          -162.980713,
+          3.0622,
+          -30.828354
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-middle",
+        "sourceId": "juan-gris-pergola-middle",
+        "partId": "juan-gris-pergola-middle:post-0",
+        "owner": "juan-gris-pergola-middle",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3146.jpg",
+          "IMG_3147.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -166.804121,
+          0.69917,
+          -30.965793,
+          -166.634121,
+          2.9322,
+          -30.795793
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-middle",
+        "sourceId": "juan-gris-pergola-middle",
+        "partId": "juan-gris-pergola-middle:post-1",
+        "owner": "juan-gris-pergola-middle",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3146.jpg",
+          "IMG_3147.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -163.104121,
+          0.658996,
+          -33.675793,
+          -162.934121,
+          2.9322,
+          -33.505793
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-middle",
+        "sourceId": "juan-gris-pergola-middle",
+        "partId": "juan-gris-pergola-middle:rafter-0",
+        "owner": "juan-gris-pergola-middle",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3146.jpg",
+          "IMG_3147.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -167.792776,
+          3.0622,
+          -32.287952,
+          -166.626345,
+          3.2222,
+          -30.81284
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-middle",
+        "sourceId": "juan-gris-pergola-middle",
+        "partId": "juan-gris-pergola-middle:rafter-1",
+        "owner": "juan-gris-pergola-middle",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3146.jpg",
+          "IMG_3147.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -167.330276,
+          3.0622,
+          -32.626702,
+          -166.163845,
+          3.2222,
+          -31.15159
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-middle",
+        "sourceId": "juan-gris-pergola-middle",
+        "partId": "juan-gris-pergola-middle:rafter-2",
+        "owner": "juan-gris-pergola-middle",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3146.jpg",
+          "IMG_3147.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -166.867776,
+          3.0622,
+          -32.965452,
+          -165.701345,
+          3.2222,
+          -31.49034
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-middle",
+        "sourceId": "juan-gris-pergola-middle",
+        "partId": "juan-gris-pergola-middle:rafter-3",
+        "owner": "juan-gris-pergola-middle",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3146.jpg",
+          "IMG_3147.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -166.405276,
+          3.0622,
+          -33.304202,
+          -165.238845,
+          3.2222,
+          -31.82909
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-middle",
+        "sourceId": "juan-gris-pergola-middle",
+        "partId": "juan-gris-pergola-middle:rafter-4",
+        "owner": "juan-gris-pergola-middle",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3146.jpg",
+          "IMG_3147.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -165.942776,
+          3.0622,
+          -33.642952,
+          -164.776345,
+          3.2222,
+          -32.16784
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-middle",
+        "sourceId": "juan-gris-pergola-middle",
+        "partId": "juan-gris-pergola-middle:rafter-5",
+        "owner": "juan-gris-pergola-middle",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3146.jpg",
+          "IMG_3147.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -165.480276,
+          3.0622,
+          -33.981702,
+          -164.313845,
+          3.2222,
+          -32.50659
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-middle",
+        "sourceId": "juan-gris-pergola-middle",
+        "partId": "juan-gris-pergola-middle:rafter-6",
+        "owner": "juan-gris-pergola-middle",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3146.jpg",
+          "IMG_3147.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -165.017776,
+          3.0622,
+          -34.320452,
+          -163.851345,
+          3.2222,
+          -32.84534
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-middle",
+        "sourceId": "juan-gris-pergola-middle",
+        "partId": "juan-gris-pergola-middle:rafter-7",
+        "owner": "juan-gris-pergola-middle",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3146.jpg",
+          "IMG_3147.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -164.555276,
+          3.0622,
+          -34.659202,
+          -163.388845,
+          3.2222,
+          -33.18409
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-middle",
+        "sourceId": "juan-gris-pergola-middle",
+        "partId": "juan-gris-pergola-middle:rafter-8",
+        "owner": "juan-gris-pergola-middle",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3146.jpg",
+          "IMG_3147.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -164.092776,
+          3.0622,
+          -34.997952,
+          -162.926345,
+          3.2222,
+          -33.52284
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-grille",
+        "sourceId": "juan-gris-pergola-grille",
+        "partId": "juan-gris-pergola-grille:wall",
+        "owner": "juan-gris-pergola-grille",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3149.jpg",
+          "IMG_3152.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -185.160387,
+          2.74545,
+          -23.407869,
+          -182.689613,
+          3.08045,
+          -21.762131
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-grille",
+        "sourceId": "juan-gris-pergola-grille",
+        "partId": "juan-gris-pergola-grille:bearer",
+        "owner": "juan-gris-pergola-grille",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3149.jpg",
+          "IMG_3152.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -184.262454,
+          2.94545,
+          -21.952598,
+          -181.84419,
+          3.07545,
+          -20.391963
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-grille",
+        "sourceId": "juan-gris-pergola-grille",
+        "partId": "juan-gris-pergola-grille:post-0",
+        "owner": "juan-gris-pergola-grille",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3149.jpg",
+          "IMG_3152.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -184.313322,
+          0.747583,
+          -20.53228,
+          -184.143322,
+          2.94545,
+          -20.36228
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-grille",
+        "sourceId": "juan-gris-pergola-grille",
+        "partId": "juan-gris-pergola-grille:post-1",
+        "owner": "juan-gris-pergola-grille",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3149.jpg",
+          "IMG_3152.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -181.963322,
+          0.710838,
+          -21.98228,
+          -181.793322,
+          2.94545,
+          -21.81228
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-grille",
+        "sourceId": "juan-gris-pergola-grille",
+        "partId": "juan-gris-pergola-grille:rafter-0",
+        "owner": "juan-gris-pergola-grille",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3149.jpg",
+          "IMG_3152.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -185.197869,
+          3.07545,
+          -21.920387,
+          -184.130453,
+          3.23545,
+          -20.386893
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-grille",
+        "sourceId": "juan-gris-pergola-grille",
+        "partId": "juan-gris-pergola-grille:rafter-1",
+        "owner": "juan-gris-pergola-grille",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3149.jpg",
+          "IMG_3152.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -184.022869,
+          3.07545,
+          -22.645387,
+          -182.955453,
+          3.23545,
+          -21.111893
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-grille",
+        "sourceId": "juan-gris-pergola-grille",
+        "partId": "juan-gris-pergola-grille:rafter-2",
+        "owner": "juan-gris-pergola-grille",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3149.jpg",
+          "IMG_3152.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -182.847869,
+          3.07545,
+          -23.370387,
+          -181.780453,
+          3.23545,
+          -21.836893
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-west",
+        "sourceId": "juan-gris-pergola-west",
+        "partId": "juan-gris-pergola-west:wall",
+        "owner": "juan-gris-pergola-west",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3152.jpg",
+          "IMG_3153.jpg",
+          "IMG_3155.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -200.542973,
+          2.929125,
+          -15.636669,
+          -196.957027,
+          3.264125,
+          -14.013331
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-west",
+        "sourceId": "juan-gris-pergola-west",
+        "partId": "juan-gris-pergola-west:bearer",
+        "owner": "juan-gris-pergola-west",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3152.jpg",
+          "IMG_3153.jpg",
+          "IMG_3155.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -199.90399,
+          3.129125,
+          -14.050542,
+          -196.355412,
+          3.259125,
+          -12.519959
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-west",
+        "sourceId": "juan-gris-pergola-west",
+        "partId": "juan-gris-pergola-west:post-0",
+        "owner": "juan-gris-pergola-west",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3152.jpg",
+          "IMG_3153.jpg",
+          "IMG_3155.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -199.964701,
+          1.093461,
+          -12.66525,
+          -199.794701,
+          3.129125,
+          -12.49525
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-west",
+        "sourceId": "juan-gris-pergola-west",
+        "partId": "juan-gris-pergola-west:post-1",
+        "owner": "juan-gris-pergola-west",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3152.jpg",
+          "IMG_3153.jpg",
+          "IMG_3155.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -196.464701,
+          0.729375,
+          -14.07525,
+          -196.294701,
+          3.129125,
+          -13.90525
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-west",
+        "sourceId": "juan-gris-pergola-west",
+        "partId": "juan-gris-pergola-west:rafter-0",
+        "owner": "juan-gris-pergola-west",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3152.jpg",
+          "IMG_3153.jpg",
+          "IMG_3155.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -200.606669,
+          3.259125,
+          -14.162973,
+          -199.773031,
+          3.419125,
+          -12.537278
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-west",
+        "sourceId": "juan-gris-pergola-west",
+        "partId": "juan-gris-pergola-west:rafter-1",
+        "owner": "juan-gris-pergola-west",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3152.jpg",
+          "IMG_3153.jpg",
+          "IMG_3155.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -199.731669,
+          3.259125,
+          -14.515473,
+          -198.898031,
+          3.419125,
+          -12.889778
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-west",
+        "sourceId": "juan-gris-pergola-west",
+        "partId": "juan-gris-pergola-west:rafter-2",
+        "owner": "juan-gris-pergola-west",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3152.jpg",
+          "IMG_3153.jpg",
+          "IMG_3155.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -198.856669,
+          3.259125,
+          -14.867973,
+          -198.023031,
+          3.419125,
+          -13.242278
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-west",
+        "sourceId": "juan-gris-pergola-west",
+        "partId": "juan-gris-pergola-west:rafter-3",
+        "owner": "juan-gris-pergola-west",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3152.jpg",
+          "IMG_3153.jpg",
+          "IMG_3155.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -197.981669,
+          3.259125,
+          -15.220473,
+          -197.148031,
+          3.419125,
+          -13.594778
+        ]
+      },
+      {
+        "name": "juan-gris-pergola-west",
+        "sourceId": "juan-gris-pergola-west",
+        "partId": "juan-gris-pergola-west:rafter-4",
+        "owner": "juan-gris-pergola-west",
+        "source": "data/juan_gris_pergolas.json",
+        "confidence": "estimated",
+        "evidence": [
+          "IMG_3152.jpg",
+          "IMG_3153.jpg",
+          "IMG_3155.jpg"
+        ],
+        "visible": true,
+        "bounds": [
+          -197.106669,
+          3.259125,
+          -15.572973,
+          -196.273031,
+          3.419125,
+          -13.947278
+        ]
+      }
+    ]
+  },
+  "errors": []
+}

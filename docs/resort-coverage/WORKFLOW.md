@@ -1,5 +1,7 @@
 # Running a whole-resort coverage issue
 
+**Current priority · 29 December 2026** · [Full Base coverage and recovery plan](INHERITANCE.md). Check #549 and resume any unfinished Wave 1 checkpoint (#730–733). Once verified live, claim the next absent Base family under the recovery plan. Inherit every Base component by default and preserve verified richer replacements. Keep estimated geometry visible with its confidence. New access or relocation needs evidence. Site coverage, walking access and Elena finish are separate decisions. The parked Main Pool trial does not block unrelated inheritance. Preserve current worktrees and push a recoverable checkpoint at each milestone.
+
 [Product requirements](PRD.md) · [Dispatch queue](BACKLOG.md) · [Project workflow](../WORKFLOW.md) · [Merge rules](../../AGENTS.md#merging)
 
 ## Dispatch the audit first

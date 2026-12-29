@@ -1,0 +1,6 @@
+frame.waitForFunction: Target crashed
+    at capture (/dev/shm/wave1/C-review/scripts/coverage/inheritance.cjs:170:21)
+    at async main (/dev/shm/wave1/C-review/scripts/coverage/inheritance.cjs:200:5) {
+  log: [],
+  name: 'Error'
+}

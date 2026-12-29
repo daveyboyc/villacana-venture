@@ -3,13 +3,33 @@
 Kept by the coordinator ([WORKFLOW.md](WORKFLOW.md)). Area progress is in the table in [ELENA_STANDARD.md](ELENA_STANDARD.md).
 Start with the [coordinator dashboard](COORDINATOR.md) for the release, claims and priorities. See the [Codex handover](START_HERE.md) for the restart checklist and active patrol coverage.
 Use the [PR checkpoint](resort-coverage/WORKFLOW.md#resumable-checkpoint) to restart and the [completion report](WORKFLOW.md#agent-completion-report) at handoff.
-Updated 28 December 2026. The coordinator is not scheduled yet.
+Updated 29 December 2026. The coordinator is not scheduled yet.
+
+## Full Base coverage · #549
+
+[Wave 1](resort-coverage/INHERITANCE.md) · #730–733 landed through #737, #735, #736 and [#734](https://github.com/daveyboyc/villacana-venture/pull/734). [Production](https://github.com/daveyboyc/villacana-venture/actions/runs/52495639880) at `4709dfc` reproduced [all four pergolas](reviews/wave1-D/README.md). Both Base modes retained all 38 parts when rollback removed them from Afterlight. Keep #650 and #651 open for the surrounding lane. No change to access or district grades.
+
+## Picasso west steps · #662
+
+[Check the upper flight and ramp](reviews/picasso-662/README.md) · [#743](https://github.com/daveyboyc/villacana-venture/pull/743) · [Live checks](https://github.com/daveyboyc/villacana-venture/issues/662)
+
+The three existing treads now supply player support. The lower drop remains inferred and absent from Afterlight. Keep the crossing flush and the patio closed. Both flights still need scaled views from each end. No change to coverage grades.
+
+## Lower Guillermo · #645
+
+[Survey and controls](reviews/guillermo-645/README.md) · [Field guide](https://daveyboyc.github.io/villacana-venture/guillermo-645.html) · [#729](https://github.com/daveyboyc/villacana-venture/pull/729). The mapped second segment admits 42 of 113 samples in Jorge. The third admits none. The first refusal at (−17.955, 129.850) is a grid sample. The [computed walking limit](reviews/guillermo-645/placement/README.md) falls between samples. The gate is separate and remains restricted. Keep both gaps open in the audit. Use the existing lane and foot requests for overlapping views and scale. No grade, placement or access change.
 
 ## Silvia across Patricia · #644
 
 [Approach diagnostics](reviews/silvia-644/README.md) · [Aerial and placement review](reviews/silvia-644/placement/README.md) · [#719](https://github.com/daveyboyc/villacana-venture/pull/719) · [Live follow-up](https://github.com/daveyboyc/villacana-venture/issues/644)
 
 **Construction on hold.** The 5.032 m offset is mapped. Neither turn has the measured placement and access evidence needed to open the route to Jorge. Keep the MP2 courses, grilles and private threshold. Preserve the separate Jorge branch. Recheck [the requests](#for-dave) and the existing `jorge-silvia-junction` request before any geometry edits.
+
+## Eva, Dalí and the Patricia mouth · #676
+
+[Probe, sources and field guide](reviews/dali-676/README.md) · [#744](https://github.com/daveyboyc/villacana-venture/pull/744) · [Issue and live replay](https://github.com/daveyboyc/villacana-venture/issues/676)
+
+The old strip ended 3.804 m short of the mapped lane start. The current Base landing includes it. Check the independent level discrepancy before construction. The survey pin misses the ramp by 12.108 m, and its comparison line samples a different section. The Eva path stop is also laterally displaced from the Base paving. Keep both approaches, #677 and the Silvia turns separate. No access, placement or finish change.
 
 ## Dalí sea gate · #675
 
@@ -103,6 +123,7 @@ The [gate planter soil](reviews/north-701/README.md) uses darker earth beneath t
 
 | Piece | Area | Where | State |
 |---|---|---|---|
+| East house fronts and patios, south-west walled patio and west house front (areas/NP2) | north-pool | #451 | Built in #715, which holds the three independent verdicts. Pictures: docs/reviews/north-pool-sides. Built from IMG_3168, IMG_2206 and IMG_2208. Openings good to about 0.5 m. Inferred: the floor behind the walled patio and the level at the west house. #523 and #530 are unchanged. |
 | [Elena north Afterlight photos](reviews/elena-543/README.md) | elena | #544 · #543 | Iterative review of the planting, paired patio doors, lamp, pier and clay paving. Stair, grille and gate seam checks passed. Photographic approval remains open at the lamp pier and stair margin. |
 | Elena north, saved notes 2 and 6 | elena | #538 | Base planting, white planters, lamp and window grilles. Positions provisional. #542 checks the lower kerb from the lane and the bed in isolation. |
 | [South upper window](reviews/mp1-south-window/README.md) | middle-pool | #534 | Each face now cuts its own openings. The window is clear and the two lamps draw once each. The pointed trim below the sill is missing and the glass is darker than in the photo. |
@@ -217,6 +238,8 @@ new branch from `main` rather than merging the old one, check it against the pho
 | Patrol of eight areas with a replay page | checks | #471, `feat/phase4` | Written for the shared page, which visitors no longer see. The routes and wall scan could be reused for Afterlight |
 
 ## For Dave
+
+- **[Eva to Patricia](reviews/dali-676/README.md)** · For `dali-eva-patricia-retaining-kerb`, photograph the Eva curve, Marta arch and change from grass to the retaining kerb in overlapping low side views. Include both kerb feet, parking stripe, angled hatch and grate at Patricia. Take the reverse towards the bays where permitted, with a measured tile width and vertical drop.
 
 - [Calle Elena 25](reviews/elena-722/README.md) · From about eight metres back, include both arch feet, adjacent doors and a tile of known width. Repeat a metre to one side. Where permitted, photograph the gate from the far arch and turn back towards the lane. These are the outstanding `elena-25-from-lane` and `elena-25-far-end` views.
 - **Silvia turns at Patricia** (`silvia-patricia-corners`). Please stand at each turn and photograph the other, with overlapping views of the covers, wall returns and drain. Include the 2–20 and 22–44 plaques, flights, a measured tile width and both paving edges in connecting views.

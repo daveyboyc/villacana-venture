@@ -1,5 +1,7 @@
 # Villacana project direction
 
+**Current priority · 29 December 2026** · [Full Base coverage and recovery plan](docs/resort-coverage/INHERITANCE.md). Check #549 and resume any unfinished Wave 1 checkpoint (#730–733). Once verified live, claim the next absent Base family under the recovery plan. Inherit every Base component by default and preserve verified richer replacements. Keep estimated geometry visible with its confidence. New access or relocation needs evidence. Site coverage, walking access and Elena finish are separate decisions. The parked Main Pool trial does not block unrelated inheritance. Preserve current worktrees and push a recoverable checkpoint at each milestone.
+
 Taking over from another agent? [Start here](docs/START_HERE.md) for setup, the Afterlight code map and the restart checklist.
 
 Resume from the [existing PR checkpoint](docs/resort-coverage/WORKFLOW.md#resumable-checkpoint) before claiming new work. Every agent ends its job with the [completion report](docs/WORKFLOW.md#agent-completion-report) covering TLDR, evidence, next action and possible workflow lesson.
@@ -11,7 +13,7 @@ Use the [coordinator dashboard](docs/COORDINATOR.md) to find the last verified r
 ## Current focus · whole-resort coverage (Dave, 27 December 2026)
 
 Follow the [whole-resort PRD](docs/resort-coverage/PRD.md), [issue order](docs/resort-coverage/BACKLOG.md) and [worktree guide](docs/resort-coverage/WORKFLOW.md).
-Audit the entire resort first. Preserve all Base content and richer Afterlight work. Prioritise connected public exploration in
+Use the completed resort audit to guide construction. Preserve all Base content and richer Afterlight work. Prioritise connected public exploration in
 Afterlight, then bring unfinished areas to the Elena standard. The earlier restrictions on legacy Walk still apply to that mode.
 Keep the photo, independent verification, placement and merge rules below. Use one scoped issue per PR.
 

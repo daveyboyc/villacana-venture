@@ -1,8 +1,10 @@
 # Coverage delivery queue
 
+**Current priority · 29 December 2026** · [Full Base coverage and recovery plan](INHERITANCE.md). Check #549 and resume any unfinished Wave 1 checkpoint (#730–733). Once verified live, claim the next absent Base family under the recovery plan. Inherit every Base component by default and preserve verified richer replacements. Keep estimated geometry visible with its confidence. New access or relocation needs evidence. Site coverage, walking access and Elena finish are separate decisions. The parked Main Pool trial does not block unrelated inheritance. Preserve current worktrees and push a recoverable checkpoint at each milestone.
+
 [Live tracker](https://github.com/daveyboyc/villacana-venture/issues/549) · [Requirements](PRD.md) · [Claim, verify and merge](WORKFLOW.md)
 
-**First wave** — After #548, dispatch A, B and C in separate worktrees. Each produces a read-only tool, a reproducible fixture and a demonstrated result. They can read the same model but must only edit their own paths. Agree the [record format](PRD.md#coverage-records) before merging. D owns the combined command.
+**Historical audit wave** — After #548, dispatch A, B and C in separate worktrees. Each produces a read-only tool, a reproducible fixture and a demonstrated result. They can read the same model but must only edit their own paths. Agree the [record format](PRD.md#coverage-records) before merging. D owns the combined command.
 
 **Area audit** — After D, take up to three unclaimed areas at once. Start with Z01–Z03 if available. Nominate one owner per boundary, even for audit findings. A neighbour can supply observations without editing that record. Each audit covers the entire referenced area. E also reconciles the whole-resort records.
 

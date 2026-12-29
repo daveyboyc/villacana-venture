@@ -1,0 +1,1725 @@
+{
+ "url": "http://localhost:4646/afterlight?cam=J2D&pose=-23.58395,120.58982,149.92816,-12.00000&t=midday&q=performance&autostart=1",
+ "target": [
+  -15.065493443640676,
+  135.30158235509805
+ ],
+ "browser": "156.0.8078.79",
+ "errors": [],
+ "start": {
+  "frame": 5,
+  "x": -23.58395,
+  "z": 120.58982,
+  "region": "jorge",
+  "moving": false,
+  "walkable": true,
+  "y": -0.18361,
+  "support": -0.18361,
+  "mesh": "jorge-guillermo-octagons"
+ },
+ "camera": [
+  -23.58395,
+  1.4397204452283543,
+  120.58982
+ ],
+ "fov": 62,
+ "yaw": 149.92816,
+ "runs": {
+  "planter": [
+   {
+    "open": false,
+    "from": [
+     -20.87779,
+     122.4895
+    ],
+    "count": 82,
+    "to": [
+     -16.8691,
+     129.41269
+    ]
+   }
+  ],
+  "sill": [
+   {
+    "open": false,
+    "from": [
+     -5.44468,
+     133.84161
+    ],
+    "count": 14,
+    "to": [
+     -4.60203,
+     132.98725
+    ]
+   }
+  ],
+  "guillermo1": [
+   {
+    "open": false,
+    "from": [
+     -64.47,
+     53.47
+    ],
+    "count": 599,
+    "to": [
+     -33.38522,
+     104.51382
+    ]
+   },
+   {
+    "open": true,
+    "from": [
+     -33.33324,
+     104.59918
+    ],
+    "count": 255,
+    "to": [
+     -20.13,
+     126.28
+    ]
+   }
+  ],
+  "guillermo2": [
+   {
+    "open": true,
+    "from": [
+     -20.13,
+     126.28
+    ],
+    "count": 42,
+    "to": [
+     -18.00679,
+     129.765
+    ]
+   },
+   {
+    "open": false,
+    "from": [
+     -17.955,
+     129.85
+    ],
+    "count": 71,
+    "to": [
+     -14.33,
+     135.8
+    ]
+   }
+  ],
+  "guillermo3": [
+   {
+    "open": false,
+    "from": [
+     -14.33,
+     135.8
+    ],
+    "count": 28,
+    "to": [
+     -12.2,
+     137.4
+    ]
+   }
+  ],
+  "inner1": [
+   {
+    "open": false,
+    "from": [
+     -12.2,
+     137.4
+    ],
+    "count": 24,
+    "to": [
+     -10,
+     136.9
+    ]
+   }
+  ],
+  "inner2": [
+   {
+    "open": false,
+    "from": [
+     -10,
+     136.9
+    ],
+    "count": 27,
+    "to": [
+     -8,
+     135.3
+    ]
+   }
+  ],
+  "inner3": [
+   {
+    "open": false,
+    "from": [
+     -8,
+     135.3
+    ],
+    "count": 21,
+    "to": [
+     -6.6,
+     134
+    ]
+   }
+  ],
+  "deck1": [
+   {
+    "open": false,
+    "from": [
+     -15.16,
+     106.21
+    ],
+    "count": 69,
+    "to": [
+     -9.52,
+     102.47
+    ]
+   }
+  ],
+  "deck2": [
+   {
+    "open": false,
+    "from": [
+     -9.52,
+     102.47
+    ],
+    "count": 91,
+    "to": [
+     -3.97,
+     95.47
+    ]
+   }
+  ],
+  "deck3": [
+   {
+    "open": false,
+    "from": [
+     -3.97,
+     95.47
+    ],
+    "count": 44,
+    "to": [
+     0.11,
+     94.13
+    ]
+   }
+  ],
+  "deck4": [
+   {
+    "open": false,
+    "from": [
+     0.11,
+     94.13
+    ],
+    "count": 12,
+    "to": [
+     0.94,
+     93.57
+    ]
+   }
+  ],
+  "deck5": [
+   {
+    "open": false,
+    "from": [
+     0.94,
+     93.57
+    ],
+    "count": 13,
+    "to": [
+     0.8,
+     92.44
+    ]
+   }
+  ],
+  "deck6": [
+   {
+    "open": false,
+    "from": [
+     0.8,
+     92.44
+    ],
+    "count": 52,
+    "to": [
+     -2.63,
+     88.73
+    ]
+   }
+  ],
+  "deck7": [
+   {
+    "open": false,
+    "from": [
+     -2.63,
+     88.73
+    ],
+    "count": 36,
+    "to": [
+     -2.47,
+     85.26
+    ]
+   }
+  ],
+  "deck8": [
+   {
+    "open": false,
+    "from": [
+     -2.47,
+     85.26
+    ],
+    "count": 28,
+    "to": [
+     -2.9,
+     82.67
+    ]
+   }
+  ],
+  "deck9": [
+   {
+    "open": false,
+    "from": [
+     -2.9,
+     82.67
+    ],
+    "count": 29,
+    "to": [
+     -4.4,
+     80.31
+    ]
+   }
+  ],
+  "deck10": [
+   {
+    "open": false,
+    "from": [
+     -4.4,
+     80.31
+    ],
+    "count": 52,
+    "to": [
+     -8.17,
+     77.02
+    ]
+   }
+  ],
+  "enrique1": [
+   {
+    "open": false,
+    "from": [
+     -34.99628,
+     97.50995
+    ],
+    "count": 16,
+    "to": [
+     -34.33873,
+     98.85814
+    ]
+   }
+  ],
+  "enrique2": [
+   {
+    "open": false,
+    "from": [
+     -34.33873,
+     98.85814
+    ],
+    "count": 17,
+    "to": [
+     -33.50141,
+     100.11866
+    ]
+   }
+  ],
+  "enrique3": [
+   {
+    "open": false,
+    "from": [
+     -33.50141,
+     100.11866
+    ],
+    "count": 15,
+    "to": [
+     -32.79671,
+     101.22133
+    ]
+   }
+  ],
+  "enrique4": [
+   {
+    "open": false,
+    "from": [
+     -32.79671,
+     101.22133
+    ],
+    "count": 41,
+    "to": [
+     -31.04323,
+     104.81651
+    ]
+   }
+  ],
+  "steps1": [
+   {
+    "open": false,
+    "from": [
+     -5.30882,
+     66.67516
+    ],
+    "count": 54,
+    "to": [
+     -5.98649,
+     71.90113
+    ]
+   }
+  ]
+ },
+ "bundle": [
+  "http://localhost:4646/@vite/client",
+  "http://localhost:4646/old-page.js",
+  "http://localhost:4646/src/pilot/main.ts"
+ ],
+ "out": {
+  "trace": [
+   {
+    "frame": 9,
+    "x": -23.58395,
+    "z": 120.58982,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.18361,
+    "support": -0.18361,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 10,
+    "x": -23.51029,
+    "z": 120.71703,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.18432,
+    "support": -0.18432,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 11,
+    "x": -23.41453,
+    "z": 120.88241,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.18524,
+    "support": -0.18524,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 12,
+    "x": -23.31215,
+    "z": 121.05924,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.18623,
+    "support": -0.18623,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 13,
+    "x": -23.20777,
+    "z": 121.2395,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.18723,
+    "support": -0.18723,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 14,
+    "x": -23.1028,
+    "z": 121.42079,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.18825,
+    "support": -0.18825,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 15,
+    "x": -22.99765,
+    "z": 121.60239,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.18926,
+    "support": -0.18926,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 16,
+    "x": -22.89244,
+    "z": 121.78409,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.19027,
+    "support": -0.19027,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 17,
+    "x": -22.78722,
+    "z": 121.96581,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.19129,
+    "support": -0.19129,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 18,
+    "x": -22.682,
+    "z": 122.14754,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.1923,
+    "support": -0.1923,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 19,
+    "x": -22.57677,
+    "z": 122.32927,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.19332,
+    "support": -0.19332,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 20,
+    "x": -22.47154,
+    "z": 122.511,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.19433,
+    "support": -0.19433,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 21,
+    "x": -22.36631,
+    "z": 122.69274,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.19535,
+    "support": -0.19535,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 22,
+    "x": -22.26108,
+    "z": 122.87447,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.19636,
+    "support": -0.19636,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 23,
+    "x": -22.15586,
+    "z": 123.0562,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.19738,
+    "support": -0.19738,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 24,
+    "x": -22.05063,
+    "z": 123.23794,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.19839,
+    "support": -0.19839,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 25,
+    "x": -21.9454,
+    "z": 123.41967,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.1994,
+    "support": -0.1994,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 26,
+    "x": -21.84017,
+    "z": 123.6014,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.20042,
+    "support": -0.20042,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 27,
+    "x": -21.73494,
+    "z": 123.78314,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.20143,
+    "support": -0.20143,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 28,
+    "x": -21.62972,
+    "z": 123.96487,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.20245,
+    "support": -0.20245,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 29,
+    "x": -21.52449,
+    "z": 124.1466,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.20346,
+    "support": -0.20346,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 30,
+    "x": -21.41926,
+    "z": 124.32834,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.20448,
+    "support": -0.20448,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 31,
+    "x": -21.31403,
+    "z": 124.51007,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.20549,
+    "support": -0.20549,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 32,
+    "x": -21.2088,
+    "z": 124.69181,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.20651,
+    "support": -0.20651,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 33,
+    "x": -21.10358,
+    "z": 124.87354,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.20752,
+    "support": -0.20752,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 34,
+    "x": -20.99835,
+    "z": 125.05527,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.20853,
+    "support": -0.20853,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 35,
+    "x": -20.89312,
+    "z": 125.23701,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.20955,
+    "support": -0.20955,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 36,
+    "x": -20.78789,
+    "z": 125.41874,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.21056,
+    "support": -0.21056,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 37,
+    "x": -20.68267,
+    "z": 125.60047,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.21158,
+    "support": -0.21158,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 38,
+    "x": -20.57744,
+    "z": 125.78221,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.21259,
+    "support": -0.21259,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 39,
+    "x": -20.47221,
+    "z": 125.96394,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.21361,
+    "support": -0.21361,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 40,
+    "x": -20.36698,
+    "z": 126.14567,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.21462,
+    "support": -0.21462,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 41,
+    "x": -20.26175,
+    "z": 126.32741,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.21564,
+    "support": -0.21564,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 42,
+    "x": -20.15653,
+    "z": 126.50914,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.21665,
+    "support": -0.21665,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 43,
+    "x": -20.0513,
+    "z": 126.69087,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.21767,
+    "support": -0.21767,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 44,
+    "x": -19.94607,
+    "z": 126.87261,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.21868,
+    "support": -0.21868,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 45,
+    "x": -19.84084,
+    "z": 127.05434,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.21969,
+    "support": -0.21969,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 46,
+    "x": -19.73561,
+    "z": 127.23608,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.22071,
+    "support": -0.22071,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 47,
+    "x": -19.63039,
+    "z": 127.41781,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.22172,
+    "support": -0.22172,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 48,
+    "x": -19.52516,
+    "z": 127.59954,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.22274,
+    "support": -0.22274,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 49,
+    "x": -19.41993,
+    "z": 127.78128,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.22375,
+    "support": -0.22375,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 50,
+    "x": -19.3147,
+    "z": 127.96301,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.22477,
+    "support": -0.22477,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 51,
+    "x": -19.20947,
+    "z": 128.14474,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.22578,
+    "support": -0.22578,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 52,
+    "x": -19.10425,
+    "z": 128.32648,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.2268,
+    "support": -0.2268,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 53,
+    "x": -18.99902,
+    "z": 128.50821,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.22781,
+    "support": -0.22781,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 54,
+    "x": -18.89379,
+    "z": 128.68994,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.22882,
+    "support": -0.22882,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 55,
+    "x": -18.78856,
+    "z": 128.87168,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.22984,
+    "support": -0.22984,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 56,
+    "x": -18.68333,
+    "z": 129.05341,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.23085,
+    "support": -0.23085,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 57,
+    "x": -18.57811,
+    "z": 129.23514,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.23187,
+    "support": -0.23187,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 58,
+    "x": -18.47288,
+    "z": 129.41688,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.23288,
+    "support": -0.23288,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 59,
+    "x": -18.36765,
+    "z": 129.59861,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.2339,
+    "support": -0.2339,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 60,
+    "x": -18.26242,
+    "z": 129.78034,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.23491,
+    "support": -0.23491,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 61,
+    "x": -18.15719,
+    "z": 129.84092,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.23542,
+    "support": -0.23542,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 62,
+    "x": -18.1151,
+    "z": 129.84092,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.23552,
+    "support": -0.23552,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 63,
+    "x": -18.1151,
+    "z": 129.84092,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.23552,
+    "support": -0.23552,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 64,
+    "x": -18.10764,
+    "z": 129.84092,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.23554,
+    "support": -0.23554,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 65,
+    "x": -18.10764,
+    "z": 129.84092,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.23554,
+    "support": -0.23554,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 66,
+    "x": -18.10764,
+    "z": 129.84092,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.23554,
+    "support": -0.23554,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 67,
+    "x": -18.10764,
+    "z": 129.84092,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.23554,
+    "support": -0.23554,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 68,
+    "x": -18.10764,
+    "z": 129.84092,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.23554,
+    "support": -0.23554,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 69,
+    "x": -18.10764,
+    "z": 129.84092,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.23554,
+    "support": -0.23554,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 70,
+    "x": -18.10764,
+    "z": 129.84092,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.23554,
+    "support": -0.23554,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 71,
+    "x": -18.10764,
+    "z": 129.84092,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.23554,
+    "support": -0.23554,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 72,
+    "x": -18.10764,
+    "z": 129.84092,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.23554,
+    "support": -0.23554,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 73,
+    "x": -18.10764,
+    "z": 129.84092,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.23554,
+    "support": -0.23554,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 74,
+    "x": -18.10764,
+    "z": 129.84092,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.23554,
+    "support": -0.23554,
+    "mesh": "jorge-guillermo-octagons"
+   }
+  ],
+  "reason": "stalled",
+  "code": "KeyW",
+  "activeFrames": 65
+ },
+ "back": {
+  "trace": [
+   {
+    "frame": 79,
+    "x": -18.10763,
+    "z": 129.84094,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.23554,
+    "support": -0.23554,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 80,
+    "x": -18.18129,
+    "z": 129.71372,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.23483,
+    "support": -0.23483,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 81,
+    "x": -18.27705,
+    "z": 129.54835,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.23391,
+    "support": -0.23391,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 82,
+    "x": -18.37944,
+    "z": 129.37152,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.23292,
+    "support": -0.23292,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 83,
+    "x": -18.48381,
+    "z": 129.19126,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.23191,
+    "support": -0.23191,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 84,
+    "x": -18.58878,
+    "z": 129.00997,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.2309,
+    "support": -0.2309,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 85,
+    "x": -18.69394,
+    "z": 128.82837,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.22989,
+    "support": -0.22989,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 86,
+    "x": -18.79914,
+    "z": 128.64667,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.22887,
+    "support": -0.22887,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 87,
+    "x": -18.90436,
+    "z": 128.46495,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.22786,
+    "support": -0.22786,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 88,
+    "x": -19.00959,
+    "z": 128.28322,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.22684,
+    "support": -0.22684,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 89,
+    "x": -19.11481,
+    "z": 128.10149,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.22583,
+    "support": -0.22583,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 90,
+    "x": -19.22004,
+    "z": 127.91975,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.22482,
+    "support": -0.22481,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 91,
+    "x": -19.32527,
+    "z": 127.73802,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.2238,
+    "support": -0.2238,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 92,
+    "x": -19.4305,
+    "z": 127.55629,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.22279,
+    "support": -0.22279,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 93,
+    "x": -19.53573,
+    "z": 127.37455,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.22177,
+    "support": -0.22177,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 94,
+    "x": -19.64095,
+    "z": 127.19282,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.22076,
+    "support": -0.22076,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 95,
+    "x": -19.74618,
+    "z": 127.01109,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.21974,
+    "support": -0.21974,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 96,
+    "x": -19.85141,
+    "z": 126.82935,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.21873,
+    "support": -0.21873,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 97,
+    "x": -19.95664,
+    "z": 126.64762,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.21771,
+    "support": -0.21771,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 98,
+    "x": -20.06187,
+    "z": 126.46589,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.2167,
+    "support": -0.2167,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 99,
+    "x": -20.16709,
+    "z": 126.28415,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.21568,
+    "support": -0.21568,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 100,
+    "x": -20.27232,
+    "z": 126.10242,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.21467,
+    "support": -0.21467,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 101,
+    "x": -20.37755,
+    "z": 125.92069,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.21366,
+    "support": -0.21366,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 102,
+    "x": -20.48278,
+    "z": 125.73895,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.21264,
+    "support": -0.21264,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 103,
+    "x": -20.58801,
+    "z": 125.55722,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.21163,
+    "support": -0.21163,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 104,
+    "x": -20.69323,
+    "z": 125.37548,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.21061,
+    "support": -0.21061,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 105,
+    "x": -20.79846,
+    "z": 125.19375,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.2096,
+    "support": -0.2096,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 106,
+    "x": -20.90369,
+    "z": 125.01202,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.20858,
+    "support": -0.20858,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 107,
+    "x": -21.00892,
+    "z": 124.83028,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.20757,
+    "support": -0.20757,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 108,
+    "x": -21.11415,
+    "z": 124.64855,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.20655,
+    "support": -0.20655,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 109,
+    "x": -21.21937,
+    "z": 124.46682,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.20554,
+    "support": -0.20554,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 110,
+    "x": -21.3246,
+    "z": 124.28508,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.20453,
+    "support": -0.20452,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 111,
+    "x": -21.42983,
+    "z": 124.10335,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.20351,
+    "support": -0.20351,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 112,
+    "x": -21.53506,
+    "z": 123.92162,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.2025,
+    "support": -0.2025,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 113,
+    "x": -21.64029,
+    "z": 123.73988,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.20148,
+    "support": -0.20148,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 114,
+    "x": -21.74551,
+    "z": 123.55815,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.20047,
+    "support": -0.20047,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 115,
+    "x": -21.85074,
+    "z": 123.37642,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.19945,
+    "support": -0.19945,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 116,
+    "x": -21.95597,
+    "z": 123.19468,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.19844,
+    "support": -0.19844,
+    "mesh": "jorge-guillermo-squares"
+   },
+   {
+    "frame": 117,
+    "x": -22.0612,
+    "z": 123.01295,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.19742,
+    "support": -0.19742,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 118,
+    "x": -22.16642,
+    "z": 122.83122,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.19641,
+    "support": -0.19641,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 119,
+    "x": -22.27165,
+    "z": 122.64948,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.19539,
+    "support": -0.19539,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 120,
+    "x": -22.37688,
+    "z": 122.46775,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.19438,
+    "support": -0.19438,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 121,
+    "x": -22.48211,
+    "z": 122.28601,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.19337,
+    "support": -0.19337,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 122,
+    "x": -22.58734,
+    "z": 122.10428,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.19235,
+    "support": -0.19235,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 123,
+    "x": -22.69256,
+    "z": 121.92255,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.19134,
+    "support": -0.19134,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 124,
+    "x": -22.79779,
+    "z": 121.74081,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.19032,
+    "support": -0.19032,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 125,
+    "x": -22.90302,
+    "z": 121.55908,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.18931,
+    "support": -0.18931,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 126,
+    "x": -23.00825,
+    "z": 121.37735,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.18829,
+    "support": -0.18829,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 127,
+    "x": -23.11348,
+    "z": 121.19561,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.18728,
+    "support": -0.18728,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 128,
+    "x": -23.2187,
+    "z": 121.01388,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.18626,
+    "support": -0.18626,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 129,
+    "x": -23.32393,
+    "z": 120.83215,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.18525,
+    "support": -0.18525,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 130,
+    "x": -23.42916,
+    "z": 120.65041,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.18423,
+    "support": -0.18424,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 131,
+    "x": -23.43968,
+    "z": 120.63224,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.18413,
+    "support": -0.18413,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 132,
+    "x": -23.44074,
+    "z": 120.63042,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.18412,
+    "support": -0.18412,
+    "mesh": "jorge-guillermo-octagons"
+   },
+   {
+    "frame": 133,
+    "x": -23.44084,
+    "z": 120.63024,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": -0.18412,
+    "support": -0.18412,
+    "mesh": "jorge-guillermo-octagons"
+   }
+  ],
+  "reason": "arrived",
+  "code": "KeyS",
+  "activeFrames": 51
+ }
+}
