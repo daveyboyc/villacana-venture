@@ -1,6 +1,34 @@
 # Villacana project direction
 
-## Current focus (Dave, 2026-11-10; structure first 2026-11-16)
+Taking over from another agent? [Start here](docs/START_HERE.md) for setup, the Afterlight code map and the restart checklist.
+
+Resume from the [existing PR checkpoint](docs/resort-coverage/WORKFLOW.md#resumable-checkpoint) before claiming new work. Every agent ends its job with the [completion report](docs/WORKFLOW.md#agent-completion-report) covering TLDR, evidence, next action and possible workflow lesson.
+
+Use [Build, verify, merge and record](docs/WORKFLOW.md#build-verify-merge-and-record) for every improvement. Keep a single PR checkpoint. Apply the protected [North Pool review](docs/PILOT.md#north-pool-review) to North Pool, Calle Elena and shared rendering changes.
+
+Use the [coordinator dashboard](docs/COORDINATOR.md) to find the last verified release, holds and live queues. Refresh its dated summary at handoff when these change. The active PR checkpoint remains the restart record.
+
+## Current focus · whole-resort coverage (Dave, 27 December 2026)
+
+Follow the [whole-resort PRD](docs/resort-coverage/PRD.md), [issue order](docs/resort-coverage/BACKLOG.md) and [worktree guide](docs/resort-coverage/WORKFLOW.md).
+Audit the entire resort first. Preserve all Base content and richer Afterlight work. Prioritise connected public exploration in
+Afterlight, then bring unfinished areas to the Elena standard. The earlier restrictions on legacy Walk still apply to that mode.
+Keep the photo, independent verification, placement and merge rules below. Use one scoped issue per PR.
+
+## Area work (Dave, 26 December 2026)
+
+Dave: *"base has enough of a 'base' already and the remaining parts can be fixed when we get to afterlight version"*.
+**Build in Afterlight** (`src/pilot/`, `/afterlight`), one area at a time, up to the Calle Elena standard
+(`docs/ELENA_STANDARD.md`). The 3D model (`/base`) supplies positions, outlines and levels. Correct it only where the area
+being built in Afterlight needs it: put the shape in `data/`, have both read it, and do both in the same piece. Do not start
+work that only shows in Base.
+
+- A piece is done when it can be seen on the live `/afterlight` from eye level. Send Dave a link that opens on it.
+- Every Afterlight PR goes to `main`. Nothing merged into `pilot/afterlight-villacana` reaches the live site.
+- Where the sections below say to finish the model first, or judge work only in Inspect, this section wins. They still apply
+  to any change made to the model, as do the placement rules, evidence rules and merging rules.
+
+## Working on the 3D model (Dave, 2026-11-10; structure first 2026-11-16)
 
 The work is a 3D model with detailed assets, matched to the map and the reference
 photos, and judged in **Inspect**. Walk is not being worked on. Do not build or
@@ -40,16 +68,25 @@ the model, makes its own renders and compares them with the full-size photos bef
 reading the builder's notes. After two failed rounds, park the fix with a specific photo
 request. Accuracy is judged in Inspect (Layout, then Details); the last look is Inspect's
 **Afterlight** view, for lighting, gaps and floating objects. Walk stays out of scope. Add
-Zones B (north pool, north lanes) and C (Dalí, Cervantes) only after reviewing what
+the other areas, in the order in `docs/ELENA_STANDARD.md`, only after reviewing what
 Zone A's verifier caught, and run at most three pairs at once.
 
-**Afterlight and the 3D model (Dave, 2026-12-25).** The original Afterlight (`pilot.html`, branch
-`pilot/afterlight-villacana`, PR #377) is the version being developed. The 3D model is its clay
-base: measured shapes, levels and positions, checked in Inspect. Fix shape in the model's `data/`
-files, which Afterlight reads, and bring `main` into the Afterlight branch so it picks them up; do
-finish, light, planting and atmosphere in Afterlight. Where Afterlight is closer to the photos, use
-it as a guide to what the model lacks and the photos as the evidence. Do not move Afterlight onto
-the shared page (`shared.html`) or send visitors there.
+**Calle Elena is the standard for the whole map (Dave, 2026-12-25; replaces #487's note).** Every area is to
+look as complete as Calle Elena, its tunnel and the Cervantes junction do in the original Afterlight
+(`pilot.html?cam=H1`). Read `docs/ELENA_STANDARD.md` before any area work: it has the views to match, what the
+3D model must hold, the order of areas and the instructions for builders and verifiers. The work now is Afterlight
+itself, area by area (see Current focus). The photos stay the evidence; do not copy Elena's features to other places. Shapes,
+levels and positions stay in the model's `data/` files and follow the placement rules below. Walls stay clean and
+white, as photographed. Inspect's **Afterlight** view is the last look at a model change; `/afterlight` is the last look at an area. Visitors are not sent to
+the shared page (`shared.html`).
+
+**Two links (Dave, 2026-12-25).** Give people `/afterlight` (the walkthrough) and `/base` (the 3D model), which are
+`pilot.html` and `index.html` under permanent names. The old pages (`pilot`, `slice`, `shared`, `roam`,
+`blueprint`, `photos`, `silvia-ramp`) send visitors to one of the two (`public/old-page.js`); on localhost they still open. Base opens with details
+by default (Dave, 2026-12-26); add `details=0` for the plain Layout when checking structure. A `pr-<number>/` link is only for checking unfinished work: say so when you share one.
+
+**How work is picked, claimed and handed over** is in `docs/WORKFLOW.md`; what is happening now is in `docs/STATUS.md`.
+Read both before starting, and update the status in the same PR as the work.
 
 Read `docs/LAYOUT_ACCURACY.md` for the current layout view, sources and remaining
 uncertainties; `docs/PHOTO_MAP_WORKFLOW.md` explains camera pins and evidence.
@@ -72,9 +109,12 @@ uncertainties; `docs/PHOTO_MAP_WORKFLOW.md` explains camera pins and evidence.
   (see "Measured approval" in `docs/PLACEMENT_VERIFICATION.md`). Do not hold back a
   measured correction because no human reviewer exists. The photo-to-model loop
   (`docs/PHOTO_LOOP_PRD.md`) is how discrepancies are found and closed.
+- **Height approval (Dave, 2026-12-25).** A changed `lift`, `ground`, `raise`, `raiseStart`, `height` or `rise` is approved on
+  laser survey or two-camera evidence within 0.15 m rms and a second agent's review (see "Height approval" in
+  `docs/PLACEMENT_VERIFICATION.md`). It covers that height only, never position.
 - Run `scripts/check_placement_changes.py --base origin/main` after regenerating
-  references. Fix every Evidence graph failure your change can fix; a red placement
-  gate does not hold up the merge (see Merging), but say in the PR what it flags.
+  references. Fix every Evidence graph failure your change can fix. A red placement
+  gate holds up the merge unless the limits under Merging are met; say in the PR what it flags.
   Do not bypass a disputed/stale placement by deleting reports, inventing review
   identities, changing task kind or treating unavailable calibration as a match.
 - Distinguish photo-supported wall/opening arrangements from estimated extents,
@@ -116,6 +156,17 @@ in the build queue. If any check fails, even one that looks unrelated to your
 change, do not merge: fix the failure on the PR (or, if it is already failing on
 `main`, fix it first as its own PR), then merge once everything is green. Never
 force-push, and do not push straight to `main`.
+
+**The one exception: the placement check (Dave, 2026-12-25).** A PR may merge with only `placement-evidence` red when all
+of these hold:
+
+- Every other check has finished and is green.
+- A separate agent that did not build it has approved the work against the full-size photos.
+- The PR lists what the placement check flags and what is not proven, and those parts stay marked `estimated` or
+  `inferred` in `data/confidence.json`, with an open discrepancy or photo request where one is needed.
+- The check is red only because the evidence cannot prove a position. Fix anything else it reports.
+
+This is not placement approval. Never loosen the check, or record an approval the evidence does not support, to get past it.
 
 ## Build queue
 
@@ -183,6 +234,8 @@ from the photos; see `docs/LEVELS.md` and check with `scripts/check_levels.py`.
 - Geometry check (`docs/GEOMETRY_CHECK.md`): `python3 scripts/geometry_check.py [--area <id>]` finds clashing surfaces,
   floating, missing or gapped walls, walls on paths and steps in paths, and runs every `scripts/check_*.py`. CI fails on any
   fault that is new or worse than `data/geometry_baseline.json`. After a fix run it with `--update`; never raise the baseline.
+- Afterlight walks: `node scripts/check_afterlight_walks.cjs [elena|joins|eva|jorge|south-pool|paseo|beach]` walks Afterlight's routes in a browser.
+  CI runs them all, because Afterlight reads some `data/` files and a 3D model change can block a route there. If one fails, fix Afterlight in the same PR.
 - Candidate-wall audit (`docs/PATIO_WALLS.md`): run `python3 scripts/audit_wall_candidates.py [--area <id>]`
   (or `npm run audit:walls`, with `--md` / `--json` for checklists) to find untraced zero-storey registry
   enclosures, open lane setbacks with no traced wall/lawn/planter, and recorded wall/patio gaps, ranked by

@@ -1,14 +1,14 @@
 {
  "version": 1,
- "inputDigest": "df4e200875f43459c699d551a015d8e7e9a85e33df581c470c1082ebbb3b809d",
+ "inputDigest": "6964ef49f1755afd843f9105c42ee801a518c46673856906c4aec7e4ac11faa8",
  "summary": {
   "unplaced": 4,
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 721,
-  "photosCitedByModel": 309,
-  "modelFeaturesWithPhotoCitations": 436
+  "features": 795,
+  "photosCitedByModel": 341,
+  "modelFeaturesWithPhotoCitations": 509
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "nodes": [
@@ -2441,7 +2441,9 @@
    "kind": "reference feature",
    "source": "authored photo/map interpretation",
    "evidence": [
-    "IMG_2363.jpg"
+    "IMG_2363.jpg",
+    "IMG_2974.jpg",
+    "IMG_3170.jpg"
    ]
   },
   {
@@ -2529,6 +2531,20 @@
    ]
   },
   {
+   "id": "elena_north.json:elena-north-west-lower-bed",
+   "name": "Elena north · lower kerbed bed under the west house windows",
+   "kind": "reference feature",
+   "source": "authored photo/map interpretation",
+   "evidence": [
+    "IMG_2686.jpg",
+    "IMG_2198.jpg",
+    "IMG_2201.jpg",
+    "IMG_2969.jpg",
+    "IMG_2970.jpg",
+    "IMG_2971.jpg"
+   ]
+  },
+  {
    "id": "elena_north.json:elena-north-planter-box-1",
    "name": "Elena north · white planter box",
    "kind": "reference feature",
@@ -2566,6 +2582,18 @@
    "source": "authored photo/map interpretation",
    "evidence": [
     "IMG_2363.jpg"
+   ]
+  },
+  {
+   "id": "elena_portal_fittings.json:elena-portal-fittings",
+   "name": "Elena tunnel wall lantern and window grilles",
+   "kind": "reference feature",
+   "source": "Estimated lane metres from lane.from towards lane.to, west offset positive. Lantern and western grille follow Afterlight. The two flanking cages use existing registry wall midpoints. Heights, projections and bracket return are provisional.",
+   "evidence": [
+    "IMG_2806.jpg",
+    "IMG_2974.jpg",
+    "IMG_2971.jpg",
+    "IMG_2461.jpg"
    ]
   },
   {
@@ -2647,51 +2675,109 @@
    "id": "elena_walkway.json:elena-walkway-floor",
    "name": "Calle Elena covered walkway · patterned floor and pebble mat",
    "kind": "reference feature",
-   "source": "photo-supported material; estimated extents and level",
+   "source": "measured from photos solved together; registry position and overall scale estimated",
    "evidence": [
-    "IMG_2459.jpg",
-    "IMG_2518.jpg",
+    "IMG_2255.jpg",
+    "IMG_2456.jpg",
+    "IMG_2457.jpg",
     "IMG_2519.jpg",
     "IMG_2520.jpg",
-    "IMG_2689.jpg",
+    "IMG_2521.jpg",
     "IMG_2690.jpg",
-    "IMG_2691.jpg",
-    "IMG_2456.jpg",
-    "IMG_2457.jpg"
+    "IMG_2809.jpg",
+    "IMG_2810.jpg"
    ]
   },
   {
    "id": "elena_walkway.json:elena-walkway-steps-ramp",
-   "name": "Calle Elena covered walkway · portal steps and red studded ramp",
+   "name": "Calle Elena covered walkway · portal steps, ledges and red studded ramp",
    "kind": "reference feature",
-   "source": "photo-supported arrangement; estimated rise, treads and ramp length",
+   "source": "measured from photos solved together; registry position and overall scale estimated",
    "evidence": [
     "IMG_2459.jpg",
     "IMG_2518.jpg",
     "IMG_2519.jpg",
-    "IMG_2520.jpg",
     "IMG_2689.jpg",
-    "IMG_2690.jpg",
-    "IMG_2691.jpg",
-    "IMG_2456.jpg",
-    "IMG_2457.jpg"
+    "IMG_2807.jpg"
    ]
   },
   {
    "id": "elena_walkway.json:elena-walkway-wall-details",
-   "name": "Calle Elena covered walkway · tile signs, doors, hatch and lantern",
+   "name": "Calle Elena covered walkway · walls, arches, entrance bays, doors, windows and signs",
    "kind": "reference feature",
-   "source": "photo-supported details; positions along the walls estimated",
+   "source": "measured from photos solved together; the two east bay doors are inferred; registry position and overall scale estimated",
    "evidence": [
+    "IMG_2202.jpg",
+    "IMG_2203.jpg",
+    "IMG_2255.jpg",
+    "IMG_2256.jpg",
+    "IMG_2456.jpg",
     "IMG_2459.jpg",
     "IMG_2518.jpg",
     "IMG_2519.jpg",
     "IMG_2520.jpg",
+    "IMG_2521.jpg",
+    "IMG_2522.jpg",
+    "IMG_2523.jpg",
+    "IMG_2537.jpg",
+    "IMG_2538.jpg",
     "IMG_2689.jpg",
     "IMG_2690.jpg",
     "IMG_2691.jpg",
-    "IMG_2456.jpg",
-    "IMG_2457.jpg"
+    "IMG_2692.jpg",
+    "IMG_2806.jpg",
+    "IMG_2807.jpg",
+    "IMG_2808.jpg",
+    "IMG_2811.jpg",
+    "IMG_2812.jpg",
+    "IMG_2813.jpg",
+    "IMG_2974.jpg",
+    "IMG_2975.jpg"
+   ]
+  },
+  {
+   "id": "elena_walkway.json:elena-walkway-east-bay-doors",
+   "name": "Calle Elena covered walkway · doors at the back of the two east bays",
+   "kind": "reference feature",
+   "source": "inferred: bays photographed, doors assumed to match the west ones",
+   "evidence": [
+    "IMG_2203.jpg",
+    "IMG_2518.jpg",
+    "IMG_2519.jpg",
+    "IMG_2689.jpg",
+    "IMG_2690.jpg",
+    "IMG_2807.jpg",
+    "IMG_2808.jpg"
+   ]
+  },
+  {
+   "id": "elena_walkway.json:elena-walkway-court-kerbs",
+   "name": "Calle Elena covered walkway · kerb corners beside the path beyond the west arch",
+   "kind": "reference feature",
+   "source": "estimated: three path-side kerb corners cast through cameras fitted to the tunnel, on an assumed level floor",
+   "evidence": [
+    "IMG_2202.jpg",
+    "IMG_2521.jpg",
+    "IMG_2520.jpg",
+    "IMG_2690.jpg",
+    "IMG_2255.jpg",
+    "IMG_2811.jpg",
+    "IMG_2812.jpg"
+   ]
+  },
+  {
+   "id": "elena_walkway.json:elena-walkway-court-beds",
+   "name": "Calle Elena covered walkway · hedge beds beyond the west arch",
+   "kind": "reference feature",
+   "source": "photographed hedges and kerbs; corners that plants or the arch hide are estimated",
+   "evidence": [
+    "IMG_2202.jpg",
+    "IMG_2521.jpg",
+    "IMG_2520.jpg",
+    "IMG_2690.jpg",
+    "IMG_2255.jpg",
+    "IMG_2811.jpg",
+    "IMG_2812.jpg"
    ]
   },
   {
@@ -4823,7 +4909,10 @@
    "source": "authored photo/levels interpretation",
    "evidence": [
     "IMG_2193.jpg",
-    "IMG_2194.jpg"
+    "IMG_2194.jpg",
+    "IMG_2714.jpg",
+    "IMG_2331.jpg",
+    "IMG_2341.jpg"
    ]
   },
   {
@@ -4833,7 +4922,11 @@
    "source": "authored photo/levels interpretation",
    "evidence": [
     "IMG_2246.jpg",
-    "IMG_2247.jpg"
+    "IMG_2247.jpg",
+    "IMG_2711.jpg",
+    "IMG_2712.jpg",
+    "IMG_2333.jpg",
+    "IMG_2245.jpg"
    ]
   },
   {
@@ -4843,6 +4936,61 @@
    "source": "authored photo/levels interpretation",
    "evidence": [
     "IMG_2341.jpg"
+   ]
+  },
+  {
+   "id": "raised_terraces.json:middle-pool-sw-hedge-bed",
+   "name": "Middle pool · walled hedge beside the south-west ramp",
+   "kind": "reference feature",
+   "source": "authored photo/levels interpretation",
+   "evidence": [
+    "IMG_2333.jpg",
+    "IMG_2711.jpg",
+    "IMG_2712.jpg"
+   ]
+  },
+  {
+   "id": "raised_terraces.json:middle-pool-nw-hedge-bed",
+   "name": "Middle pool · walled hedge from the north-west steps to the pergola",
+   "kind": "reference feature",
+   "source": "authored photo/levels interpretation",
+   "evidence": [
+    "IMG_2332.jpg",
+    "IMG_2331.jpg",
+    "IMG_2713.jpg"
+   ]
+  },
+  {
+   "id": "raised_terraces.json:north-pool-gateway-patio",
+   "name": "North pool · raised hedged patio beside the Elena gateway",
+   "kind": "reference feature",
+   "source": "authored photo/levels interpretation",
+   "evidence": [
+    "IMG_3170.jpg",
+    "IMG_3169.jpg",
+    "IMG_3167.jpg",
+    "IMG_2207.jpg",
+    "IMG_2205.jpg"
+   ]
+  },
+  {
+   "id": "raised_terraces.json:north-pool-gateway-planter",
+   "name": "North pool · curved white planter between the Elena gateway and the patio steps",
+   "kind": "reference feature",
+   "source": "authored photo/levels interpretation",
+   "evidence": [
+    "IMG_3170.jpg",
+    "IMG_3169.jpg"
+   ]
+  },
+  {
+   "id": "raised_terraces.json:north-pool-gateway-west-bed",
+   "name": "Elena gateway · western hedge continuation",
+   "kind": "reference feature",
+   "source": "authored photo/levels interpretation",
+   "evidence": [
+    "IMG_3167.jpg",
+    "IMG_2207.jpg"
    ]
   },
   {
@@ -6022,6 +6170,60 @@
    "evidence": []
   },
   {
+   "id": "ground_plan_middle_pool.json:middle-pool-north-lawn",
+   "name": "Middle pool: lawn between the stone paths and the deck",
+   "kind": "reference feature",
+   "source": "Grass fills everything between the stone paths and the deck: the triangle inside the gate, the thin strip beside the deck and the lawn on the north-east side. The paths' edges bound it.",
+   "evidence": [
+    "IMG_2331.jpg",
+    "IMG_2714.jpg",
+    "IMG_2505.jpg",
+    "IMG_2679.jpg",
+    "IMG_2341.jpg"
+   ]
+  },
+  {
+   "id": "ground_plan_middle_pool.json:middle-pool-north-path",
+   "name": "Middle pool: stone path along the north side, and its fork at the north-west gate",
+   "kind": "reference feature",
+   "source": "Irregular stone about 1.1 m wide curving from the north-west gate along the low white wall and the hedge to the east gate (IMG_2505, IMG_2679, IMG_2341), and the narrower cross path past the deck that closes the triangular lawn (IMG_2331, IMG_2714; about 0.95 m wide there). Both ends run onto the lanes. A short spur runs north through the opening between the white wall and the hedge, towards a house door (IMG_2193, IMG_2194, aerial); its length, about 1.4 m past the wall face, is by eye.",
+   "evidence": [
+    "IMG_2331.jpg",
+    "IMG_2714.jpg",
+    "IMG_2505.jpg",
+    "IMG_2679.jpg",
+    "IMG_2341.jpg",
+    "IMG_2193.jpg",
+    "IMG_2194.jpg"
+   ]
+  },
+  {
+   "id": "ground_plan_middle_pool.json:middle-pool-north-garden",
+   "name": "Middle pool: lawn in front of the north row",
+   "kind": "reference feature",
+   "source": "Open lawn from the hedge and low white wall to the tiled patios, and across to the corner house (IMG_2505, IMG_2679, IMG_2194). Its extent is read off the aerial, about 0.5 m.",
+   "evidence": [
+    "IMG_2505.jpg",
+    "IMG_2679.jpg",
+    "IMG_2341.jpg",
+    "IMG_2193.jpg",
+    "IMG_2194.jpg"
+   ]
+  },
+  {
+   "id": "ground_plan_middle_pool.json:middle-pool-north-front-patio",
+   "name": "Middle pool: tiled patios against the north row",
+   "kind": "reference feature",
+   "source": "Terracotta patios flush with the lawn, against the house fronts (IMG_2505, IMG_2679, IMG_2194). The aerial shows one pale paved strip about 2.5-3 m deep along the whole front; hedges divide it between neighbours in the photos and are not built here yet.",
+   "evidence": [
+    "IMG_2505.jpg",
+    "IMG_2679.jpg",
+    "IMG_2341.jpg",
+    "IMG_2193.jpg",
+    "IMG_2194.jpg"
+   ]
+  },
+  {
    "id": "ground_plan_north_lanes.json:juan-gris-paving",
    "name": "Calle de Juan Gris terracotta footpath",
    "kind": "reference feature",
@@ -6060,7 +6262,8 @@
    "evidence": [
     "IMG_2204.jpg",
     "IMG_2205.jpg",
-    "IMG_2206.jpg"
+    "IMG_2206.jpg",
+    "IMG_3169.jpg"
    ]
   },
   {
@@ -6102,6 +6305,28 @@
    "source": "Photo-supported (IMG_2205 x 850-1200, y 600-700): continuous irregular pale stone paving from the lawn's east edge right up to the iron gate's foot (cast at about (-162.55..-161.8, 7.2-7.5)) and along the east block's face, where the model had the lane's terracotta squares and a generated wall and hedge. Raised over the lane mesh as the Calle Isabel paving is. Estimated: its south end, hidden by the yucca and the tree.",
    "evidence": [
     "IMG_2205.jpg"
+   ]
+  },
+  {
+   "id": "ground_plan_north_pool.json:elena-gateway-approach-paving",
+   "name": "Crazy paving from Calle Isabel to the Elena gateway",
+   "kind": "reference feature",
+   "source": "Photo-supported (IMG_3170, IMG_3169, IMG_2363): the irregular stone paving runs right up to the iron gate, and the terracotta squares begin inside it. Laid over the mapped lane at the lane's own height, as Calle Isabel's paving is. Estimated: the line and width follow the mapped lane; the photographed path reads about 1 m further west.",
+   "evidence": [
+    "IMG_3170.jpg",
+    "IMG_3169.jpg",
+    "IMG_2363.jpg"
+   ]
+  },
+  {
+   "id": "ground_plan_north_pool.json:north-pool-patio-front-paving",
+   "name": "Crazy paving along the foot of the raised patio's wall",
+   "kind": "reference feature",
+   "source": "Photo-supported (IMG_3170, IMG_3169, IMG_2207): crazy paving at the foot of the planter, the steps and the low white wall, about 0.9 m wide along the wall and open to the gateway path. Estimated: edges to about 0.5 m, from unsolved camera fits; the planted bed round the yucca is not cut out of it.",
+   "evidence": [
+    "IMG_3170.jpg",
+    "IMG_3169.jpg",
+    "IMG_2207.jpg"
    ]
   },
   {
@@ -6263,7 +6488,7 @@
    "id": "plain_fronts.json:north-pool-station-near",
    "name": "north pool station near",
    "kind": "reference feature",
-   "source": "Next to the station the faces in view are plain white: the white parapet block at the left of IMG_2206, the parapet at the right of IMG_2207 and the tiled roof edge below the camera (IMG_2207, IMG_2208). No windows, doors or shutters show on them; the generated shutter window that filled the left of the IMG_2206 view is left off.",
+   "source": "Next to the station the faces in view are plain white: the white parapet block at the left of IMG_2206, the parapet at the right of IMG_2207 and the tiled roof edge below the camera (IMG_2207, IMG_2208). No windows, doors or shutters show on them; the generated shutter window that filled the left of the IMG_2206 view is left off. 25 December 2026: the box ends at x -168, so it no longer covers the bay west of the Elena gateway: IMG_3169 and IMG_3167 show a wide arched door and paired arched windows there.",
    "evidence": [
     "IMG_2206.jpg",
     "IMG_2207.jpg",
@@ -6507,6 +6732,151 @@
    ]
   },
   {
+   "id": "plain_fronts.json:elena-gateway-bay",
+   "name": "elena gateway bay",
+   "kind": "reference feature",
+   "source": "IMG_3167 and IMG_3169 show the bay beside the gateway from across the pool: an arched first-floor window over a moulded band, with no balcony or porch roof. The generated wooden balcony there is left off. The openings are the traced ones in data/facade_kit.json and the doors in data/north_pool_frontages.json.",
+   "evidence": [
+    "IMG_3167.jpg",
+    "IMG_3169.jpg"
+   ]
+  },
+  {
+   "id": "plain_fronts.json:south-pool-front-west-sea-end",
+   "name": "south pool front west sea end",
+   "kind": "reference feature",
+   "source": "The generated balconies and porch roofs do not match the photos. The photographed ones are in data/south_pool_fronts.json, which also supplies this wall's doors and windows.",
+   "evidence": [
+    "IMG_2635.jpg",
+    "IMG_2645.jpg",
+    "IMG_2188.jpg"
+   ]
+  },
+  {
+   "id": "plain_fronts.json:south-pool-front-west-grille-house",
+   "name": "south pool front west grille house",
+   "kind": "reference feature",
+   "source": "The generated balconies and porch roofs do not match the photos. The photographed ones are in data/south_pool_fronts.json, which also supplies this wall's doors and windows.",
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_2635.jpg",
+    "IMG_3033.jpg"
+   ]
+  },
+  {
+   "id": "plain_fronts.json:south-pool-front-west-arcade",
+   "name": "south pool front west arcade",
+   "kind": "reference feature",
+   "source": "The generated balconies and porch roofs do not match the photos. The photographed ones are in data/south_pool_fronts.json, which also supplies this wall's doors and windows.",
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_2635.jpg",
+    "IMG_3033.jpg",
+    "IMG_2978.jpg"
+   ]
+  },
+  {
+   "id": "plain_fronts.json:south-pool-front-west-terrace-house",
+   "name": "south pool front west terrace house",
+   "kind": "reference feature",
+   "source": "The generated balconies and porch roofs do not match the photos. The photographed ones are in data/south_pool_fronts.json, which also supplies this wall's doors and windows.",
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_2635.jpg",
+    "IMG_3033.jpg"
+   ]
+  },
+  {
+   "id": "plain_fronts.json:south-pool-front-west-timber-balcony",
+   "name": "south pool front west timber balcony",
+   "kind": "reference feature",
+   "source": "The generated balconies and porch roofs do not match the photos. The photographed ones are in data/south_pool_fronts.json, which also supplies this wall's doors and windows.",
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_2635.jpg",
+    "IMG_3033.jpg"
+   ]
+  },
+  {
+   "id": "plain_fronts.json:south-pool-front-west-north-end-balcony",
+   "name": "south pool front west north end balcony",
+   "kind": "reference feature",
+   "source": "The generated balconies and porch roofs do not match the photos. The photographed ones are in data/south_pool_fronts.json, which also supplies this wall's doors and windows.",
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_3033.jpg",
+    "IMG_2349.jpg"
+   ]
+  },
+  {
+   "id": "plain_fronts.json:south-pool-front-west-north-end",
+   "name": "south pool front west north end",
+   "kind": "reference feature",
+   "source": "The generated balconies and porch roofs do not match the photos. The photographed ones are in data/south_pool_fronts.json, which also supplies this wall's doors and windows.",
+   "evidence": [
+    "IMG_3033.jpg",
+    "IMG_2349.jpg"
+   ]
+  },
+  {
+   "id": "plain_fronts.json:south-pool-front-east-picture-window",
+   "name": "south pool front east picture window",
+   "kind": "reference feature",
+   "source": "The generated balconies and porch roofs do not match the photos. The photographed ones are in data/south_pool_fronts.json, which also supplies this wall's doors and windows.",
+   "evidence": [
+    "IMG_2642.jpg",
+    "IMG_3034.jpg"
+   ]
+  },
+  {
+   "id": "plain_fronts.json:south-pool-front-east-loggia",
+   "name": "south pool front east loggia",
+   "kind": "reference feature",
+   "source": "The generated balconies and porch roofs do not match the photos. The photographed ones are in data/south_pool_fronts.json, which also supplies this wall's doors and windows.",
+   "evidence": [
+    "IMG_3034.jpg",
+    "IMG_2349.jpg"
+   ]
+  },
+  {
+   "id": "plain_fronts.json:south-pool-front-east-north-end",
+   "name": "south pool front east north end",
+   "kind": "reference feature",
+   "source": "The generated balconies and porch roofs do not match the photos. The photographed ones are in data/south_pool_fronts.json, which also supplies this wall's doors and windows.",
+   "evidence": [
+    "IMG_3034.jpg",
+    "IMG_2349.jpg"
+   ]
+  },
+  {
+   "id": "plain_fronts.json:south-pool-front-east-corner-sea",
+   "name": "south pool front east corner sea",
+   "kind": "reference feature",
+   "source": "The generated balconies and porch roofs do not match the photos. The photographed ones are in data/south_pool_fronts.json, which also supplies this wall's doors and windows.",
+   "evidence": [
+    "IMG_3034.jpg"
+   ]
+  },
+  {
+   "id": "plain_fronts.json:south-pool-front-north-paired-doors",
+   "name": "south pool front north paired doors",
+   "kind": "reference feature",
+   "source": "The generated balconies and porch roofs do not match the photos. The photographed ones are in data/south_pool_fronts.json, which also supplies this wall's doors and windows.",
+   "evidence": [
+    "IMG_2349.jpg",
+    "IMG_3033.jpg"
+   ]
+  },
+  {
+   "id": "plain_fronts.json:south-pool-front-north-long-balcony",
+   "name": "south pool front north long balcony",
+   "kind": "reference feature",
+   "source": "The generated balconies and porch roofs do not match the photos. The photographed ones are in data/south_pool_fronts.json, which also supplies this wall's doors and windows.",
+   "evidence": [
+    "IMG_2349.jpg"
+   ]
+  },
+  {
    "id": "plain_fronts.json:north-pool-gated-patio-walls",
    "name": "north pool gated patio walls",
    "kind": "reference feature",
@@ -6526,6 +6896,416 @@
     "IMG_2206.jpg",
     "IMG_2207.jpg",
     "IMG_2208.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:west-sea-end",
+   "name": "west sea end",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2635.jpg",
+    "IMG_2645.jpg",
+    "IMG_2188.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:west-grille-house",
+   "name": "west grille house",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_2635.jpg",
+    "IMG_3033.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:west-arcade",
+   "name": "west arcade",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_2635.jpg",
+    "IMG_3033.jpg",
+    "IMG_2978.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:west-terrace-house",
+   "name": "west terrace house",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_2635.jpg",
+    "IMG_3033.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:west-timber-balcony",
+   "name": "west timber balcony",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_2635.jpg",
+    "IMG_3033.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:west-north-end-balcony",
+   "name": "west north end balcony",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_3033.jpg",
+    "IMG_2349.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:west-north-end",
+   "name": "west north end",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_3033.jpg",
+    "IMG_2349.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:east-picture-window",
+   "name": "east picture window",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2642.jpg",
+    "IMG_3034.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:east-paired-doors",
+   "name": "east paired doors",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2642.jpg",
+    "IMG_3034.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:east-loggia",
+   "name": "east loggia",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_3034.jpg",
+    "IMG_2349.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:east-north-end",
+   "name": "east north end",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_3034.jpg",
+    "IMG_2349.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:east-corner-side",
+   "name": "east corner side",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2643.jpg",
+    "IMG_2642.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:east-corner-sea",
+   "name": "east corner sea",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_3034.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:north-single-door",
+   "name": "north single door",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2349.jpg",
+    "IMG_3033.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:north-paired-doors",
+   "name": "north paired doors",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2349.jpg",
+    "IMG_3033.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:north-long-balcony",
+   "name": "north long balcony",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2349.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:west-gate-hedge-sea",
+   "name": "west gate hedge sea",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_2642.jpg",
+    "IMG_3033.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:west-gate-hedge-north",
+   "name": "west gate hedge north",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_2642.jpg",
+    "IMG_3033.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:west-terrace-hedge",
+   "name": "west terrace hedge",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_3033.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:west-north-hedge",
+   "name": "west north hedge",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_3033.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:west-round-shrub",
+   "name": "west round shrub",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2645.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:west-strap-leaves",
+   "name": "west strap leaves",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2645.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:west-tall-shrub",
+   "name": "west tall shrub",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_2635.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:west-balcony-climber",
+   "name": "west balcony climber",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_3033.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:east-corner-hedge",
+   "name": "east corner hedge",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_3034.jpg",
+    "IMG_2642.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:east-middle-hedge",
+   "name": "east middle hedge",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_3034.jpg",
+    "IMG_2642.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:east-loggia-hedge",
+   "name": "east loggia hedge",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_3034.jpg",
+    "IMG_2349.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:east-north-hedge",
+   "name": "east north hedge",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2349.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:east-corner-climber",
+   "name": "east corner climber",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2642.jpg",
+    "IMG_3034.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:east-middle-climber",
+   "name": "east middle climber",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2642.jpg",
+    "IMG_3034.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:east-loggia-climber",
+   "name": "east loggia climber",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_3034.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:turret-bougainvillea",
+   "name": "turret bougainvillea",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_3034.jpg",
+    "IMG_2642.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:turret-shrub-west",
+   "name": "turret shrub west",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_3034.jpg",
+    "IMG_2643.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:turret-shrub-middle",
+   "name": "turret shrub middle",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_3034.jpg",
+    "IMG_2643.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:north-row-climber",
+   "name": "north row climber",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2349.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:north-row-bougainvillea",
+   "name": "north row bougainvillea",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2349.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:north-row-terrace",
+   "name": "North row paved terrace",
+   "kind": "reference feature",
+   "source": "Paved strip between the north row and its lawn. The aerial photo (Esri World Imagery, public/map/ground.jpg) shows pale paving there; no ground photo shows it. Level from the laser survey, 0.55 to 0.63 m, the same as the lawn beside it.",
+   "evidence": []
+  },
+  {
+   "id": "south_pool_fronts.json:east-corner-terrace",
+   "name": "East row corner terrace and outside stair",
+   "kind": "reference feature",
+   "source": "One-storey corner behind walls 73 and 74 with a terrace on top; the main block's side wall starts at footprint corner 0 and runs parallel to wall 73.",
+   "evidence": [
+    "IMG_2643.jpg",
+    "IMG_3034.jpg",
+    "IMG_2642.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:east-turret",
+   "name": "East row round tiled turret",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_3034.jpg",
+    "IMG_2644.jpg",
+    "IMG_2350.jpg",
+    "IMG_2643.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:east-candelabra",
+   "name": "East corner candelabra cactus",
+   "kind": "reference feature",
+   "source": "Position estimated by crossing IMG_3034 with IMG_2642; the camera of IMG_2642 is only weakly solved, so it is not proven.",
+   "evidence": [
+    "IMG_3034.jpg",
+    "IMG_2642.jpg",
+    "IMG_2643.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:east-white-planters",
+   "name": "East row white planter boxes",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_3034.jpg"
    ]
   },
   {
@@ -6655,17 +7435,19 @@
    "id": "north_pool_frontages.json:station-folded-parasol",
    "name": "station folded parasol",
    "kind": "reference feature",
-   "source": "Tall white-wrapped folded parasol on a square cream stone base on the patio right in front of the yucca (IMG_2205 x 1088, IMG_2207); previously read from IMG_2205 alone as a white post.",
+   "source": "Tall white-wrapped folded parasol on a square cream stone base, on the raised patio just behind the hedge (IMG_2207, IMG_2205; its top shows over the hedge in IMG_3169 and IMG_3167). Moved 4.3 m on 25 December 2026: its base in IMG_2207, cast through a fit to the solved station camera, is on the patio, and IMG_3169's sight line passes within about 0.3 m.",
    "evidence": [
     "IMG_2205.jpg",
-    "IMG_2207.jpg"
+    "IMG_2207.jpg",
+    "IMG_3169.jpg",
+    "IMG_3167.jpg"
    ]
   },
   {
    "id": "north_pool_frontages.json:station-chiminea",
    "name": "station chiminea",
    "kind": "reference feature",
-   "source": "Small terracotta chiminea/brazier standing on the crazy-paved patio beside the wrapped parasol (IMG_2207).",
+   "source": "Small terracotta chiminea on the crazy-paved patio beside the wrapped parasol, against the hedge (IMG_2207). Moved with the parasol on 25 December 2026, cast through the same fit.",
    "evidence": [
     "IMG_2207.jpg"
    ]
@@ -6674,7 +7456,7 @@
    "id": "north_pool_frontages.json:station-patio-dining",
    "name": "station patio dining",
    "kind": "reference feature",
-   "source": "Patio dining table with white chairs under the eaves of the station block (IMG_2207); position estimated from IMG_2207.",
+   "source": "Long patio dining table with white chairs along both sides, on the raised patio, lengthwise along the house (IMG_2207 shows three chairs in a row on the pool side). Moved with the parasol on 25 December 2026; the near end and chairs are cast through the same fit, the far end is hidden.",
    "evidence": [
     "IMG_2207.jpg"
    ]
@@ -6715,6 +7497,37 @@
    "evidence": [
     "IMG_2206.jpg",
     "IMG_2208.jpg"
+   ]
+  },
+  {
+   "id": "north_pool_frontages.json:gateway-patio-climber",
+   "name": "gateway patio climber",
+   "kind": "reference feature",
+   "source": "Old woody climber with a few magenta bracts trained up the wall left of the arched doors beside the gateway (IMG_3170, IMG_3167, IMG_3169); mostly bare in winter. Spread and height by eye.",
+   "evidence": [
+    "IMG_3170.jpg",
+    "IMG_3167.jpg"
+   ]
+  },
+  {
+   "id": "north_pool_frontages.json:gateway-patio-door-east",
+   "name": "gateway patio door east",
+   "kind": "reference feature",
+   "source": "Wide arched double doors in the bay beside the gateway, standing on the patio floor: glazed brown leaves set back in the wall behind folded louvred shutters (IMG_3170, IMG_3167). Position and width read 1.3-3.05 m and 3.3 m along the front in two unsolved fits; one step up from the patio, a white riser under a dark red tread (IMG_3170); step 0.15 m and door 1.9 m high, both by eye.",
+   "evidence": [
+    "IMG_3170.jpg",
+    "IMG_3167.jpg",
+    "IMG_3169.jpg"
+   ]
+  },
+  {
+   "id": "north_pool_frontages.json:gateway-patio-door-west",
+   "name": "gateway patio door west",
+   "kind": "reference feature",
+   "source": "Wide arched double doors with brown louvred shutters under a curved white moulding, a white lantern each side, in the second bay from the gateway below the paired arched windows (IMG_3169, IMG_3167). Position and width read through two unsolved fits that agree to about 0.2 m; height estimated at 2.05 m.",
+   "evidence": [
+    "IMG_3169.jpg",
+    "IMG_3167.jpg"
    ]
   },
   {
@@ -6876,9 +7689,11 @@
    "id": "north_pool_frontages.json:np-bollard-east",
    "name": "np bollard east",
    "kind": "reference feature",
-   "source": "Dark mushroom-top garden bollard light on the east lawn beside Calle Isabel (IMG_2207).",
+   "source": "Garden bollard light on the lawn just east of the path to the Elena gateway (IMG_2207, IMG_3169, IMG_3170). Moved 25 December 2026: it reads at about (-162.1, 22.9), which is on the mapped lane, so it stands at the paving's east edge.",
    "evidence": [
-    "IMG_2207.jpg"
+    "IMG_2207.jpg",
+    "IMG_3169.jpg",
+    "IMG_3170.jpg"
    ]
   },
   {
@@ -11862,6 +12677,18 @@
    "visualValidation": "not established by citation"
   },
   {
+   "from": "photo:IMG_2188.jpg",
+   "to": "plain_fronts.json:south-pool-front-west-sea-end",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2188.jpg",
+   "to": "south_pool_fronts.json:west-sea-end",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2189.jpg",
    "to": "street:silvia-north",
    "relation": "camera-nearby",
@@ -12050,6 +12877,24 @@
    "visualValidation": "not established by citation"
   },
   {
+   "from": "photo:IMG_2193.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-path",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2193.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-garden",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2193.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-front-patio",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2194.jpg",
    "to": "street:silvia-north",
    "relation": "camera-nearby",
@@ -12077,6 +12922,24 @@
   {
    "from": "photo:IMG_2194.jpg",
    "to": "raised_terraces.json:middle-pool-north-terrace",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2194.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-path",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2194.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-garden",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2194.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-front-patio",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -12261,6 +13124,12 @@
   {
    "from": "photo:IMG_2198.jpg",
    "to": "elena_north.json:elena-north-tree-bed-2",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2198.jpg",
+   "to": "elena_north.json:elena-north-west-lower-bed",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -12454,6 +13323,12 @@
   },
   {
    "from": "photo:IMG_2201.jpg",
+   "to": "elena_north.json:elena-north-west-lower-bed",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2201.jpg",
    "to": "elena_north.json:elena-north-planter-box-1",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -12510,6 +13385,24 @@
    "visualValidation": "not established by citation"
   },
   {
+   "from": "photo:IMG_2202.jpg",
+   "to": "elena_walkway.json:elena-walkway-wall-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2202.jpg",
+   "to": "elena_walkway.json:elena-walkway-court-kerbs",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2202.jpg",
+   "to": "elena_walkway.json:elena-walkway-court-beds",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2203.jpg",
    "to": "street:elena-north",
    "relation": "camera-nearby",
@@ -12538,6 +13431,18 @@
   {
    "from": "photo:IMG_2203.jpg",
    "to": "elena_gated_entry.json:elena-gated-entry",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2203.jpg",
+   "to": "elena_walkway.json:elena-walkway-wall-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2203.jpg",
+   "to": "elena_walkway.json:elena-walkway-east-bay-doors",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -12837,6 +13742,12 @@
   {
    "from": "photo:IMG_2205.jpg",
    "to": "raised_terraces.json:north-pool-north-patios",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2205.jpg",
+   "to": "raised_terraces.json:north-pool-gateway-patio",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -13191,6 +14102,24 @@
   {
    "from": "photo:IMG_2207.jpg",
    "to": "raised_terraces.json:north-pool-north-patios",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2207.jpg",
+   "to": "raised_terraces.json:north-pool-gateway-patio",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2207.jpg",
+   "to": "raised_terraces.json:north-pool-gateway-west-bed",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2207.jpg",
+   "to": "ground_plan_north_pool.json:north-pool-patio-front-paving",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -14229,6 +15158,12 @@
    "visualValidation": "not established by citation"
   },
   {
+   "from": "photo:IMG_2245.jpg",
+   "to": "raised_terraces.json:middle-pool-oleander-bed",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2246.jpg",
    "to": "street:eva",
    "relation": "camera-nearby",
@@ -14478,6 +15413,30 @@
    "visualValidation": "not established by citation"
   },
   {
+   "from": "photo:IMG_2255.jpg",
+   "to": "elena_walkway.json:elena-walkway-floor",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2255.jpg",
+   "to": "elena_walkway.json:elena-walkway-wall-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2255.jpg",
+   "to": "elena_walkway.json:elena-walkway-court-kerbs",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2255.jpg",
+   "to": "elena_walkway.json:elena-walkway-court-beds",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2256.jpg",
    "to": "street:elena-north",
    "relation": "camera-nearby",
@@ -14503,6 +15462,12 @@
    "relation": "possibly-in-view",
    "distance": 34.3,
    "angleOffset": 24.6
+  },
+  {
+   "from": "photo:IMG_2256.jpg",
+   "to": "elena_walkway.json:elena-walkway-wall-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2260.jpg",
@@ -17169,7 +18134,7 @@
    "from": "photo:IMG_2331.jpg",
    "to": "street:elena-south",
    "relation": "camera-nearby",
-   "gap": 0
+   "gap": 0.4
   },
   {
    "from": "photo:IMG_2331.jpg",
@@ -17200,6 +18165,30 @@
   {
    "from": "photo:IMG_2331.jpg",
    "to": "middle_pool_north.json:middle-pool-north-white-steps",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2331.jpg",
+   "to": "raised_terraces.json:middle-pool-north-terrace",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2331.jpg",
+   "to": "raised_terraces.json:middle-pool-nw-hedge-bed",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2331.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-lawn",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2331.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-path",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -17278,6 +18267,12 @@
    "visualValidation": "not established by citation"
   },
   {
+   "from": "photo:IMG_2332.jpg",
+   "to": "raised_terraces.json:middle-pool-nw-hedge-bed",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2333.jpg",
    "to": "street:elena-south",
    "relation": "camera-nearby",
@@ -17305,6 +18300,18 @@
   {
    "from": "photo:IMG_2333.jpg",
    "to": "middle_pool.json:middle-pool-west-planter",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2333.jpg",
+   "to": "raised_terraces.json:middle-pool-oleander-bed",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2333.jpg",
+   "to": "raised_terraces.json:middle-pool-sw-hedge-bed",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -17587,7 +18594,7 @@
    "from": "photo:IMG_2341.jpg",
    "to": "street:elena-south",
    "relation": "camera-nearby",
-   "gap": 18.7
+   "gap": 19.1
   },
   {
    "from": "photo:IMG_2341.jpg",
@@ -17641,7 +18648,37 @@
   },
   {
    "from": "photo:IMG_2341.jpg",
+   "to": "raised_terraces.json:middle-pool-north-terrace",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2341.jpg",
    "to": "raised_terraces.json:middle-pool-curved-hedge-patio",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2341.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-lawn",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2341.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-path",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2341.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-garden",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2341.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-front-patio",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -17890,6 +18927,108 @@
    "visualValidation": "not established by citation"
   },
   {
+   "from": "photo:IMG_2349.jpg",
+   "to": "plain_fronts.json:south-pool-front-west-north-end-balcony",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2349.jpg",
+   "to": "plain_fronts.json:south-pool-front-west-north-end",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2349.jpg",
+   "to": "plain_fronts.json:south-pool-front-east-loggia",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2349.jpg",
+   "to": "plain_fronts.json:south-pool-front-east-north-end",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2349.jpg",
+   "to": "plain_fronts.json:south-pool-front-north-paired-doors",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2349.jpg",
+   "to": "plain_fronts.json:south-pool-front-north-long-balcony",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2349.jpg",
+   "to": "south_pool_fronts.json:west-north-end-balcony",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2349.jpg",
+   "to": "south_pool_fronts.json:west-north-end",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2349.jpg",
+   "to": "south_pool_fronts.json:east-loggia",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2349.jpg",
+   "to": "south_pool_fronts.json:east-north-end",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2349.jpg",
+   "to": "south_pool_fronts.json:north-single-door",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2349.jpg",
+   "to": "south_pool_fronts.json:north-paired-doors",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2349.jpg",
+   "to": "south_pool_fronts.json:north-long-balcony",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2349.jpg",
+   "to": "south_pool_fronts.json:east-loggia-hedge",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2349.jpg",
+   "to": "south_pool_fronts.json:east-north-hedge",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2349.jpg",
+   "to": "south_pool_fronts.json:north-row-climber",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2349.jpg",
+   "to": "south_pool_fronts.json:north-row-bougainvillea",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2350.jpg",
    "to": "area:paseo",
    "relation": "camera-nearby",
@@ -17941,6 +19080,12 @@
   {
    "from": "photo:IMG_2350.jpg",
    "to": "paseo_details.json:paseo-white-lamp-4",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2350.jpg",
+   "to": "south_pool_fronts.json:east-turret",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -18476,6 +19621,12 @@
   {
    "from": "photo:IMG_2363.jpg",
    "to": "elena_north.json:elena-north-visible-patio-floor",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2363.jpg",
+   "to": "ground_plan_north_pool.json:elena-gateway-approach-paving",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -19479,12 +20630,6 @@
   },
   {
    "from": "photo:IMG_2456.jpg",
-   "to": "elena_walkway.json:elena-walkway-steps-ramp",
-   "relation": "cited-as-source",
-   "visualValidation": "not established by citation"
-  },
-  {
-   "from": "photo:IMG_2456.jpg",
    "to": "elena_walkway.json:elena-walkway-wall-details",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -19531,18 +20676,6 @@
   {
    "from": "photo:IMG_2457.jpg",
    "to": "elena_walkway.json:elena-walkway-floor",
-   "relation": "cited-as-source",
-   "visualValidation": "not established by citation"
-  },
-  {
-   "from": "photo:IMG_2457.jpg",
-   "to": "elena_walkway.json:elena-walkway-steps-ramp",
-   "relation": "cited-as-source",
-   "visualValidation": "not established by citation"
-  },
-  {
-   "from": "photo:IMG_2457.jpg",
-   "to": "elena_walkway.json:elena-walkway-wall-details",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -19607,12 +20740,6 @@
   },
   {
    "from": "photo:IMG_2459.jpg",
-   "to": "elena_walkway.json:elena-walkway-floor",
-   "relation": "cited-as-source",
-   "visualValidation": "not established by citation"
-  },
-  {
-   "from": "photo:IMG_2459.jpg",
    "to": "elena_walkway.json:elena-walkway-steps-ramp",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -19662,6 +20789,12 @@
    "relation": "possibly-in-view",
    "distance": 33.1,
    "angleOffset": 10.2
+  },
+  {
+   "from": "photo:IMG_2461.jpg",
+   "to": "elena_portal_fittings.json:elena-portal-fittings",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2462.jpg",
@@ -20919,10 +22052,34 @@
    "angleOffset": 15.2
   },
   {
+   "from": "photo:IMG_2505.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-lawn",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2505.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-path",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2505.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-garden",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2505.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-front-patio",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2506.jpg",
    "to": "street:elena-south",
    "relation": "camera-nearby",
-   "gap": 1.2
+   "gap": 1.3
   },
   {
    "from": "photo:IMG_2506.jpg",
@@ -21249,12 +22406,6 @@
   },
   {
    "from": "photo:IMG_2518.jpg",
-   "to": "elena_walkway.json:elena-walkway-floor",
-   "relation": "cited-as-source",
-   "visualValidation": "not established by citation"
-  },
-  {
-   "from": "photo:IMG_2518.jpg",
    "to": "elena_walkway.json:elena-walkway-steps-ramp",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -21262,6 +22413,12 @@
   {
    "from": "photo:IMG_2518.jpg",
    "to": "elena_walkway.json:elena-walkway-wall-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2518.jpg",
+   "to": "elena_walkway.json:elena-walkway-east-bay-doors",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -21311,6 +22468,12 @@
    "visualValidation": "not established by citation"
   },
   {
+   "from": "photo:IMG_2519.jpg",
+   "to": "elena_walkway.json:elena-walkway-east-bay-doors",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2520.jpg",
    "to": "street:elena-north",
    "relation": "camera-nearby",
@@ -21345,13 +22508,19 @@
   },
   {
    "from": "photo:IMG_2520.jpg",
-   "to": "elena_walkway.json:elena-walkway-steps-ramp",
+   "to": "elena_walkway.json:elena-walkway-wall-details",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2520.jpg",
-   "to": "elena_walkway.json:elena-walkway-wall-details",
+   "to": "elena_walkway.json:elena-walkway-court-kerbs",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2520.jpg",
+   "to": "elena_walkway.json:elena-walkway-court-beds",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -21383,6 +22552,30 @@
    "angleOffset": 18.2
   },
   {
+   "from": "photo:IMG_2521.jpg",
+   "to": "elena_walkway.json:elena-walkway-floor",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2521.jpg",
+   "to": "elena_walkway.json:elena-walkway-wall-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2521.jpg",
+   "to": "elena_walkway.json:elena-walkway-court-kerbs",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2521.jpg",
+   "to": "elena_walkway.json:elena-walkway-court-beds",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2522.jpg",
    "to": "street:elena-north",
    "relation": "camera-nearby",
@@ -21396,11 +22589,23 @@
    "angleOffset": 27.0
   },
   {
+   "from": "photo:IMG_2522.jpg",
+   "to": "elena_walkway.json:elena-walkway-wall-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2523.jpg",
    "to": "building:6265801UF1366N_part1",
    "relation": "possibly-in-view",
    "distance": 27.5,
    "angleOffset": 32.1
+  },
+  {
+   "from": "photo:IMG_2523.jpg",
+   "to": "elena_walkway.json:elena-walkway-wall-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2524.jpg",
@@ -21503,6 +22708,12 @@
    "angleOffset": 22.2
   },
   {
+   "from": "photo:IMG_2537.jpg",
+   "to": "elena_walkway.json:elena-walkway-wall-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2538.jpg",
    "to": "street:elena-north",
    "relation": "camera-nearby",
@@ -21540,6 +22751,12 @@
    "relation": "possibly-in-view",
    "distance": 36.3,
    "angleOffset": 12.3
+  },
+  {
+   "from": "photo:IMG_2538.jpg",
+   "to": "elena_walkway.json:elena-walkway-wall-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2539.jpg",
@@ -24284,6 +25501,72 @@
    "angleOffset": 22.5
   },
   {
+   "from": "photo:IMG_2635.jpg",
+   "to": "plain_fronts.json:south-pool-front-west-sea-end",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2635.jpg",
+   "to": "plain_fronts.json:south-pool-front-west-grille-house",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2635.jpg",
+   "to": "plain_fronts.json:south-pool-front-west-arcade",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2635.jpg",
+   "to": "plain_fronts.json:south-pool-front-west-terrace-house",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2635.jpg",
+   "to": "plain_fronts.json:south-pool-front-west-timber-balcony",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2635.jpg",
+   "to": "south_pool_fronts.json:west-sea-end",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2635.jpg",
+   "to": "south_pool_fronts.json:west-grille-house",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2635.jpg",
+   "to": "south_pool_fronts.json:west-arcade",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2635.jpg",
+   "to": "south_pool_fronts.json:west-terrace-house",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2635.jpg",
+   "to": "south_pool_fronts.json:west-timber-balcony",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2635.jpg",
+   "to": "south_pool_fronts.json:west-tall-shrub",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2636.jpg",
    "to": "area:paseo",
    "relation": "camera-nearby",
@@ -24440,11 +25723,125 @@
    "visualValidation": "not established by citation"
   },
   {
+   "from": "photo:IMG_2642.jpg",
+   "to": "plain_fronts.json:south-pool-front-east-picture-window",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2642.jpg",
+   "to": "south_pool_fronts.json:east-picture-window",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2642.jpg",
+   "to": "south_pool_fronts.json:east-paired-doors",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2642.jpg",
+   "to": "south_pool_fronts.json:east-corner-side",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2642.jpg",
+   "to": "south_pool_fronts.json:west-gate-hedge-sea",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2642.jpg",
+   "to": "south_pool_fronts.json:west-gate-hedge-north",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2642.jpg",
+   "to": "south_pool_fronts.json:east-corner-hedge",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2642.jpg",
+   "to": "south_pool_fronts.json:east-middle-hedge",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2642.jpg",
+   "to": "south_pool_fronts.json:east-corner-climber",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2642.jpg",
+   "to": "south_pool_fronts.json:east-middle-climber",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2642.jpg",
+   "to": "south_pool_fronts.json:turret-bougainvillea",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2642.jpg",
+   "to": "south_pool_fronts.json:east-corner-terrace",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2642.jpg",
+   "to": "south_pool_fronts.json:east-candelabra",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2643.jpg",
    "to": "building:6364801UF1366S_part2",
    "relation": "possibly-in-view",
    "distance": 33.9,
    "angleOffset": 28.8
+  },
+  {
+   "from": "photo:IMG_2643.jpg",
+   "to": "south_pool_fronts.json:east-corner-side",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2643.jpg",
+   "to": "south_pool_fronts.json:turret-shrub-west",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2643.jpg",
+   "to": "south_pool_fronts.json:turret-shrub-middle",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2643.jpg",
+   "to": "south_pool_fronts.json:east-corner-terrace",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2643.jpg",
+   "to": "south_pool_fronts.json:east-turret",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2643.jpg",
+   "to": "south_pool_fronts.json:east-candelabra",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2644.jpg",
@@ -24458,6 +25855,12 @@
    "relation": "possibly-in-view",
    "distance": 30.5,
    "angleOffset": 32.9
+  },
+  {
+   "from": "photo:IMG_2644.jpg",
+   "to": "south_pool_fronts.json:east-turret",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2645.jpg",
@@ -24475,6 +25878,120 @@
   {
    "from": "photo:IMG_2645.jpg",
    "to": "south_pool_passage.json:south-pool-dali-passage",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2645.jpg",
+   "to": "plain_fronts.json:south-pool-front-west-sea-end",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2645.jpg",
+   "to": "plain_fronts.json:south-pool-front-west-grille-house",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2645.jpg",
+   "to": "plain_fronts.json:south-pool-front-west-arcade",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2645.jpg",
+   "to": "plain_fronts.json:south-pool-front-west-terrace-house",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2645.jpg",
+   "to": "plain_fronts.json:south-pool-front-west-timber-balcony",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2645.jpg",
+   "to": "plain_fronts.json:south-pool-front-west-north-end-balcony",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2645.jpg",
+   "to": "south_pool_fronts.json:west-sea-end",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2645.jpg",
+   "to": "south_pool_fronts.json:west-grille-house",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2645.jpg",
+   "to": "south_pool_fronts.json:west-arcade",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2645.jpg",
+   "to": "south_pool_fronts.json:west-terrace-house",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2645.jpg",
+   "to": "south_pool_fronts.json:west-timber-balcony",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2645.jpg",
+   "to": "south_pool_fronts.json:west-north-end-balcony",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2645.jpg",
+   "to": "south_pool_fronts.json:west-gate-hedge-sea",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2645.jpg",
+   "to": "south_pool_fronts.json:west-gate-hedge-north",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2645.jpg",
+   "to": "south_pool_fronts.json:west-terrace-hedge",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2645.jpg",
+   "to": "south_pool_fronts.json:west-round-shrub",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2645.jpg",
+   "to": "south_pool_fronts.json:west-strap-leaves",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2645.jpg",
+   "to": "south_pool_fronts.json:west-tall-shrub",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2645.jpg",
+   "to": "south_pool_fronts.json:west-balcony-climber",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -25314,6 +26831,30 @@
    "visualValidation": "not established by citation"
   },
   {
+   "from": "photo:IMG_2679.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-lawn",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2679.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-path",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2679.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-garden",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2679.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-front-patio",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2680.jpg",
    "to": "building:6265801UF1366N_part1",
    "relation": "possibly-in-view",
@@ -25359,7 +26900,7 @@
    "from": "photo:IMG_2682.jpg",
    "to": "street:elena-south",
    "relation": "camera-nearby",
-   "gap": 0.1
+   "gap": 0.4
   },
   {
    "from": "photo:IMG_2682.jpg",
@@ -25484,6 +27025,12 @@
   },
   {
    "from": "photo:IMG_2686.jpg",
+   "to": "elena_north.json:elena-north-west-lower-bed",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2686.jpg",
    "to": "lane_walls.json:elena-north-corner-patio-wall",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -25569,12 +27116,6 @@
   },
   {
    "from": "photo:IMG_2689.jpg",
-   "to": "elena_walkway.json:elena-walkway-floor",
-   "relation": "cited-as-source",
-   "visualValidation": "not established by citation"
-  },
-  {
-   "from": "photo:IMG_2689.jpg",
    "to": "elena_walkway.json:elena-walkway-steps-ramp",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -25582,6 +27123,12 @@
   {
    "from": "photo:IMG_2689.jpg",
    "to": "elena_walkway.json:elena-walkway-wall-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2689.jpg",
+   "to": "elena_walkway.json:elena-walkway-east-bay-doors",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -25620,13 +27167,25 @@
   },
   {
    "from": "photo:IMG_2690.jpg",
-   "to": "elena_walkway.json:elena-walkway-steps-ramp",
+   "to": "elena_walkway.json:elena-walkway-wall-details",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2690.jpg",
-   "to": "elena_walkway.json:elena-walkway-wall-details",
+   "to": "elena_walkway.json:elena-walkway-east-bay-doors",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2690.jpg",
+   "to": "elena_walkway.json:elena-walkway-court-kerbs",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2690.jpg",
+   "to": "elena_walkway.json:elena-walkway-court-beds",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -25656,18 +27215,6 @@
    "relation": "possibly-in-view",
    "distance": 35.9,
    "angleOffset": 23.6
-  },
-  {
-   "from": "photo:IMG_2691.jpg",
-   "to": "elena_walkway.json:elena-walkway-floor",
-   "relation": "cited-as-source",
-   "visualValidation": "not established by citation"
-  },
-  {
-   "from": "photo:IMG_2691.jpg",
-   "to": "elena_walkway.json:elena-walkway-steps-ramp",
-   "relation": "cited-as-source",
-   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2691.jpg",
@@ -25701,6 +27248,12 @@
    "relation": "possibly-in-view",
    "distance": 42.8,
    "angleOffset": 33.9
+  },
+  {
+   "from": "photo:IMG_2692.jpg",
+   "to": "elena_walkway.json:elena-walkway-wall-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2696.jpg",
@@ -26398,6 +27951,18 @@
    "angleOffset": 31.8
   },
   {
+   "from": "photo:IMG_2711.jpg",
+   "to": "raised_terraces.json:middle-pool-oleander-bed",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2711.jpg",
+   "to": "raised_terraces.json:middle-pool-sw-hedge-bed",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2712.jpg",
    "to": "street:eva",
    "relation": "camera-nearby",
@@ -26415,6 +27980,18 @@
    "relation": "possibly-in-view",
    "distance": 34.2,
    "angleOffset": 8.1
+  },
+  {
+   "from": "photo:IMG_2712.jpg",
+   "to": "raised_terraces.json:middle-pool-oleander-bed",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2712.jpg",
+   "to": "raised_terraces.json:middle-pool-sw-hedge-bed",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2713.jpg",
@@ -26448,10 +28025,16 @@
    "visualValidation": "not established by citation"
   },
   {
+   "from": "photo:IMG_2713.jpg",
+   "to": "raised_terraces.json:middle-pool-nw-hedge-bed",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2714.jpg",
    "to": "street:elena-south",
    "relation": "camera-nearby",
-   "gap": 1.7
+   "gap": 1.3
   },
   {
    "from": "photo:IMG_2714.jpg",
@@ -26461,10 +28044,28 @@
    "angleOffset": 20.1
   },
   {
+   "from": "photo:IMG_2714.jpg",
+   "to": "raised_terraces.json:middle-pool-north-terrace",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2714.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-lawn",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2714.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-path",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2715.jpg",
    "to": "street:elena-south",
    "relation": "camera-nearby",
-   "gap": 1.2
+   "gap": 1.4
   },
   {
    "from": "photo:IMG_2715.jpg",
@@ -28454,6 +30055,18 @@
    "angleOffset": 27.5
   },
   {
+   "from": "photo:IMG_2806.jpg",
+   "to": "elena_portal_fittings.json:elena-portal-fittings",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2806.jpg",
+   "to": "elena_walkway.json:elena-walkway-wall-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2807.jpg",
    "to": "street:elena-north",
    "relation": "camera-nearby",
@@ -28479,6 +30092,24 @@
    "relation": "possibly-in-view",
    "distance": 27.6,
    "angleOffset": 28.1
+  },
+  {
+   "from": "photo:IMG_2807.jpg",
+   "to": "elena_walkway.json:elena-walkway-steps-ramp",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2807.jpg",
+   "to": "elena_walkway.json:elena-walkway-wall-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2807.jpg",
+   "to": "elena_walkway.json:elena-walkway-east-bay-doors",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2808.jpg",
@@ -28508,6 +30139,18 @@
    "angleOffset": 16.5
   },
   {
+   "from": "photo:IMG_2808.jpg",
+   "to": "elena_walkway.json:elena-walkway-wall-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2808.jpg",
+   "to": "elena_walkway.json:elena-walkway-east-bay-doors",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2809.jpg",
    "to": "street:elena-north",
    "relation": "camera-nearby",
@@ -28533,6 +30176,12 @@
    "relation": "possibly-in-view",
    "distance": 25.7,
    "angleOffset": 20.8
+  },
+  {
+   "from": "photo:IMG_2809.jpg",
+   "to": "elena_walkway.json:elena-walkway-floor",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2810.jpg",
@@ -28562,6 +30211,12 @@
    "angleOffset": 24.0
   },
   {
+   "from": "photo:IMG_2810.jpg",
+   "to": "elena_walkway.json:elena-walkway-floor",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2811.jpg",
    "to": "street:elena-north",
    "relation": "camera-nearby",
@@ -28587,6 +30242,24 @@
    "relation": "possibly-in-view",
    "distance": 25.2,
    "angleOffset": 22.0
+  },
+  {
+   "from": "photo:IMG_2811.jpg",
+   "to": "elena_walkway.json:elena-walkway-wall-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2811.jpg",
+   "to": "elena_walkway.json:elena-walkway-court-kerbs",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2811.jpg",
+   "to": "elena_walkway.json:elena-walkway-court-beds",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2812.jpg",
@@ -28616,6 +30289,24 @@
    "angleOffset": 20.1
   },
   {
+   "from": "photo:IMG_2812.jpg",
+   "to": "elena_walkway.json:elena-walkway-wall-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2812.jpg",
+   "to": "elena_walkway.json:elena-walkway-court-kerbs",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2812.jpg",
+   "to": "elena_walkway.json:elena-walkway-court-beds",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2813.jpg",
    "to": "street:elena-north",
    "relation": "camera-nearby",
@@ -28627,6 +30318,12 @@
    "relation": "possibly-in-view",
    "distance": 34.7,
    "angleOffset": 18.6
+  },
+  {
+   "from": "photo:IMG_2813.jpg",
+   "to": "elena_walkway.json:elena-walkway-wall-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2822.jpg",
@@ -28999,6 +30696,12 @@
   },
   {
    "from": "photo:IMG_2969.jpg",
+   "to": "elena_north.json:elena-north-west-lower-bed",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2969.jpg",
    "to": "lane_walls.json:elena-north-corner-patio-wall",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -29037,6 +30740,12 @@
    "angleOffset": 17.9
   },
   {
+   "from": "photo:IMG_2970.jpg",
+   "to": "elena_north.json:elena-north-west-lower-bed",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2971.jpg",
    "to": "street:elena-north",
    "relation": "camera-nearby",
@@ -29068,6 +30777,18 @@
    "relation": "possibly-in-view",
    "distance": 31.8,
    "angleOffset": 28.5
+  },
+  {
+   "from": "photo:IMG_2971.jpg",
+   "to": "elena_north.json:elena-north-west-lower-bed",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2971.jpg",
+   "to": "elena_portal_fittings.json:elena-portal-fittings",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2972.jpg",
@@ -29116,6 +30837,24 @@
    "gap": 0.6
   },
   {
+   "from": "photo:IMG_2974.jpg",
+   "to": "elena_north.json:elena-north-gateway",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2974.jpg",
+   "to": "elena_portal_fittings.json:elena-portal-fittings",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2974.jpg",
+   "to": "elena_walkway.json:elena-walkway-wall-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2975.jpg",
    "to": "street:elena-north",
    "relation": "camera-nearby",
@@ -29143,6 +30882,12 @@
    "angleOffset": 22.1
   },
   {
+   "from": "photo:IMG_2975.jpg",
+   "to": "elena_walkway.json:elena-walkway-wall-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2977.jpg",
    "to": "building:6364801UF1366S_part2",
    "relation": "possibly-in-view",
@@ -29166,6 +30911,18 @@
   {
    "from": "photo:IMG_2978.jpg",
    "to": "door_sills.json:dali-south-arch-approach",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2978.jpg",
+   "to": "plain_fronts.json:south-pool-front-west-arcade",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2978.jpg",
+   "to": "south_pool_fronts.json:west-arcade",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -29474,6 +31231,126 @@
    "angleOffset": 31.2
   },
   {
+   "from": "photo:IMG_3033.jpg",
+   "to": "plain_fronts.json:south-pool-front-west-grille-house",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3033.jpg",
+   "to": "plain_fronts.json:south-pool-front-west-arcade",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3033.jpg",
+   "to": "plain_fronts.json:south-pool-front-west-terrace-house",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3033.jpg",
+   "to": "plain_fronts.json:south-pool-front-west-timber-balcony",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3033.jpg",
+   "to": "plain_fronts.json:south-pool-front-west-north-end-balcony",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3033.jpg",
+   "to": "plain_fronts.json:south-pool-front-west-north-end",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3033.jpg",
+   "to": "plain_fronts.json:south-pool-front-north-paired-doors",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3033.jpg",
+   "to": "south_pool_fronts.json:west-grille-house",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3033.jpg",
+   "to": "south_pool_fronts.json:west-arcade",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3033.jpg",
+   "to": "south_pool_fronts.json:west-terrace-house",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3033.jpg",
+   "to": "south_pool_fronts.json:west-timber-balcony",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3033.jpg",
+   "to": "south_pool_fronts.json:west-north-end-balcony",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3033.jpg",
+   "to": "south_pool_fronts.json:west-north-end",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3033.jpg",
+   "to": "south_pool_fronts.json:north-single-door",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3033.jpg",
+   "to": "south_pool_fronts.json:north-paired-doors",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3033.jpg",
+   "to": "south_pool_fronts.json:west-gate-hedge-sea",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3033.jpg",
+   "to": "south_pool_fronts.json:west-gate-hedge-north",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3033.jpg",
+   "to": "south_pool_fronts.json:west-terrace-hedge",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3033.jpg",
+   "to": "south_pool_fronts.json:west-north-hedge",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3033.jpg",
+   "to": "south_pool_fronts.json:west-balcony-climber",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_3034.jpg",
    "to": "area:paseo",
    "relation": "camera-nearby",
@@ -29499,6 +31376,138 @@
    "relation": "possibly-in-view",
    "distance": 42.6,
    "angleOffset": 33.6
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "plain_fronts.json:south-pool-front-east-picture-window",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "plain_fronts.json:south-pool-front-east-loggia",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "plain_fronts.json:south-pool-front-east-north-end",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "plain_fronts.json:south-pool-front-east-corner-sea",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "south_pool_fronts.json:east-picture-window",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "south_pool_fronts.json:east-paired-doors",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "south_pool_fronts.json:east-loggia",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "south_pool_fronts.json:east-north-end",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "south_pool_fronts.json:east-corner-sea",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "south_pool_fronts.json:east-corner-hedge",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "south_pool_fronts.json:east-middle-hedge",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "south_pool_fronts.json:east-loggia-hedge",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "south_pool_fronts.json:east-corner-climber",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "south_pool_fronts.json:east-middle-climber",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "south_pool_fronts.json:east-loggia-climber",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "south_pool_fronts.json:turret-bougainvillea",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "south_pool_fronts.json:turret-shrub-west",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "south_pool_fronts.json:turret-shrub-middle",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "south_pool_fronts.json:east-corner-terrace",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "south_pool_fronts.json:east-turret",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "south_pool_fronts.json:east-candelabra",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "south_pool_fronts.json:east-white-planters",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_3045.jpg",
@@ -32743,6 +34752,48 @@
    "angleOffset": 27.6
   },
   {
+   "from": "photo:IMG_3167.jpg",
+   "to": "raised_terraces.json:north-pool-gateway-patio",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3167.jpg",
+   "to": "raised_terraces.json:north-pool-gateway-west-bed",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3167.jpg",
+   "to": "plain_fronts.json:elena-gateway-bay",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3167.jpg",
+   "to": "north_pool_frontages.json:station-folded-parasol",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3167.jpg",
+   "to": "north_pool_frontages.json:gateway-patio-climber",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3167.jpg",
+   "to": "north_pool_frontages.json:gateway-patio-door-east",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3167.jpg",
+   "to": "north_pool_frontages.json:gateway-patio-door-west",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_3168.jpg",
    "to": "building:6265401UF1366N_part1",
    "relation": "possibly-in-view",
@@ -32784,6 +34835,66 @@
    "angleOffset": 11.6
   },
   {
+   "from": "photo:IMG_3169.jpg",
+   "to": "raised_terraces.json:north-pool-gateway-patio",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3169.jpg",
+   "to": "raised_terraces.json:north-pool-gateway-planter",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3169.jpg",
+   "to": "ground_plan_north_pool.json:north-pool-lawn",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3169.jpg",
+   "to": "ground_plan_north_pool.json:elena-gateway-approach-paving",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3169.jpg",
+   "to": "ground_plan_north_pool.json:north-pool-patio-front-paving",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3169.jpg",
+   "to": "plain_fronts.json:elena-gateway-bay",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3169.jpg",
+   "to": "north_pool_frontages.json:station-folded-parasol",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3169.jpg",
+   "to": "north_pool_frontages.json:gateway-patio-door-east",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3169.jpg",
+   "to": "north_pool_frontages.json:gateway-patio-door-west",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3169.jpg",
+   "to": "north_pool_frontages.json:np-bollard-east",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_3170.jpg",
    "to": "street:isabel",
    "relation": "camera-nearby",
@@ -32815,6 +34926,54 @@
    "relation": "possibly-in-view",
    "distance": 40.3,
    "angleOffset": 34.0
+  },
+  {
+   "from": "photo:IMG_3170.jpg",
+   "to": "elena_north.json:elena-north-gateway",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3170.jpg",
+   "to": "raised_terraces.json:north-pool-gateway-patio",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3170.jpg",
+   "to": "raised_terraces.json:north-pool-gateway-planter",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3170.jpg",
+   "to": "ground_plan_north_pool.json:elena-gateway-approach-paving",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3170.jpg",
+   "to": "ground_plan_north_pool.json:north-pool-patio-front-paving",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3170.jpg",
+   "to": "north_pool_frontages.json:gateway-patio-climber",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3170.jpg",
+   "to": "north_pool_frontages.json:gateway-patio-door-east",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3170.jpg",
+   "to": "north_pool_frontages.json:np-bollard-east",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_3171.jpg",

@@ -26,9 +26,7 @@ function solid(ring: Vec2[], height: number, material: THREE.Material, id: strin
 }
 export function addMiddlePoolNorth(scene: THREE.Scene): void {
   const plaster=plasterMaterial("#fffdf5"), brown=new THREE.MeshStandardMaterial({color:"#795239",roughness:.9}), iron=new THREE.MeshStandardMaterial({color:"#36483c",roughness:.7});
-  const c=data.cap;
-  scene.add(solid(c.ring as Vec2[],c.height,plaster,c.id));
-  // A short cap only: the original planter ring is deliberately unchanged.
+  // The planter's rounded north end (data.cap) is drawn with the planter in middle-pool.ts, as one wall.
   const w=data.wall, [a,b]=w.points as Vec2[], l=Math.hypot(b[0]-a[0],b[1]-a[1]), ux=(b[0]-a[0])/l, uz=(b[1]-a[1])/l;
   scene.add(solid(strip(a,b,w.thickness),w.height,plaster,w.id));
   const panel=new THREE.Mesh(new THREE.BoxGeometry(w.door.width,w.door.height,.035),brown);

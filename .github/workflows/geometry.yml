@@ -18,6 +18,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python3 -m pip install Pillow==11.3.0
+      - run: python3 scripts/test_review_north.py
       - run: python3 scripts/test_geometry_check.py
       - run: python3 scripts/geometry_check.py --only source
   scene:

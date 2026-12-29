@@ -21,8 +21,9 @@ jobs:
       - run: python3 scripts/test_gh_pages_publish.py
       - run: python3 scripts/build_reference_packs.py --check
       - run: python3 scripts/test_reference_packs.py
+      # Before the placement check, which may stay red on a merge: a failed step stops the ones after it.
+      - name: Generated evidence must be committed
+        run: git diff --exit-code -- refs public/reference-index.json public/photos-ref/assignments.json public/photos-ref/evidence-graph.json public/path-network.json public/path-network public/photo-loop.json public/scorecard.json
       - run: python3 scripts/check_placement_changes.py --base "$PLACEMENT_BASE"
         env:
           PLACEMENT_BASE: ${{ github.event.pull_request.base.sha }}
-      - name: Generated evidence must be committed
-        run: git diff --exit-code -- refs public/reference-index.json public/photos-ref/assignments.json public/photos-ref/evidence-graph.json public/path-network.json public/path-network public/photo-loop.json public/scorecard.json

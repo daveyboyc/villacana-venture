@@ -78,11 +78,51 @@ for (a0, a1, n0), (b0, b1, n1) in zip(north, north[1:]):
 assert all(0 < s['along'] - s['width'] / 2 and s['along'] + s['width'] / 2 < LEN for s in d['signs'])
 assert d['kerb']['from'] < LEN and d['kerb']['depth'] < 0.3
 
+# 4b. The measured block, which the 3D model is built from.
+M = d['measured']
+P, W, wall = M['portal'], M['walls']['halfWidth'], M['threshold']
+assert P['risers'][0] == 0 and P['risers'] == sorted(P['risers']) and len(P['risers']) == 3, 'three measured risers'
+assert -W < P['stepOuter'] < P['split'] < P['rampOuter'] < W < HALF, 'steps, ramp and ledges inside the walls, walls inside the strip'
+assert P['rampLength'] > P['risers'][-1] and math.degrees(math.atan2(L['rise'], P['rampLength'])) < 15, 'measured ramp'
+assert 2 * M['arches']['half'] >= 2.2, 'the arch piers narrow the route'
+assert M['arches']['spring'] < M['arches']['crown'] < headroom - 0.05, 'arch crown under the ceiling'
+assert M['arches']['west'][1] <= LEN and M['arches']['east'][0] == 0
+mm = M['pebbleMat']
+assert P['rampLength'] < mm['along'][0] < mm['along'][1] < M['arches']['west'][0] and -W < mm['across'][0] < mm['across'][1] < W
+assert {q['side'] for q in M['sides']} == {-1, 1}
+for q in M['sides']:
+    r, k, w = q['recess'], q['block'], q['window']
+    one, two = q['niches']
+    assert M['arches']['east'][1] < r[0] == one['along'][0] < one['along'][1] == k[0] < k[1] == two['along'][0] < two['along'][1] == r[1], 'bay, door block, bay'
+    assert k[0] < q['doubleDoor']['along'][0] < q['doubleDoor']['along'][1] < k[1], 'double door outside its block'
+    assert wall['rise'] + q['doubleDoor']['height'] < headroom - 0.05, 'double door meets the ceiling'
+    assert r[1] < w['along'][0] < w['along'][1] < M['arches']['west'][0] and w['up'][1] < headroom, 'window outside its wall'
+    for n in (one, two):
+        assert n['depth'] > wall['setBack'] and n['arch']['spring'] < n['arch']['crown'] < headroom - 0.1, 'bay arch'
+        assert n['door'] in ('photographed', 'inferred')
+    assert all(not p.get('text') for p in q['plaques']), "residents' names stay off plaques"
+assert M['lantern']['bottom'] > 1.9 and M['lantern']['bottom'] + M['lantern']['height'] < headroom, 'lantern height'
+for p in M['pots']:
+    prop = next(x for x in skeleton['props'] if x['id'] == p['prop'])
+    at = frame(p['along'], p['across'])
+    assert math.hypot(prop['x'] - at[0], prop['z'] - at[1]) < 0.02, f"{p['prop']} is not where its foliage is drawn"
+
+def cited(node):
+    if isinstance(node, dict):
+        yield from node.get('evidence', [])
+        for value in node.values():
+            yield from cited(value)
+    elif isinstance(node, list):
+        for value in node:
+            yield from cited(value)
+assert all(p in photos for p in cited(M)), 'unknown photo cited in the measured block'
+
 # 5. Ground the player stands on follows the visible floor, and no step between neighbours exceeds 0.45 m.
+# Same rule as walkwayRise in src/elena-walkway.ts.
 def rise(a, b):
-    if b <= L['stepAcross'][1]:
-        return L['rise'] * sum(1 for r in L['risers'] if a >= r) / len(L['risers'])
-    return L['rise'] * min(1, a / L['rampLength'])
+    if b <= P['split']:
+        return L['rise'] * sum(1 for r in P['risers'] if a >= r) / len(P['risers'])
+    return L['rise'] * min(1, a / P['rampLength'])
 worst = 0.0
 step = 0.05
 a = 0.0
@@ -103,5 +143,5 @@ for key in ('signs', 'doors'):
     assert all(x.get('basis') for x in d[key]), f'{key} without a basis'
 assert d['trust'] and d['unknown']
 print(f"Elena walkway: frame on registry strip {a_max:.1f} x {b_max - b_min:.1f} m, 3 risers of {riser:.3f} m, "
-      f"ramp {math.degrees(math.atan2(L['rise'], L['rampLength'])):.1f} deg, headroom {headroom:.2f} m, "
+      f"ramp {math.degrees(math.atan2(L['rise'], P['rampLength'])):.1f} deg, headroom {headroom:.2f} m, "
       f"terrain rise {west:.2f} m PASS")

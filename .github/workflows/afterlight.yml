@@ -1,0 +1,36 @@
+name: Afterlight walks
+# Afterlight reads some of the 3D model's data, so a model change can block or gap a route there.
+# Runs on every pull request, with no path filter, so a missed file type cannot skip it.
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: afterlight-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  walk:
+    name: walk (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: elena
+            walks: elena
+          - name: whole resort
+            walks: joins
+          - name: eva to the beach
+            walks: eva jorge south-pool paseo beach
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/check_afterlight_walks.cjs ${{ matrix.walks }}

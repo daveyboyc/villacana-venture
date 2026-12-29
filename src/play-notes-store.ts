@@ -1,5 +1,5 @@
 /**
- * Persistent storage and automatic GitHub folder sync for Play mode notes.
+ * Persistent storage and automatic GitHub folder sync for notes taken in Afterlight and Base.
  *
  * Every capture autosaves immediately to IndexedDB so nothing is lost on flaky
  * connections or mobile browsers, then pushes automatically to
@@ -35,7 +35,7 @@ export type PlayNoteMetadata = {
     yawDeg: number;
     pitchDeg: number;
     fov: number;
-    view: "first" | "third";
+    view: "first" | "third" | "overview";
   };
   player: { position: [number, number, number] };
   viewport: {
@@ -53,9 +53,14 @@ export type PlayNoteMetadata = {
     } | null;
     meshNames: string[];
   };
+  /** Which view the note is about, and the commit it was built from. Missing from notes taken before 25 December 2026. */
+  source?: "afterlight" | "base";
+  build?: string;
   links: {
+    /** The same spot in Base. */
     inspectUrl: string;
-    playUrl: string;
+    /** The view the note was taken in, at the same spot. */
+    openUrl?: string;
   };
   files: {
     annotated: "annotated.png";
@@ -74,6 +79,8 @@ export type StoredPlayNote = {
   annotatedDataUrl: string;
   cleanDataUrl: string;
   syncState: SyncState;
+  /** Kept on-device. Older local-only notes need consent before public upload. */
+  publishToInbox?: boolean;
   syncError?: string;
   githubPath?: string;
   githubUrl?: string;
@@ -106,7 +113,7 @@ export const DEFAULT_GITHUB_CONFIG: GitHubSyncConfig = {
   token: "",
 };
 
-const CONFIG_STORAGE_KEY = "villacana.playNotes.github.v1";
+export const CONFIG_STORAGE_KEY = "villacana.playNotes.github.v1";
 const DB_NAME = "villacana-play-notes";
 const DB_VERSION = 1;
 const STORE_NAME = "notes";
@@ -191,13 +198,20 @@ export function bootstrapRelayFromUrl(): GitHubSyncConfig {
     url.searchParams.delete("relay");
     window.history.replaceState(null, "", url);
   }
-  if (key && /^[a-f0-9]{64}$/.test(key) && BUILD_RELAY_URL) {
+  if (key && /^[a-f0-9]{64}$/.test(key) && BUILD_RELAY_URL && !usesPublicRelay(DEFAULT_GITHUB_CONFIG)) {
     return saveGitHubConfig({ ...DEFAULT_GITHUB_CONFIG, passcode: key });
   }
   return loadGitHubConfig();
 }
 
+// Only the hosted Villacana inbox can accept notes without a credential.
+const PUBLIC_RELAY = "https://villacana-play-notes.daveyboyc.workers.dev";
+export function usesPublicRelay(config: GitHubSyncConfig): boolean {
+  return normalizeRelayUrl(BUILD_RELAY_URL) === PUBLIC_RELAY && normalizeRelayUrl(config.relayUrl) === PUBLIC_RELAY;
+}
+
 export function isRelayConfigured(config: GitHubSyncConfig): boolean {
+  if (usesPublicRelay(config)) return true;
   return Boolean(normalizeRelayUrl(config.relayUrl) && config.passcode);
 }
 
@@ -261,16 +275,23 @@ function openDb(): Promise<IDBDatabase | null> {
   });
 }
 
-export async function saveNoteLocal(note: StoredPlayNote): Promise<void> {
+// A memory fallback is useful for immediate delivery/export, but does not survive a reload.
+export async function saveNoteLocal(note: StoredPlayNote): Promise<boolean> {
   memoryFallback.set(note.id, note);
   const db = await openDb();
-  if (!db) return;
-  await new Promise<void>((resolve) => {
-    const tx = db.transaction(STORE_NAME, "readwrite");
-    tx.objectStore(STORE_NAME).put(note);
-    tx.oncomplete = () => resolve();
-    tx.onerror = () => resolve();
-  });
+  if (!db) return false;
+  try {
+    return await new Promise<boolean>((resolve) => {
+      const tx = db.transaction(STORE_NAME, "readwrite");
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = tx.onabort = () => resolve(false);
+      tx.objectStore(STORE_NAME).put(note);
+    });
+  } catch {
+    return false;
+  } finally {
+    db.close();
+  }
 }
 
 export async function listNotesLocal(): Promise<StoredPlayNote[]> {
@@ -317,7 +338,7 @@ function fmtVec(v: [number, number, number]): string {
 
 export function buildNoteReadme(meta: PlayNoteMetadata): string {
   const lines: string[] = [
-    `# Play Note: ${meta.area.name} (\`${meta.id}\`)`,
+    `# Note: ${meta.area.name} (\`${meta.id}\`)`,
     "",
     `> ${meta.comment.replace(/\n/g, "\n> ")}`,
     "",
@@ -326,9 +347,10 @@ export function buildNoteReadme(meta: PlayNoteMetadata): string {
     "## Context for agents",
     "",
     `- **Captured:** ${meta.createdAt}`,
+    ...(meta.source ? [`- **Seen in:** ${meta.source === "afterlight" ? "Afterlight" : "Base (3D model)"}, build \`${meta.build ?? "unknown"}\``] : []),
     `- **Area:** \`${meta.area.id}\` (${meta.area.name}, ${meta.area.distanceM.toFixed(1)} m from anchor)`,
-    `- **Player position (x, y, z):** \`${fmtVec(meta.player.position)}\``,
-    `- **Camera position (x, y, z):** \`${fmtVec(meta.camera.position)}\` (${meta.camera.view}-person, FOV ${meta.camera.fov}°, yaw ${meta.camera.yawDeg.toFixed(1)}°, pitch ${meta.camera.pitchDeg.toFixed(1)}°)`,
+    `- **Spot (x, y, z):** \`${fmtVec(meta.player.position)}\``,
+    `- **Camera position (x, y, z):** \`${fmtVec(meta.camera.position)}\` (${meta.camera.view === "overview" ? "overview" : meta.camera.view + "-person"}, FOV ${meta.camera.fov}°, yaw ${meta.camera.yawDeg.toFixed(1)}°, pitch ${meta.camera.pitchDeg.toFixed(1)}°)`,
     `- **Camera look target:** \`${fmtVec(meta.camera.lookAt)}\``,
     `- **Highlights:** ${meta.highlights.length} (${meta.highlights.map((h) => h.kind).join(", ") || "none"})`,
   ];
@@ -343,7 +365,8 @@ export function buildNoteReadme(meta: PlayNoteMetadata): string {
     );
   }
   lines.push(
-    `- **Inspect link:** ${meta.links.inspectUrl}`,
+    ...(meta.links.openUrl ? [`- **Open where it was taken:** ${meta.links.openUrl}`] : []),
+    `- **Same spot in Base:** ${meta.links.inspectUrl}`,
     `- **Files:** [annotated.png](./annotated.png) · [clean.png](./clean.png) · [note.json](./note.json)`,
     ""
   );
@@ -352,11 +375,11 @@ export function buildNoteReadme(meta: PlayNoteMetadata): string {
 
 export function buildAgentPrompt(notes: StoredPlayNote[]): string {
   const lines = [
-    "Review these Play mode feedback notes from Villacana and fix the highlighted model issues:",
+    "Review these feedback notes from Villacana and fix the highlighted model issues:",
     "",
   ];
   for (const n of notes) {
-    lines.push(`- **${n.meta.area.name}** (\`${n.githubPath ?? n.id}\`): ${n.meta.comment}`);
+    lines.push(`- **${n.meta.area.name}**${n.meta.source ? ", seen in " + n.meta.source : ""} (\`${n.githubPath ?? n.id}\`): ${n.meta.comment}`);
     lines.push(
       `  - Camera: ${fmtVec(n.meta.camera.position)} → ${fmtVec(n.meta.camera.lookAt)} | Meshes: ${n.meta.raycast.meshNames.slice(0, 6).join(", ") || "none"}`
     );
@@ -422,7 +445,7 @@ export async function testRelayConnection(
   }
   try {
     const headers: Record<string, string> = {};
-    if (config.passcode) headers["X-Play-Notes-Passcode"] = config.passcode;
+    if (!usesPublicRelay(config) && config.passcode) headers["X-Play-Notes-Passcode"] = config.passcode;
     const res = await fetchImpl(`${relayUrl}/health?check=1`, { headers, redirect: "error", signal: AbortSignal.timeout(15000) });
     const data = (await res.json().catch(() => ({}))) as {
       ok?: boolean;
@@ -498,7 +521,7 @@ async function runRelayUpload(
   const relayUrl = normalizeRelayUrl(config.relayUrl);
   if (!relayUrl) throw new Error("Relay URL is not configured.");
   const headers: Record<string, string> = { "Content-Type": "application/json" };
-  if (config.passcode) headers["X-Play-Notes-Passcode"] = config.passcode;
+  if (!usesPublicRelay(config) && config.passcode) headers["X-Play-Notes-Passcode"] = config.passcode;
 
   const endpoint = `${relayUrl}/api/notes?id=${encodeURIComponent(note.id)}`;
   let res = await fetchImpl(endpoint, {

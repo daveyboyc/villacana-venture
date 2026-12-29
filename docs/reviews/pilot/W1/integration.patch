@@ -1,0 +1,267 @@
+diff --git a/src/pilot/render/materials/common.ts b/src/pilot/render/materials/common.ts
+index bef1f5e..fcc2ddc 100644
+--- a/src/pilot/render/materials/common.ts
++++ b/src/pilot/render/materials/common.ts
+@@ -155,6 +155,14 @@ const INDIRECT = /* glsl */ `
+   // warm bounce off the sunlit terracotta: from below in the open, weaker and floor-led inside the passages
+   vec3 pBounce = uGroundBounce * uBounce * ( ( 0.3 - 0.25 * nWorld.y ) * ( 1.0 - 0.6 * pCov ) + pCov * ( 0.2 - 0.14 * nWorld.y ) );
+   iblIrradiance += mix( pEnvD + pBounce, mix( flatAmb, pIrr, uBounce ), pInside );
++  // White walls across the narrow W1 bed return light into deep shade.
++  vec2 wAxis=normalize(vec2(.859,-.512));
++  vec2 wRel=vPWorld.xz-vec2(-194.62,82.22);
++  float ws=dot(wRel,wAxis);
++  float wo=abs(dot(wRel,vec2(-wAxis.y,wAxis.x)));
++  float wSky=smoothstep(5.,12.,ws)*(1.-smoothstep(24.,29.,ws));
++  wSky*= (1.-smoothstep(1.9,3.,wo))*(1.-smoothstep(2.6,5.4,vPWorld.y));
++  iblIrradiance+=vec3(2.9,2.86,2.70)*wSky*uBounce*(1.-.5*uSkyWarm);
+   // Diffuse daylight from both mouths of Elena. The baked probes do not
+   // account for the white plaster ceiling or the reflected courtyard light.
+   vec2 rel = vPWorld.xz - uCoverA[0].xy;
+diff --git a/src/pilot/render/materials/surfaces.ts b/src/pilot/render/materials/surfaces.ts
+index 94e6643..fdb5ec2 100644
+--- a/src/pilot/render/materials/surfaces.ts
++++ b/src/pilot/render/materials/surfaces.ts
+@@ -42,6 +42,12 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
+   float rFine = 1.0 - smoothstep(0.003, 0.008, fw);
+   float vert = step(abs(wn.y), 0.7);
+   float yf = wp.y - stuccoFloor(wp);
++  vec2 westRel=wp.xz-vec2(-194.62,82.22);
++  vec2 westDir=normalize(vec2(.859,-.512));
++  float ws=dot(westRel,westDir);
++  float wo=dot(westRel,vec2(-westDir.y,westDir.x));
++  bool westWall=ws>11.45 && ws<25.66 && wo>.78 && wo<1.92;
++  if(westWall) yf=wp.y-.59;
+   // tonal blotches: old lime coats, patched and re-washed
+   float big = fbm2(q * 0.33 + vPSeed * 17.0);
+   float blot = fbm2(q * 0.9 + 3.7 + vPSeed * 5.0);
+@@ -105,10 +111,16 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
+   float sill1 = (1.0 - smoothstep(0.0, 0.9, 0.82 - yf)) * step(yf, 0.82);
+   float sill2 = (1.0 - smoothstep(0.0, 1.4, 3.5 - yf)) * step(yf, 3.5) * step(1.8, yf);
+   float drip = run * max(sill1, sill2) * vert;
++  // W1: no hard-edged generic sill marks across a solid patio wall.
++  if(westWall) {
++    float fromCap=(ws<15.42?2.49:6.26)-wp.y;
++    drip=run*(1.-smoothstep(0.,.62,fromCap))*.46*vert;
++    if(ws<15.42) base*=1.-.21*exp(-abs(fromCap)*8.);
++  }
+   // streaks running down from the copings and lantern brackets (top of the ground floor)
+   float topRun = smoothstep(0.55, 0.85, vnoise2(vec2(q.x * 5.0, 3.0 + vPSeed * 7.0))) * smoothstep(1.4, 2.6, yf) * (1.0 - smoothstep(2.6, 3.2, yf));
+   topRun *= 0.5 + 0.5 * vnoise2(vec2(q.x * 9.0, q.y * 1.2));
+-  drip = max(drip, topRun * vert);
++  if(!westWall) drip = max(drip, topRun * vert);
+   base = mix(base, base * vec3(0.5, 0.43, 0.32), drip * 0.95);
+   // patches where the limewash has flaked off: crisp-edged, slightly sunken, greyer render beneath
+   float flakeN = fbm2(q * 2.4 + vPSeed * 11.0 + 31.0);
+@@ -465,6 +477,13 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
+   if(upperEva) {
+     grid=eva+vec2(0.0,0.19);
+   }
++  // W1: one grid over the old and new meshes. The transverse path
++  // and the Miguel portal trim mark the two changes of paving.
++  vec2 w1Axis=normalize(vec2(.859,-.512));
++  vec2 w1p=p-vec2(-194.62,82.22);
++  vec2 w1=vec2(dot(w1p,w1Axis),dot(w1p,vec2(-w1Axis.y,w1Axis.x)));
++  bool west=wp.y>.53 && w1.x>1.99 && w1.x<29.50 && abs(w1.y)<(w1.x<11.51?1.51:(w1.x<25.54?1.16:.84));
++  if(west) kind=1.0;
+   float rough = 0.9, h = 0.0, glaze = 0.0;
+   vec3 c;
+   if (kind > 0.5 && kind < 1.5) {
+@@ -475,7 +494,25 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
+     bool branch = abs(sg.y) < 0.76 && sg.x<31.5;
+     if (branch && sg.x >= 0.0) grid = sg;
+     float pitch = 0.42;
++    if(west) {
++      bool apron=w1.x<11.50;
++      pitch=apron?.40:.36;
++      grid=vec2(w1.x-(apron?10.10:11.50),w1.y+(apron?.92:.72)-1.5*pitch);
++      edgeD=(apron?1.035:.835)-abs(w1.y);
++      apronEdge=1.;
++    }
+     c = terracottaTile(grid + vec2(0.0,1.5 * pitch), pitch, 0.0, rough, h);
++    if(west) {
++      c*=vec3(.84,.90,.99);
++      Tile cell=tileLattice(grid+vec2(0.,1.5*pitch),vec2(pitch),0.);
++      float mortar=1.-smoothstep(.005,.010+g_fw,cell.edge);
++      float scale=fbm2(p*8.+hash21(cell.id)*13.);
++      c*=.84+.32*scale;
++      c=mix(c,vec3(.41,.385,.34)*(.8+.36*scale),mortar*resolved(.024));
++      if(w1.x>10.04 && w1.x<11.51 && w1.y< -1.02) c=vec3(.34,.32,.28);
++      if(w1.x>29.43) c=vec3(.30,.285,.26);
++      if(w1.x<10.10) c=mix(c,vec3(.65,.46,.32),.18+.16*vnoise2(p*4.));
++    }
+     float edge = 1.0 - smoothstep(0.115 - g_fw, 0.12 + g_fw, edgeD);
+     float border = edge * smoothstep(-0.01,0.025,apronEdge);
+     float grit = mix(0.5, vnoise2(p * 165.0),resolved(0.013));
+diff --git a/src/pilot/scene/architecture.ts b/src/pilot/scene/architecture.ts
+index 7ba762e..0e1e05e 100644
+--- a/src/pilot/scene/architecture.ts
++++ b/src/pilot/scene/architecture.ts
+@@ -1,5 +1,6 @@
+ import { buildSouth, lawns } from "./south";
+ import { middleDeck } from "./poolPlan";
++import { checkpoint, replaceBeds, replaceFront } from "../areas/W1/plan";
+ import garden from "../../../data/cervantes_garden_door.json";
+ import north from "../../../data/elena_north.json";
+ import walls from "../../../data/lane_walls.json";
+@@ -663,6 +664,11 @@ export function buildArchitecture(M: Mats): Architecture {
+         }
+         const passageWall = inRect(RECTS[0], mx, mz, 0.6) || inRect(RECTS[1], mx, mz, 0.8) || inRect(RECTS[3], mx, mz, 0.8);
+         if (passageWall) kind = "back";
++        // Keep procedural candidates in their original order for B0's seeded
++        // foliage stream. Discard only the geometry covered by the W1 front.
++        const replaced = replaceFront(mx,mz);
++        const undo = replaced ? checkpoint([...Object.values(B).map((m: MeshBuilder)=>m.idx),
++          IRON_SMOOTH,TILE_MOUTHS,lanterns,STAINS]) : undefined;
+         const e: EdgeInfo = { p, q, d, n, len, H, kind, lane };
+         // how deep the house runs behind this wall (for the roof pitch)
+         let depth = 0.2;
+@@ -690,6 +696,7 @@ export function buildArchitecture(M: Mats): Architecture {
+         } else if (pitched || kind === "lane" || kind === "pool") {
+           if (len > 0.8) eave(B, e, depth / 2 - 0.05);
+         } else if (len > 0.3) parapet(B, e);
++        undo?.();
+       }
+     }
+     // chimney on larger pitched houses
+@@ -1201,10 +1208,13 @@ export function buildArchitecture(M: Mats): Architecture {
+             const o = l.front + 0.13;
+             const c0 = a[0] + d[0] * ((s0 + s1) / 2) + n[0] * o;
+             const c1 = a[1] + d[1] * ((s0 + s1) / 2) + n[1] * o;
++            const undo = l.id==="cervantes" && replaceBeds(c0,c1)
++              ? checkpoint([B.stucco.idx,B.painted.idx]) : undefined;
+             const h = 1.85;
+             B.stucco.obox(c0, c1, d[0], d[1], s1 - s0, 0.26, -0.02, h);
+             B.painted.obox(c0, c1, d[0], d[1], s1 - s0 + 0.02, 0.32, h, h + 0.06);
+             B.painted.obox(c0, c1, d[0], d[1], s1 - s0, 0.2, h + 0.06, h + 0.12);
++            undo?.();
+             const pA: P2 = [a[0] + d[0] * s0 + n[0] * l.front, a[1] + d[1] * s0 + n[1] * l.front];
+             const pB: P2 = [a[0] + d[0] * s1 + n[0] * l.front, a[1] + d[1] * s1 + n[1] * l.front];
+             climbers.push({ p: pA, q: pB, n: [-n[0], -n[1]], top: h + 0.1 });
+@@ -1224,8 +1234,9 @@ export function buildArchitecture(M: Mats): Architecture {
+           const traced = l === EVA_LANE || l === SOUTH_LANE && (i > 0 || sm > 29.6 || sm < (side > 0 ? 18.6 : 10.0));
+           const lawnEdge = l.id === "cervantes" && side < 0 && alongSouth(kx,kz);
+           if (gardenGap || lawn || traced || lawnEdge) kerbOk = false;
+-          if (kerbOk && runK === null) runK = s;
+-          if (!kerbOk) flushK(s);
++          const newKerb = l.id === "cervantes" && replaceBeds(kx,kz);
++          if (kerbOk && !newKerb && runK === null) runK = s;
++          if (!kerbOk || newKerb) flushK(s);
+           const wx = a[0] + d[0] * sm + n[0] * (l.front + 0.15);
+           const wz = a[1] + d[1] * sm + n[1] * (l.front + 0.15);
+           let wallOk = !inMass(wx, wz) && !inPassage(wx, wz) && !onPaving(wx, wz, 0.3);
+diff --git a/src/pilot/scene/foliage.ts b/src/pilot/scene/foliage.ts
+index a497ad5..96076db 100644
+--- a/src/pilot/scene/foliage.ts
++++ b/src/pilot/scene/foliage.ts
+@@ -1,3 +1,4 @@
++import { checkpoint, replaceBeds, station } from "../areas/W1/plan";
+ import junction from "../../../data/elena_junction_details.json";
+ import bedsSouth from "../../../data/elena_south_beds.json";
+ import { lawns } from "./south";
+@@ -361,11 +362,19 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
+   leafBall(tx,1.65,tz,0.65,820,1,leafS,0.08);
+   obstacles.push({x:tx,z:tz,r:0.14});
+   // 1. Beds: clipped hedges, flowering shrubs, monstera / clivia clumps, fan palms (IMG_2686, 2540, 2973, 2967).
++  // The legacy generator shares one random stream across all areas.
++  // Consume replaced candidates so W1 cannot reshuffle B0's gardens.
++  const discardPlant = () => checkpoint([
++    ...[leafS,hedgeS,bigLeafS,bractS,flowerS,fanS,featherS,bladeS,tuftS,petalS,dryS,herbS]
++      .flatMap(sc=>[sc.mats,sc.cols]),
++    obstacles,emitters,cores,mounds,trunks,palmTrunks,hedgeCores,wires.idx
++  ]);
+   const beds = archi.beds;
+   let run = 0;
+   for (let i = 0; i < beds.length; i++) {
+     const b = beds[i];
+     if (b.width < 0.3) continue;
++    const undo=b.lane==="cervantes" && replaceBeds(b.x,b.z) ? discardPlant() : undefined;
+     const prev = beds[i - 1];
+     const contiguous = prev && prev.lane === b.lane && Math.hypot(prev.x - b.x, prev.z - b.z) < 0.9;
+     run = contiguous ? run + 1 : 0;
+@@ -479,6 +488,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
+       // low mounded ground cover
+       leafBall(b.x, 0.18, b.z, 0.3, 90, 0, leafS, 0.07);
+     }
++    undo?.();
+   }
+
+   // 1b. Blown petals and dry leaves tucked into the wall-floor corners of the walkway and Calle Miguel
+@@ -529,6 +539,8 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
+     if (len < 1) continue;
+     const ux = dx / len;
+     const uz = dz / len;
++    const [s,o]=station(...c.p);
++    const undo = s>8 && s<26.1 && Math.abs(o)<2.3 ? discardPlant() : undefined;
+     const masses = Math.max(1, Math.floor(len / 3.2));
+     for (let k = 0; k < masses; k++) {
+       if (rng() > 0.8 && c.base === undefined) continue;
+@@ -581,6 +593,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
+       }
+       emitters.push({ x: bx, z: bz, kind: "cicada" });
+     }
++    undo?.();
+   }
+
+   // 3. Trees and palms at the registry prop positions (public/map/skeleton.json props) and backdrop skyline.
+@@ -673,7 +686,10 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
+   tree(-157.2, 61.8, 4.0, 2.2, true);
+   tree(-139.0, 47.0, 5.0, 3.0, false);
+   tree(-166.5, 79.7, 4.2, 2.4, true);
+-  for (const [x, z, h] of [[-188.4, 75.6, 9], [-197.6, 59.5, 12], [-186.0, 31.0, 11.5], [-136.0, 30.0, 12.5], [-171.0, 92.0, 10.5], [-152.0, 90.0, 12], [-190.0, 12.0, 10]] as const) tallPalm(x, z, h);
++  const discardPalm=discardPlant();
++  tallPalm(-188.4,75.6,9); // superseded by the low fan palm in IMG_3088
++  discardPalm();
++  for (const [x, z, h] of [[-197.6, 59.5, 12], [-186.0, 31.0, 11.5], [-136.0, 30.0, 12.5], [-171.0, 92.0, 10.5], [-152.0, 90.0, 12], [-190.0, 12.0, 10]] as const) tallPalm(x, z, h);
+   for (const [x, z, h] of [[-187.5, 22.0, 9], [-187.0, 18.0, 8.5], [-133.5, 56.0, 8], [-178.0, 86.0, 9.5], [-160.5, 70.5, 8]] as const) cypress(x, z, h);
+   // bird of paradise and yucca by the pool
+   const agave = (x: number, z: number, s: number) => {
+diff --git a/src/pilot/scene/site.ts b/src/pilot/scene/site.ts
+index 00b90ac..5275d26 100644
+--- a/src/pilot/scene/site.ts
++++ b/src/pilot/scene/site.ts
+@@ -12,6 +12,7 @@ import { frameFrom, toLocal, toWorld, type Frame, type P2 } from "../util/geom";
+
+ import beds from "../../../data/elena_south_beds.json";
+ import north from "../../../data/elena_north.json";
++import { w1Ground } from "../areas/W1/plan";
+ import steps from "../../../data/cervantes_elena_steps.json";
+ import walkway from "../../../data/elena_walkway.json";
+ import gate from "../../../data/elena_gated_entry.json";
+@@ -168,6 +169,8 @@ export function evaHeight(a: number,c: number) {
+   return 0.5*a/sw.end;
+ }
+ export function groundY(x: number, z: number): number {
++  const w1 = w1Ground(x,z);
++  if (w1 !== undefined) return w1;
+   const [a, c] = toLocal(WALK, x, z);
+   if (a >= 0 && a <= WALK_LEN && Math.abs(c) <= WALK_HW) return walkwayFloorAt(a, c);
+   if (inEntrance(a, c)) return WALK_FLOOR + THRESHOLD;
+diff --git a/src/pilot/scene/world.ts b/src/pilot/scene/world.ts
+index ed924e3..a8a8de9 100644
+--- a/src/pilot/scene/world.ts
++++ b/src/pilot/scene/world.ts
+@@ -1,3 +1,5 @@
++import { buildW1 } from "../areas/W1";
++import { atGrille, b0Run, w1Walk } from "../areas/W1/plan";
+ import sw from "../../../data/middle_pool_steps.json";
+ import { inMiddlePool, onPoolDeck } from "./poolPlan";
+ import walkway from "../../../data/elena_walkway.json";
+@@ -144,7 +146,8 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
+   };
+   strip(RAMP, 0, RUN, -0.77, 0.02, 0, RISE);
+   RISERS.forEach((a,i) => strip(RAMP, a, RISERS[i+1] ?? RUN, 0.02, 0.77, RISE * (i+1) / RISERS.length));
+-  strip(RAMP, RUN, 39.4, -1.12, 1.12, RISE);
++  group.add(buildW1(M,gmat));
++  strip(RAMP, RUN, b0Run, -1.12, 1.12, RISE);
+   strip(MIGUEL, -0.9, MIGUEL_LEN, -MIGUEL_HW, MIGUEL_HW, RISE + 0.001);
+   // Southwest approach: IMG_2333 has steps only on the north half.
+   strip(EVA,0,sw.end,-0.64,sw.across[0],0,0.5);
+@@ -198,7 +201,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
+     const [eva,side] = toLocal(EVA,x,z);
+     if (eva>=0 && eva<sw.end && (side < -0.6 || side > sw.across[1]) && Math.abs(side)<1.4) return false;
+     if (eva>2.4 && eva<3.7 && Math.abs(side)>0.61 && Math.abs(side)<1.4) return false;
+-    if (!ok) return false;
++    if (atGrille(x,z) || (!ok && !w1Walk(x,z))) return false;
+     if (z>89 && z<101 && x<-134 && x>-140 &&
+         (pointInPoly(x,z,westPlanter) || distToPolyline(x,z,westPlanter)<0.22)) return false;
+     const [ia,ic] = toLocal(INNER,x,z);

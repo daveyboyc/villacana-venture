@@ -15,7 +15,7 @@ export function finishSwitch(scene: THREE.Scene): void {
   // Roam on the 3D map (shared.html) has its own buttons and says which light it wants on the canvas.
   const roam = query.get("compare") === "roam" && parent !== window && "connectRoam" in parent;
   // Play, the pilot's comparison and the exports keep their own look.
-  if (!canvas || query.get("weapon") === "shotgun" || (query.has("compare") && !roam) || query.has("export")) return;
+  if (!canvas || (query.has("compare") && !roam) || query.has("export")) return;
   const detailed = document.body.dataset.details === "1", phone = matchMedia("(max-width:900px), (max-height:500px)").matches;
   // Afterlight stands on the detailed model; on Layout the link opens plain Layout.
   let wanted = detailed ? read(query.get("finish")) : null, shown: Finish = null, failed = false;

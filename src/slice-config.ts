@@ -13,7 +13,6 @@ export type InspectQuery = {
 export type SliceConfig = {
   embedded: boolean;
   phoneInspect: boolean;
-  shotgunMode: boolean;
   layoutOnly: boolean;
   isAutomated: boolean;
   isSilviaStudy: boolean;
@@ -28,7 +27,6 @@ export type SliceConfig = {
   checkSurface: string | null;
   debugScene: boolean;
   batchParam: string | null;
-  lodScale: number;
   inspectQuery: InspectQuery | null;
   rawAt: string | null;
   rawLook: string | null;
@@ -43,7 +41,6 @@ export function isValidWalkingView(v: string | null): v is WalkingView {
 export function parseSliceConfig(search: string, phoneInspect: boolean): SliceConfig {
   const q = new URLSearchParams(search);
   const embedded = q.get("embedded") === "1";
-  const shotgunMode = q.get("weapon") === "shotgun";
   const detailMode = q.get("details");
   const layoutOnly = detailMode === "1" ? false : detailMode === "0" ? true : !phoneInspect;
   const isSilviaStudy = q.get("study") === "silvia";
@@ -70,7 +67,6 @@ export function parseSliceConfig(search: string, phoneInspect: boolean): SliceCo
   return {
     embedded,
     phoneInspect,
-    shotgunMode,
     layoutOnly,
     isAutomated,
     isSilviaStudy,
@@ -85,7 +81,6 @@ export function parseSliceConfig(search: string, phoneInspect: boolean): SliceCo
     checkSurface: q.get("checkSurface"),
     debugScene: q.has("debugScene"),
     batchParam: q.get("batch"),
-    lodScale: Number(q.get("lod") ?? 1),
     inspectQuery,
     rawAt: q.get("at"),
     rawLook: q.get("look"),

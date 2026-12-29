@@ -6,6 +6,7 @@ on:
 
 permissions:
   contents: write
+  actions: read # to see whether the live site is still publishing
   pull-requests: write
 
 concurrency:
@@ -44,7 +45,8 @@ jobs:
 
             Open this PR build on your phone:
 
-            **https://daveyboyc.github.io/villacana-venture/pr-${{ github.event.pull_request.number }}/**
+            - **Afterlight:** https://daveyboyc.github.io/villacana-venture/pr-${{ github.event.pull_request.number }}/afterlight
+            - **Base (3D model):** https://daveyboyc.github.io/villacana-venture/pr-${{ github.event.pull_request.number }}/base
 
             Updates on each push. Removed when the PR closes.
 

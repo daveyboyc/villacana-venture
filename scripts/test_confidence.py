@@ -27,7 +27,12 @@ class Confidence(unittest.TestCase):
         skeleton = json.loads((ROOT / 'public/map/skeleton.json').read_text())
         ids = {f['id'] for f in assign_photo_map.features(skeleton)}
         got = {f['id']: f for f in self.out['features']}
-        self.assertEqual(set(got), ids)
+        # A retired record is a tombstone that nothing draws, so it must stay off the overlay; every other feature is on it.
+        states = json.loads((ROOT / 'refs/graph.json').read_text())['modelState']
+        retired = {id for id, state in states.items() if 'retirement' in state}
+        self.assertIn('raised_terraces.json:middle-pool-curved-hedge-patio', retired)
+        self.assertFalse(set(got) & retired)
+        self.assertEqual(set(got), ids - retired)
         for f in got.values():
             self.assertIn(f['level'], build_confidence.LEVELS)
             self.assertTrue(f['why'])

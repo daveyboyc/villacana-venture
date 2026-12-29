@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 
 const json = path => JSON.parse(readFileSync(path,"utf8"));
 const all = process.argv.includes("--all");
-const url = new URL(process.argv.slice(2).find(a => a !== "--all") || "https://daveyboyc.github.io/villacana-venture/pr-377/pilot.html");
+const url = new URL(process.argv.slice(2).find(a => a !== "--all") || "https://daveyboyc.github.io/villacana-venture/pilot.html");
 url.search = "?cam=H1&t=midday&hud=0&q=performance";
 // Some pilot-only passages do not exist on the main model. Preserve their original cameras here.
 const starts = json("src/roam-starts.json").map(({pilot,...s})=>({...s,...pilot}));

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 88 51 40" width="1020" height="800">
+<title>Provisional Barraka beach route over the registry and Esri aerial</title>
+<rect x="8" y="88" width="51" height="40" fill="#142838"/>
+<image href="../../../../public/map/ground.jpg" x="-332.27" y="-98.38" width="430.36" height="430.37" opacity=".53"/>
+<polygon points="24.87,105.57 29.42,101.56 31.95,104.46 38.72,112.21 29.15,120.64 27.92,119.23 19.85,109.99" fill="#2e3d52" stroke="#fff" stroke-width=".18"/>
+<polyline points="0.97,129.83 17.6,109.2 20.79,102.36 28.87,96.28" fill="none" stroke="#df908a" stroke-width="3"/>
+<path d="M28.87 96.28 L31 101" stroke="#ffc5a6" stroke-width="1.8" stroke-dasharray=".4 .2"/>
+<path d="M31 101 L36 107 L43 115" stroke="#81d3a9" stroke-width="1.65" fill="none"/>
+<path d="M43 115 L45 117.25" stroke="#fedda9" stroke-width="1.2"/>
+<g fill="#fbca62"><circle cx="36" cy="102" r=".7"/><circle cx="39" cy="105.7" r=".7"/></g>
+<g fill="white" font-family="sans-serif" font-size="1">
+<text x="10" y="90.5">N ↑   |   +x east, +z south   |   Esri World Imagery</text>
+<text x="17" y="96">P2 / Picasso</text><text x="32" y="99">Inferred apron</text>
+<text x="37.2" y="102.3">Sign (36,102)</text><text x="40.2" y="106">Cooking boat</text>
+<text x="25" y="110">Barraka</text><text x="24" y="111.4">registry ring</text>
+<text x="41" y="110">Timber 1.65 m</text><text x="46" y="117.6">B3B return</text>
+<path d="M10 124 h10" stroke="white" stroke-width=".22"/><text x="10" y="123">10 m</text>
+<text x="24" y="124.4">Estimated route · placement unapproved</text></g></svg>

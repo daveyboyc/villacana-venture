@@ -1,0 +1,155 @@
+{
+  "frames": [
+    {
+      "id": "W1",
+      "detail": [
+        1,
+        0
+      ],
+      "objects": 215,
+      "geometries": 156,
+      "textures": 32,
+      "calls": 90,
+      "ms": 19291
+    },
+    {
+      "id": "D2",
+      "detail": [
+        1,
+        0
+      ],
+      "objects": 215,
+      "geometries": 159,
+      "textures": 34,
+      "calls": 108,
+      "ms": 9857
+    },
+    {
+      "id": "W2",
+      "detail": [
+        1,
+        0
+      ],
+      "objects": 215,
+      "geometries": 159,
+      "textures": 34,
+      "calls": 94,
+      "ms": 5480
+    },
+    {
+      "id": "D2R",
+      "detail": [
+        1,
+        0
+      ],
+      "objects": 215,
+      "geometries": 167,
+      "textures": 36,
+      "calls": 137,
+      "ms": 9252
+    },
+    {
+      "id": "W1",
+      "detail": [
+        1,
+        0
+      ],
+      "objects": 215,
+      "geometries": 167,
+      "textures": 36,
+      "calls": 90,
+      "ms": 5347
+    },
+    {
+      "id": "D2",
+      "detail": [
+        1,
+        0
+      ],
+      "objects": 215,
+      "geometries": 167,
+      "textures": 36,
+      "calls": 108,
+      "ms": 4536
+    },
+    {
+      "id": "W2",
+      "detail": [
+        1,
+        0
+      ],
+      "objects": 215,
+      "geometries": 167,
+      "textures": 36,
+      "calls": 94,
+      "ms": 3781
+    },
+    {
+      "id": "D2R",
+      "detail": [
+        1,
+        0
+      ],
+      "objects": 215,
+      "geometries": 167,
+      "textures": 36,
+      "calls": 137,
+      "ms": 6731
+    },
+    {
+      "id": "W1",
+      "detail": [
+        1,
+        0
+      ],
+      "objects": 215,
+      "geometries": 167,
+      "textures": 36,
+      "calls": 90,
+      "ms": 3743
+    },
+    {
+      "id": "D2",
+      "detail": [
+        1,
+        0
+      ],
+      "objects": 215,
+      "geometries": 167,
+      "textures": 36,
+      "calls": 108,
+      "ms": 4322
+    },
+    {
+      "id": "W2",
+      "detail": [
+        1,
+        0
+      ],
+      "objects": 215,
+      "geometries": 167,
+      "textures": 36,
+      "calls": 94,
+      "ms": 5087
+    },
+    {
+      "id": "D2R",
+      "detail": [
+        1,
+        0
+      ],
+      "objects": 215,
+      "geometries": 167,
+      "textures": 36,
+      "calls": 137,
+      "ms": 6858
+    }
+  ],
+  "disposals": 0,
+  "outside": 0,
+  "error": 0.008000009059906055,
+  "steps": 11185,
+  "loopCount": 11,
+  "emitters": 69,
+  "browser": "156.0.8078.79"
+}

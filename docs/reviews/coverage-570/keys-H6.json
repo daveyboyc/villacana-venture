@@ -1,0 +1,29 @@
+{
+ "method": "goHero",
+ "path": "/afterlight?cam=H6&autostart=1&q=performance&t=midday",
+ "viewport": {
+  "width": 768,
+  "height": 432
+ },
+ "touch": false,
+ "browser": "156.0.8078.79",
+ "errors": [],
+ "shots": {
+  "start": {
+   "frames": 45,
+   "region": "elena",
+   "x": -153.77,
+   "y": 0,
+   "z": 38.905,
+   "eye": [
+    -153.77,
+    1.623846117951931,
+    38.905
+   ],
+   "yaw": 325,
+   "pitch": -8,
+   "fov": 62
+  }
+ },
+ "traces": []
+}

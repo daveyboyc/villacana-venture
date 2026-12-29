@@ -380,7 +380,9 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "south_pool.json:south-pool-seaward-level"
+   "south_pool.json:south-pool-seaward-level",
+   "plain_fronts.json:south-pool-front-west-sea-end",
+   "south_pool_fronts.json:west-sea-end"
   ],
   "looksAt": [
    -88.4,
@@ -586,7 +588,10 @@
   },
   "citedBy": [
    "middle_pool.json:middle-pool-shower",
-   "raised_terraces.json:middle-pool-north-terrace"
+   "raised_terraces.json:middle-pool-north-terrace",
+   "ground_plan_middle_pool.json:middle-pool-north-path",
+   "ground_plan_middle_pool.json:middle-pool-north-garden",
+   "ground_plan_middle_pool.json:middle-pool-north-front-patio"
   ],
   "looksAt": [
    -128.5,
@@ -628,7 +633,10 @@
   },
   "citedBy": [
    "middle_pool.json:middle-pool-shower",
-   "raised_terraces.json:middle-pool-north-terrace"
+   "raised_terraces.json:middle-pool-north-terrace",
+   "ground_plan_middle_pool.json:middle-pool-north-path",
+   "ground_plan_middle_pool.json:middle-pool-north-garden",
+   "ground_plan_middle_pool.json:middle-pool-north-front-patio"
   ],
   "looksAt": [
    -128.5,
@@ -680,6 +688,7 @@
   "looksAtFeatures": [
    "pool_decks.json:middle-deck",
    "backdrop.json:aerial-trees",
+   "ground_plan_middle_pool.json:middle-pool-north-lawn",
    "pool:middle"
   ]
  },
@@ -803,6 +812,7 @@
   },
   "citedBy": [
    "elena_north.json:elena-north-tree-bed-2",
+   "elena_north.json:elena-north-west-lower-bed",
    "elena_north.json:elena-north-planter-box-1",
    "elena_north.json:elena-north-planter-box-2"
   ],
@@ -945,6 +955,7 @@
    "elena_north.json:elena-north-garden-wall",
    "elena_north.json:elena-north-window-return",
    "elena_north.json:elena-north-tree-bed-1",
+   "elena_north.json:elena-north-west-lower-bed",
    "elena_north.json:elena-north-planter-box-1",
    "elena_north.json:elena-north-planter-box-2",
    "elena_north.json:elena-north-garden-door-path"
@@ -991,7 +1002,10 @@
   },
   "citedBy": [
    "building:6265201UF1366N_part5",
-   "elena_gated_entry.json:elena-gated-entry"
+   "elena_gated_entry.json:elena-gated-entry",
+   "elena_walkway.json:elena-walkway-wall-details",
+   "elena_walkway.json:elena-walkway-court-kerbs",
+   "elena_walkway.json:elena-walkway-court-beds"
   ],
   "looksAt": [
    -166.148,
@@ -1000,7 +1014,9 @@
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
    "elena_gated_entry.json:elena-gated-entry",
-   "backdrop.json:aerial-trees"
+   "backdrop.json:aerial-trees",
+   "elena_walkway.json:elena-walkway-court-beds",
+   "elena_walkway.json:elena-walkway-court-kerbs"
   ],
   "subject": "Private paired gates 36/34 west of the covered walkway"
  },
@@ -1032,7 +1048,9 @@
   },
   "citedBy": [
    "building:6265201UF1366N_part5",
-   "elena_gated_entry.json:elena-gated-entry"
+   "elena_gated_entry.json:elena-gated-entry",
+   "elena_walkway.json:elena-walkway-wall-details",
+   "elena_walkway.json:elena-walkway-east-bay-doors"
   ],
   "looksAt": [
    -153.0,
@@ -1040,10 +1058,10 @@
   ],
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
+   "elena_north.json:elena-north-west-lower-bed",
    "elena_lane_paving.json:elena-north-three-column",
    "street:elena-north",
-   "backdrop.json:aerial-trees",
-   "elena_walkway.json:elena-walkway-steps-ramp"
+   "backdrop.json:aerial-trees"
   ],
   "subject": "Opposite exit of the covered passage onto Calle Elena",
   "headingOff": 101
@@ -1164,6 +1182,7 @@
    "backdrop.json:aerial-trees",
    "pool_decks.json:north-deck",
    "raised_terraces.json:north-pool-north-patios",
+   "raised_terraces.json:north-pool-gateway-patio",
    "ground_plan_north_pool.json:north-pool-lawn",
    "ground_plan_north_pool.json:north-pool-lawn-path",
    "ground_plan_north_pool.json:calle-isabel-crazy-paving",
@@ -1298,6 +1317,9 @@
   },
   "citedBy": [
    "raised_terraces.json:north-pool-north-patios",
+   "raised_terraces.json:north-pool-gateway-patio",
+   "raised_terraces.json:north-pool-gateway-west-bed",
+   "ground_plan_north_pool.json:north-pool-patio-front-paving",
    "plain_fronts.json:north-pool-station-row",
    "plain_fronts.json:north-pool-station-near",
    "plain_fronts.json:north-pool-station-parapet",
@@ -1312,9 +1334,10 @@
   ],
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
+   "ground_plan_north_pool.json:north-pool-patio-front-paving",
    "ground_plan_north_pool.json:north-pool-lawn",
    "backdrop.json:aerial-trees",
-   "pool_decks.json:north-deck"
+   "raised_terraces.json:north-pool-gateway-patio"
   ],
   "subject": "The north pool garden below the roof",
   "headingOff": 60
@@ -1369,7 +1392,8 @@
   "looksAtFeatures": [
    "ground_plan_north_pool.json:north-pool-lawn",
    "backdrop.json:aerial-trees",
-   "pool_decks.json:north-deck"
+   "pool_decks.json:north-deck",
+   "ground_plan_north_pool.json:north-pool-patio-front-paving"
   ],
   "subject": "The north pool garden and path below the roof"
  },
@@ -1604,9 +1628,9 @@
   ],
   "looksAtBasis": "estimated 12 m along the heading",
   "looksAtFeatures": [
-   "elena_walkway.json:elena-walkway-floor",
    "elena_walkway.json:elena-walkway-wall-details",
-   "backdrop.json:aerial-trees",
+   "elena_walkway.json:elena-walkway-floor",
+   "elena_walkway.json:elena-walkway-east-bay-doors",
    "elena_walkway.json:elena-walkway-steps-ramp"
   ]
  },
@@ -2503,7 +2527,9 @@
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
+   "ground_plan_middle_pool.json:middle-pool-north-lawn",
    "street:eva",
+   "ground_plan_middle_pool.json:middle-pool-north-path",
    "backdrop.json:aerial-trees"
   ]
  },
@@ -2534,7 +2560,8 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "middle_pool.json:middle-pool-west-planter"
+   "middle_pool.json:middle-pool-west-planter",
+   "raised_terraces.json:middle-pool-oleander-bed"
   ],
   "looksAt": [
    -125.4,
@@ -2893,8 +2920,8 @@
   "looksAtFeatures": [
    "elena_walkway.json:elena-walkway-steps-ramp",
    "backdrop.json:aerial-trees",
-   "elena_walkway.json:elena-walkway-floor",
-   "elena_lane_paving.json:elena-north-three-column"
+   "elena_portal_fittings.json:elena-portal-fittings",
+   "elena_walkway.json:elena-walkway-floor"
   ],
   "subject": "The CALLE ELENA plaque in the covered walkway"
  },
@@ -2925,7 +2952,11 @@
    "trust": "checked against photo content"
   },
   "citedBy": [
-   "building:6265201UF1366N_part5"
+   "building:6265201UF1366N_part5",
+   "elena_walkway.json:elena-walkway-floor",
+   "elena_walkway.json:elena-walkway-wall-details",
+   "elena_walkway.json:elena-walkway-court-kerbs",
+   "elena_walkway.json:elena-walkway-court-beds"
   ],
   "looksAt": [
    -157.8,
@@ -2933,9 +2964,10 @@
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
+   "elena_walkway.json:elena-walkway-wall-details",
    "elena_walkway.json:elena-walkway-floor",
    "backdrop.json:aerial-trees",
-   "elena_walkway.json:elena-walkway-wall-details"
+   "elena_walkway.json:elena-walkway-east-bay-doors"
   ]
  },
  {
@@ -2964,7 +2996,9 @@
    "altitude": 7.3,
    "trust": "checked against photo content"
   },
-  "citedBy": [],
+  "citedBy": [
+   "elena_walkway.json:elena-walkway-wall-details"
+  ],
   "looksAt": [
    -158.0,
    44.1
@@ -2972,7 +3006,9 @@
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
    "backdrop.json:aerial-trees",
-   "elena_walkway.json:elena-walkway-floor"
+   "elena_walkway.json:elena-walkway-wall-details",
+   "elena_walkway.json:elena-walkway-floor",
+   "elena_walkway.json:elena-walkway-east-bay-doors"
   ]
  },
  {
@@ -4982,7 +5018,11 @@
   "citedBy": [
    "middle_pool.json:middle-pool-west-planter",
    "middle_pool_north.json:middle-pool-north-planter-cap",
-   "middle_pool_north.json:middle-pool-north-white-steps"
+   "middle_pool_north.json:middle-pool-north-white-steps",
+   "raised_terraces.json:middle-pool-north-terrace",
+   "raised_terraces.json:middle-pool-nw-hedge-bed",
+   "ground_plan_middle_pool.json:middle-pool-north-lawn",
+   "ground_plan_middle_pool.json:middle-pool-north-path"
   ],
   "looksAt": [
    -133.0,
@@ -4990,6 +5030,7 @@
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
+   "ground_plan_middle_pool.json:middle-pool-north-lawn",
    "pool_decks.json:middle-deck",
    "pool:middle",
    "backdrop.json:aerial-trees"
@@ -5031,7 +5072,8 @@
    "middle_pool_north.json:middle-pool-north-planter-cap",
    "middle_pool_north.json:middle-pool-north-door-wall",
    "middle_pool_north.json:middle-pool-north-pergola",
-   "middle_pool_north.json:middle-pool-north-white-steps"
+   "middle_pool_north.json:middle-pool-north-white-steps",
+   "raised_terraces.json:middle-pool-nw-hedge-bed"
   ],
   "looksAt": [
    -136.0,
@@ -5039,10 +5081,10 @@
   ],
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
+   "ground_plan_middle_pool.json:middle-pool-north-lawn",
    "backdrop.json:aerial-trees",
    "pool_decks.json:middle-deck",
-   "elena_lane_paving.json:elena-south-three-column",
-   "street:elena-south"
+   "elena_lane_paving.json:elena-south-three-column"
   ],
   "subject": "Middle pool west stone path, round drain, planter and separate deck lid"
  },
@@ -5075,6 +5117,8 @@
   "citedBy": [
    "middle_pool_sw_gateway.json:middle-pool-sw-gateway",
    "middle_pool.json:middle-pool-west-planter",
+   "raised_terraces.json:middle-pool-oleander-bed",
+   "raised_terraces.json:middle-pool-sw-hedge-bed",
    "steps:middle-pool-sw-steps"
   ],
   "looksAt": [
@@ -5085,8 +5129,8 @@
   "looksAtFeatures": [
    "backdrop.json:aerial-trees",
    "plain_fronts.json:eva-west-south-row",
-   "street:eva",
-   "raised_terraces.json:middle-pool-oleander-bed"
+   "raised_terraces.json:middle-pool-sw-hedge-bed",
+   "street:eva"
   ]
  },
  {
@@ -5351,6 +5395,7 @@
   "looksAtFeatures": [
    "eva_walled_lawn.json:eva-walled-lawn",
    "backdrop.json:aerial-trees",
+   "ground_plan_middle_pool.json:middle-pool-north-garden",
    "middle_pool.json:middle-pool-east-gateway"
   ],
   "subject": "White-walled lawn corner northwest of middle pool east gateway; trained bougainvillea and green bollard"
@@ -5426,7 +5471,12 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "raised_terraces.json:middle-pool-curved-hedge-patio"
+   "raised_terraces.json:middle-pool-north-terrace",
+   "raised_terraces.json:middle-pool-curved-hedge-patio",
+   "ground_plan_middle_pool.json:middle-pool-north-lawn",
+   "ground_plan_middle_pool.json:middle-pool-north-path",
+   "ground_plan_middle_pool.json:middle-pool-north-garden",
+   "ground_plan_middle_pool.json:middle-pool-north-front-patio"
   ],
   "looksAt": [
    -123.4,
@@ -5434,8 +5484,10 @@
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
+   "ground_plan_middle_pool.json:middle-pool-north-lawn",
+   "ground_plan_middle_pool.json:middle-pool-north-path",
    "backdrop.json:aerial-trees",
-   "raised_terraces.json:middle-pool-curved-hedge-patio"
+   "ground_plan_middle_pool.json:middle-pool-north-garden"
   ]
  },
  {
@@ -5656,7 +5708,24 @@
   "citedBy": [
    "paseo_wall.json:paseo-retaining-wall",
    "south_pool.json:south-pool-seaward-level",
-   "paseo_details.json:paseo-pool-hedge"
+   "paseo_details.json:paseo-pool-hedge",
+   "plain_fronts.json:south-pool-front-west-north-end-balcony",
+   "plain_fronts.json:south-pool-front-west-north-end",
+   "plain_fronts.json:south-pool-front-east-loggia",
+   "plain_fronts.json:south-pool-front-east-north-end",
+   "plain_fronts.json:south-pool-front-north-paired-doors",
+   "plain_fronts.json:south-pool-front-north-long-balcony",
+   "south_pool_fronts.json:west-north-end-balcony",
+   "south_pool_fronts.json:west-north-end",
+   "south_pool_fronts.json:east-loggia",
+   "south_pool_fronts.json:east-north-end",
+   "south_pool_fronts.json:north-single-door",
+   "south_pool_fronts.json:north-paired-doors",
+   "south_pool_fronts.json:north-long-balcony",
+   "south_pool_fronts.json:east-loggia-hedge",
+   "south_pool_fronts.json:east-north-hedge",
+   "south_pool_fronts.json:north-row-climber",
+   "south_pool_fronts.json:north-row-bougainvillea"
   ],
   "looksAt": [
    -80.5,
@@ -5701,7 +5770,8 @@
    "paseo_details.json:paseo-pool-hedge",
    "paseo_details.json:paseo-east-windbreak",
    "paseo_details.json:paseo-white-lamp-3",
-   "paseo_details.json:paseo-white-lamp-4"
+   "paseo_details.json:paseo-white-lamp-4",
+   "south_pool_fronts.json:east-turret"
   ],
   "looksAt": [
    -72.8,
@@ -6129,7 +6199,9 @@
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
    "elena_gated_entry.json:elena-gated-entry",
-   "backdrop.json:aerial-trees"
+   "backdrop.json:aerial-trees",
+   "elena_walkway.json:elena-walkway-court-beds",
+   "elena_walkway.json:elena-walkway-court-kerbs"
   ],
   "subject": "The gated tiled entry west of the covered walkway"
  },
@@ -6207,7 +6279,8 @@
    "elena_north.json:elena-north-patio-east",
    "elena_north.json:elena-north-patio-divider",
    "elena_north.json:elena-north-planter-west",
-   "elena_north.json:elena-north-visible-patio-floor"
+   "elena_north.json:elena-north-visible-patio-floor",
+   "ground_plan_north_pool.json:elena-gateway-approach-paving"
   ],
   "looksAt": [
    -159.3,
@@ -6218,7 +6291,7 @@
    "elena_lane_paving.json:elena-north-three-column",
    "street:elena-north",
    "elena_north.json:elena-north-gateway",
-   "backdrop.json:aerial-trees"
+   "ground_plan_north_pool.json:elena-gateway-approach-paving"
   ],
   "subject": "The arched gateway at the north end of Elena"
  },
@@ -7164,7 +7237,6 @@
   },
   "citedBy": [
    "elena_walkway.json:elena-walkway-floor",
-   "elena_walkway.json:elena-walkway-steps-ramp",
    "elena_walkway.json:elena-walkway-wall-details"
   ],
   "looksAt": [
@@ -7207,9 +7279,7 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "elena_walkway.json:elena-walkway-floor",
-   "elena_walkway.json:elena-walkway-steps-ramp",
-   "elena_walkway.json:elena-walkway-wall-details"
+   "elena_walkway.json:elena-walkway-floor"
   ],
   "looksAt": [
    -155.6,
@@ -7219,8 +7289,8 @@
   "looksAtFeatures": [
    "backdrop.json:aerial-trees",
    "elena_walkway.json:elena-walkway-floor",
-   "elena_walkway.json:elena-walkway-wall-details",
-   "elena_walkway.json:elena-walkway-steps-ramp"
+   "elena_walkway.json:elena-walkway-steps-ramp",
+   "elena_north.json:elena-north-west-lower-bed"
   ]
  },
  {
@@ -7293,7 +7363,6 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "elena_walkway.json:elena-walkway-floor",
    "elena_walkway.json:elena-walkway-steps-ramp",
    "elena_walkway.json:elena-walkway-wall-details"
   ],
@@ -7305,8 +7374,8 @@
   "looksAtFeatures": [
    "elena_walkway.json:elena-walkway-floor",
    "backdrop.json:aerial-trees",
-   "elena_walkway.json:elena-walkway-wall-details",
-   "elena_walkway.json:elena-walkway-steps-ramp"
+   "elena_walkway.json:elena-walkway-steps-ramp",
+   "elena_walkway.json:elena-walkway-east-bay-doors"
   ],
   "subject": "Steps and ramp at the east mouth of the covered Elena walkway"
  },
@@ -7376,7 +7445,9 @@
    "altitude": 7.4,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "elena_portal_fittings.json:elena-portal-fittings"
+  ],
   "looksAt": [
    -153.0,
    49.7
@@ -9114,15 +9185,22 @@
    "altitude": 4.9,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "ground_plan_middle_pool.json:middle-pool-north-lawn",
+   "ground_plan_middle_pool.json:middle-pool-north-path",
+   "ground_plan_middle_pool.json:middle-pool-north-garden",
+   "ground_plan_middle_pool.json:middle-pool-north-front-patio"
+  ],
   "looksAt": [
    -122.5,
    81.5
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
+   "ground_plan_middle_pool.json:middle-pool-north-garden",
    "backdrop.json:aerial-trees",
-   "raised_terraces.json:middle-pool-curved-hedge-patio"
+   "raised_terraces.json:middle-pool-curved-hedge-patio",
+   "ground_plan_middle_pool.json:middle-pool-north-path"
   ]
  },
  {
@@ -9535,8 +9613,8 @@
   "looksAtFeatures": [
    "elena_lane_paving.json:elena-north-three-column",
    "street:elena-north",
-   "elena_north.json:elena-north-gateway",
-   "backdrop.json:aerial-trees"
+   "ground_plan_north_pool.json:elena-gateway-approach-paving",
+   "elena_north.json:elena-north-gateway"
   ],
   "subject": "Arched gateway at the north end of Elena"
  },
@@ -9577,8 +9655,8 @@
   "looksAtFeatures": [
    "elena_lane_paving.json:elena-north-three-column",
    "street:elena-north",
-   "elena_north.json:elena-north-gateway",
-   "backdrop.json:aerial-trees"
+   "ground_plan_north_pool.json:elena-gateway-approach-paving",
+   "elena_north.json:elena-north-gateway"
   ],
   "subject": "Arched gateway at the north end of Elena"
  },
@@ -9618,8 +9696,8 @@
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
    "elena_walkway.json:elena-walkway-steps-ramp",
+   "elena_portal_fittings.json:elena-portal-fittings",
    "backdrop.json:aerial-trees",
-   "elena_walkway.json:elena-walkway-wall-details",
    "elena_lane_paving.json:elena-north-three-column"
   ],
   "subject": "East portal steps, ramp and plaque of the Elena covered walkway"
@@ -9653,9 +9731,9 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "elena_walkway.json:elena-walkway-floor",
    "elena_walkway.json:elena-walkway-steps-ramp",
-   "elena_walkway.json:elena-walkway-wall-details"
+   "elena_walkway.json:elena-walkway-wall-details",
+   "elena_walkway.json:elena-walkway-east-bay-doors"
   ],
   "looksAt": [
    -155.0,
@@ -9665,8 +9743,8 @@
   "looksAtFeatures": [
    "elena_walkway.json:elena-walkway-steps-ramp",
    "backdrop.json:aerial-trees",
-   "elena_walkway.json:elena-walkway-floor",
-   "elena_lane_paving.json:elena-north-three-column"
+   "elena_portal_fittings.json:elena-portal-fittings",
+   "elena_walkway.json:elena-walkway-floor"
   ],
   "subject": "East portal steps and ramp of the Calle Elena covered walkway",
   "headingOff": 67
@@ -9701,7 +9779,8 @@
   "citedBy": [
    "elena_walkway.json:elena-walkway-floor",
    "elena_walkway.json:elena-walkway-steps-ramp",
-   "elena_walkway.json:elena-walkway-wall-details"
+   "elena_walkway.json:elena-walkway-wall-details",
+   "elena_walkway.json:elena-walkway-east-bay-doors"
   ],
   "looksAt": [
    -162.0,
@@ -9711,7 +9790,8 @@
   "looksAtFeatures": [
    "elena_walkway.json:elena-walkway-floor",
    "backdrop.json:aerial-trees",
-   "elena_gated_entry.json:elena-gated-entry"
+   "elena_gated_entry.json:elena-gated-entry",
+   "elena_walkway.json:elena-walkway-court-kerbs"
   ],
   "subject": "Calle Elena covered walkway towards its west arch"
  },
@@ -9744,8 +9824,9 @@
   },
   "citedBy": [
    "elena_walkway.json:elena-walkway-floor",
-   "elena_walkway.json:elena-walkway-steps-ramp",
-   "elena_walkway.json:elena-walkway-wall-details"
+   "elena_walkway.json:elena-walkway-wall-details",
+   "elena_walkway.json:elena-walkway-court-kerbs",
+   "elena_walkway.json:elena-walkway-court-beds"
   ],
   "looksAt": [
    -162.0,
@@ -9755,7 +9836,8 @@
   "looksAtFeatures": [
    "elena_walkway.json:elena-walkway-floor",
    "backdrop.json:aerial-trees",
-   "elena_gated_entry.json:elena-gated-entry"
+   "elena_gated_entry.json:elena-gated-entry",
+   "elena_walkway.json:elena-walkway-court-kerbs"
   ],
   "subject": "Covered walkway towards its west arch"
  },
@@ -9787,7 +9869,12 @@
    "altitude": 7.2,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "elena_walkway.json:elena-walkway-floor",
+   "elena_walkway.json:elena-walkway-wall-details",
+   "elena_walkway.json:elena-walkway-court-kerbs",
+   "elena_walkway.json:elena-walkway-court-beds"
+  ],
   "looksAt": [
    -166.1,
    45.1
@@ -9795,7 +9882,9 @@
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
    "elena_gated_entry.json:elena-gated-entry",
-   "backdrop.json:aerial-trees"
+   "backdrop.json:aerial-trees",
+   "elena_walkway.json:elena-walkway-court-beds",
+   "elena_walkway.json:elena-walkway-court-kerbs"
   ],
   "subject": "Paired private gates 36/34 beyond the walkway arch"
  },
@@ -9825,7 +9914,9 @@
    "altitude": 7.2,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "elena_walkway.json:elena-walkway-wall-details"
+  ],
   "looksAt": [
    -153.1,
    48.3
@@ -9861,7 +9952,9 @@
    "altitude": 6.7,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "elena_walkway.json:elena-walkway-wall-details"
+  ],
   "looksAt": [
    -153.4,
    50.8
@@ -10027,7 +10120,9 @@
    "altitude": 10.5,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "elena_walkway.json:elena-walkway-wall-details"
+  ],
   "looksAt": [
    -155.9,
    43.1
@@ -10035,6 +10130,7 @@
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
    "backdrop.json:aerial-trees",
+   "elena_walkway.json:elena-walkway-east-bay-doors",
    "elena_walkway.json:elena-walkway-floor",
    "elena_walkway.json:elena-walkway-wall-details"
   ]
@@ -10067,17 +10163,19 @@
    "altitude": 10.5,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "elena_walkway.json:elena-walkway-wall-details"
+  ],
   "looksAt": [
    -153.0,
    40.5
   ],
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
+   "elena_north.json:elena-north-west-lower-bed",
    "elena_lane_paving.json:elena-north-three-column",
    "street:elena-north",
-   "backdrop.json:aerial-trees",
-   "elena_walkway.json:elena-walkway-steps-ramp"
+   "backdrop.json:aerial-trees"
   ],
   "subject": "East portal of the Elena covered walkway looking out to the lane",
   "headingOff": 49
@@ -13977,7 +14075,19 @@
    "altitude": 6.5,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "plain_fronts.json:south-pool-front-west-sea-end",
+   "plain_fronts.json:south-pool-front-west-grille-house",
+   "plain_fronts.json:south-pool-front-west-arcade",
+   "plain_fronts.json:south-pool-front-west-terrace-house",
+   "plain_fronts.json:south-pool-front-west-timber-balcony",
+   "south_pool_fronts.json:west-sea-end",
+   "south_pool_fronts.json:west-grille-house",
+   "south_pool_fronts.json:west-arcade",
+   "south_pool_fronts.json:west-terrace-house",
+   "south_pool_fronts.json:west-timber-balcony",
+   "south_pool_fronts.json:west-tall-shrub"
+  ],
   "looksAt": [
    -82.1,
    183.7
@@ -14237,7 +14347,12 @@
    205.5
   ],
   "looksAtBasis": "estimated 6 m along the heading",
-  "looksAtFeatures": []
+  "looksAtFeatures": [
+   "plain_fronts.json:south-pool-front-west-grille-house",
+   "south_pool_fronts.json:west-grille-house",
+   "south_pool_fronts.json:west-round-shrub",
+   "south_pool_fronts.json:west-strap-leaves"
+  ]
  },
  {
   "id": "IMG_2642.jpg",
@@ -14271,7 +14386,20 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "south_pool_passage.json:south-pool-dali-passage"
+   "south_pool_passage.json:south-pool-dali-passage",
+   "plain_fronts.json:south-pool-front-east-picture-window",
+   "south_pool_fronts.json:east-picture-window",
+   "south_pool_fronts.json:east-paired-doors",
+   "south_pool_fronts.json:east-corner-side",
+   "south_pool_fronts.json:west-gate-hedge-sea",
+   "south_pool_fronts.json:west-gate-hedge-north",
+   "south_pool_fronts.json:east-corner-hedge",
+   "south_pool_fronts.json:east-middle-hedge",
+   "south_pool_fronts.json:east-corner-climber",
+   "south_pool_fronts.json:east-middle-climber",
+   "south_pool_fronts.json:turret-bougainvillea",
+   "south_pool_fronts.json:east-corner-terrace",
+   "south_pool_fronts.json:east-candelabra"
   ],
   "looksAt": [
    -90.6,
@@ -14310,7 +14438,14 @@
    "altitude": 5.1,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "south_pool_fronts.json:east-corner-side",
+   "south_pool_fronts.json:turret-shrub-west",
+   "south_pool_fronts.json:turret-shrub-middle",
+   "south_pool_fronts.json:east-corner-terrace",
+   "south_pool_fronts.json:east-turret",
+   "south_pool_fronts.json:east-candelabra"
+  ],
   "looksAt": [
    -81.1,
    196.4
@@ -14348,7 +14483,9 @@
    "altitude": 6.2,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "south_pool_fronts.json:east-turret"
+  ],
   "looksAt": [
    -72.7,
    196.7
@@ -14389,7 +14526,26 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "south_pool_passage.json:south-pool-dali-passage"
+   "south_pool_passage.json:south-pool-dali-passage",
+   "plain_fronts.json:south-pool-front-west-sea-end",
+   "plain_fronts.json:south-pool-front-west-grille-house",
+   "plain_fronts.json:south-pool-front-west-arcade",
+   "plain_fronts.json:south-pool-front-west-terrace-house",
+   "plain_fronts.json:south-pool-front-west-timber-balcony",
+   "plain_fronts.json:south-pool-front-west-north-end-balcony",
+   "south_pool_fronts.json:west-sea-end",
+   "south_pool_fronts.json:west-grille-house",
+   "south_pool_fronts.json:west-arcade",
+   "south_pool_fronts.json:west-terrace-house",
+   "south_pool_fronts.json:west-timber-balcony",
+   "south_pool_fronts.json:west-north-end-balcony",
+   "south_pool_fronts.json:west-gate-hedge-sea",
+   "south_pool_fronts.json:west-gate-hedge-north",
+   "south_pool_fronts.json:west-terrace-hedge",
+   "south_pool_fronts.json:west-round-shrub",
+   "south_pool_fronts.json:west-strap-leaves",
+   "south_pool_fronts.json:west-tall-shrub",
+   "south_pool_fronts.json:west-balcony-climber"
   ],
   "looksAt": [
    -81.1,
@@ -15681,7 +15837,9 @@
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
    "backdrop.json:aerial-trees",
-   "street:eva"
+   "ground_plan_middle_pool.json:middle-pool-north-garden",
+   "street:eva",
+   "ground_plan_middle_pool.json:middle-pool-north-path"
   ]
  },
  {
@@ -15715,7 +15873,11 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "middle_pool.json:middle-pool-shower"
+   "middle_pool.json:middle-pool-shower",
+   "ground_plan_middle_pool.json:middle-pool-north-lawn",
+   "ground_plan_middle_pool.json:middle-pool-north-path",
+   "ground_plan_middle_pool.json:middle-pool-north-garden",
+   "ground_plan_middle_pool.json:middle-pool-north-front-patio"
   ],
   "looksAt": [
    -128.5,
@@ -15765,10 +15927,10 @@
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
-   "backdrop.json:aerial-trees",
+   "ground_plan_middle_pool.json:middle-pool-north-garden",
    "raised_terraces.json:middle-pool-north-terrace",
-   "middle_pool_north.json:middle-pool-north-pergola",
-   "elena_lane_paving.json:elena-south-three-column"
+   "backdrop.json:aerial-trees",
+   "ground_plan_middle_pool.json:middle-pool-north-front-patio"
   ]
  },
  {
@@ -15809,7 +15971,8 @@
   "looksAtFeatures": [
    "elena_lane_paving.json:elena-south-three-column",
    "street:elena-south",
-   "backdrop.json:aerial-trees"
+   "backdrop.json:aerial-trees",
+   "middle_pool_north.json:middle-pool-north-pergola"
   ],
   "subject": "west iron gate in the white wall between the Elena lane and the pool lawn"
  },
@@ -16008,6 +16171,7 @@
    "trust": "phone location"
   },
   "citedBy": [
+   "elena_north.json:elena-north-west-lower-bed",
    "lane_walls.json:elena-north-corner-patio-wall",
    "cervantes_lane_edges.json:cervantes-elena-corner-bed",
    "elena_north_corner.json:elena-north-corner-bed"
@@ -16058,10 +16222,10 @@
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
+   "elena_north.json:elena-north-west-lower-bed",
    "backdrop.json:aerial-trees",
    "elena_lane_paving.json:elena-north-three-column",
-   "street:elena-north",
-   "elena_walkway.json:elena-walkway-steps-ramp"
+   "street:elena-north"
   ]
  },
  {
@@ -16101,9 +16265,9 @@
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
    "elena_north.json:elena-north-planter-west",
+   "elena_portal_fittings.json:elena-portal-fittings",
    "backdrop.json:aerial-trees",
-   "elena_walkway.json:elena-walkway-steps-ramp",
-   "elena_walkway.json:elena-walkway-wall-details"
+   "elena_walkway.json:elena-walkway-steps-ramp"
   ]
  },
  {
@@ -16136,9 +16300,9 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "elena_walkway.json:elena-walkway-floor",
    "elena_walkway.json:elena-walkway-steps-ramp",
-   "elena_walkway.json:elena-walkway-wall-details"
+   "elena_walkway.json:elena-walkway-wall-details",
+   "elena_walkway.json:elena-walkway-east-bay-doors"
   ],
   "looksAt": [
    -156.1,
@@ -16148,8 +16312,8 @@
   "looksAtFeatures": [
    "elena_walkway.json:elena-walkway-steps-ramp",
    "backdrop.json:aerial-trees",
-   "elena_walkway.json:elena-walkway-wall-details",
-   "elena_walkway.json:elena-walkway-floor"
+   "elena_portal_fittings.json:elena-portal-fittings",
+   "elena_walkway.json:elena-walkway-wall-details"
   ],
   "subject": "Three steps, red studded ramp and the CALLE ELENA 18 36 tile sign at the east mouth of the covered Elena walkway"
  },
@@ -16182,8 +16346,10 @@
   },
   "citedBy": [
    "elena_walkway.json:elena-walkway-floor",
-   "elena_walkway.json:elena-walkway-steps-ramp",
-   "elena_walkway.json:elena-walkway-wall-details"
+   "elena_walkway.json:elena-walkway-wall-details",
+   "elena_walkway.json:elena-walkway-east-bay-doors",
+   "elena_walkway.json:elena-walkway-court-kerbs",
+   "elena_walkway.json:elena-walkway-court-beds"
   ],
   "looksAt": [
    -159.3,
@@ -16193,7 +16359,8 @@
   "looksAtFeatures": [
    "elena_walkway.json:elena-walkway-floor",
    "backdrop.json:aerial-trees",
-   "elena_walkway.json:elena-walkway-wall-details"
+   "elena_walkway.json:elena-walkway-wall-details",
+   "elena_walkway.json:elena-walkway-east-bay-doors"
   ],
   "subject": "The covered Elena walkway looking west: floor pattern, pebble mat, doors, lantern and the west arch"
  },
@@ -16225,8 +16392,6 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "elena_walkway.json:elena-walkway-floor",
-   "elena_walkway.json:elena-walkway-steps-ramp",
    "elena_walkway.json:elena-walkway-wall-details"
   ],
   "looksAt": [
@@ -16236,8 +16401,9 @@
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
    "backdrop.json:aerial-trees",
+   "elena_walkway.json:elena-walkway-wall-details",
    "elena_walkway.json:elena-walkway-floor",
-   "elena_walkway.json:elena-walkway-wall-details"
+   "elena_walkway.json:elena-walkway-east-bay-doors"
   ]
  },
  {
@@ -16266,7 +16432,9 @@
    "altitude": 8.7,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "elena_walkway.json:elena-walkway-wall-details"
+  ],
   "looksAt": [
    -155.0,
    40.9
@@ -16276,7 +16444,7 @@
    "backdrop.json:aerial-trees",
    "elena_walkway.json:elena-walkway-floor",
    "elena_walkway.json:elena-walkway-steps-ramp",
-   "elena_walkway.json:elena-walkway-wall-details"
+   "elena_north.json:elena-north-west-lower-bed"
   ]
  },
  {
@@ -16926,10 +17094,10 @@
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
+   "raised_terraces.json:middle-pool-oleander-bed",
    "backdrop.json:aerial-trees",
    "middle_pool.json:middle-pool-west-planter",
-   "street:eva",
-   "steps:middle-pool-sw-steps"
+   "street:eva"
   ]
  },
  {
@@ -16960,7 +17128,10 @@
    "altitude": 5.8,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "raised_terraces.json:middle-pool-oleander-bed",
+   "raised_terraces.json:middle-pool-sw-hedge-bed"
+  ],
   "looksAt": [
    -134.4,
    96.8
@@ -16999,7 +17170,10 @@
    "altitude": 6.2,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "raised_terraces.json:middle-pool-oleander-bed",
+   "raised_terraces.json:middle-pool-sw-hedge-bed"
+  ],
   "looksAt": [
    -131.7,
    96.1
@@ -17041,7 +17215,8 @@
   },
   "citedBy": [
    "middle_pool.json:middle-pool-west-path-drain",
-   "middle_pool.json:middle-pool-west-deck-cap"
+   "middle_pool.json:middle-pool-west-deck-cap",
+   "raised_terraces.json:middle-pool-nw-hedge-bed"
   ],
   "looksAt": [
    -136.0,
@@ -17049,10 +17224,10 @@
   ],
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
+   "ground_plan_middle_pool.json:middle-pool-north-lawn",
    "backdrop.json:aerial-trees",
    "pool_decks.json:middle-deck",
-   "elena_lane_paving.json:elena-south-three-column",
-   "street:elena-south"
+   "elena_lane_paving.json:elena-south-three-column"
   ],
   "subject": "Middle pool west path, drain and deck lid looking towards northwest entrance"
  },
@@ -17082,13 +17257,19 @@
    "altitude": 6.7,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "raised_terraces.json:middle-pool-north-terrace",
+   "ground_plan_middle_pool.json:middle-pool-north-lawn",
+   "ground_plan_middle_pool.json:middle-pool-north-path"
+  ],
   "looksAt": [
    -134.6,
    81.8
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
+   "ground_plan_middle_pool.json:middle-pool-north-front-patio",
+   "ground_plan_middle_pool.json:middle-pool-north-garden",
    "backdrop.json:aerial-trees",
    "raised_terraces.json:middle-pool-north-terrace"
   ]
@@ -17128,10 +17309,10 @@
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
+   "ground_plan_middle_pool.json:middle-pool-north-front-patio",
+   "ground_plan_middle_pool.json:middle-pool-north-garden",
    "backdrop.json:aerial-trees",
-   "raised_terraces.json:middle-pool-north-terrace",
-   "elena_lane_paving.json:elena-south-three-column",
-   "street:elena-south"
+   "raised_terraces.json:middle-pool-north-terrace"
   ]
  },
  {
@@ -19595,7 +19776,10 @@
    "altitude": 7.7,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "elena_portal_fittings.json:elena-portal-fittings",
+   "elena_walkway.json:elena-walkway-wall-details"
+  ],
   "looksAt": [
    -155.6,
    35.7
@@ -19636,7 +19820,11 @@
    "altitude": 7.7,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "elena_walkway.json:elena-walkway-steps-ramp",
+   "elena_walkway.json:elena-walkway-wall-details",
+   "elena_walkway.json:elena-walkway-east-bay-doors"
+  ],
   "looksAt": [
    -155.5,
    39.0
@@ -19646,7 +19834,7 @@
    "elena_walkway.json:elena-walkway-steps-ramp",
    "backdrop.json:aerial-trees",
    "elena_walkway.json:elena-walkway-floor",
-   "elena_lane_paving.json:elena-north-three-column"
+   "elena_portal_fittings.json:elena-portal-fittings"
   ],
   "subject": "East mouth of the Calle Elena 18 36 covered walkway: steps, red studded ramp and wall plaques"
  },
@@ -19677,7 +19865,10 @@
    "altitude": 7.7,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "elena_walkway.json:elena-walkway-wall-details",
+   "elena_walkway.json:elena-walkway-east-bay-doors"
+  ],
   "looksAt": [
    -163.0,
    43.0
@@ -19686,7 +19877,8 @@
   "looksAtFeatures": [
    "elena_gated_entry.json:elena-gated-entry",
    "backdrop.json:aerial-trees",
-   "elena_walkway.json:elena-walkway-floor"
+   "elena_walkway.json:elena-walkway-floor",
+   "elena_walkway.json:elena-walkway-court-kerbs"
   ],
   "subject": "Calle Elena 18 36 covered walkway looking west-south-west over the patterned floor and pebble mat toward the twin iron gates"
  },
@@ -19717,7 +19909,9 @@
    "altitude": 8.0,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "elena_walkway.json:elena-walkway-floor"
+  ],
   "looksAt": [
    -163.0,
    43.0
@@ -19726,7 +19920,8 @@
   "looksAtFeatures": [
    "elena_gated_entry.json:elena-gated-entry",
    "backdrop.json:aerial-trees",
-   "elena_walkway.json:elena-walkway-floor"
+   "elena_walkway.json:elena-walkway-floor",
+   "elena_walkway.json:elena-walkway-court-kerbs"
   ],
   "subject": "Calle Elena 18 36 covered walkway looking west-south-west past the pebble mat and hanging lantern toward the iron gates"
  },
@@ -19757,7 +19952,9 @@
    "altitude": 10.0,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "elena_walkway.json:elena-walkway-floor"
+  ],
   "looksAt": [
    -158.8,
    41.9
@@ -19766,7 +19963,8 @@
   "looksAtFeatures": [
    "elena_walkway.json:elena-walkway-floor",
    "backdrop.json:aerial-trees",
-   "elena_walkway.json:elena-walkway-wall-details"
+   "elena_walkway.json:elena-walkway-wall-details",
+   "elena_walkway.json:elena-walkway-east-bay-doors"
   ]
  },
  {
@@ -19797,7 +19995,11 @@
    "altitude": 10.0,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "elena_walkway.json:elena-walkway-wall-details",
+   "elena_walkway.json:elena-walkway-court-kerbs",
+   "elena_walkway.json:elena-walkway-court-beds"
+  ],
   "looksAt": [
    -163.0,
    43.0
@@ -19806,7 +20008,8 @@
   "looksAtFeatures": [
    "elena_gated_entry.json:elena-gated-entry",
    "backdrop.json:aerial-trees",
-   "elena_walkway.json:elena-walkway-floor"
+   "elena_walkway.json:elena-walkway-floor",
+   "elena_walkway.json:elena-walkway-court-kerbs"
   ],
   "subject": "West arch of the Calle Elena 18 36 covered walkway and the hedged path to the twin iron gates"
  },
@@ -19838,7 +20041,11 @@
    "altitude": 8.9,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "elena_walkway.json:elena-walkway-wall-details",
+   "elena_walkway.json:elena-walkway-court-kerbs",
+   "elena_walkway.json:elena-walkway-court-beds"
+  ],
   "looksAt": [
    -163.0,
    43.0
@@ -19847,7 +20054,8 @@
   "looksAtFeatures": [
    "elena_gated_entry.json:elena-gated-entry",
    "backdrop.json:aerial-trees",
-   "elena_walkway.json:elena-walkway-floor"
+   "elena_walkway.json:elena-walkway-floor",
+   "elena_walkway.json:elena-walkway-court-kerbs"
   ],
   "subject": "West arch of the Calle Elena 18 36 covered walkway looking out to the twin iron gates"
  },
@@ -19877,17 +20085,19 @@
    "altitude": 7.9,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "elena_walkway.json:elena-walkway-wall-details"
+  ],
   "looksAt": [
    -152.0,
    44.5
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
+   "elena_north.json:elena-north-west-lower-bed",
    "backdrop.json:aerial-trees",
-   "elena_lane_paving.json:elena-north-three-column",
-   "street:elena-north",
-   "elena_north.json:elena-north-planter-box-1"
+   "elena_portal_fittings.json:elena-portal-fittings",
+   "elena_lane_paving.json:elena-north-three-column"
   ]
  },
  {
@@ -20203,6 +20413,7 @@
    "trust": "phone location"
   },
   "citedBy": [
+   "elena_north.json:elena-north-west-lower-bed",
    "lane_walls.json:elena-north-corner-patio-wall"
   ],
   "looksAt": [
@@ -20213,8 +20424,8 @@
   "looksAtFeatures": [
    "elena_north_corner.json:elena-north-corner-bed",
    "backdrop.json:aerial-trees",
-   "lane_walls.json:elena-north-corner-patio-wall",
-   "elena_lane_paving.json:elena-north-three-column"
+   "elena_north.json:elena-north-west-lower-bed",
+   "lane_walls.json:elena-north-corner-patio-wall"
   ],
   "subject": "trained climber on the white wall west of the Elena/Cervantes corner"
  },
@@ -20244,17 +20455,19 @@
    "altitude": 7.3,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "elena_north.json:elena-north-west-lower-bed"
+  ],
   "looksAt": [
    -151.0,
    47.0
   ],
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
+   "elena_north.json:elena-north-west-lower-bed",
    "elena_north.json:elena-north-planter-box-1",
    "elena_north.json:elena-north-planter-box-2",
-   "backdrop.json:aerial-trees",
-   "elena_lane_paving.json:elena-north-three-column"
+   "backdrop.json:aerial-trees"
   ],
   "subject": "Projecting barred window with moulded cornice and shutters on the west facade of Calle Elena north"
  },
@@ -20285,17 +20498,20 @@
    "altitude": 7.7,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "elena_north.json:elena-north-west-lower-bed",
+   "elena_portal_fittings.json:elena-portal-fittings"
+  ],
   "looksAt": [
    -152.0,
    44.0
   ],
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
+   "elena_north.json:elena-north-west-lower-bed",
+   "elena_portal_fittings.json:elena-portal-fittings",
    "backdrop.json:aerial-trees",
-   "elena_lane_paving.json:elena-north-three-column",
-   "street:elena-north",
-   "elena_north.json:elena-north-planter-box-1"
+   "elena_lane_paving.json:elena-north-three-column"
   ],
   "subject": "West house facades along Calle Elena north with projecting barred windows and upper balconies"
  },
@@ -20410,7 +20626,11 @@
    "altitude": 8.8,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "elena_north.json:elena-north-gateway",
+   "elena_portal_fittings.json:elena-portal-fittings",
+   "elena_walkway.json:elena-walkway-wall-details"
+  ],
   "looksAt": [
    -155.5,
    32.0
@@ -20451,7 +20671,9 @@
    "altitude": 8.9,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "elena_walkway.json:elena-walkway-wall-details"
+  ],
   "looksAt": [
    -163.0,
    43.0
@@ -20460,7 +20682,8 @@
   "looksAtFeatures": [
    "elena_gated_entry.json:elena-gated-entry",
    "backdrop.json:aerial-trees",
-   "elena_walkway.json:elena-walkway-floor"
+   "elena_walkway.json:elena-walkway-floor",
+   "elena_walkway.json:elena-walkway-court-kerbs"
   ],
   "subject": "Calle Elena 18 36 covered walkway looking west-south-west through the far arch to the twin iron gates"
  },
@@ -20533,14 +20756,18 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "door_sills.json:dali-south-arch-approach"
+   "door_sills.json:dali-south-arch-approach",
+   "plain_fronts.json:south-pool-front-west-arcade",
+   "south_pool_fronts.json:west-arcade"
   ],
   "looksAt": [
    -94.8,
    199.6
   ],
   "looksAtBasis": "reviewed",
-  "looksAtFeatures": [],
+  "looksAtFeatures": [
+   "plain_fronts.json:south-pool-front-west-arcade"
+  ],
   "subject": "lawn-side gate of the Calle de Jorge 39-67 arcade (south pool to Pintor Dalí passage)"
  },
  {
@@ -20617,7 +20844,9 @@
    198.9
   ],
   "looksAtBasis": "reviewed",
-  "looksAtFeatures": [],
+  "looksAtFeatures": [
+   "plain_fronts.json:south-pool-front-west-terrace-house"
+  ],
   "subject": "open middle bay of the Calle de Jorge 39-67 arcade"
  },
  {
@@ -20655,7 +20884,12 @@
    192.5
   ],
   "looksAtBasis": "reviewed",
-  "looksAtFeatures": [],
+  "looksAtFeatures": [
+   "plain_fronts.json:south-pool-front-west-timber-balcony",
+   "south_pool_fronts.json:west-terrace-hedge",
+   "south_pool_fronts.json:west-timber-balcony",
+   "south_pool_fronts.json:west-balcony-climber"
+  ],
   "subject": "house 57 front on the side court off the arcade's open bay"
  },
  {
@@ -20693,7 +20927,12 @@
    185.9
   ],
   "looksAtBasis": "reviewed",
-  "looksAtFeatures": [],
+  "looksAtFeatures": [
+   "south_pool_fronts.json:west-balcony-climber",
+   "south_pool_fronts.json:west-north-end-balcony",
+   "south_pool_fronts.json:west-north-hedge",
+   "plain_fronts.json:south-pool-front-west-north-end-balcony"
+  ],
   "subject": "tiled side lane running north-north-west from the arcade's open bay"
  },
  {
@@ -21246,7 +21485,28 @@
    "altitude": 5.3,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "plain_fronts.json:south-pool-front-west-grille-house",
+   "plain_fronts.json:south-pool-front-west-arcade",
+   "plain_fronts.json:south-pool-front-west-terrace-house",
+   "plain_fronts.json:south-pool-front-west-timber-balcony",
+   "plain_fronts.json:south-pool-front-west-north-end-balcony",
+   "plain_fronts.json:south-pool-front-west-north-end",
+   "plain_fronts.json:south-pool-front-north-paired-doors",
+   "south_pool_fronts.json:west-grille-house",
+   "south_pool_fronts.json:west-arcade",
+   "south_pool_fronts.json:west-terrace-house",
+   "south_pool_fronts.json:west-timber-balcony",
+   "south_pool_fronts.json:west-north-end-balcony",
+   "south_pool_fronts.json:west-north-end",
+   "south_pool_fronts.json:north-single-door",
+   "south_pool_fronts.json:north-paired-doors",
+   "south_pool_fronts.json:west-gate-hedge-sea",
+   "south_pool_fronts.json:west-gate-hedge-north",
+   "south_pool_fronts.json:west-terrace-hedge",
+   "south_pool_fronts.json:west-north-hedge",
+   "south_pool_fronts.json:west-balcony-climber"
+  ],
   "looksAt": [
    -110.0,
    215.0
@@ -21287,7 +21547,30 @@
    "altitude": 5.4,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "plain_fronts.json:south-pool-front-east-picture-window",
+   "plain_fronts.json:south-pool-front-east-loggia",
+   "plain_fronts.json:south-pool-front-east-north-end",
+   "plain_fronts.json:south-pool-front-east-corner-sea",
+   "south_pool_fronts.json:east-picture-window",
+   "south_pool_fronts.json:east-paired-doors",
+   "south_pool_fronts.json:east-loggia",
+   "south_pool_fronts.json:east-north-end",
+   "south_pool_fronts.json:east-corner-sea",
+   "south_pool_fronts.json:east-corner-hedge",
+   "south_pool_fronts.json:east-middle-hedge",
+   "south_pool_fronts.json:east-loggia-hedge",
+   "south_pool_fronts.json:east-corner-climber",
+   "south_pool_fronts.json:east-middle-climber",
+   "south_pool_fronts.json:east-loggia-climber",
+   "south_pool_fronts.json:turret-bougainvillea",
+   "south_pool_fronts.json:turret-shrub-west",
+   "south_pool_fronts.json:turret-shrub-middle",
+   "south_pool_fronts.json:east-corner-terrace",
+   "south_pool_fronts.json:east-turret",
+   "south_pool_fronts.json:east-candelabra",
+   "south_pool_fronts.json:east-white-planters"
+  ],
   "looksAt": [
    -74.9,
    193.5
@@ -26205,7 +26488,15 @@
    "altitude": 8.6,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "raised_terraces.json:north-pool-gateway-patio",
+   "raised_terraces.json:north-pool-gateway-west-bed",
+   "plain_fronts.json:elena-gateway-bay",
+   "north_pool_frontages.json:station-folded-parasol",
+   "north_pool_frontages.json:gateway-patio-climber",
+   "north_pool_frontages.json:gateway-patio-door-east",
+   "north_pool_frontages.json:gateway-patio-door-west"
+  ],
   "looksAt": [
    -181.7,
    8.2
@@ -26278,7 +26569,18 @@
    "altitude": 7.2,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "raised_terraces.json:north-pool-gateway-patio",
+   "raised_terraces.json:north-pool-gateway-planter",
+   "ground_plan_north_pool.json:north-pool-lawn",
+   "ground_plan_north_pool.json:elena-gateway-approach-paving",
+   "ground_plan_north_pool.json:north-pool-patio-front-paving",
+   "plain_fronts.json:elena-gateway-bay",
+   "north_pool_frontages.json:station-folded-parasol",
+   "north_pool_frontages.json:gateway-patio-door-east",
+   "north_pool_frontages.json:gateway-patio-door-west",
+   "north_pool_frontages.json:np-bollard-east"
+  ],
   "looksAt": [
    -164.3,
    16.9
@@ -26316,7 +26618,16 @@
    "altitude": 6.5,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "elena_north.json:elena-north-gateway",
+   "raised_terraces.json:north-pool-gateway-patio",
+   "raised_terraces.json:north-pool-gateway-planter",
+   "ground_plan_north_pool.json:elena-gateway-approach-paving",
+   "ground_plan_north_pool.json:north-pool-patio-front-paving",
+   "north_pool_frontages.json:gateway-patio-climber",
+   "north_pool_frontages.json:gateway-patio-door-east",
+   "north_pool_frontages.json:np-bollard-east"
+  ],
   "looksAt": [
    -160.6,
    22.5
@@ -26324,9 +26635,9 @@
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
    "backdrop.json:aerial-trees",
+   "ground_plan_north_pool.json:elena-gateway-approach-paving",
    "elena_lane_paving.json:elena-north-three-column",
-   "street:elena-north",
-   "ground_plan_north_pool.json:calle-isabel-crazy-paving"
+   "street:elena-north"
   ]
  },
  {
@@ -26437,7 +26748,7 @@
    "elena_lane_paving.json:elena-north-three-column",
    "street:elena-north",
    "backdrop.json:aerial-trees",
-   "elena_north.json:elena-north-magnolia-bed"
+   "elena_north.json:elena-north-west-lower-bed"
   ]
  },
  {

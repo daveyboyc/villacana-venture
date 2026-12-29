@@ -1,0 +1,29 @@
+{
+ "method": "goHero",
+ "path": "/afterlight?cam=B3A&autostart=1&q=performance&t=midday",
+ "viewport": {
+  "width": 768,
+  "height": 432
+ },
+ "touch": false,
+ "browser": "156.0.8078.79",
+ "errors": [],
+ "shots": {
+  "start": {
+   "frames": 22,
+   "region": "coast",
+   "x": 32.3,
+   "y": -1.8693405940309162,
+   "z": 102.56,
+   "eye": [
+    32.3,
+    -0.24805435483998728,
+    102.56
+   ],
+   "yaw": 92,
+   "pitch": -14,
+   "fov": 62
+  }
+ },
+ "traces": []
+}

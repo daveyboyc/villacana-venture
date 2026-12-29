@@ -7,9 +7,11 @@ import { Soundscape } from "./roam-sound";
 import { centroid } from "./geom";
 import type { CameraSurface, RoamHost, RoamPose } from "./roam-camera";
 
-const pilot = new URL("https://daveyboyc.github.io/villacana-venture/pr-377/pilot.html");
+const pilot = new URL("./pilot.html", location.href);
 const params = new URLSearchParams(location.search);
 const cam = params.get("cam");
+// People use /afterlight and /base. This page is for developers and tests only, so it needs "compare".
+if (!params.has("compare")) location.replace("./afterlight" + (cam ? "?cam=" + encodeURIComponent(cam) : ""));
 let start = starts.find(s => s.cam === cam) ?? starts[0];
 const select = document.querySelector("select")!;
 for (const s of starts) select.add(new Option(s.name, s.cam));

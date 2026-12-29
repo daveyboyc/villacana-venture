@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  actions: read # to see whether the live site is still publishing
 
 concurrency:
   group: pages-production

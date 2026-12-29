@@ -190,7 +190,7 @@ export function patrolShared({starts,guides,walls,controls=[]}, api = window.roa
   for (const f of findings) {
     f.inspect = "./?view=overview&inspect="+[f.x,f.z,18,65].join(",");
     const cam = f.cam ?? starts.reduce((a,b) => dist(a,f)<dist(b,f)?a:b).cam;
-    f.compare = "./shared.html?cam="+cam+"&mode=model";
+    f.compare = "./shared.html?cam="+cam+"&compare=1&mode=model";
     // Use a reachable approach with room to see the feature, never the wall itself.
     if (f.kind==="blocked-start") continue;
     const view = candidates.filter(p => dist(p,f)>=1 && dist(p,f)<8)
@@ -213,7 +213,7 @@ async function run() {
     const page = await browser.newPage({viewport:{width:640,height:400},deviceScaleFactor:.6});
     const errors = [];
     page.on("pageerror",e=>errors.push(e.message));
-    const source = "shared.html?cam=H1&qa=1";
+    const source = "shared.html?cam=H1&compare=1&qa=1";
     await page.goto("http://127.0.0.1:"+server.httpServer.address().port+"/"+source,
       {waitUntil:"domcontentloaded",timeout:300000});
     await page.waitForFunction(()=>!!window.roamQA,null,{timeout:300000});

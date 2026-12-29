@@ -102,28 +102,32 @@
           23.3
         ],
         [
-          -166.2,
-          24.5
+          -166.47,
+          24.09
         ],
         [
-          -168.21,
-          25.7
+          -168.44,
+          25.27
         ],
         [
-          -169.33,
-          26.39
+          -169.61,
+          25.95
         ],
         [
-          -170.56,
-          27.16
+          -170.86,
+          26.68
         ],
         [
-          -170.92,
-          27.37
+          -171.59,
+          27.21
         ],
         [
           -172.6,
           28.16
+        ],
+        [
+          -173.38,
+          28.61
         ],
         [
           -174.01,
@@ -166,26 +170,28 @@
       "evidence": [
         "IMG_2204.jpg",
         "IMG_2205.jpg",
-        "IMG_2206.jpg"
+        "IMG_2206.jpg",
+        "IMG_3169.jpg"
       ],
       "traced": "map:ground",
       "edges": [
         {
           "kind": "hedge",
-          "from": 22,
-          "to": 29,
+          "from": 29,
+          "to": 30,
           "height": 0.9,
           "width": 1.1,
-          "note": "The long clipped hedge closing the lawn's south side (IMG_2204 foreground, IMG_2205 lower right): its lawn-side top edge cast through the solved camera at 0.9 m runs from (-175.3, 29.8) to (-168.2, 25.7); east of the photo's edge to the yucca by Calle Isabel it is estimated. Height and depth by eye.",
+          "note": "The long clipped hedge closing the lawn's south side (IMG_2204 foreground, IMG_2205 lower right): its lawn-side top edge cast through the solved camera at 0.9 m runs from (-175.3, 29.8) to (-168.2, 25.7); east of the photo's edge to the yucca by Calle Isabel it is estimated. Height and depth by eye. 25 December 2026: the stretch east of (-172.6, 28.2) is now the hedge on the raised patio's low wall (raised_terraces.json north-pool-gateway-patio). IMG_3169 shows a crazy-paved path between the lawn and that wall, so the hedge stands about 0.7 m further back and the lawn edge about 0.5 m further out. The remaining length starts at (-173.4, 28.6), clear of the end of the patio's white wall; IMG_2208 shows the hedge running on unbroken to the gap path.",
           "evidence": [
             "IMG_2204.jpg",
-            "IMG_2205.jpg"
+            "IMG_2205.jpg",
+            "IMG_2208.jpg"
           ]
         },
         {
           "kind": "hedge",
-          "from": 31,
-          "to": 34,
+          "from": 32,
+          "to": 35,
           "height": 1.0,
           "width": 1.0,
           "flowers": {
@@ -199,8 +205,8 @@
         },
         {
           "kind": "kerb",
-          "from": 31,
-          "to": 34,
+          "from": 32,
+          "to": 35,
           "height": 0.06,
           "width": 0.1,
           "note": "The thin white kerb along the hibiscus hedge's lawn side (IMG_2204).",
@@ -537,6 +543,323 @@
       "note": "Photo-supported (IMG_2205 x 850-1200, y 600-700): continuous irregular pale stone paving from the lawn's east edge right up to the iron gate's foot (cast at about (-162.55..-161.8, 7.2-7.5)) and along the east block's face, where the model had the lane's terracotta squares and a generated wall and hedge. Raised over the lane mesh as the Calle Isabel paving is. Estimated: its south end, hidden by the yucca and the tree.",
       "evidence": [
         "IMG_2205.jpg"
+      ]
+    },
+    {
+      "id": "elena-gateway-approach-paving",
+      "name": "Crazy paving from Calle Isabel to the Elena gateway",
+      "kind": "path",
+      "finish": "crazy-paving",
+      "width": 1.5,
+      "lines": [
+        [
+          [
+            -162.57,
+            22.87
+          ],
+          [
+            -161.27,
+            25.0
+          ],
+          [
+            -159.39,
+            28.13
+          ]
+        ]
+      ],
+      "ends": [
+        [
+          "square",
+          "square"
+        ]
+      ],
+      "above": [
+        "north-pool-lawn",
+        "calle-isabel-crazy-paving"
+      ],
+      "raise": 0.21,
+      "edges": [],
+      "note": "Photo-supported (IMG_3170, IMG_3169, IMG_2363): the irregular stone paving runs right up to the iron gate, and the terracotta squares begin inside it. Laid over the mapped lane at the lane's own height, as Calle Isabel's paving is. Estimated: the line and width follow the mapped lane; the photographed path reads about 1 m further west.",
+      "evidence": [
+        "IMG_3170.jpg",
+        "IMG_3169.jpg",
+        "IMG_2363.jpg"
+      ]
+    },
+    {
+      "id": "north-pool-patio-front-paving",
+      "name": "Crazy paving along the foot of the raised patio's wall",
+      "kind": "apron",
+      "finish": "crazy-paving",
+      "corners": 0.2,
+      "hard": [
+        0,
+        50,
+        51
+      ],
+      "outline": [
+        [
+          -172.11,
+          28.83
+        ],
+        [
+          -171.31,
+          28.33
+        ],
+        [
+          -170.97,
+          28.76
+        ],
+        [
+          -170.25,
+          28.31
+        ],
+        [
+          -170.49,
+          27.81
+        ],
+        [
+          -167.33,
+          25.8
+        ],
+        [
+          -167.158,
+          25.699
+        ],
+        [
+          -166.987,
+          25.595
+        ],
+        [
+          -166.816,
+          25.492
+        ],
+        [
+          -166.641,
+          25.396
+        ],
+        [
+          -166.46,
+          25.31
+        ],
+        [
+          -166.263,
+          25.233
+        ],
+        [
+          -166.056,
+          25.163
+        ],
+        [
+          -165.848,
+          25.102
+        ],
+        [
+          -165.643,
+          25.051
+        ],
+        [
+          -165.45,
+          25.01
+        ],
+        [
+          -165.266,
+          24.977
+        ],
+        [
+          -165.089,
+          24.954
+        ],
+        [
+          -164.918,
+          24.944
+        ],
+        [
+          -164.75,
+          24.95
+        ],
+        [
+          -164.545,
+          24.991
+        ],
+        [
+          -164.346,
+          25.057
+        ],
+        [
+          -164.148,
+          25.122
+        ],
+        [
+          -164.1677,
+          25.088
+        ],
+        [
+          -163.1418,
+          25.585
+        ],
+        [
+          -163.0,
+          25.75
+        ],
+        [
+          -162.89,
+          25.68
+        ],
+        [
+          -162.731,
+          25.726
+        ],
+        [
+          -162.56,
+          25.82
+        ],
+        [
+          -162.429,
+          25.905
+        ],
+        [
+          -162.288,
+          26.009
+        ],
+        [
+          -162.147,
+          26.129
+        ],
+        [
+          -162.01,
+          26.26
+        ],
+        [
+          -161.906,
+          26.374
+        ],
+        [
+          -161.804,
+          26.499
+        ],
+        [
+          -161.703,
+          26.632
+        ],
+        [
+          -161.605,
+          26.77
+        ],
+        [
+          -161.51,
+          26.911
+        ],
+        [
+          -161.42,
+          27.05
+        ],
+        [
+          -161.336,
+          27.189
+        ],
+        [
+          -161.258,
+          27.331
+        ],
+        [
+          -161.183,
+          27.474
+        ],
+        [
+          -161.109,
+          27.62
+        ],
+        [
+          -161.036,
+          27.765
+        ],
+        [
+          -160.96,
+          27.91
+        ],
+        [
+          -160.881,
+          28.057
+        ],
+        [
+          -160.801,
+          28.206
+        ],
+        [
+          -160.721,
+          28.354
+        ],
+        [
+          -160.64,
+          28.503
+        ],
+        [
+          -160.56,
+          28.651
+        ],
+        [
+          -160.45,
+          28.75
+        ],
+        [
+          -159.95,
+          28.36
+        ],
+        [
+          -161.74,
+          25.28
+        ],
+        [
+          -163.15,
+          22.86
+        ],
+        [
+          -163.5,
+          21.9
+        ],
+        [
+          -164.25,
+          23.35
+        ],
+        [
+          -165.4,
+          23.45
+        ],
+        [
+          -166.47,
+          24.09
+        ],
+        [
+          -168.44,
+          25.27
+        ],
+        [
+          -169.61,
+          25.95
+        ],
+        [
+          -170.86,
+          26.68
+        ],
+        [
+          -171.59,
+          27.21
+        ],
+        [
+          -172.56,
+          28.11
+        ]
+      ],
+      "above": [
+        "north-pool-lawn"
+      ],
+      "edges": [],
+      "note": "Photo-supported (IMG_3170, IMG_3169, IMG_2207): crazy paving at the foot of the planter, the steps and the low white wall, about 0.9 m wide along the wall and open to the gateway path. Estimated: edges to about 0.5 m, from unsolved camera fits; the planted bed round the yucca is not cut out of it.",
+      "evidence": [
+        "IMG_3170.jpg",
+        "IMG_3169.jpg",
+        "IMG_2207.jpg"
       ]
     }
   ]

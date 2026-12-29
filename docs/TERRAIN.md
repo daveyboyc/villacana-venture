@@ -27,6 +27,7 @@ block falling about 3 m towards the main pool and the paseo; the ground now foll
   photo-read 0.5 m, as the survey measures only 0.21 m there (open in `docs/LEVELS.md`).
 - **Raised terraces and patios** are masked out of the survey (it reads the patio as ground)
   and held at the ground at their foot, so `src/raised-terraces.ts` does not lift them twice.
+  One marked `"ground": "survey"` keeps the surveyed ground instead. `grid --box X0 Z0 X1 Z1` rewrites one area only.
   The south Dalí approach is held at the survey level of its foot.
 - **Kept on the old datum:** the strip 4 m behind the paseo wall stays at zero so the
   photographed 1 m wall keeps its height, and seaward of the fade line (turned-frame z

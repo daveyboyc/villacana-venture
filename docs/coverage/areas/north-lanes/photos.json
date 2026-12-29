@@ -1,0 +1,374 @@
+{
+  "version": 1,
+  "credit": "Imagery © Google. Street View October 2024, Google Maps 3D supplied November 2026 (capture date unknown).",
+  "sources": [
+    {
+      "source": "public/photos-ref/IMG_3153.jpg",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "affd8677c65092d70be826d702315a8442b316aa5410894c54f0452986d6e91f",
+      "basis": "tagged",
+      "observation": "Low threshold projects into tiled lane, hedge opposite"
+    },
+    {
+      "source": "public/photos-ref/IMG_3155.jpg",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "1b0daa16af15502725fccc58667221532356aa5a8ee69c95f205ca653657160a",
+      "basis": "tagged",
+      "observation": "Grey border and sill tile break, head cut off"
+    },
+    {
+      "source": "public/photos-ref/IMG_3131.jpg",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "9520c604d7df58d79488d8acf4f2ab72e9c819e8d3c841a9874478139d4fea69",
+      "basis": "tagged",
+      "observation": "White boom in red rest, road arrow, white plinth, hedge behind"
+    },
+    {
+      "source": "public/photos-ref/IMG_3135.jpg",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "500681bb49d3a7142788af8d4e399c1b868e0f074dbcd367d4cd8514ebdf3947",
+      "basis": "tagged",
+      "observation": "Dark beams and narrow sill beside wall planter, backlit"
+    },
+    {
+      "source": "public/photos-ref/IMG_3149.jpg",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "f907945026f44801a5d505a73d7715ec141a80a24da5142736d3b6a1a614c72a",
+      "basis": "tagged",
+      "observation": "Sill and bed interrupt wall opposite clipped green hedge"
+    },
+    {
+      "source": "public/photos-ref/IMG_3141.jpg",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "42eb353ee3efbd8b2d47ac0d54ab295db20ae339b07c77f3ee53904185ab9b14",
+      "basis": "tagged",
+      "observation": "Arched house reveal, square paving and continuous white return"
+    },
+    {
+      "source": "public/photos-ref/IMG_3154.jpg",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "220a879d4a63a38005dd4eda56f728a6f46ddf49a638315881752bb0660ce3d3",
+      "basis": "tagged",
+      "observation": "West threshold at right, near corner obscured by glare"
+    },
+    {
+      "source": "public/photos-ref/IMG_3151.jpg",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "61ef5a28a1e73119aa0e12b578c0928fb3ace6360f16b191cfc136e0f013aa82",
+      "basis": "tagged",
+      "observation": "Grille scrolls and terracotta sill above planted box"
+    },
+    {
+      "source": "public/photos-ref/IMG_3133.jpg",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "743c73af9f222c091ab89670b79997ff36a6b9b4115277f4c817fe64145d6d80",
+      "basis": "tagged",
+      "observation": "JUAN GRIS tiles face lane beside white planter"
+    },
+    {
+      "source": "public/photos-ref/IMG_3142.jpg",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "c0a6511f1c5c766fdfd55f0de717f7209624672de7623650475581e148c9d1c5",
+      "basis": "tagged",
+      "observation": "Arched reveal and planted bed opposite projecting arched reveal"
+    },
+    {
+      "source": "public/photos-ref/IMG_3150.jpg",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "efe7d681febe87934d9b621b9c3909349e84124f276ed32ae50d09ae5f2e4904",
+      "basis": "tagged",
+      "observation": "Verge and road visible through bars, no through route"
+    },
+    {
+      "source": "reference/google-maps/09-street-view-bolivia-lisa-shop-corner-2024-10.jpg",
+      "width": 471,
+      "height": 1024,
+      "sha256": "a5e98ac2473367f099af68c1422e1d48e868e5ee5edc76634bff4d4f77b7e1bd",
+      "basis": "tagged",
+      "observation": "Corner recess, security grille, projecting red sign and guardrail"
+    },
+    {
+      "source": "reference/google-maps/10-street-view-bolivia-lisa-shop-front-2024-10.jpg",
+      "width": 471,
+      "height": 1024,
+      "sha256": "5c494cc3d5b70d53e2f3b1fc7e0f2d08ee617ba4ffd5367352b45265f6c3bfa3",
+      "basis": "tagged",
+      "observation": "Two white risers, left ramp and blue window on return"
+    },
+    {
+      "source": "reference/google-maps/11-street-view-bolivia-mid-frontage-2024-10.jpg",
+      "width": 471,
+      "height": 1024,
+      "sha256": "a76030520646f87b70590c7fd42b5a93c05c2972edaaf0aa682753716fe6085b",
+      "basis": "tagged",
+      "observation": "Juliet rail, AC unit and white lawn kerb behind bollard"
+    },
+    {
+      "source": "reference/google-maps/12-street-view-bolivia-west-wall-2024-10.jpg",
+      "width": 1024,
+      "height": 471,
+      "sha256": "6c73705c6e0d827f751f55d35c34cd0cec971e327c68202f439ff60be8b6f813",
+      "basis": "tagged",
+      "observation": "West blank wall, climber, glazed entry and lamp"
+    },
+    {
+      "source": "public/photos-ref/IMG_3130.jpg",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "0d729b3b73e8dca2046592144b8e5e7ca464b541584f10193c67537224e78956",
+      "basis": "tagged",
+      "observation": "Back of sign, sloping low wall and opposite blank facade, corner ambiguous"
+    },
+    {
+      "source": "reference/google-maps/05-3d-top-down-car-park-north-entrance.jpg",
+      "width": 2000,
+      "height": 996,
+      "sha256": "d2715404ad87dd209e210331febc6176e3dabfa0d16ef13d2a8820487c50e22a",
+      "basis": "tagged",
+      "observation": "Gate island splits closed booms. Aerial gives plan only"
+    },
+    {
+      "source": "reference/google-maps/03-street-view-loira-entry-barrier-2024-10.jpg",
+      "width": 2000,
+      "height": 1064,
+      "sha256": "e86106694409f3e87065d5f8d24dd34577e866524a6e7cf173fad424d1f50ece",
+      "basis": "tagged",
+      "observation": "Closed entry, STOP and arrow with narrow planted strip"
+    },
+    {
+      "source": "reference/google-maps/04-street-view-bolivia-exit-barrier-2024-10.jpg",
+      "width": 2000,
+      "height": 837,
+      "sha256": "4f4b661cb51116e4f8573d822439a5b1192acf89a4f9f42d7cf57dce01fd83dd",
+      "basis": "tagged",
+      "observation": "Closed exit between cabinet and long wall, adjacent service street"
+    },
+    {
+      "source": "reference/google-maps/06-street-view-bolivia-gatehouse-north-2024-10.jpg",
+      "width": 1260,
+      "height": 2736,
+      "sha256": "8f7eddf8883069a2fa20f4eb2e8006f7908883dc8cea423a1b504b64be26caae",
+      "basis": "tagged",
+      "observation": "Lawn edge and sloping white wing by entry"
+    },
+    {
+      "source": "reference/google-maps/07-street-view-bolivia-gatehouse-window-2024-10.jpg",
+      "width": 1260,
+      "height": 2736,
+      "sha256": "444869dec8a3d470c78095b0898417af71d969897f4038bceb1613091d2f8171",
+      "basis": "tagged",
+      "observation": "Grilled window behind tall planting and board"
+    },
+    {
+      "source": "reference/google-maps/08-street-view-bolivia-exit-lane-2024-10.jpg",
+      "width": 1260,
+      "height": 2736,
+      "sha256": "32e4e54fbac10bfd6410e888da023f88c17b1d0f57c56615bb0e4f288bc906c0",
+      "basis": "tagged",
+      "observation": "Exit boom and no-entry disc, wing and long wall signs"
+    },
+    {
+      "source": "public/photos-ref/IMG_2448.jpg",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "91780d32e31c38b423d40261057f703170bce753de4c942ac68982d87224e397",
+      "basis": "tagged",
+      "observation": "Two near white rises at right of continuous ramp, octagon to square paving"
+    },
+    {
+      "source": "public/photos-ref/IMG_2686.jpg",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "267e3bbe2473a98bf9fdae716a434831934d2f9b8863df341eb425ffaf2d7f3c",
+      "basis": "tagged",
+      "observation": "Elena lane between white walls and beds, gate in distance"
+    },
+    {
+      "source": "public/photos-ref/IMG_3169.jpg",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "2a36139b25f44db85b1074090cff796eea2ee9ff22172a8472b77e5325a82f7f",
+      "basis": "pin only",
+      "observation": "Lawn beside yucca and hedge, doorway partly hidden"
+    },
+    {
+      "source": "public/photos-ref/IMG_3170.jpg",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "b97bcdee5e2bd235b78ed5ff36eaa20be5701741b2d1a4baa8a5035262938a5c",
+      "basis": "pin only",
+      "observation": "Stone approach to gate, return bed, foliage and steps on right"
+    },
+    {
+      "source": "public/photos-ref/IMG_3146.jpg",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "aa9f2f5c72eedf16b503d9ffc809df6cb798e807a2a5e5707b287cccef9e2175",
+      "basis": "pin only",
+      "observation": "Dome camera above dark pergola, planted left edge and white wall"
+    },
+    {
+      "source": "public/photos-ref/IMG_3152.jpg",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "e9d1253574fd2e69e99a9b6654d9e5003e4fb438a7d9f17e0bd50cbcf10c2eab",
+      "basis": "pin only",
+      "observation": "Beam ends, white bed at right, flowering pots on approach"
+    },
+    {
+      "source": "public/photos-ref/IMG_3136.jpg",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "686196b2162031c39c6e3010c4c748c36d011b8c3e225033dfbb8d642141f89c",
+      "basis": "pin only",
+      "observation": "Overhead beams between high wall and low hedge return"
+    },
+    {
+      "source": "public/photos-ref/IMG_3147.jpg",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "97d111723d30c568dedb9cea619e5200016354c2f4133511e6c2736171b9828d",
+      "basis": "pin only",
+      "observation": "Parallel beam shadows, inspection cover below beams"
+    },
+    {
+      "source": "public/photos-ref/IMG_3134.jpg",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "afc707bccc1a474e6ce876c848591dc42f3abdbbd8c72e5dcbb586d90c1ab3e2",
+      "basis": "pin only",
+      "observation": "Low hedge beside tree before tall white return looking down lane"
+    },
+    {
+      "source": "public/photos-ref/IMG_3132.jpg",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "9ece61cb7ee41e1f973d75f51e7da49a9c26aa4c680050b85acdfb8ba2868c2e",
+      "basis": "pin only",
+      "observation": "Long wall and street tiles with potted climber, wide paved foreground"
+    },
+    {
+      "source": "public/photos-ref/IMG_3143.jpg",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "bd4078b7fe945ef8d876099d9ee2e66f2abbc8828eb4337320e5fc91035ef673",
+      "basis": "pin only",
+      "observation": "ALBERTO plaque above angular hedge at paving turn"
+    },
+    {
+      "source": "public/photos-ref/IMG_3148.jpg",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "4662fcf31283f28b463c3b65efeacbfe3efc9ae0952f6573230e4e5dc7f92aee",
+      "basis": "pin only",
+      "observation": "White side wall, sloping low end, strong glare beyond"
+    },
+    {
+      "source": "public/photos-ref/IMG_3138.jpg",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "57abd25b40b4d85c559900178f1777160b9552a6682441c77b1bf9d953faba47",
+      "basis": "pin only",
+      "observation": "Narrow clipped spur with alternating dark tile insets"
+    },
+    {
+      "source": "public/photos-ref/IMG_3137.jpg",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "a75990784c600ed23a9998ed4d90561be4794a77e075b2cfe3ee6561471fe670",
+      "basis": "pin only",
+      "observation": "Tropical bed and folded parasol, no lane identity fixed"
+    },
+    {
+      "source": "public/photos-ref/IMG_3139.jpg",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "395673afb42c2dc671b054b60ad28bd937ce17fdd0e6d6498dbc6cdc0bcf51f4",
+      "basis": "pin only",
+      "observation": "Paired hedge edges and tiled strip to distant hedge and side gate"
+    },
+    {
+      "source": "public/photos-ref/IMG_3140.jpg",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "6da537822f5020ca96ea85bc807c21e507d0428e98965faa148c45dfd8afb968",
+      "basis": "pin only",
+      "observation": "Linear slots against wall foot beside square paving"
+    },
+    {
+      "source": "public/photos-ref/IMG_3144.jpg",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "7761e2b9026daa80a85b15c3cd89f62cabc3149218a35b9893b34f06c2bd0e12",
+      "basis": "pin only",
+      "observation": "House side hedges divide lane with low planter returns"
+    },
+    {
+      "source": "public/photos-ref/IMG_3145.jpg",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "b2ac9fc8a906f4d435d52ef675a83c466b61986a921f14ad065a974429c6f45f",
+      "basis": "pin only",
+      "observation": "Tiled continuation past roof eaves and garden returns"
+    },
+    {
+      "source": "public/photos-ref/IMG_3156.jpg",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "824803ad5218659e9d565832a75fe4b8253ab79e5e49d155afa91c82c79e6b56",
+      "basis": "pin only",
+      "observation": "Wet tiles, coarse joint and aggregate band, location ambiguous"
+    },
+    {
+      "source": "public/photos-ref/IMG_3157.jpg",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "9ed8d1cba1297aaee9e83332e3c8ef280e659236f5f1a65f24106c3f65371087",
+      "basis": "pin only",
+      "observation": "White side planters narrow toward deep arch"
+    },
+    {
+      "source": "public/photos-ref/IMG_3158.jpg",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "f3bcfa8dbc51c1051e25da40a67244f00598271bf1118c3f2f5af36570e5b629",
+      "basis": "pin only",
+      "observation": "Dark grilles flank passage, overhead lamps and tile transition"
+    },
+    {
+      "source": "public/photos-ref/IMG_3159.jpg",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "da3b22068e932bca4ab6e64fb3a2aea6c0e128830fb6b2e9e228042ab94bfbb1",
+      "basis": "pin only",
+      "observation": "Opposed raised door lips, drain before opening towards pool"
+    },
+    {
+      "source": "public/photos-ref/IMG_3161.jpg",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "daddad45be9c6c99e661bfad82d195011536e191aff8c7929f2699a3eb4a4671",
+      "basis": "pin only",
+      "observation": "Wide red ramp and raised side landing, lamp and arch"
+    },
+    {
+      "source": "public/photos-ref/IMG_3162.jpg",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "767c8b63895b4f4a1b9707d7536ec09be12edc0ec7f59df19116d48bf316b2aa",
+      "basis": "pin only",
+      "observation": "Reverse covered run, inset tiles and paired solid doors"
+    }
+  ]
+}

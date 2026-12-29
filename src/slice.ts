@@ -10,7 +10,6 @@ import { addBarrakaFrontage } from "./barraka-frontage";
 import { addBeachVerge } from "./beach-verge";
 import { referenceGroundHeight } from "./boundaries";
 import { addCoastalGate, coastalAccess, coastalWallRings, GatedSolids } from "./coastal-gate";
-import { createDetailDistance } from "./detail-distance";
 import { elenaSurfaceSamples } from "./elena-lane-paving";
 import { addFacadeKit, facadeKitWalls } from "./facade-kit";
 import { addFrontageDivisions } from "./frontages";
@@ -29,7 +28,7 @@ import { addPaseoWall, paseoWallCovers, paseoWallRings } from "./paseo-wall";
 import { exportModel, photoCamera } from "./photo-camera";
 import { addPicassoLawnWall, picassoLawnWallRings } from "./picasso-lawn-wall";
 import { plainForOpenings } from "./plain-fronts";
-import { createInspectLoader, createPlayLoader, type InspectStepId } from "./play-loader";
+import { createInspectLoader, type InspectStepId } from "./inspect-loader";
 import { Player, type MoveWorld } from "./player";
 import { addPoolDecks } from "./pool-deck";
 import { accessWallRings, addPoolAccess, LOWER_POOL_Y, POOL_TERRACE_ID, poolGroundY, poolTerraceRing } from "./pool-levels";
@@ -41,7 +40,7 @@ import { finishSwitch } from "./finish/finish-switch";
 import { addSeafrontOutlines } from "./seafront";
 import { addSeafrontFence, seafrontFenceRings } from "./seafront-fence";
 import { addSeaside, makeSeaside, type Seaside } from "./seaside";
-import { createShotgun } from "./shotgun";
+import { mountNotes } from "./notes-tool";
 import { SILVIA_CANOPY, SILVIA_HOST, inSilviaFloor, silviaCloseCamera, silviaFloor, silviaGroundParts, silviaRect, silviaRotation, silviaWallRings, silviaWorld } from "./silvia-map";
 import { outdoorPavingMaterial, outdoorPavingUv } from "./silvia-outdoor-paving";
 import { createSilviaTunnel } from "./silvia-tunnel";
@@ -71,15 +70,14 @@ const phoneInspect = navigator.maxTouchPoints > 0 && matchMedia("(max-width:900p
 if (phoneInspect) document.body.classList.add("mobile-inspect");
 
 const cfg = parseSliceConfig(location.search, phoneInspect);
-const { embedded, shotgunMode, layoutOnly, isAutomated } = cfg;
+const { embedded, layoutOnly, isAutomated } = cfg;
 if (embedded) {
   document.body.classList.add("embedded");
   const style = document.createElement("style");
   style.textContent = "body.embedded #areas,body.embedded #back,body.embedded #title,body.embedded #overview {display:none!important}";
   document.head.append(style);
 }
-const playLoader = shotgunMode ? createPlayLoader() : null;
-const inspectLoader = !shotgunMode && !isAutomated ? createInspectLoader({ details: !layoutOnly }) : null;
+const inspectLoader = !isAutomated ? createInspectLoader({ details: !layoutOnly }) : null;
 document.body.dataset.details = layoutOnly ? "0" : "1";
 
 /** The pools whose courtyards this page shows, joined by the lanes between them. */
@@ -148,7 +146,6 @@ function bindInput(): void {
 }
 
 if (cfg.isSilviaStudy) {
-  playLoader?.dispose();
   inspectLoader?.dispose();
   if (!embedded) trackEvent("session_started", { entry: "silvia_study", initial_view: "study", device_type: detectDeviceType(), viewport_width: innerWidth, viewport_height: innerHeight });
   void import("./silvia-study").then((m) => m.bootSilviaStudy());
@@ -166,7 +163,6 @@ if (cfg.isSilviaStudy) {
   }
   void boot().catch((err) => {
     const msg = err instanceof Error ? err.message : "Could not load the resort.";
-    playLoader?.error(msg);
     inspectLoader?.error(msg);
     console.error(err);
   });
@@ -185,7 +181,6 @@ async function boot(): Promise<void> {
   detailLink.textContent = layoutOnly ? "Layout · show details" : "Details · show layout";
 
   const loadStep = async (detailsPct: number, layoutPct: number, stage: string, stepId: InspectStepId, detail?: string): Promise<void> => {
-    await playLoader?.step(detailsPct, stage);
     await inspectLoader?.step(layoutOnly ? layoutPct : detailsPct, stage, stepId, detail);
   };
 
@@ -223,9 +218,9 @@ async function boot(): Promise<void> {
   const restaurants = restaurantInView(buildings);
   inspectLoader?.note("map", `${buildings.length} buildings · ${shown.length} pools`);
 
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !shotgunMode });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, shotgunMode ? 1 : 2));
-  renderer.shadowMap.enabled = !(shotgunMode && phoneInspect);
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   const scene = new THREE.Scene();
@@ -268,7 +263,6 @@ async function boot(): Promise<void> {
   // nearest to camera first; photo renders and exports build them before the first frame.
   const deferDetails = !layoutOnly && !photoView && cfg.exportParam === null;
   const batching = !photoView && cfg.exportParam === null && cfg.batchParam !== "0";
-  const drawDistance = shotgunMode && !photoView && cfg.exportParam === null && Number.isFinite(cfg.lodScale) && cfg.lodScale > 0;
   const detailSteps: DetailStep[] = [];
 
   await loadStep(15, 25, "Building terrain, sky & pools…", "terrain");
@@ -533,14 +527,13 @@ async function boot(): Promise<void> {
   };
 
   addSouthPoolPassageFloor(scene, world.groundHeight!);
-  if (shotgunMode) player.y = world.groundHeight?.(player.x, player.z) ?? 0;
   bindInput();
 
   let camYaw = Math.atan2(start.x - spawn[0], -(start.z - spawn[1]));
   let pitch = seafrontFocus ? 0.75 : 0.45;
   let distance = seafrontFocus ? 90 : 6;
   let lookHold = 0;
-  let walkingView: WalkingView | null = cfg.cameraParam ?? (shotgunMode ? "first" : null);
+  let walkingView: WalkingView | null = cfg.cameraParam;
   if (!walkingView) {
     try {
       const stored = localStorage.getItem("villacana.walk-camera");
@@ -770,7 +763,7 @@ async function boot(): Promise<void> {
     into.userData = { decorationClearance: scene.userData.decorationClearance, protectedRoutes: scene.userData.protectedRoutes, layoutOnly };
     step.build(into, keep);
     drapeScene(into, buildings);
-    if (batching) batchStatic(into, 64, drawDistance);
+    if (batching) batchStatic(into);
     into.userData.noDrape = true;
     if (into.children.length) scene.add(into);
   };
@@ -801,36 +794,31 @@ async function boot(): Promise<void> {
   const cameraBlockers: THREE.Object3D[] = [];
   scene.traverse((o) => { if ((o as THREE.Mesh).isMesh && (o.userData.structural || /^(T01-|T02-|T03-|T04-)/.test(o.name))) cameraBlockers.push(o); });
   const walkCameraRay = new THREE.Raycaster(), walkCameraDirection = new THREE.Vector3();
-  const shotgun = shotgunMode
-    ? createShotgun({
-        scene,
-        camera,
-        canvas,
-        ignoreObject: player.group,
-        centre: centroid(shown[0].ring),
-        groundY: liveGroundY,
-        available: () => !overview && !references.active() && canvas.dataset.ready === "true" && (!embedded || parent.document.body.dataset.appView !== "map"),
-        resetInput: () => resetPointers(),
-        resetPlayer: () => {
-          player.place(spawn[0], spawn[1], 0);
-          player.y = world.groundHeight?.(player.x, player.z) ?? 0;
-          camYaw = Math.atan2(start.x - spawn[0], -(start.z - spawn[1]));
-          pitch = 0.45;
-        },
-        cameraMode: () => (walkingView === "third" ? "third" : "first"),
-        setCameraMode: (mode) => chooseView(mode),
-      })
-    : null;
+  const notes = isAutomated ? null : mountNotes({
+    source: "base",
+    scene,
+    camera,
+    canvas,
+    ignoreObject: player.group,
+    standing: () => {
+      const { x, z } = overview ? overviewCentre : player;
+      return { position: [x, overview ? liveGroundY(x, z) : player.y, z], view: overview ? "overview" : walkingView ?? "third" };
+    },
+    links: () => {
+      const { x, z } = overview ? overviewCentre : player, degrees = 180 / Math.PI;
+      const inspect = [x.toFixed(2), z.toFixed(2), (overview ? distance : 28).toFixed(1), ((overview ? pitch : 1.13) * degrees).toFixed(1), (-(camYaw * degrees) % 360).toFixed(1)];
+      const link = new URL(`./base?view=overview&details=${document.body.dataset.details}&inspect=${inspect.join(",")}`, location.href).href;
+      return { openUrl: link, inspectUrl: link };
+    },
+    resetInput: () => resetPointers(),
+    draw: () => finish.render(),
+  });
 
-  if (batching) batchStatic(scene, 64, drawDistance);
-  const detailDistance = drawDistance ? createDetailDistance(scene, cfg.lodScale) : null;
-  if (detailDistance && cfg.debugScene) (window as unknown as { villacanaDrawDistance: unknown }).villacanaDrawDistance = detailDistance;
+  if (batching) batchStatic(scene);
   if (deferDetails && detailSteps.length) {
-    playLoader?.set(65, "Loading resort details…");
     inspectLoader?.set(65, "Loading resort details…", "details", `${detailSteps.length} modules`);
     inspectLoader?.dock();
   } else {
-    playLoader?.set(95, "Rendering first frame…");
     inspectLoader?.set(98, "Rendering first frame…", "drape");
   }
 
@@ -874,7 +862,7 @@ async function boot(): Promise<void> {
     const dt = Math.min(clock.getDelta(), 0.05);
     if (embedded && parent.document.body.dataset.appView === "map") { stroll.pause(); return; }
     readKeys();
-    if (shotgun && !shotgun.playing()) { input.moveX = input.moveZ = input.lookDx = input.lookDy = 0; input.jump = input.run = false; }
+    if (notes?.isBusy()) { input.moveX = input.moveZ = input.lookDx = input.lookDy = input.zoom = panDx = panDy = 0; input.jump = input.run = false; }
 
     const currentRoute = document.querySelector<HTMLElement>("#current-route")!;
     const nearbyNames = routes.map((r) => ({ name: r.name, d: Math.min(...r.points.slice(1).map((b, i) => closestOnSegment(player.x, player.z, ...r.points[i], ...b).d)), width: r.width })).filter((r) => r.d < r.width / 2 + 0.7).sort((a, b) => a.d - b.d);
@@ -883,12 +871,12 @@ async function boot(): Promise<void> {
     currentRoute.textContent = routeNames.join(" · ");
     gateButton.hidden = overview ? Math.hypot(overviewCentre.x - gate.at[0], overviewCentre.z - gate.at[1]) > 12 : Math.hypot(player.x - gate.at[0], player.z - gate.at[1]) > 6;
 
-    if (!overview && !references.active() && (!shotgun || shotgun.playing())) player.update(dt, input, world, camYaw);
+    if (!overview && !references.active()) player.update(dt, input, world, camYaw);
     scorecard.update(overview ? overviewCentre.x : player.x, overview ? overviewCentre.z : player.z);
     stroll.sample(performance.now(), overview, player.x, player.z, overviewCentre.x, overviewCentre.z);
 
     const inCloseSpace = !!host && (silviaCloseCamera(player.x, player.z) || (host.holes ?? []).some((r) => pointInRing(player.x, player.z, r)));
-    const firstPerson = !overview && (walkingView === "first" || (walkingView === null && (shotgunMode || inCloseSpace)));
+    const firstPerson = !overview && (walkingView === "first" || (walkingView === null && inCloseSpace));
     document.querySelector("#camera-first")!.setAttribute("aria-pressed", String(firstPerson));
     document.querySelector("#camera-third")!.setAttribute("aria-pressed", String(!overview && !firstPerson));
     document.querySelector<HTMLElement>("#walk-pad")!.hidden = overview;
@@ -979,14 +967,13 @@ async function boot(): Promise<void> {
       }
     }
 
-    const walkingFov = shotgunMode && !overview && firstPerson ? 70 : !overview && !firstPerson && inCloseSpace ? 70 : 55;
+    const walkingFov = !overview && !firstPerson && inCloseSpace ? 70 : 55;
     if (camera.fov !== walkingFov) { camera.fov = walkingFov; camera.updateProjectionMatrix(); }
     camera.lookAt(target);
     if (photoView) { photoView.apply(camera, innerWidth, innerHeight); player.group.visible = false; }
     pools.update(clock.elapsedTime);
     if (sea) sea.material.uniforms.time.value = clock.elapsedTime * 0.35;
     camera.updateMatrixWorld();
-    shotgun?.update(dt, moving);
     document.querySelector<HTMLElement>(".reference-tools")!.style.bottom = `calc(${controls.offsetHeight + 24}px + env(safe-area-inset-bottom))`;
     patioGuides.update(overview && !photoView);
     const bearing = ((Math.round((-camYaw * 180) / Math.PI) % 360) + 360) % 360;
@@ -1001,7 +988,6 @@ async function boot(): Promise<void> {
     controls.dataset.centre = `${target.x.toFixed(2)},${target.z.toFixed(2)}`;
     references.update();
     updatePhotoLabels();
-    detailDistance?.update(camera, !overview, clock.elapsedTime);
     finish.render();
 
     if (deferDetails && detailSteps.length && !pendingDetails.length) {
@@ -1019,11 +1005,10 @@ async function boot(): Promise<void> {
     } else if (pendingDetails.length) {
       const next = pendingDetails.shift()!;
       next.run();
-      if ((playLoader || inspectLoader) && totalDetailSteps > 0) {
+      if (inspectLoader && totalDetailSteps > 0) {
         const completed = totalDetailSteps - pendingDetails.length;
         const pct = 65 + Math.round((completed / Math.max(1, totalDetailSteps)) * 35);
         const msg = `Loading ${next.label} (${completed}/${totalDetailSteps})…`;
-        playLoader?.set(pct, msg);
         inspectLoader?.set(pct, msg, "details", `${completed}/${totalDetailSteps}`);
       }
     }
@@ -1033,7 +1018,6 @@ async function boot(): Promise<void> {
       canvas.dataset.ready = "true";
       if (!loaderDone) {
         loaderDone = true;
-        playLoader?.done();
         inspectLoader?.done();
       }
     }

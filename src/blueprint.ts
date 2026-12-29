@@ -54,7 +54,7 @@ import { picassoForecourtPlan } from "./picasso-forecourt";
 import { picassoWestLawnPlan, picassoWestLawnRings } from "./picasso-west-lawn";
 import { inPicassoFrontPatios, picassoFrontPatiosPlan } from "./picasso-front-patios";
 import { picassoEntranceRings } from "./picasso-entrance-details";
-import { EDGES, FINISHES, groundEdges, groundPlanSolidRings, groundSurfaces } from "./ground-plan";
+import { EDGES, FINISHES, groundEdges, groundPaintOrder, groundPlanSolidRings, suppressInGroundPlan } from "./ground-plan";
 import elenaNorth from "../data/elena_north.json";
 import {middleGatewayFrame,middleGatewayLeaf,middlePoolPlanter,suppressInMiddlePoolReview} from "./middle-pool";
 import middlePool from "../data/middle_pool.json";
@@ -62,7 +62,8 @@ import { mapLabels, referenceEditor } from "./references";
 import { asset } from "./asset";
 import { patioWalls as patioWallInventory } from "./patio-walls";
 import { pathNetwork } from "./path-network";
-import {elenaPavingFor,elenaGridLines} from "./elena-lane-paving";
+import {elenaPavingFor,elenaGridLines,tiledRoads} from "./elena-lane-paving";
+import {stoneLines,stoneStretches,stoneVerges} from "./stone-paths";
 import { photoLibrary } from "./photo-library";
 import kinds from "../data/kinds.json";
 import {accessSection,lowerPoolRing,poolAccess} from "./pool-levels";
@@ -108,6 +109,7 @@ async function boot(): Promise<void> {
   suppressInAlbertoPorch(skeleton);
   suppressInMiddlePoolReview(skeleton);
   suppressInRaisedTerraces(skeleton);
+  suppressInGroundPlan(skeleton);
   const ground = (await (await fetch(asset("/map/ground.json"))).json()) as Skeleton["cover"];
   const rot = skeleton.viewRotation;
 
@@ -160,11 +162,20 @@ async function boot(): Promise<void> {
   for(const part of [gate.west,gate.east])titled(el("path",{d:"M"+part.map(p=>p.join(" ")).join("L"),fill:"none",stroke:"#fffdf5","stroke-width":elenaNorth.gateway.thickness,"data-elena-id":elenaNorth.gateway.id}),`${elenaNorth.gateway.name}: ${elenaNorth.gateway.trust}`);
   titled(el("path",{d:path(elenaEntryRing),fill:"#b46b48",stroke:"#d1b595","stroke-width":.06}),`${elenaEntry.name}: ${elenaEntry.trust}`);
   for(const ring of elenaEntryRings())titled(el("path",{d:path(ring),fill:"#202622"}),`${elenaEntry.name}: closed private paired gates · ${elenaEntry.evidence.join(", ")}`);
-  {const w=elenaWalkway,l=w.level,hw=w.frame.halfWidth,top=l.risers[l.risers.length-1],P=walkwayPoint,wt=`${w.name}: ${w.trust}`;
+  {const w=elenaWalkway,m=w.measured,l=m.portal,hw=w.frame.halfWidth,W=m.walls.halfWidth,top=l.risers[l.risers.length-1],P=walkwayPoint,wt=`${w.name}: ${w.trust}`;
+   const box=(a:number[],c:number[])=>path([P(a[0],c[0]),P(a[1],c[0]),P(a[1],c[1]),P(a[0],c[1])]);
+   const part=(d:string,fill:string,label:string)=>titled(el("path",{d,fill,"data-elena-walkway-id":w.id}),`${w.name}: ${label}`);
    titled(el("path",{d:path(walkwayRing()),fill:"#b46b48","fill-opacity":.6,"data-elena-walkway-id":w.id}),wt);
-   titled(el("path",{d:path([P(0,-hw),P(top,-hw),P(top,l.stepAcross[1]),P(0,l.stepAcross[1])]),fill:"#efe3cc",stroke:"#fffdf5","stroke-width":.04,"data-elena-walkway-id":w.id}),`${w.name}: three steps, estimated`);
-   titled(el("path",{d:path([P(0,l.rampAcross[0]),P(l.rampLength,l.rampAcross[0]),P(l.rampLength,hw),P(0,hw)]),fill:"#9a3f38","data-elena-walkway-id":w.id}),`${w.name}: red studded ramp, estimated`);
-   titled(el("path",{d:path([P(w.pebbleMat.along[0],w.pebbleMat.across[0]),P(w.pebbleMat.along[1],w.pebbleMat.across[0]),P(w.pebbleMat.along[1],w.pebbleMat.across[1]),P(w.pebbleMat.along[0],w.pebbleMat.across[1])]),fill:"#5d5a52","data-elena-walkway-id":w.id}),`${w.name}: pebble mat, position estimated`);}
+   part(box([0,top],[l.stepOuter,l.split]),"#efe3cc","three steps, measured from photos; map position estimated");
+   part(box([0,l.rampLength],[l.split,l.rampOuter]),"#9a3f38","red studded ramp, measured from photos; map position estimated");
+   part(box(m.pebbleMat.along,m.pebbleMat.across),"#5d5a52","pebble mat, measured from photos; map position estimated");
+   for(const q of m.sides){
+     const out=(d0:number,d1:number)=>[q.side*d0,q.side*d1];
+     for(const n of q.niches)part(box(n.along,out(W,W+n.depth)),"#8f4a32",`entrance bay, door ${n.door}`);
+     part(box(q.doubleDoor.along,out(W+m.threshold.setBack,W+m.threshold.setBack+.12)),"#4a3222","double door");
+     part(box(q.window.along,out(W+q.window.reveal,W+q.window.reveal+.08)),"#4a3222","shuttered window");
+   }
+   for(const [a0,a1] of [m.arches.east,m.arches.west])for(const s of [-1,1])part(box([a0,a1],[s*m.arches.half,s*hw]),"#fffdf5","arch pier");}
   titled(el("path",{d:path(elenaNorth.gardenPath.ring as Vec2[]),fill:floorGrid('elena-spur-grid',elenaLane.points[0]),"data-elena-id":elenaNorth.gardenPath.id}),`${elenaNorth.gardenPath.name}: ${elenaNorth.gardenPath.trust}`);
   for(const w of elenaNorth.walls) for(const d of w.doors) {
     const [a,b]=w.points, len=Math.hypot(b[0]-a[0],b[1]-a[1]), ux=(b[0]-a[0])/len, uz=(b[1]-a[1])/len;
@@ -308,7 +319,7 @@ async function boot(): Promise<void> {
   world.append(seafront);
   // The ground plan (docs/SMOOTH_PATHS.md): traced paths, patios and green spaces with their edges.
   const plan = el("g", { id: "ground-plan" });
-  for (const b of groundSurfaces) for (const poly of b.polys) {
+  for (const b of groundPaintOrder()) for (const poly of b.polys) {
     const d = poly.map((ring) => path(ring)).join(" ");
     const shape = el("path", { d, fill: FINISHES[b.surface.finish].colour, "fill-rule": "evenodd", stroke: "#8a6a5a", "stroke-width": 0.05 });
     const title = el("title", {}); title.textContent = `${b.surface.name} (${b.surface.finish})`; shape.append(title); plan.append(shape);
@@ -463,10 +474,16 @@ async function boot(): Promise<void> {
       if(road&&elenaPavingFor(road)){
         const fill=streets.lastElementChild!;fill.setAttribute("stroke","#b88169");
         streets.insertBefore(el("path",{d,fill:"none",stroke:elenaPavingFor(road)!.marginColor,"stroke-width":road.width+.12,"stroke-linecap":"round","stroke-linejoin":"round"}),fill);
-        for(const points of elenaGridLines(road)){
+        for(const points of tiledRoads([road]).flatMap(elenaGridLines)){
           const joint=el("path",{d:"M"+points.map(p=>p.join(" ")).join("L"),fill:"none",stroke:"#a6a093","stroke-width":.025,"data-elena-paving":road.id!});
           const title=el("title",{});title.textContent="Three straight tile columns; existing model width and row origin remain estimated.";joint.append(title);streets.append(joint);
         }
+      }
+      if(road)for(const outline of stoneVerges(road))streets.append(el("path",{d:"M"+outline.map(p=>p.join(" ")).join("L")+"Z",fill:"#c9bfa9"}));
+      if(road)for(const [k,line] of stoneLines(road).entries()){
+        const stretch=stoneStretches.filter(s=>s.road===road.id)[k];
+        const node=el("path",{d:"M"+line.map(p=>p.join(" ")).join("L"),fill:"none",stroke:"#c9bfa9","stroke-width":road.width+.12,"stroke-linejoin":"round","data-stone-path":stretch.id});
+        const title=el("title",{});title.textContent=`${stretch.name}: ${stretch.trust} · ${stretch.evidence.join(" · ")}`;node.append(title);streets.append(node);
       }
       const segmentLengths=street.points.slice(1).map((p,i)=>Math.hypot(p[0]-street.points![i][0],p[1]-street.points![i][1]));
       const total=segmentLengths.reduce((a,b)=>a+b,0);

@@ -1,0 +1,179 @@
+{
+  "frames": [
+    {
+      "id": "W1",
+      "detail": [
+        1,
+        0
+      ],
+      "objects": 212,
+      "geometries": 157,
+      "textures": 32,
+      "refresh": true,
+      "calls": 229,
+      "ms": 40281
+    },
+    {
+      "id": "D2",
+      "detail": [
+        1,
+        1
+      ],
+      "objects": 217,
+      "geometries": 164,
+      "textures": 34,
+      "refresh": true,
+      "calls": 251,
+      "ms": 11900
+    },
+    {
+      "id": "W2",
+      "detail": [
+        0,
+        1
+      ],
+      "objects": 213,
+      "geometries": 161,
+      "textures": 34,
+      "refresh": true,
+      "calls": 233,
+      "ms": 10162
+    },
+    {
+      "id": "D2R",
+      "detail": [
+        0,
+        1
+      ],
+      "objects": 213,
+      "geometries": 169,
+      "textures": 36,
+      "refresh": false,
+      "calls": 134,
+      "ms": 37200
+    },
+    {
+      "id": "W1",
+      "detail": [
+        1,
+        1
+      ],
+      "objects": 217,
+      "geometries": 172,
+      "textures": 36,
+      "refresh": true,
+      "calls": 233,
+      "ms": 24727
+    },
+    {
+      "id": "D2",
+      "detail": [
+        1,
+        1
+      ],
+      "objects": 217,
+      "geometries": 172,
+      "textures": 36,
+      "refresh": false,
+      "calls": 108,
+      "ms": 10897
+    },
+    {
+      "id": "W2",
+      "detail": [
+        0,
+        1
+      ],
+      "objects": 213,
+      "geometries": 169,
+      "textures": 36,
+      "refresh": true,
+      "calls": 233,
+      "ms": 13123
+    },
+    {
+      "id": "D2R",
+      "detail": [
+        0,
+        1
+      ],
+      "objects": 213,
+      "geometries": 169,
+      "textures": 36,
+      "refresh": false,
+      "calls": 134,
+      "ms": 8543
+    },
+    {
+      "id": "W1",
+      "detail": [
+        1,
+        1
+      ],
+      "objects": 217,
+      "geometries": 172,
+      "textures": 36,
+      "refresh": true,
+      "calls": 233,
+      "ms": 11075
+    },
+    {
+      "id": "D2",
+      "detail": [
+        1,
+        1
+      ],
+      "objects": 217,
+      "geometries": 172,
+      "textures": 36,
+      "refresh": false,
+      "calls": 108,
+      "ms": 5438
+    },
+    {
+      "id": "W2",
+      "detail": [
+        0,
+        1
+      ],
+      "objects": 213,
+      "geometries": 169,
+      "textures": 36,
+      "refresh": true,
+      "calls": 233,
+      "ms": 10776
+    },
+    {
+      "id": "D2R",
+      "detail": [
+        0,
+        1
+      ],
+      "objects": 213,
+      "geometries": 169,
+      "textures": 36,
+      "refresh": false,
+      "calls": 134,
+      "ms": 22331
+    }
+  ],
+  "steady": [
+    {
+      "id": "W1",
+      "calls": 90,
+      "ms": 4386
+    },
+    {
+      "id": "W2",
+      "calls": 93,
+      "ms": 7575
+    }
+  ],
+  "disposals": 14,
+  "outside": 0,
+  "error": 0.008000009059906055,
+  "steps": 11185,
+  "loopCount": 11,
+  "emitters": 69,
+  "browser": "156.0.8078.79"
+}

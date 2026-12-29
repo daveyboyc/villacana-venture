@@ -7,26 +7,29 @@
     "dev": "vite --host 0.0.0.0 --port 4731",
     "map": "python3 scripts/build_map.py",
     "typecheck": "tsc --noEmit",
-    "build": "tsc --noEmit && vite build",
+    "build": "npm run check:dashboard && tsc --noEmit && vite build",
     "preview": "vite preview --host 0.0.0.0 --port 4731",
     "photos:assign": "python3 scripts/assign_photo_map.py",
     "prebuild": "python3 scripts/assign_photo_map.py && python3 scripts/build_references.py --check && python3 scripts/build_photo_map.py && python3 scripts/build_patio_walls.py",
     "check:geometry": "python3 scripts/geometry_check.py",
     "audit:walls": "python3 scripts/audit_wall_candidates.py",
     "test:layout": "node scripts/test_layout_browser.cjs",
+    "audit:coverage": "node scripts/coverage/report-cli.cjs",
     "audit:shared": "node scripts/patrol_shared.mjs",
+    "test:afterlight": "node scripts/check_afterlight_walks.cjs",
     "test:roam": "node scripts/test_roam_browser.mjs",
     "audit:resort": "node scripts/run_roam_patrol.mjs --all",
-    "audit:roam": "node scripts/run_roam_patrol.mjs"
+    "audit:roam": "node scripts/run_roam_patrol.mjs",
+    "dashboard": "node scripts/dashboard.mjs",
+    "check:dashboard": "node scripts/dashboard.mjs --check && node scripts/dashboard-test.mjs"
   },
   "dependencies": {
-    "howler": "2.2.4",
+    "fflate": "^0.8.3",
     "polygon-clipping": "^0.15.7",
     "posthog-js": "^1.450.0",
     "three": "^0.170.0"
   },
   "devDependencies": {
-    "@types/howler": "2.2.12",
     "@types/three": "^0.170.0",
     "playwright": "^1.64.0",
     "typescript": "^5.6.3",

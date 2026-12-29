@@ -1,0 +1,18 @@
+{
+  "9e11074b4c42a475e908182c38a377ecb3aa54ff6667947a8732f1e295dbf9a2": {
+    "components": 16804,
+    "modes": {
+      "layout": 7183,
+      "details": 1008360
+    },
+    "representation": "two crossed banana cards"
+  },
+  "595a50bd0db6a9622d1d1e05ef40e7fe5a40d8a2fe6500a16274ec5c3d6cc64a": {
+    "components": 16808,
+    "modes": {
+      "layout": 7183,
+      "details": 1008364
+    },
+    "representation": "two loaded banana models"
+  }
+}

@@ -3,15 +3,35 @@
  "name": "Calle Elena covered walkway: portal steps and ramp, patterned floor, signs, doors",
  "passageId": "6265201UF1366N_part5",
  "evidence": [
+  "IMG_2202.jpg",
+  "IMG_2203.jpg",
+  "IMG_2255.jpg",
+  "IMG_2256.jpg",
+  "IMG_2456.jpg",
+  "IMG_2457.jpg",
   "IMG_2459.jpg",
   "IMG_2518.jpg",
   "IMG_2519.jpg",
   "IMG_2520.jpg",
+  "IMG_2521.jpg",
+  "IMG_2522.jpg",
+  "IMG_2523.jpg",
+  "IMG_2537.jpg",
+  "IMG_2538.jpg",
   "IMG_2689.jpg",
   "IMG_2690.jpg",
   "IMG_2691.jpg",
-  "IMG_2456.jpg",
-  "IMG_2457.jpg"
+  "IMG_2692.jpg",
+  "IMG_2806.jpg",
+  "IMG_2807.jpg",
+  "IMG_2808.jpg",
+  "IMG_2809.jpg",
+  "IMG_2810.jpg",
+  "IMG_2811.jpg",
+  "IMG_2812.jpg",
+  "IMG_2813.jpg",
+  "IMG_2974.jpg",
+  "IMG_2975.jpg"
  ],
  "frame": {
   "about": "Map metres, +x east, +z south. origin is the middle of the east end of registry part 6265201UF1366N_part5 (the lane-side portal); along runs west-south-west down the walkway (about 240 degrees compass), across is +north (a quarter turn to its right). Both come from the registry ring's two long sides, so they inherit its roughly 1-1.5 m registry offset.",
@@ -82,17 +102,14 @@
    "basis": "Black glazed letter tiles on the white north wall beside the ramp (IMG_2518, IMG_2689). Letters are redrawn procedurally; size and height above the floor are estimates."
   },
   {
-   "id": "casa-wilkes",
-   "text": [
-    "CASA",
-    "WILKES"
-   ],
+   "id": "north-house-name",
+   "text": [],
    "along": 2.15,
    "width": 0.27,
    "height": 0.3,
    "up": 1.55,
    "side": 1,
-   "basis": "Small two-line blue-on-white tile plaque beside the north double door (IMG_2518, IMG_2689). Position along the wall estimated."
+   "basis": "Small two-line house-name plaque beside the north double door (IMG_2518, IMG_2689). The name is not recorded: residents' names stay off plaques."
   }
  ],
  "hatch": {
@@ -136,11 +153,874 @@
   "from": 1.2,
   "basis": "A white rendered kerb strip runs along the foot of both walls where the floor meets them (IMG_2691, IMG_2459, IMG_2519)."
  },
- "trust": "Photo-supported forms: the three steps and ramp at the east portal, the patterned terracotta floor with blue-and-white insert tiles, the pebble mat, the CALLE ELENA 18 36 and CASA WILKES tile signs, brown panelled doors with a lantern, and the round end arches. All dimensions and the positions of the doors, mat, lantern and signs along the walkway are estimates read from photo perspective, not measured; the camera pins in the three portal photos are about +/-6 m. The walkway footprint, its side walls and the roof above are the unchanged registry blocks. The west end beyond the arch, windows, the stepped impost piers and the inner door recesses are not modelled.",
+ "measured": {
+  "about": "What the photographs show, measured together. src/elena-walkway.ts and scripts/check_elena_walkway.py read this block. Units are metres in this file's frame: along from the front of the first step, across north positive, up from the raised floor. The older fields outside this block (level, arches, pebbleMat, doors, signs, hatch, lantern, kerb) are the earlier single-photo estimates, kept unchanged because the original Afterlight (src/pilot) reads them.",
+  "method": "Ten photographs (IMG_2203, 2255, 2459, 2518, 2519, 2520, 2537, 2538, 2689, 2690) solved together from 207 hand-picked points on shared corners: 4.5 px rms at 1200 x 1600, 1 to 3 cm between neighbouring features. The solution has no scale of its own. The scale used makes the double doors 2.06 m, the floor tiles 0.198 m and the walkway 9.17 m long against the registry's 9.05 m. Another scale within about 4 % would also be plausible, so every size carries that error, and the whole walkway still sits on the registry strip, which is 1 to 1.5 m uncertain. Two street photographs (IMG_2806, 2974) were added later and all twelve cameras are recorded in data/photo_poses.json, with held-out points. No placement approval is claimed.",
+  "trust": "estimated",
+  "walls": {
+   "halfWidth": 1.4,
+   "evidence": [
+    "IMG_2519.jpg",
+    "IMG_2520.jpg",
+    "IMG_2690.jpg",
+    "IMG_2255.jpg",
+    "IMG_2203.jpg",
+    "IMG_2538.jpg"
+   ],
+   "trust": "photographed form, measured width",
+   "basis": "Plaster lining 2.80 m apart. The registry strip is 3.2 to 3.4 m wide, so the lining stands inside it and the houses' registry outlines do not move."
+  },
+  "portal": {
+   "risers": [
+    0,
+    0.56,
+    1.15
+   ],
+   "split": -0.05,
+   "stepOuter": -1.19,
+   "rampOuter": 1.15,
+   "rampLength": 1.97,
+   "noseTile": [
+    0.27,
+    0.13
+   ],
+   "photoRise": 0.43,
+   "evidence": [
+    "IMG_2459.jpg",
+    "IMG_2518.jpg",
+    "IMG_2689.jpg",
+    "IMG_2519.jpg",
+    "IMG_2807.jpg"
+   ],
+   "trust": "measured",
+   "basis": "Three white risers with a row of long tiles on each edge and square tiles behind; the red ramp beside them. A tiled ledge at floor level, with a white side, runs along both walls from the arch pier to the top of the flight. The photos measure a 0.43 m rise; the model keeps 0.40 m, which meets the surveyed ground at the west end."
+  },
+  "arches": {
+   "half": 1.17,
+   "spring": 1.14,
+   "photoCrown": 2.36,
+   "photoCeiling": 2.5,
+   "plinthTop": 0.5,
+   "plinthOut": 0.055,
+   "imposts": [
+    1.09,
+    1.16
+   ],
+   "east": [
+    0,
+    0.52
+   ],
+   "west": [
+    8.8,
+    9.05
+   ],
+   "evidence": [
+    "IMG_2202.jpg",
+    "IMG_2203.jpg",
+    "IMG_2255.jpg",
+    "IMG_2456.jpg",
+    "IMG_2519.jpg",
+    "IMG_2520.jpg",
+    "IMG_2521.jpg",
+    "IMG_2538.jpg",
+    "IMG_2690.jpg",
+    "IMG_2806.jpg",
+    "IMG_2974.jpg"
+   ],
+   "trust": "measured opening; projections estimated",
+   "basis": "Round arch on square piers with an impost band and a deeper plinth at each end. The photos put the ceiling 2.50 m above the floor and the crown at 2.36 m. The model's upper storey leaves 2.27 m, so the arch is built 0.2 m lower and slightly flattened. The west arch measures 8.92 m along and is built at 8.80 m to finish at the registry end.",
+   "crown": 2.16,
+   "street": {
+    "plinth": 0,
+    "rebate": 0.065,
+    "rebateFrom": 1.24,
+    "outer": 1.56,
+    "evidence": [
+     "IMG_2806.jpg",
+     "IMG_2974.jpg"
+    ],
+    "trust": "measured",
+    "basis": "The street face steps twice. From the opening: the arch wall, then a straight pilaster 0.065 m proud of it starting 0.07 m from the opening, ending 1.56 m from the centre, then the arch wall's plane again at the outer corner (south pier, IMG_2806; the north pier's outer corner is behind the window grille and assumed to match). Impost band and plinth follow every step. The whole face stands a few centimetres back so that the plinth ends on the registry line."
+   },
+   "inside": {
+    "proud": 0.065,
+    "from": 1.25,
+    "evidence": [
+     "IMG_2520.jpg",
+     "IMG_2521.jpg",
+     "IMG_2202.jpg",
+     "IMG_2203.jpg",
+     "IMG_2538.jpg"
+    ],
+    "trust": "photographed; projection taken from the street face",
+    "basis": "Inside the walkway a flat strip runs up beside each side wall, just proud of the arch wall."
+   }
+  },
+  "floor": {
+   "tile": 0.198,
+   "insert": 0.066,
+   "insertAt": [
+    3.76,
+    -0.02
+   ],
+   "border": 0.2,
+   "varied": {
+    "along": [
+     2.25,
+     3.98
+    ],
+    "across": [
+     -0.9,
+     0.9
+    ]
+   },
+   "evidence": [
+    "IMG_2519.jpg",
+    "IMG_2520.jpg",
+    "IMG_2690.jpg",
+    "IMG_2255.jpg",
+    "IMG_2809.jpg",
+    "IMG_2810.jpg",
+    "IMG_2521.jpg",
+    "IMG_2456.jpg"
+   ],
+   "trust": "measured pattern; motifs redrawn",
+   "basis": "Square tiles offset by one small insert, a plain row along each wall and round the pebble mat. Round crest inserts everywhere except a panel east of the mat, which mixes ships, lions, lilies, castles and shields. Which motif sits where is not copied."
+  },
+  "pebbleMat": {
+   "along": [
+    4.18,
+    5.6
+   ],
+   "across": [
+    -0.6,
+    0.6
+   ],
+   "evidence": [
+    "IMG_2457.jpg",
+    "IMG_2520.jpg",
+    "IMG_2690.jpg",
+    "IMG_2255.jpg",
+    "IMG_2809.jpg"
+   ],
+   "trust": "measured",
+   "basis": "Dark pebbles set on edge in pale mortar: a mitred border, a ring and a six-petal flower with white pebble outlines."
+  },
+  "threshold": {
+   "rise": 0.11,
+   "setBack": 0.11,
+   "evidence": [
+    "IMG_2519.jpg",
+    "IMG_2520.jpg",
+    "IMG_2690.jpg",
+    "IMG_2255.jpg",
+    "IMG_2691.jpg",
+    "IMG_2537.jpg"
+   ],
+   "trust": "measured",
+   "basis": "A raised terracotta strip with a white face runs past the doors on both sides. The double-door block stands 0.11 m behind the wall face."
+  },
+  "sides": [
+   {
+    "side": -1,
+    "recess": [
+     2.99,
+     6.8
+    ],
+    "block": [
+     4.01,
+     5.89
+    ],
+    "doubleDoor": {
+     "along": [
+      4.14,
+      5.73
+     ],
+     "height": 2.06,
+     "evidence": [
+      "IMG_2519.jpg",
+      "IMG_2520.jpg",
+      "IMG_2690.jpg",
+      "IMG_2255.jpg",
+      "IMG_2691.jpg",
+      "IMG_2459.jpg"
+     ],
+     "trust": "measured",
+     "basis": "Two brown leaves, two raised panels each, in a moulded frame. Small knobs near the outer edges and pairs of turn-catches at the meeting stiles."
+    },
+    "niches": [
+     {
+      "id": "south-east-entrance",
+      "along": [
+       2.99,
+       4.01
+      ],
+      "depth": 0.75,
+      "knob": "west",
+      "door": "inferred",
+      "mat": "dark",
+      "evidence": [
+       "IMG_2690.jpg",
+       "IMG_2808.jpg",
+       "IMG_2203.jpg",
+       "IMG_2519.jpg"
+      ],
+      "trust": "recess measured; door inferred",
+      "basis": "Deep bay with a raised tiled floor, a tile-bordered door mat and white returns. The door at the back is not in any photo; the matching west doors are assumed.",
+      "arch": {
+       "spring": 1.95,
+       "crown": 2.07,
+       "photoSpring": 2.05,
+       "photoCrown": 2.16,
+       "setBack": 0.55,
+       "basis": "The head sits near the door: the name tiles on the bay's return stand clear in front of it (IMG_2518, 2520). Its set-back is an estimate."
+      }
+     },
+     {
+      "id": "south-west-entrance",
+      "along": [
+       5.89,
+       6.8
+      ],
+      "depth": 0.75,
+      "knob": "east",
+      "door": "photographed",
+      "mat": "red-dots",
+      "evidence": [
+       "IMG_2692.jpg",
+       "IMG_2813.jpg",
+       "IMG_2522.jpg",
+       "IMG_2523.jpg",
+       "IMG_2811.jpg",
+       "IMG_2537.jpg"
+      ],
+      "trust": "measured",
+      "basis": "Single brown boarded door with a green iron grille and a brass knob under a shallow arch. The door mat with red dots seen in this bay in IMG_2811 is the one at the door in IMG_2692, 2813 and 2523, and IMG_2537 is taken from this doorway.",
+      "arch": {
+       "spring": 1.95,
+       "crown": 2.07,
+       "photoSpring": 2.05,
+       "photoCrown": 2.16,
+       "setBack": 0.55,
+       "basis": "The head sits near the door: the name tiles on the bay's return stand clear in front of it (IMG_2518, 2520). Its set-back is an estimate."
+      }
+     }
+    ],
+    "window": {
+     "along": [
+      7.54,
+      8.4
+     ],
+     "up": [
+      1.07,
+      2.08
+     ],
+     "reveal": 0.14,
+     "evidence": [
+      "IMG_2519.jpg",
+      "IMG_2520.jpg",
+      "IMG_2690.jpg",
+      "IMG_2255.jpg",
+      "IMG_2256.jpg",
+      "IMG_2812.jpg",
+      "IMG_2691.jpg"
+     ],
+     "trust": "measured",
+     "basis": "A small window set back in the wall, closed by two brown louvred shutters of two panels each, with a red tiled sill standing proud of the wall."
+    },
+    "hatches": [
+     {
+      "id": "east",
+      "along": [
+       1.21,
+       1.51
+      ],
+      "up": [
+       0.09,
+       0.34
+      ],
+      "evidence": [
+       "IMG_2459.jpg"
+      ],
+      "trust": "measured"
+     },
+     {
+      "id": "west",
+      "along": [
+       7.27,
+       7.6
+      ],
+      "up": [
+       0.11,
+       0.36
+      ],
+      "evidence": [
+       "IMG_2521.jpg",
+       "IMG_2256.jpg",
+       "IMG_2520.jpg"
+      ],
+      "trust": "measured"
+     }
+    ],
+    "vent": {
+     "along": [
+      8.62,
+      8.74
+     ],
+     "up": [
+      2.05,
+      2.2
+     ],
+     "evidence": [
+      "IMG_2520.jpg",
+      "IMG_2521.jpg",
+      "IMG_2202.jpg"
+     ],
+     "trust": "position along the wall measured; lowered to fit the model's ceiling",
+     "colour": "dark"
+    },
+    "covers": [
+     {
+      "shape": "round",
+      "along": 1.28,
+      "across": -1.27,
+      "evidence": [
+       "IMG_2459.jpg"
+      ],
+      "trust": "measured"
+     },
+     {
+      "shape": "square",
+      "along": 7.49,
+      "across": -1.3,
+      "evidence": [
+       "IMG_2520.jpg",
+       "IMG_2521.jpg"
+      ],
+      "trust": "measured"
+     }
+    ],
+    "switch": {
+     "along": 4.01,
+     "depth": 0.36,
+     "up": 1.07,
+     "evidence": [
+      "IMG_2690.jpg",
+      "IMG_2808.jpg"
+     ],
+     "trust": "measured"
+    },
+    "warning": {
+     "along": 4.53,
+     "up": 1.88,
+     "evidence": [
+      "IMG_2690.jpg",
+      "IMG_2691.jpg"
+     ],
+     "trust": "measured"
+    },
+    "plaques": [],
+    "eastVent": {
+     "along": [
+      1.7,
+      1.84
+     ],
+     "up": [
+      2.05,
+      2.2
+     ],
+     "colour": "dark",
+     "evidence": [
+      "IMG_2203.jpg"
+     ],
+     "trust": "position along the wall measured; lowered to fit the model's ceiling",
+     "basis": "Dark louvre high on the south wall just inside the east arch."
+    },
+    "bell": {
+     "niche": "south-west-entrance",
+     "up": 1.5,
+     "evidence": [
+      "IMG_2692.jpg"
+     ],
+     "trust": "photographed; height estimated from the door grille",
+     "basis": "Small white bell push on the bay's east return beside the door."
+    }
+   },
+   {
+    "side": 1,
+    "recess": [
+     2.93,
+     6.8
+    ],
+    "block": [
+     3.89,
+     5.91
+    ],
+    "doubleDoor": {
+     "along": [
+      4.11,
+      5.7
+     ],
+     "height": 2.06,
+     "evidence": [
+      "IMG_2519.jpg",
+      "IMG_2520.jpg",
+      "IMG_2690.jpg",
+      "IMG_2255.jpg",
+      "IMG_2518.jpg",
+      "IMG_2689.jpg",
+      "IMG_2537.jpg"
+     ],
+     "trust": "measured",
+     "basis": "Two brown leaves, two raised panels each, in a moulded frame. Small knobs near the outer edges and pairs of turn-catches at the meeting stiles."
+    },
+    "niches": [
+     {
+      "id": "north-east-entrance",
+      "along": [
+       2.93,
+       3.89
+      ],
+      "depth": 0.75,
+      "knob": "west",
+      "door": "inferred",
+      "mat": "brown",
+      "evidence": [
+       "IMG_2518.jpg",
+       "IMG_2689.jpg",
+       "IMG_2807.jpg"
+      ],
+      "trust": "recess measured; door inferred",
+      "basis": "Deep bay with a raised tiled floor, a tile-bordered door mat, white returns and the start of an arched head. The door at the back is not in any photo; the matching west doors are assumed.",
+      "arch": {
+       "spring": 1.95,
+       "crown": 2.07,
+       "photoSpring": 2.05,
+       "photoCrown": 2.16,
+       "setBack": 0.55,
+       "basis": "The head sits near the door: the name tiles on the bay's return stand clear in front of it (IMG_2518, 2520). Its set-back is an estimate."
+      }
+     },
+     {
+      "id": "north-west-entrance",
+      "along": [
+       5.91,
+       6.8
+      ],
+      "depth": 0.75,
+      "knob": "east",
+      "door": "photographed",
+      "mat": "lettered",
+      "number": "22",
+      "evidence": [
+       "IMG_2537.jpg",
+       "IMG_2520.jpg",
+       "IMG_2255.jpg"
+      ],
+      "trust": "measured",
+      "basis": "The same single door, numbered 22, seen straight across the walkway in IMG_2537.",
+      "arch": {
+       "spring": 1.95,
+       "crown": 2.07,
+       "photoSpring": 2.05,
+       "photoCrown": 2.16,
+       "setBack": 0.55,
+       "basis": "The head sits near the door: the name tiles on the bay's return stand clear in front of it (IMG_2518, 2520). Its set-back is an estimate."
+      },
+      "numberUp": [
+       2.09,
+       2.24
+      ]
+     }
+    ],
+    "window": {
+     "along": [
+      7.51,
+      8.36
+     ],
+     "up": [
+      1.07,
+      2.08
+     ],
+     "reveal": 0.14,
+     "evidence": [
+      "IMG_2519.jpg",
+      "IMG_2520.jpg",
+      "IMG_2690.jpg",
+      "IMG_2255.jpg",
+      "IMG_2537.jpg",
+      "IMG_2975.jpg"
+     ],
+     "trust": "measured",
+     "basis": "A small window set back in the wall, closed by two brown louvred shutters of two panels each, with a red tiled sill standing proud of the wall."
+    },
+    "hatches": [
+     {
+      "id": "east",
+      "along": [
+       1.07,
+       1.39
+      ],
+      "up": [
+       0.11,
+       0.37
+      ],
+      "evidence": [
+       "IMG_2518.jpg",
+       "IMG_2689.jpg",
+       "IMG_2203.jpg",
+       "IMG_2538.jpg"
+      ],
+      "trust": "measured"
+     },
+     {
+      "id": "west",
+      "along": [
+       7.57,
+       7.9
+      ],
+      "up": [
+       0.11,
+       0.36
+      ],
+      "evidence": [
+       "IMG_2537.jpg",
+       "IMG_2520.jpg"
+      ],
+      "trust": "measured"
+     }
+    ],
+    "vent": {
+     "along": [
+      8.62,
+      8.74
+     ],
+     "up": [
+      2.05,
+      2.2
+     ],
+     "evidence": [
+      "IMG_2520.jpg",
+      "IMG_2255.jpg"
+     ],
+     "trust": "position along the wall measured; lowered to fit the model's ceiling",
+     "colour": "white"
+    },
+    "covers": [
+     {
+      "shape": "round",
+      "along": 1.17,
+      "across": 1.28,
+      "evidence": [
+       "IMG_2518.jpg"
+      ],
+      "trust": "measured"
+     },
+     {
+      "shape": "square",
+      "along": 7.51,
+      "across": 1.3,
+      "evidence": [
+       "IMG_2520.jpg",
+       "IMG_2521.jpg"
+      ],
+      "trust": "measured"
+     }
+    ],
+    "switch": {
+     "along": 3.89,
+     "depth": 0.4,
+     "up": 1.07,
+     "evidence": [
+      "IMG_2518.jpg",
+      "IMG_2459.jpg"
+     ],
+     "trust": "measured"
+    },
+    "plaques": [
+     {
+      "along": 3.89,
+      "depth": [
+       0.25,
+       0.52
+      ],
+      "up": [
+       1.55,
+       1.73
+      ],
+      "rows": 2,
+      "evidence": [
+       "IMG_2518.jpg",
+       "IMG_2689.jpg"
+      ],
+      "trust": "measured",
+      "basis": "House-name tiles on the return beside the double door. Left blank: residents' names are not shown."
+     },
+     {
+      "along": 6.8,
+      "depth": [
+       0.2,
+       0.41
+      ],
+      "up": [
+       1.55,
+       1.68
+      ],
+      "rows": 1,
+      "evidence": [
+       "IMG_2519.jpg",
+       "IMG_2520.jpg",
+       "IMG_2255.jpg"
+      ],
+      "trust": "measured",
+      "basis": "Three small house-name tiles on the west return. Left blank: residents' names are not shown."
+     }
+    ]
+   }
+  ],
+  "streetSign": {
+   "side": 1,
+   "along": [
+    1.02,
+    2.18
+   ],
+   "up": [
+    1.41,
+    1.55
+   ],
+   "text": [
+    "CALLE",
+    "ELENA",
+    "18",
+    "36"
+   ],
+   "evidence": [
+    "IMG_2518.jpg",
+    "IMG_2689.jpg",
+    "IMG_2538.jpg"
+   ],
+   "trust": "measured",
+   "basis": "White letters on dark blue glazed tiles, in four groups. Shorter and lower than first estimated."
+  },
+  "lantern": {
+   "along": 4.83,
+   "across": -0.05,
+   "bottom": 1.92,
+   "height": 0.3,
+   "evidence": [
+    "IMG_2255.jpg",
+    "IMG_2690.jpg",
+    "IMG_2520.jpg",
+    "IMG_2975.jpg"
+   ],
+   "trust": "measured",
+   "basis": "Black tapered lantern over the pebble mat. The photos show a short chain above it; the model's lower ceiling leaves room only for its stem."
+  },
+  "pots": [
+   {
+    "prop": "calle-elena-4",
+    "along": 8.48,
+    "across": -0.88,
+    "bush": [
+     0.96,
+     0.86
+    ],
+    "evidence": [
+     "IMG_2520.jpg",
+     "IMG_2255.jpg",
+     "IMG_2690.jpg",
+     "IMG_2202.jpg"
+    ],
+    "trust": "measured",
+    "basis": "Terracotta pot with a full schefflera about 1 m wide, 1.2 m to the top. The photo gives 8.60 m along; moved with the west arch.",
+    "foliageFrom": 0.36,
+    "saucer": 0.18
+   },
+   {
+    "prop": "calle-elena-3",
+    "along": 8.32,
+    "across": 0.86,
+    "bush": [
+     1.0,
+     0.76
+    ],
+    "evidence": [
+     "IMG_2520.jpg",
+     "IMG_2255.jpg",
+     "IMG_2690.jpg",
+     "IMG_2202.jpg"
+    ],
+    "trust": "measured",
+    "basis": "Matching pot, 1.1 m to the top. The photo gives 8.42 m along.",
+    "foliageFrom": 0.36,
+    "saucer": 0.18
+   }
+  ],
+  "courtBeds": {
+   "evidence": [
+    "IMG_2202.jpg",
+    "IMG_2521.jpg",
+    "IMG_2520.jpg",
+    "IMG_2690.jpg",
+    "IMG_2255.jpg",
+    "IMG_2811.jpg",
+    "IMG_2812.jpg"
+   ],
+   "trust": "photographed form; every size and position estimated",
+   "basis": "Clipped hedges in soil behind low white kerbs that turn round the bed ends with rounded corners. The two north beds are separate: IMG_2690, 2520, 2811 and 2202 show paving between the far bed's returned end and the start of the near kerb. `along` and `across` are the kerb's outer foot. `measuredCorners` were cast through the cameras of IMG_2690, 2520 and 2255, on a floor taken to stay level beyond the arch. The same photos set and tested them, so they are estimates, not an approved measurement.",
+   "kerb": {
+    "width": 0.1,
+    "height": 0.12,
+    "radius": 0.12
+   },
+   "soil": "The hedge stands back from the kerb: bare soil shows between them in IMG_2811, 2520 and 2202.",
+   "beds": [
+    {
+     "id": "north-near",
+     "along": [
+      9.27,
+      10.93
+     ],
+     "across": [
+      0.72,
+      1.45
+     ],
+     "hedge": {
+      "along": [
+       9.4,
+       10.8
+      ],
+      "across": [
+       0.88,
+       1.42
+      ]
+     },
+     "height": 1.3,
+     "measuredCorners": [
+      [
+       9.27,
+       0.72
+      ]
+     ],
+     "estimated": "depth to the house wall; the west end, where leaves hide the kerb's start: three photos give 10.3, 10.8 and 11.3 m"
+    },
+    {
+     "id": "north-far",
+     "along": [
+      12.13,
+      12.85
+     ],
+     "across": [
+      0.68,
+      1.45
+     ],
+     "hedge": {
+      "along": [
+       12.36,
+       12.82
+      ],
+      "across": [
+       0.84,
+       1.42
+      ]
+     },
+     "height": 1.25,
+     "measuredCorners": [
+      [
+       12.13,
+       0.68
+      ]
+     ],
+     "estimated": "depth; its far end runs on to the gates, which the photos put about 3.5 m beyond the model's, so it is cut short here"
+    },
+    {
+     "id": "south",
+     "along": [
+      9.34,
+      11.1
+     ],
+     "across": [
+      -1.45,
+      -0.67
+     ],
+     "hedge": {
+      "along": [
+       9.48,
+       10.96
+      ],
+      "across": [
+       -1.42,
+       -0.83
+      ]
+     },
+     "height": 1.0,
+     "measuredCorners": [
+      [
+       9.34,
+       -0.67
+      ]
+     ],
+     "estimated": "far end and depth; the pot and the dracaena hide them"
+    }
+   ],
+   "northGap": {
+    "width": 1.2,
+    "range": [
+     0.8,
+     1.8
+    ],
+    "trust": "estimated",
+    "basis": "Paving between the two north kerbs is photographed (IMG_2690, 2520, 2202, 2811); its width is not measured, because leaves hide where the near kerb starts."
+   }
+  },
+  "footStrip": {
+   "along": [
+    -0.25,
+    0
+   ],
+   "across": [
+    -1.66,
+    1.66
+   ],
+   "evidence": [
+    "IMG_2459.jpg",
+    "IMG_2518.jpg",
+    "IMG_2806.jpg",
+    "IMG_2974.jpg"
+   ],
+   "trust": "photographed; width measured, varies",
+   "basis": "Grey washed-gravel strip between the lane tiles and the foot of the steps and ramp. The photos give 0.16 to 0.38 m wide, uneven; built 0.25 m."
+  },
+  "dracaena": {
+   "prop": "calle-elena-5",
+   "along": 10.1,
+   "across": -0.98,
+   "crownUp": 1.63,
+   "leaf": [
+    0.42,
+    0.72
+   ],
+   "spread": 0.36,
+   "trunk": 0.038,
+   "evidence": [
+    "IMG_2202.jpg",
+    "IMG_2520.jpg",
+    "IMG_2521.jpg",
+    "IMG_2690.jpg",
+    "IMG_2255.jpg",
+    "IMG_2811.jpg"
+   ],
+   "trust": "estimated: photographed, but placed through closely spaced cameras fitted to the walkway itself; trunk foot hidden by the pot plants",
+   "basis": "One slim bare trunk with a single crown of long strap leaves, the upper ones upright, the lower ones hanging. Sight lines from IMG_2690, 2520 and 2255 meet within 4 cm at 10.19 m along, 0.94 m south and 1.63 m above the raised floor. Leaf tips reach about 2.0 to 2.15 m and hang to about 1.1 m; they stay over the bed, not the path."
+  }
+ },
+ "trust": "Photo-supported forms measured together from ten photographs (see measured.method): steps, ramp and ledges, tiled floor, pebble mat, raised thresholds, four deep entrance bays, two double doors, two shuttered windows, end arches and fittings. Relative positions agree to a few centimetres; the overall scale is uncertain by about 4 % and the registry position by 1 to 1.5 m. The two east single doors are inferred. The registry footprint, neighbouring houses, upper storey, roof and collision are unchanged. No independent placement approval is recorded.",
  "unknown": [
-  "Exact positions along the walkway of doors, mat, lantern, windows and the single door",
-  "Whether the walkway floor is perfectly flat; the model holds it at one level from the top riser to the west arch",
-  "Pier and impost detail at both arches; louvred windows and recessed door bays",
-  "The arched single brown door with a barred grille and brass knob (IMG_2692, IMG_2813) cannot be placed on a wall of the walkway from either photo, so it is not built"
+  "The doors at the back of the two east bays: no photo looks into either bay",
+  "Ceiling height: the photos give 2.50 m above the floor, the model's upper storey leaves 2.27 m, so arches, door heads and lantern sit closer to the ceiling than photographed",
+  "The true width of the walkway in metres: 2.8 m follows from the doors, tiles and length; the registry strip is 3.2 to 3.4 m",
+  "The 36/34 gates measure about 16.5 m along from the photos, against 13.0 m in data/elena_gated_entry.json",
+  "Whether the floor is perfectly flat; the model holds it at one level from the top riser to the west arch",
+  "Exact order of the small insert motifs"
  ]
 }
