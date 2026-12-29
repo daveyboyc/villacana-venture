@@ -11,6 +11,8 @@ Use the checkout's dependencies and Chromium. Start Vite with `npm run dev -- --
 ```bash
 export PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium
 export DALI_OUTPUT="$(mktemp -d)"
+# On Linux with Mesa installed, use the software renderer from the Views audit
+export VIEWS_MESA=1 EGL_PLATFORM=surfaceless LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=2
 check=docs/reviews/dali-676/replay/check.cjs
 node "$check" walk
 node "$check" compare
@@ -22,7 +24,7 @@ For a public replay use only `walk`, with `PILOT_BASE=https://daveyboyc.github.i
 * **Walk.** Chromium sends W then S, and separately sends touch events to the on-screen stick. Each input test starts at the [Eva descent](https://daveyboyc.github.io/villacana-venture/afterlight?cam=D2E&pose=-164.08363,122.7668,154,-42) and checks the [Dalí aisle](https://daveyboyc.github.io/villacana-venture/afterlight?cam=D2R&pose=-174.11664,123.39781,154,-9) as a second independent pose in that scene. No reset between going out and backing up. Check position and camera direction, reject a region change, probe the top opaque upward-facing surface on ordinary meshes within 40 cm of floor level, and require support within 3 cm at each sample. Stop after five intervals with under 1 mm displacement. Retreat must pass within 23 cm of the start. The rendering resolution is reduced for input tests. Touch is emulated.
 * **Input diagnostic.** `node "$check" walk --input-only --trace` omits the pipeline's render call on slow software GPUs. It exercises the same controls, collision, camera updates and mesh tests. It cannot evaluate appearance or frame rate. Omit `--trace` on the public site.
 * **Compare.** Capture W2-2549, the two approaches and six Elena controls at midday and golden hour. Trace the mapped lines and the turn from W2 station 21 through 0 and back with the actual player stepped at 20 Hz. A separate reverse requires a walkable start. An out-and-back continues from wherever the first attempt ended. These traces isolate the loaded Elena scene and exclude frame-driven transfers.
-* **Base.** Check Layout and Details, then Inspect lighting from the two approaches and the [Patricia audit viewpoint](../../../coverage/areas/dali/captures/patricia-details.jpg). This last pose is a comparison camera only.
+* **Base.** Check Layout and Details, then Inspect lighting from the two approaches and the [Patricia audit viewpoint](../../../coverage/areas/dali/captures/patricia-details.jpg). This last pose is a comparison camera only. Connect Roam and wait for the actual Afterlight finish. The canvas can report the requested light before that finish loads.
 
 ## Results at b173f2b
 

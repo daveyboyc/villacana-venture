@@ -17,7 +17,8 @@ const distance = ([x,z],[a,b]) => Math.hypot(x-a,z-b)
 async function open(browser, touch, errors) {
   const viewport = touch ? {width:390,height:844} : {width:720,height:420}
   const p = await browser.newPage({viewport, hasTouch:touch, isMobile:touch, deviceScaleFactor:1})
-  p.setDefaultTimeout(900000)
+  // Shared software renderers can spend over 15 minutes compiling shaders.
+  p.setDefaultTimeout(process.env.VIEWS_MESA ? 2400000 : 900000)
   p.on('pageerror', e => {console.error('Page error',e.message); errors.push(e.message)})
   await p.routeWebSocket('**/*',()=>{})
   p.on('response', r => {
@@ -137,7 +138,9 @@ async function main(){
   // renderer can continue compiling shaders even after closing its tab.
   for (const touch of mode==='walk'?[false,true]:[mode==='touch']) {
     const browser = await chromium.launch({executablePath:PLAYWRIGHT_CHROMIUM_EXECUTABLE,
-      args:['--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader']})
+      args:process.env.VIEWS_MESA
+        ? ['--use-gl=angle','--use-angle=gl-egl','--ignore-gpu-blocklist','--disable-software-rasterizer']
+        : ['--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader']})
     try {
       if (visual) {
         await require('./local.cjs')[mode]({browser,open,url,poses,out,save})

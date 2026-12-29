@@ -95,6 +95,7 @@ async function compare({browser,open,url,poses,out,save}) {
             fov:c.fov,light:a.store.value.time,tier:a.store.value.quality,walkable:a.world.walkable(a.player.x,a.player.z)}}
       },h)
       assert.equal(snap.camera.light,mode)
+      assert.equal(snap.camera.tier,'performance')
       record({id,mode,pose:[x,z,yaw,pitch],...snap})
     }
   }
@@ -112,6 +113,8 @@ async function base({browser,open,url,poses,out,save}) {
     await p.goto(url+'/photos-ref/manifest.json')
     await p.setContent('<style>body{margin:0}iframe{border:0;width:100vw;height:100vh}</style><iframe></iframe>')
     await p.evaluate(({pose,details})=>{
+      // Inspect enables its finish switch only for a connected Roam host.
+      window.connectRoam=()=>{}
       window.readRoamCamera=()=>window.target
       window.aim=([x,z,yaw,pitch],golden=false)=>{
         window.target={x,z,yaw:yaw*Math.PI/180,pitch:pitch*Math.PI/180,eye:1.62,fov:62,golden}
@@ -121,35 +124,40 @@ async function base({browser,open,url,poses,out,save}) {
     },{pose:poses.D2E,details})
     const f=await (await p.waitForSelector('iframe')).contentFrame()
     await f.waitForFunction(()=>window.villacanaScene && document.querySelector('#scene')?.dataset.ready==='true')
-    const images=await f.evaluate(async ({targets,details})=>{
+    await f.evaluate(()=>{
       const scene=window.villacanaScene, canvas=document.querySelector('#scene')
-      const old=scene.onBeforeRender, images=[]
+      const old=scene.onBeforeRender
       let c
       scene.onBeforeRender=function(...args){
         old.apply(this,args)
         if(args[2].isPerspectiveCamera && args[2].rotation.order==='YXZ') c=args[2]
       }
-      for(const mode of details?['details','lighting']:['layout']){
-        for(const [id,pose] of Object.entries(targets)){
-          parent.aim(pose,mode==='lighting')
-          await new Promise(requestAnimationFrame)
-          images.push({id,mode,pose,encoded:canvas.toDataURL('image/jpeg',.84),
-            camera:{position:c.position.toArray(),yaw:-c.rotation.y*180/Math.PI,pitch:c.rotation.x*180/Math.PI,
-              fov:c.fov,light:canvas.dataset.light,details:canvas.dataset.details,finish:canvas.dataset.finish}})
-        }
+      window.capture=async ()=>{
+        await new Promise(requestAnimationFrame)
+        return {encoded:canvas.toDataURL('image/jpeg',.84),
+          camera:{position:c.position.toArray(),yaw:-c.rotation.y*180/Math.PI,pitch:c.rotation.x*180/Math.PI,
+            fov:c.fov,light:canvas.dataset.light,details:canvas.dataset.details,finish:canvas.dataset.finish}}
       }
-      return images
-    },{targets,details})
-    for(const {id,mode,pose,encoded,camera} of images){
-      console.log(id,mode,camera)
-      assert.ok(cameraMatches(pose,camera) && camera.fov===62,'Inspect mismatch')
-      const file=id+'-'+mode+'.jpg'
-      fs.writeFileSync(path.join(out,file),Buffer.from(encoded.split(',')[1],'base64'))
-      cameras.push({pose,file,...camera})
+    })
+    for(const mode of details?['details','lighting']:['layout']){
+      for(const [id,pose] of Object.entries(targets)){
+        const finish=mode==='lighting'?'afterlight':'none'
+        await p.evaluate(({pose,mode})=>window.aim(pose,mode==='lighting'),{pose,mode})
+        await f.waitForFunction(expected=>document.querySelector('#scene').dataset.finish===expected,finish)
+        const {encoded,camera}=await f.evaluate(()=>window.capture())
+        console.log(id,mode,camera)
+        assert.ok(cameraMatches(pose,camera) && camera.fov===62,'Inspect mismatch')
+        assert.equal(camera.details,details?'done':'off')
+        assert.equal(camera.finish,finish)
+        assert.equal(camera.light,mode==='lighting'?'afterlight':'daylight')
+        const file=id+'-'+mode+'.jpg'
+        fs.writeFileSync(path.join(out,file),Buffer.from(encoded.split(',')[1],'base64'))
+        cameras.push({pose,file,...camera})
+        save('base',{browser:browser.version(),cameras,errors})
+      }
     }
     await p.close()
   }
-  save('base',{browser:browser.version(),cameras,errors})
   assert.deepEqual(errors,[])
 }
 module.exports={compare,base,trace}
