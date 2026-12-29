@@ -49,6 +49,7 @@ async function main(api) {
   fs.mkdirSync(out,{recursive:true})
   const browser=await api.launch()
   try {
+    if (phase==='maps') return await require('./maps.cjs').checkMaps(api,browser,url)
     if (phase==='performance') return await performanceBaseline(api,browser,url,out)
     return await require('./capture.cjs').capture(api,browser,opts)
   } finally { await browser.close() }

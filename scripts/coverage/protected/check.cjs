@@ -22,6 +22,8 @@ function checkCamera(view,{camera:c,mode,light,size,dpr}) {
   assert.equal(c.fov,view.fov,'wrong lens '+view.id)
   assert(Math.abs(c.aspect-view.size[0]/view.size[1])<.002,'wrong aspect '+view.id)
   assert.equal(dpr,1)
+  const scale=after?Math.min(1,Math.sqrt(975000/(view.size[0]*view.size[1]))):1
+  assert.deepEqual(size,view.size.map(n=>Math.round(n*scale)),'wrong canvas size '+view.id)
   assert(Math.abs(size[0]/size[1]-c.aspect)<.002,'cropped canvas '+view.id)
   if (after) {
     assert.equal(c.region,view.region)
@@ -57,6 +59,9 @@ function frameStatus(row,[size,contrast],blocked) {
     assert.equal(blocked[name],row.sha256,'empty frame '+name)
     return 'blocked'
   }
+  // The same wall acquires a gradient under Inspect's golden finish.
+  if (row.id==='H9' && row.mode!=='afterlight') return 'blocked'
+  assert(contrast>=8,'low contrast, review obstruction '+name)
   return row.camera.walkable===false?'diagnostic':'captured'
 }
 
@@ -134,6 +139,7 @@ function verify(report,dir,reference,blocked={}) {
   assert.equal(report.pergolas.length,38)
   assert.equal(new Set(report.pergolas).size,38)
   const inputs=fingerprint()
+  const refs=new Set(read('public/reference-index.json').references.map(r=>r.id))
   const expected=views.flatMap(v=>modes.flatMap(m=>lights.map(l=>[v,m,l])))
   assert.equal(report.rows.length,expected.length)
   const files=report.rows.map((row,i)=>{
@@ -142,7 +148,7 @@ function verify(report,dir,reference,blocked={}) {
     assert.equal(row.inputHash,inputs,'stale capture '+row.id)
     assert(/^[a-f0-9]{40}$/.test(row.revision) && row.browser && row.recordedAt)
     checkCamera(v,row)
-    assert(fs.statSync('public/photos-ref/'+v.photo+'.jpg').size)
+    assert(refs.has(v.photo+'.jpg') && fs.statSync('public/photos-ref/'+v.photo+'.jpg').size)
     const file=path.join(dir,nameOf(v,m,l)+'.jpg')
     assert.equal(checksum(file),row.sha256,'changed image '+file)
     return file
@@ -155,20 +161,26 @@ function verify(report,dir,reference,blocked={}) {
 }
 module.exports={checkCamera,decode,frameStatus,checkProps,checkPerformance,collect,verify,anchor,images,read,nameOf}
 
-function runCheck({out,phase,certify}) {
+function runCheck({out,phase,certify,rollback}) {
   const baseline=path.join(anchor,'baseline.json')
   const reference=fs.existsSync(baseline)?read(baseline):undefined
   const frozen=!out
   if (!reference && phase!=='assemble') throw Error('Protected baseline missing')
+  if (rollback) return rollbackCheck(out,reference)
   const report=frozen?reference:collect(out)
   const blocked=read(path.join(__dirname,'blocked.json'))
   const {statuses,base}=verify(report,frozen?images:out,reference,blocked)
+  const gallery=require('./gallery.cjs').gallery({...report,statuses})
   if (phase==='assemble') {
+    fs.writeFileSync(path.join(out,'cameras.md'),gallery)
     assert(!frozen,'Assemble into a fresh capture directory')
     fs.writeFileSync(path.join(out,'baseline.json'),JSON.stringify({...report,statuses,base},null,2)+'\n')
   } else {
     assert.deepEqual(reference.base,base,'#748 input changed')
-    if (frozen) assert.deepEqual(report.statuses,statuses)
+    if (frozen) {
+      assert.deepEqual(report.statuses,statuses)
+      assert.equal(fs.readFileSync(path.join(images,'../cameras.md'),'utf8'),gallery,'stale camera index')
+    }
     const perf=read(path.join(anchor,'performance.json'))
     checkPerformance(perf,anchor)
     if (certify) assert(perf.physicalPhone.limits,'No measured physical phone limits for #754')
@@ -179,3 +191,29 @@ function runCheck({out,phase,certify}) {
   console.warn('Evidence integrity only. Physical phone unmeasured. No continuity or finish approval.')
 }
 module.exports.runCheck=runCheck
+
+// Check a seam and an unrelated interior after disabling the inherited family.
+// No grade is awarded for this sample, including when all signatures match.
+function rollbackCheck(dir,reference) {
+  const group=read(path.join(dir,'props-elena.json'))
+  assert(group.rollback && group.region==='elena')
+  assert.equal(group.inputHash,fingerprint())
+  assert.deepEqual(group.pergolas,[])
+  assert.deepEqual(group.props,reference.props.filter(p=>paths.elena.includes(p.path)),
+    'rollback changed protected props')
+  const rows=[]
+  for (const id of ['H1','X3C','JG-west','JG-return']) for (const light of lights) {
+    const view=views.find(v=>v.id===id)
+    const name=nameOf(view,'afterlight',light)
+    const row=read(path.join(dir,name+'.json'))
+    assert.deepEqual([row.id,row.mode,row.light,row.rollback,row.findings],[id,'afterlight',light,true,[]])
+    assert.equal(row.inputHash,group.inputHash)
+    checkCamera(view,row)
+    const file=path.join(dir,name+'.jpg')
+    assert.equal(checksum(file),row.sha256)
+    assert.equal(frameStatus(row,decode([file])[0],{}),'captured')
+    rows.push(row)
+  }
+  console.log('Rollback',reference.pergolas.length,'→',group.pergolas.length,
+    'parts,',group.props.length,'unchanged authored meshes,',rows.length,'frames')
+}
