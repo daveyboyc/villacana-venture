@@ -129,7 +129,7 @@ export const furniture: Piece[] = [
   { kind: "parasol", at: [-191.9, 26.3], angle: 0, closed: true, color: "white" },
   // IMG_3168: dark metal tables and loungers.
   { kind: "table", at: eastAt([2.3, 1.75]), angle: eastTurn + 0.2, chairs: 6, dark: true },
-  { kind: "lounger", at: eastAt([0.95, 2.1]), angle: eastTurn + 1.3, dark: true },
+  { kind: "lounger", at: eastAt([0.65, 2.1]), angle: eastTurn + 1.3, dark: true },
   { kind: "lounger", at: eastAt([6.2, 1.25]), angle: eastTurn + 1.4, dark: true },
   { kind: "lounger", at: eastAt([7.1, 1.2]), angle: eastTurn + 1.4, dark: true },
   { kind: "table", at: eastAt([14.9, 1.35]), angle: eastTurn, chairs: 4, dark: true },
