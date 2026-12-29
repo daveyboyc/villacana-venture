@@ -3,14 +3,14 @@ const ts = require('typescript');
 const { chromium } = require('playwright');
 
 function install(THREE, registry, standalone) {
-  const origins = new WeakMap(), pending = [], producers = [], modules = [];
+  const origins = new WeakMap(), pending = [], producers = new Set(), modules = [], rings = [];
   let active;
   const wrap = (id, fn) => (...args) => {
     const previous = active;
     active = id;
     try {
       const result = fn(...args);
-      producers.push(id);
+      producers.add(id);
       return result;
     } finally { active = previous; }
   };
@@ -27,19 +27,27 @@ function install(THREE, registry, standalone) {
   };
   const attach = (id, object) => {
     origins.set(object, id);
-    producers.push(id);
+    producers.add(id);
     return object;
   };
   for (const mod of registry) {
     const hooks = Object.keys(mod).filter(k => k !== 'id');
     modules.push({ id: mod.id, hooks, label: mod.detail?.label, spatial: mod.detail?.spatial });
+    if (mod.solidRings) {
+      const collect = mod.solidRings;
+      mod.solidRings = (...args) => {
+        const result = collect(...args);
+        rings.push({module:mod.id, result});
+        return result;
+      };
+    }
     if (mod.addStructure) mod.addStructure = wrap('area/' + mod.id + '/structure', mod.addStructure);
     if (mod.detail) mod.detail.build = wrap('area/' + mod.id + '/detail', mod.detail.build);
   }
   window.__inventory = { modules, origins, producers, standalone, wrap, follow, attach,
     async settle() {
       for (const promise of pending) await promise;
-      return { modules, standalone, invoked: [...new Set(producers)].sort() };
+      return { modules, standalone, rings, invoked: [...producers].filter(Boolean).sort() };
     }
   };
 }
@@ -58,7 +66,7 @@ function instrument(file, code) {
   function visit(n) {
     if (ts.isCallExpression(n)) {
       const callee = n.expression.getText(tree);
-      if (file === 'slice' && ts.isIdentifier(n.expression) && (/^add[A-Z]/.test(callee) && callee !== 'addRegisteredAreas')) {
+      if (file === 'slice' && ts.isIdentifier(n.expression) && /^add[A-Z]/.test(callee) && callee !== 'addRegisteredAreas') {
         standalone.add(callee);
         edits.push([n.expression.getStart(tree), n.expression.end, hook + '.wrap("' + callee + '", ' + callee + ')']);
       }
@@ -84,6 +92,7 @@ function instrument(file, code) {
   }
   if (file === 'slice-ground') {
     // addGround awaits a texture before emitting its geometry.
+    if (!code.includes('scene.add(')) throw Error('No ground emissions');
     code = code.replaceAll('scene.add(', 'window.__inventory.wrap("addGround", scene.add.bind(scene))(');
   }
   if (file === 'facade-kit') {
@@ -129,6 +138,7 @@ async function capture(url, receive, modes = ['layout','details','small','elena'
       const small = mode === 'small', cam = views[mode];
       const page = await browser.newPage({viewport:small ? {width:390,height:844} : {width:960,height:600},
         hasTouch:small, deviceScaleFactor:0.5});
+      await page.routeWebSocket('**/*', () => {}); // No Vite reload mid-capture.
       const errors = [];
       page.on('pageerror', e => errors.push(e.message));
       page.on('response', r => { if (r.status() >= 400) errors.push(r.status() + ' ' + r.url()); });

@@ -22,7 +22,8 @@ export function scanBase(options) {
       visible &&= p.visible;
     }
     const meta = options ? {
-      producer, sprite: o.userData.spriteKind, source: o.userData.source, sourceId: o.userData.sourceId,
+      producer, plantRoot: /-(leaves|stalks)(-|$)/.test(name) ? o.parent.matrixWorld.elements.map(round) : undefined,
+      sprite: o.userData.spriteKind, source: o.userData.source, sourceId: o.userData.sourceId,
       partId: o.userData.partId, owner: o.userData.owner, evidence: o.userData.evidence,
       confidence: o.userData.confidence, line: o.isLine,
     } : {};
