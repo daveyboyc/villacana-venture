@@ -15,7 +15,7 @@ import { frameFrom, lerp, smooth, toLocal, toWorld, type Frame, type P2 } from "
 import { MeshBuilder } from "../util/mesh";
 import type { Architecture, Builders } from "./architecture";
 import type { Mats } from "./materials";
-import { EVA, SOUTH, SOUTH_LANE, SIDE_STAIR, RAMP, RISE, RUN } from "./site";
+import { EVA, SOUTH_LANE, SIDE_STAIR, RAMP, RISE, RUN } from "./site";
 
 export const lawns = divisions.regions.filter(r => r.kind === "lawn").map(r => r.ring as P2[]);
 const west = "elena-south-lawn-west-wall";
@@ -122,48 +122,6 @@ function lawnRim(b: MeshBuilder, points: number[][], width: number, height: numb
       for (let j=2;j<ids.length;j++) b.tri(ids[0],ids[j-1],ids[j]);
     }
   }
-}
-
-// IMG_2196, 2287 and 2330. Keep the traced lamp centre. A narrow
-// cast pedestal carries the tapered four-pane lantern above the hedge.
-function gardenLamp(B: Builders) {
-  const {s,o} = detail.lamp;
-  const point = (a: number, c: number) => toWorld(SOUTH,s+a,o+c);
-  const loft = (builder: MeshBuilder, profile: P2[], sides = 16, corner: P2 = [0,0]) => {
-    // Slender corner bars follow the taper of the four glass panes.
-    const rings = profile.map(([y,r]) => Array.from({length:sides}, (_,i) => {
-      const offset = .081 + (y-2.802)*.045/.333;
-      const angle = (i+.5)*2*Math.PI/sides;
-      const scale = sides===4 ? Math.SQRT2 : 1;
-      const [x,z] = point(r*scale*Math.cos(angle)+corner[0]*offset,
-                          r*scale*Math.sin(angle)+corner[1]*offset);
-      return [x,y,z] as [number,number,number];
-    }));
-    const cap = (j: number, up: boolean) =>
-      builder.horizontal(rings[j].map(([x,,z])=>[x,z]),profile[j][0],up);
-    cap(0,false);
-    for(let j=1;j<rings.length;j++) for(let i=0;i<sides;i++) {
-      const next=(i+1)%sides;
-      builder.quad(rings[j-1][i],rings[j][i],rings[j][next],rings[j-1][next]);
-    }
-    cap(rings.length-1,true);
-  };
-  // A lower housing rim at 2.765 m splits the height estimates from
-  // the two garden views. Keep the mapped foot and the glazing taper.
-  loft(B.ironG,[[.09,.081],[.149,.081],[.158,.074],[.165,.069],
-    [.234,.064],[.25,.072],[.267,.072],[.282,.054],[.421,.047],
-    [.435,.053],[.457,.053],[.473,.037],[2.58,.033],[2.59,.039],
-    [2.61,.039],[2.618,.032],[2.67,.034],[2.69,.055],[2.715,.058],
-    [2.727,.047],[2.741,.05],[2.768,.086]]);
-  loft(B.ironB,[[2.765,.072],[2.777,.098],[2.796,.098],[2.803,.089]],4);
-  loft(B.glass,[[2.802,.081],[3.135,.126]],4);
-  for(const a of [-1,1]) for(const c of [-1,1]) {
-    loft(B.ironB,[[2.797,.008],[3.14,.009]],4,[a,c]);
-  }
-  loft(B.ironB,[[3.134,.144],[3.147,.15],[3.159,.15],[3.17,.136],
-    [3.183,.117],[3.26,.035],[3.272,.027]],4);
-  loft(B.ironB,[[3.269,.025],[3.286,.025],[3.293,.013],[3.305,.021],
-    [3.323,.016],[3.345,.003]],12);
 }
 
 export function buildSouth(B: Builders, M: Mats, group: THREE.Group, signs: Architecture["signs"], vines: Architecture["climbers"]) {
@@ -273,7 +231,6 @@ export function buildSouth(B: Builders, M: Mats, group: THREE.Group, signs: Arch
   // Low planting exposes the soil between the two rolled kerbs.
   const mouth=beds.planters.find(b=>b.id==="elena-south-east-bed-mouth")!;
   B.coir.horizontal(mouth.ring as P2[],.108);
-  gardenLamp(B);
 
   // IMG_2331/2332/2681. A shallow curved canopy over the open entrance.
   const {wall,pergola,steps}=courtyard;

@@ -1,3 +1,4 @@
+import { addElenaPosts } from "./streetLanterns";
 import poolFronts from "../../../data/north_pool_frontages.json";
 import { northPatioY } from "./northPatios";
 import * as THREE from "three";
@@ -268,6 +269,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
 export function buildProps(M: Mats, archi: Architecture): Props {
   const group = new THREE.Group();
   group.name = "props";
+  addElenaPosts(group);
   const balls: PlantBall[] = [];
   const obstacles: Props["obstacles"] = [];
 

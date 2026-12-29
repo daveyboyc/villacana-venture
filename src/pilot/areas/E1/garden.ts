@@ -58,7 +58,6 @@ export function garden(m: Mats, batch: (mat: Material) => MeshBuilder) {
   const {
     pollardedTree: t,
     floweringShrub: f,
-    lantern: l,
   } = details.furtherNorthLawn;
   const crown = at(t.s, t.o, lower + 1.78);
   rod(bark, at(t.s, t.o, lower), crown, 0.21, 0.16, 9);
@@ -79,40 +78,6 @@ export function garden(m: Mats, batch: (mat: Material) => MeshBuilder) {
       at(104.2 + sign * 1.63, -4.39, 1.83),
       1.25,
     );
-  const post = batch(m.ironGreen);
-  rod(
-    post,
-    at(l.s, l.o, lower),
-    at(l.s, l.o, l.height + lower),
-    0.048,
-    0.033,
-    10,
-  );
-  rod(
-    post,
-    at(l.s, l.o, l.height + lower),
-    at(l.s, l.o, l.height + lower + 0.08),
-    0.09,
-    0.2,
-    8,
-  );
-  rod(
-    batch(m.ceramicWhite),
-    at(l.s, l.o, l.height + lower + 0.08),
-    at(l.s, l.o, l.height + lower + 0.35),
-    0.15,
-    0.21,
-    8,
-  );
-  rod(
-    post,
-    at(l.s, l.o, l.height + lower + 0.35),
-    at(l.s, l.o, l.height + lower + 0.55),
-    0.26,
-    0.017,
-    8,
-  );
-
   // IMG_2442, rooted trunks with forked candelabra arms.
   const green = batch(m.timberGreen);
   for (const c of details.candelabraCacti.items) {

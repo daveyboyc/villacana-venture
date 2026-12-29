@@ -630,8 +630,9 @@ export function addJorgeLane(scene: THREE.Scene): void {
     const b = gw.border, bricks = new THREE.MeshStandardMaterial({ map: brickTexture(), color: "#c9a898", roughness: 0.92 });
     const edgeMesh = guillermoPaving(b.from, b.to, bricks, "jorge-guillermo-brick-border", 4, b.along, b.half);
     edgeMesh.position.y += 0.006; scene.add(edgeMesh);
-    for (const [s, d] of gw.lamps) {
+    for (const [i, [s, d]] of gw.lamps.entries()) {
       const p = at(s, -d), post = lanternPost({ name: "jorge-lamp" });
+      post.userData.streetId = "guillermo-west-" + i;
       post.position.set(p[0], guillermoGround(d), p[1]); post.rotation.y = yawOf(jorgeAt(0).along); post.userData.noDrape = true; scene.add(post);
     }
   }
@@ -653,10 +654,11 @@ export function addJorgeLane(scene: THREE.Scene): void {
     scene.add(place(plaqueMesh(plaque.lines), spot.at, spot.face));
   }
   scene.add(place(signMesh(), sign.at as Vec2, sign.face as Vec2));
-  for (const at of [lamp.at as Vec2, jorgeSide(west.lamp.along, west.lamp.offset, west.lamp.side).at, ...data.lamps.along.map((dist) => jorgeSide(dist, data.lamps.offset, data.lamps.side).at)]) {
+  for (const [i, at] of [lamp.at as Vec2, jorgeSide(west.lamp.along, west.lamp.offset, west.lamp.side).at, ...data.lamps.along.map((dist) => jorgeSide(dist, data.lamps.offset, data.lamps.side).at)].entries()) {
     if (inHouse(at[0], at[1])) continue;
     // The resort's lantern post (src/lantern-post.ts), as beside the CALLE DE JORGE plinth in IMG_2597 and on the kerb corner in IMG_2234.
     const light = lanternPost({ name: "jorge-lamp" });
+    light.userData.streetId = i === 0 ? "jorge-plinth" : i === 1 ? "jorge-west" : "jorge-hedge-" + (i - 2);
     light.position.set(at[0], 0.03, at[1]); light.rotation.y = Math.atan2(line[1][0] - line[0][0], line[1][1] - line[0][1]); light.userData.base = at; scene.add(light);
   }
   // Planting and lantern CCTV head are Details only and keep every route clear with their whole footprint.
