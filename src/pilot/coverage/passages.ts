@@ -6,6 +6,7 @@ import { segmentStrip, shapeOf } from "../../mesh-kit";
 import { archWall, carriageLamp, tunnelSide } from "../scene/tunnel";
 import { MeshBuilder } from "../util/mesh";
 import { buildSilvia } from "./silvia";
+import { northLane } from "./northLane";
 import { setSilviaPavingUvs, silviaPavingMaterial } from "../../silvia-paving";
 import { surfaceGeometry } from "../../smooth-path";
 import { tunnel } from "../../tunnel-kit";
@@ -206,7 +207,10 @@ export function buildPassages(stage: Scene, solids: P2[][], shared: Set<object>,
 
     // Follow the same local ground as the player, including the raised
     // apron. Use metric paving UVs in passage coordinates.
-    const floor = surfaceGeometry([[ring]], ground, 0.008, id === "tun-008" || id === "tun-007" ? 5 : 4);
+    const paved = id === "tun-005"
+      ? clipping.difference([ring], [northLane(group,ring,top,white,ground)])
+      : [[ring]];
+    const floor = surfaceGeometry(paved, ground, 0.008, ["tun-004","tun-005","tun-007","tun-008"].includes(id) ? 5 : 4);
     setSilviaPavingUvs(floor, (x,_y,z) => {
       const [s,q] = toLocal(frame,x,z);
       return [q,s];
