@@ -6,9 +6,9 @@
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 796,
-  "photosCitedByModel": 341,
-  "modelFeaturesWithPhotoCitations": 509
+  "features": 798,
+  "photosCitedByModel": 343,
+  "modelFeaturesWithPhotoCitations": 511
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "photos": [
@@ -5278,6 +5278,7 @@
     }
    ],
    "citedBy": [
+    "eva_east_fronts.json:eva-58",
     "eva_walled_lawn.json:eva-walled-lawn",
     "eva_lane.json:eva-lane-east",
     "eva_lane.json:eva-lane-east-edges"
@@ -5420,7 +5421,8 @@
    ],
    "inViewCandidates": [],
    "citedBy": [
-    "middle_pool.json:middle-pool-east-gateway"
+    "middle_pool.json:middle-pool-east-gateway",
+    "eva_east_fronts.json:eva-east-gate-view"
    ],
    "geometryReview": "observed; geometry comparison pending",
    "camera": {
@@ -9157,6 +9159,8 @@
    ],
    "inViewCandidates": [],
    "citedBy": [
+    "eva_east_fronts.json:eva-58",
+    "eva_east_fronts.json:eva-east-gate-view",
     "eva_lane.json:eva-lane-east",
     "eva_lane.json:eva-lane-east-edges"
    ],
@@ -15763,6 +15767,8 @@
    ],
    "inViewCandidates": [],
    "citedBy": [
+    "eva_east_fronts.json:eva-58",
+    "eva_east_fronts.json:eva-east-gate-view",
     "eva_lane.json:eva-lane-east",
     "eva_lane.json:eva-lane-east-edges"
    ],
@@ -18901,7 +18907,9 @@
      "angleOffset": 0.0
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "eva_east_fronts.json:eva-58"
+   ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
     "x": -77.6,
@@ -19012,7 +19020,10 @@
      "angleOffset": 15.5
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "eva_east_fronts.json:eva-58",
+    "eva_east_fronts.json:eva-east-gate-view"
+   ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
     "x": -86.8,
