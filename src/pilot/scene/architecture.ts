@@ -2915,6 +2915,13 @@ export function buildArchitecture(M: Mats): Architecture {
             runK=null;
             return;
           }
+          // IMG_2262/2342. Only the last 82 cm of the ramp segment
+          // duplicate the rolled lawn rim. Leave the next bed and the
+          // sampling of walls, planting and obstacles unchanged.
+          if (l.id==="cervantes" && i===2 && side<0 && Math.abs(s0-4.2)<.01 && s1===len) {
+            runK=null;
+            return;
+          }
           if(l.id === "cervantes" && i === 2) {
             const point=(s:number,off:number,h:number):[number,number,number] =>
               [a[0]+d[0]*s+n[0]*off,h,a[1]+d[1]*s+n[1]*off];
