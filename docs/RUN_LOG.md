@@ -45,6 +45,9 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 29 December 2026 · North lanes (#796)
+
+The first eye-height check showed bare space below 6265501. Restoring the corner of the X3 terrain cutout and banking down to the horizon fixed it. The vertex mean also fell outside its concave footprint. The revised probe checks interior points, both terrain meshes at the feet, four facade anchors and three Bolivia road samples. Independent review pending. The frozen #750 H1 capture already reports stale on main.
 ### 29 December 2026 · Walking inside David’s boundary (#783)
 
 - **[X3 review](reviews/walkable-boundary/ground.md#x3-collision-review--29-december)** · After the failed review of `48ef6e3a`, merged main through #774 and #790. Replaced collision name matching with construction tags. The Player stopped at the gate, hedge and ironwork. The terrace test exposed an extra full-height extrusion in X3. Using the existing Base cutout kept the stair approach open. Test the gate centre separately from its piers, and scan the geometry independently of the tags being tested.

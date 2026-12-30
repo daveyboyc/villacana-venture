@@ -146,7 +146,7 @@ function clipHalfPlane(poly: P2[], axis: 0 | 1, limit: number, keepGreater: bool
  * against a uniform world-space grid of size `step` so the surface drapes smoothly over
  * `yFn(x, z)` with zero T-junctions and exact boundary edges.
  */
-function drapedPolygon(
+export function drapedPolygon(
   mesh: MeshBuilder,
   outer: P2[],
   step: number,
