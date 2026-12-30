@@ -1,3 +1,4 @@
+import { addStreetKit } from "../../kit/streets";
 import { baseLayer } from "../../coverage/baseLoader";
 import { evaTrees } from "../../coverage/poolFamilies";
 import { addEvaPosts } from "../../scene/streetLanterns";
@@ -420,6 +421,8 @@ export async function buildEva(
   addFronts(group, plan, grade);
   benchFronts(group, plan, grade);
   const fronts = new Set([...authored, ...benchEdges]);
+  const kitEdges = addStreetKit(group, grade, { map: plan, local, protectedEdges: fronts });
+  kitEdges.forEach(edge => fronts.add(edge));
   await dressHouses(
     group,
     plan,

@@ -1,3 +1,4 @@
+import { addStreetKit } from "../../kit/streets";
 import { baseLayer } from "../../coverage/baseLoader";
 import { clubhouse, mainFittings, poolSteps, shopFront } from "../../coverage/poolFamilies";
 import { LOWER_POOL_Y, POOL_TERRACE_ID, poolGroundY, poolTerraceRing } from "../../../pool-levels";
@@ -413,11 +414,16 @@ export async function buildJorge(
   }
   houses(group, y);
   south.build(group);
+  const kitEdges = addStreetKit(group, (x,z) => y(...local(x,z)), {
+    // J2 builds its shells in world coordinates. Only the grade samples use stations.
+    map: plan, local: (x, z) => [x, z], protectedEdges: new Set(["6364501UF1366S_part5:19"]),
+  });
   await dressHouses(
     group,
     plan,
     plan.buildings.filter((b) => b.id === south.host.id || group.getObjectByName(b.id)),
     (b) => b.id === south.host.id ? south.host.floor : group.getObjectByName(b.id)!.position.y + 2,
+    kitEdges,
   );
   batchJorgePosts(group, (x, z) => y(...local(x, z)) - 0.055);
   bindCoastMaterials(group);
