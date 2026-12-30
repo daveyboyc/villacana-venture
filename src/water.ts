@@ -107,7 +107,7 @@ function wallStrip(ring: Vec2[], top: number, bottom: number): THREE.BufferGeome
  * edge over the water rounded into a bullnose as on the photographed copings
  * (IMG_2195, IMG_2204): a plain vertical face under a quarter-round, then the flat top.
  */
-function copingSlabs(ring: Vec2[]): THREE.BufferGeometry[] {
+export function copingSlabs(ring: Vec2[]): THREE.BufferGeometry[] {
   const inner = outset(ring, -0.03), outer = outset(ring, COPING);
   const n = ring.length;
   const lengths: number[] = [0];
@@ -179,7 +179,7 @@ function copingSlabs(ring: Vec2[]): THREE.BufferGeometry[] {
  * edge makes the margins and steps paler and the middle a deeper blue; moving
  * ripples tilt the surface for sky reflection at low angles and sun glints.
  */
-function waterMaterial(ring: Vec2[], deep: THREE.Color, shallow: THREE.Color): THREE.ShaderMaterial {
+export function waterMaterial(ring: Vec2[], deep: THREE.Color, shallow: THREE.Color): THREE.ShaderMaterial {
   const xs = ring.map((p) => p[0]), zs = ring.map((p) => p[1]);
   const minX = Math.min(...xs), minZ = Math.min(...zs), sizeX = Math.max(...xs) - minX || 1, sizeZ = Math.max(...zs) - minZ || 1;
   const material = new THREE.ShaderMaterial({
@@ -280,7 +280,7 @@ function shadeMap(ring: Vec2[], minX: number, minZ: number, sizeX: number, sizeZ
 }
 
 /** Push each point of a ring outwards along its own corner direction. */
-function outset(ring: Vec2[], amount: number): Vec2[] {
+export function outset(ring: Vec2[], amount: number): Vec2[] {
   const n = ring.length;
   let area = 0;
   for (let i = 0; i < n; i++) area += ring[i][0] * ring[(i + 1) % n][1] - ring[(i + 1) % n][0] * ring[i][1];

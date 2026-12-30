@@ -1624,6 +1624,24 @@
       "radius": 6,
       "since": "2026-12-29",
       "status": "open"
+    },
+    {
+      "id": "north-alley-walls",
+      "area": "north-pool",
+      "at": [
+        -185.9,
+        2.6
+      ],
+      "look": [
+        -184.6,
+        3.6
+      ],
+      "ask": "In the alley between Calle Dalí's end and the pool gate, stand with your back to one wall and photograph the opposite wall square on, then swap. Overlap the frames from the narrow end to the gate. Include each barred window from its tiled sill to the top of the bars, the beds either side and the wall foot.",
+      "why": "IMG_3164 to 3166 look along the alley, so the windows and beds are placed by eye. Views square to each wall would fix their positions, widths and heights.",
+      "priority": 2,
+      "radius": 4,
+      "since": "2026-12-30",
+      "status": "open"
     }
   ]
 }

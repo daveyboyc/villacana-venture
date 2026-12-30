@@ -343,6 +343,13 @@ function shrubCluster(s: Shrub): THREE.Group {
   return g;
 }
 
+export function frontageFurniture(f: Furniture, m = white(), canvas: THREE.Material = m): THREE.Group {
+  const g = piece(f, m, f.colour ? new THREE.MeshStandardMaterial({ color: f.colour, roughness: 0.9, side: THREE.DoubleSide }) : canvas);
+  const [x, z] = f.at as Vec2;
+  g.position.set(x, floorY(x, z), z); g.rotation.y = ((f.turn ?? 0) * Math.PI) / 180;
+  g.name = f.id; g.userData.noDrape = true; return g;
+}
+
 /** Details: furniture, parasols, awnings, climbers, pool showers, hatches, covers, bollards, roof tanks and shrubs (Show details only). */
 export function addNorthPoolFrontageDetails(scene: THREE.Scene): void {
   addFrontDoorDetails(scene);
@@ -353,10 +360,7 @@ export function addNorthPoolFrontageDetails(scene: THREE.Scene): void {
   const guard = scene.userData.decorationClearance as ((x: number, z: number, radius: number) => boolean) | undefined;
 
   for (const f of data.furniture as Furniture[]) {
-    const g = piece(f, m, f.colour ? new THREE.MeshStandardMaterial({ color: f.colour, roughness: 0.9, side: THREE.DoubleSide }) : canvas);
-    const [x, z] = f.at as Vec2;
-    g.position.set(x, floorY(x, z), z); g.rotation.y = ((f.turn ?? 0) * Math.PI) / 180;
-    g.name = f.id; g.userData.noDrape = true; scene.add(g);
+    scene.add(frontageFurniture(f, m, canvas));
   }
   for (const a of data.awnings as Awning[]) { const g = awning(a); g.userData.noDrape = true; scene.add(g); }
   // The bougainvillea sprite is 2.6 m square: each climber runs from `from` (about 1 m) above its floor up to its photographed height.

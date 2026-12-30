@@ -1,4 +1,5 @@
 import { baseLayer } from "../../coverage/baseLoader";
+import { shopFront } from "../../coverage/poolFamilies";
 import { LOWER_POOL_Y, POOL_TERRACE_ID, poolTerraceRing } from "../../../pool-levels";
 import { batchJorgePosts } from "../../scene/streetLanterns";
 import * as THREE from "three";
@@ -394,7 +395,7 @@ export async function buildJorge(
   bindCoastMaterials(group);
   group.add(new THREE.HemisphereLight(0xfffaff, 0xe4caa8, 1.8));
   scene.add(group);
-  const base = baseLayer(group, [{
+  const base = baseLayer(group, [shopFront(group), {
     id: "seaward-lane-trees", standardMaterials: true,
     async build(stage, _solids, shared) {
       const { laneTrees } = await import("../../coverage/coastTrees");

@@ -1,3 +1,5 @@
+import { LOWER_POOL_Y, poolGroundY, poolTerraceRing } from "../../../pool-levels";
+import { siteY } from "../../../terrain";
 import { ShapeUtils, Vector2, type Material } from "three";
 import beachLane from "../../../../data/picasso_beach_lane.json";
 import carPark from "../../../../data/picasso_car_park.json";
@@ -146,7 +148,7 @@ function clipHalfPlane(poly: P2[], axis: 0 | 1, limit: number, keepGreater: bool
  * against a uniform world-space grid of size `step` so the surface drapes smoothly over
  * `yFn(x, z)` with zero T-junctions and exact boundary edges.
  */
-function drapedPolygon(
+export function drapedPolygon(
   mesh: MeshBuilder,
   outer: P2[],
   step: number,
@@ -1982,6 +1984,12 @@ export function buildX3Ground(
       }
 
       let y = baseY - drop;
+      // The inland backing crosses the lowered Main Pool lawn. Follow the
+      // same Base drop as the player here or the skirt buries both ladders.
+      if (x > -39 && x < 8 && z > 70 && z < 104) {
+        const offset = pointInPoly(x, z, poolTerraceRing) ? LOWER_POOL_Y : poolGroundY(x, z);
+        y = Math.min(y, siteY(x, z) + offset - 0.03);
+      }
       // Keep south Paseo edge strictly below -2.0 m (and below -2.65 m at the beach-lane mouth) so the sea vista stays clear.
       if (z >= 100 && x >= 10) {
         y = Math.min(y, -2.65);

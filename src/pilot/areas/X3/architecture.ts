@@ -10,6 +10,7 @@ import frontPatios from "../../../../data/picasso_front_patios.json";
 import cervantesEastDetails from "../../../../data/cervantes_east_details.json";
 import skeleton from "../../../../public/map/skeleton.json";
 import { LOWER_POOL_Y, POOL_TERRACE_ID, poolTerraceRing } from "../../../pool-levels";
+import { restaurantLayout } from "../../../restaurant-interiors";
 import { REGISTRY } from "../../data/registry";
 import { pilotMaterial } from "../../render/materials/common";
 import {
@@ -3181,6 +3182,7 @@ function buildResidencesOfficeAndPatios(
   const steel = batch(mats.base.steel);
   const grass = batch(mats.base.lawn);
 
+  const { wing } = restaurantLayout();
   // 8A. Extrude registry buildings from public/map/skeleton.json in X3 zone (including NW X3C villas, skipping REGISTRY)
   const skelBuildings = skeleton.buildings as unknown as SkelBuilding[];
   for (const b of skelBuildings) {
@@ -3218,6 +3220,12 @@ function buildResidencesOfficeAndPatios(
           ? 3.25
           : 6.15;
     const topY = gCenter + h;
+    // Keep the one-storey shell but leave Base's Enrique passage open.
+    if (wing && b.id === wing.id) {
+      for (const part of wing.parts)
+        extrudePoly(plaster, roof, part.ring, gMin - 0.45, topY, part.holes, gMin);
+      continue;
+    }
     const flatWhiteRoof = isCommunityOffice || isNorthCornerVilla || isNorthCornerUpper;
     const useCleanShell =
       isNorthCornerVilla || isNorthCornerUpper || isCommunityOffice || isCervantesSouthGable || isHighRise;
