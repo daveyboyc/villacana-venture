@@ -93,6 +93,7 @@ export const HEROES: HeroCam[] = [
   { id: "NP8", label: "North alley gate", photo: "IMG_3165", x: -185.52, y: 1.95, z: 3.9, yaw: 151, pitch: -12, fov: 68, ev: .3, note: "Down the alley to the arched gate and the pool, tiled steps and old bougainvillea on the right" },
   { id: "NP9", label: "North alley gate, pool side", photo: "IMG_2204", x: -180.2, y: 1.62, z: 14, yaw: 331, pitch: -2, fov: 62, ev: 0, note: "The gate from the pool path, with both leaves open" },
   { id: "NP10", label: "Calle Isabel gate", photo: "IMG_2205", x: -166.2, y: 1.62, z: 12.4, yaw: 37, pitch: -3, fov: 58, ev: .2, note: "From the pool path to the open iron gate, the creeper wall and the steps beside the hedge" },
+  { id: "NP11", label: "West path and tiled stair", photo: "IMG_2206", x: -187.3, y: 1.62, z: 25.2, yaw: 4, pitch: -5, fov: 62, ev: .2, note: "Along the curved white wall to the tiled stair, with the lawn and pool on the right" },
 ];
 
 export function findHero(id: string | null): HeroCam | null {
