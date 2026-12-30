@@ -20,6 +20,7 @@
         {"edge":10, "u":11.42, "bottom":3.11, "height":2.07, "width":0.98, "kind":"juliet"}
       ],
       "clump": [17.96,3.07],
+      "gate": {"start":15.95, "end":16.68, "d":3.91, "height":0.97},
       "evidence": ["IMG_2785.jpg","IMG_2786.jpg","IMG_2787.jpg","IMG_2731.jpg","IMG_2732.jpg","IMG_3005.jpg","IMG_3006.jpg"],
       "trust": "Estimate. Use the registry steps, corner glazing, flowering return and hedge order. Leaf cover hides the exact bay spacing and lower reveals. Keep the existing seat, post and paving break as anchors."
     },

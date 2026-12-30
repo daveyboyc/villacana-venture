@@ -6,6 +6,7 @@ import { Front } from "./fronts";
 import { local } from "./views";
 
 const [houses, flank, distant] = plan.rows;
+export const gardenGate = houses.gate!;
 export const lanePorch = distant.omitPorch!;
 export const benchEdges = plan.rows.flatMap((row) => row.edges.map((i) => row.building + ":" + i));
 const v = (x: number, y: number, z: number) => new T.Vector3(x, y, z);
@@ -174,12 +175,21 @@ export function benchFronts(group: T.Group, map: Skeleton, grade: (s: number, d:
   // IMG_3005/6: flowering growth carries on beyond the trimmed hedge.
   f.vine(-33.05, -0.2, -7.22, 3.48, 1.82, 0x992876);
   f.vine(-35.83, -0.2, -3.94, 2.65, 1.35, 0x84236a);
-  f.face();
-  f.vine(39.74, -0.17, -0.94, 3.33, 1.15, 0xbd3779);
+  // Train against the return of part18, clear of the lane below the canopy.
+  f.face(39.85, -2.72, -Math.PI / 2);
+  f.vine(0, -0.17, 0, 3.33, 1.15, 0xbd3779);
   f.finish(group, houses.id, "eva-garden-climbers");
   f.face();
   const [s, d] = houses.clump!;
   f.strelitzia(group, grade(s, d));
+  // IMG_2732. Dark boards close the private spur immediately beside the seat.
+  const { start, end, d: line, height } = gardenGate;
+  const doorY = grade(start, line) + (height - 0.04) / 2;
+  const pitch = (end - start) / 9;
+  for (let i = 0; i < 9; i++) {
+    f.box(start + (i + 0.5) * pitch, doorY, line - 0.26, pitch, height + 0.04, 0.08, [0x513123, 0x41271d, 0x482b22][i % 3]);
+  }
+  f.finish(group, houses.id, "eva-garden-door", true);
   f.tile(group, 17.57, grade(17.57, 1.1) + 0.8);
   const [x, z] = flank.cover!;
   f.cover(x, grade(x, z) + 0.005, z);

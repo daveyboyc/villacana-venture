@@ -85,7 +85,7 @@ try {
     }
   }
   console.log({sections:rims.length, ends, soilLeaks, hedgeLeaks, triangles});
-  assert.equal(ends, 24); // Ten original beds and the two sides behind the bench.
+  assert.equal(ends, 26); // Ten original beds, the return and both sides of the timber gate.
   assert.equal(hedges.length, rims.length);
   assert.equal(soil.length, rims.length + 2); // Two separate vine tubs.
   assert.equal(soilLeaks + hedgeLeaks, 0, "Planting crossed a rounded Eva return");

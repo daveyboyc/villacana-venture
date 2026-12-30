@@ -12,7 +12,7 @@ import { buildMotes } from "../../scene/motes";
 import type { World } from "../../scene/world";
 import { axis, local } from "./views";
 import { Planting } from "./planting";
-import { benchEdges, benchFronts, lanePorch } from "./bench";
+import { benchEdges, benchFronts, gardenGate, lanePorch } from "./bench";
 import { addFronts, authored, gateBlock } from "./fronts";
 import { gateway } from "../../../../data/middle_pool.json";
 import { middleGateSign } from "../../../middle-pool";
@@ -128,7 +128,7 @@ export async function buildEva(
   sheet(18.45,30.6,.6,.69,stone,.4);
   sheet(21.61,22.4,-1.07,-.6,oct,.24);
   sheet(22.4,30.5,-.69,-.6,stone,.4);
-  sheet(15.95,16.68,.645,3.61,square,.43);
+  sheet(gardenGate.start, gardenGate.end, 0.645, gardenGate.d - 0.26, square, 0.43);
   // Retain registry footprints and holes. Avoid generic garden/gate generation.
   for (const b of map.buildings) {
     const ring = (r: number[][]) =>
@@ -273,7 +273,8 @@ export async function buildEva(
   bed(2.4, 12.35, -1.02, true);
   bed(2.4, 14.8, 1.02, true);
   bed(1.35, 3.58, 14.46, true, true, true);
-  bed(14.13, 18.64, 3.91, true, false, true);
+  bed(14.13, gardenGate.start, gardenGate.d, true, false, true);
+  bed(gardenGate.end, 18.64, gardenGate.d, true, false, true);
   bed(18.45, 30.6, 1, true);
   bed(33.25, 41.8, 1, true);
   bed(22.4, 30.5, -1, true);

@@ -1650,6 +1650,99 @@
     }
    },
    "openFindings": []
+  },
+  {
+   "id": "e2-825-eva-bench-gardens",
+   "feature": "eva_bench_fronts.json:eva-bench-gardens",
+   "scope": "afterlight-detail",
+   "builderSession": "codex-villacana-long-b-20261230-1330",
+   "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+   "status": "awaiting-field-correction",
+   "correctionRequest": "eva-first-bench-returns",
+   "basis": "Use the seat, lamp and paving seam in IMG_2785 and IMG_2731 to place the small hedge garden. Follow the registry steps of 6365101UF1366N_part9 behind it.",
+   "comparison": "The bench and grate views retain the order in IMG_2732. A narrow timber panel closes the spur beside the seat between two clipped beds. Looking toward 58 the tall fans rise above the patterned seat in front of the upper corner panes as in IMG_2786 and IMG_2787. The clipped bed turns in front of brown frames. The reverse views show the flowering white return above the hedge as in IMG_3005 and IMG_3006.",
+   "limitations": "Stems, foliage density, bed lengths and the upper corner pane sizes are approximate. The far climber turns onto the side wall to keep the full path clear. The hedge conceals the base of the glazing. The gate set-back, height and depth of the covered private corner need a clearer view.",
+   "was": "new",
+   "now": "b3c25c19c65a74f34cc5990675754c1df6cc8b57c9f280ccaeb0e4aa422a0779",
+   "modelDigest": "3a3da4b39fdd965dea6677b6cc08dc62499a7d837084b6e0c8fd924b58af3f72",
+   "sources": {
+    "IMG_2731.jpg": {
+     "pixels": "c0c0cbc325bb3921c096f70ebc78863cf078482cc37e8c779e19385a278e3d51"
+    },
+    "IMG_2732.jpg": {
+     "pixels": "4fffa9a38c0ceef0a725d6ea14c70a208997502e5094ffd5c38d785e5f5bac64"
+    },
+    "IMG_2785.jpg": {
+     "pixels": "5cf0dcaab4444e099347d8d7d69de42f304fb190393be07a94692fe56b93e263"
+    },
+    "IMG_2786.jpg": {
+     "pixels": "002823c215f2c7feca9968cb1942e5b99e86b60e86c98cd1699a2bf9dc8404fa"
+    },
+    "IMG_2787.jpg": {
+     "pixels": "3e477a1b3abdcdd7cef8d70faa8b45a785d1669af6ba8795b86bbbc0d1497130"
+    },
+    "IMG_3005.jpg": {
+     "pixels": "81907d5bcf8a2d2fc6ea5364dab99e5a02b4c58f3e7f15cd9c108fa016534f4a"
+    },
+    "IMG_3006.jpg": {
+     "pixels": "31b6bccdbce1e0c49c219b06a8526aa44fab78a330b472dd2d56119f3aa2b8c4"
+    }
+   },
+   "openFindings": []
+  },
+  {
+   "id": "e2-825-eva-bench-window",
+   "feature": "eva_bench_fronts.json:eva-bench-window",
+   "scope": "afterlight-detail",
+   "builderSession": "codex-villacana-long-b-20261230-1330",
+   "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+   "status": "awaiting-field-correction",
+   "correctionRequest": "eva-first-bench-hood",
+   "basis": "Use the unbroken length of edge 5 of 6365201UF1366N_part1 opposite the first seat. Anchor the opening and service covers to the change in paving.",
+   "comparison": "The hood stands alone on a white wall where IMG_2731 and IMG_2785 show a single opening opposite the garden. From the reverse direction in IMG_3006 and IMG_3007 the wall edge follows the paving without the repeated shutter pairs. The close view keeps the brown frames beneath the projecting hood.",
+   "limitations": "The reveal is applied to an opaque shell. The sill, hood depth and grate and round cover offsets are approximate.",
+   "was": "new",
+   "now": "b4bfce486f35f82e03cbe136c1592c2c8228030679efa8f4fea00df84d9f933b",
+   "modelDigest": "600abe2ba80dd8a62083cdd35bf61a8afe72cf226713427258a958702cd04871",
+   "sources": {
+    "IMG_2731.jpg": {
+     "pixels": "c0c0cbc325bb3921c096f70ebc78863cf078482cc37e8c779e19385a278e3d51"
+    },
+    "IMG_2785.jpg": {
+     "pixels": "5cf0dcaab4444e099347d8d7d69de42f304fb190393be07a94692fe56b93e263"
+    },
+    "IMG_3006.jpg": {
+     "pixels": "31b6bccdbce1e0c49c219b06a8526aa44fab78a330b472dd2d56119f3aa2b8c4"
+    },
+    "IMG_3007.jpg": {
+     "pixels": "0e19111e1dce4e5ae5215c1dad7f4a6946563c1d6bec7473f6121619c845cc31"
+    }
+   },
+   "openFindings": []
+  },
+  {
+   "id": "e2-825-eva-bench-sightline",
+   "feature": "eva_bench_fronts.json:eva-bench-sightline",
+   "scope": "afterlight-detail",
+   "builderSession": "codex-villacana-long-b-20261230-1330",
+   "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+   "status": "awaiting-field-correction",
+   "correctionRequest": "eva-first-bench-horizon",
+   "basis": "Use the southwest elevation of 6465301UF1366N_part4 from X3 as the distant limit of the view down Eva. Follow the opening above the path in IMG_3006 and IMG_3007.",
+   "comparison": "From the reverse approach the tiled porch no longer crosses the far path. Repeated balcony shadows and a roof appear between the nearer buildings where IMG_3006 and IMG_3007 show the distant block above the lane.",
+   "limitations": "This is an E2 sightline only. The elevation uses the X3 bay spacing. Exact visible bay count, parapet height against the sky and occlusion by foliage remain estimates.",
+   "was": "new",
+   "now": "40c5f02666e338439ab3d2d991ed2c77cb28dfe51f16585a0f37f06e0e07dcba",
+   "modelDigest": "9983a867cf083397fca9a5d2379780dc9c4eda2d16489bdf67048f233ce73454",
+   "sources": {
+    "IMG_3006.jpg": {
+     "pixels": "31b6bccdbce1e0c49c219b06a8526aa44fab78a330b472dd2d56119f3aa2b8c4"
+    },
+    "IMG_3007.jpg": {
+     "pixels": "0e19111e1dce4e5ae5215c1dad7f4a6946563c1d6bec7473f6121619c845cc31"
+    }
+   },
+   "openFindings": []
   }
  ]
 }
