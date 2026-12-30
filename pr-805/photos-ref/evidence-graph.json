@@ -1981,7 +1981,7 @@
    "id": "south_pool.json:south-pool-arcade-bed",
    "name": "South pool arcade flower bed",
    "kind": "reference feature",
-   "source": "Right when leaving the arcade. The tip by the sign is estimated from IMG_2645 and IMG_3033. Extent towards the paseo and flare by the hedge remain estimates. IMG_2642 shows low white kerbs against the two hedges. Offsets are metres forward from the lawn gate and across from the passage axis. The kerbs meet the bed ends, with estimated flare and height.",
+   "source": "Right when leaving the arcade. The tip by the sign is estimated from IMG_2645 and IMG_3033. Extent towards the paseo and flare by the hedge remain estimates. IMG_2642 shows low white kerbs against the two hedges. Offsets are metres forward from the lawn gate and across from the passage axis. The kerbs meet the bed ends, with estimated flare and height. Beyond the narrow throat the flags fan along both bed walls. IMG_2977 shows two descending flagstone edges. Each pair runs from the pool wall to the sea bed in the same local coordinates. Rise, tread depth and angle are estimated.",
    "evidence": [
     "IMG_2642.jpg",
     "IMG_2645.jpg",
@@ -7321,17 +7321,18 @@
    "id": "south_pool_garden.json:arcade-light-pool",
    "name": "arcade light pool",
    "kind": "reference feature",
-   "source": "Opposite light on the grass beyond the foot of the hedge. Depth estimated.",
+   "source": "On the private grass behind the north hedge and white return in IMG_2645. Keep the gate sightline clear in IMG_2642. Setback estimated.",
    "evidence": [
     "IMG_2645.jpg",
-    "IMG_3033.jpg"
+    "IMG_3033.jpg",
+    "IMG_2642.jpg"
    ]
   },
   {
    "id": "south_pool_garden.json:east-lawn-light",
    "name": "east lawn light",
    "kind": "reference feature",
-   "source": "Green and cream light by the cactus hedge. Estimated from the two lawn views.",
+   "source": "Green and cream light by the cactus hedge, estimated from IMG_3034 and the weaker IMG_2642 lawn view.",
    "evidence": [
     "IMG_3034.jpg",
     "IMG_2644.jpg",
@@ -7342,12 +7343,13 @@
    "id": "south_pool_garden.json:paseo-yucca",
    "name": "paseo yucca",
    "kind": "reference feature",
-   "source": "IMG_2644 and IMG_2350 put the roots inside the wire fence, beyond the hedge. Align the fork along the fence to expose more of the turret. Setback estimated.",
+   "source": "Along the inside of the fence beyond the turret in IMG_2350. Keep the full crown outside IMG_3034. The weaker IMG_2642 bearing disagrees with this estimated position.",
    "evidence": [
     "IMG_2642.jpg",
     "IMG_2643.jpg",
     "IMG_2644.jpg",
-    "IMG_2350.jpg"
+    "IMG_2350.jpg",
+    "IMG_3034.jpg"
    ]
   },
   {
@@ -25946,6 +25948,12 @@
   },
   {
    "from": "photo:IMG_2642.jpg",
+   "to": "south_pool_garden.json:arcade-light-pool",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2642.jpg",
    "to": "south_pool_garden.json:east-lawn-light",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -31752,6 +31760,12 @@
   {
    "from": "photo:IMG_3034.jpg",
    "to": "south_pool_garden.json:east-lawn-light",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "south_pool_garden.json:paseo-yucca",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
