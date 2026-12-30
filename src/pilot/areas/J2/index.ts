@@ -129,7 +129,7 @@ function sheet(
   const pos: number[] = [],
     uv: number[] = [],
     indices: number[] = [];
-  const step = name === "lawn" ? 1 : 0.1;
+  const step = name === "lawn" || name === "guillermo-turf" ? 1 : 0.1;
   const n = Math.ceil((s1 - s0) / step),
     m = Math.ceil((d1 - d0) * 2);
   for (let i = 0; i <= n; i++)
@@ -278,6 +278,10 @@ export async function buildJorge(
       .material as THREE.Material;
   const tile = material("path"),
     octagon = material("guillermo-octagons");
+  const turf = new THREE.MeshStandardMaterial({
+    color: 0x96ae62,
+    map: surfaceTexture("turf"),
+  });
   // A gentle continuous course replaces the step and gap at the west portal.
   group.add(
     sheet("flags", material("west-flags"), 0.3, 28, -0.95, 0.95, y),
@@ -285,10 +289,7 @@ export async function buildJorge(
     sheet("edge", material("path-edge"), 28, join, -0.92, 0.92, y, -0.012),
     sheet(
       "lawn",
-      new THREE.MeshStandardMaterial({
-        color: 0x96ae62,
-        map: surfaceTexture("turf"),
-      }),
+      turf,
       -35,
       180,
       -65,
@@ -301,6 +302,28 @@ export async function buildJorge(
       -0.055,
     ),
   );
+  // The large lawn switches off on survey ground. Keep just the Guillermo
+  // verge under the lawn wall, planters and shop turn (IMG_2773–74, 2823).
+  // Follow the same grid and UVs, 15 mm above the backing but below paving.
+  // Narrow at the landing to stay west of the descending Enrique flight.
+  const west = Math.floor(data.guillermoWest.wall.from[0]) - 1;
+  const northEnd = -39; // far end of the shop return in the Jorge frame
+  const southEnd = -g.from + 3;
+  const verges = [
+    { east: data.guillermoPlanter.along, north: -g.to, south: southEnd },
+    { east: 136.5, north: northEnd, south: -g.to },
+  ];
+  // End behind the planter and stair cheek to the east. Turn the exposed
+  // edges down into the survey instead of leaving a raised sheet edge.
+  const vergeY = (s: number, d: number) => {
+    const top = y(s, d) - 0.04;
+    const inset = Math.min(s - west, d - northEnd, southEnd - d);
+    if (inset >= 1) return top;
+    const foot = Math.min(top - 0.2, inland(...at(s, d)) - 0.1);
+    return THREE.MathUtils.lerp(foot, top, inset);
+  };
+  for (const { east, north, south } of verges)
+    group.add(sheet("guillermo-turf", turf, west, east, north, south, vergeY));
   branches.forEach((p, i) =>
     group.add(
       sheet(
@@ -441,6 +464,16 @@ export async function buildJorge(
     base,
     group,
     groundY: (x, z) => y(...local(x, z)),
+    // Only the aerial triangles need clearance. Include neighbours up to
+    // one grid diagonal away so a high corner cannot poke through the tiles.
+    floorAbove: (x, z) => {
+      const [s, d] = local(x, z);
+      const pad = Math.SQRT2;
+      for (const { east, north, south } of verges) {
+        if (s >= west - pad && s <= east + pad && d >= north - pad && d <= south + pad)
+          return y(s, d);
+      }
+    },
     walkable,
     reserved: (x, z) => {
       const [s, d] = local(x, z);
