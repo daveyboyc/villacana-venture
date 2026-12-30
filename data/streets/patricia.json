@@ -1,0 +1,22 @@
+{
+  "street": "patricia",
+  "scene": "E2",
+  "confidence": "inferred",
+  "basis": "Patricia looking both ways from the Teodoro crossing. Follow the registry returns and garden edges in E2. Paired timber doors and pale surrounds use IMG_2562–64 for character only. Do not infer the passage identity, rebuild the covered passage, change public access or join Silvia. The west end belongs to the existing Dali gardens.",
+  "fronts": [
+    {"building": "6264501UF1366S_part1", "edge": 16, "bays": ["terrace"], "mirror": true},
+    {"building": "6264501UF1366S_part1", "edge": 17, "bays": ["gallery"]},
+    {"building": "6264501UF1366S_part1", "edge": 20, "bays": ["terrace"], "mirror": true},
+    {"building": "6264501UF1366S_part1", "edge": 23, "bays": ["gallery"], "mirror": true},
+    {"building": "6264501UF1366S_part1", "edge": 24, "bays": ["terrace"]},
+    {"building": "6264501UF1366S_part1", "edge": 27, "bays": ["terrace"]},
+    {"building": "6264501UF1366S_part1", "edge": 30, "bays": ["gallery"], "mirror": true},
+    {"building": "6264501UF1366S_part1", "edge": 31, "bays": ["terrace"]},
+    {"building": "6364201UF1366S_part7", "edge": 2, "bays": ["terrace"], "mirror": true},
+    {"building": "6364401UF1366S_part1", "edge": 4, "bays": ["cottage"]},
+    {"building": "6364401UF1366S_part6", "edge": 10, "bays": ["cottage"], "mirror": true},
+    {"building": "6365101UF1366N_part2", "edge": 22, "bays": ["cottage"], "mirror": true},
+    {"building": "6365101UF1366N_part2", "edge": 37, "bays": ["cottage"]}
+  ],
+  "pieces": []
+}
