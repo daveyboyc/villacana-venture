@@ -310,6 +310,15 @@ def features(s):
                          ('lamp','Elena north corner · lantern on its bracket',[on_wall(cd['lamp']['segment'],cd['lamp']['at'])]),
                          ('sign','Elena north corner · CALLE DE ELENA tiles',[on_wall(cd['sign']['segment'],cd['sign']['centre'])])):
         add('elena_north_corner_details.json:'+key,name,'reference feature','photo interpretation from unsolved ground photos; detail on reviewed structure',points=pts,evidence=cd['evidence'])
+    # Elena 25 is a lane-facing reveal only. Never mark the registry part as a passage.
+    mouth=json.loads((ROOT/'data/elena_25.json').read_text())
+    streets=json.loads((ROOT/'data/street_layout.json').read_text())['streets']
+    start,end=next(l['points'][:2] for l in streets if l['id']=='elena-south')
+    dx,dz=[(b-a)/math.dist(start,end) for a,b in zip(start,end)]
+    jambs=[[start[0]+dx*t+dz*mouth['front'],start[1]+dz*t-dx*mouth['front']]
+           for t in (mouth['station']-mouth['opening'],mouth['station']+mouth['opening'])]
+    add('elena_25.json:'+mouth['id'],'Elena 25 · inferred street arch','reference feature',
+        mouth['basis'],points=jambs,evidence=mouth['evidence'])
     for bed in json.loads((ROOT/'data/elena_south_beds.json').read_text())['planters']: # Elena south hedge beds, same kind as the Cervantes ones
         add('elena_south_beds.json:'+bed['id'],bed['name'],'reference feature','photo interpretation through the solved Elena 24 roof cameras against the lane tiles and house fronts; about 0.5 m along, 0.2 m across',ring=bed['ring'],evidence=bed['evidence'])
     for bed in json.loads((ROOT/'data/cervantes_lane_edges.json').read_text())['planters']: # Cervantes beds and hedge planters
