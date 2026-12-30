@@ -1,3 +1,5 @@
+import { tunnelSide, tunnelEnd, shutter, fbox, type Box6 } from "./tunnel";
+import { ELENA_TUNNEL, ELENA_END } from "./site";
 import { northPatios, northPatioStone, northPatioY, westPatioY } from "./northPatios";
 import poolFronts from "../../../data/north_pool_frontages.json";
 import plainFronts from "../../../data/plain_fronts.json";
@@ -155,8 +157,6 @@ export function insideMasses(m: MultiPolygon, x: number, z: number): boolean {
   }
   return false;
 }
-
-type Box6 = (mb: MeshBuilder, u0: number, u1: number, o0: number, o1: number, y0: number, y1: number) => void;
 
 function edgeBox(e: { p: P2; d: P2; n: P2 }): Box6 {
   return (mb, u0, u1, o0, o1, y0, y1) => {
@@ -374,15 +374,6 @@ function shutterAjar(B: Builders, e: { p: P2; d: P2; n: P2 }, hinge: number, w: 
 }
 
 /** Louvred shutter panel (slats as thin boxes) between u0..u1, y0..y1, standing o0..o0+0.04 off the wall. */
-function shutter(B: Builders, box: Box6, u0: number, u1: number, y0: number, y1: number, o0: number, mb: MeshBuilder = B.timber): void {
-  const t = 0.035;
-  box(mb, u0, u0 + 0.05, o0, o0 + t, y0, y1);
-  box(mb, u1 - 0.05, u1, o0, o0 + t, y0, y1);
-  box(mb, u0, u1, o0, o0 + t, y0, y0 + 0.06);
-  box(mb, u0, u1, o0, o0 + t, y1 - 0.06, y1);
-  for (let y = y0 + 0.08; y < y1 - 0.08; y += 0.055) box(mb, u0 + 0.04, u1 - 0.04, o0 + 0.005, o0 + t - 0.004, y, y + 0.035);
-}
-
 /** Projecting window grille (reja) with a cornice and a tile ledge (IMG_2461, IMG_2686). */
 function reja(B: Builders, box: Box6, uc: number, w: number, y0: number, y1: number, depth: number, insetMounts = false): void {
   const hw = w / 2 + 0.06;
@@ -1551,11 +1542,6 @@ export function archWall(f: Frame, a: number, halfW: number, y0: number, y1: num
 }
 
 /** Oriented box in a frame (a along, c across). */
-function fbox(mb: MeshBuilder, f: Frame, a0: number, a1: number, c0: number, c1: number, y0: number, y1: number): void {
-  const [cx, cz] = toWorld(f, (a0 + a1) / 2, (c0 + c1) / 2);
-  mb.obox(cx, cz, f.ax, f.az, a1 - a0, c1 - c0, y0, y1);
-}
-
 export function buildArchitecture(M: Mats): Architecture {
   const lawnDoorCentre = -3.182; // Provisional cross-axis station in GATE metres.
   const aggregate = new MeshBuilder();
@@ -1761,7 +1747,7 @@ export function buildArchitecture(M: Mats): Architecture {
   // downward face, including the reveals above the double doors.
   B.painted.horizontal(rectRing(W, 0, wl, -WALK_HW - 0.26, WALK_HW + 0.26), WALK_CEIL, false);
   fbox(B.stucco, W, 0, wl, -WALK_HW - 0.3, WALK_HW + 0.3, WALK_CEIL, top);
-  const { risers, rampLength, rampAcross } = walkway.level;
+  const { risers, rampLength, split } = ELENA_END;
   // world.ts owns the tiled upper faces. A second plain clay surface
   // 1 mm below could win the depth test at shallow angles on the return.
   // Keep vertical sides right up to the tile edges, with no duplicate lid.
@@ -1773,29 +1759,10 @@ export function buildArchitecture(M: Mats): Architecture {
     }
     B.terra.horizontal(corners,0,false);
   };
-  plinth(risers[2] + 0.04, wl, -WALK_HW, rampAcross[0]);
-  plinth(walkway.level.rampLength, wl, rampAcross[0], WALK_HW);
+  plinth(risers.at(-1)! + 0.04, wl, -WALK_HW, split);
+  plinth(rampLength, wl, split, WALK_HW);
   plinth(WALK_COURT.a0, WALK_COURT.a1, -WALK_COURT.hw, WALK_COURT.hw);
-  // steps: terracotta treads, white nosings and risers
-  const rise = WALK_FLOOR / risers.length;
-  for (let k = 0; k < 2; k++) {
-    const a0 = risers[k];
-    fbox(B.painted, W, a0, risers[k + 1], -WALK_HW, rampAcross[0], 0, (k + 1) * rise - 0.03);
-    fbox(B.terra, W, a0 + 0.04, risers[k + 1], -WALK_HW, rampAcross[0], (k + 1) * rise - 0.03, (k + 1) * rise);
-    fbox(B.painted, W, a0, a0 + 0.04, -WALK_HW, rampAcross[0], (k + 1) * rise - 0.03, (k + 1) * rise + 0.004);
-  }
-  fbox(B.painted, W, risers[2], risers[2] + 0.04, -WALK_HW, rampAcross[0], 0, WALK_FLOOR + 0.004);
-  // red studded ramp on the north share
-  {
-    const c0 = rampAcross[0];
-    const c1 = WALK_HW;
-    const p00 = toWorld(W, 0, c0);
-    const p01 = toWorld(W, 0, c1);
-    const p10 = toWorld(W, rampLength, c0);
-    const p11 = toWorld(W, rampLength, c1);
-    B.rubber.quad([p00[0], 0.005, p00[1]], [p01[0], 0.005, p01[1]], [p11[0], WALK_FLOOR, p11[1]], [p10[0], WALK_FLOOR, p10[1]]);
-    B.painted.quad([p00[0], 0, p00[1]], [p10[0], 0, p10[1]], [p10[0], WALK_FLOOR, p10[1]], [p00[0], 0.005, p00[1]]);
-  }
+  tunnelEnd(B, W, ELENA_TUNNEL, ELENA_END);
   // east portal arch and the facade over it, west arch to the court
   const paintedArches = new Set<THREE.BufferGeometry>();
   const archGeoms: THREE.BufferGeometry[] = [];
@@ -2129,20 +2096,18 @@ export function buildArchitecture(M: Mats): Architecture {
     knobs.push(rose.applyQuaternion(rotation).translate(x,WALK_FLOOR+y,z));
     knobs.push(new THREE.SphereGeometry(r,14,10).translate(x+.045*axis.x,WALK_FLOOR+y,z+.045*axis.z));
   };
-  for (const { side, along, width, height, bays } of ELENA_SIDES) {
-    // Positive depth points into the passage, negative into the wall.
-    const box: Box6 = (mb, a0, a1, d0, d1, y0, y1) =>
-      fbox(mb, W, a0, a1, side * WALK_HW - Math.max(side * d0, side * d1), side * WALK_HW - Math.min(side * d0, side * d1), WALK_FLOOR + y0, WALK_FLOOR + y1);
+  for (const { side, along, width, height, bays, window: win } of ELENA_SIDES) {
+    const wall = tunnelSide(B, W, ELENA_TUNNEL, WALK_FLOOR, side);
+    const { box } = wall;
     const left = along - width / 2, right = along + width / 2;
-    const win = 6.55, half = BAY_WIDTH / 2;
+    const half = BAY_WIDTH / 2;
     const start = bays[0] - half, endBay = bays[1] + half;
-    for (const [lo, hi] of [[0, start], [bays[0] + half, left - 0.1], [right + 0.1, bays[1] - half],
-        [endBay, win - 0.44], [win + 0.44, wl]]) {
-      box(B.painted, lo, hi, -BAY_DEPTH - 0.06, 0, -WALK_FLOOR, 2.65);
+    for (const [lo, hi] of ELENA_TUNNEL.sides.find(s => s.side === side)!.walls) {
+      box(B.painted, lo, hi, -BAY_DEPTH - 0.06, 0, -WALK_FLOOR, ELENA_TUNNEL.height);
     }
     // One white edge along the raised terracotta thresholds.
     box(sill, start, endBay, -0.025, 0.016, -0.04, THRESHOLD);
-    box(B.painted, left - 0.1, right + 0.1, -0.3, 0, height + 0.08, 2.65);
+    box(B.painted, left - 0.1, right + 0.1, -0.3, 0, height + 0.08, ELENA_TUNNEL.height);
     B.painted.horizontal(rectRing(W, left - 0.1, right + 0.1, side * WALK_HW, side * (WALK_HW + 0.27)), WALK_FLOOR + height + 0.08, false);
     box(B.terra, left - 0.1, right + 0.1, -0.26, -0.025, 0, THRESHOLD);
     for (const mid of bays) {
@@ -2153,8 +2118,8 @@ export function buildArchitecture(M: Mats): Architecture {
       const shape = new THREE.Shape();
       shape.moveTo(-half, 2.10);
       shape.quadraticCurveTo(0, 2.32, half, 2.10);
-      shape.lineTo(half, 2.65);
-      shape.lineTo(-half, 2.65);
+      shape.lineTo(half, ELENA_TUNNEL.height);
+      shape.lineTo(-half, ELENA_TUNNEL.height);
       shape.closePath();
       const vault = new THREE.ExtrudeGeometry(shape, { depth: depth + 0.05, bevelEnabled: false, curveSegments: 18 });
       const [vx, vz] = toWorld(W, mid, side * WALK_HW + Math.min(side, 0) * (depth + 0.05));
@@ -2227,57 +2192,14 @@ export function buildArchitecture(M: Mats): Architecture {
       box(B.coir, mid - 0.29, mid + 0.29, -0.81, -0.22, y + 0.004, y + 0.019);
       box(B.painted, lo, lo + 0.022, -0.46, -0.38, 1.16, 1.25);
     }
-    // IMG_2691: stepped timber casing returns into a white recess.
-    // Keep the two leaves inside the existing cut. Depths are estimates.
-    box(B.timberDark, left - 0.1, right + 0.1, -0.25, -0.19, THRESHOLD, height + 0.08);
-    for (const x of [left - 0.1, right]) {
-      box(B.timberDark, x, x + 0.1, -0.19, -0.135, THRESHOLD, height);
-      box(B.timber, x + 0.016, x + 0.084, -0.135, -0.128, THRESHOLD, height);
-    }
-    box(B.timberDark, left - 0.1, right + 0.1, -0.19, -0.135, height, height + 0.08);
-    box(B.timber, left - 0.084, right + 0.084, -0.135, -0.128, height, height + 0.064);
-    for (const u of [left, along]) {
-      const end = u + width / 2;
-      box(B.timberDark, u + 0.004, end - 0.004, -0.19, -0.16, THRESHOLD + 0.004, height);
-      for (const [bottom, upper] of [[0.12, 0.79], [0.9, height - 0.1]]) {
-        // Mitred bevels catch a thin line of reflected courtyard light (IMG_2691).
-        const ring = (inset: number, d: number) => {
-          const x0 = u+.06+inset, x1 = end-.06-inset, y0 = bottom+inset, y1 = upper-inset;
-          const point = (a: number, y: number): [number,number,number] => {
-            const [x,z] = toWorld(W,a,side*(WALK_HW+d));
-            return [x,WALK_FLOOR+y,z];
-          };
-          const corners = [point(x0,y0),point(x1,y0),point(x1,y1),point(x0,y1)];
-          return side === 1 ? corners.reverse() : corners;
-        };
-        let outer = ring(0,.16);
-        for (const [inset,d] of [[.011,.137],[.019,.137],[.028,.125],[.037,.125],[.052,.153]]) {
-          const inner = ring(inset,d);
-          for (let i=0; i<4; ++i) {
-            const j=(i+1)%4;
-            // Fine worn ridge bordered by the darker, recessed bead.
-            const wood = inset === .028 || inset === .037 ? B.timber : B.timberDark;
-            wood.quad(outer[i],outer[j],inner[j],inner[i]);
-          }
-          outer = inner;
-        }
-        B.timber.quad(outer[0],outer[1],outer[2],outer[3],u,bottom);
-      }
-    }
+    wall.doubleDoor(along, width, height, THRESHOLD);
     // Three small paired brass fittings along the meeting stiles in IMG_2691.
     for (const offset of [-.042,.042]) for (const y of [.24,.85,1.81]) {
       const [x,z] = toWorld(W,along+offset,side*(WALK_HW+.154));
       knobs.push(latheAt([[0,0],[.011,.004],[.009,.01],[.009,.049],[.011,.055],[0,.059]],x,WALK_FLOOR+y-.03,z,10));
     }
     knob(along + side*(width/2-.042), side*(WALK_HW+.16), .85, .021);
-    box(B.painted, win - 0.44, win + 0.44, -0.3, 0, 0, 0.97);
-    box(B.painted, win - 0.44, win + 0.44, -0.3, 0, 2.08, 2.65);
-    B.painted.horizontal(rectRing(W, win - 0.44, win + 0.44, side * WALK_HW, side * (WALK_HW + 0.17)), WALK_FLOOR + 2.08, false);
-    box(B.terra, win - 0.46, win + 0.46, -0.25, 0.065, 0.96, 1);
-    B.terra.horizontal(rectRing(W, win - 0.46, win + 0.46, side * WALK_HW, side * (WALK_HW - 0.065)), WALK_FLOOR + 0.96, false);
-    box(B.timberDark, win - 0.44, win + 0.44, -0.25, -0.17, 1, 2.08);
-    shutter(B, box, win - 0.44, win, 1, 2.08, -0.16, B.timberDark);
-    shutter(B, box, win, win + 0.44, 1, 2.08, -0.16, B.timberDark);
+    wall.tiledWindow(win, 0.44);
     // IMG_2537 and 2691: a low, nearly square grille near the shutter.
     // Keep the white cover shallow, with dark slots behind the louvres.
     box(B.ironB,5.60,5.88,.001,.004,.196,.426);

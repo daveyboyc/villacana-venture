@@ -34,7 +34,6 @@ import { buildW2 } from "../areas/W2";
 import { access, axis as evaAxis } from "../areas/W2/plan";
 import sw from "../../../data/middle_pool_steps.json";
 import { inMiddlePool, onPoolDeck } from "./poolPlan";
-import walkway from "../../../data/elena_walkway.json";
 import * as THREE from "three";
 import type { QualityPreset } from "../config";
 import { G } from "../render/globals";
@@ -50,7 +49,7 @@ import { makeMats, type Mats } from "./materials";
 import { buildPool, slidePastRing } from "./pool";
 import { buildProps } from "./props";
 import {
-  EVA, SIDE_STAIR, INNER, INNER_LENGTH, RAMP, RUN, RISE, RISERS, GATE, DECK, MIDDLE_C, MIGUEL_START, LANES, MIGUEL, MIGUEL_CEIL, MIGUEL_HW, MIGUEL_LEN, POOL_C, RECTS, WALK, WALK_CEIL, WALK_COURT, WALK_FLOOR, WALK_GARDEN, WALK_HW, WALK_LEN,
+  ELENA_END, EVA, SIDE_STAIR, INNER, INNER_LENGTH, RAMP, RUN, RISE, RISERS, GATE, DECK, MIDDLE_C, MIGUEL_START, LANES, MIGUEL, MIGUEL_CEIL, MIGUEL_HW, MIGUEL_LEN, POOL_C, RECTS, WALK, WALK_CEIL, WALK_COURT, WALK_FLOOR, WALK_GARDEN, WALK_HW, WALK_LEN,
   bank, groundY, inEntrance, inPool, inRect, laneProject,
 } from "./site";
 import type { AirBox } from "../render/post/shafts";
@@ -102,8 +101,8 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   {
     const g = new THREE.BufferGeometry();
     const pts: [number, number, number, number][] = [
-      [1.0, WALK_LEN, -WALK_HW, 0.12],
-      [walkway.level.rampLength, WALK_LEN, 0.12, WALK_HW],
+      [ELENA_END.risers.at(-1)!, WALK_LEN, -WALK_HW, ELENA_END.split],
+      [ELENA_END.rampLength, WALK_LEN, ELENA_END.split, WALK_HW],
       [WALK_LEN, WALK_COURT.a1, -WALK_COURT.hw, WALK_COURT.hw],
       [WALK_GARDEN.a0, WALK_GARDEN.a1 + 0.3, -WALK_GARDEN.hw, WALK_GARDEN.hw],
     ];
@@ -360,7 +359,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     }
     const [a, c] = toLocal(WALK, x, z);
     if (inEntrance(a, c) && Math.abs(c) > WALK_HW) return "tile";
-    if (a > 0 && a < 1.65 && c > 0.12 && c < WALK_HW) return "rubber";
+    if (a > 0 && a < ELENA_END.rampLength && c > ELENA_END.split && c < WALK_HW) return "rubber";
     for (const r of RECTS) if (inRect(r, x, z) && r.kind === 2) return "glaze";
     if (frontageWalk(x,z) && frontageLocal(x,z)[0]>=laneSections[0].a) return "tile";
     if (onPoolDeck(x,z) || (z > 85 && x > -139)) return "deck";
