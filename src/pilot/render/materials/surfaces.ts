@@ -48,6 +48,8 @@ const WALK_FRAME = new THREE.Vector4(WALK.ox, WALK.oz, WALK.ax, WALK.az);
  * Colours are linear and matched by eye to the reference photos (IMG_2520, 2540, 2541, 2544, 2461, 2967, 2204).
  */
 
+/** Mesh seed for smoothly curved stucco with uvs in metres. */
+export const CURVED_SEED = 55;
 const WALL_UV = /* glsl */ `
 vec2 wallUV(vec3 wp, vec3 wn){ return abs(wn.y) > 0.7 ? wp.xz : vec2(dot(wp.xz, normalize(vec2(-wn.z, wn.x) + 1e-5)), wp.y); }
 `;
@@ -70,7 +72,8 @@ float stuccoFloor(vec3 wp){
 }
 PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   PS s = newPS();
-  vec2 q = wallUV(wp, wn);
+  // A turning normal smears wallUV. Curved walls carry their own metres along and up instead (CURVED_SEED).
+  vec2 q = abs(vPSeed - ${gl(CURVED_SEED)}) < .01 ? uv : wallUV(wp, wn);
   float fw = pfwidth(q);
   float rMid = 1.0 - smoothstep(0.01, 0.025, fw);
   float rFine = 1.0 - smoothstep(0.003, 0.008, fw);
@@ -405,7 +408,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   });
 }
 
-const TERRACOTTA_GLSL = /* glsl */ `
+export const TERRACOTTA_GLSL = /* glsl */ `
 float g_fw = 0.001; // metres per pixel at this fragment (set by the surfaces that filter their detail)
 /** 1 while a feature of this size (m) is well resolved, fading to 0 once it is smaller than about two pixels. */
 float resolved(float size){ return 1.0 - smoothstep(size * 0.25, size * 0.6, g_fw); }

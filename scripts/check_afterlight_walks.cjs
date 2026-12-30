@@ -12,6 +12,7 @@ const walks = {
   "north-alley": "check_north_alley.cjs", // the alley gate: grounding, overlaps and the way through
   tunnels: "coverage/tunnels.cjs", // portal clearance, floors, doors and the private gate
   "isabel-gate": "check_isabel_gate.cjs", // Calle Isabel's gate at the north pool: grounding, overlaps and the way through
+  "west-path": "check_west_path.cjs", // the north pool's west path: joined to the pool walk, on the drawn floor, wall and sign
   joins: "pilot_joins.cjs", // the loop round the whole resort, through every join
   eva: "pilot_E2.cjs",
   jorge: "pilot_J2.cjs",
