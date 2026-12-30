@@ -45,3 +45,9 @@ done
 In the builder run at 800 × 450, all six PNGs for the isolated extraction matched the starting revision pixel for pixel. The indexed positions, normals and UVs matched across 68 architecture and floor meshes (829,540 vertices). The complete scene also adds the second tunnel beyond the gates. Record the full head separately in the PR checkpoint.
 
 Compare both lights at full resolution. Animated or lighting differences should be reported separately from the shape and finish of the hall. A walking pass does not validate photo placement.
+
+## North-west lane at tun-005
+
+[IMG_3158](../../../public/photos-ref/IMG_3158.jpg) and [IMG_3159](../../../public/photos-ref/IMG_3159.jpg) look through a crossing towards the same pool gate, signs, barred windows and planted margins as [IMG_3164](../../../public/photos-ref/IMG_3164.jpg). The two rows of square clay pavers, aggregate margins, channel drain, white arch reveals with projecting bands and suspended lantern are visible. The patterned red floor meets the margins from the side. The camera pins are unsolved. Matching this crossing to the two side mouths of `6266601UF1366N_part3`, the dimensions and the view back up the lane are inferred. There is no placement or level correction here.
+
+Check both midday portraits in Afterlight with `cam=H1`, looking in at `pose=-191.8,-5.6,144,-3` and out at `pose=-188.6,-1.2,-36,-3`. Also check along the passage from both ends and from the pool alley. Preserve both short west arch supports and the through walk in each direction.
