@@ -90,7 +90,7 @@ the shared page (`shared.html`).
 by default (Dave, 2026-12-26); add `details=0` for the plain Layout when checking structure. A `pr-<number>/` link is only for checking unfinished work: say so when you share one.
 
 **How work is picked, claimed and handed over** is in `docs/WORKFLOW.md`; what is happening now is in `docs/STATUS.md`.
-Read both before starting, and update the status in the same PR as the work.
+Read both before starting. Builders and verifiers update their PR checkpoint only. One designated records editor maintains STATUS and RUN_LOG separately.
 
 Read `docs/LAYOUT_ACCURACY.md` for the current layout view, sources and remaining
 uncertainties; `docs/PHOTO_MAP_WORKFLOW.md` explains camera pins and evidence.
@@ -162,7 +162,7 @@ Villacana (David’s coordinator bot) handles manual integration and stuck work.
 
 Merge only when every applicable check on the current head has finished and passed, none has failed, GitHub reports the PR mergeable, and an independent verifier's PASS naming that exact head SHA is recorded on the PR. A new push needs a new pass. This includes the placement evidence check. Hold pending or failed work, even for unrelated failures. Fix existing main failures separately. Never weaken evidence, force-push or push straight to main.
 
-Automation requires a same-repository PR, explicit `automerge`, no `hold` or unresolved escalation and every stacked parent merged first. The latest [independent verification comment](docs/AUTO_MERGE.md#pr-conversation-comments) must be an owner-account PASS on the full head SHA. Re-read it immediately before merging and pin that SHA. Keep workflows, merge rules (including this file), placement and fault checkers under manual review and integration. The [handoff](docs/AUTO_MERGE.md) covers queues, fixes and escalation.
+Automation requires a same-repository PR, explicit `automerge`, no `hold` or unresolved escalation and every stacked parent merged first. Integrate current main after each squash and renew CI and review. Require checks against the current main SHA. The latest [independent verification comment](docs/AUTO_MERGE.md#pr-conversation-comments) must be an owner-account PASS on the full head SHA for at least 15 minutes since its last edit. David requires a separate reviewer session but no separate GitHub account. Re-read it immediately before merging and pin that SHA. Keep workflows, merge rules (including this file), placement and fault checkers under manual review and integration. Follow the [batch protocol](docs/AUTO_MERGE.md) toward the Elena standard across the walkable map. Take David’s priority issues first, then resume ranked work. Villacana handles exceptions.
 
 Leave [generated evidence](docs/WORKFLOW.md#shared-indexes) out of builder PRs. Only the index workflow may push [these outputs](scripts/shared_evidence.sh) directly to main. Builders do not regenerate them or wait for a reservation.
 
