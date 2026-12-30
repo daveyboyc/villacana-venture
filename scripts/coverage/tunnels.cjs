@@ -41,7 +41,9 @@ async function check({ region, records }) {
     const [x,z] = toWorld(frame,plan.length/2,0);
     const eye = new Vector3(x,world.groundY(x,z)+1.55,z);
     expect(world.walkable(x,z), id+" shutter viewpoint blocked");
-    for (const a of [-0.32,-0.12,0.12,0.32]) for (const h of [-0.34,0,0.34]) {
+    // Six slat pitches above and below the middle louvre. The backing
+    // belongs to a different mesh, so a hit in a gap cannot pass.
+    for (const a of [-0.32,-0.12,0.12,0.32]) for (const h of [-0.33,0,0.33]) {
       const target = centre.clone().add(new Vector3(a*frame.ax,h,a*frame.az));
       const first = hits(eye,target.sub(eye).normalize(),plan.width,meshes)[0];
       expect(first?.object === shutters,id+" shutter hidden by "+first?.object.name);
@@ -201,7 +203,7 @@ async function check({ region, records }) {
       }
       if (id !== "tun-002") {
         checkPassageDetails(shell,frame,plan);
-        for (const label of ["-lamp","-sill"])
+        for (const label of ["-lamp","-glass","-sill"])
           expect(shell.getObjectByName(id+label),id+" missing "+label);
       }
       route(id,plan.length,(s,c) => toWorld(frame,s,c));

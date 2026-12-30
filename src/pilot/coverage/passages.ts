@@ -138,7 +138,9 @@ function windowBay(group: Group, p: P2, q: P2, centre: P2, top: number, ground: 
   const { box, tiledWindow } = tunnelSide({ painted, timberDark, timber:timberDark, terra },frame,plan,floor,side);
   // The neighbouring stucco is only 6 cm behind the passage face.
   // Keep the louvres and the face of their backing in front of it.
-  tiledWindow(span/2,(bay.to-bay.from)/2,0.04);
+  // Batch the shadow behind the slats with the lamp's dark ironwork.
+  // Identical timber on both surfaces reads as a flat panel in shade.
+  tiledWindow(span/2,(bay.to-bay.from)/2,0.04,ironB);
   // Close the sill base below grade and line the reveals up to the timber.
   box(painted,bay.from,bay.to,-0.12,0,-0.25,0);
   for (const at of [bay.from,bay.to]) box(painted,at-0.018,at+0.018,-0.25,0.018,1,2.08);
@@ -150,7 +152,7 @@ function windowBay(group: Group, p: P2, q: P2, centre: P2, top: number, ground: 
     group.add(mesh);
   }
   add("-reveal",painted,0xf7f7ee);
-  add("-shutters",timberDark,0x68452e);
+  add("-shutters",timberDark,0xa6754e);
   add("-sill",terra,0xb7704b);
   add("-lamp",ironB,0x302d29);
   add("-glass",lantern,0xffedbe);
