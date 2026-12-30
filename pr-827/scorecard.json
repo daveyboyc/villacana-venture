@@ -3932,7 +3932,7 @@
     "Facades: 0 of 146 kit parts traced from photos.",
     "How sure: 4 photographed, 11 estimated, 1 inferred, 2 known gaps.",
     "Placement: 0 of 16 features verified, 2 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 0 still open; 6 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 0 still open; 7 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
@@ -4020,13 +4020,26 @@
       "features": [],
       "tasks": [],
       "state": "open"
+     },
+     {
+      "id": "photo-eva-first-bench-garden",
+      "area": "eva",
+      "kind": "photo",
+      "ask": "From the garden side of the first Calle Eva bench, take an eye-level view east along the garden towards the recessed fronts. Include the ground under the trees, both hedge ends and the bases of the flowering climbers.",
+      "why": "Confirm the lawn extent and material under the trees and which openings are visible behind the climbers. The east returns and continuous lawn remain inferred.",
+      "photoRequest": "eva-first-bench-garden",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
      }
     ],
     "readyTasks": 2
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 6 spots",
+    "headline": "Photos needed: 7 spots",
     "requests": [
      {
       "id": "calle-alberto-22-40-inside",
@@ -4056,6 +4069,22 @@
       ],
       "ask": "At the Teodoro crossing, photograph house 58 straight on from across the lane, then obliquely from the gate side. Include the number, both doors, the lower bay behind the hedge, the high slit and a tape along the foot of the wall.",
       "why": "The hedge obscures the bottom of the projection and the offsets of the entrances. Record the return width, sill heights and bay frames.",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "eva-first-bench-garden",
+      "at": [
+       -83.38,
+       69.19
+      ],
+      "look": [
+       -68.75,
+       64.58
+      ],
+      "ask": "From the garden side of the first Calle Eva bench, take an eye-level view east along the garden towards the recessed fronts. Include the ground under the trees, both hedge ends and the bases of the flowering climbers.",
+      "why": "Confirm the lawn extent and material under the trees and which openings are visible behind the climbers. The east returns and continuous lawn remain inferred.",
       "priority": 2,
       "state": "open",
       "photos": []
@@ -5511,7 +5540,7 @@
     "Facades: 30 of 2482 kit parts traced from photos.",
     "How sure: 128 photographed, 375 estimated, 77 inferred, 61 known gaps.",
     "Placement: 0 of 812 features verified, 73 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 63 still open; 110 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 63 still open; 111 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
@@ -7130,13 +7159,26 @@
       "features": [],
       "tasks": [],
       "state": "open"
+     },
+     {
+      "id": "photo-eva-first-bench-garden",
+      "area": "eva",
+      "kind": "photo",
+      "ask": "From the garden side of the first Calle Eva bench, take an eye-level view east along the garden towards the recessed fronts. Include the ground under the trees, both hedge ends and the bases of the flowering climbers.",
+      "why": "Confirm the lawn extent and material under the trees and which openings are visible behind the climbers. The east returns and continuous lawn remain inferred.",
+      "photoRequest": "eva-first-bench-garden",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
      }
     ],
     "readyTasks": 42
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 95 spots",
+    "headline": "Photos needed: 96 spots",
     "requests": [
      {
       "id": "alberto",
@@ -7854,6 +7896,22 @@
       ],
       "ask": "At the Teodoro crossing, photograph house 58 straight on from across the lane, then obliquely from the gate side. Include the number, both doors, the lower bay behind the hedge, the high slit and a tape along the foot of the wall.",
       "why": "The hedge obscures the bottom of the projection and the offsets of the entrances. Record the return width, sill heights and bay frames.",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "eva-first-bench-garden",
+      "at": [
+       -83.38,
+       69.19
+      ],
+      "look": [
+       -68.75,
+       64.58
+      ],
+      "ask": "From the garden side of the first Calle Eva bench, take an eye-level view east along the garden towards the recessed fronts. Include the ground under the trees, both hedge ends and the bases of the flowering climbers.",
+      "why": "Confirm the lawn extent and material under the trees and which openings are visible behind the climbers. The east returns and continuous lawn remain inferred.",
       "priority": 2,
       "state": "open",
       "photos": []
