@@ -270,7 +270,7 @@ const laneTiles = () => pilotMaterial({
 PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
   PS s = newPS();
   float worn = fbm3(wp * 2.3);
-  s.albedo = vec3(.86, .62, .56) * (.82 + .36 * worn);
+  s.albedo = vec3(.76, .5, .47) * (.82 + .36 * worn);
   s.rough = .86;
   s.height = .0008 * vnoise(wp * 60.);
   return s;
