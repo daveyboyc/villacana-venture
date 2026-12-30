@@ -270,8 +270,10 @@ const laneTiles = () => pilotMaterial({
 PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
   PS s = newPS();
   float worn = fbm3(wp * 2.3);
-  s.albedo = vec3(.76, .5, .47) * (.82 + .36 * worn);
-  s.rough = .86;
+  // IMG_3165/3166: dusty rose clay with darker worn patches inside the tiles.
+  float patches = smoothstep(.52, .6, fbm3(wp * 5.1 + 3.));
+  s.albedo = vec3(.62, .41, .39) * (.8 + .4 * worn) * (1. - .3 * patches);
+  s.rough = .86 - .2 * patches;
   s.height = .0008 * vnoise(wp * 60.);
   return s;
 }`,
