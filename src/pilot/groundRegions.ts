@@ -15,8 +15,11 @@ export function groundRegion(x: number, z: number, current?: RegionId, overlap =
   // walker is clear of the wall. The old seam ran down that narrow strip,
   // forcing a transfer before the bend and stranding its deck-side edge.
   const besideFlight = current === "jorge" && d > -28 && d < -22 && s > 136.16;
+  // Keep a 25 cm overlap beyond the switch, wider than a player step
+  // but short enough that the next row of the deck belongs to Elena.
+  const halfWidth = besideFlight ? 4.75 + Math.min(j, 0.6) : 4 + j;
   if ((s > -4 - j && s < 140 + j && d > -6 - j && d < 2.4 + j) ||
-      (Math.abs(s - 136.16) < (besideFlight ? 4.75 : 4) + j && d > -29 - j && d < 7 + j)) return "jorge";
+      (Math.abs(s - 136.16) < halfWidth && d > -29 - j && d < 7 + j)) return "jorge";
   const c = pad("coast");
   if (d >= 2.4 - c || (x > 26 - c && z > 94 - c) || x > 33 - c) return "coast";
   const e = pad("eva");

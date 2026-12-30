@@ -53,6 +53,28 @@ async function exercise() {
     water: [[-20, 90], [-9.66, 83]],
   };
   const failures = [], trips = [];
+  // Cross the deck next to the lower cheek in actual player increments.
+  // The overlap must take a step into Elena without a gap or a second
+  // disconnected row of Jorge ground beyond the transfer.
+  for (const d of [-27.53, -26.63, -25.19, -24.30, -22.86]) {
+    let from = at(141.1, d);
+    let world = worlds.jorge;
+    if (!world.walkable(...from) || world.transfer(...from)) throw Error("Jorge deck start " + d);
+    for (let k = 1; k <= 10; ++k) {
+      const p = at(141.1 + 0.08 * k, d);
+      if (!world.walkable(...p) || !world.canStep(...from, ...p)) throw Error("Deck crossing " + p);
+      const to = world.transfer(...p);
+      if (to) {
+        if (to !== "elena" || !worlds.elena.walkable(...p) ||
+            Math.abs(world.groundY(...p) - worlds.elena.groundY(...p)) > MAX_GROUND_STEP)
+          throw Error("Deck transfer " + p);
+        world = worlds.elena;
+      }
+      from = p;
+    }
+    if (world !== worlds.elena || worlds.jorge.walkable(...at(141.6, d)))
+      throw Error("Deck ownership " + d);
+  }
   for (const [name, points] of Object.entries(routes)) {
     for (const line of [points, points.slice().reverse()]) {
       let region = groundRegion(...line[0]);
