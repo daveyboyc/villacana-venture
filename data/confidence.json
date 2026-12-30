@@ -620,9 +620,37 @@
       "level": "estimated",
       "why": "Both mouths are photographed and the axis meets IMG_2645's gate, but the cameras are not solved. The 20.4 m depth, 2.1 m width and arch heights are estimates, good to about 2 m."
     },
+    "building:6265201UF1366N_part2": {
+      "level": "inferred",
+      "why": "Afterlight tun-002. The registry fixes the footprint. The interior returns and paving behind the existing Dalí arch are inferred."
+    },
+    "building:6165501UF1366N_part3": {
+      "level": "inferred",
+      "why": "Afterlight tun-003. The registry fixes the footprint. The shallow arches, carriage lamp, shuttered window with tiled sill and paving are inferred from similar passages. No photo fixes these fittings."
+    },
+    "building:6165501UF1366N_part6": {
+      "level": "inferred",
+      "why": "Afterlight tun-004. The registry fixes the footprint. The shallow arches, carriage lamp, shuttered window with tiled sill and paving are inferred from similar passages. No photo fixes these fittings."
+    },
+    "building:6266601UF1366N_part3": {
+      "level": "inferred",
+      "why": "Afterlight tun-005. The registry fixes the footprint. The shallow arches, carriage lamp, shuttered window with tiled sill and paving are inferred from similar passages. No photo fixes these fittings."
+    },
+    "building:6266601UF1366N_part1": {
+      "level": "inferred",
+      "why": "Afterlight tun-006. The registry fixes the footprint. The shallow arches, carriage lamp, shuttered window with tiled sill and paving are inferred from similar passages. No photo fixes these fittings."
+    },
+    "building:6265401UF1366N_part1": {
+      "level": "inferred",
+      "why": "Afterlight tun-007. The registry fixes the footprint. The shallow arches, carriage lamp, shuttered window with tiled sill and paving are inferred from similar passages. No photo fixes these fittings."
+    },
+    "building:6265401UF1366N_part2": {
+      "level": "inferred",
+      "why": "Afterlight tun-008. The registry fixes the footprint. The shallow arches, carriage lamp, shuttered window with tiled sill and paving are inferred from similar passages. No photo fixes these fittings."
+    },
     "silvia_tunnel.json:silvia-tunnel-study": {
       "level": "inferred",
-      "why": "Approximate west registry connection; the direction of the photographed tunnel is unresolved."
+      "why": "Approximate west registry connection. The direction of the photographed tunnel is unresolved. Exterior grades blend the level slab into the mapped lane and terrain and are inferred."
     },
     "paseo_wall.json:paseo-retaining-wall": {
       "level": "photographed",

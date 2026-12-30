@@ -1,3 +1,5 @@
+import { silviaMouth } from "../coverage/silvia";
+import { buildPassages, cervantesMouth } from "../coverage/passages";
 import westPatios from "../../../data/juan_gris_west_patios.json";
 import { B0_OFFSET, x3Blocked } from "../areas/X3/plan";
 import { station } from "../areas/W1/plan";
@@ -37,7 +39,6 @@ import { buildW2 } from "../areas/W2";
 import { access, axis as evaAxis } from "../areas/W2/plan";
 import sw from "../../../data/middle_pool_steps.json";
 import { inMiddlePool, onPoolDeck } from "./poolPlan";
-import walkway from "../../../data/elena_walkway.json";
 import * as THREE from "three";
 import type { QualityPreset } from "../config";
 import { G } from "../render/globals";
@@ -53,7 +54,7 @@ import { makeMats, type Mats } from "./materials";
 import { buildPool, slidePastRing } from "./pool";
 import { buildProps } from "./props";
 import {
-  EVA, SIDE_STAIR, INNER, INNER_LENGTH, RAMP, RUN, RISE, RISERS, GATE, DECK, MIDDLE_C, MIGUEL_START, LANES, MIGUEL, MIGUEL_CEIL, MIGUEL_HW, MIGUEL_LEN, POOL_C, RECTS, WALK, WALK_CEIL, WALK_COURT, WALK_FLOOR, WALK_GARDEN, WALK_HW, WALK_LEN,
+  ELENA_END, EVA, SIDE_STAIR, INNER, INNER_LENGTH, RAMP, RUN, RISE, RISERS, GATE, DECK, MIDDLE_C, MIGUEL_START, LANES, MIGUEL, MIGUEL_CEIL, MIGUEL_HW, MIGUEL_LEN, POOL_C, RECTS, WALK, WALK_CEIL, WALK_COURT, WALK_FLOOR, WALK_GARDEN, WALK_HW, WALK_LEN,
   bank, groundY, inEntrance, inPool, inRect, laneProject,
 } from "./site";
 import type { AirBox } from "../render/post/shafts";
@@ -107,8 +108,8 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   {
     const g = new THREE.BufferGeometry();
     const pts: [number, number, number, number][] = [
-      [1.0, WALK_LEN, -WALK_HW, 0.12],
-      [walkway.level.rampLength, WALK_LEN, 0.12, WALK_HW],
+      [ELENA_END.risers.at(-1)!, WALK_LEN, -WALK_HW, ELENA_END.split],
+      [ELENA_END.rampLength, WALK_LEN, ELENA_END.split, WALK_HW],
       [WALK_LEN, WALK_COURT.a1, -WALK_COURT.hw, WALK_COURT.hw],
       [WALK_GARDEN.a0, WALK_GARDEN.a1 + 0.3, -WALK_GARDEN.hw, WALK_GARDEN.hw],
     ];
@@ -208,6 +209,10 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
       id: "north-court-houses", offsetY: B0_OFFSET, standardMaterials: true,
       build: async (...args) => (await import("../coverage/northCourt")).buildNorthCourtHouses(...args),
     },
+    {
+      id: "covered-passages", standardMaterials: true,
+      build: (...args) => buildPassages(...args, world.terrainY!),
+    },
   ]);
   group.add(buildMP2(M,q.foliageDensity));
   group.add(buildPatios(M));
@@ -297,7 +302,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     const [eva,side] = toLocal(EVA,x,z);
     if (eva>=0 && eva<sw.end && (side < -0.6 || side > sw.across[1]) && Math.abs(side)<1.4) return false;
     if (eva>2.4 && eva<3.7 && Math.abs(side)>0.61 && Math.abs(side)<1.4) return false;
-    ok = eastWalk(x,z) || daliWalk(x,z) || frontageWalk(x,z) || (access(x,z) ?? ok);
+    ok = eastWalk(x,z) || cervantesMouth(x,z) || daliWalk(x,z) || frontageWalk(x,z) || (access(x,z) ?? ok);
     if (atGrille(x,z) || (!ok && !w1Walk(x,z))) return false;
     // The north-west raised terrace clips only the corner of the
     // accessible garden. Respect its visible plinth and private floor.
@@ -380,7 +385,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     }
     const [a, c] = toLocal(WALK, x, z);
     if (inEntrance(a, c) && Math.abs(c) > WALK_HW) return "tile";
-    if (a > 0 && a < 1.65 && c > 0.12 && c < WALK_HW) return "rubber";
+    if (a > 0 && a < ELENA_END.rampLength && c > ELENA_END.split && c < WALK_HW) return "rubber";
     for (const r of RECTS) if (inRect(r, x, z) && r.kind === 2) return "glaze";
     if (frontageWalk(x,z) && frontageLocal(x,z)[0]>=laneSections[0].a) return "tile";
     if (onPoolDeck(x,z) || (z > 85 && x > -139)) return "deck";
@@ -411,7 +416,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     const [s, d] = station(x, z);
     const [a, c] = frontageLocal(x, z);
     return (s > 2 && s < 134 && Math.abs(d) < 1.15) ||
-      (a > -3 && a < 33 && Math.abs(c) < 2.5) ||
+      (a > -3 && a < 33 && Math.abs(c) < 2.5 && !(base.has("covered-passages") && silviaMouth(x,z))) ||
       access(x, z) === false || RECTS.some(r => inRect(r, x, z, r.f === WALK ? 1.2 : 0.2)) ||
       LANES.some(l => laneProject(l, x, z).d < l.front) ||
       (x > DECK.x0 && x < DECK.x1 && z > DECK.z0 && z < DECK.z1) ||
@@ -419,5 +424,6 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
         (onPrivateGround(x, z) || bank.height(x, z) !== undefined || onPoolDeck(x, z))) ||
       obstacles.some(o => Math.hypot(x - o.x, z - o.z) < o.r + 0.2);
   };
-  return { group, base, sections, mats: M, arch, reserved, walkable, floorAbove, ownFloor: gardenFloor, slide: slidePastRing, groundY, surfaceAt, coverAt, airs, lights, emitters, motes };
+  const world: World = { group, base, sections, mats: M, arch, reserved, walkable, floorAbove, ownFloor: gardenFloor, slide: slidePastRing, groundY, surfaceAt, coverAt, airs, lights, emitters, motes };
+  return world;
 }
