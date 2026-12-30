@@ -5,6 +5,15 @@ Start with the [coordinator dashboard](COORDINATOR.md) for the release, claims a
 Use the [PR checkpoint](resort-coverage/WORKFLOW.md#resumable-checkpoint) to restart and the [completion report](WORKFLOW.md#agent-completion-report) at handoff.
 Updated 29 December 2026. The coordinator is not scheduled yet.
 
+## Middle Pool play notes · [draft #806](https://github.com/daveyboyc/villacana-venture/pull/806)
+
+| Note | Afterlight change | Same-camera evidence |
+| --- | --- | --- |
+| [#803](https://github.com/daveyboyc/villacana-venture/issues/803) · [01a4](https://github.com/daveyboyc/villacana-venture/tree/play-notes/feedback/play-notes/2026-12-29T23-46-12Z_middle-pool_01a4) | Removed the disputed curved steps, rails and socket collision from the east shoulder. IMG_2195 shows curved treads but leaves the position uncertain. Base o26 and o27 remain estimates. | [After](reviews/pools-806/803-after.jpg) · open for independent comparison |
+| [#804](https://github.com/daveyboyc/villacana-venture/issues/804) · [ua04](https://github.com/daveyboyc/villacana-venture/tree/play-notes/feedback/play-notes/2026-12-29T23-48-53Z_middle-pool_ua04) | Raised the northwest pergola and sloped both branches and the lawn to it. The [laser profile](MIDDLE_POOL_RAISED_PATIOS.md) gives a 0.58 m rise. IMG_2331, IMG_2332 and IMG_2713–14 show the fork. The edge transitions are estimated. | [After](reviews/pools-806/804-after.jpg) · open for independent comparison |
+
+Both midday renders use the note cameras at 78° with exposure set to −1.35 EV for pavement and water detail.
+
 ## North Pool alley gate · #801
 
 [Draft #801](https://github.com/daveyboyc/villacana-venture/pull/801) builds the arched gate, tiled lane and stone apron where the north alley meets the pool. [Photos beside before and after](reviews/north-alley-801/README.md). Positions are estimated. No change to the area grade.
