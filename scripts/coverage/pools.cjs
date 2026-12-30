@@ -43,6 +43,37 @@ async function check(region) {
       if (world.terrainY(x, z) > LOWER_POOL_Y + 1) covered++;
     }
     assert(covered > 0, "upper walk preserved");
+    // #803. No curved flight in the shader, pair of rail sockets or ghost
+    // collision on the disputed shoulder. Keep the basin itself excluded.
+    const { middle } = await import("/src/pilot/scene/poolPlan.ts");
+    assert(!middle.steps && !walkable(-124.665,88.039), "east shoulder");
+    assert(walkable(-126.88,86.799) && walkable(-130.444,97.02), "play note cameras");
+    // The old sockets straddle the permanent 38 cm water exclusion.
+    // Probe their landward clearance just outside that band.
+    for (const x of [-125.59,-124.92]) {
+      assert(walkable(x,86.89) && !walkable(x,87.15), "rail clearance and wet edge " + x);
+    }
+
+    // #804. The highlight is across the water. Check both actual stone
+    // branches to the pergola, not the mosaic selected by the centre ray.
+    const { smoothLine } = await import("/src/smooth-path.ts");
+    const stone = one("MP1-patio-stone");
+    for (const points of [
+      [[-136.95,88.5],[-137.2,87],[-138.05,84.9]],
+      [[-132.5,85.55],[-133.9,85.3],[-135.2,84.7],[-136.85,83.55],[-138.75,82.35]],
+    ]) {
+      const path = smoothLine([...points, [-139.1,82.04]], 0.1);
+      let last = world.groundY(...path[0]);
+      assert(last < 0.09, "fork foot " + last);
+      for (const [x,z] of path) {
+        const y = world.groundY(x,z);
+        const hit = new Raycaster(new Vector3(x,1,z), new Vector3(0,-1,0)).intersectObject(stone)[0];
+        assert(walkable(x,z) && y >= last - 0.001 && y < last + 0.035, "gate rise " + [x,z,last,y]);
+        assert(hit && Math.abs(hit.point.y - y - 0.024) < 0.002, "floating paving " + [x,z]);
+        last = y;
+      }
+      assert(last > 0.54 && last < 0.59, "gate crest " + last);
+    }
     one("MP2-south-gate");
     for (const part of ["white", "iron", "tiles", "soil", "cover"]) one("MP2-gate-" + part);
     for (let i = -30; i <= 10; i++) assert(walkable(...middleSouthAt(i / 10)), "gate approach " + i);
@@ -156,6 +187,19 @@ async function check(region) {
       }
     }
     if (region !== "eva") {
+      const { flight } = await import("/src/pilot/areas/P2/flight.ts");
+      const { accessSection, LOWER_POOL_Y } = await import("/src/pool-levels.ts");
+      const { siteY } = await import("/src/terrain.ts");
+      const steps = one("enrique-treads");
+      one("enrique-cheeks");
+      one("enrique-risers");
+      for (let j = 0; j < flight.count; j++) {
+        const { c, l, r } = accessSection(flight, (j + 0.5) / flight.count);
+        const hit = new Raycaster(new Vector3(c[0], 2, c[1]), new Vector3(0,-1,0)).intersectObject(steps)[0];
+        const y = siteY(...c) + 0.06 + LOWER_POOL_Y * j / flight.count;
+        assert(hit && Math.abs(hit.point.y-y) < 0.001, "tread height " + j);
+        assert(!walkable(...l) && !walkable(...r), "walk through stair wall " + j);
+      }
       assert(named("enrique-menu").length === 2, "two menus");
       one("enrique-lantern");
       const { wing, openings } = (await import("/src/restaurant-interiors.ts")).restaurantLayout();

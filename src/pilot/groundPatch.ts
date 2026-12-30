@@ -3,6 +3,7 @@ import image from "../../public/map/ground.json";
 import { asset } from "../asset";
 import { bbox, pointInPoly } from "./util/geom";
 import { LOWER_POOL_Y, poolTerraceRing } from "../pool-levels";
+import { underFlight } from "./areas/P2/flight";
 import { bindCoastMaterials } from "./areas/P2/materials";
 import type { World } from "./scene/world";
 
@@ -50,6 +51,7 @@ export function groundPatch(scene: THREE.Scene) {
     cz = Math.round(z);
     const { position, uv, color } = patch.geometry.attributes;
     const next = new Map<number, number>();
+    const steps = world.group.getObjectByName("enrique-treads");
     for (let i = 0; i < position.count; i++) {
       const px = cx + i % (span + 1) - span / 2;
       const pz = cz + Math.floor(i / (span + 1)) - span / 2;
@@ -62,7 +64,8 @@ export function groundPatch(scene: THREE.Scene) {
       // up the outside wall across the west ladder. Keep the stair cutout.
       const underRoof = px >= west && px <= east && pz >= north && pz <= south &&
         pointInPoly(px, pz, poolTerraceRing);
-      position.setXYZ(i, px, (underRoof ? LOWER_POOL_Y : y) - 0.035, pz);
+      const underSteps = steps && underFlight(px, pz, 0.05);
+      position.setXYZ(i, px, (underRoof || underSteps ? LOWER_POOL_Y : y) - 0.035, pz);
       const u = (px - image.minX) / (image.maxX - image.minX);
       const v = (image.maxZ - pz) / (image.maxZ - image.minZ);
       uv.setXY(i, u, v);

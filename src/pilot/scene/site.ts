@@ -2,6 +2,7 @@ import { alleyHeight } from "../areas/NP3/plan";
 import { patioHeight } from "../areas/NP1/plan";
 import { eastHeight } from "../areas/E1/plan";
 import { daliHeight } from "../areas/D2/plan";
+import { gateHeight } from "../areas/MP1/gateGrade";
 import { westGrade, rise as poolRise } from "../areas/MP1/grade";
 import { height } from "../areas/W2/plan";
 import sw from "../../../data/middle_pool_steps.json";
@@ -53,8 +54,7 @@ export const RISERS = steps.risers;
 const {foot,toward} = courtyard.steps;
 export const SIDE_STAIR = frameFrom(foot as P2, [toward[0]-foot[0],toward[1]-foot[1]]);
 export const SOUTH = frameFrom(beds.axis.origin as P2, beds.axis.along as P2);
-// Elena south, public/map/skeleton.json. The walking surface stays level
-// through the pergola to the west side of the middle pool.
+// Elena south, public/map/skeleton.json. The approach peaks at the pergola.
 export const SOUTH_LANE: Lane = {
   id: "elena-south", name: "Calle Elena (south)",
   // Straight between the beds, then through the north-west gate and along the planter, as in data/street_layout.json.
@@ -199,7 +199,7 @@ export function groundY(x: number, z: number): number {
   const [u,v] = toLocal(SIDE_STAIR,x,z);
   if (u >= 0 && u <= courtyard.steps.end && Math.abs(v) <= courtyard.steps.width/2)
     return poolRise * courtyard.steps.risers.filter(r => u >= r).length / courtyard.steps.count;
-  const grade = bank.height(x,z);
+  const grade = gateHeight(x,z) ?? bank.height(x,z);
   if (grade !== undefined) return grade;
   const [s, across] = toLocal(RAMP, x, z);
   if (s > 0 && Math.abs(across) < 2.2) {

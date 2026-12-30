@@ -1,5 +1,5 @@
 import { baseLayer } from "../../coverage/baseLoader";
-import { shopFront } from "../../coverage/poolFamilies";
+import { poolSteps, shopFront } from "../../coverage/poolFamilies";
 import { LOWER_POOL_Y, POOL_TERRACE_ID, poolTerraceRing } from "../../../pool-levels";
 import { batchJorgePosts } from "../../scene/streetLanterns";
 import * as THREE from "three";
@@ -397,7 +397,7 @@ export async function buildJorge(
   scene.add(group);
   return {
     group,
-    base: baseLayer(group, [shopFront(group)]),
+    base: baseLayer(group, [poolSteps, shopFront(group)]),
     groundY: (x, z) => y(...local(x, z)),
     walkable,
     reserved: (x, z) => {

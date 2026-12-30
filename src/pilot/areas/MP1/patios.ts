@@ -1,6 +1,7 @@
 import { Group, Material, Mesh, Vector3 } from "three";
 import clipping, { type MultiPolygon, type Polygon } from "polygon-clipping";
 import data from "./patioPlan";
+import { gradeSurface } from "./gateGrade";
 import { northBed, northGarden, northHedges, northLawn, northPathRings, northPatio } from "./northGarden";
 import { pilotMaterial } from "../../render/materials/common";
 import { stoneGLSL } from "../../render/materials/paving";
@@ -251,7 +252,7 @@ export function buildPatios(M: Mats) {
   const cloth = new MeshBuilder(), frame = new MeshBuilder(), wood = new MeshBuilder(), pebble = new MeshBuilder(), dark = new MeshBuilder(), kerb = new MeshBuilder();
 
   // North of the pool: lawn, then the tiled patios and the stone path just over it.
-  for (const [ring, ...holes] of northLawn) turf.horizontal(ring, 0.012, true, undefined, holes);
+  gradeSurface(turf, 0.012, northLawn);
   turf.horizontal(northGarden, 0.012);
   tiles.horizontal(northPatio, 0.022);
   const flat = (b: MeshBuilder, shape: MultiPolygon, y: number) => {
@@ -260,7 +261,7 @@ export function buildPatios(M: Mats) {
       b.horizontal(ring, y, true, undefined, holes);
     }
   };
-  flat(stone, circuit, 0.024);
+  gradeSurface(stone, 0.024, circuit);
   flat(turf, poolLawn, 0.014);
   pebble.horizontal(quad(THRESHOLD, THRESHOLD + 0.14, 0.72), 0.024);
   // The planted strip: white faces all round, with soil between them.

@@ -1,3 +1,4 @@
+import { underFlight } from "../P2/flight";
 import { LOWER_POOL_Y, poolGroundY, poolTerraceRing } from "../../../pool-levels";
 import { siteY } from "../../../terrain";
 import { ShapeUtils, Vector2, type Material } from "three";
@@ -1987,7 +1988,8 @@ export function buildX3Ground(
       // The inland backing crosses the lowered Main Pool lawn. Follow the
       // same Base drop as the player here or the skirt buries both ladders.
       if (x > -39 && x < 8 && z > 70 && z < 104) {
-        const offset = pointInPoly(x, z, poolTerraceRing) ? LOWER_POOL_Y : poolGroundY(x, z);
+        const offset = pointInPoly(x, z, poolTerraceRing) || underFlight(x,z,2)
+          ? LOWER_POOL_Y : poolGroundY(x, z);
         y = Math.min(y, siteY(x, z) + offset - 0.03);
       }
       // Keep south Paseo edge strictly below -2.0 m (and below -2.65 m at the beach-lane mouth) so the sea vista stays clear.

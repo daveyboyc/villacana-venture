@@ -13,6 +13,14 @@ export const evaTrees = (lane?: Group): BaseFamily => ({
   },
 });
 
+export const poolSteps: BaseFamily = {
+  id: "enrique-steps", standardMaterials: true,
+  async build(...args) {
+    const { steps } = await import("../areas/P2/steps");
+    await steps(...args);
+  },
+};
+
 export const clubhouse: BaseFamily = {
   id: "main-pool-clubhouse", standardMaterials: true,
   async build(...args) {
@@ -48,7 +56,7 @@ export const shopFront = (world: Group): BaseFamily => ({
 export const diningD = north.furniture.find(p => p.id === "np-porch-dining-d")!;
 
 export const poolFamilies = (world: Group): BaseFamily[] => [
-  evaTrees(), poolPine, mainFittings, clubhouse, shopFront(world),
+  evaTrees(), poolPine, mainFittings, clubhouse, poolSteps, shopFront(world),
   {
     id: "middle-pool-east-gate-detail", standardMaterials: true,
     async build(...args) {
