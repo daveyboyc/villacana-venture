@@ -43,9 +43,32 @@ async function replay(browser, touch) {
   assert.equal(start.fov, touch ? 78 : 62);
   const hit = start.architecture;
   assert(hit && hit.name === "stucco" && !hit.walkable, "Reassess the documented wall");
-  const [hx, hy, hz] = hit.point;
-  assert(Math.hypot(hx+143.743, hy-1.166, hz-71.25) < .04, "Missed the saved wall hit");
+  const [hx,,hz] = hit.point;
+  assert(Math.hypot(hx+143.743,hz-71.25) > .50, "Original garden wall still in the way");
 
+  // Each original ray should now enter the recess, while the house stays closed.
+  const reveal = await page.evaluate(async () => {
+    const {world} = window.__pilot;
+    const {Raycaster,Vector3} = await import("/node_modules/three/build/three.module.js");
+    const {lanePoint,SOUTH_LANE} = await import("/src/pilot/scene/site.ts");
+    const {p,d} = lanePoint(SOUTH_LANE,16.46);
+    const at = (s,o) => [p[0]+d[0]*s+d[1]*o,p[1]+d[1]*s-d[0]*o];
+    const ray = (s,o,y,v) => {
+      const [x,z] = at(s,o);
+      const h = new Raycaster(new Vector3(x,y,z),new Vector3(...v))
+        .intersectObject(world.arch.group,true)[0];
+      return h && {distance:h.distance, name:h.object.name};
+    };
+    return {
+      faces: [-1.35,-1,0,1,1.35].map(s=>ray(s,0,1.2,[d[1],0,-d[0]])?.distance),
+      floor: [.76,1,1.35,1.85].map(o=>ray(0,o,.5,[0,-1,0])),
+      ceiling: ray(0,1.35,1,[0,1,0])?.distance,
+      private: [.76,1,1.35,1.85].every(o=>!world.walkable(...at(0,o)))
+    };
+  });
+  assert(reveal.faces.every((v,i)=>i===0 || i===4 ? Math.abs(v-.88)<.01 : v>1.9 && v<2.05));
+  assert(reveal.floor.every(h=>h?.name==="elena-25-threshold" && Math.abs(h.distance-.494)<.001));
+  assert(Math.abs(reveal.ceiling-1.65)<.01 && reveal.private);
   const views = {};
   if (touch && out) {
     await page.evaluate(() => document.body.classList.add("nohud"));
@@ -100,7 +123,7 @@ async function replay(browser, touch) {
   }
   assert.deepEqual(errors, []);
   await page.close();
-  return { viewport, start, views, legs, errors };
+  return { viewport, start, reveal, views, legs, errors };
 }
 
 (async () => {

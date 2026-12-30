@@ -25,6 +25,11 @@ export function elena25Mouth(B: Builders, group: THREE.Group) {
   const top = ceiling + .35;
   const arch = archWall(bay, front, halfSpan, -.01, top, opening, spring, thickness, rise);
   fbox(B.stucco, bay, front + thickness, back, -halfSpan, halfSpan, ceiling, top);
+  // fbox omits its bottom face. Close the reveal to the registered back.
+  B.painted.horizontal([
+    toWorld(bay, front + thickness, -halfSpan), toWorld(bay, front + thickness, halfSpan),
+    toWorld(bay, back, halfSpan), toWorld(bay, back, -halfSpan)
+  ], ceiling, false);
   // IMG_2507/8. The small blue inserts meet plain lane clay without a step.
   const floor = new MeshBuilder();
   fbox(floor, bay, SOUTH_LANE.hw, back, -halfSpan, halfSpan, -.02, threshold);
