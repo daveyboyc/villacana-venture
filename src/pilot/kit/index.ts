@@ -197,7 +197,10 @@ function facade(k: FrontKit, p: Placement, w: number, bottom: number) {
       opening(dx, 0.055, 1.04, true, kind === "gallery", true);
       if (!single) opening(-dx, 0.84, Math.min(1.42, w * 0.31), false, kind !== "terrace", false);
       lantern(k, single ? side * 0.82 : 0, 1.94, 0, "black");
-      if (kind !== "cottage") {
+      // A narrow terrace has no room for balcony returns beside climbers.
+      if (single && kind === "terrace") {
+        opening(0, 3.78, 1.08, false, false, true);
+      } else if (kind !== "cottage") {
         opening(-dx, 3.04, 1.24, true, false, kind === "terrace");
         balcony(-dx, Math.min(2, w - 0.22), 3.02);
         if (!single) opening(dx, 3.78, 1.08, false, false, kind === "gallery");
@@ -219,7 +222,8 @@ export function streetKit(street: string, placements: Placement[], ground: Groun
       const q = new T.Vector3(a, 0, b).applyMatrix4(frame);
       return ground(q.x, q.z);
     };
-    const y = at(0, 0) + (p.lift ?? 0);
+    const datum = at(0, 0);
+    const y = datum + (p.lift ?? 0);
     frame.elements[13] = y;
     const base = Math.min(...[-w / 2, 0, w / 2].flatMap((u) => [-0.35, 0, 0.82].map((v) => at(u, v)))) - y - 0.06;
     const put = (g: T.BufferGeometry, color: number, solid = true) => batch.put(g, frame, solid, color);
@@ -235,7 +239,7 @@ export function streetKit(street: string, placements: Placement[], ground: Groun
       // Match top and bottom at each joint, including non-linear slopes.
       const slope = (g: T.BufferGeometry) => {
         const pos = g.attributes.position;
-        for (let i = 0; i < pos.count; i++) pos.setY(i, pos.getY(i) + at(pos.getX(i), pos.getZ(i)) - y);
+        for (let i = 0; i < pos.count; i++) pos.setY(i, pos.getY(i) + at(pos.getX(i), pos.getZ(i)) - datum);
         g.computeVertexNormals();
         return g;
       };
