@@ -6,7 +6,7 @@ async function check(region) {
   const { measureWorld } = await import("/scripts/boundary_world.ts");
   const { world } = await measureWorld(region);
   const { group, base, walkable } = world;
-  const { Box3, Vector3 } = await import("/node_modules/.vite/deps/three.js");
+  const { Box3, Scene, Vector3 } = await import("/node_modules/.vite/deps/three.js");
   const { nearestWall } = await import("/src/water.ts");
   const { default: map } = await import("/public/map/skeleton.json");
   const assert = (ok, label) => { if (!ok) throw Error(region + " " + label); };
@@ -26,6 +26,23 @@ async function check(region) {
     const { gateHedges } = await import("/src/pilot/areas/MP1/patios.ts");
     const { distToSeg } = await import("/src/pilot/util/geom.ts");
     const { default: gate } = await import("/data/middle_pool_south_gate.json");
+    // Exercise the actual walking patch at the west ladder. Its grid
+    // must follow the lower wall foot without changing the walk heights.
+    const { groundPatch } = await import("/src/pilot/groundPatch.ts");
+    const { poolTerraceRing, LOWER_POOL_Y } = await import("/src/pool-levels.ts");
+    const { pointInRing } = await import("/src/geom.ts");
+
+    const scene = new Scene();
+    groundPatch(scene)(world, -26, 79);
+    const p = scene.getObjectByName("base-walk-ground").geometry.attributes.position;
+    let covered = 0;
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i), z = p.getZ(i);
+      if (!pointInRing(x, z, poolTerraceRing)) continue;
+      assert(p.getY(i) <= LOWER_POOL_Y, "ground above terrace foot");
+      if (world.terrainY(x, z) > LOWER_POOL_Y + 1) covered++;
+    }
+    assert(covered > 0, "upper walk preserved");
     one("MP2-south-gate");
     for (const part of ["white", "iron", "tiles", "soil", "cover"]) one("MP2-gate-" + part);
     for (let i = -30; i <= 10; i++) assert(walkable(...middleSouthAt(i / 10)), "gate approach " + i);
@@ -86,6 +103,7 @@ async function check(region) {
     base.leave();
     assert(!named("north-pool-palm").length && !named("eva-tree-0").length &&
       !named("main-pool-16").length && !named("enrique-menu").length, "cleanup");
+    if (region === "elena") assert(world.terrainY(-167.4, 2.1) > 1, "porch datum cleanup");
     assert(!base.blocked(-167.4, 2.1) && !base.blocked(1.73, 97.07), "collision cleanup");
   }
 }
