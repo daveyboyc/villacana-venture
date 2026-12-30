@@ -415,7 +415,8 @@ export async function buildJorge(
   houses(group, y);
   south.build(group);
   const kitEdges = addStreetKit(group, (x,z) => y(...local(x,z)), {
-    map: plan, local, protectedEdges: new Set(["6364501UF1366S_part5:19"]),
+    // J2 builds its shells in world coordinates. Only the grade samples use stations.
+    map: plan, local: (x, z) => [x, z], protectedEdges: new Set(["6364501UF1366S_part5:19"]),
   });
   await dressHouses(
     group,
