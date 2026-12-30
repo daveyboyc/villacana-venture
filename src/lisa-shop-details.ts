@@ -988,6 +988,32 @@ export function addLisaShopDetails(parent: THREE.Object3D): void {
     group.add(lens);
   }
 
+  addLisaOutdoorDetails(group);
+
+  // 9. Street-View & aerial-placed Mediterranean trees, palms, bougainvillea and shrubs.
+  const byKind = new Map<SpriteKind, SpritePlacement[]>();
+  for (const pl of data.planting) {
+    const kind = pl.kind as SpriteKind;
+    const list = byKind.get(kind) ?? [];
+    list.push({
+      x: pl.at[0],
+      z: pl.at[1],
+      y: siteY(pl.at[0], pl.at[1]) + ZONE_LIFT,
+      scale: pl.scale,
+    });
+    byKind.set(kind, list);
+  }
+  for (const [kind, places] of byKind) {
+    addSprites(group as unknown as THREE.Scene, kind, places);
+  }
+}
+
+/** Detached from the shop facade so a region with an authored frontage can keep it. */
+export function addLisaOutdoorDetails(group: THREE.Group): void {
+  const ironMat = standardMaterial({ color: "#1d2023", roughness: 0.5, metalness: 0.55 });
+  const woodMat = standardMaterial({ color: "#7a4428", roughness: 0.82 });
+  const whiteMat = standardMaterial({ color: "#f4f2ec", roughness: 0.75 });
+
   // 6. Tennis court player bench.
   const [tbx, tbz] = data.tennisDetails.benchAt as Vec2;
   const tby = siteY(tbx, tbz) + 0.26;
@@ -1080,22 +1106,5 @@ export function addLisaShopDetails(parent: THREE.Object3D): void {
     canopy.castShadow = canopy.receiveShadow = true;
     canopy.name = `macd-pool-parasol-${i + 1}`;
     group.add(canopy);
-  }
-
-  // 9. Street-View & aerial-placed Mediterranean trees, palms, bougainvillea and shrubs.
-  const byKind = new Map<SpriteKind, SpritePlacement[]>();
-  for (const pl of data.planting) {
-    const kind = pl.kind as SpriteKind;
-    const list = byKind.get(kind) ?? [];
-    list.push({
-      x: pl.at[0],
-      z: pl.at[1],
-      y: siteY(pl.at[0], pl.at[1]) + ZONE_LIFT,
-      scale: pl.scale,
-    });
-    byKind.set(kind, list);
-  }
-  for (const [kind, places] of byKind) {
-    addSprites(group as unknown as THREE.Scene, kind, places);
   }
 }

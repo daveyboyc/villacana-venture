@@ -155,8 +155,21 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   group.add(buildW1(M,gmat));
   group.add(buildD2(M));
   group.add(buildE1(M, gmat));
-  const base = baseLayer(group.getObjectByName("X3")!, [
+  const x3 = group.getObjectByName("X3")!;
+  const base = baseLayer(x3, [
     ...houseBlockFamilies(eastRow, gmat),
+    {
+      id: "north-lanes-ground", offsetY: B0_OFFSET,
+      async build(stage) { (await import("../coverage/northLanes")).buildNorthGround(stage, gmat); },
+    },
+    {
+      id: "north-lanes-houses", offsetY: B0_OFFSET, standardMaterials: true,
+      async build(...args) { await (await import("../coverage/northLanes")).buildNorthHouses(...args); },
+    },
+    {
+      id: "north-lanes-outdoors", offsetY: B0_OFFSET, standardMaterials: true,
+      async build(...args) { await (await import("../coverage/northLanes")).buildNorthOutdoors(...args, x3, gmat); },
+    },
     ...houseBlockFamilies(southeastRow, gmat),
     pergolaFamily(M, gmat),
     {
