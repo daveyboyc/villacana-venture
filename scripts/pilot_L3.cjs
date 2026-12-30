@@ -216,14 +216,41 @@ const assert = require("node:assert/strict");
       // Two lower bays and one upper, each with two leaves, two panes and two faces.
       if (panes.lower !== 16 || panes.upper !== 8) failures.push(["open louvre faces", panes]);
 
-      const gate = southViews.find(v => v.id === "L3G");
       const northHedge = w.group.getObjectByName("front-plant:west-gate-hedge-north");
       const lamp = objects.getObjectByName("arcade-light-pool");
-      const origin = new Vector3(gate.x, gate.y, gate.z);
-      for (const y of [0.15, 0.35, 0.51]) {
-        const d = lamp.localToWorld(new Vector3(0, y, 0)).sub(origin);
-        const probe = new Raycaster(origin, d.clone().normalize(), 0, d.length());
-        if (!probe.intersectObject(northHedge, true).length) failures.push(["lamp visible from gate", y]);
+      const [post, cap] = lamp.children;
+      const visibleMeshes = [];
+      w.group.traverseVisible(o => {
+        if (o.isMesh && o.material.visible !== false && o.material.opacity !== 0) visibleMeshes.push(o);
+      });
+      // The hedge screens the lamp only when looking out from the arcade.
+      // In the two reverse views the first surface must be the post or cap
+      // itself, including any occlusion by planting, the wall or the other lamp.
+      for (const id of ["L3G", "L3W", "L3H"]) {
+        const view = southViews.find(v => v.id === id);
+        const eye = new Vector3(view.x, view.y, view.z);
+        const orientation = new Euler(rad(view.pitch), -rad(view.yaw), 0, "YXZ");
+        const inv = new Quaternion().setFromEuler(orientation).invert();
+        const samples = [[0.15, post], [0.16, post], [0.25, post], [0.35, cap], [0.46, cap]];
+        if (id === "L3G") samples.push([0.51, cap]); // include the very top of the dome
+        for (const [y, part] of samples) {
+          const d = lamp.localToWorld(new Vector3(0, y, 0)).sub(eye);
+          const probe = new Raycaster(eye, d.clone().normalize(), 0, d.length());
+          if (id === "L3G") {
+            if (!probe.intersectObject(northHedge, true).length) failures.push(["lamp visible from gate", y]);
+            continue;
+          }
+          const local = d.applyQuaternion(inv);
+          const half = -local.z * Math.tan(rad(78 / 2)); // 3:4 portrait, as in pilot/main.ts
+          const first = probe.intersectObjects(visibleMeshes, false)[0];
+          if (Math.abs(local.x) > half * 0.75 || Math.abs(local.y) > half || first?.object !== part)
+            failures.push(["pool lamp obscured", id, y, first?.object.name, first?.object.parent?.name]);
+        }
+      }
+      const apron = w.group.getObjectByName("gate-apron");
+      for (const p of gardenFootprints[garden.findIndex(o => o.id === lamp.name)]) {
+        ray.ray.origin.set(p[0], 10, p[1]);
+        if (ray.intersectObject(apron).length) failures.push(["pool lamp on paving", p]);
       }
 
       // Step down the two broad flags at three places across the opening.

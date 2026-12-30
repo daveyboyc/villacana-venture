@@ -45,6 +45,10 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 30 December 2026 · South Pool lamp · #805
+
+Villacana merged main at 659e5d8a into the draft, moved the lamp clear of the steps, removed flowers on the bare return and lowered the opposite border. [The two lawn views and the gate](reviews/pilot/L3-garden/README.md) now have visibility tests for both post and cap. The earlier gate-only test missed the block from the lawn. Keep the pixel offsets and all 23 unsigned estimates open for independent review.
+
 ### North Pool · #802 · Calle Isabel gate
 
 [Draft #802](https://github.com/daveyboyc/villacana-venture/pull/802) closes the gap in the north-east corner. Most of the visible fault was the floor: anywhere without an authored walk, Afterlight hides its own ground and shows the aerial sheet. `world.ownFloor` lets an area keep its drawn ground without opening or closing anything. After #801's review, the check also compares new work with generated house detail. It caught a wall running into a porch column.

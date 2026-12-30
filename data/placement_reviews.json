@@ -714,11 +714,11 @@
    "status": "awaiting-field-correction",
    "correctionRequest": "south-pool-gate-kerbs",
    "basis": "Follow the paired low white kerbs through the 4.1 m throat. Fan the flags along both bed walls to the notice by the sea-side tip. Use the two diagonal edges of IMG_2977 to step down towards the lawn.",
-   "comparison": "L3G has continuous flags under both hedges up to the slanting lawn edge in IMG_2642. L3W and L3H keep the long bank on the side seen in IMG_2645 and IMG_3033. From the grass the two broad treads run into the curved white wall as in IMG_2977.",
+   "comparison": "L3G has continuous flags under both hedges up to the slanting lawn edge in IMG_2642. L3W and L3H keep the long bank on the side seen in IMG_2645 and IMG_3033. From the grass the two broad treads run into the curved white wall as in IMG_2977. The pool return is bare as in IMG_2645. Low flowers follow the opposite curve in IMG_3033.",
    "limitations": "The nose at roughly 10 m along the gate axis is better constrained than the angle across the path. The 32 mm rises are shallow estimates on sloping ground. The tread depths, grade and kerb height need a scaled side view.",
    "was": "new",
    "now": "1929e10b14f2662264e797b0c50666478dc01991f51efabcad2f368392ca8332",
-   "modelDigest": "198d7109ced259757ee2fabb897532d6695a7728b52f949ccd23ea94292686d4",
+   "modelDigest": "4a390ab98e960d79dfa9fe5583ab79e591fd502789ba137d1d17c7d68578b9f7",
    "sources": {
     "IMG_2642.jpg": {
      "pixels": "e16093484f017742666ef21bfbe6c73a78e973d1a9a41d6e981e9cb47ff88a95"
@@ -748,7 +748,7 @@
    "limitations": "The height difference comes from the fence proportion. Nothing in the gate edit measures the level or the unphotographed returns.",
    "was": "61188a56b9a47a2e3a5fe83d039202378ab49e3005e83ac9cc6b6fea0aee3c5d",
    "now": "9765c0a0f84039d6c17802fa632fee7d617c715072c2fc9c30234a93df63dd15",
-   "modelDigest": "651750073ca4d19eedd3a016ae97e498e419f9205ae740165cd5dff42340c175",
+   "modelDigest": "2e606264c2df7fa509e6296aad959606a460b17f116cd05f1918be1a5f3f83c3",
    "sources": {
     "IMG_2188.jpg": {
      "pixels": "8c5fc716bb939f71217d536acf5becf67d7f73501c0ce5e25351f9984b99d371"
@@ -1121,12 +1121,12 @@
    "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
    "status": "awaiting-field-correction",
    "correctionRequest": "south-pool-gate-kerbs",
-   "basis": "Use the lawn behind the north hedge and low return, on the house side of the wall. Check concealment from the gate with IMG_2642.",
-   "comparison": "The pool-side post stands behind the short return in the reverse views IMG_2645 and IMG_3033. The clipped hedge screens its cap in L3G, leaving the paving and lawn clear as in IMG_2642.",
-   "limitations": "Occlusion constrains the side of the wall but leaves the depth and spacing to the grille house uncertain.",
+   "basis": "Place the light on grass beside the white pool return, clear of the paving at the toe of the steps. Require a clear line to both post and cap from each lawn view and a hedge between both parts and the arcade gate.",
+   "comparison": "L3W and L3H show the green post and cream cap beyond the low flower bed, as in IMG_2645 and IMG_3033. The clipped hedge screens both parts from L3G as in IMG_2642. At 0.41 m above the foot the projected cap is near (907,734) and (608,756), compared with about (808,735) and (565,757) in the two photos.",
+   "limitations": "The cap projects about 99 px right of the IMG_2645 target and 43 px right of IMG_3033. Clearance from the return and tread and occlusion from the gate constrain this estimate. Check the base against the paving and hedge with a scaled view.",
    "was": "new",
-   "now": "cbb5b3113184ecb5f10e111757a28aac124320957d1dc2880d6b12fe7f814034",
-   "modelDigest": "566531dab78b1e0b9a58d6895198622d3d92d835d9690c70942266a602d69177",
+   "now": "5b235406e31943157d3a61bd0fb2dcd0c033d74e1e18825ee93ff23896de11ca",
+   "modelDigest": "b95d1eda67ee44f22c5218f0ce3e84c1909796f2c8ae459d7a56be53b8de69cd",
    "sources": {
     "IMG_2642.jpg": {
      "pixels": "e16093484f017742666ef21bfbe6c73a78e973d1a9a41d6e981e9cb47ff88a95"
@@ -1153,7 +1153,7 @@
    "limitations": "The lamp base is hidden by flowers in the close view and the depth remains approximate.",
    "was": "new",
    "now": "1fa96952354106ccd5947dd07225e51c31d1be2252d1c8ad2acc479aa99fdc3c",
-   "modelDigest": "5a9ea816c7077735e1aa5a2248ecef82534524874f1105d6a1d1bb75ae1eb441",
+   "modelDigest": "7799379e264d76d420291dc642f1126db061fb3f1b4feae39233170dfc3aef6b",
    "sources": {
     "IMG_2645.jpg": {
      "pixels": "b560cd216072326eca93757376926612ac3708a2a99ed52ff03477c3b5a8d6a6"
@@ -1180,7 +1180,7 @@
    "limitations": "The gate camera is weak. The distance to the hedge and cap dimensions need a closer side view.",
    "was": "new",
    "now": "0dd3d6c58a42bf0e05a8771525dc42346c17edb81589b05193f9c3f4701775b3",
-   "modelDigest": "83b200834ba330b959c6075efca3d9a6b6a821083f66e7de880967f68f24ca1e",
+   "modelDigest": "cb3faa1a6cc4672df116333ef71f5d953690452cd1441ff2021ca106901545b1",
    "sources": {
     "IMG_2642.jpg": {
      "pixels": "e16093484f017742666ef21bfbe6c73a78e973d1a9a41d6e981e9cb47ff88a95"
@@ -1207,7 +1207,7 @@
    "limitations": "The photos show different visits. The simultaneous state and opening angles are illustrative.",
    "was": "new",
    "now": "7ab5f63e639b5352167887601ae28d0ce41f0ec5d69bf8ef643d8a2aed14d235",
-   "modelDigest": "2905bd1244fd25a6e2fd7d5e945e0b39dd0fc09065c89a6b85b1aa007ed17a8c",
+   "modelDigest": "f312ef3d771f7266e507efe011a9ac8797008812ec15ef84d92588bfdc8430dc",
    "sources": {
     "IMG_2644.jpg": {
      "pixels": "210c7a2ca38b633422a699652aa1d9ceb0b5c4ed4d2fd34c53b3607a3b020878"
@@ -1231,7 +1231,7 @@
    "limitations": "The single distant photo cannot determine the setback or spread. The top appears slightly lower than the photograph.",
    "was": "new",
    "now": "f8a7298e21e59e0ea16936e6eb45da9ee42978e9333e176ced625ad3c1be7729",
-   "modelDigest": "50fe0a1cd68d7f59f412032f41308fa66b0db0ddcbab4395172c245fc20c0b49",
+   "modelDigest": "b470a709c772a5791506a65042e74a0a2545aec9638d57556bbb552a76547134",
    "sources": {
     "IMG_2349.jpg": {
      "pixels": "e78ef51ed07a92135e26f3b76ca5da247a598f1441914335179a7ae0efb63fb7"
@@ -1252,7 +1252,7 @@
    "limitations": "The weak IMG_2642 camera places the yucca to the right of the light. Following that bearing would conflict with the fence or the better controlled IMG_3034 view. Root spacing and the extent along the fence remain estimates.",
    "was": "new",
    "now": "d3a5afbce732e2ced70a12ee953b74eeb54ac892490ec430576d37dc1d1b4fa9",
-   "modelDigest": "d9dd9436d0fbbdc86013c482e70eaaf3842aa4f07c36354ec4f0929c04f80750",
+   "modelDigest": "feae0e1f43d1378ff4da55a46256c02e0be7d50b3a042ba0b87f5e51e5adbf26",
    "sources": {
     "IMG_2350.jpg": {
      "pixels": "71a196f499b2d1ea41de20837caff6e18263301f2004a85a5050fa22995fe2d7"
@@ -1285,7 +1285,7 @@
    "limitations": "The angle, width and hedge clearance are estimates. The cropped photographs do not establish a full furniture set.",
    "was": "new",
    "now": "03a2f04c69d0102fbd91e065646d1e419713dc0e05d962c18698e9086bf99a46",
-   "modelDigest": "8c8a2327a3773e916a46ede7e0cc80edd950cf8705506de9c2aa9ef3a3b4b8b7",
+   "modelDigest": "fda6b31983171e488d6484c83b918125add6d2b30584056e289708b2cd003623",
    "sources": {
     "IMG_2350.jpg": {
      "pixels": "71a196f499b2d1ea41de20837caff6e18263301f2004a85a5050fa22995fe2d7"
@@ -1309,7 +1309,7 @@
    "limitations": "The seat width and rotation are approximate because the end of the frame is outside the image.",
    "was": "new",
    "now": "bf43b5ee1cc4ff094c02aa38a18f571b6a9f0275cba3001dbfc90554c6b4bbda",
-   "modelDigest": "e120c95236950db6a1ce4e7bb18e1da20a6f80c99640692339b78ef382d3c5c0",
+   "modelDigest": "a0942fa386bfe81df86d1ed866304e417b2926a30e313ab9834778a4a94f6816",
    "sources": {
     "IMG_2645.jpg": {
      "pixels": "b560cd216072326eca93757376926612ac3708a2a99ed52ff03477c3b5a8d6a6"

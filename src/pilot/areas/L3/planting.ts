@@ -1,4 +1,5 @@
 import * as T from "three";
+import { arcadeBed } from "../../../../data/south_pool.json";
 import { passageAt } from "../../../south-pool-passage";
 import { smoothLine } from "../../../smooth-path";
 import type { Vec2 } from "../../../types";
@@ -40,12 +41,16 @@ export function borders(
       );
     },
   );
-  for (const line of lines) {
+  for (const [i, line] of lines.entries()) {
+    // IMG_2645 shows grass behind the bare pool return. Only the opposite
+    // curve carries the low flowers seen between the lamps in IMG_3033.
+    if (i === arcadeBed.poolReturn) continue;
+    const low = i === arcadeBed.wall;
     for (const [x, z] of smoothLine(line, 0.29)) {
       growth.shrub(
         new T.Vector3(x, inland(x, z) + 0.25, z),
         rng() * 6,
-        0.28 + rng() * 0.12,
+        low ? 0.105 + rng() * 0.03 : 0.28 + rng() * 0.12,
         0.22,
         1.2,
       );

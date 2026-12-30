@@ -26,11 +26,23 @@ Download the **South Pool views** artifact from the PR checks. Each strip shows 
 
 After the [independent review of d423cfb9](https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213935096), repeat these checks from both sides. The three additional strips use different angles from the reference photos.
 
-- **Gate steps** at (−88.2, 196), yaw 211°. Look back along the two diagonal edges against [2977](../../../../public/photos-ref/IMG_2977.jpg). The flags now fan out from the 4.1 m throat to the bed tip, about 10 m along the gate axis. The white kerbs meet the existing bed walls. Both drops are provisionally 32 mm on the sloping lawn. Check L3G against IMG_2642 for continuous paving and a clear view over the grass. The pool-side lamp is behind the clipped hedge and short wall, screened from the gate. The left hedge still fills less of the view than in the photo and the rules sign is missing.
+- **Gate steps** at (−88.2, 196), yaw 211°. Look back along the two diagonal edges against [2977](../../../../public/photos-ref/IMG_2977.jpg). The flags now fan out from the 4.1 m throat to the bed tip, about 10 m along the gate axis. The white kerbs meet the existing bed walls. Both drops are provisionally 32 mm on the sloping lawn. Check L3G against IMG_2642 for continuous paving and a clear view over the grass. The left hedge still fills less of the view than in the photo and the rules sign is missing.
 - **Turret west** at (−73.5, 196), yaw 35°, and **Turret east** at (−68.2, 191.8), yaw 22°. Compare [2644](../../../../public/photos-ref/IMG_2644.jpg) and IMG_3034. Both faces of each swung leaf carry slats. Look for two lower bays and one upper bay. The hedge still screens part of the chair.
 - **Yucca and light.** Compare IMG_2350 down the fence with L3E. The clump now stands beyond the turret. Through the solved IMG_3034 camera the nearest projected crown vertex is at column 1227.8, outside the 1200 px frame. The live camera is wider. The east light follows the provisional intersection at (−73.2, 193.8). IMG_2642 shows the yucca to its right, while L3G largely hides it behind the cactus. The weaker gate bearing disagrees with the fence line and IMG_3034. Keep the request for a view along the roots.
 
 The [standing procedure](../../../PLACEMENT_VERIFICATION.md#afterlight-detail-photo-estimates) applies to 23 pending records in `data/placement_reviews.json`. These include the original 21 changes and both gate hedges. Eleven IDs are new. The seaward datum remains unchanged despite the shared file change. Run `python3 scripts/placement_packet.py estimate-digests` to list pending records and all sources. Check each source at full size. The nine strips supplement the individual comparisons. All 23 records need independent review on the current head.
+
+## Pool-side lamp after the [second review](https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8214681042)
+
+On 40295196 the short return concealed the lamp from the lawn. The new estimate (−93.42, 196.52) puts its foot on grass beside the lowest tread. The base footprint clears the diagonal paving edge by about 7 cm. The pool-side return is bare, with lower flowers on the opposite curve.
+
+| View | What to check | Estimated cap pixel | Photo target |
+|---|---|---|---|
+| L3W · IMG_2645 | Green post and cream cap against the white return | (907, 734) | (808, 735) |
+| L3H · IMG_3033 | Both parts visible beyond the foreground flowers, separate from the nearer lamp | (608, 756) | (565, 757) |
+| L3G · IMG_2642 | North hedge screens the lamp from the gate | Hidden | Hidden |
+
+The pixels use a point 0.41 m above the lamp foot through the solved photo cameras. Compare the live views by sightline because the portrait lens is wider. The cap is still roughly 99 and 43 px right of the targets. Keep `south-pool-gate-kerbs` open for a scaled view of the lamp foot relative to the tread and return. The position remains estimated.
 
 ## Regression checks
 
