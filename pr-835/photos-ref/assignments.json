@@ -358,9 +358,9 @@
     "south_pool.json:south-pool-seaward-level",
     "plain_fronts.json:south-pool-front-west-sea-end",
     "south_pool_fronts.json:west-sea-end",
-    "south_pool_garden.json:south-shower-north",
-    "south_pool_garden.json:south-shower-east",
-    "south_pool_garden.json:south-shower-west"
+    "south_pool_showers.json:south-shower-north",
+    "south_pool_showers.json:south-shower-east",
+    "south_pool_showers.json:south-shower-west"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {

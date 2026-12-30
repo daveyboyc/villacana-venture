@@ -7369,7 +7369,7 @@
    ]
   },
   {
-   "id": "south_pool_garden.json:south-shower-north",
+   "id": "south_pool_showers.json:south-shower-north",
    "name": "south shower north",
    "kind": "reference feature",
    "source": "IMG_2188 shows the right-hand neck beside the frosted panel at the near ring. Web 01 shows the pair in reverse beside the entry rails. Estimated along the northern deck arc.",
@@ -7379,7 +7379,7 @@
    ]
   },
   {
-   "id": "south_pool_garden.json:south-shower-east",
+   "id": "south_pool_showers.json:south-shower-east",
    "name": "south shower east",
    "kind": "reference feature",
    "source": "IMG_2188 shows the left-hand neck at the curved edge beyond the near ring. Web 01 shows two necks by the entry. Estimated on the east arc clear of the step sockets.",
@@ -7389,7 +7389,7 @@
    ]
   },
   {
-   "id": "south_pool_garden.json:south-shower-west",
+   "id": "south_pool_showers.json:south-shower-west",
    "name": "south shower west",
    "kind": "reference feature",
    "source": "Web 02 shows a foot plate, low tap and overhead rose to the right of the west ring beyond the ladder. IMG_2188 shows this separate post at far right. Estimated towards the north along the west deck.",
@@ -12904,19 +12904,19 @@
   },
   {
    "from": "photo:IMG_2188.jpg",
-   "to": "south_pool_garden.json:south-shower-north",
+   "to": "south_pool_showers.json:south-shower-north",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2188.jpg",
-   "to": "south_pool_garden.json:south-shower-east",
+   "to": "south_pool_showers.json:south-shower-east",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2188.jpg",
-   "to": "south_pool_garden.json:south-shower-west",
+   "to": "south_pool_showers.json:south-shower-west",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -36438,13 +36438,13 @@
   },
   {
    "from": "ref:web/south-pool-01-looking-north-palm.jpg",
-   "to": "south_pool_garden.json:south-shower-north",
+   "to": "south_pool_showers.json:south-shower-north",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
   {
    "from": "ref:web/south-pool-01-looking-north-palm.jpg",
-   "to": "south_pool_garden.json:south-shower-east",
+   "to": "south_pool_showers.json:south-shower-east",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -36456,7 +36456,7 @@
   },
   {
    "from": "ref:web/south-pool-02-looking-south-east-sea.jpg",
-   "to": "south_pool_garden.json:south-shower-west",
+   "to": "south_pool_showers.json:south-shower-west",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   }
