@@ -1,3 +1,8 @@
+import { MeshBuilder } from "../../util/mesh";
+import { tunnelSide } from "../../scene/tunnel";
+import { setSilviaPavingUvs, silviaPavingMaterial } from "../../../silvia-paving";
+import { shapeOf } from "../../../mesh-kit";
+import { tunnel } from "../../../tunnel-kit";
 import { borders } from "./planting";
 import { frontGround, frontMassing, frontObstacles, massingGeometry, southFronts } from "./fronts";
 import { frontPlanting, plantObstacles } from "./frontPlanting";
@@ -12,7 +17,7 @@ import {
   approachSurface,
   DALI_SURFACE,
 } from "../../../door-sills";
-import { photoTexture, surfaceTexture } from "../../../materials";
+import { photoTexture, surfaceTexture, standardMaterial } from "../../../materials";
 import { poolLevelPoint } from "../../../pool-levels";
 import { outlineRing, surfaceGeometry, smoothLine } from "../../../smooth-path";
 import { tallPalm } from "../../../spiky-trees";
@@ -26,12 +31,17 @@ import {
   southPoolGroundParts,
 } from "../../../south-pool-passage";
 import type { Skeleton, Vec2 } from "../../../types";
-import { distToPolyline, pointInPoly } from "../../util/geom";
+import { distToPolyline, pointInPoly, frameFrom } from "../../util/geom";
 import { poolPlan } from "../../scene/poolPlan";
 import { buildPools } from "../../scene/poolKit";
 import { makeMats } from "../../scene/materials";
 
-const { length: L, halfWidth: H } = SOUTH_POOL_PASSAGE;
+const arcadePlan = tunnel({
+  length: SOUTH_POOL_PASSAGE.length, width: SOUTH_POOL_PASSAGE.halfWidth * 2,
+  height: 2.62, pattern: "square",
+  bays: [2.2, 16.3].map(s => ({ side: 1, kind: "door", from: s-0.47, to: s+0.47 })),
+});
+const { length: L, half: H } = arcadePlan;
 const lawns = plan.lawns.map((r) => r.map(poolLevelPoint));
 const paths = plan.paths.map((r) => r.map(poolLevelPoint));
 const walls = plan.walls.map((r) => r.map(poolLevelPoint));
@@ -196,10 +206,7 @@ export function southGarden(map: Skeleton, inland: Height) {
       m: T.Material,
       name: string,
     ) => {
-      const v = (r: Vec2[]) => r.map(([x, z]) => new T.Vector2(x, -z));
-      const shape = new T.Shape(v(ring));
-      shape.holes = holes.map((r) => new T.Path(v(r)));
-      const geo = new T.ExtrudeGeometry(shape, {
+      const geo = new T.ExtrudeGeometry(shapeOf(ring, holes), {
         depth: h,
         bevelEnabled: false,
       })
@@ -210,15 +217,16 @@ export function southGarden(map: Skeleton, inland: Height) {
       return o;
     };
     const massing = frontMassing(host);
-    for (const part of southPoolGroundParts(host, massing.solids[0].polys.map(([ring, ...holes]) => ({ ring, holes }))))
-      extrude(
-        part.ring,
-        part.holes,
-        -1,
-        1 + block + map.floorHeight,
-        plaster,
-        "arcade-ground",
-      );
+    // IMG_2639 and IMG_2983 show paired panels inside plaster returns.
+    // Cut only the two existing L3 door bays on the lower storey.
+    const recesses = arcadePlan.sides.flatMap(({ side, openings }) =>
+      openings.map(({from,to}) => [passageRect(from,to,side*(H-0.02),side*(H+0.27))]));
+    const parts = southPoolGroundParts(host, massing.solids[0].polys.map(([ring, ...holes]) => ({ ring, holes })));
+    for (const part of parts) {
+      const walls = clipping.difference([part.ring, ...part.holes], ...recesses);
+      for (const [ring, ...holes] of walls)
+        extrude(ring, holes, -1, 1 + block + map.floorHeight, plaster, "arcade-ground");
+    }
     // Upper floors at the photographed heights, one block of roof behind each front.
     add("arcade-upper", massingGeometry(massing.solids.slice(1), frontGround(host.id)), plaster).castShadow = true;
     stage.add(southFronts(map), frontPlanting(map, inland));
@@ -246,17 +254,11 @@ export function southGarden(map: Skeleton, inland: Height) {
       0,
       0,
     );
-    const pos = tiles.getAttribute("position"),
-      uv = tiles.getAttribute("uv");
-    for (let i = 0; i < pos.count; i++) {
-      const [s, q] = local(pos.getX(i), pos.getZ(i));
-      uv.setXY(i, q + H, s);
-    }
-    add(
-      "arcade-tiles",
-      tiles,
-      new T.MeshStandardMaterial({ map: photoTexture("terracotta") }),
-    );
+    setSilviaPavingUvs(tiles, (x,_y,z) => {
+      const [s,q] = local(x,z);
+      return [q+H,s];
+    });
+    add("arcade-tiles", tiles, silviaPavingMaterial());
     add(
       "gate-apron",
       surfaceGeometry(
@@ -383,7 +385,24 @@ export function southGarden(map: Skeleton, inland: Height) {
     for (const q of [-0.98, 0, 0.98])
       fitting(-0.3, q, 4.23, 0.95, 1.36, 0.09, dark);
     fitting(-0.3, 0, 3.4, 3.34, 0.1, 0.35, plaster);
-    for (const s of [2.2, 16.3]) fitting(s, 1.02, 1, 0.09, 2, 0.94, dark);
+    const frame = frameFrom(passageAt(0,0), [-approach.outward[0], -approach.outward[1]]);
+    const batches = {
+      timber: new MeshBuilder(), timberDark: new MeshBuilder(),
+      painted: new MeshBuilder(), terra: new MeshBuilder(),
+    };
+    for (const { side, openings } of arcadePlan.sides) for (const { from, to } of openings) {
+      const s = (from+to)/2;
+      const { box, doubleDoor } = tunnelSide(batches, frame, arcadePlan, arcade(s), side);
+      doubleDoor(s, to-from-0.2, 2, 0.09);
+      box(batches.painted, from, to, -0.27, 0, 2.08, arcadePlan.height);
+      box(batches.painted, from, to, -0.27, 0.07, -0.05, 0.08);
+      box(batches.terra, from, to, -0.27, 0.04, 0.08, 0.09);
+      box(batches.timberDark, s-0.035, s+0.035, -0.16, -0.08, 0.95, 1.01);
+    }
+    add("arcade-door-panels", batches.timber.build(), standardMaterial({color: 0x694831, roughness: 0.84}));
+    add("arcade-door-casing", batches.timberDark.build(), dark);
+    add("arcade-door-reveals", batches.painted.build(), plaster);
+    add("arcade-door-thresholds", batches.terra.build(), standardMaterial({color: 0x91452d}));
     borders(stage, walls, inland, arcade, (x, z) => backing(x, z, inland(x, z)));
     group.add(...stage.children.slice());
   }

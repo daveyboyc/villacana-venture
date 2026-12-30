@@ -5,6 +5,10 @@ Start with the [coordinator dashboard](COORDINATOR.md) for the release, claims a
 Use the [PR checkpoint](resort-coverage/WORKFLOW.md#resumable-checkpoint) to restart and the [completion report](WORKFLOW.md#agent-completion-report) at handoff.
 Updated 29 December 2026. The coordinator is not scheduled yet.
 
+## Covered passages · #807
+
+[Draft #807](https://github.com/daveyboyc/villacana-venture/pull/807) shares Elena’s tunnel components with the placed passages. The [inventory and checks](reviews/tunnel-kit/README.md) distinguish registry outlines from confirmed photo identities. The first review returned the draft for fixes to passage shadows, Silvia’s approaches and the six bare interiors. The second review led to shallower shutter recesses and supported arch ends at the alley and Cervantes. The fittings and approach grades remain inferred. No area grade or access approval changes.
+
 ## North Pool, Calle Isabel gate · #802
 
 [Draft #802](https://github.com/daveyboyc/villacana-venture/pull/802) builds the iron gate, creeper wall and steps in the pool's north-east corner, and keeps the lawn and path drawn as you walk there. The corner house has its photographed shutters, bays and balcony, and the north row's private patios are closed to visitors. [Photos beside before and after](reviews/north-isabel-gate-802/README.md). Positions are estimated and the lane floor is inferred. No change to the area grade.

@@ -1,25 +1,32 @@
+import { tunnel } from "./tunnel-kit";
 import * as THREE from "three";
 import data from "../data/silvia_tunnel.json";
 import {routeClearance} from "./route-clearance";
-import {plasterMaterial} from "./materials";
+import {plasterMaterial, standardMaterial} from "./materials";
 import type {Vec2} from "./types";
 import {addEntranceBeds,entranceBeds,entranceGardenPath} from './entrance-planters';
 import {silviaPavingMaterial,setSilviaPavingUvs} from './silvia-paving';
 
 export const silviaTunnel=data;
-const d=data.dimensions, half=d.width/2;
+const d=data.dimensions;
+export const silviaPlan = tunnel({
+  width: d.width, length: d.length, height: d.ceiling - 0.05, pattern: "square",
+  bays: data.entrances.map(({side, along}) => ({side, kind: "entrance", from: along[0], to: along[1]})),
+});
+const half = silviaPlan.half;
 const rect=(x:number,z:number,w:number,l:number):Vec2[]=>[[x-w/2,z-l/2],[x+w/2,z-l/2],[x+w/2,z+l/2],[x-w/2,z+l/2]];
 export function tunnelWallParts(){
  const parts:{id:string;x:number;z:number;w:number;l:number}[]=[];
- for(const side of [-1,1]){
-  let start=0;
-  for(const e of data.entrances.filter(e=>e.side===side).sort((a,b)=>a.along[0]-b.along[0])){
-   const [a,b]=e.along;
-   if(a>start)parts.push({id:`wall-${side}-${start}`,x:side*(half+d.wall/2),z:(start+a)/2,w:d.wall,l:a-start});
-   for(const t of [a,b])parts.push({id:`${e.id}-return-${t}`,x:side*(half+e.depth/2),z:t,w:e.depth+d.wall,l:d.wall});
-   parts.push({id:`${e.id}-closed-door`,x:side*(half+e.depth),z:(a+b)/2,w:.1,l:b-a});start=b;
+ for(const {side, walls} of silviaPlan.sides) {
+  for (const [a,b] of walls) {
+   const id = b === d.length ? "end" : a;
+   parts.push({id:`wall-${side}-${id}`, x:side*(half+d.wall/2), z:(a+b)/2, w:d.wall, l:b-a});
   }
-  parts.push({id:`wall-${side}-end`,x:side*(half+d.wall/2),z:(start+d.length)/2,w:d.wall,l:d.length-start});
+  for(const e of data.entrances.filter(e=>e.side===side)){
+   const [a,b]=e.along;
+   for(const t of [a,b])parts.push({id:`${e.id}-return-${t}`,x:side*(half+e.depth/2),z:t,w:e.depth+d.wall,l:d.wall});
+   parts.push({id:`${e.id}-closed-door`,x:side*(half+e.depth),z:(a+b)/2,w:.1,l:b-a});
+  }
  }
  return parts;
 }
@@ -34,18 +41,19 @@ function pebbleTexture(){return texture((g,n)=>{
  });}
 function woodTexture(){return texture((g,n)=>{g.fillStyle='#775a40';g.fillRect(0,0,n,n);for(let i=0;i<550;i++){g.strokeStyle=i%2?'#b79c6a12':'#1b160e18';g.lineWidth=i%3+1;const x=(i*31.7)%n;g.beginPath();g.moveTo(x,0);g.bezierCurveTo(x+9,n*.3,x-8,n*.7,x,n);g.stroke();}},512);}
 
-export function createSilviaTunnel(details=true,gardenClearance?:(x:number,z:number,r:number)=>boolean){
+export function createSilviaTunnel(details=true,gardenClearance?:(x:number,z:number,r:number)=>boolean, includeGarden=true, slabApron=1.25){
  const root=new THREE.Group();root.name=data.id;root.userData.noDrape=true;root.userData.sourceFrame=data.frame;
  const plaster=plasterMaterial('#f4f2e9');
- const trim=new THREE.MeshStandardMaterial({color:'#f8f5e9',roughness:.88});
- const wood=new THREE.MeshStandardMaterial({color:'#d2bfa1',map:woodTexture(),roughness:.83});
- const dark=new THREE.MeshStandardMaterial({color:'#22282a',roughness:.7});
- const brass=new THREE.MeshStandardMaterial({color:'#a79b6e',metalness:.65,roughness:.35});
+ const trim=standardMaterial({color:'#f8f5e9',roughness:.88});
+ const wood=standardMaterial({color:'#d2bfa1',roughness:.83}).clone();
+ wood.map=woodTexture();
+ const dark=standardMaterial({color:'#22282a',roughness:.7});
+ const brass=standardMaterial({color:'#a79b6e',metalness:.65,roughness:.35});
  function mesh(geo:THREE.BufferGeometry,mat:THREE.Material,name:string,x=0,y=0,z=0,parent:THREE.Object3D=root){const m=new THREE.Mesh(geo,mat);m.name=name;m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;parent.add(m);return m;}
  function box(name:string,x:number,y:number,z:number,w:number,h:number,l:number,mat:THREE.Material=plaster,parent:THREE.Object3D=root){return mesh(new THREE.BoxGeometry(w,h,l),mat,name,x,y,z,parent);}
  // A level slab, flat ceiling and actual U-shaped recess returns, not doors painted on a wall.
  const floor=silviaPavingMaterial();
- const slab=box('T05-patterned-floor',0,.025,d.length/2,d.width+2.2,.05,d.length+2.5,floor);
+ const slab=box('T05-patterned-floor',0,.025,d.length/2,d.width+2.2,.05,d.length+2*slabApron,floor);
  setSilviaPavingUvs(slab.geometry,(x,_y,z)=>[x,z+d.length/2]);
  box('T02-flat-ceiling',0,d.ceiling+.15,d.length/2,d.width+2.1,.3,d.length);
  for(const p of tunnelWallParts()){
@@ -63,7 +71,7 @@ export function createSilviaTunnel(details=true,gardenClearance?:(x:number,z:num
   const leafWidth=Math.min(data.doorLeafWidth,span-.1),infill=(span-leafWidth)/2;
   box(e.id+'-leaf',0,0,0,leafWidth,e.doorHeight,.085,wood,door);
   for(const side of [-1,1])box(e.id+'-door-side-infill',side*(leafWidth+infill)/2,0,0,infill,e.doorHeight+.05,.1,plaster,door);
-  const gold=new THREE.MeshStandardMaterial({color:'#d8ad42',metalness:.72,roughness:.26});
+  const gold=standardMaterial({color:'#d8ad42',metalness:.72,roughness:.26});
   const knobX=leafWidth*.34*e.knobSide,inward=-e.side;
   const plate=mesh(new THREE.CylinderGeometry(.047,.047,.012,24),gold,'round-gold-backplate',knobX,-e.doorHeight/2+1.02,inward*.053,door);plate.rotation.x=Math.PI/2;
   const stem=mesh(new THREE.CylinderGeometry(.012,.012,.04,16),gold,'gold-knob-stem',knobX,-e.doorHeight/2+1.02,inward*.078,door);stem.rotation.x=Math.PI/2;
@@ -81,7 +89,7 @@ export function createSilviaTunnel(details=true,gardenClearance?:(x:number,z:num
  }
  // One observed pebble rectangle, distinct from the patterned terracotta field.
  const inset=data.pebbleInset,mid=(inset.along[0]+inset.along[1])/2,len=inset.along[1]-inset.along[0];
- box('T05-pebble-border',0,.056,mid,inset.width+.1,.015,len+.1,new THREE.MeshStandardMaterial({color:'#afa38b',roughness:1}));
+ box('T05-pebble-border',0,.056,mid,inset.width+.1,.015,len+.1,standardMaterial({color:'#afa38b',roughness:1}));
  box('T05-pebble-inset',0,.067,mid,inset.width,.012,len,new THREE.MeshStandardMaterial({map:pebbleTexture(),roughness:1}));
  // Narrow pebble bands sit beside photographed wall fragments, leaving each door threshold clear.
  const pebble=new THREE.MeshStandardMaterial({map:pebbleTexture(),roughness:1}),band=data.paving.wallPebbleWidth;
@@ -105,11 +113,13 @@ export function createSilviaTunnel(details=true,gardenClearance?:(x:number,z:num
  for(const x of [-.13,.13])for(const z of [-.13,.13])box('lantern-frame',x,.2,z,.016,.3,.016,dark,lamp);
  mesh(new THREE.SphereGeometry(.04,8,6),brass,'lantern-bulb',0,.2,0,lamp);
  // The photographed garden has low kerbed beds beyond the arch, distinct from the four pots inside.
- addEntranceBeds(root,'silvia',details,false,gardenClearance);
- const pathShape=new THREE.Shape(entranceGardenPath.ring.map(([x,z])=>new THREE.Vector2(x,-z)));
- const pathGeometry=setSilviaPavingUvs(new THREE.ShapeGeometry(pathShape),(x,y)=>[x,-y]);
- const gardenFloor=new THREE.Mesh(pathGeometry.rotateX(-Math.PI/2),floor);
- gardenFloor.name=entranceGardenPath.id;gardenFloor.position.y=.052;gardenFloor.receiveShadow=true;root.add(gardenFloor);
+ if(includeGarden){
+  addEntranceBeds(root,'silvia',details,false,gardenClearance);
+  const pathShape=new THREE.Shape(entranceGardenPath.ring.map(([x,z])=>new THREE.Vector2(x,-z)));
+  const pathGeometry=setSilviaPavingUvs(new THREE.ShapeGeometry(pathShape),(x,y)=>[x,-y]);
+  const gardenFloor=new THREE.Mesh(pathGeometry.rotateX(-Math.PI/2),floor);
+  gardenFloor.name=entranceGardenPath.id;gardenFloor.position.y=.052;gardenFloor.receiveShadow=true;root.add(gardenFloor);
+ }
  if(details){for(const p of data.pots){
   const radius=Math.max(p.radius*1.09,p.radius*1.4+.178);
   if(!routeClearance([{id:'silvia-study-axis',name:'Silvia study centre route',points:[[0,-1],[0,d.length+2]],width:.84}],p.at[0],p.at[1],radius))throw Error('Planting intrudes on tunnel route: '+p.id);
@@ -120,18 +130,18 @@ export function createSilviaTunnel(details=true,gardenClearance?:(x:number,z:num
 
 function addPot(root:THREE.Group,x:number,z:number,r:number,h:number,foliage:number,id:string){
  const group=new THREE.Group();group.name='T08-pot-'+id;group.position.set(x,.065,z);root.add(group);
- const clay=new THREE.MeshStandardMaterial({color:'#b16f4b',roughness:.96});
+ const clay=standardMaterial({color:'#b16f4b',roughness:.96});
  const profile=[new THREE.Vector2(r*.67,0),new THREE.Vector2(r*.7,.04),new THREE.Vector2(r*.9,h*.82),new THREE.Vector2(r,h*.86),new THREE.Vector2(r,h*.98),new THREE.Vector2(r*.89,h),new THREE.Vector2(r*.83,h*.88)];
  const pot=new THREE.Mesh(new THREE.LatheGeometry(profile,28),clay);pot.castShadow=pot.receiveShadow=true;group.add(pot);
  const saucer=new THREE.Mesh(new THREE.CylinderGeometry(r*1.09,r*1.04,.05,28),clay);saucer.position.y=.015;group.add(saucer);
- const soil=new THREE.Mesh(new THREE.CylinderGeometry(r*.85,r*.85,.02,24),new THREE.MeshStandardMaterial({color:'#3b3022',roughness:1}));soil.position.y=h*.88;group.add(soil);
+ const soil=new THREE.Mesh(new THREE.CylinderGeometry(r*.85,r*.85,.02,24),standardMaterial({color:'#3b3022',roughness:1}));soil.position.y=h*.88;group.add(soil);
  // Woody branches and irregular rosettes, rather than horizontal leaf layers.
- const stemMaterial=new THREE.MeshStandardMaterial({color:'#6d6541',roughness:1});
+ const stemMaterial=standardMaterial({color:'#6d6541',roughness:1});
  for(let b=0;b<7;b++){
   const a=b*2.399,top=new THREE.Vector3(Math.cos(a)*r*.9,h+foliage*(.55+(b%3)*.13),Math.sin(a)*r*.9),base=new THREE.Vector3(0,h*.65,0),delta=top.clone().sub(base);
   const branch=new THREE.Mesh(new THREE.CylinderGeometry(.012,.024,delta.length(),5),stemMaterial);branch.position.copy(base.add(top).multiplyScalar(.5));branch.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize());group.add(branch);
  }
- const leaves=new THREE.InstancedMesh(new THREE.SphereGeometry(1,8,5),new THREE.MeshStandardMaterial({color:'#cad6b4',roughness:.94}),420);leaves.castShadow=leaves.receiveShadow=true;
+ const leaves=new THREE.InstancedMesh(new THREE.SphereGeometry(1,8,5),standardMaterial({color:'#cad6b4',roughness:.94}),420);leaves.castShadow=leaves.receiveShadow=true;
  const matrix=new THREE.Matrix4(),q=new THREE.Quaternion(),v=new THREE.Vector3(),euler=new THREE.Euler();
  for(let i=0;i<420;i++){
   const cluster=Math.floor(i/7),a=cluster*2.39996,u=((cluster*37)%61)/61,rad=Math.sqrt(Math.max(.05,1-Math.pow(u*1.8-.8,2)))*(r*1.4),spread=(i%7)*Math.PI*2/7;

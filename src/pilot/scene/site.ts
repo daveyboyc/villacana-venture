@@ -1,3 +1,4 @@
+import { tunnel, type TunnelBay } from "../../tunnel-kit";
 import { alleyHeight } from "../areas/NP3/plan";
 import { patioHeight } from "../areas/NP1/plan";
 import { eastHeight } from "../areas/E1/plan";
@@ -94,10 +95,6 @@ export const LANES: Lane[] = [
 
 /** Covered walkway frame (data/elena_walkway.json): along runs west-south-west from the lane-side portal. */
 export const WALK: Frame = frameFrom(walkway.frame.origin as P2, walkway.frame.along as P2);
-export const WALK_LEN = walkway.frame.length;
-export const WALK_HW = walkway.frame.halfWidth;
-export const WALK_FLOOR = walkway.level.rise;
-export const WALK_CEIL = WALK_FLOOR + 2.65;
 // IMG_2537 looks across between two entrances. The eastern returns are
 // visible in IMG_2518 and 2690. Fit the first bay beyond the red ramp.
 // Keep the registry walls fixed. The recess depths are estimates.
@@ -107,8 +104,23 @@ export const BAY_WIDTH = 0.94;
 export const ELENA_SIDES = walkway.doors.map(door => {
   const along = Math.max(door.along, walkway.level.rampLength + BAY_WIDTH + 0.26 + door.width / 2);
   const offset = door.width / 2 + 0.26 + BAY_WIDTH / 2;
-  return { ...door, along, bays: [along - offset, along + offset] };
+  return { ...door, along, bays: [along - offset, along + offset], window: 6.55 };
 });
+export const ELENA_END = { ...walkway.level, split: walkway.level.rampAcross[0] };
+export const ELENA_TUNNEL = tunnel({
+  width: walkway.frame.halfWidth * 2, length: walkway.frame.length, height: 2.65,
+  pattern: "octagon", entry: ELENA_END,
+  bays: ELENA_SIDES.flatMap(({side, along, width, bays, window}): TunnelBay[] => [
+    ...bays.map(a => ({ side, kind: "entrance" as const, from: a-BAY_WIDTH/2, to: a+BAY_WIDTH/2 })),
+    { side, kind: "door", from: along-width/2-0.1, to: along+width/2+0.1 },
+    { side, kind: "window", from: window-0.44, to: window+0.44 },
+  ]),
+});
+
+export const WALK_LEN = ELENA_TUNNEL.length;
+export const WALK_HW = ELENA_TUNNEL.half;
+export const WALK_FLOOR = ELENA_END.rise;
+export const WALK_CEIL = WALK_FLOOR + ELENA_TUNNEL.height;
 
 export function inEntrance(a: number, c: number, clearance = 0): boolean {
   return Math.abs(c) <= WALK_HW + BAY_DEPTH - clearance &&
@@ -128,9 +140,16 @@ export const WALK_GARDEN = { a0: WALK_COURT.a1, a1: WALK_COURT.a1 + 5, hw: 1.7, 
 export const MIGUEL: Frame = frameFrom([-170.75, 68.45], [0.3, 0.954]);
 // Keep the near arch and its returns off the full width of Cervantes.
 export const MIGUEL_START = 1.15;
-export const MIGUEL_LEN = 7.4;
-export const MIGUEL_HW = 1.45;
-export const MIGUEL_CEIL = RISE + 2.85;
+export const MIGUEL_TUNNEL = tunnel({
+  width: 2.9, length: 7.4, height: 2.85, pattern: "octagon",
+  bays: [-1, 1].flatMap((side): TunnelBay[] => [
+    { side, kind: "door", from: 2.24, to: 3.96 },
+    { side, kind: "window", from: 5.13, to: 5.91 },
+  ]),
+});
+export const MIGUEL_LEN = MIGUEL_TUNNEL.length;
+export const MIGUEL_HW = MIGUEL_TUNNEL.half;
+export const MIGUEL_CEIL = RISE + MIGUEL_TUNNEL.height;
 
 export { inPool } from "./poolPlan";
 export const POOL_C: P2 = [-176.66,20.09];
@@ -155,21 +174,16 @@ export interface RectArea {
 
 export const RECTS: RectArea[] = [
   { id: "walk-apron", f: WALK, a0: WALK_APRON.a0, a1: 0.02, c0: -WALK_HW, c1: WALK_HW, kind: 1, y: 0 },
-  { id: "walkway", f: WALK, a0: 0, a1: WALK_LEN, c0: -WALK_HW, c1: WALK_HW, kind: 2, y: WALK_FLOOR },
+  { id: "walkway", f: WALK, a0: 0, a1: WALK_LEN, c0: -WALK_HW, c1: WALK_HW, kind: ELENA_TUNNEL.tileKind, y: WALK_FLOOR },
   { id: "walk-court", f: WALK, a0: WALK_COURT.a0, a1: WALK_COURT.a1, c0: -WALK_COURT.hw, c1: WALK_COURT.hw, kind: 2, y: WALK_FLOOR },
-  { id: "miguel", f: MIGUEL, a0: 0, a1: MIGUEL_LEN, c0: -MIGUEL_HW, c1: MIGUEL_HW, kind: 2, y: RISE },
+  { id: "miguel", f: MIGUEL, a0: 0, a1: MIGUEL_LEN, c0: -MIGUEL_HW, c1: MIGUEL_HW, kind: MIGUEL_TUNNEL.tileKind, y: RISE },
   { id: "junction", f: frameFrom([-145.08, 52.69], [0.5034, 0.864]), a0: -1.6, a1: 1.6, c0: -1.6, c1: 1.6, kind: 1, y: 0 },
   { id: "walk-garden", f: WALK, a0: WALK_GARDEN.a0, a1: WALK_GARDEN.a1 - 0.5, c0: -WALK_GARDEN.path, c1: WALK_GARDEN.path, kind: 1, y: WALK_FLOOR },
   { id: "miguel-return", f: INNER, a0: -0.25, a1: INNER_LENGTH, c0: -1.27, c1: 1.27, kind: 2, y: RISE },
 ];
 
 /** Walkway floor height: three 0.133 m risers at along 0, 0.5, 1.0 on the south share; a red ramp on the north share. */
-export function walkwayFloorAt(a: number, c: number): number {
-  if (a < 0) return 0;
-  const { rampAcross, rampLength, risers } = walkway.level;
-  if (c > rampAcross[0]) return Math.min(1, a / rampLength) * WALK_FLOOR;
-  return WALK_FLOOR * risers.filter(r => a >= r).length / risers.length;
-}
+export const walkwayFloorAt = ELENA_TUNNEL.floorAt;
 
 /** Exterior levels use Elena as the local datum. Positive cross is the north stair. */
 export function evaHeight(a: number,c: number) {
