@@ -30,15 +30,18 @@ const [sa, sb] = [ring[7], ring[8]], sl = Math.hypot(sb[0] - sa[0], sb[1] - sa[1
 export const sign = { at: [sa[0] + ((sb[0] - sa[0]) * 0.92) / sl, sa[1] + ((sb[1] - sa[1]) * 0.92) / sl] as P2, y: 0.64, r: 0.105 };
 
 /** Path and lawn west of the pool deck's walk, up to the wall and the west house's garden hedge. */
-const EAST = -184.7, SOUTH = 28.95;
-export const edge: P2[] = [[-184.7, 13.47], ...ring.slice(0, 7).reverse(), [-189.28, 26.4], [-188.77, 27.2], [-188.23, 28], [-187.5, SOUTH]];
+const EAST = -184.7, SOUTH = 29.3;
+export const edge: P2[] = [[-184.7, 13.47], ...ring.slice(0, 7).reverse(), [-189.28, 26.4], [-188.77, 27.2], [-188.23, 28], [-187.23, SOUTH]];
 const zone: P2[] = [...edge, [EAST, SOUTH]];
 const SHOULDER = 0.25;
-const near = (x: number, z: number) => x > -191 && x <= EAST && z > 13 && z < 29.4;
+const near = (x: number, z: number) => x > -191 && x <= EAST && z > 13 && z < 29.5;
 export const westPath = (x: number, z: number) => near(x, z) && pointInPoly(x, z, zone) && distToPolyline(x, z, edge) > SHOULDER;
-/** The drawn floor is the only floor here. The gap into the west house's patio and the walled patio's side stay closed. */
-export const westOnly = (x: number, z: number) => near(x, z) &&
-  (pointInPoly(x, z, zone) || distToPolyline(x, z, edge) < SHOULDER || (z >= SOUTH && x > -187.5));
+/**
+ * The drawn floor is the only floor here. The terrace and its stair are private and closed from every side, the untraced
+ * west end included. So are the gate into the west house's patio (IMG_2206) and the walled patio's side.
+ */
+export const westOnly = (x: number, z: number) => pointInPoly(x, z, ring) || (near(x, z) &&
+  (pointInPoly(x, z, zone) || distToPolyline(x, z, edge) < SHOULDER || (z >= SOUTH && x > -187.5)));
 
 /**
  * What the terrace is laid with (IMG_2204, IMG_2206). Both photos show lawn behind the hedge from the south end to the

@@ -72,7 +72,11 @@ const { chromium } = require("playwright");
       }
       counts.reached = reach.size;
       const ring = terraces.terraces.find((t) => t.id === "north-pool-west-terrace").outline;
-      for (const id of reach) { const [x, z] = id.split(",").map((n) => n * step); if (geom.pointInPoly(x, z, ring)) { faults.push(["terrace opened", near(x), near(z)]); break; } }
+      // The reach above starts on the path. The terrace must also be shut from its untraced west end, so test every cell.
+      const open = (r) => { const out = []; for (let x = -195; x < -181; x += 0.2) for (let z = 9; z < 25; z += 0.2) if (geom.pointInPoly(x, z, r) && world.walkable(x, z)) out.push([near(x), near(z)]); return out; };
+      counts.terraceOpen = open(ring).length;
+      if (counts.terraceOpen) faults.push(["terrace opened", counts.terraceOpen, ...open(ring)[0]]);
+      if (!open([[-187, 18], [-185, 18], [-185, 24], [-187, 24]]).length) faults.push(["negative control: the lawn reads as closed"]);
       for (const [name, x, z] of [["west house garden", -190.6, 26.6], ["walled patio", -185.4, 31]]) if (reach.has(key(Math.round(x / step), Math.round(z / step)))) faults.push(["opened", name]);
 
       // 3. The curved wall: true to its mapped points, on the ground, facing outwards, and as high as the planted floor it holds.
