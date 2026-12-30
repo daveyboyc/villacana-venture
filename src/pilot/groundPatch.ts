@@ -16,6 +16,7 @@ export function groundPatch(scene: THREE.Scene) {
   let last: Build | undefined;
   let cx = Infinity, cz = Infinity;
   let backing: THREE.Object3D | undefined;
+  let silviaStrip: THREE.Object3D | undefined;
   const span = 48;
   const [west, north, east, south] = bbox(poolTerraceRing);
   const rim = [...poolTerraceRing, poolTerraceRing[0]];
@@ -39,13 +40,19 @@ export function groundPatch(scene: THREE.Scene) {
   return (world: Build, x: number, z: number) => {
     if (last !== world) {
       if (backing) backing.visible = true;
+      if (silviaStrip) silviaStrip.visible = false;
       backing = world.group.children.find(o => o.name === (world.group.name === "J2" ? "lawn" : "ground"));
+      // J2 ends its own tiled branch at 5 m. Farther up Silvia the survey
+      // strip crosses the lawn at an angle. Show that strip with its survey
+      // backing only, preserving the independent coast scene and walk limits.
+      silviaStrip = world.group.name === "J2" ? world.group.getObjectByName("lane-silvia-south") : undefined;
       last = world;
       cache.clear();
       cx = Infinity;
     }
     const active = !!world.onBase?.(x, z);
     if (backing) backing.visible = !active;
+    if (silviaStrip) silviaStrip.visible = active;
     if (patch) patch.visible = active;
     if (!active || (Math.abs(x - cx) <= 5 && Math.abs(z - cz) <= 5)) return;
     patch ??= create();

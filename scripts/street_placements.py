@@ -4,7 +4,7 @@ import math
 from pathlib import Path
 
 SCENES = {'eva': 'E2', 'teodoro': 'E2', 'jorge': 'J2', 'guillermo': 'J2',
-          'cervantes': 'E1', 'dali': 'D2', 'patricia': 'W2', 'silvia': 'MP2'}
+          'cervantes': 'E1', 'dali': 'D2', 'patricia': 'E2', 'silvia': 'J2'}
 LAYOUTS = {'cottage', 'terrace', 'gallery'}
 PIECES = {'bench', 'planter', 'wall', 'hedge', 'shrub', 'vine', 'gate', 'arch',
           'lamp', 'window', 'door', 'balcony'}
