@@ -13,6 +13,10 @@ Updated 29 December 2026. The coordinator is not scheduled yet.
 
 [Draft #796](https://github.com/daveyboyc/villacana-venture/pull/796) adds two solid houses and outdoor details through the Base loader. The Calle Bolivia revision grounds the plants, replaces detached crowns and closes the terrain seams around the retained villa. [Review scope and checks](reviews/north-lanes-796/README.md) are pending independent verification.
 
+## Shared Afterlight checks · #809
+
+The builder is testing a PR comparison for ground contact, crowns, overlaps, collision and connected ground across all four builds. No scene or placement changes. Independent verification pending.
+
 ## Shared indexes · #746
 
 [PR #793](https://github.com/daveyboyc/villacana-venture/pull/793) moves [generated placement evidence](WORKFLOW.md#shared-indexes) to a post-merge workflow. Check the first run on main before confirming delivery.
