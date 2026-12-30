@@ -5,11 +5,19 @@ export function compare(base, head, exceptions) {
   const names = new Set(),
     ids = new Map();
   if (!Array.isArray(exceptions)) throw Error("Expected an array of exceptions");
-  for (const { name, id, reason } of exceptions) {
-    if (![name, id, reason].every((v) => typeof v === "string" && v.trim()) || names.has(name) || ids.has(id))
-      throw Error("Every exception needs a unique name, exact fault ID and reason");
-    names.add(name);
-    ids.set(id, { name, reason });
+  const filled = (v) => typeof v === "string" && v.trim();
+  for (const { name, id, ids: list, reason } of exceptions) {
+    if (!filled(name) || !filled(reason) || names.has(name.trim()))
+      throw Error("Every exception needs a unique name and reason");
+    names.add(name.trim());
+    const keys = list === undefined ? [id] : list;
+    if ((id !== undefined && list !== undefined) || !Array.isArray(keys) || !keys.length)
+      throw Error("Provide either id or a non-empty ids array");
+    for (const key of keys) {
+      if (!filled(key) || key !== key.trim() || key.includes("*") || ids.has(key))
+        throw Error("Every exception key must be a unique exact fault ID");
+      ids.set(key, { name, reason });
+    }
   }
   for (const [id, why] of Object.entries(head)) {
     if (Object.hasOwn(base, id)) existing[id] = why;

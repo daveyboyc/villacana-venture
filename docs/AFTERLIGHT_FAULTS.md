@@ -29,19 +29,22 @@ See the **afterlight-faults** Actions artifact or `layout-checks.local/faults/`.
 - `uncovered.json` lists new or moved named meshes the inventory could not classify. Inspect the list for missing solids and add adapters where needed. These notices do not fail CI. An unclassified surface can still support another object.
 - `allowed.json` lists the named exceptions that matched.
 
-For an intentional placement or closure, copy **one exact key** from `current.json` into the array in [exceptions.json](../scripts/faults/exceptions.json). Give it a unique name and explain why it is intentional, with the evidence or decision for review. For example, a hypothetical entry would look like this.
+For an intentional placement or closure, copy an exact key from `current.json` into [exceptions.json](../scripts/faults/exceptions.json) as `id`. When the same decision covers several keys, use a non-empty `ids` list instead. Give the decision a unique name and a reason with its evidence. This hypothetical display has two suspended chairs.
 
 ```json
 [
   {
-    "name": "Display chair on the exhibition plinth",
-    "id": "elena support display-chair@1,0.3,2~0.5x1x0.5 foot 1,0.3,2",
-    "reason": "The chair is bolted to a 30 cm display plinth shown in the approved shop elevation."
+    "name": "Suspended chair display",
+    "ids": [
+      "elena support display-chair@1,0.3,2~0.5x1x0.5 foot 1,0.3,2",
+      "elena support display-chair@2,0.3,2~0.5x1x0.5 foot 2,0.3,2"
+    ],
+    "reason": "The approved shop elevation shows both chairs hanging from the ceiling."
   }
 ]
 ```
 
-There are no wildcard allowances. A ground exception identifies the first cell and a digest of every affected coordinate. A different loss of the same size still needs review. Describe intentional access changes in the PR.
+Use only one of `id` or `ids` per entry. Each key can appear only once across all entries. There are no wildcard allowances. The report records each match separately. A ground exception identifies the first cell and a digest of every affected coordinate. A different loss of the same size still needs review. Describe intentional access changes in the PR.
 
 ## What is measured
 
@@ -52,7 +55,26 @@ The CPU fixture builds the four real scenes with the Performance preset. This ch
 - Probe the centre only when triangles there occupy player height. Approach upright triangle faces along their normals, including the inner sides of bends. Subdivide long faces at 35 cm and deduplicate nearby probes in 12.5 cm cells by direction. Drive the actual Player inward from open starts. A walkable boundary alone is insufficient to report entry. For inherited objects, check the loader after leave, compare the walking map with a fresh load with inheritance disabled, then check that returning restores the original blocking.
 - Adapt [#779](https://github.com/daveyboyc/villacana-venture/pull/779)'s grid and directed joins to today's walking boundary and fallback transfers. Flood from the normal H1 entry only. Test 40 cm edges both ways with `canStep` and intermediate `walkable` samples every 8 cm. Report lost cells and still-open or newly opened isolated cells separately. Gains elsewhere cannot cancel losses.
 
+### How to interpret joints and occupied ground
+
+FrontKit names its batches `front:<building ID>:<finish>`. The checker uses that ID to pair architectural parts with their own registry shell. It also recognises named parts under a `front:<ID>` or `building:<ID>` group. Internal joints are expected. For support, the checker splits the batch into components and follows actual contact (within 2 mm) from the shell or a supported part, including through brackets and tiles. A pair of detached parts touching each other still fails. Glazing and shutters remain obstacles for independent objects. A chair under the same parent stays separate.
+
+For seating, the checker looks for uprights starting within the bottom third of the longest leg's height above the lowest point. Explicitly named legs and feet also qualify. This keeps raised feet in the test while excluding short slats in the arms. For a pot or planter, the lowest parts of the container or saucer carry the plant. The stems can start inside it. Keep each piece in its own named group.
+
+The grid subtracts only cells newly occupied by free-standing objects before grouping losses. It checks real component geometry at player height, including the 23 cm shoulder clearance from `drawnClearance`. A pre-existing footprint, an overhead fitting or a wall across a lane cannot excuse a loss. Unexplained cells within a partly covered patch still fail. The flood runs on the actual walking map before this subtraction, so an open pocket cut off by a new chair still fails.
+
 This is a sampled diagnostic. A narrow route can fall between grid lines. Fine gaps can fall between probes. Mesh contact can be intentional, including furniture tucked under a table. Keep the route walks and independent visual review. The inventory uses scene names, `walkSolid`, `footprintRadius`, tree metadata and known material batches. Use a named root per new piece and preserve its original children when batching. For a new kit with different names, an anonymous merged material, or a different tree representation, extend [the inventory](../scripts/faults/objects.mjs) and add a fixture. An individual leaf is not a solid hedge. The moving aerial patch is outside the static floor inventory.
+
+## Calibration replays
+
+Run the full survey for both [South Pool](https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8217508188) and [covered passages](https://github.com/daveyboyc/villacana-venture/pull/807#issuecomment-8217548782). Pin the reviewed South Pool head even if the branch has moved. The passage replay uses the merged revision. Expect the isolated lawn beside the turret and the lost cells across the side lane at (−190, −3.2) to block.
+
+```sh
+git fetch origin refs/pull/805/head
+south=7517007fd815e69ed389d9a44f7f2bdcb391fe16
+npm run check:afterlight -- --base "$(git merge-base origin/main "$south")" --head "$south"
+npm run check:afterlight -- --base 030d49a4^ --head 030d49a4
+```
 
 ## Failed-head replays
 

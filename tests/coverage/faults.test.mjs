@@ -1,9 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import * as T from "three";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { collect, contacts, clashes } from "../../scripts/faults/objects.mjs";
 import { approaches, collision } from "../../scripts/faults/collision.mjs";
 import { connected, reachFaults } from "../../scripts/faults/reach.mjs";
+import { cell, occupiedCells } from "../../scripts/faults/grid.mjs";
 import { compare, diagnostics } from "../../scripts/faults/report.mjs";
 
 function box(name, x, y, z, w, h, d) {
@@ -237,4 +239,138 @@ test("existing issues stay separate and an exception is limited to a named locat
   assert.deepEqual(Object.values(current), ["moved"]);
   assert.throws(() => compare(old, next, [{ ...exception, reason: " " }]));
   assert.throws(() => compare(old, next, [exception, exception]));
+});
+
+test("one reason covers only the listed keys and no key can be claimed twice", () => {
+  const faults = { a: "old", b: "first", c: "second", d: "different" };
+  const group = { name: "display", reason: "hung on brackets", ids: ["a", "b", "c"] };
+  const { current, allowed, existing } = compare({ a: "old" }, faults, [group]);
+  assert.deepEqual(existing, { a: "old" });
+  assert.deepEqual(current, { d: "different" });
+  assert.deepEqual(Object.keys(allowed), ["b", "c"]);
+  assert.equal(allowed.c.reason, group.reason);
+  for (const invalid of [
+    { id: "d" },
+    { ids: [] },
+    { ids: "b" },
+    { ids: ["b", "b"] },
+    { ids: [" "] },
+    { ids: ["*"] },
+    { name: " " },
+    { reason: "" },
+  ])
+    assert.throws(() => compare({}, faults, [{ ...group, ...invalid }]));
+  assert.throws(() => compare({}, faults, [group, { name: "other", id: "c", reason: "bolted" }]));
+});
+
+function faultsIn(scene) {
+  const faults = [];
+  const fail = (...args) => faults.push(args);
+  const data = collect(scene, T, fail);
+  contacts(data, T, fail);
+  clashes(data.objects, fail);
+  return faults;
+}
+
+test("a front is supported through its own shell and joints across different finishes", () => {
+  const scene = new T.Group();
+  const shell = box("villa", 0, 2, 0, 4, 4, 1);
+  shell.userData.walkSolid = true;
+  const slab = box("front:villa:white", 0, 2, 1, 3, 0.2, 1.2);
+  slab.userData.walkSolid = true;
+  const column = box("front:villa:white", 1, 2.6, 1, 0.2, 1, 0.2);
+  const trim = box("front:villa:trim", 1, 3.1, 1, 0.5, 0.1, 0.5);
+  const lamp = box("front:villa:lamp", 1, 3.2, 1.3, 0.2, 0.3, 0.2);
+  scene.add(shell, slab, column, trim, lamp, box("ground", 0, -0.05, 0, 10, 0.1, 10));
+  assert.deepEqual(faultsIn(scene), []);
+  lamp.position.z += 0.3;
+  assert.deepEqual(
+    faultsIn(scene).map(([rule]) => rule),
+    ["support"],
+  );
+  lamp.position.z -= 0.3;
+  slab.position.z += 3;
+  const faults = faultsIn(scene);
+  assert.equal(faults.length, 4);
+  assert.ok(faults.every(([rule]) => rule === "support"));
+});
+
+test("disconnected lamps and brackets cannot borrow support from a sibling in the same batch", () => {
+  const scene = new T.Group();
+  scene.add(box("villa", 0, 1.5, 0, 2, 3, 0.5));
+  const batch = (finish, z, depth) => {
+    const geometry = mergeGeometries([-0.5, 2].map((x) => new T.BoxGeometry(0.1, 0.2, depth).translate(x, 2, z)));
+    const mesh = new T.Mesh(geometry);
+    mesh.name = "front:villa:" + finish;
+    return mesh;
+  };
+  scene.add(batch("iron", 0.35, 0.2), batch("lamp", 0.5, 0.2));
+  const faults = faultsIn(scene);
+  assert.equal(faults.length, 1);
+  assert.match(faults[0][1], /^front:villa:lamp@2,/);
+});
+
+test("neighbouring fronts and independent objects against glazing and shutters still clash", () => {
+  const scene = new T.Group();
+  const front = new T.Group();
+  front.name = "front:porch";
+  scene.add(front, box("ground", 0, -0.05, 0, 10, 0.1, 10));
+  front.add(box("front:porch:white", 0, 1, 0, 3, 2, 0.2), box("front:other:white", 1, 1, 0.1, 1, 2, 0.2));
+  front.add(box("shutter", 0, 1, 1, 1, 1, 0.1), box("front:porch:glass", 0, 1, 2, 1, 1, 0.1));
+  front.add(box("sign", 0, 0.6, 1, 0.2, 1.2, 0.2), box("cabinet", 0, 0.6, 2, 0.2, 1.2, 0.2));
+  const faults = faultsIn(scene);
+  assert.equal(faults.length, 3);
+  assert.ok(faults.every(([rule]) => rule === "overlap"));
+});
+
+test("arm spindles are above the feet, but uneven chair legs still need support", () => {
+  const scene = new T.Group(),
+    chair = new T.Group();
+  chair.name = "garden-chair";
+  scene.add(chair, box("ground", 0, -0.05, 0, 10, 0.1, 10));
+  for (const x of [-0.4, 0.4]) {
+    for (const z of [-0.3, 0.3]) chair.add(box("", x, 0.3, z, 0.04, 0.6, 0.04));
+    for (const z of [-0.1, 0.1]) chair.add(box("", x, 0.45, z, 0.03, 0.36, 0.03));
+  }
+  assert.deepEqual(faultsIn(scene), []);
+  chair.children[0].position.y += 0.1;
+  assert.equal(faultsIn(scene).length, 1);
+  chair.position.y += 0.12;
+  assert.equal(faultsIn(scene).length, 4);
+});
+
+test("stems start inside the pot and a floating pot still fails", () => {
+  const scene = new T.Group(),
+    pot = new T.Group();
+  pot.name = "terrace-pot-blue";
+  scene.add(pot, box("ground", 0, -0.05, 0, 10, 0.1, 10));
+  pot.add(new T.Mesh(new T.CylinderGeometry(0.3, 0.2, 0.4, 16, 1, true).translate(0, 0.2, 0)));
+  for (const x of [-0.1, 0.1]) pot.add(box("", x, 0.6, 0, 0.02, 0.7, 0.02));
+  assert.deepEqual(faultsIn(scene), []);
+  pot.position.y += 0.12;
+  assert.equal(faultsIn(scene).length, 1);
+  assert.match(faultsIn(scene)[0][2], /0.12 m/);
+});
+
+test("only newly occupied ground is explained, never an isolated pocket or lane wall", () => {
+  const scene = new T.Group();
+  scene.add(box("bench", 0, 0.4, 0, 0.3, 0.8, 0.3), box("sign", 0.4, 3, 0, 0.3, 0.5, 0.3));
+  const wall = box("passage-return", 0.8, 1, 0, 0.3, 2, 0.3);
+  wall.userData.walkSolid = true;
+  scene.add(wall);
+  const occupied = occupiedCells(collect(scene, T, assert.fail).objects, () => 0);
+  assert.deepEqual(occupied, [cell(0, 0)]);
+  const rail = new T.Mesh(new T.TorusGeometry(2, 0.1, 8, 32, Math.PI));
+  rail.name = "display-stand";
+  rail.rotation.x = Math.PI / 2;
+  rail.position.y = 0.8;
+  const curved = occupiedCells(collect(new T.Group().add(rail), T, assert.fail).objects, () => 0);
+  assert.ok(curved.includes(cell(0, 2)));
+  assert.ok(!curved.includes(cell(0, 1)));
+  const before = { bits: Uint8Array.of(1, 1, 1), seen: [1, 1, 1] };
+  const after = { bits: Uint8Array.of(0, 0, 1), seen: [0, 0, 0], occupied: [0, 2] };
+  const changes = () => Object.values(reachFaults({ elena: before }, { elena: after }));
+  assert.deepEqual(changes(), ["1 cells (0.16 m²)", "1 cells (0.16 m²)"]);
+  before.occupied = [0];
+  assert.deepEqual(changes(), ["2 cells (0.32 m²)", "1 cells (0.16 m²)"]);
 });

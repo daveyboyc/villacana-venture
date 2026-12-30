@@ -111,11 +111,20 @@ export function broadOverlap(a, b, margin = 0.005) {
 
 // Each leg has a base. A raised leg must not disappear just because
 // two other legs still touch. A single pedestal has one support.
-export function feet(parts) {
+export function feet(parts, name) {
   const low = Math.min(...parts.map((p) => p.bottom));
+  const base = parts.filter((p) => p.bottom <= low + 0.012);
+  // A pot and its saucer carry the plant. Thin stems start inside the
+  // container and are not legs, even when they extend above the rim.
+  if (/(?:^|[-: ])(?:pot|planter)(?:$|[-: ])/i.test(name)) return base;
   const legs = parts.filter((p) => p.top - p.bottom > 0.12 && p.east - p.west < 0.23 && p.south - p.north < 0.23);
+  // Look for uprights reaching the foot end of the entire piece. Keep
+  // uneven or lifted legs, but exclude short spindles up in the arms.
+  const seating = /(?:^|[-: ])(?:chair|armchair|bench|seat|sofa|lounger|stool|furniture)(?:$|[-: ])/i.test(name);
+  const reach = Math.max(0, ...legs.map((p) => p.top - p.bottom));
   const supports = legs.filter(
     (p) =>
+      (!seating || p.bottom <= low + reach / 3 || /(?:^|[-: ])(?:leg|foot)(?:$|[-: ])/i.test(p.mesh.name)) &&
       !parts.some(
         (q) =>
           q.bottom < p.bottom - 0.01 &&
@@ -123,7 +132,7 @@ export function feet(parts) {
           heights(q, p.foot[0], p.foot[2]).some((y) => y >= p.bottom - 0.02),
       ),
   );
-  return supports.length >= 2 ? supports : parts.filter((p) => p.bottom <= low + 0.012);
+  return supports.length >= 2 ? supports : base;
 }
 
 // Intersect the vertical line through a sample with the actual faces.
@@ -158,8 +167,8 @@ function contains(part, p) {
 }
 
 // Segment against triangle in world space (Möller–Trumbore). A crossing
-// must lie inside the segment, not just touch its endpoint.
-function crosses(t, u) {
+// must lie inside the segment. For support, a flush endpoint also counts.
+function crosses(t, u, allowTouch) {
   const edge = t[0].clone(),
     ab = edge.clone(),
     ac = edge.clone(),
@@ -187,20 +196,35 @@ function crosses(t, u) {
         const w = edge.dot(q) / det;
         if (w < -1e-8 || v + w > 1 + 1e-8) continue;
         const d = ac.dot(q) / det;
-        if (d > 1e-6 && d < 1 - 1e-6) return true;
+        if (allowTouch ? d >= -1e-6 && d <= 1 + 1e-6 : d > 1e-6 && d < 1 - 1e-6) return true;
       }
     }
   }
   return false;
 }
 
-export function overlaps(a, b) {
-  if (!broadOverlap(a, b)) return false;
+export function overlaps(a, b, jointFace) {
+  if (!broadOverlap(a, b, jointFace ? -0.002 : 0.005)) return false;
   const t = a.triangles,
     u = b.triangles;
   // A fully contained part need not pierce the outside shell.
   if (contains(a, u[0]) || contains(b, t[0])) return true;
-  if (crosses(t, u) || crosses(u, t)) return true;
+  if (crosses(t, u, jointFace) || crosses(u, t, jointFace)) return true;
+  if (jointFace) {
+    // Flush joints on rotated, float32 batches can miss by a fraction
+    // of a millimetre. Confirm proximity to a real face, not the hull.
+    const target = t[0].clone();
+    for (const [points, faces] of [
+      [t, u],
+      [u, t],
+    ]) {
+      for (let i = 0; i < faces.length; i += 3) {
+        jointFace.set(faces[i], faces[i + 1], faces[i + 2]);
+        for (const p of points)
+          if (jointFace.closestPointToPoint(p, target).distanceToSquared(p) <= 0.002 ** 2) return true;
+      }
+    }
+  }
   // Coincident copies have no strictly crossing edges.
   for (const p of [a, b]) {
     const center = { x: p.x, y: (p.top + p.bottom) / 2, z: p.z };

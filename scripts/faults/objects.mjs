@@ -13,6 +13,21 @@ const detail = /window|sill|shutter|facade-kit|cage|grille/i;
 const partsOfGate = /^(NP\d+|MP\d+)-(?:gate-)?(white|iron|clay|shutters?|shutter-backs|patio-gates)$/i;
 const treeModel = /^(plant:(tree|palm|feathery_tree|eucalyptus|umbrella_pine)|dali-backdrop-|picasso-garden-)/;
 const bark = /bark|trunk/i;
+// FrontKit batches finishes per registry building. Only architectural
+// members inherit that identity, never a chair or plant under the group.
+const member =
+  /^(white|trim|column|slab|balcony|finial|lamp|lantern|mount|wall|pier|window|shutter|shutters|glass|louvre|timber)$/i;
+const opening = /(?:^|:)(window|shutters?|glass|louvre|timber)$/i;
+const connector = /^front:([^:]+):(?:tile|iron)$/;
+function buildingPart(m) {
+  const front = /^front:([^:]+):([^:]+)$/.exec(m.name);
+  if (front && member.test(front[2])) return front[1];
+  if (member.test(m.name)) return /^(?:building|front):([^:]+)$/.exec(m.parent?.name)?.[1];
+}
+
+function internal(a, b) {
+  return a.building && (a.building === b.building || b.name === a.building || b.name === "building:" + a.building);
+}
 // Include extents so a turn or resize at the same anchor cannot reuse a
 // previous fault simply by keeping the name and centre.
 const label = (name, b) =>
@@ -65,7 +80,8 @@ export function collect(group, T, fail) {
       family,
       kind,
       owner,
-      feet: kind === "prop" ? feet(parts) : [parts.reduce((a, b) => (a.bottom <= b.bottom ? a : b))],
+      building: buildingPart(parts[0].mesh),
+      feet: kind === "prop" ? feet(parts, name) : [parts.reduce((a, b) => (a.bottom <= b.bottom ? a : b))],
     });
   }
 
@@ -94,6 +110,7 @@ export function collect(group, T, fail) {
     if (m.userData.batch || (!m.visible && (!m.isMesh || !family))) return;
     family = m.userData.baseFamily ?? family;
     const n = m.name;
+    const building = buildingPart(m);
     // The roof rack is attached to the car, not planted in the road.
     if (m.isGroup && /-car-(?:r\d+-b)?\d+$/.test(n)) {
       placed(m, family, "prop");
@@ -120,7 +137,7 @@ export function collect(group, T, fail) {
       trees.set(m, t);
       return;
     }
-    if (m.isGroup && n && !partsOfGate.test(n)) {
+    if (m.isGroup && n && !partsOfGate.test(n) && !/^(?:building|front):[^:]+$/.test(n)) {
       // A row of independently placed pieces is not one long solid.
       const row =
         !m.userData.footprintRadius &&
@@ -197,7 +214,7 @@ export function collect(group, T, fail) {
             ? "plant"
             : furniture.test(n) || barrier.test(n) || m.userData.footprintRadius
               ? "prop"
-              : m.userData.walkSolid
+              : building || m.userData.walkSolid
                 ? "wall"
                 : null;
     if (!kind) {
@@ -234,7 +251,8 @@ export function collect(group, T, fail) {
       if (
         (kind === "plant" ||
           (kind === "prop" && !m.userData.walkSolid && m.geometry.attributes.position.count < 2000)) &&
-        !m.isInstancedMesh
+        !m.isInstancedMesh &&
+        !building
       ) {
         placed(m, family, kind);
         break;
@@ -251,7 +269,7 @@ export function collect(group, T, fail) {
           for (const id of ids) indices.add(id);
           continue;
         }
-        if (span(b) < 0.025 || (old && span(b) > 5)) continue;
+        if ((!building && span(b) < 0.025) || (old && span(b) > 5)) continue;
         // Gate leaves, bars and piers may be part of the area material batches.
         const solid =
           (gate || kind === "wall") &&
@@ -292,6 +310,42 @@ export function collect(group, T, fail) {
   return { objects, surfaces, supports, backing, uncovered, trees: trees.size };
 }
 
+// Flood only from a shell or a supported component. Two detached
+// mouldings touching one another cannot provide their own support.
+function attachments(probes, supports, T, tolerance) {
+  const groups = new Map(),
+    attached = new Set();
+  for (const { obj, best } of probes) {
+    if (!obj.building) continue;
+    if (!groups.has(obj.building)) groups.set(obj.building, []);
+    groups.get(obj.building).push(obj);
+    if (best <= tolerance) attached.add(obj);
+  }
+  const face = new T.Triangle();
+  for (const [id, members] of groups) {
+    const queue = members.filter((o) => attached.has(o)).map((o) => o.box);
+    const pending = new Set(members.filter((o) => !attached.has(o)));
+    for (const m of supports) {
+      if (m.isInstancedMesh) continue;
+      if (m.name === id || m.name === "building:" + id) queue.push(piece(m, m.matrixWorld, T));
+      // Roof tiles and iron brackets can link a fitting to its wall.
+      // Never bridge a gap via a whole disjoint material batch.
+      if (connector.exec(m.name)?.[1] === id)
+        for (const ids of components(m.geometry)) pending.add({ box: piece(m, m.matrixWorld, T, ids) });
+    }
+    while (queue.length && pending.size) {
+      const part = queue.pop();
+      for (const obj of pending) {
+        if (!overlaps(part, obj.box, face)) continue;
+        pending.delete(obj);
+        attached.add(obj);
+        queue.push(obj.box);
+      }
+    }
+  }
+  return attached;
+}
+
 // Index the rays instead of raycasting the entire terrain per foot.
 // Intersect each rendered triangle only with samples in nearby metre cells.
 export function contacts({ objects, surfaces, supports, backing }, T, fail) {
@@ -299,7 +353,12 @@ export function contacts({ objects, surfaces, supports, backing }, T, fail) {
     probes = [];
   const key = (x, z) => x * 65536 + z;
   for (const obj of objects) {
-    if (!["tree", "prop", "plant"].includes(obj.kind) && !(obj.kind === "barrier" && /white|pier/.test(obj.id)))
+    if (obj.building && opening.test(obj.name)) continue;
+    if (
+      !obj.building &&
+      !["tree", "prop", "plant"].includes(obj.kind) &&
+      !(obj.kind === "barrier" && /white|pier/.test(obj.id))
+    )
       continue;
     const self = new Set(obj.parts.map((p) => p.mesh));
     for (const part of obj.feet) {
@@ -328,7 +387,7 @@ export function contacts({ objects, surfaces, supports, backing }, T, fail) {
   const ray = new T.Ray(a.clone(), new T.Vector3(0, -1, 0));
   const matrix = new T.Matrix4();
   const floors = new Set(surfaces);
-  function testFace(m, terrain) {
+  function testFace(m, terrain, building) {
     T.Triangle.getNormal(a, b, c, n);
     if (Math.abs(n.y) < 0.5) return;
     const east = Math.floor(Math.max(a.x, b.x, c.x)),
@@ -338,7 +397,7 @@ export function contacts({ objects, surfaces, supports, backing }, T, fail) {
         const bucket = cells.get(key(x, z));
         if (!bucket) continue;
         for (const { x: px, z: pz, probe: p } of bucket) {
-          if (p.best <= tolerance || p.self.has(m)) continue;
+          if (p.best <= tolerance || p.self.has(m) || (building && building === p.obj.building)) continue;
           // Only terrain can bury a base. Keep overhead fittings out of
           // the downward ray, even if they are marked walkSolid.
           const top = terrain ? p.obj.box.top + 0.001 : p.y + tolerance;
@@ -354,6 +413,7 @@ export function contacts({ objects, surfaces, supports, backing }, T, fail) {
   }
   const tolerance = 0.04001; // 4 cm plus float32 round-off at resort scale
   for (const m of supports) {
+    const building = buildingPart(m) ?? connector.exec(m.name)?.[1];
     const {
       index,
       attributes: { position },
@@ -368,12 +428,13 @@ export function contacts({ objects, surfaces, supports, backing }, T, fail) {
         vertex(a, i);
         vertex(b, i + 1);
         vertex(c, i + 2);
-        testFace(m, floors.has(m) || backing.get(m)?.has(index ? index.getX(i) : i));
+        testFace(m, floors.has(m) || backing.get(m)?.has(index ? index.getX(i) : i), building);
       }
     }
   }
+  const attached = attachments(probes, supports, T, tolerance);
   for (const { obj, part, best, name } of probes)
-    if (best > tolerance)
+    if (best > tolerance && !attached.has(obj))
       fail(
         "support",
         obj.id + " foot " + part.foot.map(mm),
@@ -396,10 +457,13 @@ export function clashes(objects, fail) {
       if (b.box.west >= a.box.east) break;
       if (a.box.south < b.box.north || b.box.south < a.box.north) continue;
       if (a.owner && a.owner === b.owner) continue;
+      if (internal(a, b) || internal(b, a)) continue;
       if (plantedIn(a, b) || plantedIn(b, a)) continue;
       if (a.kind === "generated" && b.kind === "generated") continue;
-      if (a.kind === "wall" && b.kind === "wall") continue;
-      if ((a.kind === "detail" && b.kind === "wall") || (b.kind === "detail" && a.kind === "wall")) continue;
+      if (!a.building && !b.building) {
+        if (a.kind === "wall" && b.kind === "wall") continue;
+        if ((a.kind === "detail" && b.kind === "wall") || (b.kind === "detail" && a.kind === "wall")) continue;
+      }
       if (!a.parts.some((p) => b.parts.some((q) => overlaps(p, q)))) continue;
       fail("overlap", [a.id, b.id].sort().join(" + "), "intersecting geometry");
     }
