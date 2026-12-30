@@ -13,6 +13,8 @@ import type { World } from "../../scene/world";
 import { axis, local } from "./views";
 import { Planting } from "./planting";
 import { addFronts, authored, gateBlock } from "./fronts";
+import { gateway } from "../../../../data/middle_pool.json";
+import { middleGateSign } from "../../../middle-pool";
 import { clay } from "./materials";
 
 // Smoothed terrain samples. Keep the entire T level, then ease into the J2 datum.
@@ -180,12 +182,21 @@ export async function buildEva(
   box("lintel", -16.35, 0, 0.49, 0.19, 2.5, 2.2);
 
   // Details
-  // IMG_2340: folded leaves in fronts.ts, with notices on the piers.
+  // IMG_2340: folded leaf in fronts.ts, with notices on the piers.
   const iron = paint(0x262729),
     brick = paint(0x985240),
     soil = paint(0x664930);
-  for (const side of [-1, 1])
-    box("notice", -16.153, side * 0.95, 0.025, 0.37, 0.27, 1.25, stone);
+  for (const sign of gateway.signs) {
+    const panel = mesh(
+      "eva-notice",
+      new T.PlaneGeometry(sign.width, sign.height),
+      new T.MeshStandardMaterial({ map: middleGateSign(sign.kind) }),
+      sign.kind === "notice" ? -16.16 : -16.22,
+      sign.y + sign.height / 2,
+      sign.along,
+    );
+    panel.rotation.y = Math.PI / 2;
+  }
   addEvaPosts(group, local, grade);
   // A continuous clipped core and overlapping crowns, with no detached cards.
   const foliage = new T.SphereGeometry(1, 10, 8);
