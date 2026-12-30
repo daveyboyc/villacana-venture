@@ -15,6 +15,7 @@ import junction from "../../../data/elena_junction_details.json";
 import north from "../../../data/elena_north.json";
 import objects from "../../../data/objects.json";
 import { BIN_OFFSET } from "./props";
+import { atElena25, elena25Pot, threshold } from "./elena25";
 import bedsSouth from "../../../data/elena_south_beds.json";
 import { lawns } from "./south";
 import { onPoolDeck } from "./poolPlan";
@@ -580,6 +581,12 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     }
   };
 
+  // Keep the lane planting stream independent of the two IMG_2507 pots.
+  const entranceLeaves = mulberry32(2507);
+  for (const side of [-1, 1]) {
+    const [x,z] = elena25Pot(side);
+    leafBall(x, threshold + .80, z, .36, 620, 1, leafS, .083, undefined, entranceLeaves);
+  }
   for (const b of balls) {
     // Keep the legacy random stream for every other planting group.
     const discard = b.hall || b.retired ? checkpoint([leafS.mats, leafS.cols, flowerS.mats, flowerS.cols, cores]) : undefined;
@@ -864,7 +871,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       flowerS.mats,flowerS.cols,bladeS.mats,bladeS.cols])
       : byLamp ? checkpoint([cores,leafS.mats,leafS.cols,flowerS.mats,flowerS.cols])
       : blueBed || trough ? checkpoint([cores,mounds,leafS.mats,leafS.cols,flowerS.mats,flowerS.cols])
-      : portalBed || miguelApron ? discardPlant(true) : b.lane==="cervantes" && (mouth || replaceBeds(b.x,b.z)) ? discardPlant() : undefined;
+      : portalBed || miguelApron || (b.lane === "elena-south" && atElena25(b.x,b.z)) ? discardPlant(true) : b.lane==="cervantes" && (mouth || replaceBeds(b.x,b.z)) ? discardPlant() : undefined;
     // IMG_2196/2287. The two generic plantings at the garden door
     // straddled the raised planter. Fit the outer clump to the adjoining
     // bed, and the low ground cover to the strip inside the existing

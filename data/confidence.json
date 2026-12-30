@@ -11,6 +11,10 @@
     "needs-photos": "Worth improving; more photos wanted."
   },
   "features": {
+    "elena_25.json:elena-25-mouth": {
+      "level": "inferred",
+      "why": "IMG_2507/2508 and #722, #794, #836. Afterlight street reveal fits the registered recess. Jambs, depth and height unmeasured. The building remains closed beyond the threshold."
+    },
     "eva_east_fronts.json:eva-58": {"level":"estimated","why":"IMG_2788 and IMG_2677 establish the bay, shutter, gate and high opening. Their dimensions and the planting behind the kerb are estimates."},
     "eva_east_fronts.json:eva-east-gate-view": {"level":"estimated","why":"IMG_2504 and IMG_2677 show the hedge, distant shutters and open gate. Depth and alignment to the west block remain estimates."},
     "eva_bench_fronts.json:eva-bench-gardens": {"level":"estimated","why":"Estimate. Use the registry steps, corner glazing, flowering return and hedge order. Leaf cover hides the exact bay spacing and lower reveals. Keep the existing seat, post and paving break as anchors."},

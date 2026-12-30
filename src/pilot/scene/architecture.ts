@@ -6,6 +6,7 @@ import { ELENA_TUNNEL, ELENA_END, MIGUEL_TUNNEL } from "./site";
 import { northPatios, northPatioStone, northPatioY, westPatioY } from "./northPatios";
 import poolFronts from "../../../data/north_pool_frontages.json";
 import plainFronts from "../../../data/plain_fronts.json";
+import { atElena25, elena25Mouth } from "./elena25";
 import { addElenaRepairs } from "./elenaRepairs";
 import { addElenaGrilleClimber, addElenaLaneRepairs, gateLeaf, gateTroughs } from "./elenaLaneRepairs";
 import { fronts as gardenFronts } from "../areas/MP2/plan";
@@ -1696,13 +1697,13 @@ export function buildArchitecture(M: Mats): Architecture {
           // Generated openings and climbers give way to a photographed front. Later planting keeps its random draws.
           const replaceAll = pictured && !pictured.groundOnly;
           const generated = replaceAll || creamPorch(e) ? checkpoint([...Object.values(B).map((m: MeshBuilder)=>m.idx),IRON_SMOOTH,lanterns]) : undefined;
-          detailFacade(B, e, rng, lanterns, pictured?.groundOnly);
+          detailFacade(B, e, rng, lanterns, pictured?.groundOnly || atElena25(mx,mz));
           generated?.();
           if (creamPorch(e)) {
             windowUnit(B,edgeBox(e),e.len/2,1.70,northPatioY,northPatioY+2.19);
             porchGallery(B,e);
           }
-          if (rng() < 0.35 && len > 2) climbers.push({ p, q, n, top: Math.min(H, 3.2), hidden: covered || !!replaceAll || !!side, shadeHost: greyShadeHost(e) });
+          if (rng() < 0.35 && len > 2) climbers.push({ p, q, n, top: Math.min(H, 3.2), hidden: covered || atElena25(mx,mz) || !!replaceAll || !!side, shadeHost: greyShadeHost(e) });
         }
         if (belowGallery || ring !== rings[0]) {
           /* courtyard holes keep plain walls */
@@ -2964,7 +2965,8 @@ export function buildArchitecture(M: Mats): Architecture {
             // already closes the end of this ramp segment. The final
             // 0.824 m generated return and both caps cross the plaques.
             const plaqueReturn=i===2 && side<0 && Math.abs(s0-4.2)<.01 && s1===len;
-            const undo = l.id==="cervantes" && (plaqueReturn || replaceBeds(c0,c1))
+            const mouth = l === SOUTH_LANE && atElena25(c0,c1);
+            const undo = mouth || l.id==="cervantes" && (plaqueReturn || replaceBeds(c0,c1))
               ? checkpoint([B.stucco.idx,B.painted.idx]) : undefined;
             const h = 1.85;
             B.stucco.obox(c0, c1, d[0], d[1], s1 - s0, 0.26, -0.02, h);
@@ -2973,7 +2975,7 @@ export function buildArchitecture(M: Mats): Architecture {
             undo?.();
             const pA: P2 = [a[0] + d[0] * s0 + n[0] * l.front, a[1] + d[1] * s0 + n[1] * l.front];
             const pB: P2 = [a[0] + d[0] * s1 + n[0] * l.front, a[1] + d[1] * s1 + n[1] * l.front];
-            climbers.push({ p: pA, q: pB, n: [-n[0], -n[1]], top: h + 0.1 });
+            climbers.push({ p: pA, q: pB, n: [-n[0], -n[1]], top: h + 0.1, hidden: mouth });
           }
           runW = null;
         };
@@ -2991,8 +2993,9 @@ export function buildArchitecture(M: Mats): Architecture {
           const lawnEdge = l.id === "cervantes" && side < 0 && alongSouth(kx,kz);
           if (gardenGap || lawn || traced || lawnEdge) kerbOk = false;
           const newKerb = l.id === "cervantes" && replaceBeds(kx,kz);
-          if (kerbOk && !newKerb && runK === null) runK = s;
-          if (!kerbOk || newKerb) flushK(s);
+          const cut = l === SOUTH_LANE && atElena25(kx,kz);
+          if (kerbOk && !newKerb && !cut && runK === null) runK = s;
+          if (!kerbOk || newKerb || cut) flushK(s);
           const wx = a[0] + d[0] * sm + n[0] * (l.front + 0.15);
           const wz = a[1] + d[1] * sm + n[1] * (l.front + 0.15);
           let wallOk = !inMass(wx, wz) && !inPassage(wx, wz) && !onPaving(wx, wz, 0.3);
@@ -3033,6 +3036,7 @@ export function buildArchitecture(M: Mats): Architecture {
     });
   }
 
+  archGeoms.push(elena25Mouth(B, group));
   addElenaRepairs(B);
   addElenaLaneRepairs(B);
   addElenaGrilleClimber(group, M);

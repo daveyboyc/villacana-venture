@@ -1,0 +1,17 @@
+{
+  "id": "elena-25-mouth",
+  "confidence": "inferred",
+  "evidence": ["IMG_2507.jpg", "IMG_2508.jpg"],
+  "basis": "Three marked views of the same generated infill (#722, #794, #836), confirmed missing tunnel and the 3.16 m east recess of 6265601UF1366N_part1. Metres along and east of the first elena-south segment. Fit only the near reveal within the 0.88 to 1.94 m offsets. Jambs and height estimated from IMG_2507. No surveyed alignment, through route or far mouth.",
+  "station": 16.46,
+  "front": 0.88,
+  "back": 2.04,
+  "halfSpan": 1.59,
+  "opening": 1.14,
+  "spring": 1.38,
+  "rise": 1.19,
+  "thickness": 0.24,
+  "ceiling": 2.65,
+  "potDepth": 1.51,
+  "potSide": 0.88
+}
