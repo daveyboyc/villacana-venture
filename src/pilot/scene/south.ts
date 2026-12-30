@@ -143,7 +143,17 @@ function lawnRim(b: MeshBuilder, points: number[][], width: number, height: numb
 }
 
 export function buildSouth(B: Builders, M: Mats, group: THREE.Group, signs: Architecture["signs"], vines: Architecture["climbers"]) {
+  // IMG_2262/2342. Continue the existing ramp-side line into the
+  // plaque wall, leaving the grass outline and cross-path bend fixed.
+  const [corner,,,lawnHead] = lawns[0];
+  const edge = frame(corner,lawnHead);
+  const [foot,next] = walls.walls.find(w=>w.id===west)!.points as P2[];
+  const [end] = toLocal(edge,...foot);
+  const contact = toWorld(edge,end,0);
   const turf = new MeshBuilder();
+  // Close the exposed tip under the rim, tapering into the shrub strip.
+  turf.horizontal([lawnHead,contact,toWorld(frame(foot,next),.85,0),
+    toWorld(frame(lawnHead,lawns[0][2]),.6,0)],.098);
   for (const ring of lawns) turf.horizontal(ring,0.098);
   // Carry the grass under the return to the wall foot. Keep both source
   // outlines intact for the paths and planting that use them.
@@ -165,7 +175,7 @@ export function buildSouth(B: Builders, M: Mats, group: THREE.Group, signs: Arch
     }
     // The ramp-facing return used to be a second, lower box in architecture.
     const incline = b.id === "cervantes-elena-lawn-1-curb";
-    const points = incline ? [lawns[0][3],...b.points] : b.points;
+    const points = incline ? [contact,...b.points] : b.points;
     // Trace is the centreline. IMG_2262 shows about a quarter tile across.
     lawnRim(rim,points,0.106,0.145,false,incline);
   }
@@ -243,6 +253,10 @@ export function buildSouth(B: Builders, M: Mats, group: THREE.Group, signs: Arch
           n:[sign*f.cx,sign*f.cz],top:vine.height+0.24,base:vine.height*0.46});
       }
       if(wall.id===west && i===1) {
+        // The underside of the overhang is visible looking up the ramp.
+        const lip=half+.03;
+        B.painted.horizontal([toWorld(f,-.025,-lip),toWorld(f,len+.025,-lip),
+          toWorld(f,len+.025,lip),toWorld(f,-.025,lip)],wall.height,false);
         const s=detail.sign;
         // IMG_2342 and IMG_2540. From the lawn, the wall axis runs
         // right to left. The last word sits nearest the ramp.
