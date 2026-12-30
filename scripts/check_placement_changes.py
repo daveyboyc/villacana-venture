@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from street_placements import street_errors
 from placement_verification import LOOKS_FIELDS, OUTLINE_FIELDS, OWNER_ESTIMATES, UI_MODULES, WORKFLOW_DATA, file_hash
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -259,6 +260,7 @@ def main():
     after=json.loads((ROOT/'refs/graph.json').read_text())
     changed=subprocess.check_output(['git','diff','--name-only',args.base,'--'],cwd=ROOT,text=True).splitlines()
     errors=change_errors(before,after,changed)
+    errors += street_errors(ROOT, changed)
     for note in review_notes(before,after,changed):print('NOTE:',note)
     for error in errors:print('FAIL:',error)
     print('Placement change gate:', 'FAIL' if errors else 'PASS (no unapproved geometry changes)')
