@@ -16,6 +16,19 @@ from check_placement_changes import change_errors, geometry_path, review_notes
 
 
 class PlacementPolicy(unittest.TestCase):
+    def test_inferred_street(self):
+        from street_placements import validate_street, street_errors
+        root = Path(__file__).resolve().parents[1]
+        plan = dict(street='eva', scene='E2', confidence='inferred', basis='fixture',
+                    fronts=[], pieces=[dict(kind='bench', x=1, z=3)])
+        validate_street(root, 'eva', plan)
+        for edit in [dict(scene='NP1'), dict(confidence='verified'), dict(pieces=[]),
+                     dict(pieces=[dict(kind='boundary', x=1, z=2)]),
+                     dict(fronts=[dict(building='6365101UF1366N_part9', edge=10, bays=['terrace'])])]:
+            with self.assertRaises(ValueError):
+                validate_street(root, 'eva', {**plan, **edit})
+        self.assertTrue(street_errors(root, ['data/streets/a.json', 'data/streets/b.json']))
+
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup);self.root=Path(self.temp.name)
         for directory in ['data','src','public/map','public/photos-ref','docs']:(self.root/directory).mkdir(parents=True,exist_ok=True)
