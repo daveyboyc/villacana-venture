@@ -1,0 +1,22 @@
+{
+  "street": "guillermo",
+  "scene": "J2",
+  "confidence": "inferred",
+  "basis": "West lawn and patio wall on the existing Guillermo rise. IMG_2773, IMG_2774 and guillermoWest in jorge_lane.json set the planter rhythm. The lawn-wall climber follows guillermo-lawn-wall-bougainvillea. Individual shrubs, leaf spread and climbers are inferred. Keep the two gates, sign, lanterns, planter caps, Jorge corner, drain and surveyed route limits.",
+  "fronts": [],
+  "pieces": [
+    {"kind": "vine", "x": -35.392, "z": 121.87, "width": 1.65, "height": 2.52, "yaw": 31},
+    {"kind": "vine", "x": -33.68, "z": 120.835, "width": 1.65, "height": 3.12, "yaw": 31},
+    {"kind": "vine", "x": -30.77, "z": 119.075, "width": 1.65, "height": 2.78, "yaw": 31},
+    {"kind": "vine", "x": -29.555, "z": 118.341, "width": 1.65, "height": 2.21, "yaw": 31},
+    {"kind": "shrub", "x": -34.093, "z": 121.718, "width": 1.24, "height": 0.82, "yaw": 30},
+    {"kind": "shrub", "x": -32.903, "z": 121.179, "width": 1.4, "height": 0.91, "yaw": 30},
+    {"kind": "shrub", "x": -31.99, "z": 120.361, "width": 0.94, "height": 0.64, "yaw": 30},
+    {"kind": "shrub", "x": -29.482, "z": 119.105, "width": 1.45, "height": 1.05, "yaw": 30},
+    {"kind": "shrub", "x": -28.554, "z": 118.372, "width": 0.92, "height": 0.62, "yaw": 30},
+    {"kind": "vine", "x": -29.482, "z": 115.512, "width": 1.66, "height": 2.3, "yaw": 120},
+    {"kind": "vine", "x": -31.462, "z": 112.094, "width": 1.66, "height": 2.2, "yaw": 120},
+    {"kind": "vine", "x": -32.614, "z": 110.103, "width": 1.66, "height": 2.38, "yaw": 120},
+    {"kind": "vine", "x": -34.418, "z": 106.988, "width": 1.66, "height": 2.17, "yaw": 120}
+  ]
+}
