@@ -1619,7 +1619,21 @@
      "pixels": "c85c3238075d3a442a5b7ee452a893bca9f7a82cd971335208e75dda9af2c788"
     }
    },
-   "openFindings": []
+   "openFindings": [],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "b29e5455604915ba681d25249b95d883ea406d5da2ee7d8c538ecf701bf8703c",
+    "checks": {
+     "IMG_2336.jpg": "Render from the pool end looks up the same lane. Climbing plants cover the white flank on the right above a low hedge and white kerb, with no doors in that wall, as in the photo. Growth in the photo is looser.",
+     "IMG_2504.jpg": "Looking toward the pool gate, the left flank is planted above a clipped hedge as photographed and main's repeated arched doors are gone. The first climber is a narrower column than the wide mass in the photo.",
+     "IMG_2677.jpg": "The small curved opening sits high on the flank above the planting, as in the photo. The hedge hides the foot of the wall in both. Exact height is estimated.",
+     "IMG_2785.jpg": "From the bench the shuttered bay of 58 comes before the planted flank, with the gate at the end of the lane, in the photographed order. The house is small in frame, so this only checks the order.",
+     "IMG_2788.jpg": "Tall upper shutter pair with a shallow rail, blue number tiles, capped timber garden door and narrower entrance behind it all match in order. The photo shows low brown arched openings where the render has dark glass."
+    }
+   }
   },
   {
    "id": "e2-821-eva-east-gate-view",
@@ -1649,7 +1663,20 @@
      "pixels": "c85c3238075d3a442a5b7ee452a893bca9f7a82cd971335208e75dda9af2c788"
     }
    },
-   "openFindings": []
+   "openFindings": [],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "ac9e867f8728baa6325a586b94d1af6cd2f677b97293a37a53b7a30623ab378d",
+    "checks": {
+     "IMG_2340.jpg": "Shaped cap, single leaf folded inward on the left, notice and blue signs on the right pier, round cover in front of the threshold, hedge and broad leaves beyond all appear in the render. The photo shows more pool than the render does from the lane.",
+     "IMG_2504.jpg": "The transverse clipped hedge, side path, bougainvillea and paired timber garden doors stand right of the gate as photographed, with white houses and a palm beyond.",
+     "IMG_2677.jpg": "The gate opening shows hedge and the distant white block with dark shutters, replacing main's empty grass and sky. Bougainvillea covers the wall right of the gate as in the photo. Trees behind the far block are missing.",
+     "IMG_2788.jpg": "From the Teodoro side the lane ends at the small gate with planting and white houses beyond, as in the photo. It is distant here, so fittings cannot be checked from this view."
+    }
+   }
   }
  ]
 }
