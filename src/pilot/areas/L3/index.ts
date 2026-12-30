@@ -21,7 +21,7 @@ import {
 } from "../../../door-sills";
 import { photoTexture, surfaceTexture, standardMaterial } from "../../../materials";
 import { addPoolFittings, kitModel } from "../../../pool-kit";
-import { showers } from "../../../../data/south_pool_garden.json";
+import { showers } from "../../../../data/south_pool_showers.json";
 import { bindCoastMaterials } from "../P2/materials";
 import { poolLevelPoint } from "../../../pool-levels";
 import { outlineRing, surfaceGeometry, smoothLine } from "../../../smooth-path";
