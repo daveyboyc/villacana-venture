@@ -53,7 +53,7 @@ async function check({ region, records }) {
     // actual mesh and require a solid wall from the ground to each foot.
     const walls = shell.getObjectsByProperty("name",id+"-return").filter(w => w.visible);
     const arches = shell.getObjectsByProperty("name",id+"-arch");
-    expect(arches.length === 2,id+" missing arches");
+    expect(arches.length === (id === "tun-005" ? 4 : 2),id+" missing arches");
     for (const arch of arches) {
       const bottom = new Box3().setFromObject(arch).min.y;
       const feet = [];
@@ -189,11 +189,27 @@ async function check({ region, records }) {
     for (let i=0; i<=54; i++) {
       const p = toWorld(alley, NORTH+0.5-i*0.05, 1.35);
       expect(insideBoundary(...p) && world.walkable(...p), "tun-005 alley branch blocked");
-      if (last) expect(world.canStep(...last,...p) && world.canStep(...p,...last), "tun-005 alley step");
+      if (last) {
+        expect(world.canStep(...last,...p) && world.canStep(...p,...last), "tun-005 alley step");
+        expect(Math.abs(world.groundY(...last)-world.groundY(...p))<0.025, "tun-005 folded alley approach");
+      }
       last = p;
     }
     // The lane from the north-west enters tun-005 through its other side.
     const lane = [[-191.8,-5.6],[-188.6,-1.2]];
+    updateGround(world,...lane[0]);
+    const crossing = world.group.getObjectByName("tun-005");
+    const pavement = ["lane","margin"].flatMap(k => crossing.getObjectsByProperty("name","tun-005-"+k));
+    for (let i=0; i<=54; i++) {
+      const [x,z] = lane[0].map((v,k) => v+(lane[1][k]-v)*i/54);
+      for (const c of [-0.3,0,0.3]) {
+        const u = x-0.81*c, v = z+0.59*c;
+        const ray = new Raycaster(new Vector3(u,world.terrainY(u,v)+1,v),down);
+        const surface = ray.intersectObjects(pavement,false)[0], backing = ray.intersectObject(patch)[0];
+        expect(surface && Math.abs(surface.distance-1)<0.05 && backing && surface.distance<backing.distance,
+          "tun-005 missing lane paving at "+[u,v]);
+      }
+    }
     const cross = (a,b) => {
       const n = Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/0.05);
       let prev;

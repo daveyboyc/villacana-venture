@@ -1,4 +1,5 @@
 import { silviaProfile } from "./coverage/silvia";
+import { northLaneHeight } from "./coverage/northLane";
 import { passageGrade } from "./coverage/passages";
 import { shop } from "../../data/main_pool_lawn.json";
 import boundary from "../../data/walkable_boundary.json";
@@ -91,6 +92,8 @@ export async function extendGround(id: RegionId, world: Build) {
       // the walls, but vertices beyond them can lift a triangle inside.
       const cap = silvia.floorAbove(x,z);
       if (cap !== undefined) return cap;
+      const lane = northLaneHeight(x,z,groundHeight,Math.SQRT2);
+      if (lane !== undefined) return lane;
       const scale = passageGrade(x,z,Math.SQRT2);
       if (scale !== undefined) return groundHeight(x,z)*scale;
     }
@@ -127,6 +130,8 @@ export async function extendGround(id: RegionId, world: Build) {
     const height = groundHeight(x, z);
     const y = world.base?.floor(x, z, height) ?? height;
     if (id === "elena") {
+      const lane = northLaneHeight(x,z,y);
+      if (lane !== undefined) return lane;
       const scale = passageGrade(x,z);
       if (scale !== undefined) return y*scale;
     }
