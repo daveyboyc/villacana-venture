@@ -21,12 +21,12 @@ No new position for an unmatched source group. No extra doors or windows inferre
 
 - H1, H2 and H9 use the original batches, lighting, pebble mats, coir, pots and measured-in-tiles stair profile. The kit splits the walls, builds the panelled leaves and shuttered windows and supplies both the ramp geometry and the walking height.
 - H4 uses the existing bay stations. Jorge 39–67 keeps the two L3 door locations and open centre court. IMG_2639, IMG_2640 and IMG_2983 show the paired panels, white threshold and inset paving. Silvia retains the owner's four single leaves, round knobs and four full pots.
-- On tun-002 through tun-008 the walls follow the registry edges, including the jog in tun-005. The upper floor uses Base's 2.6 m clearance above the high end. Kerb section and square-and-dot paving are provisional finishes. The 2.2 m Dalí return stays in place. The north sightline hedge stops before tun-003. No evidence for individual fittings on these strips.
+- On tun-002 through tun-008 the walls follow the registry edges, including the jog and third opening to the North Pool alley in tun-005. The upper floor uses Base's 2.6 m clearance above the high end. Kerb section and square-and-dot paving are provisional finishes. The 2.2 m Dalí return stays in place. The north sightline hedge stops before tun-003. No evidence for individual fittings on these strips.
 - The collision probe samples three lines at 5 cm intervals against the real region and David’s boundary. It checks step limits in both directions, floor support, overhead clearance, obstructing faces, side walls, private doors, overlapping bays and the 36/34 gate. Run `node scripts/check_afterlight_walks.cjs tunnels`.
 
 ## Matched renders
 
-Run the same capture script from the PR against two Vite servers, one at the starting revision `74ab988a` and one at the PR head. For an isolated comparison the extraction is `81ea8b18`. The script uses the real hero cameras, performance quality, a fixed clock and the same airborne dust positions. Keep images outside Git.
+Run the same capture script from the PR against two Vite servers, one at the starting revision `74ab988a` and one at the PR head. For an isolated comparison the extraction is `81ea8b18`. The script uses the real hero cameras, performance quality, a fixed animation and light-shaft clocks, matched sampling phase and the same airborne dust positions. Keep images outside Git.
 
 ```sh
 node scripts/coverage/tunnel-views.cjs http://127.0.0.1:4883 layout-checks.local/control
@@ -37,5 +37,7 @@ do
   echo " $image"
 done
 ```
+
+In the builder run at 800 × 450, all six PNGs for the isolated extraction matched the starting revision pixel for pixel. The indexed positions, normals and UVs matched across 68 architecture and floor meshes (829,540 vertices). The complete scene also adds the second tunnel beyond the gates. Record the full head separately in the PR checkpoint.
 
 Compare both lights at full resolution. Animated or lighting differences should be reported separately from the shape and finish of the hall. A walking pass does not validate photo placement.

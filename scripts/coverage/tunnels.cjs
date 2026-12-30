@@ -109,6 +109,16 @@ async function check({ region, records }) {
       }
     }
     expect(world.group.getObjectsByProperty("name",silviaTunnel.id).length===1, "missing or duplicate Silvia");
+    // Enter the T junction across the short third mouth as well as
+    // walking the long axis. The two axial tests alone miss a sealed turn.
+    const { alley, NORTH } = await import("/src/pilot/areas/NP3/plan.ts");
+    let last;
+    for (let i=0; i<=54; i++) {
+      const p = toWorld(alley, NORTH+0.5-i*0.05, 1.35);
+      expect(insideBoundary(...p) && world.walkable(...p), "tun-005 alley branch blocked");
+      if (last) expect(world.canStep(...last,...p) && world.canStep(...p,...last), "tun-005 alley step");
+      last = p;
+    }
     expect(passages.length === 7, "missing registry passage");
     for (const { id, host, frame, plan, edges } of passages) {
       expect(records.find(r => r.id==="path-tunnel:"+id)?.hostIds[0] === host, id+" host mismatch");

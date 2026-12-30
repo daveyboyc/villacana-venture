@@ -42,7 +42,12 @@ export const passages = hosts.map(([id, host, a,b,c,d]) => {
   });
   const edges: [P2,P2][] = [];
   for (const [i,j] of [[b,c],[d,a]]) {
-    for (let k=i; k!==j; k=(k+1)%ring.length) edges.push([ring[k],ring[(k+1)%ring.length]]);
+    for (let k=i; k!==j; k=(k+1)%ring.length) {
+      // Third mouth of the T junction. Edge 0–1 spans the existing
+      // NP3 public alley, between its 0.53 m and 2.20 m returns.
+      if (id === "tun-005" && k === 0) continue;
+      edges.push([ring[k],ring[(k+1)%ring.length]]);
+    }
   }
   return { id, host, frame, plan, ring, edges, floors: building.floors };
 });
@@ -91,8 +96,11 @@ export function buildPassages(stage: Scene, solids: P2[][], shared: Set<object>,
     const shell = id === "tun-002"
       ? clipping.intersection([ring], [rectRing(face,2.2,length+1,-plan.width,plan.width)])[0][0] as P2[]
       : ring;
+    // Meet the existing roof behind the Dalí shutters. The other
+    // hosts retain the registry upper storey depth.
+    const roofY = id === "tun-002" ? 6.06 : top + floors*map.floorHeight-height;
     const roof = new Mesh(new ExtrudeGeometry(shapeOf(shell), {
-      depth: floors*map.floorHeight-height, bevelEnabled: false,
+      depth: roofY-top, bevelEnabled: false,
     }).rotateX(-Math.PI/2), white);
     roof.name = id+"-upper";
     roof.position.y = top;

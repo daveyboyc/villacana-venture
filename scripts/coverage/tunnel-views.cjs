@@ -24,6 +24,8 @@ async function captures() {
     // Dust uses Math.random at construction. Give only the dust particles
     // the same positions in each run, independent of Three's UUID calls.
     await page.evaluate(() => {
+      // ShaftPass reads performance.now() independently of the RAF clock.
+      performance.now = () => 120000;
       let seed = 123456;
       window.__pilot.world.motes.group.traverse(o => {
         const attr = o.geometry?.attributes.aSeed;
@@ -44,6 +46,9 @@ async function captures() {
           const hero = HEROES.find(h => h.id === id);
           const pilot = window.__pilot;
           pilot.goHero(hero);
+          // Align the 32-frame volumetric sampling sequence without
+          // disabling the sunlight or changing its strength.
+          if (pilot.pipeline.shafts) pilot.pipeline.shafts.frame = 0;
           await new Promise(resolve => requestAnimationFrame(resolve));
           return new Promise(resolve => requestAnimationFrame(() => {
             const { x, z } = pilot.camera.position;
