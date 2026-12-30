@@ -164,7 +164,7 @@ export async function buildEva(
       d,
     );
   }
-  // Gate silhouette beyond the closed walking limit.
+  // Gate surround at the existing transition to the pool.
   for (const side of [-1, 1]) {
     box("pier", -16.35, side * 0.95, 0.37, 2.45, 0.4, -0.15);
     box(
@@ -180,7 +180,7 @@ export async function buildEva(
   box("lintel", -16.35, 0, 0.49, 0.19, 2.5, 2.2);
 
   // Details
-  // IMG_2340: iron leaf folded back, with a pair of plain notice boards.
+  // IMG_2340: folded leaves in fronts.ts, with notices on the piers.
   const iron = paint(0x262729),
     brick = paint(0x985240),
     soil = paint(0x664930);

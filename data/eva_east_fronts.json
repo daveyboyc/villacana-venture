@@ -22,6 +22,8 @@
       "building": "6265801UF1366N_part5",
       "edges": [48,49,50,51,52,53],
       "openings": [
+        {"edge":48, "u":1.32, "bottom":3.14, "height":2.12, "width":0.98, "kind":"juliet"},
+        {"edge":48, "u":2.79, "bottom":3.14, "height":2.12, "width":0.98, "kind":"juliet"},
         {"edge":50, "u":1.49, "bottom":3.57, "height":1.32, "width":0.94, "kind":"shutters"},
         {"edge":50, "u":2.75, "bottom":3.57, "height":1.32, "width":0.94, "kind":"shutters"},
         {"edge":52, "u":1.42, "bottom":3.57, "height":1.32, "width":0.96, "kind":"glazed"},
