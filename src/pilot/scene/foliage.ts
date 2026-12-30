@@ -9,6 +9,7 @@ import { gateHedges, patioHedges, patioShrubs, patioTrees } from "../areas/MP1/p
 import { benchPlants } from "../areas/MP2/gate";
 import { poolWestFront, westVines } from "../areas/MP1/westFronts";
 import * as northSides from "../areas/NP2/plan";
+import { hedge as isabelHedge, laneHedge } from "../areas/NP4/plan";
 import walls from "../../../data/lane_walls.json";
 import junction from "../../../data/elena_junction_details.json";
 import north from "../../../data/elena_north.json";
@@ -5644,7 +5645,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   {
     // IMG_3168: clipped by hand, with rounded shoulders and leaf to the ground. Leaves grow on every face of the core.
     const leaf = mulberry32(31681);
-    for (const { from, to, height, depth } of northSides.hedges) {
+    for (const { from, to, height, depth, leaf: size } of [...northSides.hedges.map((h) => ({ ...h, leaf: 0 })), isabelHedge, laneHedge]) {
       const len = Math.hypot(to[0] - from[0], to[1] - from[1]), ux = (to[0] - from[0]) / len, uz = (to[1] - from[1]) / len;
       const [cx, cz] = [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2];
       const half = new THREE.Vector3(len / 2, height / 2, depth / 2), round = 0.2;
@@ -5663,7 +5664,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       core.translate(cx, height / 2, cz);
       cores.push(core);
       const areas = [len * depth, len * height, len * height, depth * height, depth * height], total = areas.reduce((a, b) => a + b);
-      for (let i = 0; i < total * 400 * Math.max(D, 0.7); i++) {
+      for (let i = 0; i < total * (size ? 620 : 400) * Math.max(D, 0.7); i++) {
         let pick = leaf() * total, f = 0;
         while (pick > areas[f] && f < 4) pick -= areas[f++];
         const [a, b] = [leaf() * 2 - 1, leaf() * 2 - 1];
@@ -5673,7 +5674,9 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         const { at, n } = skin(q, range(leaf, -0.13, 0.03)), y = at.y + height / 2;
         if (y < 0.05) continue;
         const nx = ux * n.x - uz * n.z, nz = uz * n.x + ux * n.z;
-        place(leafS, cx + ux * at.x - uz * at.z, y, cz + uz * at.x + ux * at.z, Math.acos(Math.max(-1, Math.min(1, n.y))) + range(leaf, 0.1, 1.25), Math.atan2(nx, nz) + range(leaf, -0.8, 0.8), range(leaf, -0.8, 0.8), range(leaf, 0.08, 0.125), green(leaf, 1));
+        // The plinth's own hedge is small-leaved and matt: carry it on in the same leaf.
+        const tint = green(leaf, size && leaf() < 0.22 ? 2 : 1);
+        place(size ? hedgeS : leafS, cx + ux * at.x - uz * at.z, y, cz + uz * at.x + ux * at.z, Math.acos(Math.max(-1, Math.min(1, n.y))) + range(leaf, 0.1, 1.25), Math.atan2(nx, nz) + range(leaf, -0.8, 0.8), range(leaf, -0.8, 0.8), size ? range(leaf, 0.72, 1.28) * size : range(leaf, 0.08, 0.125), size ? tint.multiplyScalar(0.64 + 0.52 * Math.min(1, y / height)) : tint);
       }
       for (let s = 0.3; s < len; s += 0.6) obstacles.push({ x: from[0] + ux * s, z: from[1] + uz * s, r: depth / 2 + 0.05 });
     }
