@@ -1681,6 +1681,60 @@
       "radius": 3,
       "since": "2026-12-30",
       "status": "open"
+    },
+    {
+      "id": "eva-first-bench-returns",
+      "area": "eva",
+      "at": [
+        -83.64,
+        64.7
+      ],
+      "look": [
+        -87,
+        72
+      ],
+      "ask": "From the path opposite the first bench east of Teodoro, photograph the hedge ends and upper glazed corner straight on and from each side. Include the seat, lamp, garden gate and a scale along the short bed returns.",
+      "why": "The fans hide the ground floor. Fix the private door position, planting depth, short borders and glazing offsets.",
+      "priority": 2,
+      "radius": 3,
+      "since": "2026-12-30",
+      "status": "open"
+    },
+    {
+      "id": "eva-first-bench-hood",
+      "area": "eva",
+      "at": [
+        -83.64,
+        64.7
+      ],
+      "look": [
+        -85.4,
+        62.1
+      ],
+      "ask": "Opposite the first bench on Eva east, take a square view of the hooded window from the seat side. Include the foot of the wall, both drains and the round cover. Measure the sill and the distance to the paving change.",
+      "why": "Locate the opening along the plain wall and check the depth of the hood and offsets of the covers.",
+      "priority": 2,
+      "radius": 3,
+      "since": "2026-12-30",
+      "status": "open"
+    },
+    {
+      "id": "eva-first-bench-horizon",
+      "area": "eva",
+      "at": [
+        -86.66,
+        66.47
+      ],
+      "look": [
+        -60,
+        51
+      ],
+      "ask": "From the bench approach east of Teodoro take a level view along the paving to the distant hotel. Repeat at the paving change. Include the lamp, both rooflines and the first and last visible balcony.",
+      "why": "Check how much of the hotel is visible over the hedges and which bays are obscured by nearby roofs.",
+      "priority": 2,
+      "radius": 3,
+      "since": "2026-12-30",
+      "status": "open"
     }
   ]
 }

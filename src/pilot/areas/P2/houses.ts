@@ -22,6 +22,7 @@ export async function dressHouses(
   blocks: SkeletonBuilding[],
   datum: (b: SkeletonBuilding) => number,
   authored?: ReadonlySet<string>,
+  plainPorches = authored,
 ): Promise<void> {
   const houses = map.buildings.filter(
     (b) =>
@@ -66,7 +67,7 @@ export async function dressHouses(
   for (const b of dress) {
     const stage = new THREE.Scene();
     stage.userData = { protectedRoutes: routes, layoutOnly: true }; // no climbers: planting is Afterlight's own
-    addPorches(stage, houses, map.floorHeight, [b], authored);
+    addPorches(stage, houses, map.floorHeight, [b], plainPorches);
     const lift = new THREE.Matrix4().makeTranslation(0, datum(b), 0);
     stage.children.forEach((o, i) => {
       const mesh = o as THREE.InstancedMesh;
