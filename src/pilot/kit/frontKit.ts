@@ -57,7 +57,8 @@ export class FrontKit {
     if (finish === "tile" && !g.getAttribute("color")) throw new Error("Tiles need a colour");
     if (finish !== "tile") g.deleteAttribute("color");
     if (!g.getAttribute("uv")) g.setAttribute("uv", new T.Float32BufferAttribute(new Float32Array(g.getAttribute("position").count * 2), 2));
-    this.parts.set(finish, [...(this.parts.get(finish) ?? []), g]);
+    if (!this.parts.has(finish)) this.parts.set(finish, []);
+    this.parts.get(finish)!.push(g);
   }
   box(finish: Finish, s: Range, y: Range, z: Range) {
     this.put(finish, new T.BoxGeometry(s[1] - s[0], y[1] - y[0], z[1] - z[0]).translate((s[0] + s[1]) / 2, (y[0] + y[1]) / 2, (z[0] + z[1]) / 2));
