@@ -22,7 +22,7 @@ const { chromium } = require("playwright");
 
       // 1. Walk from the pool path through the gate into the lane and back, then round by the lawn, with the visitor's controller.
       const mid = opening.width / 2;
-      const line = [[-171, 11.6], [-166.5, 10.8], G(mid, 1.6), G(mid, 0), G(mid, -2), G(1, -5), G(0.9, -9.4)];
+      const line = [[-171, 11.6], [-166.5, 10.8], G(mid, 1.6), G(mid, 0), G(mid, -2), G(1, -5), G(0.9, -9.4), G(0.8, -20), G(0.8, -28)];
       const side = [[-171, 11.6], [-166.5, 11], [-165, 14], [-165, 16.3]];
       const player = new Player(world);
       for (const route of [line, line.slice().reverse(), side]) {
@@ -58,6 +58,30 @@ const { chromium } = require("playwright");
         if (world.onBase(x, z)) faults.push(["on the aerial sheet", x, z]);
         if (Math.abs(world.groundY(x, z)) > 0.02 && z < 21) faults.push(["floor height", x, z, near(world.groundY(x, z))]);
       }
+      // The north row's raised patios and the court behind the side door are private: closed on purpose, all of them.
+      const { pointInPoly } = await import("/src/pilot/util/geom.ts");
+      let shut = 0;
+      for (let x = -182; x < -152; x += 0.2) for (let z = -2; z < 10.4; z += 0.2) if (plan.closed.some((r) => pointInPoly(x, z, r))) {
+        shut++;
+        if (world.walkable(x, z)) faults.push(["private ground is open", near(x), near(z)]);
+      }
+      counts.privateSquareMetres = Math.round(shut * 0.04);
+      if (counts.privateSquareMetres < 100) faults.push(["private ground not found", shut]);
+      // Everything else stays joined up. No open ground may be sealed off behind the new work, and the lane still leads
+      // out both ways along the cross passage.
+      const st = 0.2, key = (i, j) => i + "," + j, seen = new Set([key(-833, 57)]), queue = [[-833, 57]];
+      while (queue.length) {
+        const [i, j] = queue.pop();
+        for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+          const [x, z] = [(i + a) * st, (j + b) * st], k = key(i + a, j + b);
+          if (x < -215 || x > -120 || z < -40 || z > 50 || seen.has(k) || !world.walkable(x, z) || !world.canStep(i * st, j * st, x, z)) continue;
+          seen.add(k); queue.push([i + a, j + b]);
+        }
+      }
+      const reached = (x, z) => seen.has(key(Math.round(x / st), Math.round(z / st)));
+      counts.sealed = 0; // South of z 16, 0.6 m2 of slivers under the east house's porch are older than this work.
+      for (let i = -910; i < -660; i++) for (let j = -60; j < 80; j++) if (!seen.has(key(i, j)) && world.walkable(i * st, j * st)) { if (!counts.sealed++) faults.push(["sealed-off ground", near(i * st), near(j * st)]); }
+      for (const [name, p] of Object.entries({ "passage, north": G(-6, -29), "passage, south": G(7, -29) })) if (!reached(...p)) faults.push(["cut off", name, ...p.map(near)]);
       // Walls, leaves, bed, steps and the private patio are closed.
       const solid = { "left pier": G(-0.1, 0), "right pier": G(opening.width + 0.1, 0), "left leaf": G(0.04, -0.35), "right leaf": G(opening.width - 0.04, -0.35),
         "lane wall": G(-0.1, -1.6), "low wall": G(2.1, 0), bed: W(3.3, 0.2), steps: W(3.8, 0.8), patio: W(2.4, 1.2), door: W(1.8, 0.1), "garden wall": W(2.9, -0.1) };
@@ -66,12 +90,63 @@ const { chromium } = require("playwright");
       // 2. Paving drawn where it is walked, at the walked height.
       const ray = new T.Raycaster(), floors = ["stone", "margin"].map(part);
       floors.forEach((m) => { m.material.side = T.DoubleSide; });
-      for (let s = -0.6; s < 2; s += 0.2) for (let c = -9.6; c < 1.6; c += 0.2) {
+      for (let s = -0.6; s < 2; s += 0.2) for (let c = -31; c < 1.6; c += 0.2) {
         const [x, z] = G(s, c);
         if (!world.walkable(x, z) || (c > 0 && s > 1.4)) continue; // the older path stone takes over beside the east house
         ray.set(new T.Vector3(x, 1.5, z), new T.Vector3(0, -1, 0));
         const hit = ray.intersectObjects(floors, false)[0];
         if (!hit || Math.abs(hit.point.y - world.groundY(x, z)) > 0.03 || hit.face.normal.y < 0.9) faults.push(["floor", near(s), near(c), hit && near(hit.point.y)]);
+      }
+
+      // What the gate shows: finished floor, walls or planting. Never the bare outer ground or the aerial sheet.
+      const drawn = [], bare = /^ground$/, both = new T.MeshBasicMaterial({ side: T.DoubleSide });
+      /** Only the triangles about the gate and lane, in blocks of a few metres: the resort's meshes are too big to cast at. */
+      const nearby = (o) => {
+        o.updateWorldMatrix(true, false);
+        const pos = o.geometry.getAttribute("position"), ix = o.geometry.index, blocks = new Map(), p = [0, 1, 2].map(() => new T.Vector3());
+        for (let i = 0; i < ix.count; i += 3) {
+          p.forEach((q, j) => q.fromBufferAttribute(pos, ix.getX(i + j)).applyMatrix4(o.matrixWorld));
+          const [x0, x1, z0, z1] = [Math.min(...p.map((q) => q.x)), Math.max(...p.map((q) => q.x)), Math.min(...p.map((q) => q.z)), Math.max(...p.map((q) => q.z))];
+          if (x1 < -172 || x0 > -125 || z1 < -25 || z0 > 14) continue;
+          const k = x1 - x0 > 8 || z1 - z0 > 8 ? "wide" : Math.floor(x0 / 3) + "," + Math.floor(z0 / 3);
+          if (!blocks.has(k)) blocks.set(k, []);
+          for (const q of p) blocks.get(k).push(q.x, q.y, q.z);
+        }
+        return [...blocks.values()].map((list) => { const m = new T.Mesh(new T.BufferGeometry().setAttribute("position", new T.Float32BufferAttribute(list, 3)), both); m.name = o.name; return m; });
+      };
+      world.group.traverse((o) => { if (o.isMesh && !o.isInstancedMesh && o.geometry.index) drawn.push(...nearby(o)); });
+      const sight = (eye, floor = plan.gardenFloor) => {
+        let bad = 0, n = 0;
+        for (let s = 0.08; s < opening.width; s += 0.12) for (let y = 0.1; y < 2; y += 0.12) {
+          const [x, z] = G(s, 0), from = new T.Vector3(eye[0], eye[1], eye[2]), d = new T.Vector3(x, y, z).sub(from).normalize();
+          ray.set(from, d);
+          const hit = ray.intersectObjects(drawn, false)[0];
+          n++;
+          if (!hit) { if (d.y < 0) bad++; continue; }
+          if (bare.test(hit.object.name)) { bad++; continue; }
+          for (let t = 0.5; t < hit.distance - 0.1; t += 0.2) {
+            const q = from.clone().addScaledVector(d, t);
+            if (!floor(q.x, q.z) && world.onBase(q.x, q.z) && q.y < world.groundY(q.x, q.z)) { bad++; break; }
+          }
+        }
+        return [bad, n];
+      };
+      const eyes = { NP10: [-166.2, 1.62, 12.4], "2 m in front": [...G(mid, 2)].toSpliced(1, 0, 1.62), "left of the gate": [...G(0.2, 1.3)].toSpliced(1, 0, 1.62), "right of the gate": [...G(1.4, 1.3)].toSpliced(1, 0, 1.62) };
+      counts.sightlines = 0;
+      for (const [name, eye] of Object.entries(eyes)) { const [bad, n] = sight(eye); counts.sightlines += n; if (bad) faults.push(["unfinished ground seen through the gate from", name, bad, "of", n]); }
+
+      // The corner house: brown shutters where IMG_2205 has them, and nothing generated on either face.
+      const { northFront } = await import("/src/pilot/areas/NP2/plan.ts");
+      counts.openings = 0;
+      for (const [a, b] of [[[-166.83, -0.9], [-164.15, 3.54]], [[-164.15, 3.54], [-156.41, -1.14]]]) {
+        const side = northFront(a, b), l = Math.hypot(b[0] - a[0], b[1] - a[1]), d = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], out = [-d[1], d[0]];
+        if (!side?.front) { faults.push(["corner house front missing"]); continue; }
+        const shot = (u, y) => { ray.set(new T.Vector3(a[0] + d[0] * u + out[0] * 2, y, a[1] + d[1] * u + out[1] * 2), new T.Vector3(-out[0], 0, -out[1])); return ray.intersectObjects(drawn, false)[0]; };
+        for (const o of side.front.openings) { const hit = shot(o.u + 0.1, o.top - 0.6); if (hit && /^timber/.test(hit.object.name)) counts.openings++; else faults.push(["no shutter", side.front.id, o.u, hit?.object.name]); }
+        for (let u = 0.45; u < l; u += 0.12) for (let y = 2.8; y < 5.8; y += 0.12) {
+          const hit = shot(u, y), inside = side.front.openings.some((o) => Math.abs(u - o.u) < o.width / 2 + 0.2 && y > o.y - 0.15 && y < o.top + 0.1);
+          if (!inside && hit && !/^(stucco|painted|NP4)/.test(hit.object.name)) { faults.push(["generated detail on the corner house", hit.object.name, near(u), near(y)]); y = 9; }
+        }
       }
 
       // 3. Grounding. Each connected piece touches the ground or another grounded piece, and the creeper runs from soil to wall top.

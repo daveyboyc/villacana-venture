@@ -18,7 +18,9 @@ export const wallTop = 2.22;
 export const door = { s: [1.42, 2.2] as P2, sill: 0.4, head: 2.28, rise: 0.14 };
 /** Opening, head and leaves. Both leaves stand open against the lane's walls. */
 export const opening = { width: 1.52, spring: 2.08, rise: 0.26, deep: [-0.15, 0.13] as P2, leaf: 0.64, high: 1.98 };
-export const LANE = { width: 2.04, wall: 2.6, paved: 10.2, top: 1.92 };
+export const LANE = { width: 2.04, wall: 2.6, top: 1.92 };
+/** Where the lane meets the cross passage, and the far side of that passage, read off the aerial. */
+export const passage = { near: -25.6, far: -32.5, s: [-1.8, 3.2] as P2 };
 export const low = { to: 2.36, top: 1.72 };
 export const cover = { at: [-163.72, 9.95] as P2, r: 0.29 };
 
@@ -35,29 +37,42 @@ export const patio: P2[] = [corner, plinthEnd, toWorld(wall, steps.s[0], steps.c
 const dx = plinthEnd[0] - corner[0], dz = plinthEnd[1] - corner[1], l = Math.hypot(dx, dz), inset = 0.44;
 const along = (s: number): P2 => [corner[0] + (dx * s - dz * -inset) / l, corner[1] + (dz * s - dx * inset) / l];
 /** The clipped hedge carries on to the step. */
-export const hedge = { from: along(0.05), to: along(l - 0.14), height: 1.5, depth: 0.62 };
+export const hedge = { from: along(0.05), to: along(l - 0.14), height: 1.5, depth: 0.62, leaf: 0.072 };
+/** Inferred. The aerial shows a planted garden along the lane's north side, from the end of its wall to the passage. */
+export const laneHedge = { from: toWorld(gate, -0.42, -LANE.wall - 0.05), to: toWorld(gate, -0.42, passage.near + 0.2), height: 1.85, depth: 0.66, leaf: 0.072 };
 
 /** The mapped faces either side of the lane: the east house, then the north row back to the wall. */
 const eastFace: P2[] = [EAST, [-160.33, 8.53], [-156.64, 6.31], [-156.86, 5.97], [-152.6, 3.41]], rowEnd: P2 = [-156.41, -1.14];
+const G = (s: number, c: number) => toWorld(gate, s, c), { near, far } = passage, houses = eastFace.slice(1).reverse();
+/** Lane and cross passage, on from the gate. */
+const beyond: P2[] = [G(passage.s[0], near), G(passage.s[0], far), G(passage.s[1], far), G(passage.s[1], near), G(LANE.width, near), G(LANE.width, -15), G(2.3, -13.8), G(2.3, -10.6), ...houses, EAST];
 /** Crazy paving from the plinth to the gate, and the lane behind it. No photo shows the lane's floor: it is inferred. */
 export const paving: P2[][] = [
   [[-167.21, 8.95], corner, plinthEnd, toWorld(wall, steps.s[1], 0), HINGE, toWorld(gate, 0, -0.15), toWorld(gate, LANE.width, -0.15),
     toWorld(gate, low.to, -0.15), toWorld(gate, low.to, 0.3), [-164.9, 9.75], [-167.21, 9.5]],
-  [toWorld(gate, 0, -0.15), toWorld(gate, 0, -LANE.paved), eastFace[4], eastFace[3], eastFace[2], eastFace[1], EAST, toWorld(gate, LANE.width, -0.15)],
+  [G(0, -0.15), G(0, near), ...beyond, G(LANE.width, -0.15)],
 ];
-export const margin: P2[] = [HOUSE, rowEnd, eastFace[4], ...[3, 2, 1, 0].map((i) => eastFace[i]), HINGE];
+/** Garden soil north of the lane: behind the side door and under the hedge. */
+export const margin: P2[] = [HOUSE, rowEnd, G(-0.8, -9.6), G(-0.8, near), G(0, near), HINGE];
 
-/** Private: the patio, its steps and the planted bed. */
-const closed: P2[] = [corner, plinthEnd, toWorld(wall, steps.s[1], 0), toWorld(wall, wallEnd, 0), HOUSE, back];
-export const isabelClosed = (x: number, z: number) => x > -165 && x < -162 && z > 3 && z < 9 && pointInPoly(x, z, closed);
+/**
+ * Private ground, closed on purpose. The north row's raised patios, from the plinth's edge to the house walls, with
+ * this patio, its steps and the planted bed; and the garden court behind the side door. Visitors keep the path below.
+ */
+const row: P2[] = [[-165.5, 1.3], [-166.83, -0.9], [-170.69, 1.45], [-171.27, 0.53], [-174.66, 2.51], [-174.06, 3.53], [-181.78, 8.14]];
+export const closed: P2[][] = [
+  [...(plinth.outline.slice(0, 8) as P2[]), plinthEnd, toWorld(wall, steps.s[1], 0), toWorld(wall, wallEnd, 0), HOUSE, ...row],
+  [HOUSE, rowEnd, G(-0.8, -9.6), G(-0.05, -9.6), HINGE],
+];
+export const isabelClosed = (x: number, z: number) => x > -182 && x < -153 && z > -2 && z < 10.3 && closed.some((ring) => pointInPoly(x, z, ring));
 
 /**
  * Ground this world draws itself: the path, lawn and paving from the north patios round to Calle Elena's gateway, the
- * east house's patio and the lane between the two houses. Visitors could already walk here, on the coarse aerial sheet
- * about 0.8 m up. Nothing new opens: the same collision decides, and only the floor under it changes.
+ * east house's patio, the lane between the two houses and the crossing at its far end. Visitors could already walk
+ * here, on the coarse aerial sheet about 0.8 m up. Nothing new opens: the same collision decides, and only the floor under it changes.
  */
 export const garden: P2[] = [
   [-178, 10.2], [-176.3, 10.18], [-173.6, 9.93], [-169, 9.2], [-167.21, 8.97], corner, plinthEnd, HINGE,
-  HOUSE, rowEnd, eastFace[4], eastFace[3], eastFace[2], eastFace[1], EAST, EAST_END, [-155.95, 26.52], [-160, 29.5], [-178, 29.5],
+  HOUSE, rowEnd, G(-0.8, -9.6), G(-0.8, near), ...beyond, EAST_END, [-155.95, 26.52], [-160, 29.5], [-178, 29.5],
 ];
-export const gardenFloor = (x: number, z: number) => x > -178 && x < -151 && z > -2 && z < 29.5 && pointInPoly(x, z, garden);
+export const gardenFloor = (x: number, z: number) => x > -178 && x < -132 && z > -13 && z < 29.5 && pointInPoly(x, z, garden);

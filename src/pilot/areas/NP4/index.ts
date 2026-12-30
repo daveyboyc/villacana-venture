@@ -186,7 +186,7 @@ export function buildIsabelGate(M: Mats): Group {
   add("iron", iron, M.ironBlack, true);
   add("clay", clay, M.pot);
   add("stone", stone, patioStone(), false, false);
-  add("margin", gravel, M.junctionStone, false, false);
+  add("margin", gravel, M.soilMound, false, false);
   add("patio", tread, northPatioStone(), false, false);
   add("soil", soil, M.soilMound, false, false);
   add("door", wood, M.timber);

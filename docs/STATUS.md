@@ -7,7 +7,7 @@ Updated 29 December 2026. The coordinator is not scheduled yet.
 
 ## North Pool, Calle Isabel gate · #802
 
-[Draft #802](https://github.com/daveyboyc/villacana-venture/pull/802) builds the iron gate, creeper wall and steps in the pool's north-east corner, and keeps the lawn and path drawn as you walk there. [Photos beside before and after](reviews/north-isabel-gate-802/README.md). Positions are estimated and the lane floor is inferred. No change to the area grade.
+[Draft #802](https://github.com/daveyboyc/villacana-venture/pull/802) builds the iron gate, creeper wall and steps in the pool's north-east corner, and keeps the lawn and path drawn as you walk there. The corner house has its photographed shutters, bays and balcony, and the north row's private patios are closed to visitors. [Photos beside before and after](reviews/north-isabel-gate-802/README.md). Positions are estimated and the lane floor is inferred. No change to the area grade.
 
 ## North Pool alley gate · #801
 

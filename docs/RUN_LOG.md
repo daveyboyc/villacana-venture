@@ -49,6 +49,8 @@ From run 1 (25 December 2026):
 
 [Draft #802](https://github.com/daveyboyc/villacana-venture/pull/802) closes the gap in the north-east corner. Most of the visible fault was the floor: anywhere without an authored walk, Afterlight hides its own ground and shows the aerial sheet. `world.ownFloor` lets an area keep its drawn ground without opening or closing anything. After #801's review, the check also compares new work with generated house detail. It caught a wall running into a porch column.
 
+The first independent review failed it on three points: unfinished ground seen through the gate, generated windows beside it, and 62 m² of patios cut off while the notes said nothing was. The fixes carry the lane to its far crossing, build the photographed openings and close the private ground on purpose. Lesson: compare the set of reachable cells with main, and look through every new opening as well as at it.
+
 ### North Pool · #801 · alley gate
 
 [Draft #801](https://github.com/daveyboyc/villacana-venture/pull/801) replaces a hoop over bare ground with the photographed gate junction. Two faults were invisible to type checks: the Elena renderer skips plain three.js materials without an error, and the coarse terrain sheet rose through a new floor when seen from fallback ground. `check_north_alley.cjs` now fails on the first. A new `floorAbove` hook on the world prevents the second.
