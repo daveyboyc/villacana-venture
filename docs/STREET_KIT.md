@@ -31,7 +31,7 @@ Use the scene group's metres. In E2, x runs east along Eva and z toward Jorge. I
 | window, door | Arched hood, recessed glazing, grille and sill, or shuttered double leaf with threshold. Width sets the opening. Mount against a shell. |
 | gate, arch | Closed iron bars between piers or an open arch with 0.25 m jambs. Width spans the opening and jambs for arches. Never infer access. |
 | balcony, lamp | Returned iron rail and slab or bracket lantern. Height sets the floor or mount level. |
-| cottage, terrace, gallery | One-storey door and grille, two-storey terrace with shutters, or arched entrance and glazed balcony. Narrow bays use a single axis. |
+| cottage, terrace, gallery | One-storey door and grille, two-storey terrace with shutters, or arched entrance and glazed balcony. Narrow bays use a single axis. Narrow terraces have upper shutters instead of a projecting balcony. |
 
 Use the three layouts in `fronts`. Each zero-based edge is divided equally in ring order. Adjacent bays alternate hands. A front claims the entire edge. Keep plain walls that evidence requires, traced openings, bespoke work, protected areas and previous reviews intact. The facade sits against an opaque existing shell. Recesses do not make interiors. Put specific fittings in `pieces`. Grounded pieces extend to the low side or follow grade. Large height changes require separate runs. The solid batch uses Afterlight's upright triangle clearance, leaving overhead work, leaves and the arch opening clear. Textured slats and tiles share separate batches. Inspect the actual scene for collisions, including private approaches.
 
