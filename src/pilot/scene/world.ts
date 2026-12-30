@@ -24,6 +24,8 @@ import { gateObstacles } from "../areas/MP2/gate";
 import { buildNorthPoolSides } from "../areas/NP2";
 import { buildAlleyGate } from "../areas/NP3";
 import { alleyWalk, floorAbove } from "../areas/NP3/plan";
+import { buildWestPath } from "../areas/NP5";
+import { westOnly, westPath } from "../areas/NP5/plan";
 import { frontageWalk, local as frontageLocal, sections as laneSections } from "../areas/MP2/plan";
 import { landingEnd } from "../areas/MP1/grade";
 import { buildW1 } from "../areas/W1";
@@ -195,6 +197,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   group.add(buildPatios(M));
   group.add(buildNorthPoolSides(M));
   group.add(buildAlleyGate(M));
+  group.add(buildWestPath(M));
   group.add(buildWestFronts(M));
   strip(RAMP, RUN, b0Run, -1.12, 1.12, RISE);
   // Intersect each side of the oblique Miguel passage with the south
@@ -271,7 +274,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     if (!ok && x > -137.65 && x < -119.7 && z > 85.8 && z < 99.3) {
       ok = onPoolDeck(x,z) || (x > -137.58 + Math.max(0,z-89.43)*0.45 && x < -121 && z > 86.3 && z < 98);
     }
-    if (onNorthPath(x,z) || onSouthPath(x,z)) ok = true;
+    if (onNorthPath(x,z) || onSouthPath(x,z) || westPath(x,z)) ok = true;
     const [stair, offset] = toLocal(SIDE_STAIR,x,z);
     if (stair >= -0.56 && stair < landingEnd - 0.22 && Math.abs(offset) < 0.31) ok = true;
     const [eva,side] = toLocal(EVA,x,z);
@@ -377,6 +380,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   const emitters = [...foliage.emitters, { x: MIDDLE_C[0], z: MIDDLE_C[1], kind: "pool" }, { x: POOL_C[0], z: POOL_C[1], kind: "pool" }];
   const reserved = (x: number, z: number) => {
     if (x3Blocked(x, z) || patioWalk(x, z) === false || alleyWalk(x, z) === false || atElenaCornerBed(x, z)) return true;
+    if (westOnly(x, z)) return true;
     // #789 treats the eight enclosed patios as off-route even when
     // their scenery is disabled or fails to mount.
     if (westPatios.patios.some(p => pointInPoly(x, z, p.ring as P2[]))) return true;

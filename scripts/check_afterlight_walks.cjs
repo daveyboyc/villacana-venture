@@ -10,6 +10,7 @@ const walks = {
   elena: "pilot_elena.cjs", // Calle Elena, north pool, Cervantes and the middle pool
   "middle-pool": "check_middle_pool_circuit.cjs", // the stone path from the south gate round to the east gate
   "north-alley": "check_north_alley.cjs", // the alley gate: grounding, overlaps and the way through
+  "west-path": "check_west_path.cjs", // the north pool's west path: joined to the pool walk, on the drawn floor, wall and sign
   joins: "pilot_joins.cjs", // the loop round the whole resort, through every join
   eva: "pilot_E2.cjs",
   jorge: "pilot_J2.cjs",
