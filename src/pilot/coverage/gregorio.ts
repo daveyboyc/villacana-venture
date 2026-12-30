@@ -8,6 +8,7 @@ import { BOOM_HEIGHT, BOOM_DEPTH, REST_POST } from "../../car-park-barrier";
 import type { P2 } from "../util/geom";
 import { MeshBuilder } from "../util/mesh";
 import { siteY } from "../../terrain";
+import { luzTie } from "./gregorioFloor";
 import { B0_OFFSET } from "../areas/X3/plan";
 
 // Base draws the driveway beside raised Loira asphalt. X3 drops its terrain
@@ -89,7 +90,10 @@ export async function addGregorio(stage: Scene, shared: Set<object>, terrain: Ob
     if (!(part instanceof Mesh)) return;
     part.geometry.computeBoundingBox();
     const { min, max } = part.geometry.boundingBox!;
-    const pad = 0.04;
+    // The projecting camper arrow is narrower than the player. Keep the
+    // same shoulder clearance as drawnSolids at its board and post so
+    // there is no stranded foothold between the sign and the boundary.
+    const pad = part.parent === sign ? 0.04 : 0.23;
     solids.push([[min.x-pad,min.z-pad], [max.x+pad,min.z-pad],
       [max.x+pad,max.z+pad], [min.x-pad,max.z+pad]].map(([u,v]): P2 => {
       const { x, z } = new Vector3(u,0,v).applyMatrix4(part.matrixWorld);
@@ -102,6 +106,12 @@ export async function addGregorio(stage: Scene, shared: Set<object>, terrain: Ob
     floor.userData.referenceSurface = true;
     floor.userData.noBatch = true;
   }
+  const luz = group.getObjectByName(data.calleDeLaLuz.id) as Mesh;
+  const position = luz.geometry.attributes.position;
+  for (let j = 0; j < position.count; j++) {
+    position.setY(j, position.getY(j) - luzTie(position.getX(j), position.getZ(j)));
+  }
+  luz.geometry.computeVertexNormals();
   group.add(closeEdges(floors));
   const ray = new Raycaster();
   ray.ray.direction.set(0, -1, 0);

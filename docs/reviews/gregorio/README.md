@@ -17,3 +17,18 @@ The existing two trees and three palms were the only Gregorio rows in northLanes
 The first pass showed the aerial through the forecourt on the fallback walk. The visual backing now uses the existing floorAbove hook under these four draped surfaces only. The first comparison also caught unseated sign and barrier parts and passage through the projecting camper arrow. Local backing plates, mounting brackets and a bed under the rest plate support the kit. Collision follows the oriented sign components only. Access, Loira road grades and the surveyed boundary remain unchanged.
 
 Run the local support and access checks with Vite at port 4640 using `PILOT_BASE=http://127.0.0.1:4640 node scripts/coverage/gregorio.cjs`. Check the phone approach and reverse independently before deciding placement or finish.
+
+## Follow-up phone comparison
+
+| Public pose on X3C | Base | Afterlight |
+| --- | --- | --- |
+| -117,-68,310,4 | ![](base-front.jpg) | ![](port-front.jpg) |
+| -115,-69,279,4 | ![](base-sign.jpg) | ![](port-sign.jpg) |
+| -106,-74.5,289,4 | ![](base-road.jpg) | ![](port-road.jpg) |
+| -107.8,-61.9,307,4 | ![](base-entry.jpg) | ![](port-entry.jpg) |
+
+The setts now reach the public-side mouth without the first pass's aerial bleed. The road end blends to X3's paving datum over its first 2.5 m, clear of the painted kerb and barrier. A dark section remains visible at the truncated Luz edge against the lower X3 terrain. The continuous outer Loira surface and distant northern context are incomplete on main. No road extension, ramp traversal or exact match is implied.
+
+The first sign collision left a 0.16 m² pocket beside the camper arrow on the 40 cm survey. Its centre was 19 cm from the projecting board. The revised post and board clearance uses the existing 23 cm shoulder radius. The phone pass above predates this collision-only adjustment. The local regression rechecked the affected point and all six public starts afterwards.
+
+[Western approach](west.jpg) and [Bolivia return](return.jpg) from 764aef9 show nearby routes before the final apron adjustment. The [Base overview](base-whole.jpg) and [Afterlight overview](port-overview.jpg) are elevated inspection renders with different crops, not visitor starts. The terrain limits beyond the restaurant are visible from above. Check the actual approach with controls before passing the change.

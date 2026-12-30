@@ -62,6 +62,7 @@ async function check() {
   for (const [x,z] of publicSide) assert(world.walkable(x,z), "road " + [x,z]);
   for (const [x,z] of restricted) assert(!world.walkable(x,z), "private " + [x,z]);
   assert(base.blocked(-125.785,-69.082), "camper arrow");
+  assert(base.blocked(-126,-69.2), "camper arrow shoulder clearance");
   assert(world.floorAbove(-130,-76) !== undefined, "missing paving cover");
   base.leave();
   assert(!find("gregorio-exterior"), "stale Gregorio after leaving");
