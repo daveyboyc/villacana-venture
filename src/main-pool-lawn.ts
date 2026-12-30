@@ -123,7 +123,7 @@ function box(name: string, w: number, h: number, d: number, material: THREE.Mate
  * four-petal motif and small ochre centres, read as a dark blue band under each pale nosing. One
  * canvas is one tile; the material repeats it along each riser.
  */
-function riserTexture(): THREE.CanvasTexture {
+export function riserTexture(): THREE.CanvasTexture {
   const c = document.createElement("canvas"); c.width = c.height = 64;
   const g = c.getContext("2d")!;
   g.fillStyle = "#1f3c8c"; g.fillRect(0, 0, 64, 64);

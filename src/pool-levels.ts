@@ -46,8 +46,8 @@ export function lowerTerrainY(_x:number,_z:number):number {
   return LOWER_POOL_Y;
 }
 
-export function poolGroundY(x:number,z:number):number {
-  for(const access of poolAccess) {
+export function poolGroundY(x:number,z:number,approaches = poolAccess):number {
+  for(const access of approaches) {
     // A flight may bend: find the nearest stretch of its centre line and how far down it that is.
     let nearest=Infinity,walked=0,before=0;
     for(let i=0;i<access.points.length-1;i++) {
@@ -81,9 +81,9 @@ export function accessSection(access:{points:Vec2[];width:number},t:number):{c:V
 }
 
 /** Solid footprints of the walls down each side of every flight, so the player cannot step off the side. */
-export function accessWallRings():Vec2[][] {
+export function accessWallRings(approaches = poolAccess):Vec2[][] {
   const rings:Vec2[][]=[];
-  for(const access of poolAccess) {
+  for(const access of approaches) {
     const pieces=Math.max(access.count,8);
     for(let i=0;i<pieces;i++) {
       const A=accessSection(access,i/pieces),B=accessSection(access,(i+1)/pieces);

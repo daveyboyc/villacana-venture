@@ -1,5 +1,5 @@
 import { baseLayer } from "../../coverage/baseLoader";
-import { mainFittings, poolPine, shopFront } from "../../coverage/poolFamilies";
+import { clubhouse, mainFittings, poolPine, poolSteps, shopFront } from "../../coverage/poolFamilies";
 import { coastHouses, southeastRow } from "../../coverage/houseBlocks";
 import { southGarden } from "../L3";
 import { addBeach } from "../B3";
@@ -235,7 +235,7 @@ export async function buildCoast(
   return {
     group,
     base: baseLayer(group, [
-      poolPine, mainFittings, shopFront(group),
+      poolPine, mainFittings, clubhouse, poolSteps, shopFront(group),
       // Continue the existing lawn from its last vertex row under the rear houses only.
       {
         id: southeastRow.id + "-ground", standardMaterials: true,

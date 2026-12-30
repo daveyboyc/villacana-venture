@@ -66,7 +66,8 @@ export const north = poolPlan({
 export const middle = poolPlan({
   id: "middle", centre: [-128.57,91.95], water: middleWater, deck: middleDeck, depths: [1.78,0.90],
   ladders: [[[-134.86,92.71],[-134.94,92.21],[-134.17,92.55]]],
-  steps: { start: [-125.17,87.38], forward: [0.25,0.968], bend: [-124.56,89.45] },
+  // #803. IMG_2195 shows curved steps, but does not fix them at this
+  // shoulder. Omit the disputed flight, rails and sockets together.
   // IMG_2193, 2194 and 2679. East lobe shower positions estimated within about 1 m.
   showers: [[-121.7,90.21],[-121.7,90.59]],
   // IMG_2332 and 2713. Dark drain and separate pale inspection cover.
