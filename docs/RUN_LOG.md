@@ -49,6 +49,10 @@ From run 1 (25 December 2026):
 
 Extracted the Elena bays and end levels, mounted the numbered registry spans and Silvia, and adapted the existing Miguel and Jorge 39–67 passages. Ground rays caught a mismatch at the Cervantes landing. The view along tun-005 showed outdoor awnings through the wall. Both have regression checks in the [tunnel test](../scripts/coverage/tunnels.cjs). [Placement limits and render instructions](reviews/tunnel-kit/README.md). The first review found that axial checks missed an inaccessible approach and the camera-local ground sheet. Extend the probes past both ends, include the rendered backing mesh and sample the sun’s depth map. Silvia uses per-material batches. The second review showed that a mesh can exist behind another wall. Check the first hit from eye level and the ground support under each arch foot. The revised draft needs independent review.
 
+### North Pool · #815 · west path and terrace floor
+
+[Draft #815](https://github.com/daveyboyc/villacana-venture/pull/815) finishes work another session left on `wip/west-pool-path`. Its handoff note listed what was untested, which made it quick to pick up. The terrace finishes are painted on the existing floor, so nothing was added to the scene. The lawn south of the deck looked like the same fault, but a hedge and a wall stand in the way there, so it was left out.
+
 ### 30 December 2026 · South Pool lamp · #805
 
 Villacana merged main at 659e5d8a into the draft, moved the lamp clear of the steps, removed flowers on the bare return and lowered the opposite border. [The two lawn views and the gate](reviews/pilot/L3-garden/README.md) now have visibility tests for both post and cap. The earlier gate-only test missed the block from the lawn. Keep the pixel offsets and all 23 unsigned estimates open for independent review.

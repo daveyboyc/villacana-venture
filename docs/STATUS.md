@@ -9,6 +9,10 @@ Updated 29 December 2026. The coordinator is not scheduled yet.
 
 [Draft #807](https://github.com/daveyboyc/villacana-venture/pull/807) shares Elena’s tunnel components with the placed passages. The [inventory and checks](reviews/tunnel-kit/README.md) distinguish registry outlines from confirmed photo identities. The first review returned the draft for fixes to passage shadows, Silvia’s approaches and the six bare interiors. The second review led to shallower shutter recesses and supported arch ends at the alley and Cervantes. The fittings and approach grades remain inferred. No area grade or access approval changes.
 
+## North Pool, west path and terrace floor · #815
+
+[Draft #815](https://github.com/daveyboyc/villacana-venture/pull/815) opens the path and lawn west of the pool, which were cut off. It draws the terrace wall as one smooth curve, adds the no-dogs sign, and lays the terrace with the photographed lawn and terracotta patio. The terrace and its stair stay closed. [Photos beside before and after](reviews/north-west-path/README.md). Floor edges are estimated and `north-west-terrace-extents` stays open. No change to the area grade.
+
 ## Middle Pool play notes · [draft #806](https://github.com/daveyboyc/villacana-venture/pull/806)
 
 | Note | Afterlight change | Same-camera evidence |
