@@ -1,3 +1,4 @@
+import { gardenFootprints, gardenObjects } from "./garden";
 import { borders } from "./planting";
 import { frontGround, frontMassing, frontObstacles, massingGeometry, southFronts } from "./fronts";
 import { frontPlanting, plantObstacles } from "./frontPlanting";
@@ -12,6 +13,7 @@ import {
   approachSurface,
   DALI_SURFACE,
 } from "../../../door-sills";
+import { shapeOf } from "../../../mesh-kit";
 import { photoTexture, surfaceTexture } from "../../../materials";
 import { poolLevelPoint } from "../../../pool-levels";
 import { outlineRing, surfaceGeometry, smoothLine } from "../../../smooth-path";
@@ -35,11 +37,6 @@ const { length: L, halfWidth: H } = SOUTH_POOL_PASSAGE;
 const lawns = plan.lawns.map((r) => r.map(poolLevelPoint));
 const paths = plan.paths.map((r) => r.map(poolLevelPoint));
 const walls = plan.walls.map((r) => r.map(poolLevelPoint));
-// The traced end falls inside the deck margin. Terminate the soft return
-// 1.5 m along the same line, retaining the unmeasured west opening.
-walls[1][0] = walls[1][0].map(
-  (v, i) => v + 0.44 * (walls[1][1][i] - v),
-) as Vec2;
 const palm: Vec2 = [-109.4, 173.3];
 /** Ground behind the south garden that no other surface covers, as far as the lanes round the north row. */
 const HINTERLAND: Vec2[] = [[-132, 128], [-84, 128], [-84, 148], [-70, 148], [-70, 166], [-84, 166], [-84, 181], [-104, 181], [-104, 201], [-132, 201]];
@@ -114,11 +111,13 @@ export function southGarden(map: Skeleton, inland: Height) {
     if (south.apron(x, z)) return deckY;
     return inland(x, z) + (atPath(x, z) ? 0.028 : 0);
   }
-  const projections = [...frontObstacles(map), ...plantObstacles(map)];
+  const projections = [...frontObstacles(map), ...plantObstacles(map), ...gardenFootprints];
+  const atObject = (x: number, z: number) =>
+    gardenFootprints.some(r => pointInPoly(x, z, r) || distToPolyline(x, z, [...r, r[0]]) < 0.3);
   function reserved(x: number, z: number) {
     if (!near(x, z)) return false;
     const [s, q] = local(x, z);
-    return (s >= -FOOT && s <= apronEnd && Math.abs(q) < 1.5) ||
+    return atObject(x, z) || (s >= -FOOT && s <= apronEnd && Math.abs(q) < 1.5) ||
       south.apron(x, z) || lawns.some(r => pointInPoly(x, z, r)) || atPath(x, z) ||
       walls.some(line => distToPolyline(x, z, line) < 0.56);
   }
@@ -186,8 +185,7 @@ export function southGarden(map: Skeleton, inland: Height) {
       return mesh;
     };
     // Replace just the solid context shell, retaining its registry outline.
-    const solid = group.getObjectByName(host.id)!;
-    solid.removeFromParent();
+    group.getObjectByName(host.id)?.removeFromParent();
     const extrude = (
       ring: Vec2[],
       holes: Vec2[][],
@@ -196,9 +194,7 @@ export function southGarden(map: Skeleton, inland: Height) {
       m: T.Material,
       name: string,
     ) => {
-      const v = (r: Vec2[]) => r.map(([x, z]) => new T.Vector2(x, -z));
-      const shape = new T.Shape(v(ring));
-      shape.holes = holes.map((r) => new T.Path(v(r)));
+      const shape = shapeOf(ring, holes);
       const geo = new T.ExtrudeGeometry(shape, {
         depth: h,
         bevelEnabled: false,
@@ -312,7 +308,8 @@ export function southGarden(map: Skeleton, inland: Height) {
         ground,
         0.23 + DALI_SURFACE + 0.1, // down to the garden ground outside
       );
-    for (const line of walls) edge(smoothLine(line), 0.63, 0.37, inland);
+    for (const [i, line] of walls.entries())
+      edge(smoothLine(line), i === plan.arcadeBed.wall ? 0.44 : 0.63, 0.37, inland);
     for (const line of paths)
       add(
         "garden-path",
@@ -349,6 +346,16 @@ export function southGarden(map: Skeleton, inland: Height) {
         map: photoTexture("crazy-paving"),
       }),
     );
+    // Outside the lawn polygon the coastal backing can be 7 cm below
+    // the analytic survey. Rest the feet on the actual drawn triangles.
+    const groundMeshes = ["south-lawn", "north-row-terrace", "south-hinterland", "paseo-inland-ground"]
+      .map(name => stage.getObjectByName(name) ?? group.getObjectByName(name))
+      .filter((o): o is T.Object3D => !!o);
+    const ray = new T.Raycaster(new T.Vector3(), new T.Vector3(0, -1, 0));
+    stage.add(gardenObjects((x, z) => {
+      ray.ray.origin.set(x, 10, z);
+      return ray.intersectObjects(groundMeshes, false)[0]?.point.y ?? inland(x, z);
+    }));
     const tree = tallPalm({ height: 8, seed: 2188 });
     tree.position.set(palm[0], inland(...palm), palm[1]);
     stage.add(tree);

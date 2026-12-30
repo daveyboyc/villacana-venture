@@ -114,8 +114,92 @@ const assert = require("node:assert/strict");
           failures.push(["deck", x, z]);
       if (hit(...pool.centre)?.object.name !== "south-water")
         failures.push("buried water");
+      const { extendGround } = await import("/src/pilot/baseGround.ts");
+      const { pointInRing } = await import("/src/geom.ts");
+      const { default: boundary } = await import("/data/walkable_boundary.json");
+      const { default: layout } = await import("/data/south_pool.json");
+      const { garden } = await import("/data/south_pool_garden.json");
+      const { gardenFootprints } = await import("/src/pilot/areas/L3/garden.ts");
+      const { poolLevelPoint } = await import("/src/pool-levels.ts");
+      const { passageLocal } = await import("/src/south-pool-passage.ts");
+      const { plantObstacles } = await import("/src/pilot/areas/L3/frontPlanting.ts");
+      const { frontObstacles } = await import("/src/pilot/areas/L3/fronts.ts");
+      const { default: polygons } = await import("/node_modules/polygon-clipping/dist/polygon-clipping.esm.js");
+      const { Box3 } = await import("/node_modules/three/build/three.module.js");
+      await extendGround("coast", w);
+      const objects = w.group.getObjectByName("south-garden-objects");
+      const obstacles = [...plantObstacles(map), ...frontObstacles(map), pool.deck,
+        ...map.buildings.filter(b => b.floors && b.ring.some(([x,z]) => x < -55 && z > 150)).map(b => b.ring)];
+      const ground = ["south-lawn", "north-row-terrace", "paseo-inland-ground", "south-hinterland"]
+        .map(n => w.group.getObjectByName(n));
+      const support = (x, z) => {
+        ray.ray.origin.set(x, 10, z);
+        return ray.intersectObjects(ground, false)[0]?.point.y ?? -99;
+      };
+      // Test the rendered parts, not the object origin or the requested height.
+      for (const [i, { id, at, kind }] of garden.entries()) {
+        const o = objects.getObjectByName(id);
+        const footprint = gardenFootprints[i];
+        if (w.walkable(...at) || footprint.some(p => w.walkable(...p))) failures.push(["collision", id]);
+        if (obstacles.some(r => polygons.intersection([r], [footprint]).length))
+          failures.push(["overlap", id]);
+        obstacles.push(footprint);
+        const box = new Box3().setFromObject(o, true);
+        const sink = support(...at) - box.min.y;
+        if (sink < -0.005 || sink > 0.25) failures.push(["ground", id, sink]);
+        if (kind !== "yucca") continue;
+        for (const stem of o.children) {
+          const [base, branch, tip, crown] = stem.children;
+          const end = (mesh, sign) => mesh.localToWorld(new Vector3(0, sign * mesh.geometry.parameters.height / 2, 0));
+          const root = end(base, -1);
+          if (root.y > support(root.x, root.z) || end(base, 1).distanceTo(end(branch, -1)) > 0.001 ||
+              end(branch, 1).distanceTo(end(tip, -1)) > 0.001) failures.push(["stem", id]);
+          // The first pair of blade vertices straddles the centre of each head.
+          const v = crown.geometry.attributes.position;
+          const centre = new Vector3().fromBufferAttribute(v, 0).lerp(new Vector3().fromBufferAttribute(v, 1), 0.5);
+          if (end(tip, 1).distanceTo(crown.localToWorld(centre)) > 0.001) failures.push(["crown", id]);
+        }
+      }
+      const curve = layout.walls[layout.arcadeBed.wall].map(poolLevelPoint);
+      for (const p of curve) {
+        if (passageLocal(...p)[1] <= 1.25 || w.walkable(...p)) failures.push(["sea return", p]);
+      }
+      // Follow the editor's actual boundary. An inside point can still be
+      // occupied by a plant, a private terrace or the clover.
+      for (const p of [...path, ...southViews.map(v => [v.x, v.z])]) {
+        if (!pointInRing(...p, boundary.ring) || !w.walkable(...p)) failures.push(["public", p]);
+      }
+      for (const p of [pool.centre, [-73, 185], [-94, 206], [-109.4, 173.3]])
+        if (w.walkable(...p)) failures.push(["private or wet", p]);
+      let outside = 0;
+      for (let x = -123; x <= -67; x += 0.5) for (let z = 160; z <= 221; z += 0.5) {
+        if (pointInRing(x, z, boundary.ring)) continue;
+        outside++;
+        if (w.walkable(x, z)) failures.push(["outside", x, z]);
+      }
+      if (!outside) failures.push("no exterior control");
+      const { buildJorge } = await import("/src/pilot/areas/J2/index.ts");
+      const { at } = await import("/src/pilot/areas/J2/views.ts");
+      const jorge = await buildJorge(new Scene());
+      await extendGround("jorge", jorge);
+      jorge.group.updateMatrixWorld();
+      const visible = ["south-water", "south-deck", "lawn"].map(n => jorge.group.getObjectByName(n));
+      for (const n of ["south-water", "south-deck"]) {
+        const obj = jorge.group.getObjectByName(n);
+        if (!obj?.visible || !obj.parent.visible) failures.push(["Jorge missing", n]);
+      }
+      ray.ray.origin.set(pool.centre[0], 10, pool.centre[1]);
+      if (ray.intersectObjects(visible, false)[0]?.object.name !== "south-water") failures.push("Jorge buried water");
+      let transfer = 0;
+      for (let i = 0; i <= 60; i++) {
+        const p = at(39, i / 10);
+        if (!pointInRing(...p, boundary.ring) || !(i < 24 ? jorge : w).walkable(...p))
+          failures.push(["Jorge approach", i]);
+        if (i >= 19 && i <= 30) transfer = Math.max(transfer, Math.abs(w.groundY(...p) - jorge.groundY(...p)));
+      }
+      if (transfer > 0.025) failures.push(["Jorge step", transfer]);
       return {
-        samples,
+        samples, outside, transfer, objects: garden.length,
         maxStep,
         maxError,
         footStep,

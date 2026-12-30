@@ -45,6 +45,10 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 30 December 2026 · South Pool · draft #805
+
+Villacana reproduced the empty Jorge approach on 74ab988a. The [garden candidate](reviews/pilot/L3-garden/README.md) uses the coast garden from Jorge, separates the arcade beds and revises the visible fronts and planting. The independent baseline check retained #674. The hidden ends still need square-on photos. Keep placement and visual review open. Compare the grass mesh against the water from the approach as well as walking through the join.
+
 ### North Pool · #801 · alley gate
 
 [Draft #801](https://github.com/daveyboyc/villacana-venture/pull/801) replaces a hoop over bare ground with the photographed gate junction. Two faults were invisible to type checks: the Elena renderer skips plain three.js materials without an error, and the coarse terrain sheet rose through a new floor when seen from fallback ground. `check_north_alley.cjs` now fails on the first. A new `floorAbove` hook on the world prevents the second.

@@ -1272,7 +1272,7 @@
       "task": "south-pool-fronts",
       "status": "open",
       "requests": [],
-      "description": "IMG_2645 and IMG_3033 show the long curved white bed starting at the sea side of the arcade path and running across the lawn towards the paseo. In the model the bed at the arcade lies on the pool side of the path instead (data/south_pool.json walls, traced from the aerial to about 2 m).",
+      "description": "IMG_2645 and IMG_3033 show the long curved white bed starting at the sea side of the arcade path and running across the lawn towards the paseo. The old aerial line stopped across the approach. The candidate in data/south_pool.json separates the short pool return from the sea-side bed. The tip is estimated from two views. The full curve and gate flare still need measurements.",
       "sources": [
         "IMG_2645.jpg",
         "IMG_3033.jpg",

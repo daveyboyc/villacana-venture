@@ -1,5 +1,6 @@
 import * as T from "three";
 import clipping from "polygon-clipping";
+import { shutters } from "../../../../data/south_pool_garden.json";
 import plan from "../../../../data/south_pool_fronts.json";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { pointInRing } from "../../../geom";
@@ -13,14 +14,14 @@ import type { FrontKit, Opening, Range } from "./frontKit";
  * heights. The registry footprint stays; the face of each wall is on its footprint edge.
  */
 type Hood = { s: Range; y: number; h?: number; out?: number };
-type Rail = { s: Range; out: number; y: Range; ends?: string[]; slab?: number };
+type Rail = { finish?: "iron" | "timber"; s: Range; out: number; y: Range; ends?: string[]; slab?: number };
 type Lamp = { s: number; out: number; y: number; style: string };
 type Block = {
   id: string; s: Range; out: number; top: number; openings: Opening[]; parapet?: boolean; band?: number; columns?: number[];
   finials?: number[]; hoods?: Hood[]; side?: { at: string; openings: Opening[] }; step?: { s: Range; out: number; h: number };
 };
 type Wall = {
-  id: string; building: string; edge: number; top: number; from?: number; to?: number; setback?: number; blockDepth?: number;
+  id: string; building: string; edge: number; ground?: number; top: number; from?: number; to?: number; setback?: number; blockDepth?: number;
   terrace?: boolean; parapet?: boolean; openings: Opening[]; blocks?: Block[]; hoods?: Hood[]; railings?: Rail[]; lanterns?: Lamp[];
   columns?: { s: number; out: number; y: Range; r: number }[]; bands?: { s: Range; y: Range; out: number }[]; cornices?: Hood[];
   slabs?: { s: Range; out: number; y: Range }[]; finials?: { s: number; out: number; y: number }[]; awnings?: { s: Range; out: number; y: number }[];
@@ -31,7 +32,8 @@ type Wall = {
   penthouse?: { s: Range; depth: Range; top: number };
 };
 const walls = plan.walls as unknown as Wall[];
-const levels = plan.ground as Record<string, number>;
+const levels: Record<string, number> = { ...plan.ground };
+for (const wall of walls) if (wall.ground !== undefined) levels[wall.building] = wall.ground;
 const { terrace, turret } = plan;
 export const FRONT_BUILDINGS = Object.keys(levels);
 
@@ -205,7 +207,7 @@ function buildWall(kit: FrontKit, w: Wall, f: Axes) {
   for (const h of w.archHoods ?? []) K.archHood(kit, h.s, h.spring, h.crown, face);
   for (const r of w.railings ?? []) {
     if (r.slab) kit.box("white", [r.s[0] - 0.05, r.s[1] + 0.05], [r.y[0] - r.slab, r.y[0]], [face, r.out + 0.05]);
-    K.railing(kit, "iron", railRun(r, face), r.y);
+    K.railing(kit, r.finish ?? "iron", railRun(r, face), r.y);
   }
   for (const n of w.finials ?? []) K.finial(kit, n.s, n.y, n.out);
   for (const l of w.lanterns ?? []) K.lantern(kit, l.s, l.y, l.out, l.style);
@@ -330,6 +332,24 @@ function buildTurret(kit: FrontKit, ground: number) {
   }
   for (const bay of bays) for (const l of [turret.lower, turret.upper]) {
     const o = arch(bay, l), width = o.s[1];
+    const openings = l === turret.upper ? shutters.upper : shutters.lower;
+    if (openings.includes(Math.round(bay[0] - pier))) {
+      // IMG_2644 and 3034. Recess the glazed pair across the chord.
+      // Swing the louvres about their outside stiles, clear of the columns.
+      const mid = (bay[0] + bay[1]) / 2;
+      const half = (mid - bay[0]) * rad;
+      const chord = inner * Math.sin(half);
+      const frame = new T.Matrix4().makeRotationY(Math.PI - mid * rad)
+        .setPosition(at(mid, inner * Math.cos(half), 0));
+      K.joinery(kit.on(frame), { ...o, s: [-chord, chord], kind: "glass" }, 0, 0.01);
+      for (const side of [-1, 1]) {
+        const hinge = frame.clone().multiply(new T.Matrix4().makeTranslation(side * (chord - 0.04), 0, 0.06));
+        hinge.multiply(new T.Matrix4().makeRotationY(side * 1.63));
+        hinge.multiply(new T.Matrix4().makeTranslation(side < 0 ? 0 : -width, 0, 0));
+        K.turretLeaf(kit.on(hinge), o, side < 0 ? 0 : width / 2, side < 0 ? width / 2 : width);
+      }
+      continue;
+    }
     for (const i of [0, 1]) {
       const j = 1 - i, mid = bay[0] + (bay[1] - bay[0]) * (0.25 + i * 0.5), q = at(mid, inner - 0.02, 0);
       // Each leaf stands square to the wall at its own middle, so the pair follows the curve.
