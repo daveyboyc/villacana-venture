@@ -323,6 +323,22 @@ test("neighbouring fronts and independent objects against glazing and shutters s
   assert.ok(faults.every(([rule]) => rule === "overlap"));
 });
 
+test("only a balcony mounted on the registry wall gets the internal joint", () => {
+  const scene = new T.Group();
+  const house = box("villa", 0, 2, 0, 5, 4, 1);
+  house.userData.walkSolid = true;
+  const batch = new T.InstancedMesh(new T.BoxGeometry(1, 0.2, 0.5), new T.MeshBasicMaterial(), 2);
+  batch.name = "facade-kit:wood-balcony";
+  batch.setMatrixAt(0, new T.Matrix4().makeTranslation(-1, 2, 0.52));
+  batch.setMatrixAt(1, new T.Matrix4().makeTranslation(1, 2, 0.42));
+  scene.add(house, batch);
+  const faults = [];
+  const { objects } = collect(scene, T, assert.fail, [{ id: "villa" }]);
+  clashes(objects, (...args) => faults.push(args));
+  assert.equal(faults.length, 1);
+  assert.match(faults[0][1], /wood-balcony@1,/);
+});
+
 test("arm spindles are above the feet, but uneven chair legs still need support", () => {
   const scene = new T.Group(),
     chair = new T.Group();

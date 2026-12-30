@@ -25,7 +25,8 @@ export async function inspect(region, modern, full) {
   const fail = (rule, id, why) => {
     faults[region + " " + rule + " " + id] = why;
   };
-  const data = collect(world.group, T, fail);
+  const { default: map } = await import("/public/map/skeleton.json");
+  const data = collect(world.group, T, fail, map.buildings);
   if (!data.objects.length || !data.surfaces.length) throw Error("Empty object or floor inventory");
   const feet = contacts(data, T, fail);
   clashes(data.objects, fail);

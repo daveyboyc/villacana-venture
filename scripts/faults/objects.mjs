@@ -26,8 +26,28 @@ function buildingPart(m) {
 }
 
 function internal(a, b) {
+  if (b.shell && a.box.mountedOn?.(b.parts)) return true;
   return a.building && (a.building === b.building || b.name === a.building || b.name === "building:" + a.building);
 }
+
+// facade-kit.ts batches balconies from different houses together. It
+// places each instance 2 cm outside its wall. Undo that offset and
+// require the mount itself to be on a rendered registry wall face.
+function balconyMount(matrix, T) {
+  const mount = new T.Vector3(0, 0, -0.02).applyMatrix4(matrix);
+  const face = new T.Triangle(),
+    target = new T.Vector3();
+  return (parts) =>
+    parts.some(({ triangles: t }) => {
+      for (let i = 0; i < t.length; i += 3) {
+        face.set(t[i], t[i + 1], t[i + 2]);
+        if (Math.abs(face.getNormal(target).y) > 0.01) continue;
+        if (face.closestPointToPoint(mount, target).distanceToSquared(mount) <= 0.002 ** 2) return true;
+      }
+      return false;
+    });
+}
+
 // Include extents so a turn or resize at the same anchor cannot reuse a
 // previous fault simply by keeping the name and centre.
 const label = (name, b) =>
@@ -57,7 +77,7 @@ function piece(mesh, matrix, T, ids) {
   );
 }
 
-export function collect(group, T, fail) {
+export function collect(group, T, fail, buildings = []) {
   group.updateWorldMatrix(true, true);
   const uncovered = [],
     surfaces = [],
@@ -65,6 +85,7 @@ export function collect(group, T, fail) {
     objects = [],
     trees = new Map();
   const terrain = group.getObjectByName("ground")?.material;
+  const shells = new Set(buildings.map((b) => b.id));
 
   function add(name, parts, family, kind, owner) {
     if (!parts.length) return;
@@ -81,6 +102,7 @@ export function collect(group, T, fail) {
       kind,
       owner,
       building: buildingPart(parts[0].mesh),
+      shell: shells.has(name),
       feet: kind === "prop" ? feet(parts, name) : [parts.reduce((a, b) => (a.bottom <= b.bottom ? a : b))],
     });
   }
@@ -260,6 +282,7 @@ export function collect(group, T, fail) {
       const pieces = m.isInstancedMesh ? [null] : components(m.geometry);
       for (const ids of pieces) {
         const b = piece(m, matrix, T, ids);
+        if (m.isInstancedMesh && /^facade-kit:(wood|iron)-balcony$/.test(n)) b.mountedOn = balconyMount(matrix, T);
         // Flat triangles in walkSolid batches include lawns and backing planes.
         if (kind === "wall" && b.top - b.bottom < 0.001 && span(b) > 5 && ids) {
           if (!backing.has(m)) backing.set(m, new Set());
