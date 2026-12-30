@@ -164,7 +164,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
       },
     },
     ...picassoFamilies,
-    ...poolFamilies,
+    ...poolFamilies(group),
     {
       id: "north-court-ground", offsetY: B0_OFFSET, shared: [gmat],
       build: async (...args) => (await import("../coverage/northCourt")).buildNorthCourtGround(gmat)(...args),

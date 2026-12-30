@@ -1,6 +1,7 @@
-import { Box3, Group, Mesh, type Object3D, type Scene } from "three";
+import { Box3, Group, Mesh, MeshStandardMaterial, Texture, type Object3D, type Scene } from "three";
 import backdrop from "../../../data/backdrop.json";
-import north from "../../../data/north_pool_frontages.json";
+import { diningD } from "./poolFamilies";
+import { skyFill } from "./picasso";
 import { hash2d } from "../../mesh-kit";
 import { frontageFurniture } from "../../north-pool-frontages";
 import { plantModel, type SpriteKind } from "../../sprites";
@@ -14,7 +15,8 @@ export function trunk(x: number, z: number, radius: number): P2[] {
     [x + Math.cos(i * Math.PI / 6) * radius, z + Math.sin(i * Math.PI / 6) * radius]);
 }
 
-// The Base GLTF cache owns the buffers and materials across region changes.
+// Keep cached buffers and textures. Light a private material per region so
+// binding a second render target never mutates a model in another scene.
 export function place(parent: Object3D, shared: Set<object>, model: Object3D | null, id: string,
   x: number, y: number, z: number, turn: number, scale = 1) {
   if (!model) throw Error("Missing Base model for " + id);
@@ -27,7 +29,13 @@ export function place(parent: Object3D, shared: Set<object>, model: Object3D | n
     if (!(o instanceof Mesh)) return;
     o.castShadow = o.receiveShadow = true;
     shared.add(o.geometry);
-    for (const m of [o.material].flat()) shared.add(m);
+    const light = (mat: MeshStandardMaterial) => {
+      const copy = mat.clone();
+      if (copy instanceof MeshStandardMaterial) copy.onBeforeCompile = skyFill;
+      for (const v of Object.values(copy)) if (v instanceof Texture) shared.add(v);
+      return copy;
+    };
+    o.material = Array.isArray(o.material) ? o.material.map(light) : light(o.material);
   });
   parent.add(root);
 }
@@ -70,14 +78,16 @@ export const pine: BaseFamily["build"] = async (stage, solids, shared) => {
 };
 
 export const northPorch: BaseFamily["build"] = async (stage, solids, shared) => {
-  const f = north.furniture.find(p => p.id === "np-porch-dining-d")!;
-  const dining = frontageFurniture(f);
+  const dining = frontageFurniture(diningD);
   dining.position.y = 0; // NP1's level ground
   dining.updateMatrix();
   const bounds = new Box3().setFromObject(dining).expandByScalar(0.2);
   const { min, max } = bounds;
   solids.push([[min.x, min.z], [max.x, min.z], [max.x, max.z], [min.x, max.z]]);
   batchStatic(dining);
+  dining.traverse(o => {
+    if (o instanceof Mesh) o.material.onBeforeCompile = skyFill;
+  });
   stage.add(dining);
 
   // The other IMG_2205 marker (-163.6,-13.6) is inside 6266601UF1366N_part4.
