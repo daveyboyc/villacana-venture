@@ -22,7 +22,7 @@ export const poolPine: BaseFamily = {
 };
 
 export const mainFittings: BaseFamily = {
-  id: "main-pool-fittings", standardMaterials: true,
+  id: "main-pool-fittings",
   async build(...args) {
     const { mainPool } = await import("./poolEdge");
     await mainPool(...args);

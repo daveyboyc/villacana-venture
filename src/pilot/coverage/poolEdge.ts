@@ -1,18 +1,21 @@
 import {
-  Box3, CanvasTexture, Color, DoubleSide, Group, Mesh, MeshStandardMaterial,
-  ShapeGeometry, type Scene,
+  Box3, CanvasTexture, DoubleSide, Group, Mesh, MeshStandardMaterial,
+  Scene,
 } from "three";
-import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import type { Skeleton } from "../../types";
 import map from "../../../public/map/skeleton.json";
 import { addShop } from "../../main-pool-lawn";
-import { shapeOf } from "../../mesh-kit";
+import { bindCoastMaterials } from "../areas/P2/materials";
 import { kitModel } from "../../pool-kit";
 import { poolGroundY } from "../../pool-levels";
 import { restaurantLayout } from "../../restaurant-interiors";
 import { siteY } from "../../terrain";
-import { copingSlabs, nearestWall, outset, waterMaterial } from "../../water";
-import { G } from "../render/globals";
-import { polyCentroid, type P2 } from "../util/geom";
+import { nearestWall } from "../../water";
+import { basin } from "../scene/poolKit";
+import { poolPlan } from "../scene/poolPlan";
+import { coping, poolTile } from "../render/materials/surfaces";
+import { mainDeck } from "./mainDeck";
+import { bbox, polyCentroid, type P2 } from "../util/geom";
 import { x3Y } from "../areas/X3/plan";
 import type { BaseFamily } from "./baseLoader";
 import { skyFill } from "./picasso";
@@ -25,61 +28,48 @@ function surface(color: number) {
   return mat;
 }
 
-// Use only the registry edge needed to seat the fittings. #791 already
-// excludes the water. Its continuous terrain sheet runs under this surface.
-function poolEdge(stage: Scene, ring: P2[], y: number) {
-  // Reuse Base's depth map and ripples, with the pilot clock and normal
-  // attachment. Opaque water covers the uncut aerial beneath the coping.
-  const water = waterMaterial(ring, new Color(0x176588), new Color(0x67c7ce));
-  water.transparent = false;
-  water.depthWrite = true;
-  water.uniforms.uTime = G.uTime;
-  water.fragmentShader = water.fragmentShader.replace("#include <fog_fragment>",
-    "#include <fog_fragment>\n gl_FragColor.a = 1.; gNormal = vec4(.0,1.,.12,1.);");
-  water.addEventListener("dispose", () => water.uniforms.uShade.value.dispose());
-  const top = new Mesh(new ShapeGeometry(shapeOf(ring)).rotateX(-Math.PI / 2), water);
-  top.name = "main-pool-water";
-  top.position.y = y - 0.01;
-  stage.add(top);
-  const edge = new Mesh(new ShapeGeometry(shapeOf(outset(ring, 0.9), [ring])).rotateX(-Math.PI / 2), surface(0xd7c9b4));
-  edge.name = "main-pool-edge";
-  edge.position.y = y;
-  edge.receiveShadow = true;
-  stage.add(edge);
-  const slabs = copingSlabs(ring);
-  const coping = new Mesh(mergeGeometries(slabs), surface(0xeee5ce));
-  slabs.forEach(g => g.dispose());
-  coping.name = "main-pool-coping";
-  coping.position.y = y;
-  coping.receiveShadow = true;
-  stage.add(coping);
-}
-
 export const mainPool: BaseFamily["build"] = async (stage, solids, shared) => {
-  const ring = map.pools.find(p => p.id === "main")!.ring as P2[];
-  const deck = ground(...ring[0]) + 0.06;
-  poolEdge(stage, ring, deck);
-  for (const n of [6, 7, 8, 14, 16, 17]) {
+  const ids = ["main", "toddler"];
+  const rings = ids.map(id => map.pools.find(p => p.id === id)!.ring as P2[]);
+  const deck = ground(...rings[0][0]) + 0.06;
+  const { finish, outer } = await mainDeck(map as unknown as Skeleton, rings, shared);
+  stage.add(finish);
+  const basins = new Group();
+  basins.name = "main-toddler-basins";
+  basins.position.y = deck;
+  stage.add(basins);
+  const materials = { coping: coping(), poolTile: poolTile() };
+  for (const [i, ring] of rings.entries()) {
+    const [a,b,c,d] = bbox(ring);
+    const id = ids[i] + "-pool";
+    // As in #694, depths control optical absorption only. Keep the water
+    // below the rolled lip but above #791's continuous backing at -35 mm.
+    basin(basins, poolPlan({ id, water: ring, deck: outer, centre: [(a+c)/2,(b+d)/2],
+      depths: i ? [0.45,0.25] : [1.7,0.95] }), materials, -0.023);
+  }
+  for (const n of [6, 7, 8, 12, 13, 14, 15, 16, 17]) {
     const prop = map.props.find(p => p.id === "main-pool-" + n)!;
     const { id, kind, x, z } = prop;
     const y = ground(x, z);
     if (kind === "bird_of_paradise") {
-      await plant(stage, shared, kind, id, x, y, z);
+      await plant(finish, shared, kind, id, x, y, z);
       solids.push(trunk(x, z, 0.36));
     } else if (kind === "pool_ladder") {
       // Both rough markers miss the current ring by over two metres. Seat
       // the rails on the nearest face, +Z into the water as in Base.
-      const { q, n } = nearestWall(x, z, [ring])!;
-      place(stage, shared, await kitModel("/models/pool/ladder.glb"), id,
+      const { q, n } = nearestWall(x, z, rings)!;
+      place(finish, shared, await kitModel("/models/pool/ladder.glb"), id,
         q[0], deck, q[1], Math.atan2(n[0], n[1]));
       solids.push(trunk(q[0] - n[0] * 0.32, q[1] - n[1] * 0.32, 0.52));
     } else if (kind === "life_ring") {
-      const { q } = nearestWall(x, z, [ring])!;
-      place(stage, shared, await kitModel("/models/pool/life-ring.glb"), id,
-        x, y + 0.025, z, Math.atan2(q[0] - x, q[1] - z));
+      const { q } = nearestWall(x, z, rings)!;
+      place(finish, shared, await kitModel("/models/pool/life-ring.glb"), id,
+        x, y + (n === 14 ? 0.025 : 0.06), z, Math.atan2(q[0] - x, q[1] - z));
       solids.push(trunk(x, z, 0.35));
     }
   }
+  // Basin materials already supply the normal attachment.
+  bindCoastMaterials(finish);
 };
 
 // Two columns beside one in IMG_2775. The individual lines are illegible.

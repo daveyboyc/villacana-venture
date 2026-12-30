@@ -79,15 +79,15 @@ async function check(region) {
       assert(Math.abs(a[0] + 73.779) < 0.001 && Math.abs(b[1] - 64.762) < 0.001, "Eva world transform");
     }
     if (region === "coast" || region === "elena") {
-      for (const n of [6, 7, 8, 14]) blocked("main-pool-" + n);
+      for (const n of [6, 7, 8, 12, 13, 14]) blocked("main-pool-" + n);
       blocked("main-pool-pine");
       const ring = map.pools.find(p => p.id === "main").ring;
       const water = one("main-pool-water");
-      for (const n of [16, 17]) {
+      for (const n of [15, 16, 17]) {
         const name = "main-pool-" + n;
         const [x, z] = blocked(name);
         const hit = nearestWall(x, z, [ring]);
-        assert(hit.d < 0.001 && one(name).position.y > water.position.y, name + " on coping");
+        assert(hit.d < 0.001 && one(name).position.y > new Box3().setFromObject(water).min.y, name + " on coping");
         const forward = one(name).getWorldDirection(new Vector3());
         assert(forward.x * hit.n[0] + forward.z * hit.n[1] > 0.98, name + " faces water");
       }
