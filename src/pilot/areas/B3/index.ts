@@ -38,16 +38,10 @@ function restaurant(stage: THREE.Scene, sf: Seafront, sand: Level) {
   };
   shell(barrakaLowerHead, barrakaWallHeight, 0xf4f1ea).name = BARRAKA_BUILDING;
   shell(-1, 0.03, 0xada396);
-  addBarrakaFacade(stage, ring, base);
+  // The loader owns the dining furniture and deck. Keep the authored openings here.
+  addBarrakaFacade(stage, ring, base, [], undefined, false);
   const face = stage.getObjectByName("barraka-facade")!;
-  // The reference assumes a separate dining deck. Leave off furniture outside this route.
-  for (const o of face.children.slice()) {
-    if (
-      o.name.startsWith("barraka-seat-") ||
-      o.name === "barraka-lower-room" ||
-      o.name === "barraka-lower-floor"
-    )
-      face.remove(o);
+  for (const o of face.children) {
     if (o.name === "barraka-glazing") {
       const mat = (o as THREE.Mesh).material as THREE.MeshStandardMaterial;
       mat.transparent = false;
@@ -131,7 +125,6 @@ export function addBeach(stage: THREE.Scene, sf: Seafront, seaY: Level) {
   ];
   restaurant(stage, sf, sand);
   addBeachVerge(stage, seaY);
-  // Leave the disputed lounge row out (check_barraka_frontage.py). P2 owns the crossing.
   addBarrakaBoardwalk(stage, (x, z) => sand(x, z) - recess(x, z));
   stage.getObjectByName("barraka-barbecue-fire")?.removeFromParent(); // animated sprites need a separate render pass
   const boards = stage.getObjectByName("barraka-boardwalk")!;

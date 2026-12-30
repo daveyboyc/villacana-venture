@@ -463,7 +463,7 @@ function addPart(
 }
 
 /** Builds a low-poly parked car centred at (0, 0, 0) standing on y = 0, facing +x (nose at +length/2, tail at -length/2). */
-export function carParkCar(spec?: CarSpec): THREE.Group {
+export function carParkCar(spec?: CarSpec, pending?: Promise<void>[]): THREE.Group {
   const style: CarStyle = spec?.style ?? "hatchback";
   const color = spec?.color ?? DEFAULT_COLOR;
   const name = spec?.name ?? `car-park-car-${style}`;
@@ -493,13 +493,14 @@ export function carParkCar(spec?: CarSpec): THREE.Group {
   const modelUrl = spec?.modelUrl !== undefined ? spec.modelUrl : (smallScreen ? "" : defaultGlb);
   if (modelUrl) {
     const targetLength = spec?.targetLength ?? STYLE_DIMS[style].length;
-    void loadCarGlb(modelUrl).then((loaded) => {
+    const ready = loadCarGlb(modelUrl).then((loaded) => {
       if (!loaded) return;
       const normalized = normalizeExternalCar(loaded, targetLength, bodyMat);
       if (!normalized) return;
       group.clear();
       group.add(normalized);
     });
+    pending?.push(ready);
   }
 
   return group;
