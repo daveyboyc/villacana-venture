@@ -26,3 +26,12 @@ Use the [published rounded endpoint pairs](../../coverage/geometry/progress.md#c
 The shorter Dalí line also stalls from its first endpoint in Elena and Jorge at −137.09, 196.98. This illustrates why choosing the right scene matters. All other unlisted starts were blocked. The table does not certify the approach from a named entrance or a right to enter a gate.
 
 This refresh rechecks the archived leads and adds public photo evidence. The 17,792 candidate denominator and 16,644 unknowns in the old comparison remain historical. No new whole-resort score, route release or placement approval.
+
+## Walkable phone views
+
+Two E2A captures at 390 × 844, midday, performance, looking back through the gate. [Before](before.jpg) and [after the ranking edit](after.jpg) have the same scene inputs. No visual change intended. The empty grass and horizon through the gate and the repeated openings behind the hedge conflict with [IMG_2504](../../../public/photos-ref/IMG_2504.jpg).
+
+- [First return](door.jpg) · 5 m along the E2 axis, yaw 227°, pitch −4°. The blank corner at 58 is close to the camera. Replace the false long-wall openings and include the background through the gate.
+- [Bench return](bench.jpg) · 22 m, yaw 230°, pitch −9°. The overhanging roof, generic shutter modules and grass beside the white wall are visible at walking height. Check the flower bed and the next row together.
+
+An optional fresh capture timed out in the production scene on the local software renderer. I stopped the companion Base capture after Layout. The lookup uses the published gaps, current source owners and separate live walk probes. It does not mix partial scans into the old totals.
