@@ -919,7 +919,7 @@
     "generated": 27
    },
    "placement": {
-    "features": 50,
+    "features": 59,
     "verified": 0,
     "disputed": 2
    },
@@ -935,7 +935,7 @@
    },
    "confidence": {
     "photographed": 0,
-    "estimated": 50,
+    "estimated": 59,
     "inferred": 0,
     "registry": 0,
     "gaps": 1
@@ -945,8 +945,8 @@
     "Footprints: one house, too few to fit against the survey.",
     "Photos: 26, 23 placed; 7 cameras solved, 1 station holding.",
     "Facades: 0 of 27 kit parts traced from photos.",
-    "How sure: 0 photographed, 50 estimated, 0 inferred, 1 known gap.",
-    "Placement: 0 of 50 features verified.",
+    "How sure: 0 photographed, 59 estimated, 0 inferred, 1 known gap.",
+    "Placement: 0 of 59 features verified.",
     "Model loop: 0 tracked findings accepted, 3 still open; 5 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
@@ -4747,7 +4747,7 @@
     "generated": 106
    },
    "placement": {
-    "features": 37,
+    "features": 40,
     "verified": 0,
     "disputed": 2
    },
@@ -4772,7 +4772,7 @@
    },
    "confidence": {
     "photographed": 6,
-    "estimated": 31,
+    "estimated": 34,
     "inferred": 0,
     "registry": 0,
     "gaps": 4
@@ -4782,8 +4782,8 @@
     "Footprints: 66% stand on surveyed roof; best fit moves them 1.5 m.",
     "Photos: 101, 100 placed; 4 cameras solved, 1 station holding.",
     "Facades: 0 of 106 kit parts traced from photos.",
-    "How sure: 6 photographed, 31 estimated, 0 inferred, 4 known gaps.",
-    "Placement: 0 of 37 features verified, 2 open discrepancies.",
+    "How sure: 6 photographed, 34 estimated, 0 inferred, 4 known gaps.",
+    "Placement: 0 of 40 features verified, 2 open discrepancies.",
     "Model loop: 0 tracked findings accepted, 0 still open; 1 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
@@ -4958,7 +4958,7 @@
     "generated": 2452
    },
    "placement": {
-    "features": 796,
+    "features": 807,
     "verified": 0,
     "disputed": 87
    },
@@ -5267,7 +5267,7 @@
    },
    "confidence": {
     "photographed": 128,
-    "estimated": 359,
+    "estimated": 370,
     "inferred": 70,
     "registry": 235,
     "gaps": 61
@@ -5277,8 +5277,8 @@
     "Footprints: 82% stand on surveyed roof; best fit moves them 1.3 m.",
     "Photos: 662, 642 placed; 29 cameras solved, 17 stations holding.",
     "Facades: 30 of 2482 kit parts traced from photos.",
-    "How sure: 128 photographed, 359 estimated, 70 inferred, 61 known gaps.",
-    "Placement: 0 of 796 features verified, 73 open discrepancies.",
+    "How sure: 128 photographed, 370 estimated, 70 inferred, 61 known gaps.",
+    "Placement: 0 of 807 features verified, 73 open discrepancies.",
     "Model loop: 0 tracked findings accepted, 63 still open; 102 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
