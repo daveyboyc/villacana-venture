@@ -1,0 +1,40 @@
+name: Auto-merge verified PRs
+
+# No PR events, checkout, dependencies or artifacts from a candidate.
+on:
+  schedule:
+    - cron: '7,17,27,37,47,57 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+  issues: read
+  actions: read
+  checks: read
+  statuses: read
+
+concurrency:
+  group: villacana-auto-merge
+  cancel-in-progress: false
+
+jobs:
+  sweep:
+    if: github.repository == 'daveyboyc/villacana-venture' && github.ref == 'refs/heads/main' && vars.AUTOMERGE_ENABLED == 'true'
+    environment: villacana-merge
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: scripts/auto_merge.py
+          sparse-checkout-cone-mode: false
+      - name: Check open PRs and squash at most one verified head
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MERGE_TOKEN: ${{ secrets.AUTOMERGE_TOKEN }}
+          WEBHOOK_URL: ${{ secrets.VILLACANA_WEBHOOK_URL }}
+          WEBHOOK_AUTH: ${{ secrets.VILLACANA_WEBHOOK_AUTH }}
+        run: python3 -I scripts/auto_merge.py

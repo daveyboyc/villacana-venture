@@ -5,6 +5,10 @@ Start with the [coordinator dashboard](COORDINATOR.md) for the release, claims a
 Use the [PR checkpoint](resort-coverage/WORKFLOW.md#resumable-checkpoint) to restart and the [completion report](WORKFLOW.md#agent-completion-report) at handoff.
 Updated 29 December 2026. The coordinator is not scheduled yet.
 
+## Routine handoff · #818
+
+[Draft #822](https://github.com/daveyboyc/villacana-venture/pull/822) adds the [long-run protocol and verified merge workflow](AUTO_MERGE.md). Off by default pending David’s review. Existing claims and delivery checks still apply.
+
 ## Covered passages · #807
 
 [Draft #807](https://github.com/daveyboyc/villacana-venture/pull/807) shares Elena’s tunnel components with the placed passages. The [inventory and checks](reviews/tunnel-kit/README.md) distinguish registry outlines from confirmed photo identities. The first review returned the draft for fixes to passage shadows, Silvia’s approaches and the six bare interiors. The second review led to shallower shutter recesses and supported arch ends at the alley and Cervantes. The fittings and approach grades remain inferred. No area grade or access approval changes.

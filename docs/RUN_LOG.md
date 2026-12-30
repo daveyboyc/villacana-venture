@@ -45,6 +45,10 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 30 December 2026 · Verified PR handoff (#818)
+
+[Draft #822](https://github.com/daveyboyc/villacana-venture/pull/822) moves routine merge checks into a disabled workflow. A read-only replay recognized completed checks on #815 and held pending #819. Both fault and South Pool jobs use the name `compare`, so the gate also checks the workflow. Offline tests exercise verdict withdrawal and pinned squash requests. Independent review, David’s decision and a monitored first merge remain outstanding.
+
 ### 30 December 2026 · Covered passages (#807)
 
 Extracted the Elena bays and end levels, mounted the numbered registry spans and Silvia, and adapted the existing Miguel and Jorge 39–67 passages. Ground rays caught a mismatch at the Cervantes landing. The view along tun-005 showed outdoor awnings through the wall. Both have regression checks in the [tunnel test](../scripts/coverage/tunnels.cjs). [Placement limits and render instructions](reviews/tunnel-kit/README.md). The first review found that axial checks missed an inaccessible approach and the camera-local ground sheet. Extend the probes past both ends, include the rendered backing mesh and sample the sun’s depth map. Silvia uses per-material batches. The second review showed that a mesh can exist behind another wall. Check the first hit from eye level and the ground support under each arch foot. The revised draft needs independent review.

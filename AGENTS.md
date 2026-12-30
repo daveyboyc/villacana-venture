@@ -158,9 +158,11 @@ uncertainties; `docs/PHOTO_MAP_WORKFLOW.md` explains camera pins and evidence.
 
 ## Merging
 
-Villacana (David’s coordinator bot) is the sole coordinator and the only session allowed to merge into `main`. Codex sessions, builders and verifiers never merge PRs. This rule supersedes older instructions to self-merge or accept a red placement check.
+Villacana (David’s coordinator bot) handles manual integration and stuck work. David may enable the [verified PR workflow](docs/AUTO_MERGE.md) for routine squash merges into `main`. It defaults off. Codex sessions, builders and verifiers never merge PRs or approve their own work. This rule supersedes older instructions to self-merge or accept a red placement check.
 
-Villacana merges only when every applicable check on the current head has finished and passed, none has failed, GitHub reports the PR mergeable, and an independent verifier's PASS naming that exact head SHA is recorded on the PR. A new push needs a new pass. This includes the placement evidence check. Hold pending or failed work, even for unrelated failures. Fix existing main failures separately. Never weaken evidence, force-push or push straight to main.
+Merge only when every applicable check on the current head has finished and passed, none has failed, GitHub reports the PR mergeable, and an independent verifier's PASS naming that exact head SHA is recorded on the PR. A new push needs a new pass. This includes the placement evidence check. Hold pending or failed work, even for unrelated failures. Fix existing main failures separately. Never weaken evidence, force-push or push straight to main.
+
+Automation requires a same-repository PR, explicit `automerge`, no `hold` or unresolved escalation and every stacked parent merged first. The latest [independent verification comment](docs/AUTO_MERGE.md#pr-conversation-comments) must be an owner-account PASS on the full head SHA. Re-read it immediately before merging and pin that SHA. Keep workflows, merge rules (including this file), placement and fault checkers under manual review and integration. The [handoff](docs/AUTO_MERGE.md) covers queues, fixes and escalation.
 
 Leave [generated evidence](docs/WORKFLOW.md#shared-indexes) out of builder PRs. Only the index workflow may push [these outputs](scripts/shared_evidence.sh) directly to main. Builders do not regenerate them or wait for a reservation.
 

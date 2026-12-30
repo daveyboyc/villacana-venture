@@ -23,10 +23,12 @@ While [tracker #549](https://github.com/daveyboyc/villacana-venture/issues/549) 
 
 | Role | Does | Does not |
 |---|---|---|
-| Villacana (sole coordinator) | Picks the next piece, starts one builder and then one verifier, merges, updates STATUS.md | Build, or approve what it asked for |
+| Villacana | Assigns work, handles escalations and manual merges, updates STATUS.md | Build, or approve what it asked for |
 | Builder | One small group of items in one area, on one branch and PR | Approve its own work, or edit another area |
 | Verifier | Starts fresh, makes its own renders, compares them with the full-size photos | Edit the model, or read the builder's notes first |
 | Dave | Looks at finished pieces, leaves notes, takes requested photos, settles conflicts and rule changes | |
+
+For assigned long runs use the [handoff protocol](AUTO_MERGE.md) for READY, PASS, FAIL, fixes and escalation. When enabled by David, the workflow handles routine opted-in merges. Keep the same evidence, independence, checkpoint and delivery requirements.
 
 ## One coordinator run
 
