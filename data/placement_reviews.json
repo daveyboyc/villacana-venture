@@ -715,10 +715,10 @@
    "correctionRequest": "south-pool-gate-kerbs",
    "basis": "Follow the paired low white kerbs through the 4.1 m throat. Fan the flags along both bed walls to the notice by the sea-side tip. Use the two diagonal edges of IMG_2977 to step down towards the lawn.",
    "comparison": "L3G has continuous flags under both hedges up to the slanting lawn edge in IMG_2642. L3W and L3H keep the long bank on the side seen in IMG_2645 and IMG_3033. From the grass the two broad treads run into the curved white wall as in IMG_2977. The pool return is bare as in IMG_2645. Low flowers follow the opposite curve in IMG_3033.",
-   "limitations": "The nose at roughly 10 m along the gate axis is better constrained than the angle across the path. The 32 mm rises are shallow estimates on sloping ground. The tread depths, grade and kerb height need a scaled side view.",
+   "limitations": "The nose at roughly 10 m along the gate axis is better constrained than the angle across the path. The 32 mm rises are shallow estimates on sloping ground. The tread depths, grade and kerb height need a scaled side view. The planting gap for the L3H lamp sightline is estimated. Roots within 0.6 m of (−87.9, 199.7) are omitted. The photos do not establish a gap.",
    "was": "new",
    "now": "1929e10b14f2662264e797b0c50666478dc01991f51efabcad2f368392ca8332",
-   "modelDigest": "4a390ab98e960d79dfa9fe5583ab79e591fd502789ba137d1d17c7d68578b9f7",
+   "modelDigest": "5b301ac5d44c31603ac4355b6498a8be540f75046281fc3146bce6ea8966471e",
    "sources": {
     "IMG_2642.jpg": {
      "pixels": "e16093484f017742666ef21bfbe6c73a78e973d1a9a41d6e981e9cb47ff88a95"
@@ -748,7 +748,7 @@
    "limitations": "The height difference comes from the fence proportion. Nothing in the gate edit measures the level or the unphotographed returns.",
    "was": "61188a56b9a47a2e3a5fe83d039202378ab49e3005e83ac9cc6b6fea0aee3c5d",
    "now": "9765c0a0f84039d6c17802fa632fee7d617c715072c2fc9c30234a93df63dd15",
-   "modelDigest": "2e606264c2df7fa509e6296aad959606a460b17f116cd05f1918be1a5f3f83c3",
+   "modelDigest": "d1e4e9f919df677241a06420f67945eeaeda7f1575d10609598c4b281752209c",
    "sources": {
     "IMG_2188.jpg": {
      "pixels": "8c5fc716bb939f71217d536acf5becf67d7f73501c0ce5e25351f9984b99d371"

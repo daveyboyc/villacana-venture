@@ -41,14 +41,24 @@ export function borders(
       );
     },
   );
+  // The sloping wall cap spans terrain samples. Seat roots on its actual triangles.
+  const walls = group.children.filter(mesh => mesh.name === "rounded-return");
+  const ray = new T.Raycaster(new T.Vector3(), new T.Vector3(0, -1, 0));
+  const wallTop = (x: number, z: number) => {
+    ray.ray.origin.set(x, 10, z);
+    return ray.intersectObjects(walls, false)[0].point.y;
+  };
+  // Consume the same random draws in the L3H lamp gap so other planting stays put.
+  const gap = plantSprays(rng, 0.62, () => {}, () => {});
   for (const [i, line] of lines.entries()) {
     // IMG_2645 shows grass behind the bare pool return. Only the opposite
     // curve carries the low flowers seen between the lamps in IMG_3033.
     if (i === arcadeBed.poolReturn) continue;
     const low = i === arcadeBed.wall;
     for (const [x, z] of smoothLine(line, 0.29)) {
-      growth.shrub(
-        new T.Vector3(x, inland(x, z) + 0.25, z),
+      const inGap = low && Math.hypot(x + 87.9, z - 199.7) < 0.6;
+      (inGap ? gap : growth).shrub(
+        new T.Vector3(x, low ? wallTop(x, z) : inland(x, z) + 0.25, z),
         rng() * 6,
         low ? 0.105 + rng() * 0.03 : 0.28 + rng() * 0.12,
         0.22,
