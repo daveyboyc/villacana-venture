@@ -49,11 +49,17 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
   group.add(tile);
   // Butt the mouldings against the street face without intersecting the piers.
   for (const side of [-1, 1]) {
+    // clipBuffers cuts both house lips back to the lane frontage (1.37 m).
+    // Bridge that missing quarter metre, stopping at the actual rendered wall.
+    const edge = side * halfSpan;
+    fbox(B.stucco, bay, front + thickness, SOUTH_LANE.front,
+      Math.min(edge, edge - side * thickness), Math.max(edge, edge - side * thickness),
+      threshold, ceiling);
     const centre = side * (halfSpan + opening) / 2;
     const half = (halfSpan - opening) / 2;
     fbox(B.painted, bay, front - .045, front,
       centre - half - .035, centre + half + .035, spring - .05, spring + .015);
-    fbox(B.painted, bay, front - .025, front,
+    fbox(B.painted, bay, front - .01, front,
       centre - half - .018, centre + half + .018, 0, .32);
   }
   return arch;

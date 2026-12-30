@@ -62,12 +62,14 @@ async function replay(browser, touch) {
     return {
       faces: [-1.35,-1,0,1,1.35].map(s=>ray(s,0,1.2,[d[1],0,-d[0]])?.distance),
       floor: [.76,1,1.35,1.85].map(o=>ray(0,o,.5,[0,-1,0])),
+      returns: [-1,1].map(sign=>ray(0,1.24,1.2,[sign*d[0],0,sign*d[1]])?.distance),
       ceiling: ray(0,1.35,1,[0,1,0])?.distance,
       private: !world.walkable(-143.6,71.2) && [.76,1,1.35,1.85].every(o=>!world.walkable(...at(0,o)))
     };
   });
   assert(reveal.faces.every((v,i)=>i===0 || i===4 ? Math.abs(v-.88)<.01 : v>1.9 && v<2.05));
   assert(reveal.floor.every(h=>h?.name==="elena-25-threshold" && Math.abs(h.distance-.494)<.001));
+  assert(reveal.returns.every(v=>Math.abs(v-1.35)<.01));
   assert(Math.abs(reveal.ceiling-1.65)<.01 && reveal.private);
   const views = {};
   if (touch && out) {
