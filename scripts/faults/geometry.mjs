@@ -109,22 +109,50 @@ export function broadOverlap(a, b, margin = 0.005) {
   return true;
 }
 
+// Slice the container at the stem's foot. A downward ray misses an
+// open pot, and the rim can be considerably wider than the pot below.
+function planted(stem, pot) {
+  const [x, y, z] = stem.foot;
+  const epsilon = 0.00001; // float32 round-off at the rim
+  if (y < pot.bottom || y > pot.top + epsilon) return false;
+  const section = [],
+    t = pot.triangles;
+  for (let i = 0; i < t.length; i += 3) {
+    for (let j = 0; j < 3; j++) {
+      const a = t[i + j],
+        b = t[i + ((j + 1) % 3)];
+      if (Math.abs(a.y - y) <= epsilon) section.push(a);
+      if (a.y < y !== b.y < y) section.push(a.clone().lerp(b, (y - a.y) / (b.y - a.y)));
+    }
+  }
+  const ring = hull(section);
+  return ring.length >= 3 && ring.every((p, i) => side(p, ring[(i + 1) % ring.length], { x, z }) >= 0);
+}
+
 // Each leg has a base. A raised leg must not disappear just because
 // two other legs still touch. A single pedestal has one support.
 export function feet(parts, name) {
   const low = Math.min(...parts.map((p) => p.bottom));
   const base = parts.filter((p) => p.bottom <= low + 0.012);
-  // A pot and its saucer carry the plant. Thin stems start inside the
-  // container and are not legs, even when they extend above the rim.
-  if (/(?:^|[-: ])(?:pot|planter)(?:$|[-: ])/i.test(name)) return base;
-  const legs = parts.filter((p) => p.top - p.bottom > 0.12 && p.east - p.west < 0.23 && p.south - p.north < 0.23);
-  // Look for uprights reaching the foot end of the entire piece. Keep
-  // uneven or lifted legs, but exclude short spindles up in the arms.
+  const span = (p) => Math.max(p.east - p.west, p.south - p.north);
+  const upright = (p) => p.top - p.bottom > 0.12 && span(p) < 0.23;
+  if (/(?:^|[-: ])(?:pot|planter)(?:$|[-: ])/i.test(name)) {
+    // Keep the pot's own support check and probe even a single displaced stem.
+    const stems = parts.filter(
+      (p) => !base.includes(p) && (upright(p) || p.top - p.bottom > 2 * span(p) || /stem|trunk/i.test(p.mesh.name)),
+    );
+    return base.concat(stems.filter((p) => !base.some((q) => planted(p, q))));
+  }
+  const legs = parts.filter(upright);
+  // A short leg can still share the top and width of its grounded peers.
+  // Arm spindles usually have a much narrower section.
   const seating = /(?:^|[-: ])(?:chair|armchair|bench|seat|sofa|lounger|stool|furniture)(?:$|[-: ])/i.test(name);
   const reach = Math.max(0, ...legs.map((p) => p.top - p.bottom));
+  const peers = legs.filter((p) => p.bottom <= low + reach / 3);
+  const matchesLeg = (p) => peers.some((q) => Math.abs(p.top - q.top) < 0.02 && Math.abs(span(p) - span(q)) < 0.003);
   const supports = legs.filter(
     (p) =>
-      (!seating || p.bottom <= low + reach / 3 || /(?:^|[-: ])(?:leg|foot)(?:$|[-: ])/i.test(p.mesh.name)) &&
+      (!seating || matchesLeg(p) || /(?:^|[-: ])(?:leg|foot)(?:$|[-: ])/i.test(p.mesh.name)) &&
       !parts.some(
         (q) =>
           q.bottom < p.bottom - 0.01 &&

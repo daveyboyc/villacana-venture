@@ -333,16 +333,43 @@ export function collect(group, T, fail, buildings = []) {
   return { objects, surfaces, supports, backing, uncovered, trees: trees.size };
 }
 
+// A column bears on its foot. A joint at the head alone cannot carry
+// it. Use the same low samples as the terrain rays, even within a batch.
+function bearsOn(probe, part, tolerance) {
+  const { y, samples } = probe;
+  return (
+    part.bottom < y &&
+    part.top >= y - tolerance &&
+    samples.some(
+      ({ x, z }) =>
+        x >= part.west &&
+        x <= part.east &&
+        z >= part.north &&
+        z <= part.south &&
+        heights(part, x, z).some((h) => Math.abs(y - h) <= tolerance),
+    )
+  );
+}
+
 // Flood only from a shell or a supported component. Two detached
 // mouldings touching one another cannot provide their own support.
 function attachments(probes, supports, T, tolerance) {
   const groups = new Map(),
-    attached = new Set();
-  for (const { obj, best } of probes) {
+    attached = new Set(),
+    columns = new Map();
+  for (const probe of probes) {
+    const { obj, best, part } = probe;
     if (!obj.building) continue;
     if (!groups.has(obj.building)) groups.set(obj.building, []);
     groups.get(obj.building).push(obj);
     if (best <= tolerance) attached.add(obj);
+    // FrontKit merges anonymous columns into its white masonry batch.
+    const height = part.top - part.bottom;
+    if (
+      /(?:^|:)(column|pier)$/i.test(obj.name) ||
+      (/(?:^|:)(white|wall)$/i.test(obj.name) && height > 0.55 && height > 3 * span(part))
+    )
+      columns.set(obj, probe);
   }
   const face = new T.Triangle();
   for (const [id, members] of groups) {
@@ -359,7 +386,8 @@ function attachments(probes, supports, T, tolerance) {
     while (queue.length && pending.size) {
       const part = queue.pop();
       for (const obj of pending) {
-        if (!overlaps(part, obj.box, face)) continue;
+        const column = columns.get(obj);
+        if (column ? !bearsOn(column, part, tolerance) : !overlaps(part, obj.box, face)) continue;
         pending.delete(obj);
         attached.add(obj);
         queue.push(obj.box);
@@ -386,16 +414,18 @@ export function contacts({ objects, surfaces, supports, backing }, T, fail) {
     const self = new Set(obj.parts.map((p) => p.mesh));
     for (const part of obj.feet) {
       const [x, y, z] = part.foot;
-      const probe = { obj, part, self, y, best: Infinity };
+      const probe = { obj, part, self, y, best: Infinity, samples: [] };
       probes.push(probe);
       const seen = new Set();
       function sample(x, z) {
         const id = [mm(x), mm(z)].join();
         if (seen.has(id)) return;
         seen.add(id);
+        const point = { x, z, probe };
+        probe.samples.push(point);
         const k = key(Math.floor(x), Math.floor(z));
         if (!cells.has(k)) cells.set(k, []);
-        cells.get(k).push({ x, z, probe });
+        cells.get(k).push(point);
       }
       // Sample corners too. A post can straddle the exact edge of a deck.
       if (heights(part, x, z).some((h) => Math.abs(h - y) < 0.004)) sample(x, z);

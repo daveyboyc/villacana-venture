@@ -61,7 +61,11 @@ FrontKit names its batches `front:<building ID>:<finish>`. The checker uses that
 
 The older [facade kit](../src/facade-kit.ts) puts balconies from many buildings in a single batch. For each instance the checker reverses the kit's 2 cm offset and checks whether the mount lands on a vertical face of the intersecting registry shell. A balcony pushed through another wall still reports a clash.
 
-For seating, the checker looks for uprights starting within the bottom third of the longest leg's height above the lowest point. Explicitly named legs and feet also qualify. This keeps raised feet in the test while excluding short slats in the arms. For a pot or planter, the lowest parts of the container or saucer carry the plant. The stems can start inside it. Keep each piece in its own named group.
+Columns and piers need support at the foot. The checker applies this rule to named columns and piers and to slender members in white masonry or wall batches (over 55 cm tall and taller than three times their horizontal span). A beam touching the head cannot carry them. A supported slab or plinth can carry them even within the same batch. The same 4 cm foot tolerance applies. Trim and lamp brackets can still attach from the side.
+
+For seating, uprights starting in the bottom third of the longest leg's height supply a reference. A shortened leg still qualifies when its top and width match a reference leg within 2 cm and 3 mm respectively. Explicitly named legs and feet also qualify. This keeps raised feet in the test while excluding narrower arm slats.
+
+Keep each potted plant in its own named group. The checker probes the base of the pot or saucer and takes a horizontal section of the container at each stem's starting height. Only a stem inside that section at or below the rim can rely on the pot. A displaced stem gets its own support probe even if the other stems are seated. The section assumes a convex container, as in the round and tapered pots.
 
 The grid subtracts only cells newly occupied by free-standing objects before grouping losses. It checks real component geometry at player height, including the 23 cm shoulder clearance from `drawnClearance`. A pre-existing footprint, an overhead fitting or a wall across a lane cannot excuse a loss. Unexplained cells within a partly covered patch still fail. The flood runs on the actual walking map before this subtraction, so an open pocket cut off by a new chair still fails.
 
@@ -77,6 +81,8 @@ south=7517007fd815e69ed389d9a44f7f2bdcb391fe16
 npm run check:afterlight -- --base "$(git merge-base origin/main "$south")" --head "$south"
 npm run check:afterlight -- --base 030d49a4^ --head 030d49a4
 ```
+
+For the #806 replay, use a disposable checkout with the candidate checker and the original `scripts/faults/exceptions.json` from `504d3dc7`. The runner reads exceptions from the working directory. Run `npm run check:afterlight -- --base 030d49a4 --head 504d3dc7` and check that all 18 single-key entries match in `allowed.json` with zero new faults.
 
 ## Failed-head replays
 

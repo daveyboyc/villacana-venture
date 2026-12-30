@@ -295,6 +295,32 @@ test("a front is supported through its own shell and joints across different fin
   assert.ok(faults.every(([rule]) => rule === "support"));
 });
 
+test("a porch beam cannot support a hanging column, but a plinth in the same batch can", () => {
+  const scene = new T.Group();
+  scene.add(box("ground", 0, -0.05, 0, 10, 0.1, 10));
+  const porch = new T.Mesh();
+  porch.name = "front:porch:white";
+  porch.userData.walkSolid = true;
+  scene.add(porch);
+  function check(gap, plinth = false) {
+    const pieces = [
+      new T.BoxGeometry(3, 0.2, 0.5).translate(0, 2.1, 0),
+      new T.BoxGeometry(0.2, 2, 0.2).translate(-1, 1, 0),
+      new T.BoxGeometry(0.2, 2 - gap, 0.2).translate(1, 1 + gap / 2, 0),
+    ];
+    if (plinth) pieces.push(new T.BoxGeometry(0.4, gap, 0.4).translate(1, gap / 2, 0));
+    porch.geometry = mergeGeometries(pieces);
+    return faultsIn(scene);
+  }
+  assert.deepEqual(check(0), []);
+  for (const gap of [0.1, 0.4, 1]) {
+    const faults = check(gap);
+    assert.equal(faults.length, 1);
+    assert.equal(faults[0][2], gap + " m over ground");
+    assert.deepEqual(check(gap, true), []);
+  }
+});
+
 test("disconnected lamps and brackets cannot borrow support from a sibling in the same batch", () => {
   const scene = new T.Group();
   scene.add(box("villa", 0, 1.5, 0, 2, 3, 0.5));
@@ -355,6 +381,21 @@ test("arm spindles are above the feet, but uneven chair legs still need support"
   assert.equal(faultsIn(scene).length, 4);
 });
 
+test("a shortened anonymous leg still matches the other legs above the bottom third", () => {
+  const scene = new T.Group(),
+    chair = new T.Group();
+  chair.name = "chair";
+  scene.add(chair, box("ground", 0, -0.05, 0, 10, 0.1, 10));
+  for (const x of [-0.3, 0.3])
+    for (const z of [-0.3, 0.3]) {
+      const gap = x > 0 && z > 0 ? 0.25 : 0;
+      chair.add(box("", x, (0.45 + gap) / 2, z, 0.04, 0.45 - gap, 0.04));
+    }
+  const faults = faultsIn(scene);
+  assert.equal(faults.length, 1);
+  assert.equal(faults[0][2], "0.25 m over ground");
+});
+
 test("stems start inside the pot and a floating pot still fails", () => {
   const scene = new T.Group(),
     pot = new T.Group();
@@ -366,6 +407,28 @@ test("stems start inside the pot and a floating pot still fails", () => {
   pot.position.y += 0.12;
   assert.equal(faultsIn(scene).length, 1);
   assert.match(faultsIn(scene)[0][2], /0.12 m/);
+});
+
+test("a pot only carries stems starting inside it at or below its rim", () => {
+  const scene = new T.Group(),
+    pot = new T.Group();
+  pot.name = "porch-planter";
+  scene.add(pot, box("ground", 0, -0.05, 0, 10, 0.1, 10));
+  const stem = box("", 0, 0.7, 0, 0.02, 0.6, 0.02);
+  pot.add(new T.Mesh(new T.CylinderGeometry(0.3, 0.2, 0.4, 24, 1, true).translate(0, 0.2, 0)), stem);
+  assert.deepEqual(faultsIn(scene), []);
+  stem.position.y += 0.6;
+  assert.equal(faultsIn(scene)[0][2], "1 m over ground");
+  stem.position.set(1, 0.5, 0);
+  assert.equal(faultsIn(scene)[0][2], "0.2 m over ground");
+  // Inside the bounding box, outside the circular wall.
+  stem.position.set(0.24, 0.5, 0.24);
+  assert.equal(faultsIn(scene)[0][2], "0.2 m over ground");
+  // The pot narrows below the rim. The same stem fits higher up.
+  stem.position.set(0.27, 0.5, 0);
+  assert.equal(faultsIn(scene)[0][2], "0.2 m over ground");
+  stem.position.y = 0.68;
+  assert.deepEqual(faultsIn(scene), []);
 });
 
 test("only newly occupied ground is explained, never an isolated pocket or lane wall", () => {
