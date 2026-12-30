@@ -95,7 +95,7 @@ function letterTexture(): THREE.CanvasTexture {
  * stays where it is. The group is already at the beach height, the same height as
  * the sand, so it is not draped again. Visible in Layout and with Show details.
  */
-export function addBarrakaFacade(scene: THREE.Scene, ring: Vec2[], baseY: number, terrace: Vec2[] = [], deckY: (x: number, z: number) => number = () => baseY): void {
+export function addBarrakaFacade(scene: THREE.Scene, ring: Vec2[], baseY: number, terrace: Vec2[] = [], deckY: (x: number, z: number) => number = () => baseY, dining = true): void {
   const c = centroid(ring);
   const group = new THREE.Group();
   group.name = "barraka-facade";
@@ -116,7 +116,6 @@ export function addBarrakaFacade(scene: THREE.Scene, ring: Vec2[], baseY: number
   const plaster = std("#f4f1ea", 0.92);
   const floorMat = std("#6d5344", 0.85);
   const shadeMat = std("#2c2824", 0.95);
-  const chairMat = std("#f7f6f2", 0.7);
   const doorMat = std("#161411", 0.6);
   const ventMat = std("#8a9096", 0.5);
   const awningMat = std("#8e2c3a", 0.8);
@@ -234,12 +233,27 @@ export function addBarrakaFacade(scene: THREE.Scene, ring: Vec2[], baseY: number
   const panel = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.06, 0.9), std("#243044", 0.4));
   panel.position.set(0, 0.45, -0.55); panel.rotation.x = -0.7; panel.castShadow = true; tank.add(panel);
 
+  if (dining) addBarrakaDining(scene, group, ring, baseY, terrace, deckY, plaster);
+}
+
+/** The terrace can be mounted independently of an already authored restaurant shell. */
+export function addBarrakaDining(
+  scene: THREE.Scene, group: THREE.Group, ring: Vec2[], baseY: number,
+  terrace: Vec2[], deckY: (x: number, z: number) => number,
+  plaster = new THREE.MeshStandardMaterial({ color: "#f4f1ea", roughness: 0.92 }),
+): void {
+  const c = centroid(ring);
+  const sw = facePoints(ring, data.faces.sw), nw = facePoints(ring, data.faces.nw);
+  const on = (pts: Vec2[], at: number, out: number) => station(pts, at, out, c.x, c.z);
+  const std = (color: string, roughness = 0.85) => new THREE.MeshStandardMaterial({ color, roughness });
+  const chairMat = std("#f7f6f2", 0.7);
   const routes = [...(scene.userData.protectedRoutes as ProtectedRoute[] ?? [])];
   const clear = (x: number, z: number, radius: number) => routeClearance(routes, x, z, radius);
   const nearRing = (x: number, z: number) => ring.some((a, i) => closestOnSegment(x, z, a[0], a[1], ring[(i + 1) % ring.length][0], ring[(i + 1) % ring.length][1]).d < 1.2);
   const placeSeat = (x: number, z: number, yaw: number, radius: number, make: (g: THREE.Group) => void, name: string, y = 0) => {
     if (nearRing(x, z) || !clear(x, z, radius)) return;
-    const g = new THREE.Group(); g.name = name; g.position.set(x, y, z); g.rotation.y = yaw; make(g); group.add(g);
+    const g = new THREE.Group(); g.userData.footprintRadius = radius;
+    g.name = name; g.position.set(x, y, z); g.rotation.y = yaw; make(g); group.add(g);
   };
   const table = (g: THREE.Group) => {
     putBox(g, 0.72, 0.05, 0.72, 0, 0.74, 0, std("#2a2622", 0.6));

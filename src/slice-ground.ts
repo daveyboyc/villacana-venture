@@ -10,7 +10,7 @@ import { inEvaLawn } from "./eva-walled-lawn";
 import { pointInRing } from "./geom";
 import { groundSurface, paintGroundPlan } from "./ground-plan";
 import { groundMaterial, pavingCanvas, standardMaterial } from "./materials";
-import { hash2d as hash, shapeOf } from "./mesh-kit";
+import { hash2d as hash, scatterPoint, shapeOf } from "./mesh-kit";
 import { inMiddlePoolReview } from "./middle-pool";
 import { inPicassoFormalGarden } from "./picasso-formal-garden";
 import { onPoolDeck, paintPoolDecks } from "./pool-deck";
@@ -286,14 +286,13 @@ export async function addGround(opts: GroundBuildOptions): Promise<DetailBuild |
     const out: SpritePlacement[] = [];
     for (let x = centre.x - reach; x <= centre.x + reach; x += step) {
       for (let z = centre.z - reach; z <= centre.z + reach; z += step) {
-        const jx = x + (hash(x, z) - 0.5) * step * 0.9;
-        const jz = z + (hash(z, x) - 0.5) * step * 0.9;
+        const { x: jx, z: jz, scale } = scatterPoint(x, z, step);
         // The cover test is cheap and rules out most points, so it goes first.
         if (coverAt(jx, jz) !== wanted) continue;
         // Nothing grows on the sand.
         if (seaside?.inZone(jx, jz)) continue;
         if (inMiddlePoolReview(jx, jz) || inEvaLawn(jx, jz) || inEvaLane(jx, jz) || inPicassoFormalGarden(jx, jz)) continue;
-        out.push({ x: jx, y: poolGroundY(jx, jz), z: jz, scale: 0.75 + hash(x + 7, z) * 0.5 });
+        out.push({ x: jx, y: poolGroundY(jx, jz), z: jz, scale });
       }
     }
     return out;

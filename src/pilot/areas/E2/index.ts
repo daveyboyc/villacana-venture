@@ -414,9 +414,16 @@ export async function buildEva(
   bindCoastMaterials(group);
   group.add(new T.HemisphereLight(0xfffaff, 0xe4caa8, 1.8));
   scene.add(group);
+  const base = baseLayer(group, [evaTrees(group), {
+    id: "seaward-lane-trees", standardMaterials: true,
+    async build(stage, _solids, shared) {
+      const { laneTrees } = await import("../../coverage/coastTrees");
+      await laneTrees(stage, shared, group, "ground", plan.pools);
+    },
+  }]);
   return {
+    base,
     group,
-    base: baseLayer(group, [evaTrees(group)]),
     groundY: (x, z) => grade(...local(x, z)),
     walkable,
     reserved: (x, z) => {
