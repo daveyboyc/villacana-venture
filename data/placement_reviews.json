@@ -703,5 +703,890 @@
     }
    }
   }
+ ],
+ "photoEstimates": [
+  {
+   "id": "l3-805-south-pool-arcade-bed",
+   "feature": "south_pool.json:south-pool-arcade-bed",
+   "scope": "afterlight-detail",
+   "builderSession": "codex-builder-805-20261230-0715",
+   "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+   "status": "awaiting-field-correction",
+   "correctionRequest": "south-pool-gate-kerbs",
+   "basis": "Follow the paired low white kerbs through the 4.1 m throat. Fan the flags along both bed walls to the notice by the sea-side tip. Use the two diagonal edges of IMG_2977 to step down towards the lawn.",
+   "comparison": "L3G has continuous flags under both hedges up to the slanting lawn edge in IMG_2642. L3W and L3H keep the long bank on the side seen in IMG_2645 and IMG_3033. From the grass the two broad treads run into the curved white wall as in IMG_2977. The pool return is bare as in IMG_2645. Low flowers follow the opposite curve in IMG_3033.",
+   "limitations": "The nose at roughly 10 m along the gate axis is better constrained than the angle across the path. The 32 mm rises are shallow estimates on sloping ground. The tread depths, grade and kerb height need a scaled side view. The planting gap for the L3H lamp sightline is estimated. Roots within 0.6 m of (−87.9, 199.7) are omitted. The photos do not establish a gap.",
+   "was": "new",
+   "now": "1929e10b14f2662264e797b0c50666478dc01991f51efabcad2f368392ca8332",
+   "modelDigest": "d4e743850f79de8d974301f4cf64871a919d283114a2cab66e7c79df7b8afcc6",
+   "sources": {
+    "IMG_2642.jpg": {
+     "pixels": "e16093484f017742666ef21bfbe6c73a78e973d1a9a41d6e981e9cb47ff88a95"
+    },
+    "IMG_2645.jpg": {
+     "pixels": "b560cd216072326eca93757376926612ac3708a2a99ed52ff03477c3b5a8d6a6"
+    },
+    "IMG_2977.jpg": {
+     "pixels": "e07a96d92b675f224282c548c0c194ef5c2f25f8637791508dadda9dfefaf1ed"
+    },
+    "IMG_3033.jpg": {
+     "pixels": "c6ccd58dab74b5c2ef779e511f3ba7f59a2b9b893b948b9708f425d08fb2762a"
+    }
+   },
+   "openFindings": [],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "3514e1ed2452822a939381303afe059fc095de59e917acc63dbb0a04edc09a0e",
+    "checks": {
+     "IMG_2642.jpg": "My L3G render has flags between two low white kerbs and clipped hedges, ending on a slanting lawn edge as in the photo. Orange flowers show past the right hedge where the photo has grey foliage.",
+     "IMG_2645.jpg": "My L3W render has the long low white bank, its rounded tip and the flags running in beside it. The flowers now sit on the wall top. The short gap by the lamp is not in the photo.",
+     "IMG_2977.jpg": "Seen from the grass, two diagonal treads with white risers run into the curved wall as photographed. The photographed risers look clearly taller than the modelled 32 mm.",
+     "IMG_3033.jpg": "My L3H render has the same long white curve with a band of low flowers along it. The photo has greyer foliage and yellower flowers. The gap reads as bare wall near the sea lamp."
+    }
+   }
+  },
+  {
+   "id": "l3-805-south-pool-seaward-level",
+   "feature": "south_pool.json:south-pool-seaward-level",
+   "scope": "afterlight-detail",
+   "builderSession": "codex-builder-805-20261230-0715",
+   "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+   "status": "awaiting-field-correction",
+   "correctionRequest": "south-pool-paseo-planting",
+   "basis": "The changed bed lines share the lawn data. Retain the existing lawn and paseo datum and fence line.",
+   "comparison": "IMG_2349 looks up past a course of sandstone and wire at the pool lawn. L3E retains this raised edge and L3N looks across the level deck also visible in IMG_2188.",
+   "limitations": "The height difference comes from the fence proportion. Nothing in the gate edit measures the level or the unphotographed returns.",
+   "was": "61188a56b9a47a2e3a5fe83d039202378ab49e3005e83ac9cc6b6fea0aee3c5d",
+   "now": "9765c0a0f84039d6c17802fa632fee7d617c715072c2fc9c30234a93df63dd15",
+   "modelDigest": "7a6bd1540844b9100bbdfadd43df6917d0553519d28a81946fe830df7b7d8a64",
+   "sources": {
+    "IMG_2188.jpg": {
+     "pixels": "8c5fc716bb939f71217d536acf5becf67d7f73501c0ce5e25351f9984b99d371"
+    },
+    "IMG_2349.jpg": {
+     "pixels": "e78ef51ed07a92135e26f3b76ca5da247a598f1441914335179a7ae0efb63fb7"
+    }
+   },
+   "openFindings": [],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "9b9ef3f2d29120fdeb31d0ff5c9de728fd5f03041f6308bd82d0be024d64a004",
+    "checks": {
+     "IMG_2188.jpg": "From the Jorge side the pool and lawn read as one gentle level running towards the sea, as in the photo. The render has no glass pool screen.",
+     "IMG_2349.jpg": "The photo looks over sandstone and wire at the lawn. My L3E and paseo renders keep the lawn above the paseo behind that wall, and L3N looks level across to the north row."
+    }
+   }
+  },
+  {
+   "id": "l3-805-east-corner-terrace",
+   "feature": "south_pool_fronts.json:east-corner-terrace",
+   "scope": "afterlight-detail",
+   "builderSession": "codex-builder-805-20261230-0715",
+   "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+   "status": "awaiting-field-correction",
+   "correctionRequest": "south-pool-corner-terrace",
+   "basis": "Keep the one-storey return and outside stair. The terrace shares a whole-file fingerprint with the revised fronts.",
+   "comparison": "The rising handrail seen beside the picture window in IMG_2642 and IMG_2643 is still visible from L3G. In L3E the cactus hides part of the low terrace as in IMG_3034.",
+   "limitations": "No new stair count or depth measurement. Check the landing behind the planting.",
+   "was": "715668a8c421f22ec27419247d4f806786f2db8a02765bf00e58a9f77cb0be34",
+   "now": "8254fa89d04a81aaaea94b40a43b0b30d92eb349a82b193dba480dfd61e254f5",
+   "modelDigest": "b32551e4502d7fe02b58b741a855ac9578af7e3dbcfd6455a667fdcb019b4bce",
+   "sources": {
+    "IMG_2642.jpg": {
+     "pixels": "e16093484f017742666ef21bfbe6c73a78e973d1a9a41d6e981e9cb47ff88a95"
+    },
+    "IMG_2643.jpg": {
+     "pixels": "ed38d0d46d94094c86469d4eebe193408b00a6bd294613796233bbfea4cdeaad"
+    },
+    "IMG_3034.jpg": {
+     "pixels": "7290fe963b4e722dfa5e35067d52928bbb80c470da7272c1aea51612d26bbb06"
+    }
+   },
+   "openFindings": [],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "b9d40382443c445f995be9a9d15a1d13494a4169420bbb7347278188add6fb0a",
+    "checks": {
+     "IMG_2642.jpg": "The handrail rises to the right of the dark picture window in L3G, in the same place as the photo.",
+     "IMG_2643.jpg": "The outside stair and rail step up from the low return towards the turret, with the cactus in front, in both the photo and my lawn render.",
+     "IMG_3034.jpg": "In L3E the lower return sits between the picture-window block and the turret, partly behind the cactus as photographed."
+    }
+   }
+  },
+  {
+   "id": "l3-805-east-paseo-balcony",
+   "feature": "south_pool_fronts.json:east-paseo-balcony",
+   "scope": "afterlight-detail",
+   "builderSession": "codex-builder-805-20261230-0715",
+   "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+   "status": "awaiting-field-correction",
+   "correctionRequest": "south-pool-east-row-square-on",
+   "basis": "Use the first short edge past the round tower for the timber rail, shuttered openings and tiled slope.",
+   "comparison": "The first dark railing beyond the turret in L3E corresponds to the bay behind the yuccas in IMG_2350 and IMG_2644. Only a narrow part appears at the right of IMG_3034.",
+   "limitations": "Assignment to edge 54, sill heights and projection depth are provisional. Later bays are obscured.",
+   "was": "new",
+   "now": "a36b8422da419990baeb8fdb47a9c67b5ece5f44f4338864baf1c4be7afdc262",
+   "modelDigest": "69615c3c441c60722e04cac0ca80fc5a84b340e50b7b66782bd92881f45f1d98",
+   "sources": {
+    "IMG_2350.jpg": {
+     "pixels": "71a196f499b2d1ea41de20837caff6e18263301f2004a85a5050fa22995fe2d7"
+    },
+    "IMG_2644.jpg": {
+     "pixels": "210c7a2ca38b633422a699652aa1d9ceb0b5c4ed4d2fd34c53b3607a3b020878"
+    },
+    "IMG_3034.jpg": {
+     "pixels": "7290fe963b4e722dfa5e35067d52928bbb80c470da7272c1aea51612d26bbb06"
+    }
+   },
+   "openFindings": [],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "d9d5eb7ad97e9617f157bb25ef1af275802424d89db666b0ec8cdf7e9e3fe477",
+    "checks": {
+     "IMG_2350.jpg": "The photo shows a brown rail and shutters under tiles just past the turret, behind the yuccas. My close render of that bay has the same rail, shutters and tiled edge.",
+     "IMG_2644.jpg": "Only the end of a dark rail shows past the turret in the photo. The modelled balcony is on that side, and the open shutter hides most of it from the lawn.",
+     "IMG_3034.jpg": "A short length of brown rail appears right of the turret in the photo and at the same side in L3E."
+    }
+   }
+  },
+  {
+   "id": "l3-805-east-turret",
+   "feature": "south_pool_fronts.json:east-turret",
+   "scope": "afterlight-detail",
+   "builderSession": "codex-builder-805-20261230-0715",
+   "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+   "status": "awaiting-field-correction",
+   "correctionRequest": "south-pool-east-row-square-on",
+   "basis": "Keep the cylindrical shell and column bearings. Use the gaps between posts for glazed bays where shutters open.",
+   "comparison": "L3E retains the tiled cone and pale vertical dividers visible in IMG_3034 and IMG_2350. The upper seaward opening in IMG_2644 is now dark behind its leaves. IMG_2643 hides the lower arc behind the cactus.",
+   "limitations": "The round shell shares the fronts fingerprint. The far-side intervals and the precise leaf angles cannot be read all the way around.",
+   "was": "cf305dc0a55dae18320370e26d91340bbd31d1cd4426a493c7c8682022ae06eb",
+   "now": "e6dcd2e8319ad4a587e8c9adafe691f7e1d2ffd3408f437c51b2776e85013a2d",
+   "modelDigest": "48ff2ba72ec3383a55bed0ce798f96edebe7a815956d4c3063cd1ede391000a5",
+   "sources": {
+    "IMG_2350.jpg": {
+     "pixels": "71a196f499b2d1ea41de20837caff6e18263301f2004a85a5050fa22995fe2d7"
+    },
+    "IMG_2643.jpg": {
+     "pixels": "ed38d0d46d94094c86469d4eebe193408b00a6bd294613796233bbfea4cdeaad"
+    },
+    "IMG_2644.jpg": {
+     "pixels": "210c7a2ca38b633422a699652aa1d9ceb0b5c4ed4d2fd34c53b3607a3b020878"
+    },
+    "IMG_3034.jpg": {
+     "pixels": "7290fe963b4e722dfa5e35067d52928bbb80c470da7272c1aea51612d26bbb06"
+    }
+   },
+   "openFindings": [],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "12ad929c3f33cc7cb901b37cd53487e61f84797c8ad328abd173566eae8961b9",
+    "checks": {
+     "IMG_2350.jpg": "Round white tower, tiled cone, pale posts and brown louvres above a plain white band all match in my paseo render.",
+     "IMG_2643.jpg": "Only the tiled cone and upper wall clear the cactus in the photo. The render shows the same cone above the cactus.",
+     "IMG_2644.jpg": "The upper bays are divided by slim white posts, and the seaward one stands open with dark glass, as in the photo.",
+     "IMG_3034.jpg": "L3E shows two tiers of arched louvred bays under the cone with the turret unobstructed, as photographed. The modelled roof tiles are darker."
+    }
+   }
+  },
+  {
+   "id": "l3-805-north-east-return",
+   "feature": "south_pool_fronts.json:north-east-return",
+   "scope": "afterlight-detail",
+   "builderSession": "codex-builder-805-20261230-0715",
+   "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+   "status": "awaiting-field-correction",
+   "correctionRequest": "south-pool-north-row-square-on",
+   "basis": "Place the visible window, hood and dark lower opening on the short return beside the north row.",
+   "comparison": "In L3N the gap right of the long balcony now shows a square upper window above a shaded opening, as in the gap behind the fence post in IMG_2349.",
+   "limitations": "One distant view leaves the recess depth, terrace and remaining bays uncertain.",
+   "was": "new",
+   "now": "8a7e25daf89aec019db772e7d3fa27e7ede75655eca262837bccb22d78f54e56",
+   "modelDigest": "3346bc3b0ae6f243ea54b118313b4f3346b12a84b3885e15cf57d1d4b6542653",
+   "sources": {
+    "IMG_2349.jpg": {
+     "pixels": "e78ef51ed07a92135e26f3b76ca5da247a598f1441914335179a7ae0efb63fb7"
+    }
+   },
+   "openFindings": [],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "ff842e65159a6ac4a91cc83536c343573495c1b358a5b0fe3f549f8a79e6ccf0",
+    "checks": {
+     "IMG_2349.jpg": "Right of the north balcony L3N has a small square upper window over a wide dark opening, matching the bay beside the fence post. Its depth cannot be judged."
+    }
+   }
+  },
+  {
+   "id": "l3-805-west-arcade",
+   "feature": "south_pool_fronts.json:west-arcade",
+   "scope": "afterlight-detail",
+   "builderSession": "codex-builder-805-20261230-0715",
+   "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+   "status": "awaiting-field-correction",
+   "correctionRequest": "south-pool-gate-kerbs",
+   "basis": "Lower the eave, ridge and shutter heads together by 0.25 m while preserving the gateway and tiled floor.",
+   "comparison": "L3W shows the six-leaf band below the neighbouring parapet, closer to IMG_2645 and IMG_2635. The roof steps down in L3H as in IMG_3033. IMG_2978 locates the gate below the band.",
+   "limitations": "Eave projection remains approximate. The arch looks shallower in the oblique render and the adjacent bed discrepancy remains open.",
+   "was": "b3f3ee63662c4f29dd250a294b49132c597ee47ffd1eac273f10fd8988158ec7",
+   "now": "d54ddf1cce200015f46660ec64245fe0b9935558f497dbd371e2edf142200d42",
+   "modelDigest": "b1ea7035d375db3e6d4ccc61f6f8d54f4b2583dc171a359a3f2a3d9463f35c32",
+   "sources": {
+    "IMG_2635.jpg": {
+     "pixels": "cc3fde0e9a9c1b2ed4651d7be8843de93b45b8b352b59e9d96048e5a7286491c"
+    },
+    "IMG_2645.jpg": {
+     "pixels": "b560cd216072326eca93757376926612ac3708a2a99ed52ff03477c3b5a8d6a6"
+    },
+    "IMG_2978.jpg": {
+     "pixels": "bd51b9fd7ee3b26af63396c38f759ca8895ce62113335452128e8c163282c219"
+    },
+    "IMG_3033.jpg": {
+     "pixels": "c6ccd58dab74b5c2ef779e511f3ba7f59a2b9b893b948b9708f425d08fb2762a"
+    }
+   },
+   "openFindings": [
+    "south-pool-arcade-bed-position"
+   ],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "26e7ba1c4a2186b5bc14f16b12a925734af451b92312f1d7726c965436056ea7",
+    "checks": {
+     "IMG_2635.jpg": "The six-leaf shutter band under a short tiled eave sits between the grille house and the chimney, above the arch, in both.",
+     "IMG_2645.jpg": "L3W has the tiled eave stepping down below the left parapet, with the shutter band and gate below it, as photographed. The arch opening looks shallower than in the photo.",
+     "IMG_2978.jpg": "The green gate, side lantern, patterned red tile passage and flags outside match the photo in my close gate render.",
+     "IMG_3033.jpg": "Seen obliquely in L3H the eave steps down from the grille house and stops at the chimney, as in the photo."
+    }
+   }
+  },
+  {
+   "id": "l3-805-west-gate-hedge-north",
+   "feature": "south_pool_fronts.json:west-gate-hedge-north",
+   "scope": "afterlight-detail",
+   "builderSession": "codex-builder-805-20261230-0715",
+   "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+   "status": "awaiting-field-correction",
+   "correctionRequest": "south-pool-gate-kerbs",
+   "basis": "Run the clipped hedge from beyond the terrace plinth to the pool-side turn. Use the same setbacks for the visible core and collision.",
+   "comparison": "A clipped green edge now follows the left lip in L3G. It fills less of the frame than in IMG_2642. In L3W and L3H it stops on the pool side of the grille as in IMG_2645 and IMG_3033.",
+   "limitations": "Perspective and the plinth hide the rear edge. Check the short return and the hedge foot against a tape.",
+   "was": "ee17503806a18dbb066b12206844ed9ee587aa2b135179386fe43b56be80e601",
+   "now": "c5ba9ba2463a582084b8e88342a2cbafea57640237a3533535bbf0d953de1ea2",
+   "modelDigest": "bbd353c0f173052114a1966ca54cb90b7fddac10a1a5b77773804477ccd682bd",
+   "sources": {
+    "IMG_2642.jpg": {
+     "pixels": "e16093484f017742666ef21bfbe6c73a78e973d1a9a41d6e981e9cb47ff88a95"
+    },
+    "IMG_2645.jpg": {
+     "pixels": "b560cd216072326eca93757376926612ac3708a2a99ed52ff03477c3b5a8d6a6"
+    },
+    "IMG_3033.jpg": {
+     "pixels": "c6ccd58dab74b5c2ef779e511f3ba7f59a2b9b893b948b9708f425d08fb2762a"
+    }
+   },
+   "openFindings": [],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "5ee1f018af1bcd5eb021b6d8e531b0c75e7b24695d6ff3976a194701ea43fe9b",
+    "checks": {
+     "IMG_2642.jpg": "L3G has a clipped hedge behind the left kerb. It takes up less of the frame than the photographed one.",
+     "IMG_2645.jpg": "L3W shows a clipped block right of the gate in front of the triple doors, in the same order as the photo.",
+     "IMG_3033.jpg": "In L3H the block stands beyond the gate and below the triple arches, as photographed."
+    }
+   }
+  },
+  {
+   "id": "l3-805-west-gate-hedge-sea",
+   "feature": "south_pool_fronts.json:west-gate-hedge-sea",
+   "scope": "afterlight-detail",
+   "builderSession": "codex-builder-805-20261230-0715",
+   "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+   "status": "awaiting-field-correction",
+   "correctionRequest": "south-pool-gate-kerbs",
+   "basis": "Start outside the grille-house projection and bring the clipped face up to the sea-side kerb turn.",
+   "comparison": "L3G shows the hedge against the right white edge, then the lower flowers seen in IMG_2642. IMG_2645 and IMG_3033 show the same mass on the opposite side when facing the gate, as in L3W and L3H.",
+   "limitations": "The end distance and clipped width are provisional. The foliage masks the back of the kerb.",
+   "was": "03fc9d9d589247df3efc3c4eb126e5b1743a7f8175985bf1ada15addd7d1c551",
+   "now": "10ba65e752259adb81a62ec95dc8fac8f7d415e430e721a749d9124e0d963879",
+   "modelDigest": "b050792dc0cdc1b65bef20887c68d2ddf6cdc126e0578e5abecdcbd92b7af66f",
+   "sources": {
+    "IMG_2642.jpg": {
+     "pixels": "e16093484f017742666ef21bfbe6c73a78e973d1a9a41d6e981e9cb47ff88a95"
+    },
+    "IMG_2645.jpg": {
+     "pixels": "b560cd216072326eca93757376926612ac3708a2a99ed52ff03477c3b5a8d6a6"
+    },
+    "IMG_3033.jpg": {
+     "pixels": "c6ccd58dab74b5c2ef779e511f3ba7f59a2b9b893b948b9708f425d08fb2762a"
+    }
+   },
+   "openFindings": [],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "bdfaeb958c0387011ded2c60f569d108cfd1d5373fec0778917bb22ace9e5b10",
+    "checks": {
+     "IMG_2642.jpg": "L3G has the tall clipped hedge along the right kerb, ending before the flowers, as in the photo.",
+     "IMG_2645.jpg": "L3W shows the hedge block left of the gate between the grille window and the arch. It stands a little taller than in the photo.",
+     "IMG_3033.jpg": "L3H has the dark block in front of the arch at the seaward side, matching the photo."
+    }
+   }
+  },
+  {
+   "id": "l3-805-west-grille-house",
+   "feature": "south_pool_fronts.json:west-grille-house",
+   "scope": "afterlight-detail",
+   "builderSession": "codex-builder-805-20261230-0715",
+   "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+   "status": "awaiting-field-correction",
+   "correctionRequest": "south-pool-west-row-sea-end",
+   "basis": "Reduce the parapet 0.25 m while retaining the building datum and the ironwork beneath it.",
+   "comparison": "The high corner of the grille house now projects at rows 216 and 350 against roughly 217 and 350 in IMG_2645 and IMG_2635. The L3H silhouette still rises above the arcade as in IMG_3033.",
+   "limitations": "The comparison constrains a visible corner. It does not measure the whole flat roof or the hidden rear edge.",
+   "was": "6d5cbd0e205679d5bf9ee1ef9b7552c022bf228d3d1d3b0ee70e074083faf5bd",
+   "now": "ec7262df1d58c460309ebf942de8cdabbedc1b990967e5e67d8d1307c1ba11ce",
+   "modelDigest": "a182920ece26f2b96720c6a9862d6614657eb3be1b3bc4a63915ef8728d3d8d1",
+   "sources": {
+    "IMG_2635.jpg": {
+     "pixels": "cc3fde0e9a9c1b2ed4651d7be8843de93b45b8b352b59e9d96048e5a7286491c"
+    },
+    "IMG_2645.jpg": {
+     "pixels": "b560cd216072326eca93757376926612ac3708a2a99ed52ff03477c3b5a8d6a6"
+    },
+    "IMG_3033.jpg": {
+     "pixels": "c6ccd58dab74b5c2ef779e511f3ba7f59a2b9b893b948b9708f425d08fb2762a"
+    }
+   },
+   "openFindings": [],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "7790de11f84b90c54d3b826456bab1785851025cf6d37f2dfc95c60f58824b85",
+    "checks": {
+     "IMG_2635.jpg": "From the paseo the higher flat parapet, arched balcony door, small square window and barred window below appear in the photographed order.",
+     "IMG_2645.jpg": "L3W matches the raised parapet, single balcony door, square window and barred lower window. The plain wall reads flatter without the photographed arch relief.",
+     "IMG_3033.jpg": "In L3H this block rises above the arcade eave at the left edge, as photographed."
+    }
+   }
+  },
+  {
+   "id": "l3-805-west-north-end",
+   "feature": "south_pool_fronts.json:west-north-end",
+   "scope": "afterlight-detail",
+   "builderSession": "codex-builder-805-20261230-0715",
+   "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+   "status": "awaiting-field-correction",
+   "correctionRequest": "south-pool-north-row-square-on",
+   "basis": "Carry the west row height correction onto the last visible block beyond the balcony.",
+   "comparison": "In L3H the short end steps back from the balcony line seen obliquely in IMG_3033. The left edge of IMG_2349 shows the upper openings above the plants, also visible in L3N.",
+   "limitations": "The north face and parapet depth remain hidden. The 0.25 m adjustment follows its neighbours.",
+   "was": "69f104346884bf7682a71cc56cb9ae0934ec6bf9f09f0b868b9a9556aced5953",
+   "now": "acf817c8500864cc538276f15496957a801bdc8b49c922cb4abba24b4767c24c",
+   "modelDigest": "7d93bded919565838afe8d82c226ab22b8df1809b4258a0f52156f9417b026bb",
+   "sources": {
+    "IMG_2349.jpg": {
+     "pixels": "e78ef51ed07a92135e26f3b76ca5da247a598f1441914335179a7ae0efb63fb7"
+    },
+    "IMG_3033.jpg": {
+     "pixels": "c6ccd58dab74b5c2ef779e511f3ba7f59a2b9b893b948b9708f425d08fb2762a"
+    }
+   },
+   "openFindings": [],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "662ee091c3f15714838e74e87e89faa4b7578a0456e8c5c9f5461d1251852c88",
+    "checks": {
+     "IMG_2349.jpg": "The far end of the west row at the left of L3N has small upper openings above planting, as seen through the fence.",
+     "IMG_3033.jpg": "In L3H the last block sits lower and further back than the balcony bay, with paired small openings, as in the photo."
+    }
+   }
+  },
+  {
+   "id": "l3-805-west-north-end-balcony",
+   "feature": "south_pool_fronts.json:west-north-end-balcony",
+   "scope": "afterlight-detail",
+   "builderSession": "codex-builder-805-20261230-0715",
+   "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+   "status": "awaiting-field-correction",
+   "correctionRequest": "south-pool-north-row-square-on",
+   "basis": "Keep the balcony slab and door while reducing the top by the same amount as the adjoining west blocks.",
+   "comparison": "The cornice and balcony door in L3W and L3H sit beyond the timber bay as in IMG_2645 and IMG_3033. IMG_2349 shows the oblique end at the left of L3N.",
+   "limitations": "The far half of the balcony and projection below it are partly concealed.",
+   "was": "11e0a84e324f6108696e2c6bb5f2356bdeef0a0fb93572507b3a177571487cb0",
+   "now": "9bdeddd2d8d7f995e878ed7fa835594f2c450b00abd295eaeec44d26f4224033",
+   "modelDigest": "d70978e00906d181d8946676b0dd3fc3fc0a9324d2f888c43542d35a88f8b6e2",
+   "sources": {
+    "IMG_2349.jpg": {
+     "pixels": "e78ef51ed07a92135e26f3b76ca5da247a598f1441914335179a7ae0efb63fb7"
+    },
+    "IMG_2645.jpg": {
+     "pixels": "b560cd216072326eca93757376926612ac3708a2a99ed52ff03477c3b5a8d6a6"
+    },
+    "IMG_3033.jpg": {
+     "pixels": "c6ccd58dab74b5c2ef779e511f3ba7f59a2b9b893b948b9708f425d08fb2762a"
+    }
+   },
+   "openFindings": [],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "d21689b46f363805aed49e2d93acd457d92cfc0a18d29c9e43926195eb55cfd5",
+    "checks": {
+     "IMG_2349.jpg": "The balcony end shows obliquely at the left of both views. Little more can be checked at this distance.",
+     "IMG_2645.jpg": "L3W has a shuttered door and iron rail to the right of the timber bay under a plain cornice, as photographed.",
+     "IMG_3033.jpg": "L3H continues the rail and cornice past the timber bay. The climber at its foot is thinner than in the photo."
+    }
+   }
+  },
+  {
+   "id": "l3-805-west-sea-end",
+   "feature": "south_pool_fronts.json:west-sea-end",
+   "scope": "afterlight-detail",
+   "builderSession": "codex-builder-805-20261230-0715",
+   "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+   "status": "awaiting-field-correction",
+   "correctionRequest": "south-pool-west-row-sea-end",
+   "basis": "Lower the upper roof above the single-storey extension. Keep the photographed projection and finials.",
+   "comparison": "L3W shows the low extension beside the grille house as in IMG_2645 and IMG_2635. The corner projects near row 504 in IMG_2188, consistent with the visible top there.",
+   "limitations": "The extension is absent from the registry outline. Its depth and the side door need a closer view. Keep the footprint finding open.",
+   "was": "8237e4cf32383c91bc8e81d92fd724f1c61eb21ee32248442ce44669cdec5a35",
+   "now": "ee5f49f20037a72e0618cb2944e44b0e5a60d3e71eb8ec787e5354407d7480e2",
+   "modelDigest": "d11d283cc65f03391a7667367825d9c178279404a9148308a29e8596c774a256",
+   "sources": {
+    "IMG_2188.jpg": {
+     "pixels": "8c5fc716bb939f71217d536acf5becf67d7f73501c0ce5e25351f9984b99d371"
+    },
+    "IMG_2635.jpg": {
+     "pixels": "cc3fde0e9a9c1b2ed4651d7be8843de93b45b8b352b59e9d96048e5a7286491c"
+    },
+    "IMG_2645.jpg": {
+     "pixels": "b560cd216072326eca93757376926612ac3708a2a99ed52ff03477c3b5a8d6a6"
+    }
+   },
+   "openFindings": [
+    "south-pool-west-extension-footprint"
+   ],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "47a7b85232580d712adabde04e11ca26248133d306442ee166c3ede473b923c2",
+    "checks": {
+     "IMG_2188.jpg": "The seaward end of the row shows paired small upper windows set back above a lower projection. My render from this camera is partly blocked by a wall, so I compared the visible part only.",
+     "IMG_2635.jpg": "From the paseo the single-storey projection has a wide shuttered arch, corner finials and two small windows on the wall behind, as photographed.",
+     "IMG_2645.jpg": "The low projection and its pointed finial enter at the left of L3W beside the grille house, as in the photo."
+    }
+   }
+  },
+  {
+   "id": "l3-805-west-terrace-house",
+   "feature": "south_pool_fronts.json:west-terrace-house",
+   "scope": "afterlight-detail",
+   "builderSession": "codex-builder-805-20261230-0715",
+   "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+   "status": "awaiting-field-correction",
+   "correctionRequest": "south-pool-west-roof-line",
+   "basis": "Maintain the ground datum and lower the chimney and parapet together above the terrace.",
+   "comparison": "L3W retains the taller flat section and chimney between the arcade and timber roof seen in IMG_2645 and IMG_2635. L3H shows the rail beneath the top as in IMG_3033.",
+   "limitations": "The chimney cap height is estimated. The unresolved difference between the surveyed grade and the photographic lawn level remains.",
+   "was": "3bc7c8c80133bb81eff76e6c038ed97b8a1812a2d13422af432722722da04c08",
+   "now": "633b0f44db273cd4191589a911e7c20a4d9fc7ffb76939fa99dceaf6682e064e",
+   "modelDigest": "69f9490e5a5937db81eb08d1fcfa5ea84c687d098cc3a1cdb0044844ffa8203b",
+   "sources": {
+    "IMG_2635.jpg": {
+     "pixels": "cc3fde0e9a9c1b2ed4651d7be8843de93b45b8b352b59e9d96048e5a7286491c"
+    },
+    "IMG_2645.jpg": {
+     "pixels": "b560cd216072326eca93757376926612ac3708a2a99ed52ff03477c3b5a8d6a6"
+    },
+    "IMG_3033.jpg": {
+     "pixels": "c6ccd58dab74b5c2ef779e511f3ba7f59a2b9b893b948b9708f425d08fb2762a"
+    }
+   },
+   "openFindings": [
+    "south-pool-west-lawn-height"
+   ],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "348fc60dfd57aa184254751e93d23ef2c3caf2c5326c20e94c1d1b125e222602",
+    "checks": {
+     "IMG_2635.jpg": "The chimney stands at the left of the flat block, over an iron balcony and three arches, in both views.",
+     "IMG_2645.jpg": "L3W has the chimney, plain parapet, long iron rail and shuttered door in the photographed order. The three lower arches look narrower than in the photo.",
+     "IMG_3033.jpg": "L3H has the chimney above the arcade join and the rail running below the parapet, as photographed."
+    }
+   }
+  },
+  {
+   "id": "l3-805-west-timber-balcony",
+   "feature": "south_pool_fronts.json:west-timber-balcony",
+   "scope": "afterlight-detail",
+   "builderSession": "codex-builder-805-20261230-0715",
+   "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+   "status": "awaiting-field-correction",
+   "correctionRequest": "south-pool-west-roof-line",
+   "basis": "Move the timber supports, upper openings and tile edges together with the 0.25 m reduction.",
+   "comparison": "L3W and L3H show the lower tile line resting on the brown posts beside the chimney, following the rhythm in IMG_2645 and IMG_3033. The sloping eave is also visible in IMG_2635.",
+   "limitations": "The roof pitch and distance to the rear ridge are foreshortened.",
+   "was": "5074aeba49cdbfb2680d012adc8686f98154573fa101a4f0b0cf81f333e73649",
+   "now": "a0603a812abcb8f115da7e78ed24109bcbe5d6bff427c25199eb0342017c5149",
+   "modelDigest": "6fe131693c18c4853ddfcac73e5ab3eb938081e9d559298c17e68c6d406f50e6",
+   "sources": {
+    "IMG_2635.jpg": {
+     "pixels": "cc3fde0e9a9c1b2ed4651d7be8843de93b45b8b352b59e9d96048e5a7286491c"
+    },
+    "IMG_2645.jpg": {
+     "pixels": "b560cd216072326eca93757376926612ac3708a2a99ed52ff03477c3b5a8d6a6"
+    },
+    "IMG_3033.jpg": {
+     "pixels": "c6ccd58dab74b5c2ef779e511f3ba7f59a2b9b893b948b9708f425d08fb2762a"
+    }
+   },
+   "openFindings": [],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "65c5b7be4ce032fd6e953db611ddf32300cd9050c89b5dba611a58a1b507257a",
+    "checks": {
+     "IMG_2635.jpg": "The tiled eave on brown posts beside the flat block appears at the same place in the paseo render.",
+     "IMG_2645.jpg": "L3W shows the sloping tiled eave, brown posts and shutters behind the rail, matching the bay in the photo.",
+     "IMG_3033.jpg": "In L3H the posts and tiled edge recede beyond the iron balcony as photographed."
+    }
+   }
+  },
+  {
+   "id": "l3-805-arcade-light-pool",
+   "feature": "south_pool_garden.json:arcade-light-pool",
+   "scope": "afterlight-detail",
+   "builderSession": "codex-builder-805-20261230-0715",
+   "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+   "status": "awaiting-field-correction",
+   "correctionRequest": "south-pool-gate-kerbs",
+   "basis": "Place the light on grass beside the white pool return, clear of the paving at the toe of the steps. Require a clear line to both post and cap from each lawn view and a hedge between both parts and the arcade gate.",
+   "comparison": "L3W and L3H show the green post and cream cap beyond the low flower bed, as in IMG_2645 and IMG_3033. The clipped hedge screens both parts from L3G as in IMG_2642. At 0.41 m above the foot the projected cap is near (907,734) and (608,756), compared with about (808,735) and (565,757) in the two photos.",
+   "limitations": "The cap projects about 99 px right of the IMG_2645 target and 43 px right of IMG_3033. Clearance from the return and tread and occlusion from the gate constrain this estimate. Check the base against the paving and hedge with a scaled view.",
+   "was": "new",
+   "now": "5b235406e31943157d3a61bd0fb2dcd0c033d74e1e18825ee93ff23896de11ca",
+   "modelDigest": "b95d1eda67ee44f22c5218f0ce3e84c1909796f2c8ae459d7a56be53b8de69cd",
+   "sources": {
+    "IMG_2642.jpg": {
+     "pixels": "e16093484f017742666ef21bfbe6c73a78e973d1a9a41d6e981e9cb47ff88a95"
+    },
+    "IMG_2645.jpg": {
+     "pixels": "b560cd216072326eca93757376926612ac3708a2a99ed52ff03477c3b5a8d6a6"
+    },
+    "IMG_3033.jpg": {
+     "pixels": "c6ccd58dab74b5c2ef779e511f3ba7f59a2b9b893b948b9708f425d08fb2762a"
+    }
+   },
+   "openFindings": [],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "ce3fb1b0f36724642f0de73fcd224bba70eb56e3c17ea4ab228bf4a407392726",
+    "checks": {
+     "IMG_2642.jpg": "No lamp shows at the pool side of the gate view in the photo or in L3G, where the hedge covers it.",
+     "IMG_2645.jpg": "A green post with a cream cap now shows beside the white return in L3W. It stands clearly to the right of the photographed lamp, which is on the grass behind the wall.",
+     "IMG_3033.jpg": "The second, smaller lamp shows beyond the bed in L3H. The photo has the two lamps almost touching and mine are further apart."
+    }
+   }
+  },
+  {
+   "id": "l3-805-arcade-light-sea",
+   "feature": "south_pool_garden.json:arcade-light-sea",
+   "scope": "afterlight-detail",
+   "builderSession": "codex-builder-805-20261230-0715",
+   "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+   "status": "awaiting-field-correction",
+   "correctionRequest": "south-pool-gate-kerbs",
+   "basis": "Locate the sea lamp just inside the long flower border, using the white cap against the lawn.",
+   "comparison": "L3W shows the lamp inside the return. Its centre projects near columns 655 and 545 against approximately 666 and 547 in IMG_2645 and IMG_3033. The green body and pale cap follow IMG_2977.",
+   "limitations": "The lamp base is hidden by flowers in the close view and the depth remains approximate.",
+   "was": "new",
+   "now": "1fa96952354106ccd5947dd07225e51c31d1be2252d1c8ad2acc479aa99fdc3c",
+   "modelDigest": "7799379e264d76d420291dc642f1126db061fb3f1b4feae39233170dfc3aef6b",
+   "sources": {
+    "IMG_2645.jpg": {
+     "pixels": "b560cd216072326eca93757376926612ac3708a2a99ed52ff03477c3b5a8d6a6"
+    },
+    "IMG_2977.jpg": {
+     "pixels": "e07a96d92b675f224282c548c0c194ef5c2f25f8637791508dadda9dfefaf1ed"
+    },
+    "IMG_3033.jpg": {
+     "pixels": "c6ccd58dab74b5c2ef779e511f3ba7f59a2b9b893b948b9708f425d08fb2762a"
+    }
+   },
+   "openFindings": [],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "82bc28710fbe6f36e9988bb1599276756ebf522b32769e5f834799336ac60ca6",
+    "checks": {
+     "IMG_2645.jpg": "The lamp stands just inside the curved bed near the steps in L3W, close to its place in the photo.",
+     "IMG_2977.jpg": "The green post and domed cream cap match. In the photo it rises from the flowers, while the model has it on grass just behind the wall.",
+     "IMG_3033.jpg": "L3H has the lamp just behind the flower band in nearly the same column as the photo. More of the post is visible."
+    }
+   }
+  },
+  {
+   "id": "l3-805-east-lawn-light",
+   "feature": "south_pool_garden.json:east-lawn-light",
+   "scope": "afterlight-detail",
+   "builderSession": "codex-builder-805-20261230-0715",
+   "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+   "status": "awaiting-field-correction",
+   "correctionRequest": "south-pool-paseo-planting",
+   "basis": "Use the estimated intersection of the IMG_3034 and IMG_2642 bearings on the open strip beyond the cactus.",
+   "comparison": "The post is visible beyond the hedge from L3G, as in IMG_2642 and IMG_2644. Its cap is partly obscured by foreground planting in L3E compared with IMG_3034.",
+   "limitations": "The gate camera is weak. The distance to the hedge and cap dimensions need a closer side view.",
+   "was": "new",
+   "now": "0dd3d6c58a42bf0e05a8771525dc42346c17edb81589b05193f9c3f4701775b3",
+   "modelDigest": "cb3faa1a6cc4672df116333ef71f5d953690452cd1441ff2021ca106901545b1",
+   "sources": {
+    "IMG_2642.jpg": {
+     "pixels": "e16093484f017742666ef21bfbe6c73a78e973d1a9a41d6e981e9cb47ff88a95"
+    },
+    "IMG_2644.jpg": {
+     "pixels": "210c7a2ca38b633422a699652aa1d9ceb0b5c4ed4d2fd34c53b3607a3b020878"
+    },
+    "IMG_3034.jpg": {
+     "pixels": "7290fe963b4e722dfa5e35067d52928bbb80c470da7272c1aea51612d26bbb06"
+    }
+   },
+   "openFindings": [],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "4b32cee0f29bc89887a95a35f80c7892b573632012337bcbaac83776b6aea17e",
+    "checks": {
+     "IMG_2642.jpg": "A small lamp stands on the far lawn to the right of the cactus in L3G and in the photo.",
+     "IMG_2644.jpg": "The lamp stands on open grass in front of the shrubs beside the turret in both. It sits further right in my render.",
+     "IMG_3034.jpg": "The photo shows it at the shrub edge right of the cactus. In L3E the foreground hedge hides most of it, so this photo supports the bearing more than the appearance."
+    }
+   }
+  },
+  {
+   "id": "l3-805-east-turret-shutters",
+   "feature": "south_pool_garden.json:east-turret-shutters",
+   "scope": "afterlight-detail",
+   "builderSession": "codex-builder-805-20261230-0715",
+   "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+   "status": "awaiting-field-correction",
+   "correctionRequest": "south-pool-east-row-square-on",
+   "basis": "Open the upper seaward bay and the two lower outer bays about their outside stiles, with slats on both faces of each leaf.",
+   "comparison": "The two oblique lawn views now show solid louvres on both halves of each swung pair. The recess beside the centre pair matches IMG_3034 and the open upper bay reveals glazing as in IMG_2644.",
+   "limitations": "The photos show different visits. The simultaneous state and opening angles are illustrative.",
+   "was": "new",
+   "now": "7ab5f63e639b5352167887601ae28d0ce41f0ec5d69bf8ef643d8a2aed14d235",
+   "modelDigest": "f312ef3d771f7266e507efe011a9ac8797008812ec15ef84d92588bfdc8430dc",
+   "sources": {
+    "IMG_2644.jpg": {
+     "pixels": "210c7a2ca38b633422a699652aa1d9ceb0b5c4ed4d2fd34c53b3607a3b020878"
+    },
+    "IMG_3034.jpg": {
+     "pixels": "7290fe963b4e722dfa5e35067d52928bbb80c470da7272c1aea51612d26bbb06"
+    }
+   },
+   "openFindings": [],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "3e703d847db02295a7ca97bfc8295223cd618802dd0ef99b53db25c02c4b7475",
+    "checks": {
+     "IMG_2644.jpg": "The upper seaward pair is swung open with solid louvred leaves and dark glass between, as in the photo.",
+     "IMG_3034.jpg": "Lower leaves stand open either side of the closed centre pair, and all of them have slats from both sides. The exact angles differ from the photo."
+    }
+   }
+  },
+  {
+   "id": "l3-805-north-candelabra",
+   "feature": "south_pool_garden.json:north-candelabra",
+   "scope": "afterlight-detail",
+   "builderSession": "codex-builder-805-20261230-0715",
+   "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+   "status": "awaiting-field-correction",
+   "correctionRequest": "south-pool-north-row-square-on",
+   "basis": "Centre the branching cactus on the wall 10 pier between the two balcony doors.",
+   "comparison": "L3N now has the tall silhouette behind the life ring between the doors. Its projected centre is near column 639 against about 635 in IMG_2349.",
+   "limitations": "The single distant photo cannot determine the setback or spread. The top appears slightly lower than the photograph.",
+   "was": "new",
+   "now": "f8a7298e21e59e0ea16936e6eb45da9ee42978e9333e176ced625ad3c1be7729",
+   "modelDigest": "b470a709c772a5791506a65042e74a0a2545aec9638d57556bbb552a76547134",
+   "sources": {
+    "IMG_2349.jpg": {
+     "pixels": "e78ef51ed07a92135e26f3b76ca5da247a598f1441914335179a7ae0efb63fb7"
+    }
+   },
+   "openFindings": [],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "45ffc2624b1fca7466008fe52865ab2e61cf9799f407f9079cce9c99958438e8",
+    "checks": {
+     "IMG_2349.jpg": "A tall branching cactus stands against the north wall between balcony doors, just above the life ring, in L3N and in the photo. The modelled one is a little shorter."
+    }
+   }
+  },
+  {
+   "id": "l3-805-paseo-yucca",
+   "feature": "south_pool_garden.json:paseo-yucca",
+   "scope": "afterlight-detail",
+   "builderSession": "codex-builder-805-20261230-0715",
+   "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+   "status": "awaiting-field-correction",
+   "correctionRequest": "south-pool-paseo-planting",
+   "basis": "Follow the inside of the wire fence away from the tower. Use the clear right-hand bays and absent crown in IMG_3034, whose held-out error is 0.18 m, to constrain the near end of the planting.",
+   "comparison": "L3E now shows unobstructed turret bays. The projected crown is wholly beyond the right edge of IMG_3034. From the lawn the clump is beyond the turret as in IMG_2350. IMG_2643 and IMG_2644 show the fork above a low rosette. At L3G the cactus masks most of the clump, unlike IMG_2642.",
+   "limitations": "The weak IMG_2642 camera places the yucca to the right of the light. Following that bearing would conflict with the fence or the better controlled IMG_3034 view. Root spacing and the extent along the fence remain estimates.",
+   "was": "new",
+   "now": "d3a5afbce732e2ced70a12ee953b74eeb54ac892490ec430576d37dc1d1b4fa9",
+   "modelDigest": "feae0e1f43d1378ff4da55a46256c02e0be7d50b3a042ba0b87f5e51e5adbf26",
+   "sources": {
+    "IMG_2350.jpg": {
+     "pixels": "71a196f499b2d1ea41de20837caff6e18263301f2004a85a5050fa22995fe2d7"
+    },
+    "IMG_2642.jpg": {
+     "pixels": "e16093484f017742666ef21bfbe6c73a78e973d1a9a41d6e981e9cb47ff88a95"
+    },
+    "IMG_2643.jpg": {
+     "pixels": "ed38d0d46d94094c86469d4eebe193408b00a6bd294613796233bbfea4cdeaad"
+    },
+    "IMG_2644.jpg": {
+     "pixels": "210c7a2ca38b633422a699652aa1d9ceb0b5c4ed4d2fd34c53b3607a3b020878"
+    },
+    "IMG_3034.jpg": {
+     "pixels": "7290fe963b4e722dfa5e35067d52928bbb80c470da7272c1aea51612d26bbb06"
+    }
+   },
+   "openFindings": [],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "843152e0122f543d6f774065ee68fa9c03b98d54df6e75e4cb9e96776e34df63",
+    "checks": {
+     "IMG_2350.jpg": "Spiky crowns on bare trunks rise past the turret behind the fence in both. The photographed crowns are nearer and larger.",
+     "IMG_2642.jpg": "The photo has the crowns in the open, right of the cactus. In L3G the cactus covers most of them. The record states this conflict.",
+     "IMG_2643.jpg": "The clump stands beyond the cactus towards the fence in both. It is smaller and closer to the cactus in my render.",
+     "IMG_2644.jpg": "Tall crowns above a lower rosette stand between the turret and the fence, as in the photo, but further away and smaller.",
+     "IMG_3034.jpg": "No yucca appears in the photo and none now crosses the turret in L3E."
+    }
+   }
+  },
+  {
+   "id": "l3-805-turret-chair",
+   "feature": "south_pool_garden.json:turret-chair",
+   "scope": "afterlight-detail",
+   "builderSession": "codex-builder-805-20261230-0715",
+   "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+   "status": "awaiting-field-correction",
+   "correctionRequest": "south-pool-paseo-planting",
+   "basis": "Use the pale seat visible alongside the curved lower wall and just behind the hedge.",
+   "comparison": "IMG_3034 shows a pale woven back beside the dark garden equipment. It is glimpsed through the fence in IMG_2350. In L3E the hedge screens most of the chair.",
+   "limitations": "The angle, width and hedge clearance are estimates. The cropped photographs do not establish a full furniture set.",
+   "was": "new",
+   "now": "03a2f04c69d0102fbd91e065646d1e419713dc0e05d962c18698e9086bf99a46",
+   "modelDigest": "fda6b31983171e488d6484c83b918125add6d2b30584056e289708b2cd003623",
+   "sources": {
+    "IMG_2350.jpg": {
+     "pixels": "71a196f499b2d1ea41de20837caff6e18263301f2004a85a5050fa22995fe2d7"
+    },
+    "IMG_3034.jpg": {
+     "pixels": "7290fe963b4e722dfa5e35067d52928bbb80c470da7272c1aea51612d26bbb06"
+    }
+   },
+   "openFindings": [],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "490f5ab5aefac15eeb9ef438b2208caf57ea0866f1eb8d1d4e4bda333f7fe9fb",
+    "checks": {
+     "IMG_2350.jpg": "Pale furniture is just visible through the fence beside the lower turret in the photo. My render places a pale chair there.",
+     "IMG_3034.jpg": "The photo shows a pale seat back at the foot of the turret behind the hedge. L3E shows the chair in that position, partly hidden."
+    }
+   }
+  },
+  {
+   "id": "l3-805-west-garden-seat",
+   "feature": "south_pool_garden.json:west-garden-seat",
+   "scope": "afterlight-detail",
+   "builderSession": "codex-builder-805-20261230-0715",
+   "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+   "status": "awaiting-field-correction",
+   "correctionRequest": "south-pool-west-row-sea-end",
+   "basis": "Use the two cushions and dark frame at the cropped sea-end wall. Fit each leg to its local ground triangle.",
+   "comparison": "The pale double seat enters the left edge of L3W beside the projection, like the cropped padded frame in IMG_2645. The small paving area beneath it is less distinct in the model.",
+   "limitations": "The seat width and rotation are approximate because the end of the frame is outside the image.",
+   "was": "new",
+   "now": "bf43b5ee1cc4ff094c02aa38a18f571b6a9f0275cba3001dbfc90554c6b4bbda",
+   "modelDigest": "a0942fa386bfe81df86d1ed866304e417b2926a30e313ab9834778a4a94f6816",
+   "sources": {
+    "IMG_2645.jpg": {
+     "pixels": "b560cd216072326eca93757376926612ac3708a2a99ed52ff03477c3b5a8d6a6"
+    }
+   },
+   "openFindings": [],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "13e0517377c304697feeb69273b2b31cb2eabe9e8f30c0334af2f4c15940e690",
+    "checks": {
+     "IMG_2645.jpg": "A pale two-cushion seat with a dark frame enters at the left edge of L3W as in the photo. All four legs meet the ground in my close render. The paving under it is missing."
+    }
+   }
+  }
  ]
 }

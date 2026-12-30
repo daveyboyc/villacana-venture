@@ -155,15 +155,9 @@ export function frontPlanting(map: Skeleton, ground: (x: number, z: number) => n
       const [a, b] = p.out as [number, number], along = length >= b - a;
       out = (a + b) / 2;
       if (p.kind === "hedge") {
-        // IMG_2645/2642: keep the pool-facing hedge edges. The registry
-        // outline extends behind the grille house return (0.98 m) and the
-        // terrace plinth (2.18 m). Allow another 12 cm for the leaf tips.
-        const rear = p.id === "west-gate-hedge-sea" ? 1.10 : p.id === "west-gate-hedge-north" ? 2.30 : a;
-        const start = p.id === "west-gate-hedge-north" ? -0.755 : p.s[0];
-        const span = p.s[1] - start, depth = b - rear;
-        s = (start + p.s[1]) / 2;
-        out = (rear + b) / 2;
-        o = new T.Group().add(along ? clipped(span, depth, p.height, seed) : clipped(depth, span, p.height, seed));
+        // Gate setbacks are in the data so the collision and leaf runs agree.
+        const depth = b - a;
+        o = new T.Group().add(along ? clipped(length, depth, p.height, seed) : clipped(depth, length, p.height, seed));
         if (!along) o.children[0].rotation.y = Math.PI / 2;
       } else
         o = mound(length, b - a, p.height, seed, p.flower);

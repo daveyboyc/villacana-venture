@@ -10,7 +10,7 @@ import zlib
 from pathlib import Path
 from unittest.mock import patch
 import build_references as refs
-from placement_verification import (evaluate, model_inventory, source_snapshot, packet_digest, retirement_snapshot,
+from placement_verification import (PHOTO_ESTIMATE_DECISION, evaluate, model_inventory, source_snapshot, packet_digest, retirement_snapshot,
                                      file_hash, photo_summary, FRAME, photo_report_id, camera_snapshot, cast_pixel, measured_sources, model_files, model_order)
 from check_placement_changes import change_errors, geometry_path, review_notes
 
@@ -687,6 +687,120 @@ class PlacementPolicy(unittest.TestCase):
         x,z=cast_pixel(pose,[1200,1600],[430,1310],.4)
         uv,_=photo_pose.project(pose,[1200,1600],[[x,.4,z]])
         self.assertAlmostEqual(uv[0][0],430,places=5);self.assertAlmostEqual(uv[0][1],1310,places=5)
+
+    def photo_packet(self, was='a'*64):
+        module = self.root/'src/pilot/areas/fixture/index.ts'
+        module.parent.mkdir(parents=True, exist_ok=True)
+        module.write_text('import plan from "../../../../data/sample.json";')
+        self.inventory = model_inventory(self.root, self.models)
+        key = 'sample.json:object'
+        self.write('data/photo_requests.json', {'requests':[{'id':'closer','status':'open'}]})
+        self.write('data/confidence.json', {'features':{key:{'level':'estimated'}}})
+        source = {e['id']:e for e in self.catalog}
+        return dict(id='fixture', feature=key, builderSession='fixture-builder',
+                    scope='afterlight-detail', decision=PHOTO_ESTIMATE_DECISION,
+                    basis='Approximate using the adjacent sill.', comparison='P1 shows a narrower trim than P2.',
+                    limitations='Depth obscured by foliage.', correctionRequest='closer',
+                    status='awaiting-field-correction', was=was, now=self.inventory[key]['featureDigest'],
+                    modelDigest=self.inventory[key]['modelDigest'],
+                    sources=measured_sources(self.root, self.features[0]['photos'], source))
+
+    def reviewed_fixture(self, packet):
+        return dict(packet, reviewer=dict(session='fixture-verifier', independent=True,
+                    decision='accept-estimate', checked='2026-12-30', packetDigest=packet_digest(packet),
+                    checks={'P1.jpg':'Sill aligns with the edge.', 'P2.jpg':'Trim is partly hidden.'}))
+
+    def photo_result(self, record):
+        errors = []
+        self.write('data/placement_reviews.json', {'photoEstimates':[record]})
+        placements, _, _ = evaluate(self.root, self.features, self.catalog, self.tasks, [], self.inventory, errors)
+        return placements['sample.json:object'], errors
+
+    def estimate_graphs(self, placement, was):
+        key = 'sample.json:object'
+        before = dict(nodes=[], modelFiles={}, modelOrder={}, modelState={} if was == 'new' else {key:dict(self.inventory[key], featureDigest=was, record={"point":"previous"})})
+        after = dict(before, modelState={key:self.inventory[key]}, nodes=[
+            dict(id='model:'+key, kind='model-feature', featureId=key, placement=placement)])
+        return before, after
+
+    def test_photo_estimate_gate_for_new_and_changed_detail(self):
+        for was in ['new', 'a'*64]:
+            record = self.photo_packet(was)
+            for reviewed in [False, True]:
+                placement, errors = self.photo_result(self.reviewed_fixture(record) if reviewed else record)
+                self.assertEqual(errors, [])
+                self.assertEqual(placement['status'], 'unreviewed')
+                self.assertEqual(placement['reviewIds'], [])
+                before, after = self.estimate_graphs(placement, was)
+                changed = ['data/sample.json']
+                self.assertEqual(not change_errors(before, after, changed), reviewed)
+                self.assertEqual(any('PHOTO ESTIMATE' in n for n in review_notes(before, after, changed)), reviewed)
+                wrong, _ = self.estimate_graphs(placement, 'b'*64)
+                self.assertTrue(change_errors(wrong, after, changed))
+                self.assertTrue(change_errors(before, dict(after, modelFiles={'data/terrain.json':'new'}), changed))
+
+    def test_photo_estimate_rejects_self_review_and_incomplete_or_edited_evidence(self):
+        packet = self.photo_packet()
+        signed = self.reviewed_fixture(packet)
+        for edit in [dict(session=' Fixture-BUILDER '), dict(independent=False), dict(session=''),
+                     dict(checks={'P1.jpg':'yes'}), dict(checks={'P1.jpg':'a','P2.jpg':' '}),
+                     dict(checked='invalid'), dict(decision='verified'), dict(packetDigest='0'*64)]:
+            state, errors = self.photo_result(dict(signed, reviewer={**signed['reviewer'], **edit}))
+            self.assertTrue(errors, edit)
+            self.assertNotIn('photoEstimate', state)
+        for edit in [dict(scope='registry'), dict(builderSession=''), dict(status='verified'), dict(basis=''),
+                     dict(comparison=''), dict(limitations=''), dict(decision='other'), dict(correctionRequest='missing'),
+                     dict(now=packet['was']), dict(sources={}), dict(sources={'map:ground':{'pixels':'a'*64}})]:
+            state, errors = self.photo_result(self.reviewed_fixture(dict(packet, **edit)))
+            self.assertTrue(errors, edit)
+            self.assertNotIn('photoEstimate', state)
+        self.assertTrue(self.photo_result(dict(signed, comparison='A different observation'))[1])
+
+    def test_photo_estimate_needs_current_sources_feature_and_open_request(self):
+        packet = self.photo_packet()
+        for edit in [dict(now='b'*64), dict(modelDigest='c'*64), dict(openFindings=['forgotten'])]:
+            self.assertNotIn('photoEstimate', self.photo_result(self.reviewed_fixture(dict(packet, **edit)))[0])
+        reviewed = self.reviewed_fixture(packet)
+        with patch.dict(self.inventory[packet['feature']], inputs={'data/sample.json':'no area renderer'}):
+            self.assertNotIn('photoEstimate', self.photo_result(reviewed)[0])
+        with patch.dict(self.inventory[packet['feature']], retirement='reviewed'):
+            self.assertNotIn('photoEstimate', self.photo_result(reviewed)[0])
+        self.write('data/confidence.json', {'features':{packet['feature']:{'level':'photographed'}}})
+        self.assertNotIn('photoEstimate', self.photo_result(reviewed)[0])
+        self.photo_packet()
+        self.write('data/photo_requests.json', {'requests':[{'id':'closer','status':'answered'}]})
+        self.assertNotIn('photoEstimate', self.photo_result(reviewed)[0])
+        self.photo_packet()
+        (self.root/'public/photos-ref/P1.jpg').write_bytes(b'new pixels')
+        self.assertNotIn('photoEstimate', self.photo_result(reviewed)[0])
+
+    def test_photo_estimate_rejects_malformed_and_duplicate_records(self):
+        packet = self.photo_packet()
+        for records in (None, [None], [packet, packet], [packet, dict(packet, id='second')]):
+            self.write('data/placement_reviews.json', {'photoEstimates':records})
+            errors = []
+            evaluate(self.root, self.features, self.catalog, self.tasks, [], self.inventory, errors)
+            self.assertTrue(errors, records)
+
+    def test_photo_estimate_preserves_disputes_and_history(self):
+        packet = self.photo_packet()
+        self.write('data/discrepancies.json', {'discrepancies':[dict(id='gap', status='open', features=[packet['feature']])]})
+        self.assertNotIn('photoEstimate', self.photo_result(self.reviewed_fixture(packet))[0])
+        state, errors = self.photo_result(self.reviewed_fixture(dict(packet, openFindings=['gap'])))
+        self.assertEqual(errors, [])
+        before, after = self.estimate_graphs(state, packet['was'])
+        state['status'] = 'disputed'  # open model-loop finding, still visible
+        self.assertEqual(change_errors(before, after, ['data/sample.json']), [])
+        state['reportIds'] = ['formal-placement-report']
+        self.assertTrue(change_errors(before, after, ['data/sample.json']))
+        state['reportIds'] = []
+        node = dict(id='photo-estimate:fixture', kind='photo-estimate', record=packet)
+        before['nodes'] = [node]
+        self.assertTrue(change_errors(before, after, ['data/placement_reviews.json']))
+        after['nodes'].append(dict(node, record={}))
+        self.assertTrue(change_errors(before, after, ['data/placement_reviews.json']))
+        after['nodes'][-1] = node
+        self.assertTrue(change_errors(before, after, ['data/sample.json']))  # historical replay
 
     def owner_estimate(self,was='a'*64,**edit):
         self.write('data/photo_requests.json',{'requests':[{'id':'gate-photo'}]})

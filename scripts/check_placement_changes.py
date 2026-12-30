@@ -69,6 +69,21 @@ def owner_estimated(before, id, new, placement):
     return bool(old and estimate) and estimate['was']==old['featureDigest'] and estimate['now'] in (new['featureDigest'],new.get('unreviewedDigest'))
 
 
+def photo_estimated(before, feature, state, placement):
+    """The validated estimate must be fresh on this PR and cover this exact transition."""
+    estimate = placement.get('photoEstimate')
+    if not estimate or not estimate.get('reviewed') or 'retirement' in state:
+        return False
+    if placement.get('status') not in ('unreviewed', 'disputed') or placement.get('reportIds'):
+        return False
+    if placement['status'] == 'disputed' and not estimate.get('openFindings'):
+        return False
+    if any(n['id'] == 'photo-estimate:' + estimate['id'] for n in before.get('nodes', [])):
+        return False  # No replay of an older approval, even if the same change recurs.
+    old = before['modelState'].get(feature)
+    return estimate['was'] == (old['featureDigest'] if old else 'new') and estimate['now'] == state['featureDigest']
+
+
 def height_errors(id, old, new, placement):
     """Problems with this feature's height approvals, and the changed fields they do not cover. An open or stale
     report blocks them, and they never excuse a new feature, its outline or a shared value."""
@@ -109,6 +124,10 @@ def review_notes(before, after, changed):
     notes += [f'{id}: retired. Check in Inspect that nothing draws it any more, and that no other code or data still relies on it'
               for id,s in sorted(new.items()) if 'retirement' in s and 'retirement' not in old.get(id,{})]
     notes+=notes_estimate
+    for id, state in sorted(new.items()):
+        info = placements.get(id, {})
+        if state.get('featureDigest') != old.get(id, {}).get('featureDigest') and photo_estimated(before, id, state, info):
+            notes.append(f"{id}: independently checked PHOTO ESTIMATE, unverified. Correct with {info['photoEstimate']['correctionRequest']}")
     if renderers:notes.append('Renderer code changed; feature data cannot show whether it moved anything. Compare before/after renders: '+', '.join(renderers))
     files=before.get('modelFiles',{}),after.get('modelFiles',{})
     loose=[p for p in sorted(set(files[0])|set(files[1])) if files[0].get(p)!=files[1].get(p)]
@@ -138,6 +157,9 @@ def change_errors(before, after, changed):
                 old_review=node.get('review')
                 if old_review and old_review!=current.get('review') and old_review not in current.get('reviewHistory',[]):
                     errors.append(f'{id}: preserve the previous review in reviewHistory before re-reviewing')
+            continue
+        if kind=='photo-estimate':
+            if current!=node:errors.append(f'{id}: historical photo estimate cannot be deleted or rewritten')
             continue
         if kind=='owner-estimate':
             if current!=node:errors.append(f'{id}: an owner-approved estimate cannot be deleted or rewritten; a correction needs its own approval')
@@ -170,6 +192,8 @@ def change_errors(before, after, changed):
             # An estimate accepts where things stand. That something is not there still needs a second agent's review.
             if new[id].get('retirement','reviewed')!='reviewed':errors += [f'{id}: retirement {e}' for e in new[id]['retirement']]
             continue
+        if photo_estimated(before, id, new[id], nodes.get(id, {}).get('placement', {})):
+            continue
         if id in old and looks_only(old[id],new[id]):
             if not looks_accepted(id,after):
                 errors.append(f'{id}: changed appearance has no accepted independent side-by-side review (data/discrepancies.json, kind appearance)')
@@ -182,7 +206,9 @@ def change_errors(before, after, changed):
         errors_here,left=height_errors(id,old.get(id),new[id],placement)
         errors+=errors_here
         if left==[]:continue  # every change is an approved height
-        if placement.get('status')!='verified':
+        if placement.get('photoEstimate') and not placement['photoEstimate']['reviewed']:
+            errors.append(f'{id}: awaiting independent photo estimate review')
+        elif placement.get('status')!='verified':
             errors.append(f'{id}: changed geometry has no fresh verified placement packet'+(', and its height approval does not cover: '+', '.join(left) if left and placement.get('heights') else ''))
         elif placement.get('method')=='measured':
             errors += [f'{id}: changed corner {p} has no measurement' for p in unmeasured(old.get(id),new[id],placement.get('measuredPoints',[]))]
