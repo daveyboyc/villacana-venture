@@ -3932,7 +3932,7 @@
     "Facades: 0 of 146 kit parts traced from photos.",
     "How sure: 4 photographed, 11 estimated, 1 inferred, 2 known gaps.",
     "Placement: 0 of 16 features verified, 2 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 0 still open; 6 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 0 still open; 7 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
@@ -4020,13 +4020,26 @@
       "features": [],
       "tasks": [],
       "state": "open"
+     },
+     {
+      "id": "photo-eva-first-bench-garden",
+      "area": "eva",
+      "kind": "photo",
+      "ask": "From the garden side of the first Calle Eva bench, take an eye-level view east along the garden towards the recessed fronts. Include the ground under the trees, both hedge ends and the bases of the flowering climbers.",
+      "why": "Confirm the lawn extent and material under the trees and which openings are visible behind the climbers. The east returns and continuous lawn remain inferred.",
+      "photoRequest": "eva-first-bench-garden",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
      }
     ],
     "readyTasks": 2
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 6 spots",
+    "headline": "Photos needed: 7 spots",
     "requests": [
      {
       "id": "calle-alberto-22-40-inside",
@@ -4056,6 +4069,22 @@
       ],
       "ask": "At the Teodoro crossing, photograph house 58 straight on from across the lane, then obliquely from the gate side. Include the number, both doors, the lower bay behind the hedge, the high slit and a tape along the foot of the wall.",
       "why": "The hedge obscures the bottom of the projection and the offsets of the entrances. Record the return width, sill heights and bay frames.",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "eva-first-bench-garden",
+      "at": [
+       -83.38,
+       69.19
+      ],
+      "look": [
+       -68.75,
+       64.58
+      ],
+      "ask": "From the garden side of the first Calle Eva bench, take an eye-level view east along the garden towards the recessed fronts. Include the ground under the trees, both hedge ends and the bases of the flowering climbers.",
+      "why": "Confirm the lawn extent and material under the trees and which openings are visible behind the climbers. The east returns and continuous lawn remain inferred.",
       "priority": 2,
       "state": "open",
       "photos": []
@@ -4225,7 +4254,7 @@
     "Facades: 0 of 597 kit parts traced from photos.",
     "How sure: 0 photographed, 18 estimated, 4 inferred, 6 known gaps.",
     "Placement: 0 of 22 features verified, 4 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 1 still open; 16 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 1 still open; 17 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
@@ -4284,6 +4313,19 @@
       "ask": "Walk down Calle Guillermo from Calle Jorge to the paseo, one photo along the lane every 15 m.",
       "why": "Guillermo's walls, gardens and lane edges between Jorge and the paseo (no photos there)",
       "photoRequest": "guillermo-lane-walk",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     },
+     {
+      "id": "photo-patricia-teodoro-garden",
+      "area": "seaward-lanes",
+      "kind": "photo",
+      "ask": "From the public tiles on Teodoro just south of Patricia, photograph the lawn under the tree toward the east return. Include the tile edge, tree foot, facing walls and ground past the corner. Take the reverse along the tiles.",
+      "why": "Locate the end and material of the garden between the Patricia fronts and the next return. The continuous turf is inferred. This does not resolve the held passage.",
+      "photoRequest": "patricia-teodoro-garden",
       "status": "open",
       "sources": [],
       "features": [],
@@ -4467,7 +4509,7 @@
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 15 spots",
+    "headline": "Photos needed: 16 spots",
     "requests": [
      {
       "id": "guillermo-lane-walk",
@@ -4673,6 +4715,22 @@
       ],
       "ask": "Walk Calle Jorge from the white gateway near the Dalí car park to the bench near the east end, one photo along the lane every 15 m, one of the gateway itself from each side, and one of each side garden wall.",
       "why": "The lane is photographed from the Dalí car park to the gateway (about 28 m) and over its east 50 m; between them it keeps the generic ribbon (gap:jorge-west)",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "patricia-teodoro-garden",
+      "at": [
+       -76.6,
+       115.6
+      ],
+      "look": [
+       -70.5,
+       117.8
+      ],
+      "ask": "From the public tiles on Teodoro just south of Patricia, photograph the lawn under the tree toward the east return. Include the tile edge, tree foot, facing walls and ground past the corner. Take the reverse along the tiles.",
+      "why": "Locate the end and material of the garden between the Patricia fronts and the next return. The continuous turf is inferred. This does not resolve the held passage.",
       "priority": 2,
       "state": "open",
       "photos": []
@@ -5511,7 +5569,7 @@
     "Facades: 30 of 2482 kit parts traced from photos.",
     "How sure: 128 photographed, 375 estimated, 77 inferred, 61 known gaps.",
     "Placement: 0 of 812 features verified, 73 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 63 still open; 110 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 63 still open; 112 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
@@ -6210,6 +6268,19 @@
       "ask": "Walk the lane from the middle pool's south gate to the south pool: one photo at every step, ramp or drain, pointing along the lane.",
       "why": "levels item south-lawn-over-paseo: whether the south pool sits lower",
       "photoRequest": "south-lane-walk",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     },
+     {
+      "id": "photo-patricia-teodoro-garden",
+      "area": "seaward-lanes",
+      "kind": "photo",
+      "ask": "From the public tiles on Teodoro just south of Patricia, photograph the lawn under the tree toward the east return. Include the tile edge, tree foot, facing walls and ground past the corner. Take the reverse along the tiles.",
+      "why": "Locate the end and material of the garden between the Patricia fronts and the next return. The continuous turf is inferred. This does not resolve the held passage.",
+      "photoRequest": "patricia-teodoro-garden",
       "status": "open",
       "sources": [],
       "features": [],
@@ -7130,13 +7201,26 @@
       "features": [],
       "tasks": [],
       "state": "open"
+     },
+     {
+      "id": "photo-eva-first-bench-garden",
+      "area": "eva",
+      "kind": "photo",
+      "ask": "From the garden side of the first Calle Eva bench, take an eye-level view east along the garden towards the recessed fronts. Include the ground under the trees, both hedge ends and the bases of the flowering climbers.",
+      "why": "Confirm the lawn extent and material under the trees and which openings are visible behind the climbers. The east returns and continuous lawn remain inferred.",
+      "photoRequest": "eva-first-bench-garden",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
      }
     ],
     "readyTasks": 42
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 95 spots",
+    "headline": "Photos needed: 97 spots",
     "requests": [
      {
       "id": "alberto",
@@ -7859,6 +7943,22 @@
       "photos": []
      },
      {
+      "id": "eva-first-bench-garden",
+      "at": [
+       -83.38,
+       69.19
+      ],
+      "look": [
+       -68.75,
+       64.58
+      ],
+      "ask": "From the garden side of the first Calle Eva bench, take an eye-level view east along the garden towards the recessed fronts. Include the ground under the trees, both hedge ends and the bases of the flowering climbers.",
+      "why": "Confirm the lawn extent and material under the trees and which openings are visible behind the climbers. The east returns and continuous lawn remain inferred.",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
       "id": "eva-first-bench-hood",
       "at": [
        -83.64,
@@ -8238,6 +8338,22 @@
       ],
       "ask": "At the east end of the sandstone wall by Calle Guillermo, side-on: paseo surface, wall foot, top and the garden behind, with a person beside the wall for scale.",
       "why": "levels item paseo-east-end-height; the survey shows little or no step there",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "patricia-teodoro-garden",
+      "at": [
+       -76.6,
+       115.6
+      ],
+      "look": [
+       -70.5,
+       117.8
+      ],
+      "ask": "From the public tiles on Teodoro just south of Patricia, photograph the lawn under the tree toward the east return. Include the tile edge, tree foot, facing walls and ground past the corner. Take the reverse along the tiles.",
+      "why": "Locate the end and material of the garden between the Patricia fronts and the next return. The continuous turf is inferred. This does not resolve the held passage.",
       "priority": 2,
       "state": "open",
       "photos": []
