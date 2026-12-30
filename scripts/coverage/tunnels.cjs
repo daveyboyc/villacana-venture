@@ -12,7 +12,7 @@ async function check({ region, records }) {
   const errors = new Set();
   const expect = (ok, message) => { if (!ok) errors.add(message); };
   const { tunnel } = await import("/src/tunnel-kit.ts");
-  const { toWorld, pointInPoly } = await import("/src/pilot/util/geom.ts");
+  const { frameFrom, toWorld, pointInPoly } = await import("/src/pilot/util/geom.ts");
   const { passages } = await import("/src/pilot/coverage/passages.ts");
   const { WALK, WALK_LEN, WALK_COURT, MIGUEL, MIGUEL_LEN, MIGUEL_HW, ELENA_SIDES, WALK_HW, BAY_DEPTH } =
     await import("/src/pilot/scene/site.ts");
@@ -53,7 +53,7 @@ async function check({ region, records }) {
     // actual mesh and require a solid wall from the ground to each foot.
     const walls = shell.getObjectsByProperty("name",id+"-return").filter(w => w.visible);
     const arches = shell.getObjectsByProperty("name",id+"-arch");
-    expect(arches.length === 2,id+" missing arches");
+    expect(arches.length === (id === "tun-005" ? 4 : 2),id+" missing arches");
     for (const arch of arches) {
       const bottom = new Box3().setFromObject(arch).min.y;
       const feet = [];
@@ -189,11 +189,74 @@ async function check({ region, records }) {
     for (let i=0; i<=54; i++) {
       const p = toWorld(alley, NORTH+0.5-i*0.05, 1.35);
       expect(insideBoundary(...p) && world.walkable(...p), "tun-005 alley branch blocked");
-      if (last) expect(world.canStep(...last,...p) && world.canStep(...p,...last), "tun-005 alley step");
+      if (last) {
+        expect(world.canStep(...last,...p) && world.canStep(...p,...last), "tun-005 alley step");
+        expect(Math.abs(world.groundY(...last)-world.groundY(...p))<0.025, "tun-005 folded alley approach");
+      }
       last = p;
     }
     // The lane from the north-west enters tun-005 through its other side.
     const lane = [[-191.8,-5.6],[-188.6,-1.2]];
+    updateGround(world,...lane[0]);
+    const crossing = world.group.getObjectByName("tun-005");
+    const pavement = ["lane","margin"].flatMap(k => crossing.getObjectsByProperty("name","tun-005-"+k));
+    for (let i=0; i<=54; i++) {
+      const [x,z] = lane[0].map((v,k) => v+(lane[1][k]-v)*i/54);
+      for (const c of [-0.3,0,0.3]) {
+        const u = x-0.81*c, v = z+0.59*c;
+        const ray = new Raycaster(new Vector3(u,world.terrainY(u,v)+1,v),down);
+        const surface = ray.intersectObjects(pavement,false)[0], backing = ray.intersectObject(patch)[0];
+        expect(surface && Math.abs(surface.distance-1)<0.05 && backing && surface.distance<backing.distance,
+          "tun-005 missing lane paving at "+[u,v]);
+      }
+    }
+    // The NP3 descent used to turn a 36 mm crossfall into a 267 mm
+    // drop across the adjacent patterned tiles. Check the visible row too.
+    const rise = world.terrainY(-189.1880,0.8614)-world.terrainY(-189.7108,0.0089);
+    expect(Math.abs(rise-0.036)<0.015,"tun-004 crossfall changed "+rise);
+    const through = world.group.getObjectByName("tun-004-tiles");
+    let prevTile;
+    for (let i=0;i<=20;i++) {
+      const x = -189.7108+0.5228*i/20, z = 0.0089+0.8525*i/20;
+      const tile = new Raycaster(new Vector3(x,2,z),down).intersectObject(through)[0];
+      expect(tile && (!prevTile || Math.abs(tile.point.y-prevTile.point.y)<0.006),"tun-004 ridge at "+[x,z]);
+      prevTile = tile;
+    }
+    const {ring} = passages.find(p => p.id==="tun-005");
+    const mid = (a,b) => a.map((v,k) => (v+b[k])/2);
+    const next = passages.find(p => p.id==="tun-006").ring;
+    const mouth = mid(ring[6],ring[7]), far = mid(next[0],next[1]);
+    const east = frameFrom(mouth,far.map((v,k) => v-mouth[k]));
+    function checkFinish([x,z], walk) {
+      const ray = new Raycaster(new Vector3(x,world.terrainY(x,z)+1,z),down);
+      const floor = ray.intersectObjects(pavement,false)[0], backing = ray.intersectObject(patch)[0];
+      expect(floor && Math.abs(floor.distance-1)<0.05 && backing && floor.distance<backing.distance,
+        "tun-005 exposed approach at "+[x,z]);
+      if (walk) expect(world.walkable(x,z),"tun-005 blocked approach at "+[x,z]);
+    }
+    for (const p of [[-193.9885,-12.3241],[-193.7754,-12.4548]]) checkFinish(p,true);
+    // Test both margins even inside the player's wall clearance.
+    // Centre the 48 m backing on the gap between the portals.
+    const gap = Math.hypot(far[0]-mouth[0],far[1]-mouth[1]);
+    updateGround(world,...toWorld(east,gap/2,0));
+    for (let s=0.05;s<gap-0.05;s+=0.1) {
+      for (const c of [-1,-0.4,0,0.4,1]) checkFinish(toWorld(east,s,c),Math.abs(c)<1);
+    }
+
+    const start = mid(ring[3],ring[4]), pool = mid(ring[0],ring[1]);
+    const axis = frameFrom(start,pool.map((v,k) => v-start[k]));
+    let minClearance = Infinity;
+    for (let i=-13;i<=13;i++) {
+      const [x,z] = toWorld(axis,0.84,i*0.036);
+      const ray = new Raycaster(new Vector3(x,2,z),down);
+      const floor = ray.intersectObjects(pavement,false)[0];
+      const iron = ray.intersectObject(crossing.getObjectByName("tun-005-iron"))[0];
+      const bar = ray.intersectObject(crossing.getObjectByName("tun-005-bands"))[0];
+      const clearance = floor?.distance-iron?.distance;
+      minClearance = Math.min(minClearance,clearance);
+      expect(clearance>0.002 && clearance<0.012 && bar?.distance<iron?.distance,"tun-005 drain clipping at "+i);
+    }
+    console.log("tun-004 rise (mm)",Math.round(rise*1000),"tun-005 minimum drain clearance (mm)",(minClearance*1000).toFixed(1));
     const cross = (a,b) => {
       const n = Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/0.05);
       let prev;
@@ -276,6 +339,7 @@ async function check({ region, records }) {
   try {
     for (const region of ["elena","coast"]) {
       const page = await browser.newPage();
+      page.on("console",m => { if (m.text().startsWith("tun-004 rise")) console.log(m.text()); });
       await page.route("**/tunnel-test", r => r.fulfill({ contentType: "text/html", body: "<body></body>" }));
       await page.goto((process.argv[2] || process.env.PILOT_BASE || "http://localhost:5173") + "/tunnel-test");
       const records = network.records.filter(r => r.kind === "path-tunnel");
