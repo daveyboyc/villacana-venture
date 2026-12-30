@@ -11,8 +11,12 @@ export function groundRegion(x: number, z: number, current?: RegionId, overlap =
   const [s, d] = toLocal(axis, x, z);
   const pad = (id: RegionId) => current === id ? overlap : -overlap;
   const j = pad("jorge");
+  // Keep the strip beside Enrique's lower cheek in Jorge until the
+  // walker is clear of the wall. The old seam ran down that narrow strip,
+  // forcing a transfer before the bend and stranding its deck-side edge.
+  const besideFlight = current === "jorge" && d > -28 && d < -22 && s > 136.16;
   if ((s > -4 - j && s < 140 + j && d > -6 - j && d < 2.4 + j) ||
-      (Math.abs(s - 136.16) < 4 + j && d > -29 - j && d < 7 + j)) return "jorge";
+      (Math.abs(s - 136.16) < (besideFlight ? 4.75 : 4) + j && d > -29 - j && d < 7 + j)) return "jorge";
   const c = pad("coast");
   if (d >= 2.4 - c || (x > 26 - c && z > 94 - c) || x > 33 - c) return "coast";
   const e = pad("eva");

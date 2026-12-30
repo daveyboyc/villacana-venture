@@ -27,6 +27,12 @@ export const poolFront: BaseFamily["build"] = (stage, _solids, shared) => {
   if (plaster.normalMap) shared.add(plaster.normalMap);
   stage.traverse(o => {
     if (!(o instanceof Mesh) || !(o.material instanceof MeshStandardMaterial)) return;
+    // Terminate each sill at the glazing inset (40 mm at either end).
+    // Full wall lengths cross one another on the curved frontage.
+    if (o.name === "clubhouse-sill") {
+      const { width } = o.geometry.parameters;
+      o.scale.x = (width - 0.08) / width;
+    }
     if (o.material === plaster) o.material = copy;
     o.material.onBeforeCompile = skyFill;
   });

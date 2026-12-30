@@ -254,6 +254,13 @@ async function check(region) {
           const obstruction = new Raycaster(new Vector3(x,3,z), new Vector3(0,-1,0)).intersectObjects(obstacles,false)[0];
           assert(!obstruction, "blocked descent " + [x,z,obstruction?.object.name]);
         }
+        // Guillermo's last octagon meets the upper landing at lane
+        // height. The deck route round the opposite cheek stays in Jorge.
+        assert(walkable(-32.4,104) && world.canStep(-32.4,104,-32.4,104.4) &&
+          Math.abs(world.groundY(-32.4,104)-world.groundY(-32.4,104.4)) < 0.02, "lane end");
+        for (const [x,z] of [[-30,101.2],[-29.6,101.2],[-29.6,101.6],[-29.2,101.6],[-29.2,102],
+          [-29.2,102.4],[-28.8,102.4],[-28.8,102.8],[-28.4,102.8],[-28.4,103.2],[-28.4,103.6],[-28.4,104]])
+          assert(walkable(x,z) && !world.transfer(x,z), "deck beside flight " + [x,z]);
         support(-32.8,101.22,steps);
         support(-31.441,103.069,steps);
         support(-30.5643,104.583,one("main-pool-deck-tiles"));

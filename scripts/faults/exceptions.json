@@ -1,1 +1,92 @@
-[]
+[
+  {
+    "name": "coast Enrique handrail",
+    "id": "coast support enrique-rail@-33.364,-1.805,101.29~5.076x2.906x6.853 foot -30.851,-1.805,104.696",
+    "reason": "IMG_2777. The sloping handrail is bracketed to the high cheek. Its lower end is above the treads by design."
+  },
+  {
+    "name": "elena Enrique handrail",
+    "id": "elena support enrique-rail@-33.364,-1.805,101.29~5.076x2.906x6.853 foot -30.851,-1.805,104.696",
+    "reason": "IMG_2777. The sloping handrail is bracketed to the high cheek. Its lower end is above the treads by design."
+  },
+  {
+    "name": "elena Middle notice",
+    "id": "elena support middle-gate-notice@-114.873,1.45,81.907~0.152x0.42x0.259 foot -114.848,1.45,81.95",
+    "reason": "IMG_2340. This notice is mounted on masonry above the path."
+  },
+  {
+    "name": "elena Middle dog-rules",
+    "id": "elena support middle-gate-dog-rules@-115.153,1.12,81.549~0.233x0.28x0.397 foot -115.114,1.12,81.615",
+    "reason": "IMG_2340. This notice is mounted on masonry above the path."
+  },
+  {
+    "name": "elena Middle scroll A",
+    "id": "elena support middle-gate-scrolls@-114.908,0.417,83.84~0.278x0.557x0.169 foot -114.849,0.417,83.804",
+    "reason": "IMG_2340. Scrollwork is attached to the folded leaf, above its bottom rail."
+  },
+  {
+    "name": "elena Middle scroll B",
+    "id": "elena support middle-gate-scrolls@-114.908,0.417,83.84~0.278x0.557x0.169 foot -114.968,0.417,83.874",
+    "reason": "IMG_2340. Scrollwork is attached to the folded leaf, above its bottom rail."
+  },
+  {
+    "name": "elena Middle iron joint",
+    "id": "elena overlap ironB@-114.894,0.88,83.863~1.231x0.04x0.747 + middle-gate-scrolls@-114.908,0.417,83.84~0.278x0.557x0.169",
+    "reason": "IMG_2340. The scrolls join the horizontal iron bar of the existing folded gate."
+  },
+  {
+    "name": "jorge Enrique handrail fixing",
+    "id": "jorge overlap enrique-rail@-33.364,-1.805,101.29~5.076x2.906x6.853 + jorge-guillermo-planter@-26.39,-3.704,112.97~11.413x4.612x19.264",
+    "reason": "IMG_2777 and IMG_2774. The last wall bracket seats in the planter face where it backs the high cheek."
+  },
+  {
+    "name": "elena Main Pool ladder 15",
+    "id": "elena lost @-28,96 8540504b9101f6b4",
+    "reason": "Base main-pool-15 anchors at the coping. The rails occupy this deck cell."
+  },
+  {
+    "name": "elena Main Pool life ring 12",
+    "id": "elena lost @-30,100 9c4e39aa78cd92df",
+    "reason": "Base main-pool-12 occupies the deck beside the stair. Keep its post solid."
+  },
+  {
+    "name": "elena Enrique east bend",
+    "id": "elena lost @-31.2,100.4 d7a6b286bbe67a79",
+    "reason": "IMG_2777. Player clearance at the turn of the low cheek prevents stepping sideways off the flight."
+  },
+  {
+    "name": "elena Enrique east cheek",
+    "id": "elena lost @-30.8,100.8 e343b3345ade09de",
+    "reason": "IMG_2777 and IMG_2765. The low wall follows the refitted lower flight. Its collision closes the drop to the deck, leaving the stair and deck routes open."
+  },
+  {
+    "name": "elena Main Pool life ring 13",
+    "id": "elena lost @-17.6,102.8 0972fe99b91cb34b",
+    "reason": "Base main-pool-13 occupies the south deck. Keep its post solid."
+  },
+  {
+    "name": "jorge Enrique east bend",
+    "id": "jorge lost @-31.2,100.4 d7a6b286bbe67a79",
+    "reason": "IMG_2777. Player clearance at the turn of the low cheek prevents stepping sideways off the flight."
+  },
+  {
+    "name": "jorge Main Pool life ring 12",
+    "id": "jorge lost @-30,100.4 4f90445fdfa3bdf9",
+    "reason": "Base main-pool-12 occupies the deck beside the stair. Keep its post solid."
+  },
+  {
+    "name": "jorge Enrique east cheek",
+    "id": "jorge lost @-30.8,100.8 e343b3345ade09de",
+    "reason": "IMG_2777 and IMG_2765. The low wall follows the refitted lower flight. Its collision closes the drop to the deck, leaving the stair and deck routes open."
+  },
+  {
+    "name": "jorge Enrique west bend",
+    "id": "jorge lost @-33.2,101.6 35688d01623c9a55",
+    "reason": "IMG_2777. The high cheek turns toward the Guillermo planter here. Keep the inside of the bend solid."
+  },
+  {
+    "name": "jorge Enrique west cheek",
+    "id": "jorge lost @-32.8,102 597451768f535438",
+    "reason": "IMG_2777 and IMG_2774. The handrail wall joins the planter. Walking through it would bypass the descent."
+  }
+]

@@ -32,7 +32,8 @@ function walkable(x: number, z: number) {
   const [s, d] = local(x, z);
   if (
     onGuillermo(s) &&
-    d > -g.to + 0.25 &&
+    // The new upper landing meets the last octagon course at -g.to.
+    d >= -g.to &&
     d < -g.from - 0.25
   )
     return true;
@@ -406,7 +407,7 @@ export async function buildJorge(
     reserved: (x, z) => {
       const [s, d] = local(x, z);
       return (s >= 0 && s < g.along + 1.6 && Math.abs(d) < 1.5) ||
-        // The 25 cm inset at each end belongs to the isolated paving mesh.
+        // The 25 cm inset at the south end belongs to the isolated paving mesh.
         // IMG_2822/2488 and 2776 show the lane continuing across both drains.
         // Allow Base to test the centre only. Protect both sides and the
         // full planter return, including its deck side beside Enrique's steps.
