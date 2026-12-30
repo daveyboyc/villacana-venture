@@ -52,13 +52,30 @@ async function probe({off, touch}) {
   const views = {
     D2: [-194.62,82.22,153.53,-8], D2R: [-174.072065,123.487328,333.53,-9],
     D2E: [-171.9,123.35,59,-16], fence: [...street(19,0),222,-5],
+    west12: [...street(12,0),225,4], west30: [...street(30,0),240,4], west45: [...street(45,0),250,4],
     bays: [...street(22,0),99,-5], south: [...street(91,1),63,-6,grade(91)+1.62],
   }
-  const trees = new Set()
+  // Test the mounted transforms, including each anchor's scale. Far tree
+  // meshes share geometry, but bark and foliage have separate instance matrices.
+  const trees = new Map()
+  world.group.updateWorldMatrix(true, true)
   world.group.traverse(o => {
-    if (o.name.startsWith('dali-backdrop-')) for (const i of o.userData.indices) trees.add(i)
+    if (!o.name.startsWith('dali-backdrop-')) return
+    const trunk = /-(bark|trunk)$/.test(o.material.name)
+    const matrix = o.matrixWorld.clone()
+    o.geometry.computeBoundingBox()
+    o.userData.indices.forEach((index, i) => {
+      o.getMatrixAt(i, matrix)
+      const box = o.geometry.boundingBox.clone().applyMatrix4(matrix.premultiply(o.matrixWorld))
+      const tree = trees.get(index) || {top:-Infinity, crown:Infinity}
+      if (trunk) tree.top = Math.max(tree.top, box.max.y)
+      else tree.crown = Math.min(tree.crown, box.min.y)
+      trees.set(index, tree)
+    })
   })
   check(trees.size === (off ? 0 : 102), 'wrong Dalí screen size')
+  const gaps = [...trees].filter(([,t]) => t.top < t.crown)
+    .map(([index,t]) => [index, t.crown-t.top])
   const cars = []
   world.group.traverse(o => {
     if (o.userData.carParkCar && o.name.startsWith('dali-car-')) cars.push(o)
@@ -85,7 +102,7 @@ async function probe({off, touch}) {
   await world.base.mount()
   await world.base.mount()
   check(fallback.visible === off && !!root() !== off, 'remount failed')
-  return {posts,blocked,clear,frames,trees:[...trees]}
+  return {posts,blocked,clear,frames,trees:[...trees.keys()],gaps}
 }
 async function run() {
   fs.mkdirSync(out,{recursive:true})
@@ -114,6 +131,7 @@ async function run() {
       delete f.jpeg
     }
     console.log({off,touch,...report,frames:report.frames.length,errors})
+    assert.deepEqual(report.gaps, [], 'backdrop trunk below crown [index, gap in metres]')
     assert.deepEqual(errors,[])
   } finally { await browser.close() }
 }

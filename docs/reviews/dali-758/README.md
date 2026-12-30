@@ -20,10 +20,16 @@ The audit identified 133 candidates in 758 Dalí IDs and 46 draft route breaks. 
 
 **Limits.** D2 has no paved northern row for `dali-car-r0-b15`. Leave the other bay rows for the ground pass. The existing screen stands in for the additional outer trees and palm. Keep the separate `objects.json` clumps at the path edge pending ground reconciliation with the giant plants. No new dwelling shells belonged to this Dalí selection. No changes to seaward parcels, the coastal gate, public route limits or #791. No claim that every flagged ID has passed.
 
+## Broadleaf support · 30 December
+
+[Station 30 before](west30-before.jpg) · [After](west30-after.jpg). The first independent review found daylight between trunks and crowns. With current main in the draft, the new regression reproduced 29 gaps of 0.39–0.60 m. The far broadleaf bark now reaches 4 m locally, inside foliage that starts at 3.34 m. Only the Dalí bark instances change. The shared model, crown heights, anchors and other species stay unchanged.
+
+The probe checks the vertical overlap of the transformed parts at each of the 102 anchors. All 102 passed after the fix. Matched west views from stations 12, 30 and 45 show the trunks meeting the foliage. The density of the outer planting and the distant hedge at the end of the street remain open finish items.
+
 ## Replay
 
 From a Vite server on port 4878 run `node scripts/coverage/dali.cjs layout-checks.local/on`. Repeat with distinct output directories and `--off` or `--touch`. Check D2, D2R, D2E, the kerb, stalls and garden in both lights. The disabled comparison retains D2’s aligned paint.
 
-The probe samples 2,582 positions along the fence, 459 on the wall runs, the closed doors, shutter and parked cars. It checks 4,757 points on the D2 route including the Cervantes and Eva crossings, the Patricia mouth against the new collision, and repeated leave and mount. David’s boundary still reports 11 routes with gaps. A clear mouth alone does not establish a continuous public route.
+The probe samples 2,582 positions along the fence, 459 on the wall runs, the closed doors, shutter and parked cars. It checks 4,757 points on the D2 route including the Cervantes and Eva crossings, the Patricia mouth against the new collision, and repeated leave and mount. After syncing #791, David’s boundary check reports zero routes with gaps. A clear mouth alone does not establish a continuous public route.
 
-The production build, placement, geometry and Layout checks passed. Layout exercised 21 routes both ways over 482 segments. The 17 loader, registry and protected-view tests passed. Desktop, disabled-family and emulated touch probes recorded no page or shader errors. Physical phone performance is unmeasured.
+The initial production build, placement, geometry and Layout checks passed. Layout exercised 21 routes both ways over 482 segments. The 17 loader, registry and protected-view tests passed. Desktop, disabled-family and emulated touch probes recorded no page or shader errors. Physical phone performance is unmeasured.

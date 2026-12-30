@@ -65,7 +65,7 @@ The three existing treads now supply player support. The lower drop remains infe
 
 ## Dalí fence and street frontage · #758
 
-[Draft #799](https://github.com/daveyboyc/villacana-venture/pull/799) carries the mapped fence, patio doors, planters, paved bay row and outer trees into Afterlight. [Eye-level comparisons and limits](reviews/dali-758/README.md). No extension to the walking boundary. Independent review pending.
+[Draft #799](https://github.com/daveyboyc/villacana-venture/pull/799) carries the mapped fence, patio doors, planters, paved bay row and outer trees into Afterlight. [Eye-level comparisons and limits](reviews/dali-758/README.md). No extension to the walking boundary. The 29 separated broadleaf crowns flagged in review now meet their trunks. A fresh independent pass is pending.
 
 ## Eva, Dalí and the Patricia mouth · #676
 

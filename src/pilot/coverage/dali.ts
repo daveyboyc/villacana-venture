@@ -1,4 +1,4 @@
-import { Box3, Group, InstancedMesh, Mesh, Object3D, PlaneGeometry, Texture, type Material, MeshStandardMaterial, type Scene } from "three";
+import { Box3, Group, InstancedMesh, Mesh, Object3D, PlaneGeometry, Texture, type Material, MeshStandardMaterial, type Scene, Vector3 } from "three";
 import backdrop from "../../../data/backdrop.json";
 import { loadCatalogGlb } from "../../assets/catalog";
 import front from "../../../data/dali_frontages.json";
@@ -184,7 +184,11 @@ export async function buildDaliTrees(stage: Scene, _solids: P2[][], shared: Set<
       const trees = new InstancedMesh(o.geometry, o.material, anchors.length);
       trees.name = "dali-backdrop-" + kind;
       trees.userData = { source: "data/backdrop.json", indices, confidence: "inferred" };
-      anchors.forEach((matrix, j) => trees.setMatrixAt(j, matrix.clone().multiply(o.matrixWorld)));
+      // At aisle distance the far broadleaf's 2.96 m trunk ends below
+      // its 3.34 m crown. Extend only the local bark to 4 m, before placing it.
+      const part = o.matrixWorld.clone();
+      if (kind === "tree" && o.material.name === "tree-bark") part.scale(new Vector3(1, 1.35, 1));
+      anchors.forEach((matrix, j) => trees.setMatrixAt(j, matrix.clone().multiply(part)));
       stage.add(trees);
     });
   });

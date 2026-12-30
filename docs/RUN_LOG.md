@@ -88,6 +88,11 @@ The first eye-height check showed bare space below 6265501. Restoring the corner
 - **Left open:** low border on the left beyond the gate; a solved camera for the gate's exact place.
 - **Owner decision:** David approved the gate at the best photo estimate. Recorded as an [owner-approved estimate](PLACEMENT_VERIFICATION.md#owner-approved-estimate-david-2026-12-29) for 11 features, still unverified. Photo request `south-gate-position` stays open.
 
+### 30 December 2026 · Dalí tree support (#758)
+
+- [Draft #799](https://github.com/daveyboyc/villacana-venture/pull/799) reproduced the review finding at 29 anchors. [Matched aisle views](reviews/dali-758/README.md) and the instance probe now show contact at all 102 trees. The shared far model is unchanged. Fresh review pending.
+- Include a check for contact between separately instanced trunks and crowns when a distant model becomes visible from the street.
+
 ### 29 December 2026 · Dalí street inheritance (#758)
 
 - [Draft #799](https://github.com/daveyboyc/villacana-venture/pull/799) inherits the west fence and garden fronts. [Builder checks](reviews/dali-758/README.md) covered fence endpoints, closed leaves, open crossings and 102 backdrop anchors. Build, placement and geometry passed. Independent review pending.
