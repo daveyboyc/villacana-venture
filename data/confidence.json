@@ -13,6 +13,9 @@
   "features": {
     "eva_east_fronts.json:eva-58": {"level":"estimated","why":"IMG_2788 and IMG_2677 establish the bay, shutter, gate and high opening. Their dimensions and the planting behind the kerb are estimates."},
     "eva_east_fronts.json:eva-east-gate-view": {"level":"estimated","why":"IMG_2504 and IMG_2677 show the hedge, distant shutters and open gate. Depth and alignment to the west block remain estimates."},
+    "eva_bench_fronts.json:eva-bench-gardens": {"level":"estimated","why":"Estimate. Use the registry steps, corner glazing, flowering return and hedge order. Leaf cover hides the exact bay spacing and lower reveals. Keep the existing seat, post and paving break as anchors."},
+    "eva_bench_fronts.json:eva-bench-window": {"level":"estimated","why":"Estimate. One dark framed inset below a curved hood in the white flank. Use reverse views to locate the opening, drain and cover relative to the first bench. No new access or grade."},
+    "eva_bench_fronts.json:eva-bench-sightline": {"level":"estimated","why":"Estimated view only. Use X3 section 5C's southwest hotel plane, roof and balcony rhythm beyond the lane. No additional building in X3 or change to Picasso."},
     "walkable_boundary.json:walkable-boundary": {
       "level": "inferred",
       "why": "Visitor limit from David’s two marked Apple Maps screenshots (#783). Seven segments need confirmation. The line does not establish physical access."

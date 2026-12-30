@@ -12,6 +12,7 @@ import { buildMotes } from "../../scene/motes";
 import type { World } from "../../scene/world";
 import { axis, local } from "./views";
 import { Planting } from "./planting";
+import { benchEdges, benchFronts } from "./bench";
 import { addFronts, authored, gateBlock } from "./fronts";
 import { gateway } from "../../../../data/middle_pool.json";
 import { middleGateSign } from "../../../middle-pool";
@@ -120,6 +121,12 @@ export async function buildEva(
   sheet(16.77, 52.25, -0.6, 0.6, oct, 0.24);
   sheet(-0.6, 0.6, 1, 46.2, square, 0.4);
   sheet(-0.6, 0.6, 46.2, 79.2, oct, 0.24);
+  // Continuous hard margins at the bench, extending just under the angled
+  // window wall. No step between the octagons and the drain apron.
+  sheet(12.35,16.77,-.92,-.645,stone,.43);
+  sheet(16.77,21.61,-.92,-.6,oct,.24);
+  sheet(18.45,30.6,.6,.69,stone,.4);
+  sheet(15.95,16.68,.645,3.61,square,.43);
   // Retain registry footprints and holes. Avoid generic garden/gate generation.
   for (const b of map.buildings) {
     const ring = (r: number[][]) =>
@@ -262,6 +269,8 @@ export async function buildEva(
   bed(-1.92, -0.68, -1.43, false);
   bed(2.4, 12.35, -1.02, true);
   bed(2.4, 14.8, 1.02, true);
+  bed(1.35, 3.58, 14.46, true, true);
+  bed(14.13, 18.64, 3.91, true);
   bed(18.45, 30.6, 1, true);
   bed(33.25, 41.8, 1, true);
   bed(22.4, 30.5, -1, true);
@@ -404,12 +413,13 @@ export async function buildEva(
   box("private lawn", 31.9, -2.88, 2.65, 0.47, 2.43, -0.07, greens[2]);
   const plan = map as unknown as Skeleton;
   addFronts(group, plan, grade);
+  benchFronts(group, plan, grade);
   await dressHouses(
     group,
     plan,
     plan.buildings.filter((b) => b.id !== gateBlock && group.getObjectByName(b.id)),
     () => 0, // each block starts 1 m below its floor
-    authored,
+    new Set([...authored,...benchEdges]),
   );
   bindCoastMaterials(group);
   group.add(new T.HemisphereLight(0xfffaff, 0xe4caa8, 1.8));

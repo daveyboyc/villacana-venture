@@ -20,6 +20,7 @@ export const gateBlock = plan.rows[1].building;
 
 // Batch by row. Work in lane metres, then in a frame with +Z facing out of each registry edge.
 export class Front {
+  constructor(private readonly source = "data/eva_east_fronts.json") {}
   private parts: T.BufferGeometry[] = [];
   private frame = new T.Matrix4();
   private random = mulberry32(2788);
@@ -28,7 +29,7 @@ export class Front {
     this.frame.makeRotationY(yaw).setPosition(x, 0, z);
   }
 
-  private add(geo: T.BufferGeometry, colour: number, transform: T.Matrix4) {
+  protected add(geo: T.BufferGeometry, colour: number, transform: T.Matrix4) {
     const g = geo.index ? geo.toNonIndexed() : geo;
     g.applyMatrix4(transform).applyMatrix4(this.frame);
     g.deleteAttribute("uv");
@@ -51,7 +52,7 @@ export class Front {
     this.parts = [];
     mesh.name = name;
     mesh.castShadow = mesh.receiveShadow = true;
-    mesh.userData = { walkSolid, sourceId: id, confidence: "estimated", source: "data/eva_east_fronts.json" };
+    mesh.userData = { walkSolid, sourceId: id, confidence: "estimated", source: this.source };
     group.add(mesh);
   }
 
