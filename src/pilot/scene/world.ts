@@ -13,7 +13,7 @@ import { buildE1 } from "../areas/E1";
 import { insetGround } from "../areas/E1/ground";
 import { eastWalk } from "../areas/E1/plan";
 import { buildD2 } from "../areas/D2";
-import { daliWalk } from "../areas/D2/plan";
+import { daliWalk, local as daliLocal } from "../areas/D2/plan";
 import { buildMP2 } from "../areas/MP2";
 import { onNorthPath } from "../areas/MP1/northGarden";
 import { buildPatios, onPrivateGround, onSouthPath, patioObstacles } from "../areas/MP1/patios";
@@ -157,7 +157,20 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   group.add(buildD2(M));
   group.add(buildE1(M, gmat));
   const x3 = group.getObjectByName("X3")!;
+  const straightEdge = group.getObjectByName("D2-straight-edge")!;
   const base = baseLayer(x3, [
+    {
+      id: "dali-west-fence", standardMaterials: true, fallback: straightEdge,
+      build: async (...args) => (await import("../coverage/dali")).buildDaliFence(...args),
+    },
+    {
+      id: "dali-frontages", standardMaterials: true,
+      build: async (...args) => (await import("../coverage/dali")).buildDaliFront(...args),
+    },
+    {
+      id: "dali-backdrop", standardMaterials: true,
+      build: async (...args) => (await import("../coverage/dali")).buildDaliTrees(...args),
+    },
     ...houseBlockFamilies(eastRow, gmat),
     {
       id: "north-lanes-ground", offsetY: B0_OFFSET,
@@ -376,6 +389,12 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   progress(1, "Ready");
   const emitters = [...foliage.emitters, { x: MIDDLE_C[0], z: MIDDLE_C[1], kind: "pool" }, { x: POOL_C[0], z: POOL_C[1], kind: "pool" }];
   const reserved = (x: number, z: number) => {
+    // Only reserve the straight edge on rollback. The mounted family owns
+    // its mapped fence and hedge, which bend away from the D2 road axis.
+    if (straightEdge.visible) {
+      const [s, r] = daliLocal(x, z);
+      if (s >= -70 && s <= 105 && r >= -3.8 && r <= -2.19) return true;
+    }
     if (x3Blocked(x, z) || patioWalk(x, z) === false || alleyWalk(x, z) === false || atElenaCornerBed(x, z)) return true;
     // #789 treats the eight enclosed patios as off-route even when
     // their scenery is disabled or fails to mount.
