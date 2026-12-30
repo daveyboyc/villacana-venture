@@ -1,10 +1,27 @@
 # Villacana project direction
 
+## Goal · Finish Afterlight area by area (Dave, 30 December 2026)
+
+Every area in `/afterlight` should look as complete as **Calle Elena, its tunnel and the Cervantes junction in the original Afterlight**. Base reuse, geometry parity, passing walks and accepted PRs are milestones. Close an area only with current evidence for [all three decisions](docs/resort-coverage/WAVE_2.md#three-independent-decisions), including a separate independent whole-area Elena verdict.
+
+**Pilot · Gregorio and South Pool only.** This goal takes precedence over temporary construction priorities. Wave 2 still requires full Base coverage and public connectivity across the resort. Only these two areas may start new finish-only work ahead of that certification. During the pilot, count existing sessions toward a total of **at most two non-overlapping builders and one independent reviewer**, overriding older pair limits. Keep all claim, transfer, parking, evidence, placement, CI, age and [merge rules](#merging), including independent PASS on the exact head.
+
+- **Owners.** The [Gregorio builder](https://github.com/daveyboyc/villacana-venture/pull/838) owns Gregorio and the [South Pool builder](https://github.com/daveyboyc/villacana-venture/pull/839) owns South Pool across scoped PRs. Respect existing reservations. Carry the same inventory and handoff through each [PR checkpoint](docs/resort-coverage/WORKFLOW.md#resumable-checkpoint). Keep working through supported gaps until complete or a specific missing source blocks all remaining work. Request the exact missing view and leave unresolved claims open.
+- **Inventory.** Open every local full-size photo. Mark each feature **built / wrong / missing / not photographed** under the [eight categories](docs/ELENA_STANDARD.md#what-an-area-must-show-in-afterlight) — house fronts, ground, levels, boundaries, covered passages, planting, fittings and pools where present. Link sources and keep estimates and inferences labelled.
+- **Compare.** Open [H1, H9, H2, H12, H11 and H6](docs/ELENA_STANDARD.md#what-it-looks-like). Walk both directions at visitor eye level. Show matched before and after views beside local originals and include a low close-up. Reuse and adapt parts to local evidence. Never copy another location’s distinctive features as facts.
+- **Independent review.** Before reading builder conclusions, open the originals and six controls and make your own captures. Report scoped correctness separately from whole-area visual finish. List every identifiable remaining defect and missing feature by category. Keep unknowns open.
+
+The coordinator updates one entry per area in the existing [#818](https://github.com/daveyboyc/villacana-venture/issues/818) status comment using the [existing ratings](docs/resort-coverage/PRD.md#independent-map-layers).
+
+> Area · current owner · revision · Base parity (verified IDs/total) · public walkability (destinations reached/total, directed traversals passed/total) · Elena finish (independent verdict)
+>
+> Visible gaps by category · next action or specific missing source · links to checkpoint, inventory, photos, views and review
+
 ## Street construction · David, 30 December 2026
 
 For unfinished Afterlight streets this takes priority over earlier batch sizes, finish deferrals and per-house reviews below. Reuse the [shared kit](docs/STREET_KIT.md), complete one street per draft PR and keep placements in one street file. Where photos are thin, use typical kit layouts marked **inferred**, with an explicit basis and one independent review of the whole street on the exact head. No self-review. Preserve protected areas, finished and reviewed work, private closures, registry and walkable boundary. Existing placement rules still govern model and evidence edits. Run the 120-frame North Pool review only when the change is visible from there. Leave shared status and run logs to the coordinator.
 
-**Current priority · Wave 2** · Follow the [full Base inheritance PRD](docs/resort-coverage/WAVE_2.md) and [tracker #746](https://github.com/daveyboyc/villacana-venture/issues/746) under #549. Wave 1 verified the pergolas only. Account for all Base content and protect richer work. Score geometry, public connectivity and Elena finish independently. A passing walk never proves visual parity. Defer new finish-only work. Preserve existing claims and follow the [recovery plan](docs/resort-coverage/INHERITANCE.md).
+**Current priority · Wave 2** · Follow the [full Base inheritance PRD](docs/resort-coverage/WAVE_2.md) and [tracker #746](https://github.com/daveyboyc/villacana-venture/issues/746) under #549. Wave 1 verified the pergolas only. Account for all Base content and protect richer work. Score geometry, public connectivity and Elena finish independently. A passing walk never proves visual parity. Defer new finish-only work outside the two pilot areas. Preserve existing claims and follow the [recovery plan](docs/resort-coverage/INHERITANCE.md).
 
 Taking over from another agent? [Start here](docs/START_HERE.md) for setup, the Afterlight code map and the restart checklist.
 
