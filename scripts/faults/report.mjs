@@ -18,3 +18,18 @@ export function compare(base, head, exceptions) {
   }
   return { current, allowed, existing };
 }
+
+// Collapse repeated contacts in the log only, after comparing and applying
+// exceptions per exact pair. Keep every individual key in the artifact.
+export function diagnostics(faults) {
+  const groups = new Map();
+  for (const [id, why] of Object.entries(faults)) {
+    const pair = /^(\S+ overlap )([^@]+)@.* \+ ([^@]+)@/.exec(id);
+    const key = pair ? pair[1] + pair[2] + " + " + pair[3] : id;
+    if (!groups.has(key)) groups.set(key, { id, why, count: 0 });
+    groups.get(key).count++;
+  }
+  return [...groups.values()].map(({ id, why, count }) =>
+    count === 1 ? id + " " + why : count + " contacts, e.g. " + id + " " + why,
+  );
+}

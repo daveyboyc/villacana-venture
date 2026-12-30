@@ -33,5 +33,5 @@ export async function inspect(region, modern, full) {
   Object.assign(stats, { unload: checks.length, feet, trees: data.trees, objects: data.objects.length });
   console.log(region + " " + JSON.stringify(stats));
   const grid = full ? await survey(world, region, player) : undefined;
-  return { faults, stats, grid, checks };
+  return { faults, stats, grid, checks, uncovered: data.uncovered };
 }

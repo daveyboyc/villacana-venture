@@ -25,11 +25,12 @@ export function components(geometry) {
     parent[id(i + 2)] = id(i);
   }
   const groups = new Map();
-  vertices.forEach((v, i) => {
-    const k = root(v);
+  // Retain triangle order, including reused indices, within each component.
+  for (let i = 0; i < (index ?? p).count; i++) {
+    const k = id(i);
     if (!groups.has(k)) groups.set(k, []);
-    groups.get(k).push(i);
-  });
+    groups.get(k).push(index ? index.getX(i) : i);
+  }
   return groups.values();
 }
 
@@ -51,7 +52,7 @@ function hull(points) {
 
 // Tight horizontal footprint for turned furniture, diagonal gates and sills.
 // Also keep the actual lowest vertices for sloping or splayed feet.
-export function shape(points) {
+export function shape(points, mesh) {
   const poly = hull(points);
   let bottom = Infinity,
     top = -Infinity;
@@ -69,6 +70,8 @@ export function shape(points) {
   const mean = (k) => base.reduce((s, p) => s + p[k], 0) / base.length;
   return {
     poly,
+    mesh,
+    triangles: mesh ? points : undefined,
     west,
     east,
     north,
@@ -81,7 +84,7 @@ export function shape(points) {
   };
 }
 
-export function overlaps(a, b, margin = 0.005) {
+export function broadOverlap(a, b, margin = 0.005) {
   if (
     a.top <= b.bottom + margin ||
     b.top <= a.bottom + margin ||
@@ -106,10 +109,6 @@ export function overlaps(a, b, margin = 0.005) {
   return true;
 }
 
-export function inside(poly, x, z) {
-  return poly.every((p, i) => side(p, poly[(i + 1) % poly.length], { x, z }) >= -1e-8);
-}
-
 // Each leg has a base. A raised leg must not disappear just because
 // two other legs still touch. A single pedestal has one support.
 export function feet(parts) {
@@ -118,8 +117,94 @@ export function feet(parts) {
   const supports = legs.filter(
     (p) =>
       !parts.some(
-        (q) => q.bottom < p.bottom - 0.01 && q.top >= p.bottom - 0.02 && inside(q.poly, p.foot[0], p.foot[2]),
+        (q) =>
+          q.bottom < p.bottom - 0.01 &&
+          q.top >= p.bottom - 0.02 &&
+          heights(q, p.foot[0], p.foot[2]).some((y) => y >= p.bottom - 0.02),
       ),
   );
-  return (supports.length >= 2 ? supports : parts.filter((p) => p.bottom <= low + 0.012)).map((p) => p.foot);
+  return supports.length >= 2 ? supports : parts.filter((p) => p.bottom <= low + 0.012);
+}
+
+// Intersect the vertical line through a sample with the actual faces.
+// Repeated hits on a shared diagonal represent a single surface.
+export function heights(part, x, z) {
+  const hits = [];
+  const t = part.triangles;
+  const p = { x, z };
+  for (let i = 0; i < t.length; i += 3) {
+    const a = t[i],
+      b = t[i + 1],
+      c = t[i + 2];
+    const area = side(a, b, c);
+    if (Math.abs(area) < 1e-12) continue;
+    const u = side(b, c, p) / area,
+      v = side(c, a, p) / area,
+      w = 1 - u - v;
+    if (Math.min(u, v, w) >= -1e-7) {
+      const y = u * a.y + v * b.y + w * c.y;
+      if (!hits.some((h) => Math.abs(h - y) < 1e-6)) hits.push(y);
+    }
+  }
+  return hits.sort((a, b) => a - b);
+}
+
+function contains(part, p) {
+  const hits = heights(part, p.x, p.z);
+  const below = hits.filter((y) => y < p.y).length;
+  // Require both an entrance and an exit. A single open sheet can't
+  // enclose another solid, even when it curves around the sample.
+  return hits.length % 2 === 0 && below % 2 === 1 && hits.every((y) => Math.abs(y - p.y) > 1e-6);
+}
+
+// Segment against triangle in world space (Möller–Trumbore). A crossing
+// must lie inside the segment, not just touch its endpoint.
+function crosses(t, u) {
+  const edge = t[0].clone(),
+    ab = edge.clone(),
+    ac = edge.clone(),
+    h = edge.clone(),
+    s = edge.clone(),
+    q = edge.clone();
+  for (let i = 0; i < t.length; i += 3) {
+    for (let k = 0; k < 3; k++) {
+      const start = t[i + k],
+        end = t[i + ((k + 1) % 3)];
+      edge.subVectors(end, start);
+      for (let j = 0; j < u.length; j += 3) {
+        const a = u[j],
+          b = u[j + 1],
+          c = u[j + 2];
+        ab.subVectors(b, a);
+        ac.subVectors(c, a);
+        h.crossVectors(edge, ac);
+        const det = ab.dot(h);
+        if (Math.abs(det) < 1e-12) continue;
+        s.subVectors(start, a);
+        const v = s.dot(h) / det;
+        if (v < -1e-8 || v > 1 + 1e-8) continue;
+        q.crossVectors(s, ab);
+        const w = edge.dot(q) / det;
+        if (w < -1e-8 || v + w > 1 + 1e-8) continue;
+        const d = ac.dot(q) / det;
+        if (d > 1e-6 && d < 1 - 1e-6) return true;
+      }
+    }
+  }
+  return false;
+}
+
+export function overlaps(a, b) {
+  if (!broadOverlap(a, b)) return false;
+  const t = a.triangles,
+    u = b.triangles;
+  // A fully contained part need not pierce the outside shell.
+  if (contains(a, u[0]) || contains(b, t[0])) return true;
+  if (crosses(t, u) || crosses(u, t)) return true;
+  // Coincident copies have no strictly crossing edges.
+  for (const p of [a, b]) {
+    const center = { x: p.x, y: (p.top + p.bottom) / 2, z: p.z };
+    if (contains(a, center) && contains(b, center)) return true;
+  }
+  return false;
 }

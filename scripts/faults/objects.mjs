@@ -1,11 +1,11 @@
-import { components, feet, mm, overlaps, shape } from "./geometry.mjs";
+import { broadOverlap, components, feet, heights, mm, overlaps, shape } from "./geometry.mjs";
 
 // Semantic roots survive static-batch even when their child meshes are
 // hidden. Never test the combined draw call as a single object.
 const furniture =
   /(?:^|[-: ])(?:chair|armchair|table|bench|seat|sofa|pod|stool|lounger|parasol|umbrella|sign|easel|stand|pot|planter|bin|bollard|lamp|post|cabinet|furniture|desk|crate|statue|kiosk)(?:$|[-: ])/i;
 const barrier = /(?:^|[-: ])(?:hedge|gate|gateway|fence|rail|barrier)(?:$|[-: ])/i;
-const planting = /shrub|agave|yucca|bush|cactus/i;
+const planting = /shrub|agave|yucca|bush|cactus|planter-.*-bougainvillea$/i;
 const floor =
   /(?:^|[-: ])(?:ground|lawn|lawns|soil|terrain|deck|paving|floor|grass|sand|verge|lane|gravel|margin|stone|path|paths|tiles|apron|land-backdrop)(?:$|[-: ])/i;
 const generated = /^(glass|terra$|timber|shutters|painted|stucco$|ceramic|iron[BG]?$|awning)/i;
@@ -23,15 +23,30 @@ const label = (name, b) =>
   [b.east - b.west, b.top - b.bottom, b.south - b.north].map(mm).join("x");
 const span = (b) => Math.max(b.east - b.west, b.south - b.north);
 
-function points(mesh, matrix, T, ids) {
+function piece(mesh, matrix, T, ids) {
   const p = mesh.geometry.attributes.position;
   const vertex = (i) => new T.Vector3().fromBufferAttribute(p, i).applyMatrix4(matrix);
-  return ids ? ids.map(vertex) : Array.from({ length: p.count }, (_, i) => vertex(i));
+  const indices = ids ?? mesh.geometry.index?.array;
+  if (!indices)
+    return shape(
+      Array.from({ length: p.count }, (_, i) => vertex(i)),
+      mesh,
+    );
+  const cache = new Map();
+  return shape(
+    Array.from(indices, (i) => {
+      if (!cache.has(i)) cache.set(i, vertex(i));
+      return cache.get(i);
+    }),
+    mesh,
+  );
 }
 
 export function collect(group, T, fail) {
   group.updateWorldMatrix(true, true);
-  const surfaces = [],
+  const uncovered = [],
+    surfaces = [],
+    backing = new Map(),
     objects = [],
     trees = new Map();
   const terrain = group.getObjectByName("ground")?.material;
@@ -42,7 +57,16 @@ export function collect(group, T, fail) {
     box.bottom = Math.min(...parts.map((p) => p.bottom));
     box.top = Math.max(...parts.map((p) => p.top));
     const id = label(name, box);
-    objects.push({ id, parts, box, family, kind, owner, feet: kind === "prop" ? feet(parts) : [box.foot] });
+    objects.push({
+      id,
+      name,
+      parts,
+      box,
+      family,
+      kind,
+      owner,
+      feet: kind === "prop" ? feet(parts) : [parts.reduce((a, b) => (a.bottom <= b.bottom ? a : b))],
+    });
   }
 
   function placed(root, family, kind, name = root.name) {
@@ -53,18 +77,28 @@ export function collect(group, T, fail) {
       if (!p?.count) return;
       // A chair or table can itself be a merged mesh.
       if (kind === "prop" && p.count <= 2000) {
-        for (const ids of components(m.geometry)) parts.push(shape(points(m, m.matrixWorld, T, ids)));
-      } else parts.push(shape(points(m, m.matrixWorld, T)));
+        for (const ids of components(m.geometry)) parts.push(piece(m, m.matrixWorld, T, ids));
+      } else parts.push(piece(m, m.matrixWorld, T));
     });
-    // Rails, wire and posts of the same fence are deliberately joined.
-    const owner = /fence-(wire|post)$/.test(name) ? root.parent : undefined;
-    add(name, parts, family, kind, owner);
+    add(name, parts, family, kind, fenceOwner(root));
+  }
+
+  // Rail, wire, post and plinth joints are internal to a single authored
+  // fence. Still check support on every post and contact with other objects.
+  function fenceOwner(root) {
+    if (!/fence-(wire|post|plinth)/.test(root.name)) return;
+    for (let p = root.parent; p; p = p.parent) if (/-fence$/.test(p.name)) return p;
   }
 
   function visit(m, family) {
     if (m.userData.batch || (!m.visible && (!m.isMesh || !family))) return;
     family = m.userData.baseFamily ?? family;
     const n = m.name;
+    // The roof rack is attached to the car, not planted in the road.
+    if (m.isGroup && /-car-(?:r\d+-b)?\d+$/.test(n)) {
+      placed(m, family, "prop");
+      return;
+    }
     if (/^(?:barraka-front-shrubs|dali-west-fence|seafront-fence)$/.test(n) && !m.isMesh) {
       for (const child of m.children) visit(child, family);
       return;
@@ -81,7 +115,7 @@ export function collect(group, T, fail) {
       const t = { name: n, family, stems: [], crowns: [] };
       for (const c of m.children) {
         if (!c.isMesh || c.isInstancedMesh || c.userData.batch) continue;
-        (bark.test(c.name) ? t.stems : t.crowns).push(shape(points(c, c.matrixWorld, T)));
+        (bark.test(c.name) ? t.stems : t.crowns).push(piece(c, c.matrixWorld, T));
       }
       trees.set(m, t);
       return;
@@ -119,7 +153,7 @@ export function collect(group, T, fail) {
     ) {
       if (!trees.has(m.parent)) trees.set(m.parent, { name: m.parent.name || family, family, stems: [], crowns: [] });
       const t = trees.get(m.parent);
-      (bark.test(m.material.name) ? t.stems : t.crowns).push(shape(points(m, m.matrixWorld, T)));
+      (bark.test(m.material.name) ? t.stems : t.crowns).push(piece(m, m.matrixWorld, T));
       return;
     }
     if (m.isInstancedMesh && treeModel.test(n)) {
@@ -133,7 +167,7 @@ export function collect(group, T, fail) {
         const source = m.userData.sources?.[i] ?? m.userData.indices?.[i] ?? [mm(anchor.x), mm(anchor.z)];
         const key = (family || m.parent.name) + "/" + source;
         const t = trees.get(key) ?? { name: n + "/" + source, family, stems: [], crowns: [] };
-        const part = shape(points(m, matrix, T));
+        const part = piece(m, matrix, T);
         (bark.test(m.material.name) ? t.stems : t.crowns).push(part);
         trees.set(key, t);
       }
@@ -166,7 +200,31 @@ export function collect(group, T, fail) {
               : m.userData.walkSolid
                 ? "wall"
                 : null;
-    if (!kind || /leaves|fronds|tufts|petals/.test(n)) return;
+    if (!kind) {
+      // Report missing inventory adapters without making every piece of
+      // decorative trim a new solid. An instance batch gets one bounds ID.
+      const name = n || m.parent?.name;
+      if (name) {
+        const geometry = m.isInstancedMesh ? m : m.geometry;
+        if (!geometry.boundingBox) geometry.computeBoundingBox();
+        const { min, max } = geometry.boundingBox.clone().applyMatrix4(m.matrixWorld);
+        if (!geometry.boundingBox.isEmpty())
+          uncovered.push(
+            label(name, {
+              x: (min.x + max.x) / 2,
+              z: (min.z + max.z) / 2,
+              west: min.x,
+              east: max.x,
+              north: min.z,
+              south: max.z,
+              bottom: min.y,
+              top: max.y,
+            }),
+          );
+      }
+      return;
+    }
+    if (/leaves|fronds|tufts|petals/.test(n)) return;
     const matrix = new T.Matrix4();
     for (let i = 0; i < (m.isInstancedMesh ? m.count : 1); i++) {
       if (m.isInstancedMesh) {
@@ -183,7 +241,16 @@ export function collect(group, T, fail) {
       }
       const pieces = m.isInstancedMesh ? [null] : components(m.geometry);
       for (const ids of pieces) {
-        const b = shape(points(m, matrix, T, ids));
+        const b = piece(m, matrix, T, ids);
+        // Flat triangles in walkSolid batches include lawns and backing planes.
+        if (kind === "wall" && b.top - b.bottom < 0.001 && span(b) > 5 && ids) {
+          if (!backing.has(m)) backing.set(m, new Set());
+          // Only this welded component is terrain, not the other faces
+          // sharing its material batch.
+          const indices = backing.get(m);
+          for (const id of ids) indices.add(id);
+          continue;
+        }
         if (span(b) < 0.025 || (old && span(b) > 5)) continue;
         // Gate leaves, bars and piers may be part of the area material batches.
         const solid =
@@ -196,7 +263,7 @@ export function collect(group, T, fail) {
           [b],
           family,
           solid ? "barrier" : kind,
-          gate ? m.parent : kind === "detail" && !m.isInstancedMesh ? m : undefined,
+          gate ? m.parent : kind === "detail" && !m.isInstancedMesh ? m : fenceOwner(m),
         );
       }
     }
@@ -208,39 +275,117 @@ export function collect(group, T, fail) {
       bottom = Math.min(...crowns.map((s) => s.bottom));
     const id = label(name, all[0]);
     if (!stems.length || !crowns.length) fail("crown", id, "missing trunk or crown");
-    else if (!stems.some((s) => crowns.some((c) => overlaps(s, c, -0.002))))
+    else if (!stems.some((s) => crowns.some((c) => broadOverlap(s, c, -0.002))))
       fail("crown", id, "detached, vertical gap " + mm(bottom - top) + " m");
     add(name, stems, family, "tree");
   }
-  return { objects, surfaces, trees: trees.size };
+  // A support can have any name. Use the original, individually transformed
+  // meshes of a static batch, never its duplicate combined draw call.
+  const supports = [];
+
+  function index(m, family) {
+    if (m.userData.batch || (!m.visible && (!m.isMesh || !family))) return;
+    if (m.isMesh && m.material.visible !== false && m.geometry.attributes.position) supports.push(m);
+    for (const c of m.children) index(c, m.userData.baseFamily ?? family);
+  }
+  index(group);
+  return { objects, surfaces, supports, backing, uncovered, trees: trees.size };
 }
 
-export function contacts({ objects, surfaces }, T, fail) {
-  const ray = new T.Raycaster(new T.Vector3(), new T.Vector3(0, -1, 0));
-  let count = 0;
+// Index the rays instead of raycasting the entire terrain per foot.
+// Intersect each rendered triangle only with samples in nearby metre cells.
+export function contacts({ objects, surfaces, supports, backing }, T, fail) {
+  const cells = new Map(),
+    probes = [];
+  const key = (x, z) => x * 65536 + z;
   for (const obj of objects) {
     if (!["tree", "prop", "plant"].includes(obj.kind) && !(obj.kind === "barrier" && /white|pier/.test(obj.id)))
       continue;
-    for (const [x, y, z] of obj.feet) {
-      // northLanes/coast: intersect the actual triangles under each foot,
-      // never the player's analytic floor or a single furniture origin.
-      ray.ray.origin.set(x, y + 1, z);
-      const hit = ray
-        .intersectObjects(surfaces, false)
-        .find((h) => Math.abs(h.face.normal.clone().transformDirection(h.object.matrixWorld).y) > 0.5);
-      count++;
-      if (!hit || y - hit.point.y > 0.04 || hit.point.y > obj.box.top)
-        fail(
-          "support",
-          obj.id + " foot " + [x, y, z].map(mm),
-          hit ? mm(y - hit.point.y) + " m over " + hit.object.name : "no rendered floor",
-        );
+    const self = new Set(obj.parts.map((p) => p.mesh));
+    for (const part of obj.feet) {
+      const [x, y, z] = part.foot;
+      const probe = { obj, part, self, y, best: Infinity };
+      probes.push(probe);
+      const seen = new Set();
+      function sample(x, z) {
+        const id = [mm(x), mm(z)].join();
+        if (seen.has(id)) return;
+        seen.add(id);
+        const k = key(Math.floor(x), Math.floor(z));
+        if (!cells.has(k)) cells.set(k, []);
+        cells.get(k).push({ x, z, probe });
+      }
+      // Sample corners too. A post can straddle the exact edge of a deck.
+      if (heights(part, x, z).some((h) => Math.abs(h - y) < 0.004)) sample(x, z);
+      for (const p of part.triangles) if (p.y < y + 0.004) sample(p.x, p.z);
     }
   }
-  return count;
+  const a = new T.Vector3(),
+    b = a.clone(),
+    c = a.clone(),
+    n = a.clone(),
+    hit = a.clone();
+  const ray = new T.Ray(a.clone(), new T.Vector3(0, -1, 0));
+  const matrix = new T.Matrix4();
+  const floors = new Set(surfaces);
+  function testFace(m, terrain) {
+    T.Triangle.getNormal(a, b, c, n);
+    if (Math.abs(n.y) < 0.5) return;
+    const east = Math.floor(Math.max(a.x, b.x, c.x)),
+      south = Math.floor(Math.max(a.z, b.z, c.z));
+    for (let x = Math.floor(Math.min(a.x, b.x, c.x)); x <= east; x++)
+      for (let z = Math.floor(Math.min(a.z, b.z, c.z)); z <= south; z++) {
+        const bucket = cells.get(key(x, z));
+        if (!bucket) continue;
+        for (const { x: px, z: pz, probe: p } of bucket) {
+          if (p.best <= tolerance || p.self.has(m)) continue;
+          // Only terrain can bury a base. Keep overhead fittings out of
+          // the downward ray, even if they are marked walkSolid.
+          const top = terrain ? p.obj.box.top + 0.001 : p.y + tolerance;
+          ray.origin.set(px, top, pz);
+          if (!ray.intersectTriangle(a, b, c, false, hit)) continue;
+          const gap = p.y - hit.y;
+          if (gap < p.best) {
+            p.best = gap;
+            p.name = m.name || m.parent.name;
+          }
+        }
+      }
+  }
+  const tolerance = 0.04001; // 4 cm plus float32 round-off at resort scale
+  for (const m of supports) {
+    const {
+      index,
+      attributes: { position },
+    } = m.geometry;
+    const vertex = (p, i) => p.fromBufferAttribute(position, index ? index.getX(i) : i).applyMatrix4(matrix);
+    for (let k = 0; k < (m.isInstancedMesh ? m.count : 1); k++) {
+      if (m.isInstancedMesh) {
+        m.getMatrixAt(k, matrix);
+        matrix.premultiply(m.matrixWorld);
+      } else matrix.copy(m.matrixWorld);
+      for (let i = 0; i < (index ?? position).count; i += 3) {
+        vertex(a, i);
+        vertex(b, i + 1);
+        vertex(c, i + 2);
+        testFace(m, floors.has(m) || backing.get(m)?.has(index ? index.getX(i) : i));
+      }
+    }
+  }
+  for (const { obj, part, best, name } of probes)
+    if (best > tolerance)
+      fail(
+        "support",
+        obj.id + " foot " + part.foot.map(mm),
+        Number.isFinite(best) ? mm(best) + " m over " + name : "no rendered support",
+      );
+  return probes.length;
 }
 
 export function clashes(objects, fail) {
+  // Planting named for its own planter sits inside the soil. Keep
+  // independent plants, other containers and all support checks separate.
+  const plantedIn = (a, b) => a.kind === "plant" && /planter/.test(b.name) && a.name.startsWith(b.name + "-");
   // Sweep along x. Test component footprints rather than the empty space
   // between a chair's legs. A sill counts even behind an authored shutter.
   const sorted = objects.slice().sort((a, b) => a.box.west - b.box.west);
@@ -251,11 +396,12 @@ export function clashes(objects, fail) {
       if (b.box.west >= a.box.east) break;
       if (a.box.south < b.box.north || b.box.south < a.box.north) continue;
       if (a.owner && a.owner === b.owner) continue;
+      if (plantedIn(a, b) || plantedIn(b, a)) continue;
       if (a.kind === "generated" && b.kind === "generated") continue;
       if (a.kind === "wall" && b.kind === "wall") continue;
       if ((a.kind === "detail" && b.kind === "wall") || (b.kind === "detail" && a.kind === "wall")) continue;
       if (!a.parts.some((p) => b.parts.some((q) => overlaps(p, q)))) continue;
-      fail("overlap", [a.id, b.id].sort().join(" + "), "intersecting footprints and heights");
+      fail("overlap", [a.id, b.id].sort().join(" + "), "intersecting geometry");
     }
   }
 }

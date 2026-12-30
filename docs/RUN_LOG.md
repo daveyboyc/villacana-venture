@@ -51,7 +51,7 @@ From run 1 (25 December 2026):
 
 ### 30 December 2026 · Shared Afterlight checks (#809)
 
-[Draft #810](https://github.com/daveyboyc/villacana-venture/pull/810) adds a separate comparison job. [Replaying the failed heads](AFTERLIGHT_FAULTS.md#failed-head-replays) found the 29 detached crowns on #799 and the 40 walk-through pieces on #798. An early version missed three pots because it treated their planting as separate furniture. The check now groups those bowls with their contents. The build and placement gate passed. No scene change or area approval. Independent review pending.
+[Draft #810](https://github.com/daveyboyc/villacana-venture/pull/810) adds a separate comparison job. [Replaying the failed heads](AFTERLIGHT_FAULTS.md#failed-head-replays) found the 29 detached crowns on #799 and the 40 walk-through pieces on #798. An early version missed three pots because it treated their planting as separate furniture. The check now groups those bowls with their contents. Independent review failed on `1538cb54` because support rays missed plinths and decks and convex bounds covered open ground. The revision tests actual support and face geometry. Replay good placements as well as failed heads before handing off a new geometry check. The build and placement gate passed. No scene change or area approval. Independent recheck pending.
 
 ### 29 December 2026 · North lanes (#796)
 

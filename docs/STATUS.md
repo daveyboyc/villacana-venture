@@ -15,7 +15,7 @@ Updated 29 December 2026. The coordinator is not scheduled yet.
 
 ## Shared Afterlight checks · #809
 
-[Draft #810](https://github.com/daveyboyc/villacana-venture/pull/810) compares ground contact, crowns, overlaps, collision and connected ground with main across all four builds. [Run the check and replay review failures](AFTERLIGHT_FAULTS.md). No scene or placement changes. Independent verification pending.
+[Draft #810](https://github.com/daveyboyc/villacana-venture/pull/810) compares ground contact, crowns, overlaps, collision and connected ground with main across all four builds. [Run the check and replay review failures](AFTERLIGHT_FAULTS.md). The review revision tests contact on other objects and probes curved and concave meshes using their triangles. No scene or placement changes. Independent recheck pending.
 
 ## Shared indexes · #746
 

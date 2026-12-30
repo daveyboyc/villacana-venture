@@ -4,7 +4,7 @@ import * as T from "three";
 import { collect, contacts, clashes } from "../../scripts/faults/objects.mjs";
 import { approaches, collision } from "../../scripts/faults/collision.mjs";
 import { connected, reachFaults } from "../../scripts/faults/reach.mjs";
-import { compare } from "../../scripts/faults/report.mjs";
+import { compare, diagnostics } from "../../scripts/faults/report.mjs";
 
 function box(name, x, y, z, w, h, d) {
   const mesh = new T.Mesh(new T.BoxGeometry(w, h, d));
@@ -36,6 +36,121 @@ test("each foot rests on rendered triangles, even under a rotated parent", () =>
   check();
   assert.equal(faults.length, 1);
   assert.match(faults[0][2], /0.08 m/);
+});
+
+test("a post straddling a masonry edge still fails when raised clear", () => {
+  const scene = new T.Group(),
+    faults = [];
+  const support = box("masonry", 0, 0.5, 0, 2, 1, 2);
+  const post = box("fence-post", 1.01, 1.5, 0, 0.1, 1, 0.1);
+  scene.add(box("ground", 0, -0.1, 0, 6, 0.2, 6), support, post);
+  const check = () => contacts(collect(scene, T, assert.fail), T, (...args) => faults.push(args));
+  check();
+  assert.equal(faults.length, 0);
+  const beam = box("beam", 1, 1.6, 0, 1, 0.1, 1);
+  beam.userData.walkSolid = true;
+  scene.add(beam);
+  post.position.y += 0.12;
+  check();
+  assert.equal(faults.length, 1);
+  assert.match(faults[0][2], /0.12 m over masonry/);
+});
+
+test("a curved indexed strip leaves the path clear but still intersects a misplaced sign", () => {
+  const scene = new T.Group(),
+    faults = [];
+  const rail = new T.Mesh(new T.TorusGeometry(2, 0.1, 8, 32, Math.PI));
+  rail.name = "paseo-rail";
+  rail.rotation.x = Math.PI / 2;
+  rail.position.y = 0.8;
+  const sign = box("menu-sign", 0, 0.6, 1, 0.15, 1.2, 0.2);
+  scene.add(rail, sign);
+  const check = () => clashes(collect(scene, T, assert.fail).objects, (...args) => faults.push(args));
+  check();
+  assert.equal(faults.length, 0);
+  sign.position.z = 2;
+  check();
+  assert.equal(faults.length, 1);
+});
+
+test("flag unclassified names for inspection and group only the log, never the exceptions", () => {
+  const scene = new T.Group();
+  scene.add(box("verify-wheelbarrow", 0, 1, 0, 0.6, 0.8, 1));
+  const { uncovered } = collect(scene, T, assert.fail);
+  assert.match(uncovered[0], /^verify-wheelbarrow@/);
+  const faults = { "coast overlap sign@1 + shutter@2": "hit", "coast overlap sign@1 + shutter@3": "hit" };
+  const log = diagnostics(faults);
+  assert.equal(log.length, 1);
+  assert.match(log[0], /^2 contacts/);
+  assert.equal(Object.keys(faults).length, 2);
+});
+
+function corner() {
+  const path = new T.Shape();
+  path.moveTo(0, 0);
+  for (const [x, z] of [
+    [4, 0],
+    [4, 0.4],
+    [0.4, 0.4],
+    [0.4, 4],
+    [0, 4],
+  ])
+    path.lineTo(x, z);
+  const mesh = new T.Mesh(new T.ExtrudeGeometry(path, { depth: 1, bevelEnabled: false }));
+  mesh.rotation.x = Math.PI / 2;
+  mesh.position.y = 1;
+  mesh.name = "garden-wall";
+  mesh.userData.walkSolid = true;
+  return mesh;
+}
+
+test("a planter in a concave walkway is clear, then cuts into and fits inside the wall", () => {
+  const scene = new T.Group();
+  const planter = box("planter", 1.5, 0.5, 1.5, 0.3, 0.6, 0.3);
+  scene.add(corner(), planter);
+  const faults = [];
+  const check = () => clashes(collect(scene, T, assert.fail).objects, (...args) => faults.push(args));
+  check();
+  assert.equal(faults.length, 0);
+  planter.position.x = 0.42;
+  check();
+  assert.equal(faults.length, 1);
+  planter.position.x = 0.2;
+  check();
+  assert.equal(faults.length, 2);
+});
+
+class Stationary {
+  teleport(x, z) {
+    this.x = x;
+    this.z = z;
+  }
+  update() {
+    this.speed = 0;
+  }
+}
+
+test("the empty corner can be walked through, a hole in the inner wall fails", async () => {
+  const scene = new T.Group(),
+    faults = [];
+  scene.add(corner());
+  const { objects } = collect(scene, T, assert.fail);
+  let leak = false;
+  const world = {
+    groundY: () => 0,
+    walkable: (x, z) =>
+      Math.min(x, z) < -0.001 ||
+      Math.max(x, z) > 4.001 ||
+      Math.min(x, z) > 0.401 ||
+      (leak && x > 0.38 && z > 1 && z < 1.5),
+    base: { blocked: () => false, leave() {}, mount() {} },
+  };
+  const check = () => collision(world, Stationary, objects, (rule) => faults.push(rule));
+  await check();
+  assert.deepEqual(faults, []);
+  leak = true;
+  await check();
+  assert.deepEqual(faults, ["walk-through"]);
 });
 
 test("pair tree parts by source even when forest batches are reordered", () => {
@@ -75,8 +190,8 @@ test("probe all faces, catch a permeable end, then a stale unloaded footprint", 
   scene.userData.baseFamily = "test";
   scene.add(box("garden-gate", 0, 0.5, 0, 2, 1, 0.1));
   const { objects } = collect(scene, T, assert.fail);
-  const rays = approaches(objects[0].box);
-  assert.equal(new Set(rays.map((r) => r.slice(2).join())).size, 4);
+  const rays = approaches(objects[0].parts, () => 0);
+  assert.equal(new Set(rays.map((r) => r.slice(2, 4).join())).size, 4);
   let live = true;
   const world = {
     groundY: () => 0,
@@ -91,15 +206,6 @@ test("probe all faces, catch a permeable end, then a stale unloaded footprint", 
       },
     },
   };
-  class Stationary {
-    teleport(x, z) {
-      this.x = x;
-      this.z = z;
-    }
-    update() {
-      this.speed = 0;
-    }
-  }
   await collision(world, Stationary, objects, (rule) => faults.push(rule));
   assert.deepEqual([...new Set(faults)], ["walk-through", "unload"]);
   assert.ok(live);

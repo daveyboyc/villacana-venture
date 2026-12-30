@@ -5,7 +5,7 @@ import { parseArgs } from "node:util";
 import { createServer } from "vite";
 import { chromium } from "playwright";
 import { connected, reachFaults } from "./reach.mjs";
-import { compare } from "./report.mjs";
+import { compare, diagnostics } from "./report.mjs";
 
 const dir = "layout-checks.local/faults";
 const {
@@ -110,13 +110,15 @@ async function snapshot(browser, ref) {
       optimizeDeps: { noDiscovery: true, include: ["three", "polygon-clipping", "fflate"] },
     });
     await server.listen();
-    const faults = {},
+    const uncovered = new Set(),
+      faults = {},
       grids = {},
       stats = {};
     async function scan(id) {
       const start = Date.now();
       const result = await measure(browser, server.resolvedUrls.local[0], id, modern);
       Object.assign(faults, result.faults);
+      for (const name of result.uncovered) uncovered.add(id + " " + name);
       stats[id] = result.stats;
       grids[id] = result.grid;
       console.log(sha, id, (Date.now() - start) / 1000 + "s");
@@ -137,7 +139,7 @@ async function snapshot(browser, ref) {
         stats[id].isolated = g.bits.reduce((a, b, i) => a + Number(b && !g.seen[i]), 0);
       }
     }
-    return { sha, faults, stats, grids };
+    return { sha, faults, stats, grids, uncovered };
   } finally {
     await server?.close();
     if (ref) rmSync(root, { recursive: true, force: true });
@@ -151,6 +153,11 @@ try {
   if (!region) Object.assign(b.faults, reachFaults(a.grids, b.grids));
   const exceptions = JSON.parse(readFileSync("scripts/faults/exceptions.json", "utf8"));
   const report = compare(a.faults, b.faults, exceptions);
+  report.uncovered = [...b.uncovered].filter((id) => !a.uncovered.has(id)).sort();
+  if (report.uncovered.length) {
+    console.log("New unclassified meshes (non-blocking)", report.uncovered.length, dir + "/uncovered.json");
+    for (const id of report.uncovered.slice(0, 10)) console.log(id);
+  }
   const stats = { base: a.sha, head: b.sha, before: a.stats, after: b.stats };
   console.log(JSON.stringify(stats, null, 2));
   for (const [name, data] of Object.entries({ stats, ...report })) {
@@ -160,7 +167,7 @@ try {
   for (const [id, e] of Object.entries(report.allowed)) console.log("Exception", id, e.name, e.reason);
   const failures = Object.entries(report.current);
   console.log("New faults", failures.length, dir + "/current.json");
-  for (const [id, why] of failures.slice(0, 60)) console.error(id, why);
+  for (const line of diagnostics(report.current).slice(0, 60)) console.error(line);
   if (failures.length) process.exitCode = 1;
 } finally {
   await browser.close();
