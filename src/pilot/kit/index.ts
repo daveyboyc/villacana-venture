@@ -32,6 +32,7 @@ export interface Placement {
   height?: number;
   lift?: number;
   mirror?: boolean;
+  upperOnly?: boolean;
 }
 
 // One set per street. Use actual upright faces for clearance. Keep foliage
@@ -194,9 +195,11 @@ function facade(k: FrontKit, p: Placement, w: number, bottom: number) {
     case "gallery": {
       const single = w < 3.35;
       const dx = single ? 0 : side * w * 0.24;
-      opening(dx, 0.055, 1.04, true, kind === "gallery", true);
-      if (!single) opening(-dx, 0.84, Math.min(1.42, w * 0.31), false, kind !== "terrace", false);
-      lantern(k, single ? side * 0.82 : 0, 1.94, 0, "black");
+      if (!p.upperOnly) {
+        opening(dx, 0.055, 1.04, true, kind === "gallery", true);
+        if (!single) opening(-dx, 0.84, Math.min(1.42, w * 0.31), false, kind !== "terrace", false);
+        lantern(k, single ? side * 0.82 : 0, 1.94, 0, "black");
+      }
       // A narrow terrace has no room for balcony returns beside climbers.
       if (single && kind === "terrace") {
         opening(0, 3.78, 1.08, false, false, true);
