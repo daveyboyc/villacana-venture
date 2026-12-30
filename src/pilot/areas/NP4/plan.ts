@@ -19,7 +19,7 @@ export const door = { s: [1.42, 2.2] as P2, sill: 0.4, head: 2.28, rise: 0.14 };
 /** Opening, head and leaves. Both leaves stand open against the lane's walls. */
 export const opening = { width: 1.52, spring: 2.08, rise: 0.26, deep: [-0.15, 0.13] as P2, leaf: 0.64, high: 1.98 };
 export const LANE = { width: 2.04, wall: 2.6, paved: 10.2, top: 1.92 };
-export const low = { to: 2.5, top: 1.72 };
+export const low = { to: 2.36, top: 1.72 };
 export const cover = { at: [-163.72, 9.95] as P2, r: 0.29 };
 
 const plinth = terraces.terraces.find((t) => t.id === "north-pool-north-patios")!;

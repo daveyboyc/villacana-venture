@@ -146,8 +146,33 @@ const { chromium } = require("playwright");
       });
       for (const [name, n] of Object.entries(strangers)) faults.push(["runs through the masonry", name, n]);
 
+      // Generated house detail (sills, frames, shutters, pipes) must not cut through what was built here.
+      const old = [];
+      world.group.traverse((o) => {
+        if (!o.isMesh || o.isInstancedMesh || own(o) || !o.geometry.index || !/^(stucco|painted|glass|timber|terra|iron|shutters|ceramic|lantern|coir|awning)/i.test(o.name)) return;
+        const pos = o.geometry.getAttribute("position"), ix = o.geometry.index, ids = new Map(), parent = new Map(), boxes = new Map();
+        const close = (i) => pos.getX(i) > -167 && pos.getX(i) < -156 && pos.getZ(i) > 1 && pos.getZ(i) < 13;
+        const id = (i) => { const k = [pos.getX(i), pos.getY(i), pos.getZ(i)].map((n) => Math.round(n * 500)).join(); if (!ids.has(k)) { ids.set(k, i); parent.set(i, i); } return ids.get(k); };
+        const root = (i) => { while (parent.get(i) !== i) i = parent.get(i); return i; };
+        const kept = [];
+        for (let i = 0; i < ix.count; i += 3) if (close(ix.getX(i))) { const t = [0, 1, 2].map((j) => id(ix.getX(i + j))); kept.push(t); for (const j of [1, 2]) parent.set(root(t[0]), root(t[j])); }
+        for (const t of kept) for (const i of t) { const p = new T.Vector3(pos.getX(i), pos.getY(i), pos.getZ(i)), r = root(i); if (!boxes.has(r)) boxes.set(r, { name: o.name, points: [] }); boxes.get(r).points.push(p); }
+        old.push(...boxes.values());
+      });
+      // Compared in each frame of the new work, where its boxes are tight. House walls and the plinth it joins are meant to touch.
+      const inFrame = (points, f) => new T.Box3().setFromPoints(points.map((p) => { const [s, c] = toLocal(f, p.x, p.z); return new T.Vector3(s, p.y, c); }));
+      const built = [gate, wall].map((f) => [f, pieces.filter((p) => (f === wall) === (p.name === "door" || p.name === "trunks")).filter((p) => p.name !== "trunks").map((p) => p.box.clone().expandByScalar(-0.01)).filter((b) => !b.isEmpty() && b.max.x - b.min.x < 3)]);
+      const cuts = (list) => list.filter(({ name, points }) => { const b = inFrame(points, gate); return b.max.y - b.min.y < 3 && !(/^(stucco|painted)/.test(name) && b.max.y < 0.45); })
+        .filter(({ points }) => built.some(([f, list]) => { const b = inFrame(points, f); return list.some((q) => q.intersectsBox(b)); }));
+      counts.houseDetail = old.length;
+      if (old.length < 20) faults.push(["house geometry not found", old.length]);
+      for (const { name, points } of cuts(old)) { const b = new T.Box3().setFromPoints(points); faults.push(["older house detail in the new work", name, ...b.min.toArray().map(near), "to", ...b.max.toArray().map(near)]); }
+
       // This world's renderer skips plain three.js materials without a word.
       group.traverse((o) => { if (o.isMesh && !Object.hasOwn(o.material, "onBeforeCompile")) faults.push(["not drawn: use pilotMaterial", o.name]); });
+
+      const [px, pz] = G(-0.1, 0);
+      if (cuts([{ name: "terra", points: [new T.Vector3(px - 0.05, 1, pz - 0.05), new T.Vector3(px + 0.05, 1.06, pz + 0.05)] }]).length !== 1) faults.push(["negative control: old sill"]);
 
       // 5. The checks can fail: a lifted piece floats, a shifted bed overlaps, a shut gate is not wide enough.
       const lifted = new T.Box3(new T.Vector3(0, 5, 0), new T.Vector3(0.1, 5.1, 0.1));

@@ -45,6 +45,10 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### North Pool · #802 · Calle Isabel gate
+
+[Draft #802](https://github.com/daveyboyc/villacana-venture/pull/802) closes the gap in the north-east corner. Most of the visible fault was the floor: anywhere without an authored walk, Afterlight hides its own ground and shows the aerial sheet. `world.ownFloor` lets an area keep its drawn ground without opening or closing anything. After #801's review, the check also compares new work with generated house detail. It caught a wall running into a porch column.
+
 ### 29 December 2026 · North lanes (#796)
 
 The first eye-height check showed bare space below 6265501. Restoring the corner of the X3 terrain cutout and banking down to the horizon fixed it. The vertex mean also fell outside its concave footprint. The revised probe checks interior points, both terrain meshes at the feet, four facade anchors and three Bolivia road samples. Independent review pending. The frozen #750 H1 capture already reports stale on main.
