@@ -187,7 +187,12 @@ export function benchFronts(group: T.Group, map: Skeleton, grade: (s: number, d:
   const doorY = grade(start, line) + (height - 0.04) / 2;
   const pitch = (end - start) / 9;
   for (let i = 0; i < 9; i++) {
-    f.box(start + (i + 0.5) * pitch, doorY, line - 0.26, pitch, height + 0.04, 0.08, [0x513123, 0x41271d, 0x482b22][i % 3]);
+    // Seat the 40 mm boards against the face of the 660 mm white beds.
+    // Leave the ground behind the gate clear of the door swing.
+    f.box(
+      start + (i + 0.5) * pitch, doorY, line - 0.34,
+      pitch, height + 0.04, 0.04, [0x513123, 0x41271d, 0x482b22][i % 3],
+    );
   }
   f.finish(group, houses.id, "eva-garden-door", true);
   f.tile(group, 17.57, grade(17.57, 1.1) + 0.8);

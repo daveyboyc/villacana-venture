@@ -128,7 +128,7 @@ export async function buildEva(
   sheet(18.45,30.6,.6,.69,stone,.4);
   sheet(21.61,22.4,-1.07,-.6,oct,.24);
   sheet(22.4,30.5,-.69,-.6,stone,.4);
-  sheet(gardenGate.start, gardenGate.end, 0.645, gardenGate.d - 0.26, square, 0.43);
+  sheet(gardenGate.start, gardenGate.end, 0.645, gardenGate.d - 0.34, square, 0.43);
   // Retain registry footprints and holes. Avoid generic garden/gate generation.
   for (const b of map.buildings) {
     const ring = (r: number[][]) =>

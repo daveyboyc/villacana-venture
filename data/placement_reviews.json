@@ -1688,10 +1688,10 @@
    "correctionRequest": "eva-first-bench-returns",
    "basis": "Use the seat, lamp and paving seam in IMG_2785 and IMG_2731 to place the small hedge garden. Follow the registry steps of 6365101UF1366N_part9 behind it.",
    "comparison": "The bench and grate views retain the order in IMG_2732. A narrow timber panel closes the spur beside the seat between two clipped beds. Looking toward 58 the tall fans rise above the patterned seat in front of the upper corner panes as in IMG_2786 and IMG_2787. The clipped bed turns in front of brown frames. The reverse views show the flowering white return above the hedge as in IMG_3005 and IMG_3006.",
-   "limitations": "Stems, foliage density, bed lengths and the upper corner pane sizes are approximate. The far climber turns onto the side wall to keep the full path clear. The hedge conceals the base of the glazing. The gate set-back, height and depth of the covered private corner need a clearer view.",
+   "limitations": "Stems, foliage density, bed lengths and the upper corner pane sizes are approximate. The far climber turns onto the side wall to keep the full path clear. The hedge conceals the base of the glazing. The boards are set against the front of the white returns so the ground behind stays clear. The gate set-back, height and depth of the covered private corner need a clearer view.",
    "was": "new",
-   "now": "b3c25c19c65a74f34cc5990675754c1df6cc8b57c9f280ccaeb0e4aa422a0779",
-   "modelDigest": "3a3da4b39fdd965dea6677b6cc08dc62499a7d837084b6e0c8fd924b58af3f72",
+   "now": "2d6febf8301ff3b4c294b4c07712c107d27e75c7f72817609aa30517ae304abc",
+   "modelDigest": "b9cc4249bcdb5ca767d226045f845dfa974bee3a586c35f41543604e3e2eafb2",
    "sources": {
     "IMG_2731.jpg": {
      "pixels": "c0c0cbc325bb3921c096f70ebc78863cf078482cc37e8c779e19385a278e3d51"
@@ -1730,7 +1730,7 @@
    "limitations": "The reveal is applied to an opaque shell. The sill, hood depth and grate and round cover offsets are approximate.",
    "was": "new",
    "now": "b4bfce486f35f82e03cbe136c1592c2c8228030679efa8f4fea00df84d9f933b",
-   "modelDigest": "600abe2ba80dd8a62083cdd35bf61a8afe72cf226713427258a958702cd04871",
+   "modelDigest": "492cad05da952410e8d7eecb6858b314663a8f90c3ed8fd9acad269b490bd1fb",
    "sources": {
     "IMG_2731.jpg": {
      "pixels": "c0c0cbc325bb3921c096f70ebc78863cf078482cc37e8c779e19385a278e3d51"
@@ -1760,7 +1760,7 @@
    "limitations": "This is an E2 sightline only. The elevation uses the X3 bay spacing. Exact visible bay count, parapet height against the sky and occlusion by foliage remain estimates.",
    "was": "new",
    "now": "40c5f02666e338439ab3d2d991ed2c77cb28dfe51f16585a0f37f06e0e07dcba",
-   "modelDigest": "9983a867cf083397fca9a5d2379780dc9c4eda2d16489bdf67048f233ce73454",
+   "modelDigest": "9db43d41eb7e40a00d09e9f1e6673846cf00388964f03dc3fb54f3f336f775b8",
    "sources": {
     "IMG_3006.jpg": {
      "pixels": "31b6bccdbce1e0c49c219b06a8526aa44fab78a330b472dd2d56119f3aa2b8c4"
