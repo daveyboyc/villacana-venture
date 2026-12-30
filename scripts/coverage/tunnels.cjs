@@ -12,7 +12,7 @@ async function check({ region, records }) {
   const errors = new Set();
   const expect = (ok, message) => { if (!ok) errors.add(message); };
   const { tunnel } = await import("/src/tunnel-kit.ts");
-  const { toWorld } = await import("/src/pilot/util/geom.ts");
+  const { toWorld, pointInPoly } = await import("/src/pilot/util/geom.ts");
   const { passages } = await import("/src/pilot/coverage/passages.ts");
   const { WALK, WALK_LEN, WALK_COURT, MIGUEL, MIGUEL_LEN, MIGUEL_HW, ELENA_SIDES, WALK_HW, BAY_DEPTH } =
     await import("/src/pilot/scene/site.ts");
@@ -96,7 +96,8 @@ async function check({ region, records }) {
     // until we enter the region and ask for it as the render loop does.
     const { groundPatch } = await import("/src/pilot/groundPatch.ts");
     const scene = world.group.parent;
-    groundPatch(scene)(world,...silviaWorld(0,silviaPlan.length+1));
+    const updateGround = groundPatch(scene);
+    updateGround(world,...silviaWorld(0,silviaPlan.length+1));
     const patch = scene.getObjectByName("base-walk-ground");
     expect(patch?.visible, "Silvia west backing sheet missing");
     for (let u=-1.4; u<=1.4; u+=0.2) {
@@ -121,7 +122,6 @@ async function check({ region, records }) {
       if (mesh.name !== "awnings") continue;
       const { position } = mesh.geometry.attributes;
       const ids = mesh.geometry.index;
-      const { pointInPoly } = await import("/src/pilot/util/geom.ts");
       for (let i=0; i<(ids ?? position).count; i++) {
         const p = new Vector3().fromBufferAttribute(position, ids ? ids.getX(i) : i).applyMatrix4(mesh.matrixWorld);
         for (const { ring, id } of passages)
@@ -140,7 +140,7 @@ async function check({ region, records }) {
       last = p;
     }
     expect(passages.length === 7, "missing registry passage");
-    for (const { id, host, frame, plan, edges } of passages) {
+    for (const { id, host, frame, plan, edges, ring } of passages) {
       expect(records.find(r => r.id==="path-tunnel:"+id)?.hostIds[0] === host, id+" host mismatch");
       expect(world.group.getObjectsByProperty("name",id+"-upper").length===1, id+" duplicate or missing shell");
       const shell = world.group.getObjectByName(id);
@@ -154,6 +154,28 @@ async function check({ region, records }) {
           expect(shell.getObjectByName(id+label),id+" missing "+label);
       }
       route(id,plan.length,(s,c) => toWorld(frame,s,c));
+      if (id === "tun-007" || id === "tun-008") {
+        updateGround(world,...toWorld(frame,plan.length/2,0));
+        const tiles = shell.getObjectByName(id+"-tiles");
+        for (let s=0.1; s<plan.length; s+=0.15) for (const c of [-1.25,0,1.25]) {
+          const [x,z] = toWorld(frame,s,c);
+          // The mouth can be oblique to the centreline. Only the part
+          // inside its actual outline is covered by the tunnel mesh.
+          if (!pointInPoly(x,z,ring)) continue;
+          const ray = new Raycaster(new Vector3(x,2,z),down);
+          const tile = ray.intersectObject(tiles)[0], backing = ray.intersectObject(patch)[0];
+          expect(patch.visible && tile && backing && tile.distance < backing.distance, id+" terrain above tiles");
+        }
+      }
+      if (id === "tun-007") {
+        // Both directions to the middle of the new Isabel cross lane.
+        for (let s=plan.length-5; s<plan.length+1; s+=0.05) {
+          const a = toWorld(frame,s,0), b = toWorld(frame,s+0.05,0);
+          expect(world.walkable(...a) && world.canStep(...a,...b) && world.canStep(...b,...a),
+            "Isabel approach blocked");
+          expect(Math.abs(world.groundY(...a)-world.groundY(...b))<0.025, "Isabel false riser");
+        }
+      }
       for (const [a,b] of edges) {
         const p = [(a[0]+b[0])/2,(a[1]+b[1])/2];
         expect(!world.walkable(...p),id+" side wall leak "+p);

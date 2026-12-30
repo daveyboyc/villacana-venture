@@ -1,5 +1,5 @@
 import { silviaProfile } from "./coverage/silvia";
-import { cervantesGrade } from "./coverage/passages";
+import { passageGrade } from "./coverage/passages";
 import { shop } from "../../data/main_pool_lawn.json";
 import boundary from "../../data/walkable_boundary.json";
 import map from "../../public/map/skeleton.json";
@@ -85,8 +85,17 @@ export async function extendGround(id: RegionId, world: Build) {
   const { allows, groundHeight } = base ??= resort();
   const silvia = id === "elena" ? silviaProfile(groundHeight) : undefined;
   const previousFloor = world.floorAbove;
-  if (silvia) world.floorAbove = (x,z) =>
-    (world.base?.has("covered-passages") ? silvia.floorAbove(x,z) : undefined) ?? previousFloor?.(x,z);
+  if (silvia) world.floorAbove = (x,z) => {
+    if (world.base?.has("covered-passages")) {
+      // Pad only the coarse backing mesh. Walking grades must stop at
+      // the walls, but vertices beyond them can lift a triangle inside.
+      const cap = silvia.floorAbove(x,z);
+      if (cap !== undefined) return cap;
+      const scale = passageGrade(x,z,Math.SQRT2);
+      if (scale !== undefined) return groundHeight(x,z)*scale;
+    }
+    return previousFloor?.(x,z);
+  };
   // Only permanent meshes belong in the static index. The region loader
   // owns its live solid rings across leave, remount and rollback.
   const clearScene = drawnClearance(world.group, (x, z) => world.terrainY!(x, z));
@@ -118,8 +127,8 @@ export async function extendGround(id: RegionId, world: Build) {
     const height = groundHeight(x, z);
     const y = world.base?.floor(x, z, height) ?? height;
     if (id === "elena") {
-      const landing = cervantesGrade(x, z, y);
-      if (landing !== undefined) return landing;
+      const scale = passageGrade(x,z);
+      if (scale !== undefined) return y*scale;
     }
     // Approach the local datum of the nearest authored edge from the
     // unbuilt side. Never modify stair treads or a survey step in Base.

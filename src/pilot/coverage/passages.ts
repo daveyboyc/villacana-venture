@@ -11,6 +11,7 @@ import { surfaceGeometry } from "../../smooth-path";
 import { tunnel } from "../../tunnel-kit";
 import { frameFrom, pointInPoly, toLocal, toWorld, type P2 } from "../util/geom";
 import { rectRing } from "../scene/site";
+import { gate as isabelGate } from "../areas/NP4/plan";
 import { station } from "../areas/W1/plan";
 
 type Ground = (x: number, z: number) => number;
@@ -67,6 +68,17 @@ export function passageShadow(x: number, z: number, previous?: typeof shadowZone
   return shadowZones.find(p => Math.hypot(p.x-x,p.z-z) < 11);
 }
 
+const isabel = passages.find(p => p.id === "tun-007")!;
+
+// #802 owns the level cross lane. Descend over the last four metres
+// instead of snapping to successively nearer terrain samples at its edge.
+function isabelGrade(x: number, z: number, pad: number) {
+  const [s,c] = toLocal(isabel.frame,x,z);
+  if (s < 0 || s > isabel.plan.length+0.1+pad || Math.abs(c)>isabel.plan.half+0.15+pad) return;
+  const run = toLocal(isabelGate,x,z)[0]-2.3;
+  if (run < 4) return Math.max(0,run/4);
+}
+
 const cervantes = passages.find(p => p.id === "tun-008")!;
 
 export function facesPassage(x: number, z: number) {
@@ -83,12 +95,17 @@ export function cervantesMouth(x: number, z: number) {
 
 // Blend the measured street edge to the Base terrain continuously.
 // Discrete neighbour samples leave a series of false risers on this slope.
-export function cervantesGrade(x: number, z: number, terrain: number) {
+function cervantesGrade(x: number, z: number, pad: number) {
   const [s,q] = toLocal(cervantes.frame,x,z);
-  if (s < 0 || s > 2.5 || Math.abs(q) > cervantes.plan.half+0.1) return;
+  if (s < -pad || s > 2.5 || Math.abs(q) > cervantes.plan.half+0.1+pad) return;
   const run = -station(x,z)[1]-1.16;
   if (run >= 1.3) return;
-  return terrain * Math.max(0, run/1.3);
+  return Math.max(0, run/1.3);
+}
+
+/** Fraction of terrain height above the adjoining level streets. */
+export function passageGrade(x: number, z: number, pad = 0) {
+  return cervantesGrade(x,z,pad) ?? isabelGrade(x,z,pad);
 }
 
 // A single closed bay on the longest uninterrupted wall. Derive its
@@ -169,7 +186,7 @@ export function buildPassages(stage: Scene, solids: P2[][], shared: Set<object>,
 
     // Follow the same local ground as the player, including the raised
     // apron. Use metric paving UVs in passage coordinates.
-    const floor = surfaceGeometry([[ring]], ground, 0.008, id === "tun-008" ? 5 : 4);
+    const floor = surfaceGeometry([[ring]], ground, 0.008, id === "tun-008" || id === "tun-007" ? 5 : 4);
     setSilviaPavingUvs(floor, (x,_y,z) => {
       const [s,q] = toLocal(frame,x,z);
       return [q,s];

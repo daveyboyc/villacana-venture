@@ -21,7 +21,9 @@ async function visit({ id, view }) {
   // Cervantes runs across the mouth of tun-008. Stay on the street
   // instead of stepping through its opposite frontage to take a view.
   const entry = id === "tun-008" ? -0.85 : -1.7;
-  const s = view === "inside" ? plan.length/2 : reverse ? plan.length+1.7 : entry;
+  // Isabel has a hedge on the far side of its cross lane.
+  const exit = id === "tun-007" ? 1 : 1.7;
+  const s = view === "inside" ? plan.length/2 : reverse ? plan.length+exit : entry;
   const [x,z] = toWorld(frame,s,0);
   const yaw = Math.atan2(frame.ax,-frame.az)*180/Math.PI + (reverse ? 180 : 0);
   pilot.goHero({ id,x,z,yaw,pitch:-9 }, false);
