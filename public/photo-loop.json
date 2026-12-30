@@ -5710,6 +5710,19 @@
      "features": [],
      "tasks": [],
      "state": "open"
+    },
+    {
+     "id": "photo-eva-first-bench-garden",
+     "area": "eva",
+     "kind": "photo",
+     "ask": "From the garden side of the first Calle Eva bench, take an eye-level view east along the garden towards the recessed fronts. Include the ground under the trees, both hedge ends and the bases of the flowering climbers.",
+     "why": "Confirm the lawn extent and material under the trees and which openings are visible behind the climbers. The east returns and continuous lawn remain inferred.",
+     "photoRequest": "eva-first-bench-garden",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
     }
    ],
    "cameras": [
@@ -6135,6 +6148,19 @@
      "ask": "Walk down Calle Guillermo from Calle Jorge to the paseo, one photo along the lane every 15 m.",
      "why": "Guillermo's walls, gardens and lane edges between Jorge and the paseo (no photos there)",
      "photoRequest": "guillermo-lane-walk",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-patricia-teodoro-garden",
+     "area": "seaward-lanes",
+     "kind": "photo",
+     "ask": "From the public tiles on Teodoro just south of Patricia, photograph the lawn under the tree toward the east return. Include the tile edge, tree foot, facing walls and ground past the corner. Take the reverse along the tiles.",
+     "why": "Locate the end and material of the garden between the Patricia fronts and the next return. The continuous turf is inferred. This does not resolve the held passage.",
+     "photoRequest": "patricia-teodoro-garden",
      "status": "open",
      "sources": [],
      "features": [],
@@ -10545,6 +10571,19 @@
      "state": "open"
     },
     {
+     "id": "photo-patricia-teodoro-garden",
+     "area": "seaward-lanes",
+     "kind": "photo",
+     "ask": "From the public tiles on Teodoro just south of Patricia, photograph the lawn under the tree toward the east return. Include the tile edge, tree foot, facing walls and ground past the corner. Take the reverse along the tiles.",
+     "why": "Locate the end and material of the garden between the Patricia fronts and the next return. The continuous turf is inferred. This does not resolve the held passage.",
+     "photoRequest": "patricia-teodoro-garden",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
      "id": "photo-patricia-east",
      "area": "seaward-lanes",
      "kind": "photo",
@@ -11453,6 +11492,19 @@
      "ask": "From the bench approach east of Teodoro take a level view along the paving to the distant hotel. Repeat at the paving change. Include the lamp, both rooflines and the first and last visible balcony.",
      "why": "Check how much of the hotel is visible over the hedges and which bays are obscured by nearby roofs.",
      "photoRequest": "eva-first-bench-horizon",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-eva-first-bench-garden",
+     "area": "eva",
+     "kind": "photo",
+     "ask": "From the garden side of the first Calle Eva bench, take an eye-level view east along the garden towards the recessed fronts. Include the ground under the trees, both hedge ends and the bases of the flowering climbers.",
+     "why": "Confirm the lawn extent and material under the trees and which openings are visible behind the climbers. The east returns and continuous lawn remain inferred.",
+     "photoRequest": "eva-first-bench-garden",
      "status": "open",
      "sources": [],
      "features": [],

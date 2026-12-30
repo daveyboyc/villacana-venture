@@ -1,0 +1,21 @@
+{
+  "street": "cervantes",
+  "scene": "E1",
+  "confidence": "inferred",
+  "basis": "Beyond the finished junction. Normalized W1 stations and right offsets. IMG_2449, IMG_2450 and IMG_2794 show growth up the wall and over the jade beds. IMG_2446 shows clipped low foliage inside the north lawn kerb. Individual stems, wall lamps and coverage are typical. Keep the two doors, Alberto passage, ramp, pollard, seat pillar and Picasso end.",
+  "fronts": [],
+  "pieces": [
+    {"kind":"vine", "x":73.1, "z":1.25, "yaw":180, "height":1.96, "width":1.45},
+    {"kind":"vine", "x":76.4, "z":1.25, "yaw":180, "height":2.1, "width":1.2},
+    {"kind":"vine", "x":79.1, "z":1.25, "yaw":180, "height":2.26, "width":1.6},
+    {"kind":"vine", "x":81.7, "z":1.25, "yaw":180, "height":2.12, "width":1.15},
+    {"kind":"lamp", "x":82.72, "z":1.25, "yaw":180, "height":1.57},
+    {"kind":"vine", "x":84.63, "z":1.25, "yaw":180, "height":2.32, "width":1.72},
+    {"kind":"vine", "x":87.1, "z":1.25, "yaw":180, "height":1.79, "width":1.15},
+    {"kind":"lamp", "x":89.2, "z":1.25, "yaw":180, "height":1.57},
+    {"kind":"vine", "x":91.3, "z":1.25, "yaw":180, "height":2.25, "width":1.6},
+    {"kind":"vine", "x":92.48, "z":1.25, "yaw":180, "height":1.92, "width":1.14},
+    {"kind":"hedge", "x":100.39, "z":-4.38, "width":6.66, "height":0.44},
+    {"kind":"hedge", "x":107.28, "z":-4.38, "width":4.75, "height":0.52}
+  ]
+}

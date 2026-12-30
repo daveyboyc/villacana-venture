@@ -1,0 +1,20 @@
+{
+  "street": "eva",
+  "scene": "E2",
+  "confidence": "inferred",
+  "basis": "East of the reviewed bench run, from the recess beyond part9 edge 10 to the office turn. Registry bays and existing grades. Typical shutters, grilles, balconies, courtyard planting and lamps. IMG_2727–29 and IMG_3005–07 give the lane character but do not fix these openings. Only upper openings on the two walls carrying the reviewed climbers. Keep the office facade, raised lawn, steps, both seats and #821/#825 untouched.",
+  "fronts": [
+    {"building": "6365101UF1366N_part9", "edge": 11, "bays": ["terrace"]},
+    {"building": "6365101UF1366N_part9", "edge": 13, "bays": ["gallery"]},
+    {"building": "6365101UF1366N_part9", "edge": 14, "upperOnly": true, "bays": ["terrace"]},
+    {"building": "6365101UF1366N_part9", "edge": 15, "bays": ["gallery"], "mirror": true},
+    {"building": "6365101UF1366N_part9", "edge": 18, "upperOnly": true, "mirror": true, "bays": ["gallery"]},
+    {"building": "6365101UF1366N_part9", "edge": 19, "bays": ["terrace"]},
+    {"building": "6365201UF1366N_part18", "edge": 5, "bays": ["cottage", "cottage"], "mirror": true}
+  ],
+  "pieces": [
+    {"kind":"vine", "x":31.13, "z":7.35, "yaw":180, "height":3.1},
+    {"kind":"vine", "x":40.39, "z":4.04, "yaw":180, "height":2.8},
+    {"kind":"window", "x":38.48, "z":4.09, "yaw":180, "width":1.24}
+  ]
+}

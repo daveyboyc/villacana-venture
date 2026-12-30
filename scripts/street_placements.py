@@ -4,7 +4,7 @@ import math
 from pathlib import Path
 
 SCENES = {'eva': 'E2', 'teodoro': 'E2', 'jorge': 'J2', 'guillermo': 'J2',
-          'cervantes': 'E1', 'dali': 'D2', 'patricia': 'W2', 'silvia': 'MP2'}
+          'cervantes': 'E1', 'dali': 'D2', 'patricia': 'E2', 'silvia': 'J2'}
 LAYOUTS = {'cottage', 'terrace', 'gallery'}
 PIECES = {'bench', 'planter', 'wall', 'hedge', 'shrub', 'vine', 'gate', 'arch',
           'lamp', 'window', 'door', 'balcony'}
@@ -41,10 +41,12 @@ def validate_street(root, street, plan):
         b = buildings[key[0]]
         ring, i = b['ring'], key[1]
         require(not b.get('passage') and type(i) is int and 0 <= i < len(ring)
-                and set(row) <= {'building', 'edge', 'bays', 'mirror'}
+                and set(row) <= {'building', 'edge', 'bays', 'mirror', 'upperOnly'}
+                and isinstance(row.get('upperOnly', False), bool)
                 and isinstance(row.get('mirror', False), bool), f'invalid front {key}')
         bays = row['bays']
         require(isinstance(bays, list) and bays and set(bays) <= LAYOUTS
+                and not (row.get('upperOnly') and 'cottage' in bays)
                 and b['floors'] >= (1 if set(bays) == {'cottage'} else 2)
                 and math.dist(ring[i], ring[(i+1) % len(ring)]) >= 2.2*len(bays),
                 f'invalid layout or insufficient width/storeys {key}')

@@ -8,7 +8,8 @@ import east from "../../../../data/cervantes_east_structure.json";
 import { MeshBuilder, type V3 } from "../../util/mesh";
 import { slab } from "../../util/solid";
 import type { Mats } from "../../scene/materials";
-import { point } from "../W1/plan";
+import { lane, point } from "../W1/plan";
+import { addStreetKit } from "../../kit/streets";
 import { crest, end, foot, level, lower, risers, split, start } from "./plan";
 
 export function buildE1(m: Mats, terrain: Material) {
@@ -240,6 +241,14 @@ export function buildE1(m: Mats, terrain: Material) {
       mat === m.bark || mat === m.timberGreen || mat === m.foliageCore;
     group.add(mesh);
   }
+  // The garden beds and wall faces use station and right offset, in metres.
+  const fittings = new Group();
+  fittings.name = group.name;
+  fittings.position.set(lane.ox, 0, lane.oz);
+  fittings.rotation.y = Math.atan2(-lane.az, lane.ax);
+  addStreetKit(fittings, level);
+  fittings.name = "E1-garden-fittings";
+  group.add(fittings);
   group.add(buildX3(m, terrain));
   return group;
 }
