@@ -257,7 +257,7 @@ function porchTiles(width: number, depth: number): THREE.MeshStandardMaterial {
  * lean-to roof, and on two-storey houses a balcony: wooden under that roof,
  * or a plain wrought-iron one. `dress` limits which houses get them; `buildings` still says what is in the way.
  */
-export function addPorches(scene: THREE.Scene, buildings: SkeletonBuilding[], floorHeight: number, dress = buildings): void {
+export function addPorches(scene: THREE.Scene, buildings: SkeletonBuilding[], floorHeight: number, dress = buildings, authored?: ReadonlySet<string>): void {
   const protectedRoutesForPorches = (scene.userData.protectedRoutes ?? []) as ProtectedRoute[];
   const houses = buildings.filter((b) => b.floors > 0);
   const blocked = (x: number, z: number) => houses.some((o) => pointInRing(x, z, o.ring));
@@ -272,6 +272,7 @@ export function addPorches(scene: THREE.Scene, buildings: SkeletonBuilding[], fl
     if (b.floors <= 0 || PLAIN_LAWN_BUILDINGS.has(b.id)) continue; // the plain kiosk on the main-pool lawn
     const ring = b.ring;
     for (let i = 0; i < ring.length; i++) {
+      if (authored?.has(`${b.id}:${i}`)) continue;
       const [ax, az] = ring[i];
       const [bx, bz] = ring[(i + 1) % ring.length];
       const length = Math.hypot(bx - ax, bz - az);

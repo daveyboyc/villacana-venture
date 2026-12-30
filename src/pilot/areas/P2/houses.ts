@@ -21,6 +21,7 @@ export async function dressHouses(
   map: Skeleton,
   blocks: SkeletonBuilding[],
   datum: (b: SkeletonBuilding) => number,
+  authored?: ReadonlySet<string>,
 ): Promise<void> {
   const houses = map.buildings.filter(
     (b) =>
@@ -32,6 +33,7 @@ export async function dressHouses(
   // The same buildings the 3D model leaves plain stay plain here.
   const dress = blocks.filter((b) => houses.includes(b) && !PLAIN_LAWN_BUILDINGS.has(b.id));
   const walls = facadeKitWalls(dress, false);
+  authored?.forEach(edge => walls.delete(edge));
   // IMG_2764/65. The pool-facing strip between part 7 and the east
   // corner carries the clubhouse glazing, not generated house shutters.
   if (group.name === "J2") walls.delete("6364501UF1366S_part5:19");
@@ -64,7 +66,7 @@ export async function dressHouses(
   for (const b of dress) {
     const stage = new THREE.Scene();
     stage.userData = { protectedRoutes: routes, layoutOnly: true }; // no climbers: planting is Afterlight's own
-    addPorches(stage, houses, map.floorHeight, [b]);
+    addPorches(stage, houses, map.floorHeight, [b], authored);
     const lift = new THREE.Matrix4().makeTranslation(0, datum(b), 0);
     stage.children.forEach((o, i) => {
       const mesh = o as THREE.InstancedMesh;
