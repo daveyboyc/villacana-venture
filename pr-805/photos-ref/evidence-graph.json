@@ -1981,7 +1981,7 @@
    "id": "south_pool.json:south-pool-arcade-bed",
    "name": "South pool arcade flower bed",
    "kind": "reference feature",
-   "source": "Right when leaving the arcade. The tip by the sign is estimated from IMG_2645 and IMG_3033. Extent towards the paseo and flare by the hedge remain estimates.",
+   "source": "Right when leaving the arcade. The tip by the sign is estimated from IMG_2645 and IMG_3033. Extent towards the paseo and flare by the hedge remain estimates. IMG_2642 shows low white kerbs against the two hedges. Offsets are metres forward from the lawn gate and across from the passage axis. The kerbs meet the bed ends, with estimated flare and height.",
    "evidence": [
     "IMG_2642.jpg",
     "IMG_2645.jpg",
@@ -7342,7 +7342,7 @@
    "id": "south_pool_garden.json:paseo-yucca",
    "name": "paseo yucca",
    "kind": "reference feature",
-   "source": "Three tall heads and a low rosette on the fence side of the coastal lawn strip. Root position estimated.",
+   "source": "IMG_2644 and IMG_2350 put the roots inside the wire fence, beyond the hedge. Align the fork along the fence to expose more of the turret. Setback estimated.",
    "evidence": [
     "IMG_2642.jpg",
     "IMG_2643.jpg",
