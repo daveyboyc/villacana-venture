@@ -599,7 +599,7 @@ async function boot(): Promise<void> {
     stick.x = stick.y = inp.lookDX = inp.lookDY = 0;
     knob.style.transform = "";
   };
-  const coverage = params.hud && mountCoverage(() => {
+  const pauseForMap = () => {
     if (moving || notes?.isBusy() || (mode !== "play" && mode !== "pause")) return;
     const previous = mode;
     resetInput();
@@ -611,7 +611,8 @@ async function boot(): Promise<void> {
     }
     setMode("map");
     return () => setMode(previous);
-  });
+  };
+  const coverage = params.hud && mountCoverage(pauseForMap);
   if (params.hud) {
     notes = mountNotes({
       source: "afterlight",
@@ -707,6 +708,10 @@ async function boot(): Promise<void> {
 
   // ---------- loop ----------
   const boundary = mountBoundary(scene, location.search, params.hud);
+  const zoom = params.hud && replay.get("zoom") === "1"
+    ? await import("./overview").then(m => m.mountZoom(renderer, player, () => mode === "play" ? pauseForMap() : undefined))
+      .catch(() => showToast("Zoom trial unavailable"))
+    : undefined;
   let last = performance.now();
   let frames = 0;
   let fps = 0;
@@ -726,6 +731,7 @@ async function boot(): Promise<void> {
     const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
     if (mode === "map" || (moving && veil.classList.contains("on") && now - veilAt > 200)) {
+      zoom?.overview(now);
       requestAnimationFrame(loop);
       return;
     }
@@ -769,7 +775,9 @@ async function boot(): Promise<void> {
     }
     world.motes.group.visible = s.shafts;
     world.motes.bind(sun, pipeline.height / (2 * Math.tan((camera.fov * Math.PI) / 360)));
+    if (zoom) renderer.info.reset();
     pipeline.render(scene, camera, { time: t, dt });
+    zoom?.walk(now);
     frames++;
     fpsN++;
     fpsT += dt;
