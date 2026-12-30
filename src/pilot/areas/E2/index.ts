@@ -114,6 +114,19 @@ export async function buildEva(
     -0.025,
     1,
   );
+  // On survey ground the original E2 lawn disappears. Follow its UVs
+  // and grade underneath. The north edge sits under walls and paving.
+  // At d=55 the flanks end behind the south row. The open centre garden
+  // continues past the Jorge transfer to the end of the E2 backdrop.
+  const gardens = [
+    { west: -40, east: 52, north: 34, south: 55 },
+    { west: -14, east: 14, north: 55, south: 116 },
+  ];
+  for (const { west, east, north, south } of gardens) {
+    const verge = sheet(west, east, north, south, turf.material, 0.65, -0.045, 1);
+    verge.name = "patricia-turf";
+    verge.castShadow = false;
+  }
   // Each strip ends on the same section as its neighbour, with one UV origin.
   sheet(-17, 2.15, -0.86, 0.86, square, 0.43);
   for (const d of [-1, 0.86]) sheet(-17, 2.15, d, d + 0.14, stone, 0.43);
@@ -458,6 +471,15 @@ export async function buildEva(
     base,
     group,
     groundY: (x, z) => grade(...local(x, z)),
+    // Only cap the coarse aerial mesh, including its one-cell interpolation
+    // margin. The survey, walking heights, permissions and transfers stay as-is.
+    floorAbove: (x, z) => {
+      const [s, d] = local(x, z);
+      for (const { west, east, north, south } of gardens) {
+        if (s >= west - 1 && s <= east + 1 && d >= north - 1 && d <= south + 1)
+          return grade(s, d);
+      }
+    },
     walkable,
     reserved: (x, z) => {
       const [s, d] = local(x, z);
