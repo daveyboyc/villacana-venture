@@ -1,0 +1,36 @@
+{
+  "frame": "E2 local metres along Eva from the Teodoro junction. Positive cross is southeast. Openings use distance from the start vertex of each registry edge and height from the block datum.",
+  "rows": [
+    {
+      "id": "eva-58",
+      "name": "Calle Eva · house 58, lane side and garden entrance",
+      "building": "6264501UF1366S_part2",
+      "edges": [10,11,12,13,14,15],
+      "openings": [
+        {"edge":10, "u":3.3, "bottom":4.05, "height":0.89, "width":0.68, "kind":"reveal"},
+        {"edge":11, "u":0.71, "bottom":0.06, "height":2.16, "width":1.02, "kind":"door"},
+        {"edge":13, "u":1.17, "bottom":0.18, "height":2.03, "width":1.64, "kind":"glazed"},
+        {"edge":13, "u":1.17, "bottom":3.13, "height":2.05, "width":0.96, "kind":"juliet"}
+      ],
+      "gardenGate": [-3.09,2.64],
+      "evidence": ["IMG_2336.jpg","IMG_2504.jpg","IMG_2677.jpg","IMG_2788.jpg","IMG_2785.jpg"],
+      "trust": "Estimated. IMG_2788 locates the numbered entrance and shuttered projecting bay beside the planted flank in IMG_2677. Wall openings, private return and planting partly obscured. Keep the registry footprint and grade."
+    },
+    {
+      "id": "eva-east-gate-view",
+      "name": "Eva · view through the Middle Pool gate",
+      "building": "6265801UF1366N_part5",
+      "edges": [48,49,50,51,52,53],
+      "openings": [
+        {"edge":48, "u":1.32, "bottom":3.14, "height":2.12, "width":0.98, "kind":"juliet"},
+        {"edge":48, "u":2.79, "bottom":3.14, "height":2.12, "width":0.98, "kind":"juliet"},
+        {"edge":50, "u":1.49, "bottom":3.57, "height":1.32, "width":0.94, "kind":"shutters"},
+        {"edge":50, "u":2.75, "bottom":3.57, "height":1.32, "width":0.94, "kind":"shutters"},
+        {"edge":52, "u":1.42, "bottom":3.57, "height":1.32, "width":0.96, "kind":"glazed"},
+        {"edge":52, "u":1.42, "bottom":0.14, "height":2.18, "width":1.65, "kind":"glazed"}
+      ],
+      "evidence": ["IMG_2340.jpg","IMG_2504.jpg","IMG_2677.jpg","IMG_2788.jpg"],
+      "trust": "Estimated sightline in E2 only. Register the existing west block as a distant backdrop. The hedge and pool edge screen the lower storey. Window spacing and apparent depth are uncertain. MP1 owns the actual pool on crossing."
+    }
+  ]
+}

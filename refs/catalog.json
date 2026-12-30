@@ -5260,6 +5260,7 @@
    "trust": "phone location"
   },
   "citedBy": [
+   "eva_east_fronts.json:eva-58",
    "eva_walled_lawn.json:eva-walled-lawn",
    "eva_lane.json:eva-lane-east",
    "eva_lane.json:eva-lane-east-edges"
@@ -5429,7 +5430,8 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "middle_pool.json:middle-pool-east-gateway"
+   "middle_pool.json:middle-pool-east-gateway",
+   "eva_east_fronts.json:eva-east-gate-view"
   ],
   "looksAt": [
    -115.7,
@@ -5722,10 +5724,12 @@
    "south_pool_fronts.json:north-single-door",
    "south_pool_fronts.json:north-paired-doors",
    "south_pool_fronts.json:north-long-balcony",
+   "south_pool_fronts.json:north-east-return",
    "south_pool_fronts.json:east-loggia-hedge",
    "south_pool_fronts.json:east-north-hedge",
    "south_pool_fronts.json:north-row-climber",
-   "south_pool_fronts.json:north-row-bougainvillea"
+   "south_pool_fronts.json:north-row-bougainvillea",
+   "south_pool_garden.json:north-candelabra"
   ],
   "looksAt": [
    -80.5,
@@ -5771,6 +5775,9 @@
    "paseo_details.json:paseo-east-windbreak",
    "paseo_details.json:paseo-white-lamp-3",
    "paseo_details.json:paseo-white-lamp-4",
+   "south_pool_fronts.json:east-paseo-balcony",
+   "south_pool_garden.json:paseo-yucca",
+   "south_pool_garden.json:turret-chair",
    "south_pool_fronts.json:east-turret"
   ],
   "looksAt": [
@@ -9142,6 +9149,8 @@
    "trust": "phone location"
   },
   "citedBy": [
+   "eva_east_fronts.json:eva-58",
+   "eva_east_fronts.json:eva-east-gate-view",
    "eva_lane.json:eva-lane-east",
    "eva_lane.json:eva-lane-east-edges"
   ],
@@ -11725,6 +11734,7 @@
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
    "backdrop.json:aerial-trees",
+   "south_pool_fronts.json:north-east-return",
    "street:silvia-south"
   ],
   "subject": "Open iron gate with notices at lane end"
@@ -14386,6 +14396,7 @@
    "trust": "phone location"
   },
   "citedBy": [
+   "south_pool.json:south-pool-arcade-bed",
    "south_pool_passage.json:south-pool-dali-passage",
    "plain_fronts.json:south-pool-front-east-picture-window",
    "south_pool_fronts.json:east-picture-window",
@@ -14398,6 +14409,9 @@
    "south_pool_fronts.json:east-corner-climber",
    "south_pool_fronts.json:east-middle-climber",
    "south_pool_fronts.json:turret-bougainvillea",
+   "south_pool_garden.json:arcade-light-pool",
+   "south_pool_garden.json:east-lawn-light",
+   "south_pool_garden.json:paseo-yucca",
    "south_pool_fronts.json:east-corner-terrace",
    "south_pool_fronts.json:east-candelabra"
   ],
@@ -14442,6 +14456,7 @@
    "south_pool_fronts.json:east-corner-side",
    "south_pool_fronts.json:turret-shrub-west",
    "south_pool_fronts.json:turret-shrub-middle",
+   "south_pool_garden.json:paseo-yucca",
    "south_pool_fronts.json:east-corner-terrace",
    "south_pool_fronts.json:east-turret",
    "south_pool_fronts.json:east-candelabra"
@@ -14484,6 +14499,10 @@
    "trust": "phone location"
   },
   "citedBy": [
+   "south_pool_fronts.json:east-paseo-balcony",
+   "south_pool_garden.json:east-turret-shutters",
+   "south_pool_garden.json:east-lawn-light",
+   "south_pool_garden.json:paseo-yucca",
    "south_pool_fronts.json:east-turret"
   ],
   "looksAt": [
@@ -14526,6 +14545,7 @@
    "trust": "phone location"
   },
   "citedBy": [
+   "south_pool.json:south-pool-arcade-bed",
    "south_pool_passage.json:south-pool-dali-passage",
    "plain_fronts.json:south-pool-front-west-sea-end",
    "plain_fronts.json:south-pool-front-west-grille-house",
@@ -14545,7 +14565,10 @@
    "south_pool_fronts.json:west-round-shrub",
    "south_pool_fronts.json:west-strap-leaves",
    "south_pool_fronts.json:west-tall-shrub",
-   "south_pool_fronts.json:west-balcony-climber"
+   "south_pool_fronts.json:west-balcony-climber",
+   "south_pool_garden.json:arcade-light-sea",
+   "south_pool_garden.json:arcade-light-pool",
+   "south_pool_garden.json:west-garden-seat"
   ],
   "looksAt": [
    -81.1,
@@ -15783,6 +15806,8 @@
    "trust": "phone location"
   },
   "citedBy": [
+   "eva_east_fronts.json:eva-58",
+   "eva_east_fronts.json:eva-east-gate-view",
    "eva_lane.json:eva-lane-east",
    "eva_lane.json:eva-lane-east-edges"
   ],
@@ -17054,7 +17079,8 @@
   ],
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
-   "backdrop.json:aerial-trees"
+   "backdrop.json:aerial-trees",
+   "eva_east_fronts.json:eva-east-gate-view"
   ],
   "subject": "Calle Eva west looking north-east past an arched porch and red studded ramp toward the middle pool south-west gateway"
  },
@@ -18924,7 +18950,9 @@
    "altitude": 7.1,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "eva_east_fronts.json:eva-58"
+  ],
   "looksAt": [
    -82.1,
    65.1
@@ -19035,7 +19063,10 @@
    "altitude": 7.1,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "eva_east_fronts.json:eva-58",
+   "eva_east_fronts.json:eva-east-gate-view"
+  ],
   "looksAt": [
    -92.1,
    71.0
@@ -20715,7 +20746,10 @@
    "altitude": 9.3,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "south_pool.json:south-pool-arcade-bed",
+   "south_pool_garden.json:arcade-light-sea"
+  ],
   "looksAt": [
    -82.3,
    187.3
@@ -20766,7 +20800,8 @@
   ],
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
-   "plain_fronts.json:south-pool-front-west-arcade"
+   "plain_fronts.json:south-pool-front-west-arcade",
+   "south_pool.json:south-pool-arcade-bed"
   ],
   "subject": "lawn-side gate of the Calle de Jorge 39-67 arcade (south pool to Pintor Dalí passage)"
  },
@@ -21486,6 +21521,7 @@
    "trust": "phone location"
   },
   "citedBy": [
+   "south_pool.json:south-pool-arcade-bed",
    "plain_fronts.json:south-pool-front-west-grille-house",
    "plain_fronts.json:south-pool-front-west-arcade",
    "plain_fronts.json:south-pool-front-west-terrace-house",
@@ -21505,7 +21541,9 @@
    "south_pool_fronts.json:west-gate-hedge-north",
    "south_pool_fronts.json:west-terrace-hedge",
    "south_pool_fronts.json:west-north-hedge",
-   "south_pool_fronts.json:west-balcony-climber"
+   "south_pool_fronts.json:west-balcony-climber",
+   "south_pool_garden.json:arcade-light-sea",
+   "south_pool_garden.json:arcade-light-pool"
   ],
   "looksAt": [
    -110.0,
@@ -21557,6 +21595,7 @@
    "south_pool_fronts.json:east-loggia",
    "south_pool_fronts.json:east-north-end",
    "south_pool_fronts.json:east-corner-sea",
+   "south_pool_fronts.json:east-paseo-balcony",
    "south_pool_fronts.json:east-corner-hedge",
    "south_pool_fronts.json:east-middle-hedge",
    "south_pool_fronts.json:east-loggia-hedge",
@@ -21566,6 +21605,10 @@
    "south_pool_fronts.json:turret-bougainvillea",
    "south_pool_fronts.json:turret-shrub-west",
    "south_pool_fronts.json:turret-shrub-middle",
+   "south_pool_garden.json:east-turret-shutters",
+   "south_pool_garden.json:east-lawn-light",
+   "south_pool_garden.json:paseo-yucca",
+   "south_pool_garden.json:turret-chair",
    "south_pool_fronts.json:east-corner-terrace",
    "south_pool_fronts.json:east-turret",
    "south_pool_fronts.json:east-candelabra",

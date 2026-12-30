@@ -18,7 +18,14 @@ def main():
     height.add_argument('--fields',nargs='+',required=True);height.add_argument('--cameras',nargs='*',default=[])
     status=sub.add_parser('status');status.add_argument('feature')
     sha=sub.add_parser('digest');sha.add_argument('packet',type=Path)
+    sub.add_parser('estimate-digests', help='print pending photo estimate IDs, digests and source photos for a separate reviewer')
     args=parser.parse_args()
+    if args.command == 'estimate-digests':
+        spec = json.loads((ROOT/'data/placement_reviews.json').read_text())
+        for record in spec.get('photoEstimates', []):
+            if 'reviewer' not in record:
+                print(record['id'], packet_digest(record), *record['sources'])
+        return
     if args.command=='status':
         graph=json.loads((ROOT/'refs/graph.json').read_text());nodes=[n for n in graph['nodes'] if n.get('featureId')==args.feature or n.get('feature')==args.feature]
         if not nodes:raise SystemExit('Unknown feature; regenerate references first')

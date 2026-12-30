@@ -1,0 +1,122 @@
+{
+ "about": "South pool garden fittings and shutter states. Positions in map metres [east, south], yaw in degrees about +Y. Opening bearings refer to the starting column in south_pool_fronts.json.",
+ "garden": [
+  {
+   "id": "arcade-light-sea",
+   "kind": "bollard",
+   "at": [
+    -88.23,
+    200.2
+   ],
+   "yaw": 0,
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_3033.jpg",
+    "IMG_2977.jpg"
+   ],
+   "note": "Sea-side lamp just inside the curved return. The turn and spacing are estimates."
+  },
+  {
+   "id": "arcade-light-pool",
+   "kind": "bollard",
+   "at": [
+    -93.42,
+    196.52
+   ],
+   "yaw": 0,
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_3033.jpg",
+    "IMG_2642.jpg"
+   ],
+   "note": "At the lawn edge between the low pool return and the foot of the steps. IMG_2645 and IMG_3033 show the post and cap. The hedge screens both from IMG_2642. Position estimated."
+  },
+  {
+   "id": "east-lawn-light",
+   "kind": "bollard",
+   "at": [
+    -73.2,
+    193.8
+   ],
+   "yaw": 0,
+   "evidence": [
+    "IMG_3034.jpg",
+    "IMG_2644.jpg",
+    "IMG_2642.jpg"
+   ],
+   "note": "Green and cream light by the cactus hedge, estimated from IMG_3034 and the weaker IMG_2642 lawn view."
+  },
+  {
+   "id": "paseo-yucca",
+   "kind": "yucca",
+   "at": [
+    -62.4,
+    187.8
+   ],
+   "yaw": 32,
+   "evidence": [
+    "IMG_2642.jpg",
+    "IMG_2643.jpg",
+    "IMG_2644.jpg",
+    "IMG_2350.jpg",
+    "IMG_3034.jpg"
+   ],
+   "note": "Along the inside of the fence beyond the turret in IMG_2350. Keep the full crown outside IMG_3034. The weaker IMG_2642 bearing disagrees with this estimated position."
+  },
+  {
+   "id": "north-candelabra",
+   "kind": "cactus",
+   "at": [
+    -103.36,
+    162.96
+   ],
+   "yaw": 32,
+   "evidence": [
+    "IMG_2349.jpg"
+   ],
+   "note": "Between the doors of wall 10, forward of the balcony. Spread and setback estimated from across the water."
+  },
+  {
+   "id": "west-garden-seat",
+   "kind": "bench",
+   "at": [
+    -89.08,
+    207.38
+   ],
+   "yaw": 60,
+   "evidence": [
+    "IMG_2645.jpg"
+   ],
+   "note": "Pale padded garden seat at the sea-end projection. Width estimated from the cropped left edge."
+  },
+  {
+   "id": "turret-chair",
+   "kind": "chair",
+   "at": [
+    -69.06,
+    190.11
+   ],
+   "yaw": -25,
+   "evidence": [
+    "IMG_3034.jpg",
+    "IMG_2350.jpg"
+   ],
+   "note": "Pale armchair on the sea side of the turret. Partly hidden behind the hedge."
+  }
+ ],
+ "shutters": {
+  "id": "east-turret-shutters",
+  "evidence": [
+   "IMG_2644.jpg",
+   "IMG_3034.jpg"
+  ],
+  "note": "Open upper bay towards the sea, lower leaves open on both sides of the central pair. State varies between visits.",
+  "upper": [
+   126
+  ],
+  "lower": [
+   126,
+   206
+  ]
+ }
+}

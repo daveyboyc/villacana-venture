@@ -1,4 +1,5 @@
 import { Matrix4, SphereGeometry, Vector3 } from "three";
+import { RISE } from "./site";
 import type { BedSpot } from "./architecture";
 
 // The kerb-to-frontage strip is narrower than the old 90 cm mound on
@@ -20,9 +21,12 @@ export function narrowBed(b: BedSpot) {
     // Keep the original along-row spread and move the whole south
     // cluster toward the centre of its narrower strip by 12 cm.
     const posts = b.nx > 0 && b.s > 39;
-    if (posts) frame.setPosition(b.x - .12 * b.nx, 0, b.z - .12 * b.nz);
+    // First surviving Miguel clump. Compress its soil, foliage and
+    // blade bases together behind the new transverse rim (IMG_3094).
+    const end = posts && Math.abs(b.s-40.152)<.02;
+    if (posts) frame.setPosition(b.x - .12 * b.nx, end ? RISE : 0, b.z - .12 * b.nz);
     const fit = (radius: number) => frame.clone()
-      .scale(new Vector3(1, 1, (posts ? .38 : .455) / radius)).multiply(local);
+      .scale(new Vector3(end ? .35/radius : 1, 1, (posts ? .38 : .455) / radius)).multiply(local);
     return { cover: fit(.8), fan: fit(1.1) };
   }
   // At the east return the downpipe shoe projects .16 m into the bed.

@@ -11,6 +11,11 @@
     "needs-photos": "Worth improving; more photos wanted."
   },
   "features": {
+    "eva_east_fronts.json:eva-58": {"level":"estimated","why":"IMG_2788 and IMG_2677 establish the bay, shutter, gate and high opening. Their dimensions and the planting behind the kerb are estimates."},
+    "eva_east_fronts.json:eva-east-gate-view": {"level":"estimated","why":"IMG_2504 and IMG_2677 show the hedge, distant shutters and open gate. Depth and alignment to the west block remain estimates."},
+    "eva_bench_fronts.json:eva-bench-gardens": {"level":"estimated","why":"Estimate. Use the registry steps, corner glazing, flowering return and hedge order. Leaf cover hides the exact bay spacing and lower reveals. Keep the existing seat, post and paving break as anchors."},
+    "eva_bench_fronts.json:eva-bench-window": {"level":"estimated","why":"Estimate. One dark framed inset below a curved hood in the white flank. Use reverse views to locate the opening, drain and cover relative to the first bench. No new access or grade."},
+    "eva_bench_fronts.json:eva-bench-sightline": {"level":"estimated","why":"Estimated view only. Use X3 section 5C's southwest hotel plane, roof and balcony rhythm beyond the lane. No additional building in X3 or change to Picasso."},
     "walkable_boundary.json:walkable-boundary": {
       "level": "inferred",
       "why": "Visitor limit from David’s two marked Apple Maps screenshots (#783). Seven segments need confirmation. The line does not establish physical access."
@@ -23,6 +28,18 @@
     "middle_pool_lane_frontages.json:south-lane-right-near-grille": {"level": "estimated", "why": "Seen in the cited photos; its position follows the south gate, which is an estimate.", "decision": "needs-photos", "note": "Owner-approved estimate, 29 December 2026. Awaiting a photo or tape measurement (south-gate-position)."},
     "middle_pool_south_gate.json:middle-pool-south-east-hedge": {"level": "estimated", "why": "Seen in the cited photos; its position follows the south gate, which is an estimate.", "decision": "needs-photos", "note": "Owner-approved estimate, 29 December 2026. Awaiting a photo or tape measurement (south-gate-position)."},
     "middle_pool_south_gate.json:middle-pool-south-forecourt": {"level": "estimated", "why": "Seen in the cited photos; its position follows the south gate, which is an estimate.", "decision": "needs-photos", "note": "Owner-approved estimate, 29 December 2026. Awaiting a photo or tape measurement (south-gate-position)."},
+    "south_pool.json:south-pool-seaward-level": {"level": "estimated", "why": "IMG_2349 shows a raised lawn above the paseo. Relative height is estimated from the fence and is unchanged by the new gate kerbs."},
+    "south_pool.json:south-pool-arcade-bed": {"level": "estimated", "why": "Right when leaving the arcade. The tip by the sign is estimated from IMG_2645 and IMG_3033. The flags extend to the tip with two estimated drops from IMG_2977. Width, flare and levels still need a scaled view."},
+    "south_pool_fronts.json:north-east-return": {"level": "estimated", "why": "The upper window lies in the gap beyond the long balcony. Lower opening partly hidden by climbers. The view does not resolve the wall behind the east row."},
+    "south_pool_fronts.json:east-paseo-balcony": {"level": "estimated", "why": "First short bay beyond the turret. The yuccas obscure the continuation."},
+    "south_pool_garden.json:east-turret-shutters": {"level": "estimated", "why": "IMG_2644 and IMG_3034 show folded leaves, with the exact angles and simultaneous opening estimated."},
+    "south_pool_garden.json:arcade-light-sea": {"level": "estimated", "why": "Sea-side lamp just inside the curved return. The turn and spacing are estimates."},
+    "south_pool_garden.json:arcade-light-pool": {"level": "estimated", "why": "At the lawn edge between the low pool return and the foot of the steps. IMG_2645 and IMG_3033 show the post and cap. The hedge screens both from IMG_2642. Position estimated."},
+    "south_pool_garden.json:east-lawn-light": {"level": "estimated", "why": "Green and cream light by the cactus hedge, estimated from IMG_3034 and the weaker IMG_2642 lawn view."},
+    "south_pool_garden.json:paseo-yucca": {"level": "estimated", "why": "Along the inside of the fence beyond the turret in IMG_2350. Keep the full crown outside IMG_3034. The weaker IMG_2642 bearing disagrees with this estimated position."},
+    "south_pool_garden.json:north-candelabra": {"level": "estimated", "why": "Between the doors of wall 10, forward of the balcony. Spread and setback estimated from across the water."},
+    "south_pool_garden.json:west-garden-seat": {"level": "estimated", "why": "Pale padded garden seat at the sea-end projection. Width estimated from the cropped left edge."},
+    "south_pool_garden.json:turret-chair": {"level": "estimated", "why": "Pale armchair on the sea side of the turret. Partly hidden behind the hedge."},
     "south_pool_fronts.json:west-sea-end": {
       "level": "estimated",
       "why": "IMG_2635 and IMG_2645 show the upper windows and the one-storey extension with its door, hood and finials. Its 2 m depth and the door on its north side are read from one distant view (IMG_2188)."
@@ -93,7 +110,7 @@
     },
     "south_pool_fronts.json:east-turret": {
       "level": "estimated",
-      "why": "IMG_3034, IMG_2644 and IMG_2350 show the arched shutter bays, slim columns and tiled cone. Bay spacing is measured on the lawn side only and repeated round the back; shutters shown closed, though some stand open."
+      "why": "IMG_3034, IMG_2644 and IMG_2350 show the arched shutter bays, slim columns and tiled cone. Bay spacing is measured on the lawn side only and repeated round the back; shutter states vary between visits."
     },
     "south_pool_fronts.json:east-candelabra": {
       "level": "estimated",
@@ -1881,7 +1898,7 @@
     {"id": "gap:south-lane-left-border", "name": "Low planted border on the left just beyond the south gate", "at": [-123.6, 107.7], "photos": ["IMG_2334.jpg"], "why": "IMG_2334 shows it, but the mapped street and the registry house leave about 15 cm. It needs a photo from the lane looking at the east house wall by the gate."},
     {
       "id": "gap:south-pool-unphotographed-fronts",
-      "name": "South pool row ends and paseo-side fronts still generated",
+      "name": "South pool row ends and the remaining paseo bays",
       "at": [
         -60.9,
         179.5
@@ -1890,7 +1907,7 @@
         "IMG_2350.jpg",
         "IMG_2644.jpg"
       ],
-      "why": "No photo shows the north ends of the west and east rows or the sea end of the west row, and yuccas hide most of the east row's paseo side. Their openings are still generated."
+      "why": "No photo shows the north ends of the west and east rows or the sea end of the west row, and yuccas hide the sequence beyond the first paseo balcony. Those openings remain generated. IMG_2349 only resolves part of the north-east return."
     },
     {
       "id": "gap:south-pool-corner-in-base",

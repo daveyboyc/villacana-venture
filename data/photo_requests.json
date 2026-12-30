@@ -1549,6 +1549,9 @@
     {"id": "north-pool-west-wall-end", "area": "north-pool", "at": [-188.0, 21.5], "look": [-190.89, 24.09], "ask": "From the public path by the tiled stair, look along the curved wall to its southern end. Take a reverse view from the two crowned doors. Keep the gate sign, hedge end, path junction and bottom of the wall in both pictures. Include a height reference.", "why": "IMG_2206 shows flowers over the wall but hides the foot and the junction with the next garden. Two reviews left this connection unresolved.", "priority": 2, "radius": 5, "since": "2026-12-27", "status": "open"},
     {"id": "north-pool-gate-hedge-forks", "area": "north-pool", "at": [-160.99, 26.55], "look": [-161.81, 27.13], "ask": "At the curved white planter beside the North Pool gate, photograph the bottom of the clipped hedge at knee height from the path. Include the soil, white lip, trunk bases and first forks. Repeat from the stair looking along the same stems toward the gate.", "why": "IMG_3170 shows short forks from the lawn. The path-side bark, branch angles and depth behind the rim are obscured. Two proposed openings exposed straight stems inconsistent with that view.", "priority": 2, "radius": 3, "since": "2026-12-28", "status": "open"},
     {"id": "north-pool-east-shower-foot", "area": "north-pool", "at": [-168.45, 18.95], "look": [-170.89, 22.32], "ask": "From the east lawn by the hatch, frame the entire shower shaft through the glass and include its foot, the nearest panel clamps, the vented pump cover and coping. Move several metres towards the entrance and repeat with the same landmarks visible.", "why": "The two roof images share a station. The recorded shower point intersects the cover and the alternative flange position is unverified.", "priority": 2, "radius": 4, "since": "2026-12-27", "status": "open"},
+    {"id": "south-pool-west-roof-line", "area": "south-pool", "at": [-84.5, 192.5], "look": [-98.1, 198.0], "ask": "Take overlapping level photos from the lawn of the whole arcade row, then the same row from the far side of the pool. Include the foot of the walls, chimney, eaves and a measured door height.", "why": "Separate the lawn grade from the upper parapet and timber support heights and check the roof drop bay by bay.", "priority": 2, "radius": 6, "since": "2026-12-30", "status": "open"},
+    {"id": "south-pool-gate-kerbs", "area": "south-pool", "at": [-93.8, 199.7], "look": [-96.8, 201.6], "ask": "From the lawn, photograph the full arcade opening, both hedge feet and the kerb ends with a tape across the paving. Repeat from the gate looking out, then show both diagonal steps in profile with a ruler and include the lamp bases.", "why": "Fix the width, hedge setbacks, lamp offsets, tread levels and the two turns from the flagged apron to the beds.", "priority": 2, "radius": 5, "since": "2026-12-30", "status": "open"},
+    {"id": "south-pool-paseo-planting", "area": "south-pool", "at": [-73.5, 193.4], "look": [-69.4, 190.8], "ask": "Look along the fence towards the turret. Include the yucca roots, hedge, chair, lamp and terrace, then look back from the turret. Show the fence height and the drop to the paseo with a tape.", "why": "Check root and furniture setbacks and the height of the lawn above the paseo.", "priority": 2, "radius": 5, "since": "2026-12-30", "status": "open"},
     {"id": "south-pool-east-row-square-on", "area": "south-pool", "at": [-88.5, 187.0], "look": [-79.5, 181.0], "ask": "South pool, on the pool deck, facing the houses on the sea side of the lawn (the row with white columns upstairs). Three photos square on, a few steps apart, with the ground floor and the hedge foot in view.", "why": "Climbers and the hedge hide the ground-floor doors under the columns, and all the photos of this row are taken at a flat angle.", "priority": 2, "radius": 6, "since": "2026-12-26", "status": "open"},
     {"id": "south-pool-corner-terrace", "area": "south-pool", "at": [-76.5, 193.5], "look": [-73.0, 187.5], "ask": "South pool, on the lawn between the big cactus and the round tower. One photo of the corner behind the cactus, one of the outside stair, and one of the tower from close by with the ground in view.", "why": "The cactus hides the ground-floor opening and the foot of the stair, and the terrace depth is estimated.", "priority": 2, "radius": 6, "since": "2026-12-26", "status": "open"},
     {"id": "south-pool-west-row-sea-end", "area": "south-pool", "at": [-86.0, 207.5], "look": [-91.5, 208.5], "ask": "South pool, on the lawn at the sea end of the arcade row. One photo facing the one-storey part with the pointed finials, one along its side wall, and one of the end of the house facing the paseo.", "why": "The one-storey part is not on the cadastral map. Its depth, its side door and the end wall have not been photographed from close by.", "priority": 2, "radius": 6, "since": "2026-12-26", "status": "open"},
@@ -1640,6 +1643,96 @@
       "why": "IMG_3164 to 3166 look along the alley, so the windows and beds are placed by eye. Views square to each wall would fix their positions, widths and heights.",
       "priority": 2,
       "radius": 4,
+      "since": "2026-12-30",
+      "status": "open"
+    },
+    {
+      "id": "eva-58-returns",
+      "area": "eva",
+      "at": [
+        -97.87,
+        73.04
+      ],
+      "look": [
+        -101.8,
+        80
+      ],
+      "ask": "At the Teodoro crossing, photograph house 58 straight on from across the lane, then obliquely from the gate side. Include the number, both doors, the lower bay behind the hedge, the high slit and a tape along the foot of the wall.",
+      "why": "The hedge obscures the bottom of the projection and the offsets of the entrances. Record the return width, sill heights and bay frames.",
+      "priority": 2,
+      "radius": 3,
+      "since": "2026-12-30",
+      "status": "open"
+    },
+    {
+      "id": "eva-middle-threshold",
+      "area": "eva",
+      "at": [
+        -108.22,
+        79.11
+      ],
+      "look": [
+        -116,
+        83
+      ],
+      "ask": "At the Middle Pool end of Eva take level views through the gate, then across it from both sides. Show both piers, the folded leaf, garden doors, signs, the path edge and far houses. Measure from the nearer pier to the cross hedge.",
+      "why": "The near hedge masks the bottom of the opening. Check the folded leaf angle, hedge offsets, entrance spacing and sightline to the pool.",
+      "priority": 2,
+      "radius": 3,
+      "since": "2026-12-30",
+      "status": "open"
+    },
+    {
+      "id": "eva-first-bench-returns",
+      "area": "eva",
+      "at": [
+        -83.64,
+        64.7
+      ],
+      "look": [
+        -87,
+        72
+      ],
+      "ask": "From the path opposite the first bench east of Teodoro, photograph the hedge ends and upper glazed corner straight on and from each side. Include the seat, lamp, garden gate and a scale along the short bed returns.",
+      "why": "The fans hide the ground floor. Fix the private door position, planting depth, short borders and glazing offsets.",
+      "priority": 2,
+      "radius": 3,
+      "since": "2026-12-30",
+      "status": "open"
+    },
+    {
+      "id": "eva-first-bench-hood",
+      "area": "eva",
+      "at": [
+        -83.64,
+        64.7
+      ],
+      "look": [
+        -85.4,
+        62.1
+      ],
+      "ask": "Opposite the first bench on Eva east, take a square view of the hooded window from the seat side. Include the foot of the wall, both drains and the round cover. Measure the sill and the distance to the paving change.",
+      "why": "Locate the opening along the plain wall and check the depth of the hood and offsets of the covers.",
+      "priority": 2,
+      "radius": 3,
+      "since": "2026-12-30",
+      "status": "open"
+    },
+    {
+      "id": "eva-first-bench-horizon",
+      "area": "eva",
+      "at": [
+        -86.66,
+        66.47
+      ],
+      "look": [
+        -60,
+        51
+      ],
+      "ask": "From the bench approach east of Teodoro take a level view along the paving to the distant hotel. Repeat at the paving change. Include the lamp, both rooflines and the first and last visible balcony.",
+      "why": "Check how much of the hotel is visible over the hedges and which bays are obscured by nearby roofs.",
+      "priority": 2,
+      "radius": 3,
       "since": "2026-12-30",
       "status": "open"
     }

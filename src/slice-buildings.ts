@@ -8,7 +8,7 @@ import { daliStripPropLift } from "./dali-strip-levels";
 import { inDaliThreshold } from "./dali-threshold";
 import { inElenaWalkway, openElenaWalkwayWalls } from "./elena-walkway";
 import { centroid, pointInRing } from "./geom";
-import { inJorgePlainFront, inJorgePlainWall } from "./jorge-lane";
+import { atJorgeGatewayReturn, inJorgePlainFront, inJorgePlainWall } from "./jorge-lane";
 import { lanternPost } from "./lantern-post";
 import { inLawnPlainFront, PLAIN_LAWN_BUILDINGS } from "./main-pool-lawn";
 import { photoMetres, photoTexture, plasterMaterial, standardMaterial, surfaceTexture } from "./materials";
@@ -184,6 +184,7 @@ export function addShutters(scene: THREE.Scene, buildings: SkeletonBuilding[], f
         if (inJorgePlainWall(x, z)) continue; // plain garden walls west of Calle Guillermo (IMG_2773)
         for (let f = 0; f < b.floors; f++) {
           if (b.id === SILVIA_HOST && f === 0 && silviaCloseCamera(x, z)) continue;
+          if (f === 0 && atJorgeGatewayReturn(x, z)) continue;
           if (f === 0 && (replacesLaneGroundOpening(x, z) || inElenaWalkway(x, z))) continue; // the walkway's own doors are in src/elena-walkway.ts
           const door = f === 0 && hash(x, z) < 0.3;
           const y = f * floorHeight + (door ? 1.05 : 1.3);
@@ -257,7 +258,7 @@ function porchTiles(width: number, depth: number): THREE.MeshStandardMaterial {
  * lean-to roof, and on two-storey houses a balcony: wooden under that roof,
  * or a plain wrought-iron one. `dress` limits which houses get them; `buildings` still says what is in the way.
  */
-export function addPorches(scene: THREE.Scene, buildings: SkeletonBuilding[], floorHeight: number, dress = buildings): void {
+export function addPorches(scene: THREE.Scene, buildings: SkeletonBuilding[], floorHeight: number, dress = buildings, authored?: ReadonlySet<string>): void {
   const protectedRoutesForPorches = (scene.userData.protectedRoutes ?? []) as ProtectedRoute[];
   const houses = buildings.filter((b) => b.floors > 0);
   const blocked = (x: number, z: number) => houses.some((o) => pointInRing(x, z, o.ring));
@@ -272,6 +273,7 @@ export function addPorches(scene: THREE.Scene, buildings: SkeletonBuilding[], fl
     if (b.floors <= 0 || PLAIN_LAWN_BUILDINGS.has(b.id)) continue; // the plain kiosk on the main-pool lawn
     const ring = b.ring;
     for (let i = 0; i < ring.length; i++) {
+      if (authored?.has(`${b.id}:${i}`)) continue;
       const [ax, az] = ring[i];
       const [bx, bz] = ring[(i + 1) % ring.length];
       const length = Math.hypot(bx - ax, bz - az);
