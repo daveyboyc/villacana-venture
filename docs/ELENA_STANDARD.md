@@ -5,7 +5,11 @@ Cervantes and the Elena tunnel. This is what I want the entire map to be like â€
 model in preparation to make it so the whole thing is what that standard is."* He means Calle Elena in the
 **original Afterlight** (`pilot.html`).
 
-Every area of the resort is to reach that level.
+For street work, David's 30 December 2026 decision sets Elena as the approximate finish target.
+Reuse the [shared street kit](STREET_KIT.md) and build the whole unfinished street in one draft PR.
+When photos are thin, use typical kit layouts marked **inferred** in one street file.
+Preserve finished areas, reviewed features, protected views, private closures and the walkable boundary.
+Use one independent review per street and the full North Pool review only for changes visible there.
 
 **Afterlight first (Dave, 26 December 2026):** *"base has enough of a 'base' already and the remaining parts can be fixed when
 we get to afterlight version"*. Build each area in Afterlight. The 3D model gives positions, outlines and levels, and is
@@ -27,7 +31,7 @@ Open these before starting any area, and compare your area with them, not with t
 | [Elena north](https://daveyboyc.github.io/villacana-venture/pilot.html?cam=H6) | Shuttered openings, garden walls, planters, a tree with a real trunk and branches |
 
 It is a standard of completeness and finish, not a pattern to copy. Do not repeat Elena's doors, tiles or plants
-elsewhere: each area gets what its own photos show. The photos also outrank Afterlight where the two differ.
+as site-specific facts. Prioritise each streetâ€™s photos, then use inferred kit pieces for gaps. The photos also outrank Afterlight where the two differ.
 
 ## What an area must show in Afterlight
 
@@ -44,11 +48,11 @@ From eye level, looking both ways:
 8. **Pools,** where there is one: outline, coping, deck, steps, ladders and surroundings.
 
 Put measured shapes in `data/`, where Afterlight and the 3D model both read them. Record what is estimated or inferred
-(`docs/CONFIDENCE.md`) and ask for a photo rather than inventing. Residents' names stay off plaques.
+(`docs/CONFIDENCE.md`) and flag missing evidence. Residents' names stay off plaques.
 
 ## Order of work
 
-An area moves through these steps, and each needs its own reviewer:
+Work through these steps and review the assembled street once.
 
 1. **Inventory.** List every item above from the area's full-size photos, by house and side, marked built, wrong,
    missing or not photographed in Afterlight. Note where the 3D model's position or level is wrong.
@@ -95,7 +99,7 @@ Work in builder and verifier pairs (`AGENTS.md`), at most three at once, one are
 **Builder**
 > Read `AGENTS.md` and `docs/ELENA_STANDARD.md`, then take the first area in its table that nobody is working on.
 > Check open PRs and branches first. Open the six Elena views, then every full-size photo of your area. Write the
-> inventory, then build one small group of items (one house front, one passage or one junction) in Afterlight
+> inventory, then build the remaining street from the kit in Afterlight
 > (`src/pilot/`) from the photos, reading shapes from `data/` and correcting them there if wrong. Follow the placement
 > rules, show before and after beside the photo from the same viewpoint, and hand it to a verifier. Never approve your own work.
 
