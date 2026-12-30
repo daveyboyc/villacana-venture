@@ -6,9 +6,9 @@
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 809,
-  "photosCitedByModel": 344,
-  "modelFeaturesWithPhotoCitations": 522
+  "features": 812,
+  "photosCitedByModel": 351,
+  "modelFeaturesWithPhotoCitations": 525
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "nodes": [
@@ -3174,6 +3174,43 @@
     "IMG_2504.jpg",
     "IMG_2677.jpg",
     "IMG_2788.jpg"
+   ]
+  },
+  {
+   "id": "eva_bench_fronts.json:eva-bench-gardens",
+   "name": "Eva east · corner and garden fronts behind the first bench",
+   "kind": "reference feature",
+   "source": "Estimate. Use the registry steps, corner glazing, flowering return and hedge order. Leaf cover hides the exact bay spacing and lower reveals. Keep the existing seat, post and paving break as anchors.",
+   "evidence": [
+    "IMG_2785.jpg",
+    "IMG_2786.jpg",
+    "IMG_2787.jpg",
+    "IMG_2731.jpg",
+    "IMG_2732.jpg",
+    "IMG_3005.jpg",
+    "IMG_3006.jpg"
+   ]
+  },
+  {
+   "id": "eva_bench_fronts.json:eva-bench-window",
+   "name": "Eva east · hooded window opposite the bench and drain strip",
+   "kind": "reference feature",
+   "source": "Estimate. One dark framed inset below a curved hood in the white flank. Use reverse views to locate the opening, drain and cover relative to the first bench. No new access or grade.",
+   "evidence": [
+    "IMG_2731.jpg",
+    "IMG_2785.jpg",
+    "IMG_3006.jpg",
+    "IMG_3007.jpg"
+   ]
+  },
+  {
+   "id": "eva_bench_fronts.json:eva-bench-sightline",
+   "name": "Eva east · hotel glimpsed above the far end",
+   "kind": "reference feature",
+   "source": "Estimated view only. Use X3 section 5C's southwest hotel plane, roof and balcony rhythm beyond the lane. IMG_3006 and IMG_3007 have no projecting tiled porch over the far path. No additional building in X3 or change to Picasso.",
+   "evidence": [
+    "IMG_3006.jpg",
+    "IMG_3007.jpg"
    ]
   },
   {
@@ -28644,6 +28681,18 @@
    "angleOffset": 16.6
   },
   {
+   "from": "photo:IMG_2731.jpg",
+   "to": "eva_bench_fronts.json:eva-bench-gardens",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2731.jpg",
+   "to": "eva_bench_fronts.json:eva-bench-window",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2732.jpg",
    "to": "street:eva",
    "relation": "camera-nearby",
@@ -28655,6 +28704,12 @@
    "relation": "possibly-in-view",
    "distance": 29.2,
    "angleOffset": 2.6
+  },
+  {
+   "from": "photo:IMG_2732.jpg",
+   "to": "eva_bench_fronts.json:eva-bench-gardens",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2759.jpg",
@@ -29726,6 +29781,18 @@
    "visualValidation": "not established by citation"
   },
   {
+   "from": "photo:IMG_2785.jpg",
+   "to": "eva_bench_fronts.json:eva-bench-gardens",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2785.jpg",
+   "to": "eva_bench_fronts.json:eva-bench-window",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2786.jpg",
    "to": "street:eva",
    "relation": "camera-nearby",
@@ -29744,6 +29811,12 @@
    "relation": "possibly-in-view",
    "distance": 29.7,
    "angleOffset": 18.0
+  },
+  {
+   "from": "photo:IMG_2786.jpg",
+   "to": "eva_bench_fronts.json:eva-bench-gardens",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2787.jpg",
@@ -29771,6 +29844,12 @@
    "relation": "possibly-in-view",
    "distance": 44.9,
    "angleOffset": 1.3
+  },
+  {
+   "from": "photo:IMG_2787.jpg",
+   "to": "eva_bench_fronts.json:eva-bench-gardens",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2788.jpg",
@@ -31485,6 +31564,12 @@
    "angleOffset": 9.2
   },
   {
+   "from": "photo:IMG_3005.jpg",
+   "to": "eva_bench_fronts.json:eva-bench-gardens",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_3006.jpg",
    "to": "street:eva",
    "relation": "camera-nearby",
@@ -31512,6 +31597,24 @@
    "angleOffset": 34.9
   },
   {
+   "from": "photo:IMG_3006.jpg",
+   "to": "eva_bench_fronts.json:eva-bench-gardens",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3006.jpg",
+   "to": "eva_bench_fronts.json:eva-bench-window",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3006.jpg",
+   "to": "eva_bench_fronts.json:eva-bench-sightline",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_3007.jpg",
    "to": "street:eva",
    "relation": "camera-nearby",
@@ -31537,6 +31640,18 @@
    "relation": "possibly-in-view",
    "distance": 25.8,
    "angleOffset": 11.7
+  },
+  {
+   "from": "photo:IMG_3007.jpg",
+   "to": "eva_bench_fronts.json:eva-bench-window",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3007.jpg",
+   "to": "eva_bench_fronts.json:eva-bench-sightline",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_3033.jpg",
