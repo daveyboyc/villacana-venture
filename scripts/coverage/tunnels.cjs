@@ -192,6 +192,38 @@ async function check({ region, records }) {
       if (last) expect(world.canStep(...last,...p) && world.canStep(...p,...last), "tun-005 alley step");
       last = p;
     }
+    // The lane from the north-west enters tun-005 through its other side.
+    const lane = [[-191.8,-5.6],[-188.6,-1.2]];
+    const cross = (a,b) => {
+      const n = Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/0.05);
+      let prev;
+      for (let i=0; i<=n; i++) {
+        const p = [a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n];
+        if (!insideBoundary(...p) || !world.walkable(...p) || prev && !world.canStep(...prev,...p)) return p;
+        prev = p;
+      }
+    };
+    for (const [a,b] of [lane,[...lane].reverse()]) {
+      const stop = cross(a,b);
+      expect(!stop, "tun-005 north-west lane blocked at "+stop);
+      const eye = new Vector3(a[0],world.groundY(...a)+1.4,a[1]);
+      const dir = new Vector3(b[0]-a[0],0,b[1]-a[1]);
+      const hit = hits(eye,dir.clone().normalize(),dir.length(),meshes)[0];
+      expect(!hit, "tun-005 north-west lane obstruction "+hit?.object.name);
+    }
+    // No return may close ground that is open without the inherited
+    // solids. This finds side mouths on any edge of every outline.
+    const { blocked } = world.base;
+    for (const { id, ring } of passages) ring.forEach((a,i) => {
+      const b = ring[(i+1)%ring.length], n = Math.hypot(b[0]-a[0],b[1]-a[1]);
+      const at = side => [(a[0]+b[0])/2+side*(b[1]-a[1])/n, (a[1]+b[1])/2-side*(b[0]-a[0])/n];
+      for (const side of [-0.9,0.9]) {
+        world.base.blocked = () => false;
+        const open = !cross(at(side),at(-side));
+        world.base.blocked = blocked;
+        if (open) expect(!cross(at(side),at(-side)), id+" side opening closed at edge "+i);
+      }
+    });
     expect(passages.length === 7, "missing registry passage");
     for (const { id, host, frame, plan, edges, ring } of passages) {
       expect(records.find(r => r.id==="path-tunnel:"+id)?.hostIds[0] === host, id+" host mismatch");
