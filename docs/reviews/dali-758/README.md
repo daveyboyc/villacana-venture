@@ -26,6 +26,10 @@ The audit identified 133 candidates in 758 Dalí IDs and 46 draft route breaks. 
 
 The probe checks the vertical overlap of the transformed parts at each of the 102 anchors. All 102 passed after the fix. Matched west views from stations 12, 30 and 45 show the trunks meeting the foliage. The density of the outer planting and the distant hedge at the end of the street remain open finish items.
 
+## Hedge approaches after #791
+
+The whole-resort test reached the back of the hedge on the new fallback ground. The wire alone stopped a through crossing but left the hedge accessible. The loader now covers the strip from the mapped fence to the back of the planting, using the same outward offsets as Base. Rollback reserves only the original straight edge. The unchanged Main Pool approach test passed from both sides. Checks covered 260 hedge pieces and 175 one-metre intervals on the fallback edge.
+
 ## Replay
 
 From a Vite server on port 4878 run `node scripts/coverage/dali.cjs layout-checks.local/on`. Repeat with distinct output directories and `--off` or `--touch`. Check D2, D2R, D2E, the kerb, stalls and garden in both lights. The disabled comparison retains D2’s aligned paint.

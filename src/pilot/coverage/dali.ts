@@ -7,7 +7,7 @@ import { addDaliDoors, addDaliFrontages, addDaliPlanterPlants, addDaliStripPlant
 import layout from "../../../data/dali_cervantes.json";
 import street from "../../../data/dali_street.json";
 import { addBoundaryFences, barrierRings } from "../../boundaries";
-import { addDaliHedge, addDaliPlinth, daliDressedFence } from "../../dali-street";
+import { addDaliHedge, addDaliPlinth, daliDressedFence, daliOutward } from "../../dali-street";
 import { surfaceTexture } from "../../materials";
 import { batchStatic } from "../../static-batch";
 import { siteY } from "../../terrain";
@@ -62,6 +62,15 @@ export function buildDaliFence(stage: Scene, solids: P2[][], shared: Set<object>
   light(line, shared);
   const thickness = street.fence.plinthThickness;
   solids.push(...barrierRings([{ ...fence, thickness }]));
+  // #791 makes the outside accessible too. Block the planted side through
+  // the back of the hedge, without widening the fence into the public aisle.
+  const depth = street.hedge.outward + street.hedge.depth / 2;
+  for (let i = 1; i < points.length; i++) {
+    const a = points[i - 1], b = points[i];
+    const [ox, oz] = daliOutward(a, b);
+    const back = ([x, z]: P2): P2 => [x + ox * depth, z + oz * depth];
+    solids.push([a, b, back(b), back(a)]);
+  }
   // Segment rectangles alone exclude their end lines and leave wedges at turns.
   closeJoints(solids, points, thickness);
   batchStatic(line);

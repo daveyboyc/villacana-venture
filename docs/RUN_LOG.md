@@ -91,6 +91,7 @@ The first eye-height check showed bare space below 6265501. Restoring the corner
 ### 30 December 2026 · Dalí tree support (#758)
 
 - [Draft #799](https://github.com/daveyboyc/villacana-venture/pull/799) reproduced the review finding at 29 anchors. [Matched aisle views](reviews/dali-758/README.md) and the instance probe now show contact at all 102 trees. The shared far model is unchanged. Fresh review pending.
+- After the #791 sync, the whole-resort test caught a reverse approach into the D2 hedge. Extended collision to its outer face and tested both sides and rollback.
 - Include a check for contact between separately instanced trunks and crowns when a distant model becomes visible from the street.
 
 ### 29 December 2026 · Dalí street inheritance (#758)

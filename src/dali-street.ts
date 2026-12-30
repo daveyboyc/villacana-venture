@@ -20,7 +20,7 @@ export function daliDressedFence(): Vec2[] {
   return fence!.points.slice(0, fence!.points.length - street.fence.stopBeforeLastSegments) as Vec2[];
 }
 
-function outward(a: Vec2, b: Vec2): Vec2 {
+export function daliOutward(a: Vec2, b: Vec2): Vec2 {
   const road = layout.roads.find((r) => r.id === "dali")!;
   const mid: Vec2 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
   let best = Infinity, qx = mid[0], qz = mid[1];
@@ -460,7 +460,7 @@ export function addDaliPlinth(group: THREE.Group, dressed: Vec2[]): void {
   const curbPos: number[] = [];
   for (let i = 0; i < dressed.length - 1; i++) {
     const a = dressed[i], b = dressed[i + 1];
-    const [ox, oz] = outward(a, b);
+    const [ox, oz] = daliOutward(a, b);
     addRibbon(plinthPos, a, b, ox, oz, 0, plinthThickness, -0.10, plinthHeight);
     addRibbon(curbPos, a, b, ox, oz, -curbOffset, curbWidth, curbBase - 0.04, curbBase + curbHeight);
   }
@@ -507,7 +507,7 @@ export function addDaliHedge(group: THREE.Group, dressed: Vec2[], clear: (x: num
   for (let i = 0; i < dressed.length - 1; i++) {
     const a = dressed[i], b = dressed[i + 1];
     const dx = b[0] - a[0], dz = b[1] - a[1], length = Math.hypot(dx, dz) || 1;
-    const [ox, oz] = outward(a, b);
+    const [ox, oz] = daliOutward(a, b);
     const step = hedge.step;
     for (let at = 0; at < length; at += step) {
       const piece = Math.min(step, length - at);

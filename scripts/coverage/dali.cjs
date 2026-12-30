@@ -27,7 +27,13 @@ async function probe({off, touch}) {
       if (!off) blocked++
     }
   }
+  check(!world.walkable(-175.099,128.355), 'open D2 hedge')
   if (!off) {
+    const hedge = root().getObjectByName('dali-west-hedge')
+    check(hedge.children.length > 0, 'missing hedge')
+    for (const {position:p} of hedge.children) {
+      check(world.base.blocked(p.x,p.z), 'open hedge at '+[p.x,p.z])
+    }
     const poles = []
     root().traverse(o => { if (o.name === fence.id+'-post') poles.push(o) })
     check(poles.length === posts, 'post count '+poles.length+' expected '+posts)
