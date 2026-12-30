@@ -1,0 +1,13 @@
+{
+  "street": "silvia",
+  "scene": "J2",
+  "confidence": "inferred",
+  "basis": "South Silvia facing the Jorge branch on existing registry shells. Typical upper ironwork and private door bays. IMG_2657 and IMG_2671 give lane character but do not locate the ramp passages here. Preserve MP2, its reviewed tunnel and the hold on the Patricia crossing (#644).",
+  "fronts": [
+    {"building": "6264601UF1366S_part1", "edge": 6, "bays": ["terrace"]},
+    {"building": "6264601UF1366S_part1", "edge": 7, "bays": ["terrace", "gallery"], "mirror": true},
+    {"building": "6264601UF1366S_part1", "edge": 9, "bays": ["terrace"]},
+    {"building": "6364201UF1366S_part4", "edge": 2, "bays": ["gallery"], "mirror": true}
+  ],
+  "pieces": []
+}
