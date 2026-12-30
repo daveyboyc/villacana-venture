@@ -99,9 +99,9 @@ export async function buildEva(
       );
     }
     geo.computeVertexNormals();
-    mesh(offset ? "ground" : "course", geo, mat);
+    return mesh(offset ? "ground" : "course", geo, mat);
   }
-  sheet(
+  const turf = sheet(
     -56,
     112, // Continue the existing turf under the distant hotel elevation.
     -46,
@@ -114,6 +114,13 @@ export async function buildEva(
     -0.025,
     1,
   );
+  // Patricia crosses Teodoro at d ≈ 42. The full E2 backing disappears on
+  // survey ground. Continue its turf under these gardens on the same grade
+  // and UV grid, tucked below the original sheet. End behind the houses.
+  const garden = { west: -40, east: 52, north: 34, south: 51 };
+  const verge = sheet(garden.west, garden.east, garden.north, garden.south, turf.material, 0.65, -0.045, 1);
+  verge.name = "patricia-turf";
+  verge.castShadow = false;
   // Each strip ends on the same section as its neighbour, with one UV origin.
   sheet(-17, 2.15, -0.86, 0.86, square, 0.43);
   for (const d of [-1, 0.86]) sheet(-17, 2.15, d, d + 0.14, stone, 0.43);
@@ -445,6 +452,13 @@ export async function buildEva(
     base,
     group,
     groundY: (x, z) => grade(...local(x, z)),
+    // Only cap the coarse aerial mesh, including its one-cell interpolation
+    // margin. The survey, walking heights, permissions and transfers stay as-is.
+    floorAbove: (x, z) => {
+      const [s, d] = local(x, z);
+      if (s >= garden.west - 1 && s <= garden.east + 1 &&
+          d >= garden.north - 1 && d <= garden.south + 1) return grade(s, d);
+    },
     walkable,
     reserved: (x, z) => {
       const [s, d] = local(x, z);
