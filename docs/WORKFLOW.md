@@ -13,7 +13,7 @@ Use this cycle for every improvement. The existing queue, ownership, evidence an
 2. **Verify.** A fresh verifier checks the candidate commit independently against the original evidence. For visual work, compare before and after under midday and golden light on Balanced, Performance and a portrait phone. Keep every protected view at 8/10 or better and return regressions for repair. For other work, exercise the affected behaviour and record the result. Keep technical review, placement checks, route tests and CI. Give reviewers the scope and references before sharing the builder's conclusions.
 3. **Merge and record.** Use the [same checkpoint](resort-coverage/WORKFLOW.md#resumable-checkpoint) for the tested SHA, evidence, independent verdicts, limitations and next action. Recheck changed commits. Follow [the merge rules](../AGENTS.md#merging), verify the deployed build and affected public links, and update the checkpoint with the live result. Link to it from the issue and run log. Temporary PR previews expire.
 
-For North Pool, Calle Elena or shared rendering changes, run the [North Pool command](PILOT.md#north-pool-review) once on the stable candidate. The optional smoke check is for iteration. Include direct views of the affected detail if the standard cameras miss it. Run the full set on the exact head before integration. Share the completed packet for independent review after the verifier's own inspection. A changed JPEG helps order the review. It cannot determine a score. For other areas use the same cycle with that area's cameras, photographs and routes. Do not substitute North Pool captures for local evidence.
+For changes visible from North Pool, run the [North Pool command](PILOT.md#north-pool-review) once on the stable candidate. The optional smoke check is for iteration. Include direct views of the affected detail if the standard cameras miss it. Run the full set on the exact head before integration. Share the completed packet for independent review after the verifier's own inspection. A changed JPEG helps order the review. It cannot determine a score. For other areas use the same cycle with that area's cameras, photographs and routes. Do not substitute North Pool captures for local evidence.
 
 ## Whole-resort dispatch
 
@@ -24,7 +24,7 @@ While [tracker #549](https://github.com/daveyboyc/villacana-venture/issues/549) 
 | Role | Does | Does not |
 |---|---|---|
 | Villacana (sole coordinator) | Picks the next piece, starts one builder and then one verifier, merges, updates STATUS.md | Build, or approve what it asked for |
-| Builder | One small group of items in one area, on one branch and PR | Approve its own work, or edit another area |
+| Builder | One unfinished street using the shared kit, on one branch and PR | Approve its own work, or edit another area |
 | Verifier | Starts fresh, makes its own renders, compares them with the full-size photos | Edit the model, or read the builder's notes first |
 | Dave | Looks at finished pieces, leaves notes, takes requested photos, settles conflicts and rule changes | |
 
