@@ -1,0 +1,31 @@
+{
+  "street": "jorge",
+  "scene": "J2",
+  "confidence": "inferred",
+  "basis": "Jorge-facing registry edges. IMG_2697, IMG_2182, IMG_2229, IMG_2230 and IMG_2234 show white raised surrounds, shuttered openings and dark rails beyond the beds. Bay spacing, door handing and upper balconies are typical. Keep the arcade host, pool-facing rows, garden walls, benches and Guillermo paving.",
+  "fronts": [
+    {"building": "6264601UF1366S_part1", "edge": 17, "bays": ["gallery"]},
+    {"building": "6364801UF1366S_part2", "edge": 5, "bays": ["terrace"]},
+    {"building": "6364801UF1366S_part2", "edge": 7, "bays": ["gallery"], "mirror": true},
+    {"building": "6364801UF1366S_part2", "edge": 9, "bays": ["terrace"]},
+    {"building": "6364801UF1366S_part2", "edge": 11, "bays": ["terrace"], "mirror": true},
+    {"building": "6364801UF1366S_part2", "edge": 13, "bays": ["gallery"]},
+    {"building": "6364801UF1366S_part2", "edge": 33, "bays": ["terrace"]},
+    {"building": "6364801UF1366S_part1", "edge": 7, "bays": ["cottage"]},
+    {"building": "6364801UF1366S_part1", "edge": 9, "bays": ["cottage"], "mirror": true},
+    {"building": "6364201UF1366S_part6", "edge": 3, "bays": ["terrace"]},
+    {"building": "6364201UF1366S_part6", "edge": 1, "bays": ["gallery"], "mirror": true},
+    {"building": "6364201UF1366S_part8", "edge": 2, "bays": ["terrace"], "mirror": true},
+    {"building": "6364401UF1366S_part2", "edge": 10, "bays": ["cottage"]},
+    {"building": "6364401UF1366S_part10", "edge": 7, "bays": ["terrace"]},
+    {"building": "6364401UF1366S_part10", "edge": 5, "bays": ["gallery"], "mirror": true},
+    {"building": "6364401UF1366S_part7", "edge": 8, "bays": ["cottage"], "mirror": true},
+    {"building": "6364601UF1366S_part1", "edge": 2, "bays": ["cottage"], "mirror": true},
+    {"building": "6364601UF1366S_part4", "edge": 2, "bays": ["terrace"]},
+    {"building": "6364601UF1366S_part2", "edge": 1, "bays": ["cottage"]},
+    {"building": "6364601UF1366S_part2", "edge": 2, "bays": ["cottage"], "mirror": true},
+    {"building": "6364601UF1366S_part5", "edge": 6, "bays": ["gallery"]},
+    {"building": "6364601UF1366S_part3", "edge": 1, "bays": ["cottage"]}
+  ],
+  "pieces": []
+}
