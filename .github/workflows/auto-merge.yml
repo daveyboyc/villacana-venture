@@ -1,0 +1,70 @@
+name: Auto-merge verified PRs
+
+# No PR events, checkout, dependencies or artifacts from a candidate.
+on:
+  schedule:
+    - cron: '7,17,27,37,47,57 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: villacana-auto-merge
+  cancel-in-progress: false
+
+env:
+  AUTOMERGE_ENABLED: ${{ vars.AUTOMERGE_ENABLED }}
+  BATCH_SIGNAL_ENABLED: ${{ vars.BATCH_SIGNAL_ENABLED }}
+
+jobs:
+  batches:
+    if: github.repository == 'daveyboyc/villacana-venture' && github.ref == 'refs/heads/main' && vars.BATCH_SIGNAL_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/auto_merge.py
+            scripts/batch_signal.py
+            scripts/next_batch.py
+            data/reference_tags.json
+            docs/ELENA_STANDARD.md
+            docs/reviews/gaps-755/README.md
+            docs/coverage/whole-resort/repairs.json
+          sparse-checkout-cone-mode: false
+      - name: Refresh batch tables and signal each batch once
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WEBHOOK_URL: ${{ secrets.VILLACANA_WEBHOOK_URL }}
+          WEBHOOK_SECRET: ${{ secrets.VILLACANA_WEBHOOK_SECRET }}
+        run: python3 -Es scripts/batch_signal.py
+
+  sweep:
+    if: github.repository == 'daveyboyc/villacana-venture' && github.ref == 'refs/heads/main' && vars.AUTOMERGE_ENABLED == 'true'
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: read
+      actions: write
+      checks: read
+      statuses: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: scripts/auto_merge.py
+          sparse-checkout-cone-mode: false
+      - name: Check open PRs and squash at most one verified head
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I scripts/auto_merge.py

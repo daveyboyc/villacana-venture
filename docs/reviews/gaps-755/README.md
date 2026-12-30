@@ -35,3 +35,30 @@ Two E2A captures at 390 × 844, midday, performance, looking back through the ga
 - [Bench return](bench.jpg) · 22 m, yaw 230°, pitch −9°. The overhanging roof, generic shutter modules and grass beside the white wall are visible at walking height. Check the flower bed and the next row together.
 
 An optional fresh capture timed out in the production scene on the local software renderer. I stopped the companion Base capture after Layout. The lookup uses the published gaps, current source owners and separate live walk probes. It does not mix partial scans into the old totals.
+
+## Next-section candidates for the Elena standard
+
+These are **inventory and comparison scopes** on the walkable map. Start at the linked public view in the [repair briefs](../../coverage/whole-resort/repairs.json). Reproduce the gap against the current scene before building. Preserve existing owners and skip anything already present. No scope authorizes new access, invented returns or unmeasured levels.
+
+The [picker](../../../scripts/next_batch.py) reads this table. Tier 2 follows the north Elena note, tier 3 the east Eva leads and tier 4 the west beds and other public near-path comparisons. Tier 1 stays empty until a public obstruction is proven. Within a tier use the [Elena order](../../ELENA_STANDARD.md), then the repair rank. Only open rows with current evidence and free files can be proposed. Photo numbers mean full-size IMG_ files. Extra reservations supplement the brief.
+
+| Tier | Issue | Status | Visible section | Photos | Extra reservations |
+|---|---|---|---|---|---|
+| 2 | #637 | open | North Elena paving beside the hedged beds and closed garden spur | 2199 2200 2201 2974 | src/pilot/scene/site.ts src/pilot/scene/foliage.ts |
+| 2 | #767 | done | Elena south lawn return in #820 | — | — |
+| 3 | #672 | in-progress | Eva east first return and bench row owned by #821 and #825 | 2677 2785 2788 | — |
+| 4 | #619 | open | Middle Pool west hedge beds at the pergola after #806, compare retained edges only | 2332 2713 | src/pilot/scene/foliage.ts |
+| 4 | #618 | open | Middle Pool southwest ramp retaining face and hedge from H20 | 2333 2711 | — |
+| 4 | #620 | paused | Middle Pool west residential seam from MP1, visible wall faces only | 2245 2678 | — |
+| 4 | #625 | needs-photos | South Pool row ends awaiting square views | 3034 | — |
+| 4 | #626 | needs-photos | North Pool shower and pump awaiting survey | — | — |
+| 4 | #673 | open | West Eva visible planting at the gate, exclude hidden hedge feet | 2248 2706 2708 | — |
+| 4 | #657 | open | Alberto crossing plaque and public covers on Cervantes | 2448 2449 | — |
+| 4 | #658 | open | Cervantes seat pillar and brick step margins, exclude opposite gutter | 2442 2443 | — |
+| 4 | #685 | open | Dalí north arch from the footpath, retain the registered fence | 2477 2478 | — |
+| 4 | #686 | open | Marta and Patricia frontage on the public Dalí approach | 2291 2556 | — |
+| 4 | #649 | open | Jorge and Teodoro plaques from the tiled path | 2234 2597 | — |
+| 4 | #633 | open | Paseo stepped wall and light bases between P2A and P2C | 2354 2637 2638 | — |
+| 4 | #667 | paused | Picasso formal garden reserved by #808 | — | — |
+| 4 | #668 | open | Picasso bin store visible frontage from the public aisle | 3099 3101 | — |
+| 4 | #669 | open | Forecourt view of the upper 90 Miles frontage | 3118 3119 | — |
