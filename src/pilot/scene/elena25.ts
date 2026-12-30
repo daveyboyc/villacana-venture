@@ -4,7 +4,7 @@ import { pilotMaterial } from "../render/materials/common";
 import { TERRACOTTA_GLSL } from "../render/materials/surfaces";
 import plan from "../../../data/elena_25.json";
 import { frameFrom, toLocal, toWorld, type P2 } from "../util/geom";
-import { lanePoint, SOUTH_LANE } from "./site";
+import { lanePoint, rectRing, SOUTH_LANE } from "./site";
 import { archWall, fbox, tunnelSide } from "./tunnel";
 import { tunnel } from "../../tunnel-kit";
 import type { Builders } from "./architecture";
@@ -35,7 +35,7 @@ export const elena25Cover: [number,number,number,number,number,number,number,num
   halfLength, plan.halfSpan, plan.ceiling, 2
 ];
 
-function nearHall(B: Builders) {
+function nearHall(B: Builders, lining: MeshBuilder) {
   const { front, thickness, hallEnd, halfSpan, ceiling, doorFrom, doorTo, doorHeight, sill } = plan;
   const start = front + thickness;
   const kit = tunnel({
@@ -44,8 +44,11 @@ function nearHall(B: Builders) {
   });
   for (const { side, walls } of kit.sides) {
     const { box, doubleDoor } = tunnelSide(B, bay, kit, threshold, side);
-    for (const [a,b] of walls) box(B.stucco, Math.max(start,a), b, -thickness, 0, 0, ceiling-threshold);
-    box(B.stucco, doorFrom, doorTo, -.25, 0, doorHeight+.08, ceiling-threshold);
+    for (const [a,b] of walls) box(lining, Math.max(start,a), b, -thickness, 0, 0, ceiling-threshold);
+    box(lining, doorFrom, doorTo, -.25, 0, doorHeight+.08, ceiling-threshold);
+    // The box builder leaves the underside open. Seal the recessed lintel.
+    lining.horizontal(rectRing(bay, doorFrom, doorTo, side*kit.half, side*(kit.half+.25)),
+      threshold+doorHeight+.08, false);
     box(B.painted, doorFrom, doorTo, -.25, .055, 0, sill-.025);
     box(B.terra, doorFrom, doorTo, -.25, .055, sill-.025, sill);
     doubleDoor((doorFrom+doorTo)/2, doorTo-doorFrom-.2, doorHeight, sill);
@@ -53,37 +56,48 @@ function nearHall(B: Builders) {
   fbox(B.coir, bay, doorFrom+.1, doorTo-.3, -.79, .79, threshold, threshold+.012);
   // The far end is unsolved. Terminate in shade beyond the doors, inside
   // the private mass, without creating an exit or exposing the court.
-  fbox(B.soffit, bay, hallEnd, hallEnd+.04, -kit.half, kit.half, threshold, ceiling);
+  fbox(lining, bay, hallEnd, hallEnd+.04, -kit.half, kit.half, threshold, ceiling);
 }
 
 export function elena25Mouth(B: Builders, group: THREE.Group) {
   const { front, back, halfSpan, opening, spring, rise, thickness, ceiling } = plan;
-  nearHall(B);
+  const lining = new MeshBuilder();
+  nearHall(B, lining);
   const top = ceiling + .35;
   const arch = archWall(bay, front, halfSpan, -.01, top, opening, spring, thickness, rise);
-  fbox(B.stucco, bay, front + thickness, back, -halfSpan, halfSpan, ceiling, top);
+  fbox(lining, bay, front + thickness, back, -halfSpan, halfSpan, ceiling, top);
   // fbox omits its bottom face. Continue the soffit past both doors.
-  B.painted.horizontal([
+  lining.horizontal([
     toWorld(bay, front + thickness, -halfSpan), toWorld(bay, front + thickness, halfSpan),
     toWorld(bay, plan.hallEnd, halfSpan), toWorld(bay, plan.hallEnd, -halfSpan)
   ], ceiling, false);
   // IMG_2507/8. The small blue inserts meet plain lane clay without a step.
-  const floor = new MeshBuilder();
-  fbox(floor, bay, SOUTH_LANE.hw, plan.hallEnd, -halfSpan, halfSpan, -.02, threshold);
-  const tile = new THREE.Mesh(floor.build(), pilotMaterial({
-    key: "elena-25-tiles",
+  fbox(lining, bay, SOUTH_LANE.hw, plan.hallEnd, -halfSpan, halfSpan, -.02, threshold);
+  const hall = new THREE.Mesh(lining.build(), pilotMaterial({
+    key: "elena-25-hall",
     surface: TERRACOTTA_GLSL + `
 PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
   PS s = newPS();
   g_fw = pfwidth(uv);
-  float glaze;
-  s.albedo = elenaTile(uv, false, s.rough, s.height, glaze);
+  if (wn.y > .9 && wp.y < .01) {
+    float glaze;
+    s.albedo = elenaTile(uv, false, s.rough, s.height, glaze);
+  } else {
+    s.albedo = vec3(.81,.78,.73);
+  }
+  // Local indirect light falls away beyond the door bays. Avoid a bright
+  // terminal face suggesting another white facade in the unsurveyed space.
+  float depth = dot(wp.xz - vec2(${bay.ox}, ${bay.oz}), vec2(${bay.ax}, ${bay.az}));
+  float shade = smoothstep(${plan.doorFrom}, ${plan.hallEnd}, depth);
+  s.ao = 1. - .88*shade;
+  s.albedo *= 1. - .96*shade;
   return s;
 }`
   }));
-  tile.name = "elena-25-threshold";
-  tile.receiveShadow = true;
-  group.add(tile);
+  hall.name = "elena-25-hall";
+  hall.castShadow = true;
+  hall.receiveShadow = true;
+  group.add(hall);
   // Butt the mouldings against the street face without intersecting the piers.
   for (const side of [-1, 1]) {
     const centre = side * (halfSpan + opening) / 2;

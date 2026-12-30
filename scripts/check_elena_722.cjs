@@ -65,15 +65,17 @@ async function replay(browser, touch) {
       returns: [-1,1].map(sign=>ray(0,1.24,1.2,[sign*d[0],0,sign*d[1]])?.distance),
       ceiling: [1.35,2.5,3.7,5.9,6.75].map(o=>ray(0,o,1,[0,1,0])?.distance),
       doors: [-1,1].map(sign=>ray(0,3.7,1.2,[sign*d[0],0,sign*d[1]])),
+      lintels: [-1,1].map(sign=>ray(1.4*sign,3.7,1,[0,1,0])),
       mat: ray(0,3.7,.5,[0,-1,0]),
       private: !world.walkable(-143.6,71.2) && [.76,1,1.35,1.85,2.5,4.7,5.9,6.75].every(o=>!world.walkable(...at(0,o)))
     };
   });
   assert(reveal.faces.every((v,i)=>i===0 || i===4 ? Math.abs(v-.88)<.01 : Math.abs(v-6.8)<.01));
-  assert(reveal.floor.every(h=>h?.name==="elena-25-threshold" && Math.abs(h.distance-.494)<.001));
+  assert(reveal.floor.every(h=>h?.name==="elena-25-hall" && Math.abs(h.distance-.494)<.001));
   assert(reveal.returns.every(v=>Math.abs(v-1.35)<.01));
   assert(reveal.ceiling.every(v=>Math.abs(v-1.65)<.01) && reveal.private);
   assert(reveal.doors.every(h=>h?.distance>1.45 && h.distance<1.61));
+  assert(reveal.lintels.every(h=>h?.name==="elena-25-hall" && Math.abs(h.distance-1.266)<.001));
   assert(reveal.mat?.name==="doormats" && Math.abs(reveal.mat.distance-.482)<.001);
   const views = {};
   if (touch && out) {
