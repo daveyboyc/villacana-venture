@@ -6142,6 +6142,19 @@
      "state": "open"
     },
     {
+     "id": "photo-patricia-teodoro-garden",
+     "area": "seaward-lanes",
+     "kind": "photo",
+     "ask": "From the public tiles on Teodoro just south of Patricia, photograph the lawn under the tree toward the east return. Include the tile edge, tree foot, facing walls and ground past the corner. Take the reverse along the tiles.",
+     "why": "Locate the end and material of the garden between the Patricia fronts and the next return. The continuous turf is inferred. This does not resolve the held passage.",
+     "photoRequest": "patricia-teodoro-garden",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
      "id": "photo-patricia-east",
      "area": "seaward-lanes",
      "kind": "photo",
@@ -10538,6 +10551,19 @@
      "ask": "Walk the lane from the middle pool's south gate to the south pool: one photo at every step, ramp or drain, pointing along the lane.",
      "why": "levels item south-lawn-over-paseo: whether the south pool sits lower",
      "photoRequest": "south-lane-walk",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-patricia-teodoro-garden",
+     "area": "seaward-lanes",
+     "kind": "photo",
+     "ask": "From the public tiles on Teodoro just south of Patricia, photograph the lawn under the tree toward the east return. Include the tile edge, tree foot, facing walls and ground past the corner. Take the reverse along the tiles.",
+     "why": "Locate the end and material of the garden between the Patricia fronts and the next return. The continuous turf is inferred. This does not resolve the held passage.",
+     "photoRequest": "patricia-teodoro-garden",
      "status": "open",
      "sources": [],
      "features": [],
