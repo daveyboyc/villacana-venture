@@ -1715,7 +1715,23 @@
      "pixels": "31b6bccdbce1e0c49c219b06a8526aa44fab78a330b472dd2d56119f3aa2b8c4"
     }
    },
-   "openFindings": []
+   "openFindings": [],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "ef2c86f632c927b126451d538630b4ed365407dd2c2b849ab87700a77318993d",
+    "checks": {
+     "IMG_2731.jpg": "Looking back to 58, the clipped hedge in its white bed runs down the left with tall fan leaves and the lantern behind it, in the photographed order.",
+     "IMG_2732.jpg": "The tiled seat, square grate, lamp post on grass and the change from octagons to square tiles match in order. The dark timber panel closes the short spur behind the seat between two white beds, as in the photo.",
+     "IMG_2785.jpg": "Hedge and white bed on the left, fan plant above them, lamp and shuttered house beyond match. The bed in the photo is longer and lower.",
+     "IMG_2786.jpg": "The fan plant towers over the hedge with the seat and lamp to its right, as photographed. The flowering mass on the corner is smaller and darker in the render.",
+     "IMG_2787.jpg": "The upper corner panes show behind the leaves above the patterned seat, with the timber panel and hedge behind. The photo has two leaning stems and more leaf cover.",
+     "IMG_3005.jpg": "From the reverse side the hedge turns round its small garden with white house backs and climbers above, as in the photo. The large flowering climbers in the photo are sparser in the render.",
+     "IMG_3006.jpg": "Looking up the lane, the hedge bed on the right follows the path with white fronts behind. In my view the seat hides the nearest corner that the photo shows."
+    }
+   }
   },
   {
    "id": "e2-825-eva-bench-window",
@@ -1745,7 +1761,20 @@
      "pixels": "0e19111e1dce4e5ae5215c1dad7f4a6946563c1d6bec7473f6121619c845cc31"
     }
    },
-   "openFindings": []
+   "openFindings": [],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "d0114cc2e4fa9b799a63f6e8932125e41e15319db74ec8b59bd7741c771a0eec",
+    "checks": {
+     "IMG_2731.jpg": "One hooded opening sits alone in the long white wall on the right, as in the photo. The repeated shutters are gone.",
+     "IMG_2785.jpg": "The projecting hood is at the right edge on a plain wall, with round cover and drain on the octagons below, as photographed.",
+     "IMG_3006.jpg": "From the reverse the hood stands out from the left wall in the same place along the lane, above the drains.",
+     "IMG_3007.jpg": "The round cover and two drains lie in the octagon paving ahead as in the photo. The window itself is out of this view, so it supports only the covers and wall line."
+    }
+   }
   },
   {
    "id": "e2-825-eva-bench-sightline",
@@ -1769,7 +1798,18 @@
      "pixels": "0e19111e1dce4e5ae5215c1dad7f4a6946563c1d6bec7473f6121619c845cc31"
     }
    },
-   "openFindings": []
+   "openFindings": [],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "864d6645ba96afbb2028556ef056e6731007549d19e00954b4d8cedfdbd466e2",
+    "checks": {
+     "IMG_3006.jpg": "A long block with rows of balconies closes the view above the far end of the lane, as the hotel does in the photo. Main's tiled porch no longer crosses the path.",
+     "IMG_3007.jpg": "The balcony block is centred over the lane behind the lamp as photographed. The bare pollarded tree and bougainvillea in front of it are missing, so more of it shows."
+    }
+   }
   }
  ]
 }
