@@ -55,7 +55,7 @@ The three existing treads now supply player support. The lower drop remains infe
 
 ## South Pool approach and garden · draft #805
 
-[Review guide](reviews/pilot/L3-garden/README.md) · The Jorge scene now builds L3 before crossing the lawn. Check station 39 before and after transfer. The original #563 audit below describes the earlier build. Geometry review and Elena finish remain open.
+[Review guide](reviews/pilot/L3-garden/README.md) · The Jorge scene now builds L3 before crossing the lawn. Check station 39 before and after transfer. The original #563 audit below describes the earlier build. Geometry review and Elena finish remain open. The gate kerbs now meet the bed returns, both clipped hedge ends follow the opening and the yucca forks run along the fence. [Independent photo review](PLACEMENT_VERIFICATION.md#afterlight-detail-photo-estimates) is pending for the original 21 features and both adjusted hedge ends.
 
 ## Ramp foot at the south pool arch · #674
 

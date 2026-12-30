@@ -54,9 +54,12 @@ const assert = require("node:assert/strict");
       const foot = passageAt(-10.2, 0), arch = passageAt(0, 0);
       const rise = w.groundY(...arch) - w.groundY(...foot);
       if (!w.walkable(...foot) || Math.abs(rise - 0.08) > 0.001) failures.push(["rise", rise]);
+      const { default: layout } = await import("/data/south_pool.json");
+      const { length } = (await import("/src/south-pool-passage.ts")).SOUTH_POOL_PASSAGE;
+      const { kerb } = layout.arcadeBed;
       const path = [
         passageAt(-12.5, 0), // on the asphalt, so the walk crosses the ramp foot
-        passageAt(23.6, 0),
+        passageAt(length + kerb.apronLength, 0),
         [-91.3, 199.5],
         [-91, 197],
         [-89, 196],
@@ -117,7 +120,6 @@ const assert = require("node:assert/strict");
       const { extendGround } = await import("/src/pilot/baseGround.ts");
       const { pointInRing } = await import("/src/geom.ts");
       const { default: boundary } = await import("/data/walkable_boundary.json");
-      const { default: layout } = await import("/data/south_pool.json");
       const { garden } = await import("/data/south_pool_garden.json");
       const { gardenFootprints } = await import("/src/pilot/areas/L3/garden.ts");
       const { poolLevelPoint } = await import("/src/pool-levels.ts");
@@ -174,6 +176,21 @@ const assert = require("node:assert/strict");
           const v = crown.geometry.attributes.position;
           const centre = new Vector3().fromBufferAttribute(v, 0).lerp(new Vector3().fromBufferAttribute(v, 1), 0.5);
           if (end(tip, 1).distanceTo(crown.localToWorld(centre)) > 0.001) failures.push(["crown", id]);
+        }
+      }
+      const returns = w.group.children.filter(o => o.name === "rounded-return");
+      for (const side of [-1, 1]) {
+        const hedge = w.group.getObjectByName("front-plant:west-gate-hedge-" + (side < 0 ? "north" : "sea"));
+        for (let d = 0.1; d < kerb.apronLength - 0.25; d += 0.1) {
+          const [x, z] = passageAt(length + d, side * 1.19);
+          ray.ray.origin.set(x, 10, z);
+          if (!ray.intersectObjects(returns, false).length || w.walkable(x, z) ||
+              !w.walkable(...passageAt(length + d, side * 0.75))) failures.push(["gate kerb", side, d]);
+          if (d > 2.5 && d < 3.6) {
+            const [a, b] = passageAt(length + d, side * 1.55);
+            ray.ray.origin.set(a, 10, b);
+            if (!ray.intersectObject(hedge, true).length) failures.push(["gate hedge", side, d]);
+          }
         }
       }
       const curve = layout.walls[layout.arcadeBed.wall].map(poolLevelPoint);

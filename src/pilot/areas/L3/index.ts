@@ -84,12 +84,13 @@ export function southGarden(map: Skeleton, inland: Height) {
     s < 0
       ? foot + approachSurface(-s)
       : T.MathUtils.lerp(west, east, s / L);
-  const apronEnd = L + 3.2;
+  const { apronLength } = plan.arcadeBed.kerb;
+  const apronEnd = L + apronLength;
   const apron = (s: number, q: number) =>
     T.MathUtils.lerp(
       east,
       inland(...passageAt(apronEnd, q)) + 0.025,
-      (s - L) / 3.2,
+      (s - L) / apronLength,
     );
   const local = (x: number, z: number) => {
     const [s, q] = passageLocal(x, z);
@@ -308,6 +309,14 @@ export function southGarden(map: Skeleton, inland: Height) {
         ground,
         0.23 + DALI_SURFACE + 0.1, // down to the garden ground outside
       );
+    // IMG_2642 shows a low lip along the flags before each raised bed.
+    const { kerb, poolReturn, wall } = plan.arcadeBed;
+    for (const sign of [-1, 1]) {
+      const bed = walls[sign < 0 ? poolReturn : wall];
+      const end = sign < 0 ? bed[bed.length - 1] : bed[0];
+      const run = kerb.offsets.map(([d, q]) => passageAt(L + d, sign * q));
+      edge(smoothLine([...run, end]), kerb.width, kerb.height, ground);
+    }
     for (const [i, line] of walls.entries())
       edge(smoothLine(line), i === plan.arcadeBed.wall ? 0.44 : 0.63, 0.37, inland);
     for (const line of paths)

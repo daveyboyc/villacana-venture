@@ -45,6 +45,10 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 30 December 2026 · South Pool estimate review · #805
+
+Villacana joined the gate kerbs to the beds, extended the clipped hedges and realigned the yucca. The [standing photo decision](PLACEMENT_VERIFICATION.md#afterlight-detail-photo-estimates) now has a separate review path. All 21 original records and both changed hedge ends await independent checks. The production build and 1,112 L3 route samples passed. Keep the draft on hold. Check the hedge endpoints in source data as well as in the render so the collision model follows any change.
+
 ### 30 December 2026 · South Pool · draft #805
 
 Villacana reproduced the empty Jorge approach on 74ab988a. The [garden candidate](reviews/pilot/L3-garden/README.md) uses the coast garden from Jorge, separates the arcade beds and revises the visible fronts and planting. The independent baseline check retained #674. The hidden ends still need square-on photos. Keep placement and visual review open. Compare the grass mesh against the water from the approach as well as walking through the join.

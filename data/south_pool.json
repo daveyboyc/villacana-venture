@@ -147,12 +147,12 @@
     135
    ],
    [
-    -171.15,
-    136.42
+    -170.903,
+    136.316
    ],
    [
-    -172.12,
-    136.75
+    -171.545,
+    136.697
    ]
   ],
   [
@@ -175,12 +175,12 @@
   ],
   [
    [
-    -172.1,
-    139.95
+    -171.214,
+    139.739
    ],
    [
-    -170.71,
-    139.79
+    -170.303,
+    139.791
    ],
    [
     -168.94,
@@ -296,6 +296,34 @@
    "IMG_3033.jpg",
    "IMG_2977.jpg"
   ],
-  "note": "Right when leaving the arcade. The tip by the sign is estimated from IMG_2645 and IMG_3033. Extent towards the paseo and flare by the hedge remain estimates."
+  "note": "Right when leaving the arcade. The tip by the sign is estimated from IMG_2645 and IMG_3033. Extent towards the paseo and flare by the hedge remain estimates. IMG_2642 shows low white kerbs against the two hedges. Offsets are metres forward from the lawn gate and across from the passage axis. The kerbs meet the bed ends, with estimated flare and height.",
+  "kerb": {
+   "width": 0.16,
+   "height": 0.135,
+   "offsets": [
+    [
+     0,
+     1.18
+    ],
+    [
+     1.4,
+     1.18
+    ],
+    [
+     3.45,
+     1.18
+    ],
+    [
+     3.82,
+     1.22
+    ],
+    [
+     4,
+     1.34
+    ]
+   ],
+   "apronLength": 4.1
+  },
+  "poolReturn": 1
  }
 }

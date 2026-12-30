@@ -23,6 +23,7 @@
     "middle_pool_lane_frontages.json:south-lane-right-near-grille": {"level": "estimated", "why": "Seen in the cited photos; its position follows the south gate, which is an estimate.", "decision": "needs-photos", "note": "Owner-approved estimate, 29 December 2026. Awaiting a photo or tape measurement (south-gate-position)."},
     "middle_pool_south_gate.json:middle-pool-south-east-hedge": {"level": "estimated", "why": "Seen in the cited photos; its position follows the south gate, which is an estimate.", "decision": "needs-photos", "note": "Owner-approved estimate, 29 December 2026. Awaiting a photo or tape measurement (south-gate-position)."},
     "middle_pool_south_gate.json:middle-pool-south-forecourt": {"level": "estimated", "why": "Seen in the cited photos; its position follows the south gate, which is an estimate.", "decision": "needs-photos", "note": "Owner-approved estimate, 29 December 2026. Awaiting a photo or tape measurement (south-gate-position)."},
+    "south_pool.json:south-pool-seaward-level": {"level": "estimated", "why": "IMG_2349 shows a raised lawn above the paseo. Relative height is estimated from the fence and is unchanged by the new gate kerbs."},
     "south_pool.json:south-pool-arcade-bed": {"level": "estimated", "why": "Right when leaving the arcade. The tip by the sign is estimated from IMG_2645 and IMG_3033. Extent towards the paseo and flare by the hedge remain estimates."},
     "south_pool_fronts.json:north-east-return": {"level": "estimated", "why": "The upper window lies in the gap beyond the long balcony. Lower opening partly hidden by climbers. The view does not resolve the wall behind the east row."},
     "south_pool_fronts.json:east-paseo-balcony": {"level": "estimated", "why": "First short bay beyond the turret. The yuccas obscure the continuation."},
@@ -30,7 +31,7 @@
     "south_pool_garden.json:arcade-light-sea": {"level": "estimated", "why": "Sea-side lamp just inside the curved return. The turn and spacing are estimates."},
     "south_pool_garden.json:arcade-light-pool": {"level": "estimated", "why": "Opposite light on the grass beyond the foot of the hedge. Depth estimated."},
     "south_pool_garden.json:east-lawn-light": {"level": "estimated", "why": "Green and cream light by the cactus hedge. Estimated from the two lawn views."},
-    "south_pool_garden.json:paseo-yucca": {"level": "estimated", "why": "Three tall heads and a low rosette on the fence side of the coastal lawn strip. Root position estimated."},
+    "south_pool_garden.json:paseo-yucca": {"level": "estimated", "why": "IMG_2644 and IMG_2350 put the roots inside the wire fence, beyond the hedge. Align the fork along the fence to expose more of the turret. Setback estimated."},
     "south_pool_garden.json:north-candelabra": {"level": "estimated", "why": "Between the doors of wall 10, forward of the balcony. Spread and setback estimated from across the water."},
     "south_pool_garden.json:west-garden-seat": {"level": "estimated", "why": "Pale padded garden seat at the sea-end projection. Width estimated from the cropped left edge."},
     "south_pool_garden.json:turret-chair": {"level": "estimated", "why": "Pale armchair on the sea side of the turret. Partly hidden behind the hedge."},
@@ -104,7 +105,7 @@
     },
     "south_pool_fronts.json:east-turret": {
       "level": "estimated",
-      "why": "IMG_3034, IMG_2644 and IMG_2350 show the arched shutter bays, slim columns and tiled cone. Bay spacing is measured on the lawn side only and repeated round the back; shutters shown closed, though some stand open."
+      "why": "IMG_3034, IMG_2644 and IMG_2350 show the arched shutter bays, slim columns and tiled cone. Bay spacing is measured on the lawn side only and repeated round the back; shutter states vary between visits."
     },
     "south_pool_fronts.json:east-candelabra": {
       "level": "estimated",

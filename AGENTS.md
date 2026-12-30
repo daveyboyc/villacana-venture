@@ -116,6 +116,11 @@ uncertainties; `docs/PHOTO_MAP_WORKFLOW.md` explains camera pins and evidence.
 - **Height approval (Dave, 2026-12-25).** A changed `lift`, `ground`, `raise`, `raiseStart`, `height` or `rise` is approved on
   laser survey or two-camera evidence within 0.15 m rms and a second agent's review (see "Height approval" in
   `docs/PLACEMENT_VERIFICATION.md`). It covers that height only, never position.
+- **Afterlight detail photo estimates.** [David's standing decision of 30 December 2026](https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420)
+  covers changed and new detail, including South Pool. Follow [the estimate procedure](docs/PLACEMENT_VERIFICATION.md#afterlight-detail-photo-estimates).
+  Record each feature's source photos, basis, render comparison, limitations, exact change and open correction request.
+  Only a separate reviewer session may record acceptance after checking each full-size photo against its own renders.
+  Keep confidence estimated, placement unverified and discrepancies open. Correct the detail when evidence arrives.
 - Run `python3 scripts/check_placement_changes.py --base origin/main` after `npm run build`.
   Fix every Evidence graph failure your change can fix. A red placement
   gate blocks the merge. Say in the PR what it flags.
