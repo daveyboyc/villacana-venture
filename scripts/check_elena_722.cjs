@@ -63,7 +63,7 @@ async function replay(browser, touch) {
       faces: [-1.35,-1,0,1,1.35].map(s=>ray(s,0,1.2,[d[1],0,-d[0]])?.distance),
       floor: [.76,1,1.35,1.85].map(o=>ray(0,o,.5,[0,-1,0])),
       ceiling: ray(0,1.35,1,[0,1,0])?.distance,
-      private: [.76,1,1.35,1.85].every(o=>!world.walkable(...at(0,o)))
+      private: !world.walkable(-143.6,71.2) && [.76,1,1.35,1.85].every(o=>!world.walkable(...at(0,o)))
     };
   });
   assert(reveal.faces.every((v,i)=>i===0 || i===4 ? Math.abs(v-.88)<.01 : v>1.9 && v<2.05));

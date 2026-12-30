@@ -1,3 +1,4 @@
+import { atElena25 } from "./elena25";
 import { silviaMouth } from "../coverage/silvia";
 import { buildPassages, cervantesMouth } from "../coverage/passages";
 import westPatios from "../../../data/juan_gris_west_patios.json";
@@ -404,7 +405,8 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   progress(1, "Ready");
   const emitters = [...foliage.emitters, { x: MIDDLE_C[0], z: MIDDLE_C[1], kind: "pool" }, { x: POOL_C[0], z: POOL_C[1], kind: "pool" }];
   const reserved = (x: number, z: number) => {
-    if (isabelClosed(x, z)) return true;
+    // Opening the near reveal must not expose Base fallback cells in the private recess.
+    if (atElena25(x,z) || isabelClosed(x, z)) return true;
     // Only reserve the straight edge on rollback. The mounted family owns
     // its mapped fence and hedge, which bend away from the D2 road axis.
     if (straightEdge.visible) {
