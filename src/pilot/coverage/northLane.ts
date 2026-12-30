@@ -1,12 +1,15 @@
 import { CanvasTexture, DoubleSide, Group, Mesh, MeshStandardMaterial, RepeatWrapping, SRGBColorSpace } from "three";
+import clipping from "polygon-clipping";
 import { wallClimber } from "../../clipped-plants";
 import { gravelCanvas } from "../../elena-walkway-canvas";
+import { closestOnSegment } from "../../geom";
 import { outdoorPavingMaterial } from "../../silvia-outdoor-paving";
 import { standardMaterial } from "../../materials";
 import map from "../../../public/map/skeleton.json";
 import { laneWalls } from "../../lane-walls";
+import { surfaceGeometry } from "../../smooth-path";
 import { archWall, fbox } from "../scene/tunnel";
-import { frameFrom, toLocal, toWorld, type P2 } from "../util/geom";
+import { frameFrom, lerp, smooth, toLocal, toWorld, type Frame, type P2 } from "../util/geom";
 import { lathe, louvres } from "../areas/NP1/forms";
 import { MeshBuilder, type V3 } from "../util/mesh";
 import { alley, level, NORTH } from "../areas/NP3/plan";
@@ -14,17 +17,19 @@ import { alley, level, NORTH } from "../areas/NP3/plan";
 type Ground = (x: number, z: number) => number;
 const middle = ([x,z]: P2, [a,b]: P2): P2 => [(x+a)/2,(z+b)/2];
 
-// NP3 uses the pool datum. Sampling the nearest authored point in
-// discrete steps folded the last row of tiles down into the alley.
-// Ease back into the through passage on either side of the opening.
+// Share the inferred ~80 cm difference between the approaches and the
+// pool-side return. Across the junction use a constant offset from Base
+// so the through tiles retain their crossfall. Only the last 1.6 m turn
+// down to NP3. Pad the coarse backing, never the walk or the visible floor.
 export function northLaneHeight(x: number, z: number, terrain: number | Ground, pad = 0) {
   const [s,c] = toLocal(alley,x,z);
-  const run = NORTH-s;
-  if (run < -pad || run > 2.8+pad || Math.abs(c-1.35)>2.6+pad) return;
-  const across = Math.max(0, Math.abs(c-1.35)-1-pad)/1.6;
-  const t = Math.min(1, Math.max(0,(run-pad)/2.8,across));
+  const run = NORTH-s-pad, across = Math.abs(c-1.35)-pad;
+  if (s > NORTH+pad || run >= 8.5 || across >= 5.8) return;
   const y = typeof terrain === "number" ? terrain : terrain(x,z);
-  return level(NORTH)*(1-t)+y*t;
+  const through = (1-smooth(1,5.8,across))*(1-smooth(4.8,8.5,run));
+  const landing = y-0.40*through;
+  const mouth = (1-smooth(0,1.6,run))*(1-smooth(0.9,2,across));
+  return lerp(landing,level(NORTH),mouth);
 }
 
 /** IMG_3157–59 looking towards IMG_3164's gate. Inferred fit to the registry
@@ -76,15 +81,68 @@ export function northLane(group: Group, ring: P2[], top: number, white: MeshStan
       }
     }
   }
-  floor(-12.6,step,2*pitch,-1.55,1.32);
   floor(step,join,pitch,-0.84,0.86);
   add("lane",pavers.build(),clay,false);
   add("margin",margins.build(),apron,false);
 
-  // Flush channel across the clay, just inside the arch.
-  const drain = 0.84, y = ground(...at(drain,0))+0.033;
-  box(metal,drain,0,0.13,1,y-0.022,0.022);
-  for (let i=-13;i<=13;i++) box(trim,drain,i*0.036,0.107,0.012,y,0.002);
+  // Cut the four-column exterior courses and the aggregate from the
+  // same outline. Include the recessed doorways, without opening them.
+  function exterior(frame: Frame, outline: P2[], courses: P2[], lift: number) {
+    for (const tiled of [true,false]) {
+      const cut = tiled ? clipping.intersection : clipping.difference;
+      const geometry = surfaceGeometry(cut([outline],[courses]),ground,lift,4);
+      const {position,uv} = geometry.attributes;
+      for (let i=0;i<position.count;i++) {
+        const [s,c] = toLocal(frame,position.getX(i),position.getZ(i));
+        uv.setXY(i,c/(4*pitch),s/(4*pitch));
+      }
+      add(tiled ? "lane" : "margin",geometry,tiled ? clay : apron,false);
+    }
+  }
+  const outline = (id: string) => map.buildings.find(b => b.id===id)!.ring as P2[];
+  const south = outline("6266601UF1366N_part2"), north = outline("6266601UF1366N_part4");
+  const patio = (id: string) => laneWalls.find(w => w.id==="juan-gris-"+id)!;
+  const wall = patio("west-patio-wall");
+  const [a,b] = wall.points.slice(-2);
+  const [corner,returnEnd] = patio("west-patio-east-wall").points;
+  const [grille,far] = patio("grille-patio-wall").points;
+  function opposite(p: P2, from: P2, to: P2): P2 {
+    const {x,z} = closestOnSegment(...p,...from,...to);
+    return [x,z];
+  }
+  // Follow the angled closed wall, then turn along the house to its
+  // next setback. The rows turn on whole tile joints.
+  const bend = -26*pitch, inside = bend+4*pitch;
+  exterior(lane,[at(step,-1.55),south[5],south[6],south[7],opposite(south[7],grille,far),
+      grille,patio("grille-bed").points[0],patio("west-bed").points[1],b,returnEnd,corner,at(step,1.25)],
+    [at(step,2*pitch),at(bend,2*pitch),at(bend,-12),at(inside,-12),at(inside,-2*pitch),at(step,-2*pitch)],0.022);
+
+  // The entire gap to the next arch is visible through the east mouth.
+  // Both registry facades terminate on the chords of tun-005 and tun-006.
+  const from = middle(ring[6],ring[7]), to = middle(south[29],north[16]);
+  const east = frameFrom(from,[to[0]-from[0],to[1]-from[1]]);
+  const run = toLocal(east,...to)[0];
+  const row = (s: number, side: number) => toWorld(east,s,side*2*pitch);
+  // Split at the two courtyard corners so both materials follow the
+  // terrain with short triangles and the same samples along the seam.
+  const courses = [row(-0.1,-1),row(run+0.1,-1),row(run+0.1,1),row(-0.1,1)];
+  const near = opposite(north[8],south[34],south[33]), farSide = opposite(north[11],south[34],south[33]);
+  exterior(east,[...south.slice(34,39).reverse(),near,...north.slice(2,9).reverse()],courses,0.008);
+  exterior(east,[near,farSide,...north.slice(8,12).reverse()],courses,0.008);
+  exterior(east,[farSide,...south.slice(29,34).reverse(),...north.slice(11,17).reverse()],courses,0.008);
+
+  // Drape both edges of the iron channel and every bar across the fall.
+  // Reuse the paving joints so neither shoulder can bury an end.
+  const drain = 0.84;
+  function grate(builder: MeshBuilder, left: number, right: number, depth: number, lift: number) {
+    const first = builder.pos.length;
+    fbox(builder,lane,drain-depth,drain+depth,left,right,0.018,lift);
+    for (let i=first;i<builder.pos.length;i+=3)
+      builder.pos[i+1] += ground(builder.pos[i],builder.pos[i+2]);
+  }
+  const joints = [-0.5,-pitch,0,pitch,0.5];
+  for (let i=1;i<joints.length;i++) grate(metal,joints[i-1],joints[i],0.065,0.028);
+  for (let i=-13;i<=13;i++) grate(trim,i*0.036-0.006,i*0.036+0.006,0.0535,0.031);
 
   // The existing west arch has a short return on each corner. Wrap the
   // new reveals around those returns, never across the side openings.
@@ -115,9 +173,9 @@ export function northLane(group: Group, ring: P2[], top: number, white: MeshStan
   // Render the two short blank exterior faces to match the white arch.
   // Keep the original setbacks. The low plinth dies into the window bases.
   function render(id: string, first: number, last: number) {
-    const outline = map.buildings.find(b => b.id===id)!.ring as P2[];
+    const points = outline(id);
     for (let i=first;i<last;i++) {
-      const [a,b] = outline.slice(i,i+2);
+      const [a,b] = points.slice(i,i+2);
       const edge = frameFrom(a,[b[0]-a[0],b[1]-a[1]]);
       const length = toLocal(edge,...b)[0], base = ground(...middle(a,b));
       fbox(trim,edge,0,length,-0.024,0.008,base-0.12,top+0.07);
@@ -184,8 +242,6 @@ export function northLane(group: Group, ring: P2[], top: number, white: MeshStan
   // Keep the existing blind Juan Gris wall and turning space. An
   // inferred climber follows the inside face of the west patio return.
   const vine = wallClimber({length:2.25,height:1.64,depth:0.16,seed:3157,flowers:85,flowerColour:"#b93c73"});
-  const wall = laneWalls.find(w => w.id==="juan-gris-west-patio-wall")!;
-  const [a,b] = wall.points.slice(-2);
   const face = frameFrom(a,[b[0]-a[0],b[1]-a[1]]);
   const [vx,vz] = toWorld(face,1.3,wall.thickness/2);
   vine.position.set(vx,ground(vx,vz),vz);

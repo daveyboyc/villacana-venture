@@ -48,6 +48,29 @@ Compare both lights at full resolution. Animated or lighting differences should 
 
 ## North-west lane at tun-005
 
-[IMG_3157](../../../public/photos-ref/IMG_3157.jpg), [IMG_3158](../../../public/photos-ref/IMG_3158.jpg) and [IMG_3159](../../../public/photos-ref/IMG_3159.jpg) look through a crossing towards the same pool gate, signs, barred windows and planted margins as [IMG_3164](../../../public/photos-ref/IMG_3164.jpg). The two rows of square clay pavers, aggregate margins, channel drain, white arch reveals with projecting bands and suspended lantern are visible. The patterned red floor meets the margins from the side. The camera pins are unsolved. Matching this crossing to the two side mouths of `6266601UF1366N_part3`, the dimensions and the view back up the lane are inferred. The existing Juan Gris wall stays closed. Its climber is inferred. Neither the registry nor the surveyed levels change. The last 2.8 m ease into the lower NP3 walking datum. From the pool side, check that the tiles follow this descent without folding over the alley lip.
+[IMG_3157](../../../public/photos-ref/IMG_3157.jpg), [IMG_3158](../../../public/photos-ref/IMG_3158.jpg) and [IMG_3159](../../../public/photos-ref/IMG_3159.jpg) look through a crossing towards the same pool gate, signs, barred windows and planted margins as [IMG_3164](../../../public/photos-ref/IMG_3164.jpg). The two rows of square clay pavers, aggregate margins, channel drain, white arch reveals with projecting bands and suspended lantern are visible. The patterned red floor meets the margins from the side. The camera pins are unsolved. Matching this crossing to the two side mouths of `6266601UF1366N_part3`, the dimensions and the view back up the lane are inferred. The existing Juan Gris wall stays closed. Its climber is inferred. Neither the registry nor the surveyed levels change.
+
+### Surface repairs after independent verification
+
+The [failed review](https://github.com/daveyboyc/villacana-venture/pull/814#issuecomment-8222898735) found a ridge across the through floor. The approaches now share the estimated drop to NP3. The centre of the crossing sits 40 cm below the Base terrain and retains its crossfall. Only the final 1.6 m at the side opening ease down to the unchanged NP3 datum. The channel and each bar follow the grade across the lane.
+
+The four-column return along the closed Juan Gris wall and the east paving between the tun-005 and tun-006 arch chords are inferred. Their edges follow the existing buildings and patio returns. No new access is assumed. Run `node scripts/check_afterlight_walks.cjs tunnels` to sample the through tiles, check the backing at the turn and along the east approach, and measure drain clearance.
+
+### Matched portrait renders
+
+Before is the rejected head `353ea80c`. After is the repaired branch with `c89ab0d7` and the index-only update `35c80abb` integrated. The same Chromium Performance profile, 390 × 844 touch viewport, DPR 1 and midday light were used for both. Each row gives the `pose` value for `/afterlight?cam=H1&t=midday`. These are camera comparisons. The original phone line remains unconfirmed.
+
+| View and pose | Before | After |
+| --- | --- | --- |
+| Crossing towards tun-004 `-185.6,-2.6,-119,-18` | ![Before, Crossing towards tun-004](tun-005/ridge-before.jpg) | ![After, Crossing towards tun-004](tun-005/ridge-after.jpg) |
+| Juan Gris turn `-194.747,-10.683,12,-25` | ![Before, Juan Gris turn](tun-005/turn-before.jpg) | ![After, Juan Gris turn](tun-005/turn-after.jpg) |
+| East exit towards tun-006 `-183,-4.2,59,-6` | ![Before, East exit towards tun-006](tun-005/exit-before.jpg) | ![After, East exit towards tun-006](tun-005/exit-after.jpg) |
+| Drain across the slope `-191.086,-4.719,148,-39` | ![Before, Drain across the slope](tun-005/drain-before.jpg) | ![After, Drain across the slope](tun-005/drain-after.jpg) |
+| David’s inward view `-191.8,-5.6,144,-3` | ![Before, David’s inward view](tun-005/in-before.jpg) | ![After, David’s inward view](tun-005/in-after.jpg) |
+| David’s reverse view `-188.6,-1.2,-36,-3` | ![Before, David’s reverse view](tun-005/out-before.jpg) | ![After, David’s reverse view](tun-005/out-after.jpg) |
+| East entrance `-178.7,-6.85,-122,-4` | ![Before, East entrance](tun-005/east-before.jpg) | ![After, East entrance](tun-005/east-after.jpg) |
+| West entrance `-191.3,0.6,59,-4` | ![Before, West entrance](tun-005/west-before.jpg) | ![After, West entrance](tun-005/west-after.jpg) |
+| Pool entrance `-186.2,3.1,-31,-4` | ![Before, Pool entrance](tun-005/pool-before.jpg) | ![After, Pool entrance](tun-005/pool-after.jpg) |
+| Through passage `-184,-3.5,-122,-4` | ![Before, Through passage](tun-005/long-before.jpg) | ![After, Through passage](tun-005/long-after.jpg) |
 
 Check both midday portraits in Afterlight with `cam=H1`, looking in at `pose=-191.8,-5.6,144,-3` and out at `pose=-188.6,-1.2,-36,-3`. Also check along the passage from both ends and from the pool alley. Preserve both short west arch supports and the through walk in each direction.
