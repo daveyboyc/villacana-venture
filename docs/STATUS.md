@@ -9,6 +9,10 @@ Updated 29 December 2026. The coordinator is not scheduled yet.
 
 [Draft #807](https://github.com/daveyboyc/villacana-venture/pull/807) shares Elena’s tunnel components with the placed passages. The [inventory and checks](reviews/tunnel-kit/README.md) distinguish registry outlines from confirmed photo identities. The first review returned the draft for fixes to passage shadows, Silvia’s approaches and the six bare interiors. The revised fittings and approach grades are inferred. No area grade or access approval changes.
 
+## North Pool, Calle Isabel gate · #802
+
+[Draft #802](https://github.com/daveyboyc/villacana-venture/pull/802) builds the iron gate, creeper wall and steps in the pool's north-east corner, and keeps the lawn and path drawn as you walk there. The corner house has its photographed shutters, bays and balcony, and the north row's private patios are closed to visitors. [Photos beside before and after](reviews/north-isabel-gate-802/README.md). Positions are estimated and the lane floor is inferred. No change to the area grade.
+
 ## North Pool alley gate · #801
 
 [Draft #801](https://github.com/daveyboyc/villacana-venture/pull/801) builds the arched gate, tiled lane and stone apron where the north alley meets the pool. [Photos beside before and after](reviews/north-alley-801/README.md). Positions are estimated. No change to the area grade.

@@ -21,6 +21,8 @@ export interface Opening {
   hood?: boolean;
   /** Shallow iron balcony rail across the opening. */
   rail?: boolean;
+  /** Red clay sill or balcony floor in place of white. */
+  clay?: boolean;
 }
 export interface Front {
   id: string;
