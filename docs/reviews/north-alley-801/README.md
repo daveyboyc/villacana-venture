@@ -7,7 +7,7 @@ Open [the alley](https://daveyboyc.github.io/villacana-venture/pilot.html?cam=NP
 | Photo | Before and after, same camera |
 | --- | --- |
 | IMG_3165, IMG_3166 | ![Alley](alley.jpg) |
-| IMG_3167, IMG_2204 | ![Apron and roof](pool-side.jpg) |
+| IMG_3167, then the gate from the pool path (no photo from there) | ![Apron and pool side](pool-side.jpg) |
 
 Photo first, then before, then after. The eye-level cameras are matched by eye. IMG_3164 to IMG_3167 are not solved.
 
