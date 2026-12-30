@@ -6,9 +6,9 @@
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 807,
-  "photosCitedByModel": 342,
-  "modelFeaturesWithPhotoCitations": 520
+  "features": 809,
+  "photosCitedByModel": 344,
+  "modelFeaturesWithPhotoCitations": 522
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "nodes": [
@@ -3149,6 +3149,31 @@
    "evidence": [
     "IMG_2331.jpg",
     "IMG_2332.jpg"
+   ]
+  },
+  {
+   "id": "eva_east_fronts.json:eva-58",
+   "name": "Calle Eva · house 58, lane side and garden entrance",
+   "kind": "reference feature",
+   "source": "Estimated. IMG_2788 locates the numbered entrance and shuttered projecting bay beside the planted flank in IMG_2677. Wall openings, private return and planting partly obscured. Keep the registry footprint and grade.",
+   "evidence": [
+    "IMG_2336.jpg",
+    "IMG_2504.jpg",
+    "IMG_2677.jpg",
+    "IMG_2788.jpg",
+    "IMG_2785.jpg"
+   ]
+  },
+  {
+   "id": "eva_east_fronts.json:eva-east-gate-view",
+   "name": "Eva · view through the Middle Pool gate",
+   "kind": "reference feature",
+   "source": "Estimated sightline in E2 only. Register the existing west block as a distant backdrop. The hedge and pool edge screen the lower storey. Window spacing and apparent depth are uncertain. MP1 owns the actual pool on crossing.",
+   "evidence": [
+    "IMG_2340.jpg",
+    "IMG_2504.jpg",
+    "IMG_2677.jpg",
+    "IMG_2788.jpg"
    ]
   },
   {
@@ -18601,6 +18626,12 @@
   },
   {
    "from": "photo:IMG_2336.jpg",
+   "to": "eva_east_fronts.json:eva-58",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2336.jpg",
    "to": "eva_walled_lawn.json:eva-walled-lawn",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -18703,6 +18734,12 @@
   {
    "from": "photo:IMG_2340.jpg",
    "to": "middle_pool.json:middle-pool-east-gateway",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2340.jpg",
+   "to": "eva_east_fronts.json:eva-east-gate-view",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -22170,6 +22207,18 @@
    "to": "street:teodoro-rojo",
    "relation": "camera-nearby",
    "gap": 1.5
+  },
+  {
+   "from": "photo:IMG_2504.jpg",
+   "to": "eva_east_fronts.json:eva-58",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2504.jpg",
+   "to": "eva_east_fronts.json:eva-east-gate-view",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2504.jpg",
@@ -27018,6 +27067,18 @@
   },
   {
    "from": "photo:IMG_2677.jpg",
+   "to": "eva_east_fronts.json:eva-58",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2677.jpg",
+   "to": "eva_east_fronts.json:eva-east-gate-view",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2677.jpg",
    "to": "eva_lane.json:eva-lane-east",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -29659,6 +29720,12 @@
    "angleOffset": 0.0
   },
   {
+   "from": "photo:IMG_2785.jpg",
+   "to": "eva_east_fronts.json:eva-58",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2786.jpg",
    "to": "street:eva",
    "relation": "camera-nearby",
@@ -29717,6 +29784,18 @@
    "relation": "possibly-in-view",
    "distance": 25.4,
    "angleOffset": 15.5
+  },
+  {
+   "from": "photo:IMG_2788.jpg",
+   "to": "eva_east_fronts.json:eva-58",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2788.jpg",
+   "to": "eva_east_fronts.json:eva-east-gate-view",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2789.jpg",
