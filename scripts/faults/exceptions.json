@@ -1,1 +1,17 @@
-[]
+[
+  {
+    "name": "North Pool no-dogs sign on the west wall",
+    "id": "elena support NP5-sign@-184.049,0.535,13.06~0.19x0.21x0.13 foot -184.048,0.535,13.062",
+    "reason": "IMG_2204 and IMG_2206 show the round sign fixed flat to the curved white wall, 0.6 m up. check_west_path.cjs checks it lies within 30 mm of the wall face."
+  },
+  {
+    "name": "North Pool west terrace stair stays closed",
+    "id": "elena lost @-190,17.6 ebe23965bb1a4cc3",
+    "reason": "The tiled stair in IMG_2204 and IMG_2206 serves private house terraces. The coordinator's brief for #815 keeps the terrace and its stair closed. On main four cells of the treads, 0.64 m², could be reached."
+  },
+  {
+    "name": "North Pool west house garden gate stays closed",
+    "id": "elena lost @-190,25.2 06d009bb1bbaa0db",
+    "reason": "IMG_2206 shows a dark railing between the end of the curved wall and the walled patio, in front of a private patio. The path runs past it."
+  }
+]

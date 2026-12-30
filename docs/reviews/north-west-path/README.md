@@ -33,7 +33,12 @@ The terrace outline has not moved and no `data/` file changes, so the placement 
 
 ## Closed on purpose
 
-The terrace and its stair stay closed. The west house's garden and the walled patio stay closed.
+The terrace and its stair are closed from every side. On main the fault check could reach four cells of the stair, 0.64 m², but not the terrace itself. The west house's garden and the walled patio stay closed.
 
 The lawn south of the deck, behind the hibiscus hedge, is **not** part of this. It looked like the same dead band. In Afterlight a continuous hedge and a white wall stand between it and the path, and most of it is drawn as bare earth. IMG_2206 and IMG_2208 show gaps in the hedge there, so it needs the hedges and that wall retraced first.
 
+## Checks
+
+- `scripts/check_west_path.cjs` walks the path, checks the wall, sign and floor finishes, and scans the whole terrace to confirm it is closed. It runs with the Afterlight walks.
+- `npm run check:afterlight` flagged three new items, all intended and recorded in `scripts/faults/exceptions.json`: the sign is fixed to the wall rather than standing on the ground, the terrace stair is closed, and the west house's garden gate is closed. A reviewer should judge those three.
+- Results for the exact revision are in the checkpoint and comments on #815.
