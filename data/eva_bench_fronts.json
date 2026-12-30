@@ -40,9 +40,10 @@
       "name": "Eva east · hotel glimpsed above the far end",
       "building": "6465301UF1366N_part4",
       "edges": [11,12,13],
+      "omitPorch": "6364501UF1366S_part5:4",
       "openings": [],
       "evidence": ["IMG_3006.jpg","IMG_3007.jpg"],
-      "trust": "Estimated view only. Use X3 section 5C's southwest hotel plane, roof and balcony rhythm beyond the lane. No additional building in X3 or change to Picasso."
+      "trust": "Estimated view only. Use X3 section 5C's southwest hotel plane, roof and balcony rhythm beyond the lane. IMG_3006 and IMG_3007 have no projecting tiled porch over the far path. No additional building in X3 or change to Picasso."
     }
   ]
 }

@@ -12,7 +12,7 @@ import { buildMotes } from "../../scene/motes";
 import type { World } from "../../scene/world";
 import { axis, local } from "./views";
 import { Planting } from "./planting";
-import { benchEdges, benchFronts } from "./bench";
+import { benchEdges, benchFronts, lanePorch } from "./bench";
 import { addFronts, authored, gateBlock } from "./fronts";
 import { gateway } from "../../../../data/middle_pool.json";
 import { middleGateSign } from "../../../middle-pool";
@@ -102,7 +102,7 @@ export async function buildEva(
   }
   sheet(
     -56,
-    92,
+    112, // Continue the existing turf under the distant hotel elevation.
     -46,
     116,
     new T.MeshStandardMaterial({
@@ -126,6 +126,8 @@ export async function buildEva(
   sheet(12.35,16.77,-.92,-.645,stone,.43);
   sheet(16.77,21.61,-.92,-.6,oct,.24);
   sheet(18.45,30.6,.6,.69,stone,.4);
+  sheet(21.61,22.4,-1.07,-.6,oct,.24);
+  sheet(22.4,30.5,-.69,-.6,stone,.4);
   sheet(15.95,16.68,.645,3.61,square,.43);
   // Retain registry footprints and holes. Avoid generic garden/gate generation.
   for (const b of map.buildings) {
@@ -222,7 +224,7 @@ export async function buildEva(
   }
   const leaves = new T.MeshStandardMaterial({ vertexColors: true, side: T.DoubleSide });
   const shade = paint(0x314324);
-  function bed(a: number, b: number, d: number, tall: boolean, across = false) {
+  function bed(a: number, b: number, d: number, tall: boolean, across = false, flush = false) {
     const plants = new Planting(Math.round(100*a + 1000*d));
     const count = Math.ceil((b - a) / 0.7),
       step = (b - a) / count;
@@ -241,7 +243,8 @@ export async function buildEva(
         r = 0.025,
       ) =>
         box(name, s, z, across ? l : w, height, across ? w : l, base, mat, r);
-      part("planter", step + 0.01, 0.66, h + 0.16, -0.16);
+      // The level returns can meet flush. Keep the old overlap on sloping beds.
+      part("planter", step + (flush ? 0 : 0.01), 0.66, h + 0.16, -0.16).userData.bedAxis = across ? "z" : "x";
       // IMG_2727/2732. The white return rounds away at the top. Keep the
       // soil and hedge 35 mm inside each open end. Internal joints retain
       // their original overlap and all three parts share the same grade.
@@ -249,13 +252,13 @@ export async function buildEva(
       const end = i === count - 1 ? 1 : 0;
       const along = across ? "z" : "x";
       const inset = 0.03;
-      const trim = inset + 0.04; // The hedge overlaps its neighbour by 8 cm.
+      const trim = inset + (flush ? 0 : 0.04); // The hedge overlaps its neighbour by 8 cm.
       const dirt = part("soil", step - inset * (start + end), 0.51, 0.035, h - 0.026, soil);
-      const length = step + 0.08 - trim * (start + end);
+      const length = step + (flush ? 0 : 0.08) - trim * (start + end);
       const core = mesh(
         "hedge",
-        new RoundedBoxGeometry(across ? .45 : length, .58, across ? length : .45, 1, .065),
-        shade, s, grade(s,z)+h+.41, z,
+        new RoundedBoxGeometry(across ? .45 : length, flush ? .70 : .58, across ? length : .45, 1, .065),
+        shade, s, grade(s,z)+h+(flush ? .35 : .41), z,
       );
       dirt.position[along] += inset * (start - end) / 2;
       core.position[along] += trim * (start - end) / 2;
@@ -269,8 +272,8 @@ export async function buildEva(
   bed(-1.92, -0.68, -1.43, false);
   bed(2.4, 12.35, -1.02, true);
   bed(2.4, 14.8, 1.02, true);
-  bed(1.35, 3.58, 14.46, true, true);
-  bed(14.13, 18.64, 3.91, true);
+  bed(1.35, 3.58, 14.46, true, true, true);
+  bed(14.13, 18.64, 3.91, true, false, true);
   bed(18.45, 30.6, 1, true);
   bed(33.25, 41.8, 1, true);
   bed(22.4, 30.5, -1, true);
@@ -306,6 +309,7 @@ export async function buildEva(
     box("seat", center, 1.02, 1.49, 0.47, 0.73, -0.07);
     box("back", center, 1.24, 1.49, 0.7, 0.27, 0.35, white, 0.08);
     box("crest", center, 1.24, 0.85, 0.26, 0.27, 0.91, white, 0.12);
+    if (center === 17.57) continue; // Panel in bench.ts follows IMG_2787.
     box("glaze", center, 1.1, 0.25, 0.25, 0.025, 0.675, paint(0x356d94));
     box(
       "inlay",
@@ -414,12 +418,14 @@ export async function buildEva(
   const plan = map as unknown as Skeleton;
   addFronts(group, plan, grade);
   benchFronts(group, plan, grade);
+  const fronts = new Set([...authored, ...benchEdges]);
   await dressHouses(
     group,
     plan,
     plan.buildings.filter((b) => b.id !== gateBlock && group.getObjectByName(b.id)),
     () => 0, // each block starts 1 m below its floor
-    new Set([...authored,...benchEdges]),
+    fronts,
+    new Set([...fronts, lanePorch]),
   );
   bindCoastMaterials(group);
   group.add(new T.HemisphereLight(0xfffaff, 0xe4caa8, 1.8));

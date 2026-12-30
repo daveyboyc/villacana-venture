@@ -12,16 +12,16 @@ const server = await createServer({
     name: "eva-geometry",
     enforce: "pre",
     // Keep real terrain, rounded planter generation and placement. Skip
-    // texturing, decorative house details and particles in headless Node.
+    // texturing, lanterns, decorative house details and particles in headless Node.
     resolveId(id, importer) {
       if (importer?.endsWith("/areas/E2/index.ts") &&
-        ["../../../materials","../P2/houses","../P2/materials","../../scene/motes","./materials"].includes(id))
+        ["../../../middle-pool","../../scene/streetLanterns","../../../materials","../P2/houses","../P2/materials","../../scene/motes","./materials"].includes(id))
         return "\0eva-materials";
     },
     load(id) {
       if (id === "\0eva-materials") return `
         export const clay = () => undefined, surfaceTexture = () => null,
-          dressHouses = clay, bindCoastMaterials = clay, buildMotes = clay;`;
+          middleGateSign = surfaceTexture, addEvaPosts = clay, dressHouses = clay, bindCoastMaterials = clay, buildMotes = clay;`;
     },
   }],
 });
@@ -58,8 +58,10 @@ try {
   }
   let ends = 0, soilLeaks = 0, hedgeLeaks = 0;
   for (const rim of rims) {
-    const across = Math.abs(rim.position.z) > 40;
-    const axis = across ? "z" : "x", side = across ? "x" : "z";
+    // A transverse return now also sits by the bench near d=0.
+    const axis = rim.userData.bedAxis;
+    assert.ok(axis === "x" || axis === "z", "Missing planter axis");
+    const across = axis === "z", side = across ? "x" : "z";
     rim.geometry.computeBoundingBox();
     const { x: width, z: depth, y: height } = rim.geometry.boundingBox.getSize(new Vector3());
     const length = across ? depth : width;
@@ -83,7 +85,7 @@ try {
     }
   }
   console.log({sections:rims.length, ends, soilLeaks, hedgeLeaks, triangles});
-  assert.equal(ends, 20);
+  assert.equal(ends, 24); // Ten original beds and the two sides behind the bench.
   assert.equal(hedges.length, rims.length);
   assert.equal(soil.length, rims.length + 2); // Two separate vine tubs.
   assert.equal(soilLeaks + hedgeLeaks, 0, "Planting crossed a rounded Eva return");

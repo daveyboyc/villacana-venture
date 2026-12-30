@@ -6,6 +6,7 @@ import { Front } from "./fronts";
 import { local } from "./views";
 
 const [houses, flank, distant] = plan.rows;
+export const lanePorch = distant.omitPorch!;
 export const benchEdges = plan.rows.flatMap((row) => row.edges.map((i) => row.building + ":" + i));
 const v = (x: number, y: number, z: number) => new T.Vector3(x, y, z);
 const iron = 0x453c35;
@@ -35,7 +36,6 @@ class BenchFront extends Front {
       0xfffdf9,
       new T.Matrix4().makeTranslation(0, 0, -0.003),
     );
-    this.box(x, y + 0.064, 0.026, 1, 0.134, 0.059);
     this.face();
   }
 
@@ -54,7 +54,7 @@ class BenchFront extends Front {
         this.rod(trunk.clone().add(offset), crown.clone().add(offset), 0.031, [0x90704a, 0x936e59, 0x79703e][k % 3]);
       }
     }
-    this.finish(group, houses.id, "eva-strelitzia-trunks", true);
+    this.finish(group, houses.id, "eva-strelitzia-bush-stems", true);
     for (let i = 0; i < 42; i++) {
       const angle = i * 2.4,
         side = i % 2 ? 1 : -1;
@@ -98,6 +98,32 @@ class BenchFront extends Front {
     this.finish(group, houses.id, "eva-strelitzia-leaves");
   }
 
+  // Four painted ceramic squares under the bench crest in IMG_2787.
+  tile(group: T.Group, s: number, y: number) {
+    this.face(s, 1.105, Math.PI);
+    this.box(0, y, 0.009, 0.259, 0.259, 0.02, 0xd6c7a8);
+    for (const dx of [-0.064, 0.064])
+      for (const dy of [-0.064, 0.064]) {
+        this.box(dx, y + dy, 0.021, 0.124, 0.124, 0.007, 0xfff9e8);
+        for (let i = 0; i < 8; i++) {
+          const a = (i * Math.PI) / 4;
+          this.box(
+            dx + 0.039 * Math.cos(a),
+            y + dy + 0.039 * Math.sin(a),
+            0.026,
+            0.04,
+            0.021,
+            0.005,
+            i % 2 ? 0xe1a73a : 0x1b4d95,
+            a,
+          );
+        }
+        this.box(dx, y + dy, 0.027, 0.027, 0.027, 0.007, 0x194072, Math.PI / 4);
+      }
+    this.face();
+    this.finish(group, houses.id, "eva-azulejo");
+  }
+
   // Only the visible southwest elevation in the distance. Same endpoints,
   // roof and three projecting gallery levels as X3/architecture.ts §5C.
   hotel(group: T.Group, map: Skeleton) {
@@ -107,7 +133,7 @@ class BenchFront extends Front {
     const len = Math.hypot(a - x, b - z),
       w = (len - 1.6) / 11;
     this.face(x, z, Math.atan2(z - b, a - x));
-    this.box(len / 2, 5.905, -0.24, len, 13.81, 0.48);
+    this.box(len / 2, 6.43, -0.24, len, 12.76, 0.48);
     for (const y of [3.56, 6.41, 9.26]) {
       this.box(len / 2, y - 0.12, 0.825, len, 0.24, 1.65);
       this.box(len / 2, y + 0.96, 1.59, len, 0.072, 0.063, iron);
@@ -115,7 +141,9 @@ class BenchFront extends Front {
         const u = 0.8 + j * w;
         this.box(u, y + 1.4, 0.82, 0.16, 2.8, 1.64);
         if (j === 11) break;
-        this.box(u + w / 2, y + 1.13, 0.04, w - 0.62, 2.26, 0.082, 0x3a3631);
+        this.box(u + w / 2, y + 1.13, 0.04, w - 0.62, 2.26, 0.082, 0x81746d);
+        this.box(u + w / 2, y + 1.13, 0.095, 0.084, 2.26, 0.04, iron);
+        this.box(u + w / 2, y + 2.16, 0.095, w - 0.62, 0.12, 0.04, 0xa48c74);
         for (let k = 1; k < 10; k++) this.box(u + (w * k) / 10, y + 0.48, 1.59, 0.043, 0.96, 0.041, iron);
       }
     }
@@ -139,13 +167,20 @@ export function benchFronts(group: T.Group, map: Skeleton, grade: (s: number, d:
   f.vine(-5.91, -0.23, -4.27, 3.38, 1.52, 0x982670);
   f.vine(-2.6, -0.22, -4.31, 2.93, 1.38, 0x723f82);
   f.vine(-9.22, -0.2, -7.51, 2.38, 1.28, 0);
+  f.vine(-14.34, -0.2, -7.44, 2.28, 1.18, 0x892e73);
   f.vine(-16.94, -0.18, -7.47, 2.8, 1.52, 0);
   f.vine(-21.04, -0.18, -7.47, 3.23, 1.66, 0xb72a69);
   f.vine(-25.01, -0.18, -7.47, 3.75, 1.9, 0x982765);
-  f.finish(group, houses.id, "eva-bench-climbers");
+  // IMG_3005/6: flowering growth carries on beyond the trimmed hedge.
+  f.vine(-33.05, -0.2, -7.22, 3.48, 1.82, 0x992876);
+  f.vine(-35.83, -0.2, -3.94, 2.65, 1.35, 0x84236a);
+  f.face();
+  f.vine(39.74, -0.17, -0.94, 3.33, 1.15, 0xbd3779);
+  f.finish(group, houses.id, "eva-garden-climbers");
   f.face();
   const [s, d] = houses.clump!;
   f.strelitzia(group, grade(s, d));
+  f.tile(group, 17.57, grade(17.57, 1.1) + 0.8);
   const [x, z] = flank.cover!;
   f.cover(x, grade(x, z) + 0.005, z);
   for (const [p, q] of [
