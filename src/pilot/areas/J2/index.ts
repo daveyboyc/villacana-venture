@@ -1,5 +1,5 @@
 import { baseLayer } from "../../coverage/baseLoader";
-import { poolSteps, shopFront } from "../../coverage/poolFamilies";
+import { clubhouse, mainFittings, poolSteps, shopFront } from "../../coverage/poolFamilies";
 import { LOWER_POOL_Y, POOL_TERRACE_ID, poolTerraceRing } from "../../../pool-levels";
 import { batchJorgePosts } from "../../scene/streetLanterns";
 import * as THREE from "three";
@@ -18,6 +18,7 @@ import { bindCoastMaterials } from "../P2/materials";
 import { buildMotes } from "../../scene/motes";
 import { toLocal, type P2 } from "../../util/geom";
 import { at, axis } from "./views";
+import { streetMedian } from "../P2/flight";
 import type { World } from "../../scene/world";
 
 const g = data.guillermoPaving;
@@ -65,12 +66,7 @@ function profile(stage: THREE.Scene) {
   };
   // The reference upper envelope also samples the nearby bank. Fit the
   // isolated lane to median street samples instead, preserving the .32 lift.
-  const median = (start: number) =>
-    Array.from({ length: 9 }, (_, i) =>
-      siteYStreet(...at(g.along, start + i)),
-    ).sort((a, b) => a - b)[4] + 0.32;
-  const inland = median(-25),
-    foot = median(-3);
+  const inland = streetMedian(-g.to), foot = streetMedian(-3);
   const north = (d: number) =>
     THREE.MathUtils.lerp(
       inland,
@@ -395,7 +391,7 @@ export async function buildJorge(
   bindCoastMaterials(group);
   group.add(new THREE.HemisphereLight(0xfffaff, 0xe4caa8, 1.8));
   scene.add(group);
-  const base = baseLayer(group, [poolSteps, shopFront(group), {
+  const base = baseLayer(group, [poolSteps, mainFittings, clubhouse, shopFront(group), {
     id: "seaward-lane-trees", standardMaterials: true,
     async build(stage, _solids, shared) {
       const { laneTrees } = await import("../../coverage/coastTrees");

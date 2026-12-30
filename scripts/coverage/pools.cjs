@@ -43,6 +43,25 @@ async function check(region) {
       if (world.terrainY(x, z) > LOWER_POOL_Y + 1) covered++;
     }
     assert(covered > 0, "upper walk preserved");
+
+    // #806. A single high neighbour lifted a triangle between grid
+    // vertices. Compare actual surfaces across the walkable western rim.
+    const patch = scene.getObjectByName("base-walk-ground");
+    const slabs = one("main-toddler-deck");
+    const ray = new Raycaster(new Vector3(), new Vector3(0,-1,0));
+    const gap = (x, z) => {
+      ray.ray.origin.set(x, 3, z);
+      const deck = ray.intersectObject(slabs)[0];
+      if (!deck || !walkable(x,z)) return false;
+      const hit = ray.intersectObject(patch)[0];
+      assert(hit && hit.point.y < deck.point.y, "terrain through deck " + [x,z,hit?.point.y,deck.point.y]);
+      return true;
+    };
+    for (const z of [93.43,93.63]) assert(gap(-32.37,z), "missing west deck sample " + z);
+    let samples = 0;
+    for (let j = 0; j <= 20; j++) for (let k = 0; k <= 30; k++)
+      if (gap(-34.37+j/5, 89.43+k/5)) samples++;
+    assert(samples > 100, "west deck samples " + samples);
     // #803. No curved flight in the shader, pair of rail sockets or ghost
     // collision on the disputed shoulder. Keep the basin itself excluded.
     const { middle } = await import("/src/pilot/scene/poolPlan.ts");
@@ -111,15 +130,19 @@ async function check(region) {
       for (const dx of [-1.2, 0, 1.2]) for (const dz of [-1.2, 0, 1.2]) {
         assert(Math.abs(world.terrainY(x + dx, z + dz) - 0.035) < 0.001, "porch ground");
       }
-      assert(walkable(x, z + 4), "porch bypass");
+      // #802 closes the private plinth containing the old bypass sample.
+      // Check the same point and the public route below the hedge.
+      const { isabelClosed } = await import("/src/pilot/areas/NP4/plan.ts");
+      assert(isabelClosed(x,z+4) && !walkable(x,z+4), "private porch");
+      assert(walkable(-166.5,11) && walkable(-171,11.6), "public porch bypass");
     }
     if (region === "eva" || region === "elena") {
       const a = blocked("eva-tree-0"), b = blocked("eva-tree-1");
       assert(Math.abs(a[0] + 73.779) < 0.001 && Math.abs(b[1] - 64.762) < 0.001, "Eva world transform");
     }
-    if (region === "coast" || region === "elena") {
+    if (region !== "eva") {
       for (const n of [6, 7, 8, 12, 13, 14]) blocked("main-pool-" + n);
-      blocked("main-pool-pine");
+      if (region !== "jorge") blocked("main-pool-pine"); // distant backdrop at (34.2, 32.1)
       const ring = map.pools.find(p => p.id === "main").ring;
       const toddler = map.pools.find(p => p.id === "toddler").ring;
       const water = one("main-pool-water");
@@ -162,6 +185,12 @@ async function check(region) {
       for (let j = 0; j < mat.count; j++) gap = Math.min(gap, nearestWall(mat.getX(j), mat.getZ(j), [ring]).d);
       assert(gap < 0.004, "turf between runner and coping");
       assert(named("clubhouse-glazing").length && named("clubhouse-blue-awning").length === 3, "clubhouse front");
+      let calls = 0;
+      group.traverse(o => {
+        if (o.userData.baseFamily === "main-pool-clubhouse")
+          o.traverseVisible(child => { if (child.isMesh) calls++; });
+      });
+      assert(calls > 0 && calls <= 20, "clubhouse draw batches " + calls);
       for (const pane of named("clubhouse-glazing")) {
         const {x,z} = pane.getWorldPosition(new Vector3());
         assert(!walkable(x,z), "walk through glazing");
@@ -185,8 +214,6 @@ async function check(region) {
         const forward = one(name).getWorldDirection(new Vector3());
         assert(forward.x * hit.n[0] + forward.z * hit.n[1] > 0.98, name + " faces water");
       }
-    }
-    if (region !== "eva") {
       const { flight } = await import("/src/pilot/areas/P2/flight.ts");
       const { accessSection, LOWER_POOL_Y } = await import("/src/pool-levels.ts");
       const { siteY } = await import("/src/terrain.ts");
@@ -199,18 +226,41 @@ async function check(region) {
         const y = siteY(...c) + 0.06 + LOWER_POOL_Y * j / flight.count;
         assert(hit && Math.abs(hit.point.y-y) < 0.001, "tread height " + j);
         assert(!walkable(...l), "east stair wall " + j);
-        if (walkable(...r)) {
-          // Only the upper lane may overlap in plan. Check that no wall
-          // crosses it and that a visitor cannot step off onto the flight.
-          const top = new Raycaster(new Vector3(r[0]+0.08*(r[0]-c[0]), 3, r[1]+0.08*(r[1]-c[1])), new Vector3(0,-1,0))
-            .intersectObject(one("enrique-cheeks"))[0];
-          const { at } = await import("/src/pilot/areas/J2/views.ts");
-          const toe = at(138.14, -23.35); // legal landing in check_pool_approaches
-          const lane = world.groundY(...r);
-          assert(region === "jorge" && !world.onBase(...r) && lane-y > 2 &&
-            top && top.point.y < lane && !walkable(...c) && walkable(...toe) &&
-            !world.canStep(...r,...toe) && !world.canStep(...toe,...r),
-            "separate upper lane at west wall " + j);
+        assert(!walkable(...r), "west stair wall " + j);
+      }
+      if (region === "elena") {
+        const { at } = await import("/src/pilot/areas/J2/views.ts");
+        for (const [x,z] of [at(135.72,-33.15), at(137.85,-33.15), at(135.72,-30)]) {
+          const hit = down(x,z,[steps]);
+          assert(walkable(x,z) && hit && Math.abs(hit.point.y-world.groundY(x,z)) < 0.005,
+            "upper landing " + [x,z,hit?.point.y,world.groundY(x,z)]);
+        }
+      }
+      if (region === "jorge") {
+        // IMG_2777 and IMG_2765. Include both review cameras and the
+        // reported open toe. No planter, exposed aerial or rail in the way.
+        const { groundPatch } = await import("/src/pilot/groundPatch.ts");
+        const scene = new Scene();
+        groundPatch(scene)(world, -31.441, 103.069);
+        const patch = scene.getObjectByName("base-walk-ground");
+        const obstacles = [one("jorge-guillermo-planter"), one("enrique-cheeks"), one("enrique-rail")];
+        function support(x, z, mesh) {
+          const hit = down(x,z,[mesh]);
+          const y = world.groundY(x,z);
+          assert(walkable(x,z) && hit && Math.abs(hit.point.y-y) < 0.005,
+            "walking gap " + [x,z,mesh.name,hit?.point.y,y]);
+          const backing = down(x,z,[patch]);
+          assert(backing && backing.point.y < y, "aerial through steps " + [x,z,backing?.point.y,y]);
+          const obstruction = new Raycaster(new Vector3(x,3,z), new Vector3(0,-1,0)).intersectObjects(obstacles,false)[0];
+          assert(!obstruction, "blocked descent " + [x,z,obstruction?.object.name]);
+        }
+        support(-32.8,101.22,steps);
+        support(-31.441,103.069,steps);
+        support(-30.5643,104.583,one("main-pool-deck-tiles"));
+        for (let j = 10; j < flight.count; j++) {
+          const { c, l, r } = accessSection(flight,(j+0.5)/flight.count);
+          for (const side of [l,r]) for (const t of [0,0.32])
+            support(c[0]+(side[0]-c[0])*t,c[1]+(side[1]-c[1])*t,steps);
         }
       }
       assert(named("enrique-menu").length === 2, "two menus");

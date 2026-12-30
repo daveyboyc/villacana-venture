@@ -1,8 +1,8 @@
 import * as THREE from "three";
 import image from "../../public/map/ground.json";
 import { asset } from "../asset";
-import { bbox, pointInPoly } from "./util/geom";
-import { LOWER_POOL_Y, poolTerraceRing } from "../pool-levels";
+import { bbox, distToPolyline, pointInPoly } from "./util/geom";
+import { LOWER_POOL_Y, lowerPoolRing, poolTerraceRing } from "../pool-levels";
 import { underFlight } from "./areas/P2/flight";
 import { bindCoastMaterials } from "./areas/P2/materials";
 import type { World } from "./scene/world";
@@ -18,6 +18,8 @@ export function groundPatch(scene: THREE.Scene) {
   let backing: THREE.Object3D | undefined;
   const span = 48;
   const [west, north, east, south] = bbox(poolTerraceRing);
+  const rim = [...poolTerraceRing, poolTerraceRing[0]];
+  const guard = Math.SQRT2; // diagonal of one metre of the backing grid
   const cache = new Map<number, number>();
   const create = () => {
     const texture = new THREE.TextureLoader().load(asset(image.image));
@@ -62,10 +64,13 @@ export function groundPatch(scene: THREE.Scene) {
       // The terrace roof already supports the upper walk. Run the 1 m
       // sheet underneath its solid so interpolation cannot pull triangles
       // up the outside wall across the west ladder. Keep the stair cutout.
-      const underRoof = px >= west && px <= east && pz >= north && pz <= south &&
-        pointInPoly(px, pz, poolTerraceRing);
-      const underSteps = steps && underFlight(px, pz, 0.05);
-      position.setXYZ(i, px, (underRoof || underSteps ? LOWER_POOL_Y : y) - 0.035, pz);
+      const nearRoof = px >= west-guard && px <= east+guard && pz >= north-guard && pz <= south+guard;
+      // One high neighbour can lift the interior of a triangle through
+      // the deck. Pad on the lowered side only, leaving the street intact.
+      const underRoof = nearRoof && (pointInPoly(px, pz, poolTerraceRing) ||
+        (pointInPoly(px, pz, lowerPoolRing) && distToPolyline(px, pz, rim) <= guard));
+      const underSteps = steps && underFlight(px, pz, guard);
+      position.setXYZ(i, px, (underRoof || underSteps ? Math.min(y, LOWER_POOL_Y) : y) - 0.035, pz);
       const u = (px - image.minX) / (image.maxX - image.minX);
       const v = (image.maxZ - pz) / (image.maxZ - image.minZ);
       uv.setXY(i, u, v);

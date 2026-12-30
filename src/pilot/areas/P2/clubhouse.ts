@@ -1,5 +1,6 @@
 import { Mesh, MeshStandardMaterial } from "three";
 import map from "../../../../public/map/skeleton.json";
+import { batchStatic } from "../../../static-batch";
 import { centroid } from "../../../geom";
 import { addClubhouseFront, addMainPoolTerraces, addRoofFins } from "../../../main-pool";
 import { plasterMaterial } from "../../../materials";
@@ -29,4 +30,7 @@ export const poolFront: BaseFamily["build"] = (stage, _solids, shared) => {
     if (o.material === plaster) o.material = copy;
     o.material.onBeforeCompile = skyFill;
   });
+  // The whole front is fixed. Batch after fitting all faces, preserving
+  // the named originals for clearance probes and the lettered maps.
+  batchStatic(stage, 128);
 };

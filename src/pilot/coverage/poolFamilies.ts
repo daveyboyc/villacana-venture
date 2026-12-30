@@ -1,3 +1,4 @@
+import { treadFloor } from "../areas/P2/flight";
 import north from "../../../data/north_pool_frontages.json";
 import { smooth } from "../util/geom";
 import type { Group } from "three";
@@ -14,7 +15,7 @@ export const evaTrees = (lane?: Group): BaseFamily => ({
 });
 
 export const poolSteps: BaseFamily = {
-  id: "enrique-steps", standardMaterials: true,
+  id: "enrique-steps", standardMaterials: true, floor: treadFloor,
   async build(...args) {
     const { steps } = await import("../areas/P2/steps");
     await steps(...args);

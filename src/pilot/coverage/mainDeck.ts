@@ -9,7 +9,8 @@ import { nearestWall } from "../../water";
 import { surfaceGeometry } from "../../smooth-path";
 import { deckSlabCanvas } from "../../slice-ground";
 import { refine, siteYLowered } from "../../terrain";
-import { lowerPoolRing, lowerPoolHoles, LOWER_POOL_Y, poolAccess, POOL_TERRACE_ID, poolTerraceRing } from "../../pool-levels";
+import { lowerPoolRing, lowerPoolHoles, LOWER_POOL_Y, POOL_TERRACE_ID, poolTerraceRing } from "../../pool-levels";
+import { sections } from "../areas/P2/flight";
 import { skyFill } from "./picasso";
 import type { Skeleton, Vec2 } from "../../types";
 
@@ -98,13 +99,15 @@ function ground(polygons: Vec2[][][], metres: number, degrees = 0) {
 // The flight, post and basin are fixed inputs. No change to access rights.
 function landing(map: Skeleton, main: Vec2[]) {
   const post = map.props.find(p => p.id === "main-pool-12")!;
-  const foot = poolAccess.find(f => f.id === "main-pool-ramp")!.points.at(-1)!;
+  const foot = sections.at(-1)!;
   const { q, d } = nearestWall(post.x, post.z, [main])!;
   const dx = (q[0] - post.x) / d, dz = (q[1] - post.z) / d;
   const at = (along: number, toward: number): Vec2 =>
     [post.x - dz*along + dx*toward, post.z + dx*along + dz*toward];
   const half = lawnData.deck.band / 2;
-  const end = (foot[0]-post.x)*dx + (foot[1]-post.z)*dz;
+  // Carry the tiles past the entire skewed bottom riser, including
+  // the planter side. Projecting only the centre leaves a turf wedge.
+  const end = Math.min(...[foot.l, foot.r].map(([x,z]) => (x-post.x)*dx + (z-post.z)*dz)) - 1;
   const rect = (a: number, b: number, from: number) =>
     [at(a,from), at(b,from), at(b,d+half), at(a,d+half)];
   return {
@@ -129,7 +132,12 @@ export async function mainDeck(map: Skeleton, water: Vec2[][], shared: Set<objec
   // Continue turf under the eastern strelitzia and the outer life ring.
   const east = Math.max(x1, map.props.find(p => p.id === "main-pool-8")!.x) + 1;
   const extent: Vec2[] = [[x0-1,z0-1],[east,z0-1],[east,z1+1],[x0-1,z1+1]];
-  const dry = clipping.difference(clipping.intersection(lower, [extent]),
+  // IMG_2765 and IMG_2777. Carry the strip of turf seen straight
+  // down the steps along Guillermo, keeping the lawn paths clear.
+  const strip = clipping.difference(groundSurface("lawn-strip-guillermo")!.polys,
+    groundSurface("lawn-pink-paths")!.polys, groundSurface("lawn-inner-path")!.polys,
+    groundSurface("lawn-flagstone-apron")!.polys);
+  const dry = clipping.difference(clipping.intersection(lower, clipping.union([extent], strip)),
     ...[...water, ...buildings].map(r => [r]));
   const tiles = clipping.intersection(dry, [apron]);
   const slabs = clipping.difference(clipping.intersection(dry, region), tiles);
