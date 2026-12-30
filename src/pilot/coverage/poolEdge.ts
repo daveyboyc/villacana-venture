@@ -50,12 +50,12 @@ export const mainPool: BaseFamily["build"] = async (stage, solids, shared) => {
   for (const n of [6, 7, 8, 12, 13, 14, 15, 16, 17]) {
     const prop = map.props.find(p => p.id === "main-pool-" + n)!;
     const { id, kind, x, z } = prop;
-    const y = ground(x, z);
+    const y = ground(x, z) + 0.06;
     if (kind === "bird_of_paradise") {
       await plant(finish, shared, kind, id, x, y, z);
       solids.push(trunk(x, z, 0.36));
     } else if (kind === "pool_ladder") {
-      // Both rough markers miss the current ring by over two metres. Seat
+      // Two rough markers miss the current ring by over two metres. Seat
       // the rails on the nearest face, +Z into the water as in Base.
       const { q, n } = nearestWall(x, z, rings)!;
       place(finish, shared, await kitModel("/models/pool/ladder.glb"), id,
@@ -64,7 +64,7 @@ export const mainPool: BaseFamily["build"] = async (stage, solids, shared) => {
     } else if (kind === "life_ring") {
       const { q } = nearestWall(x, z, rings)!;
       place(finish, shared, await kitModel("/models/pool/life-ring.glb"), id,
-        x, y + (n === 14 ? 0.025 : 0.06), z, Math.atan2(q[0] - x, q[1] - z));
+        x, y, z, Math.atan2(q[0] - x, q[1] - z));
       solids.push(trunk(x, z, 0.35));
     }
   }

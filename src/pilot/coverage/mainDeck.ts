@@ -126,7 +126,9 @@ export async function mainDeck(map: Skeleton, water: Vec2[][], shared: Set<objec
   const lower = [lowerPoolRing, ...lowerPoolHoles];
   const { apron, mat } = landing(map, water[0]);
   const [x0,z0,x1,z1] = bbox([...region.flat(2), ...apron]);
-  const extent: Vec2[] = [[x0-1,z0-1],[x1+1,z0-1],[x1+1,z1+1],[x0-1,z1+1]];
+  // Continue turf under the eastern strelitzia and the outer life ring.
+  const east = Math.max(x1, map.props.find(p => p.id === "main-pool-8")!.x) + 1;
+  const extent: Vec2[] = [[x0-1,z0-1],[east,z0-1],[east,z1+1],[x0-1,z1+1]];
   const dry = clipping.difference(clipping.intersection(lower, [extent]),
     ...[...water, ...buildings].map(r => [r]));
   const tiles = clipping.intersection(dry, [apron]);

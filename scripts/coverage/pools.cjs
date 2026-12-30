@@ -6,7 +6,7 @@ async function check(region) {
   const { measureWorld } = await import("/scripts/boundary_world.ts");
   const { world } = await measureWorld(region);
   const { group, base, walkable } = world;
-  const { Box3, Scene, Vector3 } = await import("/node_modules/.vite/deps/three.js");
+  const { Box3, Raycaster, Scene, Vector3 } = await import("/node_modules/.vite/deps/three.js");
   const { nearestWall } = await import("/src/water.ts");
   const { default: map } = await import("/public/map/skeleton.json");
   const assert = (ok, label) => { if (!ok) throw Error(region + " " + label); };
@@ -64,6 +64,14 @@ async function check(region) {
     await base.mount();
     group.updateMatrixWorld(true);
     if (region === "elena") {
+      const { middleGatewayFrame } = await import("/src/middle-pool.ts");
+      const { at } = middleGatewayFrame();
+      for (const part of ["notice", "dog-rules", "scrolls"]) {
+        const { x, z } = one("middle-gate-" + part).position;
+        assert(!walkable(x, z), "gate fitting on solid " + part);
+      }
+      assert(base.blocked(...at(0.73, 0.8)), "folded leaf");
+      for (let j = -1; j <= 5; j++) assert(walkable(...at(0, j / 4)), "east gate " + j);
       blocked("north-pool-palm");
       const [x, z] = blocked("np-porch-dining-d");
       const dining = one("np-porch-dining-d");
@@ -82,12 +90,67 @@ async function check(region) {
       for (const n of [6, 7, 8, 12, 13, 14]) blocked("main-pool-" + n);
       blocked("main-pool-pine");
       const ring = map.pools.find(p => p.id === "main").ring;
+      const toddler = map.pools.find(p => p.id === "toddler").ring;
       const water = one("main-pool-water");
+      const dry = ["main-toddler-deck", "main-pool-deck-tiles", "main-pool-edge-mat", "main-deck-surround"].map(one);
+      const down = (x, z, meshes) => new Raycaster(new Vector3(x, 1, z), new Vector3(0, -1, 0))
+        .intersectObjects(meshes, false)[0];
+      const supports = [];
+      const foot = (x, y, z, radius) => {
+        const hit = down(x, z, dry);
+        assert(hit && Math.abs(hit.point.y - y) < 0.004, "unsupported fitting " + [x,y,z]);
+        assert(!walkable(x, z) && base.blocked(x,z), "clear through fitting " + [x,z]);
+        for (const other of supports) {
+          assert(Math.hypot(x-other.x, z-other.z) > radius + other.radius, "overlapping feet");
+        }
+        supports.push({x,z,radius});
+      };
+      for (const n of [6,7,8,12,13,14]) {
+        const { x,y,z } = one("main-pool-" + n).position;
+        foot(x, y, z, 0.36);
+      }
+      for (const [id, outline, x, z] of [["main", ring, -20,90], ["toddler", toddler, -9.66,83]]) {
+        const top = one(id + "-pool-water");
+        one(id + "-pool-coping");
+        one(id + "-pool-mosaic");
+        assert(!walkable(x,z) && outline.every(p => !walkable(...p)), id + " water exclusion");
+        assert(down(x,z,[top]) && !down(x,z,dry), id + " wet centre");
+        // Look inside the edge, where triangulation across an inlet is easiest to miss.
+        for (let j = 0; j < outline.length; j += 11) {
+          const [a,b] = outline[j], { n } = nearestWall(a,b,[outline]);
+          const px = a + n[0]*0.15, pz = b + n[1]*0.15;
+          assert(down(px,pz,[top]) && !down(px,pz,dry), id + " dry overlap at " + j);
+        }
+      }
+      const neck = nearestWall(...toddler.reduce((best, p) =>
+        nearestWall(...p, [ring]).d < nearestWall(...best, [ring]).d ? p : best), [ring]);
+      const [u,v] = nearestWall(...neck.q, [toddler]).q;
+      assert(down((u+neck.q[0])/2, (v+neck.q[1])/2, [dry[0]]), "dry neck");
+      const mat = dry[2].geometry.attributes.position;
+      let gap = Infinity;
+      for (let j = 0; j < mat.count; j++) gap = Math.min(gap, nearestWall(mat.getX(j), mat.getZ(j), [ring]).d);
+      assert(gap < 0.004, "turf between runner and coping");
+      assert(named("clubhouse-glazing").length && named("clubhouse-blue-awning").length === 3, "clubhouse front");
+      for (const pane of named("clubhouse-glazing")) {
+        const {x,z} = pane.getWorldPosition(new Vector3());
+        assert(!walkable(x,z), "walk through glazing");
+      }
+      if (region === "elena") {
+        for (const [x,z] of [[-4,99], [-5,83], [-16,76], [-30,91], [-20,104]]) {
+          const hit = down(x,z,dry);
+          assert(walkable(x,z) && hit && Math.abs(hit.point.y - world.groundY(x,z)) < 0.02, "deck access " + [x,z]);
+        }
+      }
       for (const n of [15, 16, 17]) {
         const name = "main-pool-" + n;
         const [x, z] = blocked(name);
         const hit = nearestWall(x, z, [ring]);
         assert(hit.d < 0.001 && one(name).position.y > new Box3().setFromObject(water).min.y, name + " on coping");
+        // Socket offsets from scripts/build_pool_kit.py, ladder().
+        for (const side of [-0.25, 0.25]) {
+          const p = one(name).localToWorld(new Vector3(side, 0, -0.53));
+          foot(p.x, p.y, p.z, 0.09);
+        }
         const forward = one(name).getWorldDirection(new Vector3());
         assert(forward.x * hit.n[0] + forward.z * hit.n[1] > 0.98, name + " faces water");
       }
@@ -101,6 +164,9 @@ async function check(region) {
       assert(!base.blocked((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), "passage");
     }
     base.leave();
+    assert(!named("main-toddler-basins").length && !named("main-toddler-deck").length &&
+      !named("clubhouse-glazing").length && !named("middle-gate-scrolls").length, "basin unload");
+    assert(!base.blocked(-30.06,100.33) && !base.blocked(-17.34,102.75), "ring unload");
     assert(!named("north-pool-palm").length && !named("eva-tree-0").length &&
       !named("main-pool-16").length && !named("enrique-menu").length, "cleanup");
     if (region === "elena") assert(world.terrainY(-167.4, 2.1) > 1, "porch datum cleanup");
