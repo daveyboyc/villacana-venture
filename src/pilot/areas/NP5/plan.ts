@@ -44,7 +44,7 @@ export const westOnly = (x: number, z: number) => near(x, z) &&
  * What the terrace is laid with (IMG_2204, IMG_2206). Both photos show lawn behind the hedge from the south end to the
  * head of the stair, a square-tiled terracotta patio under the dining set, and crazy paving in front of the balcony
  * house and on to the north. The edges run parallel to the house front. `a` is metres along it, `n` towards the pool.
- * Read against the stair head and the furniture, not surveyed: about 1 m along the view. The mapped terrace is
+ * Read against the stair head and the furniture, not surveyed: the two photos agree to 0.6 to 1.6 m. The mapped terrace is
  * shallower than photographed, so the lawn between stair and stone is 0.4 to 1.2 m deep here, against 1.2 to 2 m.
  */
 const turn = Math.PI / 6;
