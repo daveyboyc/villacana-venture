@@ -47284,7 +47284,17 @@
       "reviewIds": [],
       "reportIds": [],
       "modelDigest": "3fcce551c732b2f93eba692d0dd25a53df748d7e90ffd6edf5d35a947d1c83e5",
-      "contextDigest": "6952ed26a8dfd93b9654c66455e75323377de157fae2dc0d36d426013081f209"
+      "contextDigest": "6952ed26a8dfd93b9654c66455e75323377de157fae2dc0d36d426013081f209",
+      "photoEstimate": {
+       "id": "l3-625-arcade-dali-flower",
+       "was": "new",
+       "now": "75eb7da6c178fadd799a611ec1d7c4b0bad19892a1a54b4e871443e11972bf2f",
+       "status": "awaiting-field-correction",
+       "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+       "correctionRequest": "south-pool-arcade-inlays",
+       "reviewed": false,
+       "openFindings": []
+      }
      }
     },
     {
@@ -47301,7 +47311,17 @@
       "reviewIds": [],
       "reportIds": [],
       "modelDigest": "1fdcff677f1e61d3eb7312962360ea62a4a543de6c125210178a88ca9522bbb2",
-      "contextDigest": "6952ed26a8dfd93b9654c66455e75323377de157fae2dc0d36d426013081f209"
+      "contextDigest": "6952ed26a8dfd93b9654c66455e75323377de157fae2dc0d36d426013081f209",
+      "photoEstimate": {
+       "id": "l3-625-arcade-gate-flower",
+       "was": "new",
+       "now": "bbdac8e15f499254200d3e398fbe9d29e5db88305fbc574a1003f33066792e3d",
+       "status": "awaiting-field-correction",
+       "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+       "correctionRequest": "south-pool-arcade-inlays",
+       "reviewed": false,
+       "openFindings": []
+      }
      }
     },
     {
@@ -47427,7 +47447,17 @@
       "reviewIds": [],
       "reportIds": [],
       "modelDigest": "ee018e2edd141f3222f1036f7ce076bb964cc436256bbb49c55d29e8d607ac08",
-      "contextDigest": "6952ed26a8dfd93b9654c66455e75323377de157fae2dc0d36d426013081f209"
+      "contextDigest": "6952ed26a8dfd93b9654c66455e75323377de157fae2dc0d36d426013081f209",
+      "photoEstimate": {
+       "id": "l3-625-arcade-court-flower",
+       "was": "new",
+       "now": "59475af0005c66fcaaedced2f9484b608caf10b70d91b755e19833a6da40920b",
+       "status": "awaiting-field-correction",
+       "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+       "correctionRequest": "south-pool-arcade-inlays",
+       "reviewed": false,
+       "openFindings": []
+      }
      }
     },
     {
@@ -47444,7 +47474,17 @@
       "reviewIds": [],
       "reportIds": [],
       "modelDigest": "1fdcff677f1e61d3eb7312962360ea62a4a543de6c125210178a88ca9522bbb2",
-      "contextDigest": "6952ed26a8dfd93b9654c66455e75323377de157fae2dc0d36d426013081f209"
+      "contextDigest": "6952ed26a8dfd93b9654c66455e75323377de157fae2dc0d36d426013081f209",
+      "photoEstimate": {
+       "id": "l3-625-arcade-gate-flower",
+       "was": "new",
+       "now": "bbdac8e15f499254200d3e398fbe9d29e5db88305fbc574a1003f33066792e3d",
+       "status": "awaiting-field-correction",
+       "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+       "correctionRequest": "south-pool-arcade-inlays",
+       "reviewed": false,
+       "openFindings": []
+      }
      }
     },
     {
@@ -48621,7 +48661,17 @@
       "reviewIds": [],
       "reportIds": [],
       "modelDigest": "a41890792cf863fd13dc64bd4b03c8190e551746e628a61b37accd4065da6b1e",
-      "contextDigest": "6952ed26a8dfd93b9654c66455e75323377de157fae2dc0d36d426013081f209"
+      "contextDigest": "6952ed26a8dfd93b9654c66455e75323377de157fae2dc0d36d426013081f209",
+      "photoEstimate": {
+       "id": "l3-625-arcade-bed-notice",
+       "was": "new",
+       "now": "7f96e969551d09a329eb266ef1c159864eee35cbcd9f1b4ff6644e7ee010c7e6",
+       "status": "awaiting-field-correction",
+       "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+       "correctionRequest": "south-pool-arcade-notice",
+       "reviewed": false,
+       "openFindings": []
+      }
      }
     },
     {
@@ -66481,7 +66531,17 @@
       "reviewIds": [],
       "reportIds": [],
       "modelDigest": "1fdcff677f1e61d3eb7312962360ea62a4a543de6c125210178a88ca9522bbb2",
-      "contextDigest": "6952ed26a8dfd93b9654c66455e75323377de157fae2dc0d36d426013081f209"
+      "contextDigest": "6952ed26a8dfd93b9654c66455e75323377de157fae2dc0d36d426013081f209",
+      "photoEstimate": {
+       "id": "l3-625-arcade-gate-flower",
+       "was": "new",
+       "now": "bbdac8e15f499254200d3e398fbe9d29e5db88305fbc574a1003f33066792e3d",
+       "status": "awaiting-field-correction",
+       "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+       "correctionRequest": "south-pool-arcade-inlays",
+       "reviewed": false,
+       "openFindings": []
+      }
      }
     }
    ],
@@ -66570,7 +66630,17 @@
       "reviewIds": [],
       "reportIds": [],
       "modelDigest": "ee018e2edd141f3222f1036f7ce076bb964cc436256bbb49c55d29e8d607ac08",
-      "contextDigest": "6952ed26a8dfd93b9654c66455e75323377de157fae2dc0d36d426013081f209"
+      "contextDigest": "6952ed26a8dfd93b9654c66455e75323377de157fae2dc0d36d426013081f209",
+      "photoEstimate": {
+       "id": "l3-625-arcade-court-flower",
+       "was": "new",
+       "now": "59475af0005c66fcaaedced2f9484b608caf10b70d91b755e19833a6da40920b",
+       "status": "awaiting-field-correction",
+       "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+       "correctionRequest": "south-pool-arcade-inlays",
+       "reviewed": false,
+       "openFindings": []
+      }
      }
     },
     {
@@ -66587,7 +66657,17 @@
       "reviewIds": [],
       "reportIds": [],
       "modelDigest": "3fcce551c732b2f93eba692d0dd25a53df748d7e90ffd6edf5d35a947d1c83e5",
-      "contextDigest": "6952ed26a8dfd93b9654c66455e75323377de157fae2dc0d36d426013081f209"
+      "contextDigest": "6952ed26a8dfd93b9654c66455e75323377de157fae2dc0d36d426013081f209",
+      "photoEstimate": {
+       "id": "l3-625-arcade-dali-flower",
+       "was": "new",
+       "now": "75eb7da6c178fadd799a611ec1d7c4b0bad19892a1a54b4e871443e11972bf2f",
+       "status": "awaiting-field-correction",
+       "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+       "correctionRequest": "south-pool-arcade-inlays",
+       "reviewed": false,
+       "openFindings": []
+      }
      }
     }
    ],
@@ -66834,7 +66914,17 @@
       "reviewIds": [],
       "reportIds": [],
       "modelDigest": "3fcce551c732b2f93eba692d0dd25a53df748d7e90ffd6edf5d35a947d1c83e5",
-      "contextDigest": "6952ed26a8dfd93b9654c66455e75323377de157fae2dc0d36d426013081f209"
+      "contextDigest": "6952ed26a8dfd93b9654c66455e75323377de157fae2dc0d36d426013081f209",
+      "photoEstimate": {
+       "id": "l3-625-arcade-dali-flower",
+       "was": "new",
+       "now": "75eb7da6c178fadd799a611ec1d7c4b0bad19892a1a54b4e871443e11972bf2f",
+       "status": "awaiting-field-correction",
+       "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+       "correctionRequest": "south-pool-arcade-inlays",
+       "reviewed": false,
+       "openFindings": []
+      }
      }
     }
    ],
@@ -68398,7 +68488,17 @@
       "reviewIds": [],
       "reportIds": [],
       "modelDigest": "a41890792cf863fd13dc64bd4b03c8190e551746e628a61b37accd4065da6b1e",
-      "contextDigest": "6952ed26a8dfd93b9654c66455e75323377de157fae2dc0d36d426013081f209"
+      "contextDigest": "6952ed26a8dfd93b9654c66455e75323377de157fae2dc0d36d426013081f209",
+      "photoEstimate": {
+       "id": "l3-625-arcade-bed-notice",
+       "was": "new",
+       "now": "7f96e969551d09a329eb266ef1c159864eee35cbcd9f1b4ff6644e7ee010c7e6",
+       "status": "awaiting-field-correction",
+       "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+       "correctionRequest": "south-pool-arcade-notice",
+       "reviewed": false,
+       "openFindings": []
+      }
      }
     },
     {

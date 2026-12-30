@@ -42777,7 +42777,17 @@
       "reviewIds": [],
       "reportIds": [],
       "modelDigest": "1fdcff677f1e61d3eb7312962360ea62a4a543de6c125210178a88ca9522bbb2",
-      "contextDigest": "6952ed26a8dfd93b9654c66455e75323377de157fae2dc0d36d426013081f209"
+      "contextDigest": "6952ed26a8dfd93b9654c66455e75323377de157fae2dc0d36d426013081f209",
+      "photoEstimate": {
+       "id": "l3-625-arcade-gate-flower",
+       "was": "new",
+       "now": "bbdac8e15f499254200d3e398fbe9d29e5db88305fbc574a1003f33066792e3d",
+       "status": "awaiting-field-correction",
+       "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+       "correctionRequest": "south-pool-arcade-inlays",
+       "reviewed": false,
+       "openFindings": []
+      }
      },
      "photoVerification": "unchecked"
     }
