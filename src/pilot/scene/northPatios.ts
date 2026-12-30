@@ -5,6 +5,7 @@ import { MeshBuilder, type V3 } from "../util/mesh";
 import type { Builders } from "./architecture";
 import { stoneGLSL } from "../render/materials/paving";
 import { pilotMaterial } from "../render/materials/common";
+import { curvedWall } from "../areas/NP5";
 
 // IMG_2204/2205. Mirror the existing Inspect surface in Elena metres.
 // Only the *rise* transfers to the pilot. No public path enters this floor.
@@ -37,18 +38,17 @@ export const westEdges = edges(west);
 function westTerrace(B: Builders, paving:MeshBuilder) {
   const ring:P2[] = [];
   const {thickness, coping} = west.face;
+  curvedWall(B.stucco);
   for(const {point,kind,dx,dz,len,cut,rise} of westEdges) {
     const slab = (m:MeshBuilder,a:number,b:number,c:number,d:number,y:number,h:number) => {
       const [x,z] = point((a+b)/2,(c+d)/2);
       m.obox(x,z,dx,dz,b-a,d-c,y,h);
     };
     if (!cut) {
-      ring.push(point(0));
-      if(kind==="house") continue;
+      // The floor stops inside the curved wall, which bows out up to 30 mm past a straight run.
+      ring.push(point(0,kind==="face" ? thickness/2 : 0));
       // The survey terminates at two untraced ends. Keep these plain.
-      slab(B.stucco,-.04,len+.04,0,thickness,-.06,rise-.005);
-      if(kind==="face")
-        slab(B.painted,-.04,len+.04,-coping.overhang,thickness,rise-.005,rise+coping.height);
+      if(kind==="end") slab(B.stucco,-.04,len+.04,0,thickness,-.06,rise-.005);
       continue;
     }
     const {stair,width} = cut, step = rise/stair.risers;
