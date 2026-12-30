@@ -17,6 +17,7 @@ import { silviaFloor } from "../silvia-map";
 import { suppressAreaSkeleton } from "../slice-areas";
 import { siteY } from "../terrain";
 import type { Skeleton, Vec2 } from "../types";
+import { approaches } from "./areas/P2/flight";
 import { drawnClearance } from "./drawnSolids";
 import { groundRegion } from "./groundRegions";
 import { onJoin, type RegionId } from "./joins";
@@ -63,7 +64,7 @@ function resort() {
   const seaside = makeSeaside(sf, skeleton.viewRotation, { gradeWest: true });
   const { x, z } = centroid(silviaFloor);
   const { solids, groundHeight } = baseWalk({
-    skeleton, buildings: skeleton.buildings, mainPool: true, seaside, barrakaBarbecueBoat,
+    skeleton, buildings: skeleton.buildings, mainPool: true, approaches, seaside, barrakaBarbecueBoat,
     restaurants: restaurantInView(skeleton.buildings), restaurantRails: terraceRails(),
     silviaY: siteY(x, z) + poolGroundY(x, z) + laneDrop(roads, x, z),
   });

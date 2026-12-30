@@ -50,11 +50,11 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
 
 /** Shared edge vertices avoid gaps around the lobes. The narrow rolled lip
  * sits over the inlaid cream border in the ground material. */
-function basin(group: THREE.Group, plan: PoolPlan, M: Mats) {
+export function basin(group: THREE.Group, plan: PoolPlan, M: Pick<Mats, "poolTile" | "coping">, waterY = POOL_WATER_Y) {
   const { water: ring, id: name } = plan;
   const lip = new MeshBuilder(), wall = new MeshBuilder(), surface = new MeshBuilder();
   // Both registry outlines have re-entrant corners. A centre fan crosses the deck.
-  surface.horizontal(ring, POOL_WATER_Y);
+  surface.horizontal(ring, waterY);
   const at = ring.map(([x,z], i) => {
     const [ax,az] = ring[(i+ring.length-1)%ring.length];
     const [bx,bz] = ring[(i+1)%ring.length];

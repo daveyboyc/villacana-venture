@@ -9,6 +9,17 @@ Updated 29 December 2026. The coordinator is not scheduled yet.
 
 [Draft #807](https://github.com/daveyboyc/villacana-venture/pull/807) shares Elena’s tunnel components with the placed passages. The [inventory and checks](reviews/tunnel-kit/README.md) distinguish registry outlines from confirmed photo identities. The first review returned the draft for fixes to passage shadows, Silvia’s approaches and the six bare interiors. The second review led to shallower shutter recesses and supported arch ends at the alley and Cervantes. The fittings and approach grades remain inferred. No area grade or access approval changes.
 
+## Middle Pool play notes · [draft #806](https://github.com/daveyboyc/villacana-venture/pull/806)
+
+| Note | Afterlight change | Same-camera evidence |
+| --- | --- | --- |
+| [#803](https://github.com/daveyboyc/villacana-venture/issues/803) · [01a4](https://github.com/daveyboyc/villacana-venture/tree/play-notes/feedback/play-notes/2026-12-29T23-46-12Z_middle-pool_01a4) | Removed the disputed curved steps, rails and socket collision from the east shoulder. IMG_2195 shows curved treads but leaves the position uncertain. Base o26 and o27 remain estimates. | [After](reviews/pools-806/803-after.jpg) · passed at 9d83b050 |
+| [#804](https://github.com/daveyboyc/villacana-venture/issues/804) · [ua04](https://github.com/daveyboyc/villacana-venture/tree/play-notes/feedback/play-notes/2026-12-29T23-48-53Z_middle-pool_ua04) | Raised the northwest pergola and sloped both branches and the lawn to it. The [laser profile](MIDDLE_POOL_RAISED_PATIOS.md) gives a 0.58 m rise. IMG_2331, IMG_2332 and IMG_2713–14 show the fork. The edge transitions are estimated. | [After](reviews/pools-806/804-after.jpg) · passed at 9d83b050 |
+
+Both midday renders use the note cameras at 78° with exposure set to −1.35 EV for pavement and water detail.
+
+[Independent review at 9d83b050](https://github.com/daveyboyc/villacana-venture/pull/806#issuecomment-8215821336) passed both Middle Pool notes. The Main Pool repair keeps the Guillermo planter fixed, fits the lower flight against its pool face and carries the paving, runner and both basins through Jorge. IMG_2777 and IMG_2765 show the connection. The exact bend and apron remain estimated.
+
 ## North Pool, Calle Isabel gate · #802
 
 [Draft #802](https://github.com/daveyboyc/villacana-venture/pull/802) builds the iron gate, creeper wall and steps in the pool's north-east corner, and keeps the lawn and path drawn as you walk there. The corner house has its photographed shutters, bays and balcony, and the north row's private patios are closed to visitors. [Photos beside before and after](reviews/north-isabel-gate-802/README.md). Positions are estimated and the lane floor is inferred. No change to the area grade.

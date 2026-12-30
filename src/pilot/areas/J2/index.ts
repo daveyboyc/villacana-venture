@@ -1,5 +1,5 @@
 import { baseLayer } from "../../coverage/baseLoader";
-import { shopFront } from "../../coverage/poolFamilies";
+import { clubhouse, mainFittings, poolSteps, shopFront } from "../../coverage/poolFamilies";
 import { LOWER_POOL_Y, POOL_TERRACE_ID, poolTerraceRing } from "../../../pool-levels";
 import { batchJorgePosts } from "../../scene/streetLanterns";
 import * as THREE from "three";
@@ -18,6 +18,7 @@ import { bindCoastMaterials } from "../P2/materials";
 import { buildMotes } from "../../scene/motes";
 import { toLocal, type P2 } from "../../util/geom";
 import { at, axis } from "./views";
+import { streetMedian } from "../P2/flight";
 import type { World } from "../../scene/world";
 
 const g = data.guillermoPaving;
@@ -31,7 +32,8 @@ function walkable(x: number, z: number) {
   const [s, d] = local(x, z);
   if (
     onGuillermo(s) &&
-    d > -g.to + 0.25 &&
+    // The new upper landing meets the last octagon course at -g.to.
+    d >= -g.to &&
     d < -g.from - 0.25
   )
     return true;
@@ -65,12 +67,7 @@ function profile(stage: THREE.Scene) {
   };
   // The reference upper envelope also samples the nearby bank. Fit the
   // isolated lane to median street samples instead, preserving the .32 lift.
-  const median = (start: number) =>
-    Array.from({ length: 9 }, (_, i) =>
-      siteYStreet(...at(g.along, start + i)),
-    ).sort((a, b) => a - b)[4] + 0.32;
-  const inland = median(-25),
-    foot = median(-3);
+  const inland = streetMedian(-g.to), foot = streetMedian(-3);
   const north = (d: number) =>
     THREE.MathUtils.lerp(
       inland,
@@ -395,7 +392,7 @@ export async function buildJorge(
   bindCoastMaterials(group);
   group.add(new THREE.HemisphereLight(0xfffaff, 0xe4caa8, 1.8));
   scene.add(group);
-  const base = baseLayer(group, [shopFront(group), {
+  const base = baseLayer(group, [poolSteps, mainFittings, clubhouse, shopFront(group), {
     id: "seaward-lane-trees", standardMaterials: true,
     async build(stage, _solids, shared) {
       const { laneTrees } = await import("../../coverage/coastTrees");
@@ -410,7 +407,7 @@ export async function buildJorge(
     reserved: (x, z) => {
       const [s, d] = local(x, z);
       return (s >= 0 && s < g.along + 1.6 && Math.abs(d) < 1.5) ||
-        // The 25 cm inset at each end belongs to the isolated paving mesh.
+        // The 25 cm inset at the south end belongs to the isolated paving mesh.
         // IMG_2822/2488 and 2776 show the lane continuing across both drains.
         // Allow Base to test the centre only. Protect both sides and the
         // full planter return, including its deck side beside Enrique's steps.
