@@ -30,6 +30,57 @@ async function check({ region, records }) {
     const ray = new Raycaster(origin, direction, 0, far);
     return ray.intersectObjects(candidates.filter(([,box]) => ray.ray.intersectsBox(box)).map(([o]) => o), false);
   };
+  function checkPassageDetails(shell, frame, plan) {
+    const id = shell.name;
+    // Aim across both leaves from a walkable eye point. Test against the
+    // whole scene, including the neighbouring houses behind the opening.
+    const shutters = shell.getObjectByName(id+"-shutters");
+    expect(shutters, id+" missing shutters");
+    if (!shutters) return;
+    const centre = new Box3().setFromObject(shutters).getCenter(new Vector3());
+    const [x,z] = toWorld(frame,plan.length/2,0);
+    const eye = new Vector3(x,world.groundY(x,z)+1.55,z);
+    expect(world.walkable(x,z), id+" shutter viewpoint blocked");
+    for (const a of [-0.32,-0.12,0.12,0.32]) for (const h of [-0.34,0,0.34]) {
+      const target = centre.clone().add(new Vector3(a*frame.ax,h,a*frame.az));
+      const first = hits(eye,target.sub(eye).normalize(),plan.width,meshes)[0];
+      expect(first?.object === shutters,id+" shutter hidden by "+first?.object.name);
+    }
+
+    // Each arch has two small horizontal feet. Find their centres on the
+    // actual mesh and require a solid wall from the ground to each foot.
+    const walls = shell.getObjectsByProperty("name",id+"-return").filter(w => w.visible);
+    const arches = shell.getObjectsByProperty("name",id+"-arch");
+    expect(arches.length === 2,id+" missing arches");
+    for (const arch of arches) {
+      const bottom = new Box3().setFromObject(arch).min.y;
+      const feet = [];
+      const vertices = arch.geometry.attributes.position;
+      for (let i=0; i<vertices.count; i++) {
+        const v = new Vector3().fromBufferAttribute(vertices,i).applyMatrix4(arch.matrixWorld);
+        if (v.y > bottom+0.001) continue;
+        let foot = feet.find(box => box.distanceToPoint(v)<0.4);
+        if (!foot) {
+          foot = new Box3();
+          feet.push(foot);
+        }
+        foot.expandByPoint(v);
+      }
+      expect(feet.length === 2,id+" missing springing");
+      for (const foot of feet) {
+        const p = foot.getCenter(new Vector3());
+        const base = p.clone().setY(world.terrainY(p.x,p.z));
+        const supported = walls.some(wall => {
+          // Returns are upright solid boxes rotated to the registry edge.
+          wall.geometry.computeBoundingBox();
+          const box = wall.geometry.boundingBox;
+          return box.containsPoint(wall.worldToLocal(p.clone())) &&
+            box.containsPoint(wall.worldToLocal(base.clone()));
+        });
+        expect(supported,id+" unsupported arch end at "+[p.x.toFixed(2),p.z.toFixed(2)]);
+      }
+    }
+  }
   function route(id, length, at, covered = () => true) {
     const [x,z] = at(0,0), [u,v] = at(length,0);
     const bounds = new Box3().setFromPoints([new Vector3(x,-1,z),new Vector3(u,8,v)]).expandByScalar(1);
@@ -149,8 +200,8 @@ async function check({ region, records }) {
         expect(parts.length && parts.every(m => m.castShadow),id+suffix+" missing shadow");
       }
       if (id !== "tun-002") {
-        expect(shell.getObjectsByProperty("name",id+"-arch").length === 2,id+" missing arches");
-        for (const label of ["-lamp","-shutters","-sill"])
+        checkPassageDetails(shell,frame,plan);
+        for (const label of ["-lamp","-sill"])
           expect(shell.getObjectByName(id+label),id+" missing "+label);
       }
       route(id,plan.length,(s,c) => toWorld(frame,s,c));
@@ -198,6 +249,6 @@ async function check({ region, records }) {
       await page.close();
     }
     assert.deepEqual(failures, []);
-    console.log("Tunnel floors, headroom, overlaps, collision and approaches passed.");
+    console.log("Tunnel floors, headroom, overlaps, collision, approaches, shutter visibility and arch supports passed.");
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

@@ -31,6 +31,9 @@ const hosts: [string, string, number, number, number, number][] = [
 const midpoint = ([x,z]: P2, [u,v]: P2): P2 => [(x+u)/2, (z+v)/2];
 const distance = ([x,z]: P2, [u,v]: P2) => Math.hypot(x-u,z-v);
 
+// The arch and its supporting return use the same span along the passage.
+const archStart = -0.015, archDepth = 0.25;
+
 export const passages = hosts.map(([id, host, a,b,c,d]) => {
   const building = map.buildings.find(o => o.id === host);
   if (!building?.passage) throw Error("Missing tunnel host " + host);
@@ -52,6 +55,16 @@ export const passages = hosts.map(([id, host, a,b,c,d]) => {
     }
   }
   const mouths: [P2,P2][] = [[ring[a],ring[b]], [ring[c],ring[d]]];
+  // At Cervantes the roof projects over the street. Spring the arch
+  // from the first pair of wall corners inside the street setback.
+  if (id === "tun-008") mouths[0] = [ring[5],ring[0]];
+  if (id === "tun-005") {
+    // Carry just the west arch's alley-side foot down to grade. The
+    // short return follows the arch depth and leaves the turn open.
+    const [p,q] = mouths[1];
+    const foot = frameFrom(p, [p[1]-q[1],q[0]-p[0]]);
+    edges.push([toWorld(foot,archStart,0),toWorld(foot,archStart+archDepth,0)]);
+  }
   return { id, host, frame, plan, ring, edges, mouths, floors: building.floors };
 });
 
@@ -123,7 +136,9 @@ function windowBay(group: Group, p: P2, q: P2, centre: P2, top: number, ground: 
   const painted = new MeshBuilder(), timberDark = new MeshBuilder(), terra = new MeshBuilder();
   const ironB = new MeshBuilder(), lantern = new MeshBuilder();
   const { box, tiledWindow } = tunnelSide({ painted, timberDark, timber:timberDark, terra },frame,plan,floor,side);
-  tiledWindow(span/2,(bay.to-bay.from)/2);
+  // The neighbouring stucco is only 6 cm behind the passage face.
+  // Keep the louvres and the face of their backing in front of it.
+  tiledWindow(span/2,(bay.to-bay.from)/2,0.04);
   // Close the sill base below grade and line the reveals up to the timber.
   box(painted,bay.from,bay.to,-0.12,0,-0.25,0);
   for (const at of [bay.from,bay.to]) box(painted,at-0.018,at+0.018,-0.25,0.018,1,2.08);
@@ -147,7 +162,7 @@ function portal(group: Group, [a,b]: [P2,P2], top: number, white: MeshStandardMa
   const frame = frameFrom(midpoint(a,b), [a[1]-b[1],b[0]-a[0]]);
   const half = distance(a,b)/2;
   const spring = top-0.83;
-  const arch = new Mesh(archWall(frame,-0.015,half+0.055,spring-0.04,top,half-0.065,spring,0.25,0.72),white);
+  const arch = new Mesh(archWall(frame,archStart,half+0.055,spring-0.04,top,half-0.065,spring,archDepth,0.72),white);
   arch.name = group.name+"-arch";
   arch.castShadow = true;
   group.add(arch);

@@ -100,15 +100,15 @@ export function tunnelSide(B: Pick<Builders,"timber" | "timberDark" | "painted" 
       }
     }
   }
-  function tiledWindow(win: number, half: number) {
+  function tiledWindow(win: number, half: number, recess = 0.17) {
     box(B.painted, win - half, win + half, -0.3, 0, 0, 0.97);
     box(B.painted, win - half, win + half, -0.3, 0, 2.08, plan.height);
-    B.painted.horizontal(rectRing(W, win - half, win + half, side * plan.half, side * (plan.half + 0.17)), floor + 2.08, false);
+    B.painted.horizontal(rectRing(W, win - half, win + half, side * plan.half, side * (plan.half + recess)), floor + 2.08, false);
     box(B.terra, win - (half+0.02), win + (half+0.02), -0.25, 0.065, 0.96, 1);
     B.terra.horizontal(rectRing(W, win - (half+0.02), win + (half+0.02), side * plan.half, side * (plan.half - 0.065)), floor + 0.96, false);
-    box(B.timberDark, win - half, win + half, -0.25, -0.17, 1, 2.08);
-    shutter(B, box, win - half, win, 1, 2.08, -0.16, B.timberDark);
-    shutter(B, box, win, win + half, 1, 2.08, -0.16, B.timberDark);
+    box(B.timberDark, win - half, win + half, -recess-0.08, -recess, 1, 2.08);
+    shutter(B, box, win - half, win, 1, 2.08, 0.01-recess, B.timberDark);
+    shutter(B, box, win, win + half, 1, 2.08, 0.01-recess, B.timberDark);
   }
   return { box, doubleDoor, tiledWindow };
 }
