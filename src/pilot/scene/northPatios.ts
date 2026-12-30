@@ -6,6 +6,7 @@ import type { Builders } from "./architecture";
 import { stoneGLSL } from "../render/materials/paving";
 import { pilotMaterial } from "../render/materials/common";
 import { curvedWall } from "../areas/NP5";
+import { westFloorGLSL } from "../areas/NP5/floor";
 
 // IMG_2204/2205. Mirror the existing Inspect surface in Elena metres.
 // Only the *rise* transfers to the pilot. No public path enters this floor.
@@ -176,7 +177,7 @@ function northContact(id:string, body:string) {
 export function northPatioStone() {
   return pilotMaterial({
     key:"north-patio-stone",
-    surface: stoneGLSL + /* glsl */ `
+    surface: stoneGLSL + westFloorGLSL + /* glsl */ `
 // Soft sky loss under the top and a short, stronger contact at each
 // leg. Only modulate diffuse bounce and reflections. Direct shadows
 // remain the responsibility of the light's shadow map.
@@ -209,6 +210,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
     s.ao*=contact;
   }
   if(wn.y>.99 && abs(wp.y-${westPatioY.toFixed(3)})<.001) {
+    westFloor(wp,s);
     float contact=1.;
     ${settingContact("nw-terrace-table",nearTable,[[0,-.42]])}
     ${settingContact("nw-terrace-dining",westDining,[[.61,-.55],[1.11,-.55],[.61,.95],[1.11,.95]])}

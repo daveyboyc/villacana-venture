@@ -39,3 +39,21 @@ export const westPath = (x: number, z: number) => near(x, z) && pointInPoly(x, z
 /** The drawn floor is the only floor here. The gap into the west house's patio and the walled patio's side stay closed. */
 export const westOnly = (x: number, z: number) => near(x, z) &&
   (pointInPoly(x, z, zone) || distToPolyline(x, z, edge) < SHOULDER || (z >= SOUTH && x > -187.5));
+
+/**
+ * What the terrace is laid with (IMG_2204, IMG_2206). Both photos show lawn behind the hedge from the south end to the
+ * head of the stair, a square-tiled terracotta patio under the dining set, and crazy paving in front of the balcony
+ * house and on to the north. The edges run parallel to the house front. `a` is metres along it, `n` towards the pool.
+ * Read against the stair head and the furniture, not surveyed: about 1 m along the view. The mapped terrace is
+ * shallower than photographed, so the lawn between stair and stone is 0.4 to 1.2 m deep here, against 1.2 to 2 m.
+ */
+const turn = Math.PI / 6;
+export const floorAxis: P2 = [Math.cos(turn), -Math.sin(turn)];
+export const floorFrame = (x: number, z: number): P2 => [x * floorAxis[0] + z * floorAxis[1], z * floorAxis[0] - x * floorAxis[1]];
+export const terraceFloor = { y: terrace.rise, stoneFront: -81.2, lawnEast: -172.85, patio: { a: [-179.03, -175.93] as P2, front: -79.36, tile: 0.25 } };
+export type Finish = "lawn" | "terracotta" | "stone";
+export function finishAt(x: number, z: number): Finish {
+  const [a, n] = floorFrame(x, z), { stoneFront, lawnEast, patio } = terraceFloor;
+  if (a < patio.a[1] && a > patio.a[0] && n < patio.front) return "terracotta";
+  return a > lawnEast || (n < stoneFront && a > patio.a[1]) ? "stone" : "lawn";
+}

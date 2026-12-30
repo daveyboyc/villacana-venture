@@ -408,7 +408,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   });
 }
 
-const TERRACOTTA_GLSL = /* glsl */ `
+export const TERRACOTTA_GLSL = /* glsl */ `
 float g_fw = 0.001; // metres per pixel at this fragment (set by the surfaces that filter their detail)
 /** 1 while a feature of this size (m) is well resolved, fading to 0 once it is smaller than about two pixels. */
 float resolved(float size){ return 1.0 - smoothstep(size * 0.25, size * 0.6, g_fw); }

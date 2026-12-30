@@ -11,9 +11,9 @@ const { chromium } = require("playwright");
     await page.route("**/ground-test", (r) => r.fulfill({ contentType: "text/html", body: "<!doctype html><body></body>" }));
     await page.goto((process.env.PILOT_BASE || "http://127.0.0.1:4731") + "/ground-test");
     const result = await page.evaluate(async () => {
-      const [{ measureWorld }, plan, { curvedWall }, { MeshBuilder }, geom, { Player }, { insideBoundary }, { MAX_GROUND_STEP }, T, { default: terraces }] = await Promise.all([
+      const [{ measureWorld }, plan, { curvedWall }, { MeshBuilder }, geom, { Player }, { insideBoundary }, { MAX_GROUND_STEP }, T, { default: terraces }, { default: fronts }] = await Promise.all([
         import("/scripts/boundary_world.ts"), import("/src/pilot/areas/NP5/plan.ts"), import("/src/pilot/areas/NP5/index.ts"), import("/src/pilot/util/mesh.ts"), import("/src/pilot/util/geom.ts"),
-        import("/src/pilot/camera/player.ts"), import("/src/pilot/baseGround.ts"), import("/src/base-walk.ts"), import("/node_modules/three/build/three.module.js"), import("/data/raised_terraces.json")]);
+        import("/src/pilot/camera/player.ts"), import("/src/pilot/baseGround.ts"), import("/src/base-walk.ts"), import("/node_modules/three/build/three.module.js"), import("/data/raised_terraces.json"), import("/data/north_pool_frontages.json")]);
       const { world } = await measureWorld("elena");
       world.group.updateMatrixWorld(true);
       const faults = [], counts = {}, near = (n) => +n.toFixed(2), { curves, wall, sign, edge } = plan;
@@ -110,6 +110,26 @@ const { chromium } = require("playwright");
       counts.terrace = flat.length;
       if (flat.length < 10) faults.push(["terrace floor not found", flat.length]);
       if (slabs(flat)) faults.push(["terrace shows through the wall", slabs(flat)]);
+
+      // What the terrace is laid with: each thing the photos show stands on the finish they show it on.
+      const { finishAt } = plan, stair = terraces.terraces.find((t) => t.id === "north-pool-west-terrace").openings[0], inset = (s, d) => {
+        const [a, b] = [ring[stair.edge], ring[stair.edge + 1]], l = Math.hypot(b[0] - a[0], b[1] - a[1]), [u, w] = [(b[0] - a[0]) / l, (b[1] - a[1]) / l];
+        return [a[0] + u * s + w * d, a[1] + w * s - u * d];
+      };
+      const seat = (id, u, v) => { const { at, turn = 0 } = fronts.furniture.find((f) => f.id === id), c = Math.cos((turn * Math.PI) / 180), s = Math.sin((turn * Math.PI) / 180); return [at[0] + c * u + s * v, at[1] - s * u + c * v]; };
+      const run = (stair.stair.risers - 1) * stair.stair.tread;
+      const laid = [
+        ...[[0.4, -0.75], [1.32, -0.75], [0.4, 1.17], [1.32, 1.17]].map(([u, v]) => ["dining chair", "terracotta", ...seat("nw-terrace-dining", u, v)]),
+        ...[[-0.33, -0.13], [0.33, -0.13], [-0.33, 0.53], [0.33, 0.53]].map(([u, v]) => ["small table", "stone", ...seat("nw-terrace-table", u, v)]),
+        ["parasol", "stone", ...seat("nw-terrace-folded-parasol", 0, 0)], ["bistro set", "stone", ...seat("nw-terrace-bistro", 0, 0)],
+        ["tree", "lawn", -193.2, 20.6], ["south end", "lawn", -192.5, 24], ["behind the hedge", "lawn", -191.6, 21],
+        ...[0.1, 0.66, 1.2].map((s) => ["stair head", "lawn", ...inset(s, run + 0.2)]),
+      ];
+      counts.laid = laid.length;
+      for (const [name, want, x, z] of laid) {
+        if (!geom.pointInPoly(x, z, ring)) faults.push(["off the terrace", name, near(x), near(z)]);
+        if (finishAt(x, z) !== want) faults.push(["wrong floor", name, want, finishAt(x, z)]);
+      }
 
       // 4. The sign lies flat on the wall, clear of the stair and the top, and nothing else passes through it.
       const group = world.group.getObjectByName("NP5-west-path"), box = new T.Box3().setFromObject(group), off = [];
