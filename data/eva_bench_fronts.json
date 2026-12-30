@@ -1,0 +1,50 @@
+{
+  "frame": "E2 local metres along Eva from Teodoro, cross positive southeast. Opening u follows the edge from the first registry vertex. Heights use the house datum.",
+  "rows": [
+    {
+      "id": "eva-bench-gardens",
+      "name": "Eva east · corner and garden fronts behind the first bench",
+      "building": "6365101UF1366N_part9",
+      "edges": [2,3,4,5,6,7,8,9,10],
+      "openings": [
+        {"edge":2, "u":3.93, "bottom":0.05, "height":2.15, "width":1.02, "kind":"glazed"},
+        {"edge":4, "u":0.74, "bottom":0.05, "height":2.15, "width":0.87, "kind":"glazed"},
+        {"edge":5, "u":0.93, "bottom":0.02, "height":2.12, "width":0.82, "kind":"glazed"},
+        {"edge":5, "u":2.38, "bottom":0.02, "height":2.08, "width":0.74, "kind":"door"},
+        {"edge":6, "u":2.48, "bottom":3.66, "height":1.46, "width":1.24, "kind":"glazed"},
+        {"edge":7, "u":0.73, "bottom":3.66, "height":1.46, "width":1.06, "kind":"glazed"},
+        {"edge":10, "u":1.42, "bottom":3.66, "height":1.46, "width":1.38, "kind":"glazed"},
+        {"edge":10, "u":1.45, "bottom":0.08, "height":2.1, "width":1.12, "kind":"glazed"},
+        {"edge":10, "u":5.3, "bottom":0.08, "height":2.1, "width":1.22, "kind":"glazed"},
+        {"edge":10, "u":8.81, "bottom":0.08, "height":2.1, "width":1.05, "kind":"glazed"},
+        {"edge":10, "u":11.42, "bottom":3.11, "height":2.07, "width":0.98, "kind":"juliet"}
+      ],
+      "clump": [17.96,3.07],
+      "gate": {"start":15.86, "end":16.68, "d":3.91, "height":0.97},
+      "evidence": ["IMG_2785.jpg","IMG_2786.jpg","IMG_2787.jpg","IMG_2731.jpg","IMG_2732.jpg","IMG_3005.jpg","IMG_3006.jpg"],
+      "trust": "Estimate. Use the registry steps, corner glazing, flowering return and hedge order. Leaf cover hides the exact bay spacing and lower reveals. Keep the existing seat, post and paving break as anchors."
+    },
+    {
+      "id": "eva-bench-window",
+      "name": "Eva east · hooded window opposite the bench and drain strip",
+      "building": "6365201UF1366N_part1",
+      "edges": [5],
+      "openings": [
+        {"edge":5, "u":3.56, "bottom":1.02, "height":1.09, "width":0.77, "kind":"glazed"}
+      ],
+      "cover": [20.6,0.08],
+      "evidence": ["IMG_2731.jpg","IMG_2785.jpg","IMG_3006.jpg","IMG_3007.jpg"],
+      "trust": "Estimate. One dark framed inset below a curved hood in the white flank. Use reverse views to locate the opening, drain and cover relative to the first bench. No new access or grade."
+    },
+    {
+      "id": "eva-bench-sightline",
+      "name": "Eva east · hotel glimpsed above the far end",
+      "building": "6465301UF1366N_part4",
+      "edges": [11,12,13],
+      "omitPorch": "6364501UF1366S_part5:4",
+      "openings": [],
+      "evidence": ["IMG_3006.jpg","IMG_3007.jpg"],
+      "trust": "Estimated view only. Use X3 section 5C's southwest hotel plane, roof and balcony rhythm beyond the lane. IMG_3006 and IMG_3007 have no projecting tiled porch over the far path. No additional building in X3 or change to Picasso."
+    }
+  ]
+}

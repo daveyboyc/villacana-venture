@@ -17745,7 +17745,10 @@
    "altitude": 7.6,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "eva_bench_fronts.json:eva-bench-gardens",
+   "eva_bench_fronts.json:eva-bench-window"
+  ],
   "looksAt": [
    -86.0,
    64.0
@@ -17753,6 +17756,7 @@
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
    "backdrop.json:aerial-trees",
+   "eva_bench_fronts.json:eva-bench-window",
    "street:eva"
   ],
   "subject": "Calle Eva east looking west-south-west toward the Teodoro Rojo junction"
@@ -17783,7 +17787,9 @@
    "altitude": 6.8,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "eva_bench_fronts.json:eva-bench-gardens"
+  ],
   "looksAt": [
    -89.5,
    68.7
@@ -17791,7 +17797,8 @@
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
    "street:eva",
-   "backdrop.json:aerial-trees"
+   "backdrop.json:aerial-trees",
+   "eva_bench_fronts.json:eva-bench-window"
   ]
  },
  {
@@ -18951,7 +18958,9 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "eva_east_fronts.json:eva-58"
+   "eva_east_fronts.json:eva-58",
+   "eva_bench_fronts.json:eva-bench-gardens",
+   "eva_bench_fronts.json:eva-bench-window"
   ],
   "looksAt": [
    -82.1,
@@ -18960,7 +18969,8 @@
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
    "backdrop.json:aerial-trees",
-   "street:eva"
+   "street:eva",
+   "eva_bench_fronts.json:eva-bench-window"
   ]
  },
  {
@@ -18990,7 +19000,9 @@
    "altitude": 7.6,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "eva_bench_fronts.json:eva-bench-gardens"
+  ],
   "looksAt": [
    -86.7,
    70.4
@@ -19026,7 +19038,9 @@
    "altitude": 7.6,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "eva_bench_fronts.json:eva-bench-gardens"
+  ],
   "looksAt": [
    -86.4,
    71.5
@@ -21403,7 +21417,9 @@
    "altitude": 7.1,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "eva_bench_fronts.json:eva-bench-gardens"
+  ],
   "looksAt": [
    -83.3,
    67.3
@@ -21443,7 +21459,11 @@
    "altitude": 6.8,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "eva_bench_fronts.json:eva-bench-gardens",
+   "eva_bench_fronts.json:eva-bench-window",
+   "eva_bench_fronts.json:eva-bench-sightline"
+  ],
   "looksAt": [
    -83.2,
    66.2
@@ -21451,7 +21471,8 @@
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
    "backdrop.json:aerial-trees",
-   "street:eva"
+   "street:eva",
+   "eva_bench_fronts.json:eva-bench-window"
   ]
  },
  {
@@ -21481,7 +21502,10 @@
    "altitude": 6.5,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "eva_bench_fronts.json:eva-bench-window",
+   "eva_bench_fronts.json:eva-bench-sightline"
+  ],
   "looksAt": [
    -79.4,
    62.0
