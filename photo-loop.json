@@ -5645,6 +5645,32 @@
      "features": [],
      "tasks": [],
      "state": "open"
+    },
+    {
+     "id": "photo-eva-58-returns",
+     "area": "eva",
+     "kind": "photo",
+     "ask": "At the Teodoro crossing, photograph house 58 straight on from across the lane, then obliquely from the gate side. Include the number, both doors, the lower bay behind the hedge, the high slit and a tape along the foot of the wall.",
+     "why": "The hedge obscures the bottom of the projection and the offsets of the entrances. Record the return width, sill heights and bay frames.",
+     "photoRequest": "eva-58-returns",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-eva-middle-threshold",
+     "area": "eva",
+     "kind": "photo",
+     "ask": "At the Middle Pool end of Eva take level views through the gate, then across it from both sides. Show both piers, the folded leaf, garden doors, signs, the path edge and far houses. Measure from the nearer pier to the cross hedge.",
+     "why": "The near hedge masks the bottom of the opening. Check the folded leaf angle, hedge offsets, entrance spacing and sightline to the pool.",
+     "photoRequest": "eva-middle-threshold",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
     }
    ],
    "cameras": [
@@ -11323,6 +11349,32 @@
      "ask": "In the alley between Calle Dalí's end and the pool gate, stand with your back to one wall and photograph the opposite wall square on, then swap. Overlap the frames from the narrow end to the gate. Include each barred window from its tiled sill to the top of the bars, the beds either side and the wall foot.",
      "why": "IMG_3164 to 3166 look along the alley, so the windows and beds are placed by eye. Views square to each wall would fix their positions, widths and heights.",
      "photoRequest": "north-alley-walls",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-eva-58-returns",
+     "area": "eva",
+     "kind": "photo",
+     "ask": "At the Teodoro crossing, photograph house 58 straight on from across the lane, then obliquely from the gate side. Include the number, both doors, the lower bay behind the hedge, the high slit and a tape along the foot of the wall.",
+     "why": "The hedge obscures the bottom of the projection and the offsets of the entrances. Record the return width, sill heights and bay frames.",
+     "photoRequest": "eva-58-returns",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-eva-middle-threshold",
+     "area": "eva",
+     "kind": "photo",
+     "ask": "At the Middle Pool end of Eva take level views through the gate, then across it from both sides. Show both piers, the folded leaf, garden doors, signs, the path edge and far houses. Measure from the nearer pier to the cross hedge.",
+     "why": "The near hedge masks the bottom of the opening. Check the folded leaf angle, hedge offsets, entrance spacing and sightline to the pool.",
+     "photoRequest": "eva-middle-threshold",
      "status": "open",
      "sources": [],
      "features": [],
