@@ -767,6 +767,117 @@ def owner_estimates(root, spec, inventory, problems):
     return current
 
 
+# David Crawford, 30 December 2026. The standing decision allows an
+# independently checked approximation. It never verifies a placement.
+PHOTO_ESTIMATE_DECISION = 'https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420'
+
+
+def photo_estimate_errors(record, sources, requests):
+    """Check the authored packet and optional independent attestation, including historical packets."""
+    errors = []
+    def text(value):
+        return isinstance(value, str) and bool(value.strip())
+    def sha(value):
+        return isinstance(value, str) and bool(re.fullmatch('[0-9a-f]{64}', value))
+
+    if record.get('decision') != PHOTO_ESTIMATE_DECISION or record.get('scope') != 'afterlight-detail':
+        errors.append('needs the standing Afterlight detail decision')
+    if record.get('status') != 'awaiting-field-correction' or not text(record.get('correctionRequest')) or record['correctionRequest'] not in requests:
+        errors.append('needs awaiting-field-correction and a known photo request')
+    if any(not text(record.get(k)) for k in ('builderSession', 'basis', 'comparison', 'limitations')):
+        errors.append('needs builder session, basis, photo comparison and limitations')
+    if (record.get('was') != 'new' and not sha(record.get('was'))) or not sha(record.get('now')) or \
+            record.get('was') == record.get('now') or not sha(record.get('modelDigest')):
+        errors.append('needs distinct base and current fingerprints and the model digest')
+    photos = record.get('sources')
+    if not isinstance(photos, dict) or not photos:
+        return errors + ['needs photo sources']
+    for photo, snapshot in photos.items():
+        if sources.get(photo, {}).get('kind') not in ('phone-photo', 'own-photo', 'web-photo'):
+            errors.append(f'{photo} is not a catalogued photograph')
+        if not isinstance(snapshot, dict) or not (sha(snapshot.get('pixels')) or
+                isinstance(snapshot.get('revision'), str) and re.fullmatch('[0-9a-f]{40}', snapshot['revision'])):
+            errors.append(f'{photo} needs a photo fingerprint')
+    if 'reviewer' not in record:
+        return errors  # Pending packets are allowed in drafts, never at the change gate.
+    reviewer = record['reviewer']
+    if not isinstance(reviewer, dict):
+        return errors + ['malformed reviewer']
+    session = reviewer.get('session')
+    if not text(session) or session.strip().casefold() == str(record.get('builderSession')).strip().casefold() or \
+            reviewer.get('independent') is not True or reviewer.get('decision') != 'accept-estimate':
+        errors.append('needs acceptance by a separate independent reviewer session')
+    if not real_date(reviewer.get('checked')) or reviewer['checked'] < '2026-12-30':
+        errors.append('invalid photo review date')
+    checks = reviewer.get('checks')
+    if not isinstance(checks, dict) or checks.keys() != photos.keys() or not all(map(text, checks.values())):
+        errors.append('reviewer must record an observation for each source photo')
+    if reviewer.get('packetDigest') != packet_digest(record):
+        errors.append('stale photo review, recheck the exact packet')
+    return errors
+
+
+def photo_estimates(root, spec, features, sources, inventory, problems):
+    """Return current detail estimates only. Prior records survive later corrections."""
+    records = spec.get('photoEstimates', [])
+    if not isinstance(records, list):
+        problems.append('photoEstimates must be a list')
+        return {}
+    if not records:
+        return {}
+    def data(name, key, default):
+        path = root / 'data' / (name + '.json')
+        return json.loads(path.read_text()).get(key, default) if path.is_file() else default
+    requests = {r['id']: r for r in data('photo_requests', 'requests', [])}
+    confidence = data('confidence', 'features', {})
+    findings = data('discrepancies', 'discrepancies', [])
+    current, seen = {}, set()
+    for record in records:
+        key = record.get('id') if isinstance(record, dict) else None
+        if not isinstance(key, str) or not key.strip() or key in seen:
+            problems.append('photo estimates need unique non-empty IDs')
+            continue
+        seen.add(key)
+        feature = record.get('feature')
+        if not isinstance(feature, str) or feature not in features:
+            problems.append(f'photo estimate {key}: unknown feature')
+            continue
+        errors = photo_estimate_errors(record, sources, requests)
+        if errors:
+            problems.extend(f'photo estimate {key}: {e}' for e in errors)
+            continue
+        state = inventory[feature]
+        if record['now'] != state['featureDigest'] or record['modelDigest'] != state['modelDigest']:
+            continue
+        # Only area data actually consumed by Afterlight. Registry footprints,
+        # route boundaries, shared infrastructure and retirements are outside scope.
+        filename = feature.partition(':')[0]
+        if ('data/' + filename not in state['inputs'] or filename in CORRECTIONS or
+                filename == 'walkable_boundary.json' or
+                not any(p.startswith('src/pilot/areas/') for p in state['inputs']) or 'retirement' in state):
+            problems.append(f'photo estimate {key}: not an Afterlight area detail')
+            continue
+        photos = record['sources']
+        if set(photos) != set(features[feature]['photos']):
+            continue
+        try:
+            if photos != measured_sources(root, photos, sources):
+                continue
+        except (OSError, ValueError, KeyError) as error:
+            problems.append(f'photo estimate {key}: {error}')
+            continue
+        open_ids = sorted(d['id'] for d in findings if d.get('status') == 'open' and feature in d.get('features', []))
+        if (record.get('openFindings', []) != open_ids or requests[record['correctionRequest']].get('status') != 'open'
+                or confidence.get(feature, {}).get('level') != 'estimated'):
+            continue
+        if feature in current:
+            problems.append(f'photo estimate {key}: duplicate current packet for {feature}')
+            continue
+        current[feature] = {k: record[k] for k in ('id', 'was', 'now', 'status', 'decision', 'correctionRequest')}
+        current[feature].update(reviewed='reviewer' in record, openFindings=open_ids)
+    return current
+
+
 def evaluate(root, features, catalog, tasks, checks, inventory, problems):
     path = root/'data/placement_reviews.json'
     spec = json.loads(path.read_text()) if path.is_file() else {'reviews': [], 'reports': []}
@@ -852,6 +963,7 @@ def evaluate(root, features, catalog, tasks, checks, inventory, problems):
             if follow is None or follow.get('status') == 'done':
                 problems.append(f'placement report {id}: unresolved discrepancy needs an open follow-up task')
     states, estimates = {}, owner_estimates(root, spec, inventory, problems)
+    photos = photo_estimates(root, spec, feature_by, sources, inventory, problems)
     for feature in features:
         id = feature['id']; candidates = [r for r in valid.values() if r['feature']==id and r.get('method')!='height']
         # A height approval says nothing about where the feature stands, so it never makes a placement verified.
@@ -871,6 +983,8 @@ def evaluate(root, features, catalog, tasks, checks, inventory, problems):
         states[id] = {'status':status, 'scope':'placement only', 'blockers':blockers,
                       'reviewIds':[r['id'] for r in candidates], 'reportIds':opened.get(id,[]),
                       'modelDigest':inventory[id]['modelDigest'], 'contextDigest':inventory[id]['contextDigest']}
+        if id in photos and status == 'unreviewed':
+            states[id]['photoEstimate'] = photos[id]  # retain the placement status and blockers
         if id in estimates: states[id]['ownerEstimate'] = estimates[id]  # the status above stays as it is
         if heights:
             states[id]['heights']={name:{'was':None if v['was'] is None else short(v['was']),'now':short(v['now']),'review':r['id'],'uninspected':sorted(set(feature['photos'])-set(r['sources']))}

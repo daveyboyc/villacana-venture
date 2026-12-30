@@ -6,7 +6,7 @@ import { replacesLaneGroundOpening } from "./middle-pool-lane-frontages";
 import { inElenaWalkway } from "./elena-walkway";
 import { inAlbertoPorch } from "./alberto-passage";
 import { inSouthPoolPassage } from "./south-pool-passage";
-import { inJorgePlainWall } from "./jorge-lane";
+import { atJorgeGatewayReturn, inJorgePlainWall } from "./jorge-lane";
 import { SILVIA_HOST, silviaCloseCamera } from "./silvia-map";
 import type { SkeletonBuilding, Vec2 } from "./types";
 import traced from "../data/facade_kit.json";
@@ -118,6 +118,7 @@ export async function addFacadeKit(scene: THREE.Scene, houses: SkeletonBuilding[
         if (inJorgePlainWall(p.x, p.z)) continue; // plain garden walls west of Calle Guillermo (src/jorge-lane.ts)
         for (let f = 0; f < b.floors; f++) {
           // The same ground-floor openings the flat shutters leave out (Silvia passage, traced lane frontages).
+          if (f === 0 && atJorgeGatewayReturn(p.x, p.z)) continue;
           if (f === 0 && ((b.id === SILVIA_HOST && silviaCloseCamera(p.x, p.z)) || replacesLaneGroundOpening(p.x, p.z) || inElenaWalkway(p.x, p.z))) continue;
           const h = hash(p.x + f * 7.1, p.z), place = (part: (typeof PARTS)[number]) => kit[part].push(new THREE.Matrix4().compose(at(t, f * floorHeight), turn, one));
           if (f === 0) place(h < 0.35 ? "shutter-door" : h < 0.75 ? "shutter-window" : "arched-window");
