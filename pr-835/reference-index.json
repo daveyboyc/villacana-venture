@@ -1489,7 +1489,17 @@
       "reviewIds": [],
       "reportIds": [],
       "modelDigest": "1d82250d4c892f67a03a50fa2f000a0a6a994718d53ec403ade2e2c1a5740b53",
-      "contextDigest": "8acbce284738783855dc99d1b494101b4bb5a9ce95450e1922d58339309b65e5"
+      "contextDigest": "8acbce284738783855dc99d1b494101b4bb5a9ce95450e1922d58339309b65e5",
+      "photoEstimate": {
+       "id": "l3-624-south-shower-east",
+       "was": "new",
+       "now": "9fd4e89051556215806985d6d1aff5cbf4738e9027daf971c4ad5cf7c1b20a86",
+       "status": "awaiting-field-correction",
+       "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+       "correctionRequest": "south-pool-shower-bases",
+       "reviewed": false,
+       "openFindings": []
+      }
      }
     },
     {
@@ -1506,7 +1516,17 @@
       "reviewIds": [],
       "reportIds": [],
       "modelDigest": "adc22431f00fa2835627d6eb5b67a8753f5f06aebca109e94922a7d9062467d5",
-      "contextDigest": "8acbce284738783855dc99d1b494101b4bb5a9ce95450e1922d58339309b65e5"
+      "contextDigest": "8acbce284738783855dc99d1b494101b4bb5a9ce95450e1922d58339309b65e5",
+      "photoEstimate": {
+       "id": "l3-624-south-shower-north",
+       "was": "new",
+       "now": "0d722e6d2f26a80ddb92ab7999d505035d1f2d0a29c265012d2dec2036797a76",
+       "status": "awaiting-field-correction",
+       "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+       "correctionRequest": "south-pool-shower-bases",
+       "reviewed": false,
+       "openFindings": []
+      }
      }
     },
     {
@@ -1523,7 +1543,17 @@
       "reviewIds": [],
       "reportIds": [],
       "modelDigest": "3571e7a9299cc7ccdf566b122ea9410a4cc511c28634a65cea806723f471640f",
-      "contextDigest": "8acbce284738783855dc99d1b494101b4bb5a9ce95450e1922d58339309b65e5"
+      "contextDigest": "8acbce284738783855dc99d1b494101b4bb5a9ce95450e1922d58339309b65e5",
+      "photoEstimate": {
+       "id": "l3-624-south-shower-west",
+       "was": "new",
+       "now": "709805d681053b72dcd6ce8d8785cf61f5a76980ea9054c366d9fae0b6a0639a",
+       "status": "awaiting-field-correction",
+       "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+       "correctionRequest": "south-pool-shower-bases",
+       "reviewed": false,
+       "openFindings": []
+      }
      }
     }
    ],
@@ -86822,7 +86852,17 @@
       "reviewIds": [],
       "reportIds": [],
       "modelDigest": "1d82250d4c892f67a03a50fa2f000a0a6a994718d53ec403ade2e2c1a5740b53",
-      "contextDigest": "8acbce284738783855dc99d1b494101b4bb5a9ce95450e1922d58339309b65e5"
+      "contextDigest": "8acbce284738783855dc99d1b494101b4bb5a9ce95450e1922d58339309b65e5",
+      "photoEstimate": {
+       "id": "l3-624-south-shower-east",
+       "was": "new",
+       "now": "9fd4e89051556215806985d6d1aff5cbf4738e9027daf971c4ad5cf7c1b20a86",
+       "status": "awaiting-field-correction",
+       "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+       "correctionRequest": "south-pool-shower-bases",
+       "reviewed": false,
+       "openFindings": []
+      }
      }
     },
     {
@@ -86839,7 +86879,17 @@
       "reviewIds": [],
       "reportIds": [],
       "modelDigest": "adc22431f00fa2835627d6eb5b67a8753f5f06aebca109e94922a7d9062467d5",
-      "contextDigest": "8acbce284738783855dc99d1b494101b4bb5a9ce95450e1922d58339309b65e5"
+      "contextDigest": "8acbce284738783855dc99d1b494101b4bb5a9ce95450e1922d58339309b65e5",
+      "photoEstimate": {
+       "id": "l3-624-south-shower-north",
+       "was": "new",
+       "now": "0d722e6d2f26a80ddb92ab7999d505035d1f2d0a29c265012d2dec2036797a76",
+       "status": "awaiting-field-correction",
+       "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+       "correctionRequest": "south-pool-shower-bases",
+       "reviewed": false,
+       "openFindings": []
+      }
      }
     }
    ],
@@ -86905,7 +86955,17 @@
       "reviewIds": [],
       "reportIds": [],
       "modelDigest": "3571e7a9299cc7ccdf566b122ea9410a4cc511c28634a65cea806723f471640f",
-      "contextDigest": "8acbce284738783855dc99d1b494101b4bb5a9ce95450e1922d58339309b65e5"
+      "contextDigest": "8acbce284738783855dc99d1b494101b4bb5a9ce95450e1922d58339309b65e5",
+      "photoEstimate": {
+       "id": "l3-624-south-shower-west",
+       "was": "new",
+       "now": "709805d681053b72dcd6ce8d8785cf61f5a76980ea9054c366d9fae0b6a0639a",
+       "status": "awaiting-field-correction",
+       "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+       "correctionRequest": "south-pool-shower-bases",
+       "reviewed": false,
+       "openFindings": []
+      }
      }
     }
    ],
