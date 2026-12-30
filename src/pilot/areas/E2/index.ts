@@ -99,9 +99,9 @@ export async function buildEva(
       );
     }
     geo.computeVertexNormals();
-    mesh(offset ? "ground" : "course", geo, mat);
+    return mesh(offset ? "ground" : "course", geo, mat);
   }
-  sheet(
+  const turf = sheet(
     -56,
     112, // Continue the existing turf under the distant hotel elevation.
     -46,
@@ -130,6 +130,19 @@ export async function buildEva(
   sheet(21.61,22.4,-1.07,-.6,oct,.24);
   sheet(22.4,30.5,-.69,-.6,stone,.4);
   sheet(gardenGate.start, gardenGate.end, 0.645, gardenGate.d - 0.34, square, 0.43);
+  // Keep turf beneath the private east returns when the viewer steps onto
+  // survey ground. Match the backing grid and UVs, tucked 2 cm below it.
+  // The bench garden is continuous to Teodoro. End under the crossing
+  // tiles (s=0), never across open lawn. North of Eva, end under part1.
+  const yards = [
+    { west: 0, east: 48, north: 0, south: 12 },
+    { west: 20, east: 48, north: -5, south: 0 },
+  ];
+  for (const { west, east, north, south } of yards) {
+    const grass = sheet(west, east, north, south, turf.material, 0.65, -0.045, 1);
+    grass.name = north === 0 ? "eva-east-turf" : "eva-office-turf";
+    grass.castShadow = false;
+  }
   // Retain registry footprints and holes. Avoid generic garden/gate generation.
   for (const b of map.buildings) {
     const ring = (r: number[][]) =>
@@ -441,7 +454,7 @@ export async function buildEva(
       await laneTrees(stage, shared, group, "ground", plan.pools);
     },
   }]);
-  return {
+  const world: Omit<World, "arch" | "mats"> = {
     base,
     group,
     groundY: (x, z) => grade(...local(x, z)),
@@ -458,4 +471,16 @@ export async function buildEva(
     emitters: [],
     motes: buildMotes([]),
   };
+  // Cap the coarse aerial backing only. Leave collision, walking height and
+  // access untouched, and preserve any other local floor outside the garden.
+  const otherFloor = world.floorAbove;
+  world.floorAbove = (x, z) => {
+    const [s, d] = local(x, z);
+    for (const yard of yards) {
+      if (s >= yard.west - 1 && s <= yard.east + 1 && d >= yard.north - 1 && d <= yard.south + 1)
+        return grade(s, d);
+    }
+    return otherFloor?.(x, z);
+  };
+  return world;
 }

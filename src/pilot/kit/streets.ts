@@ -3,7 +3,7 @@ import type { Skeleton } from "../../types";
 import { pointInRing } from "../../geom";
 import { streetKit, type Placement, type Piece } from "./index";
 
-type Front = { building: string; edge: number; bays: Piece[]; mirror?: boolean };
+type Front = { building: string; edge: number; bays: Piece[]; upperOnly?: boolean; mirror?: boolean };
 type Street = { street: string; scene: string; confidence: "inferred"; fronts: Front[]; pieces: Placement[] };
 const plans = Object.values(
   import.meta.glob<Street>("../../../data/streets/*.json", { eager: true, import: "default" }),
@@ -45,6 +45,7 @@ export function addStreetKit(
           z: b + (d - b) * t,
           yaw,
           width: width - 0.08,
+          upperOnly: row.upperOnly,
           mirror: !!row.mirror !== (i % 2 === 1),
         });
       });
