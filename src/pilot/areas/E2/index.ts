@@ -132,10 +132,17 @@ export async function buildEva(
   sheet(gardenGate.start, gardenGate.end, 0.645, gardenGate.d - 0.34, square, 0.43);
   // Keep turf beneath the private east returns when the viewer steps onto
   // survey ground. Match the backing grid and UVs, tucked 2 cm below it.
-  const yard = { west: 24, east: 48, north: -5, south: 12 };
-  const grass = sheet(yard.west, yard.east, yard.north, yard.south, turf.material, 0.65, -0.045, 1);
-  grass.name = "eva-east-turf";
-  grass.castShadow = false;
+  // The bench garden is continuous to Teodoro. End under the crossing
+  // tiles (s=0), never across open lawn. North of Eva, end under part1.
+  const yards = [
+    { west: 0, east: 48, north: 0, south: 12 },
+    { west: 20, east: 48, north: -5, south: 0 },
+  ];
+  for (const { west, east, north, south } of yards) {
+    const grass = sheet(west, east, north, south, turf.material, 0.65, -0.045, 1);
+    grass.name = north === 0 ? "eva-east-turf" : "eva-office-turf";
+    grass.castShadow = false;
+  }
   // Retain registry footprints and holes. Avoid generic garden/gate generation.
   for (const b of map.buildings) {
     const ring = (r: number[][]) =>
@@ -469,8 +476,10 @@ export async function buildEva(
   const otherFloor = world.floorAbove;
   world.floorAbove = (x, z) => {
     const [s, d] = local(x, z);
-    if (s >= yard.west - 1 && s <= yard.east + 1 && d >= yard.north - 1 && d <= yard.south + 1)
-      return grade(s, d);
+    for (const yard of yards) {
+      if (s >= yard.west - 1 && s <= yard.east + 1 && d >= yard.north - 1 && d <= yard.south + 1)
+        return grade(s, d);
+    }
     return otherFloor?.(x, z);
   };
   return world;

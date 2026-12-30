@@ -1735,6 +1735,24 @@
       "radius": 3,
       "since": "2026-12-30",
       "status": "open"
+    },
+    {
+      "id": "eva-first-bench-garden",
+      "area": "eva",
+      "at": [
+        -83.38,
+        69.19
+      ],
+      "look": [
+        -68.75,
+        64.58
+      ],
+      "ask": "From the garden side of the first Calle Eva bench, take an eye-level view east along the garden towards the recessed fronts. Include the ground under the trees, both hedge ends and the bases of the flowering climbers.",
+      "why": "Confirm the lawn extent and material under the trees and which openings are visible behind the climbers. The east returns and continuous lawn remain inferred.",
+      "priority": 2,
+      "radius": 3,
+      "since": "2026-12-30",
+      "status": "open"
     }
   ]
 }
