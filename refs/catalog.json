@@ -5260,6 +5260,7 @@
    "trust": "phone location"
   },
   "citedBy": [
+   "eva_east_fronts.json:eva-58",
    "eva_walled_lawn.json:eva-walled-lawn",
    "eva_lane.json:eva-lane-east",
    "eva_lane.json:eva-lane-east-edges"
@@ -5429,7 +5430,8 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "middle_pool.json:middle-pool-east-gateway"
+   "middle_pool.json:middle-pool-east-gateway",
+   "eva_east_fronts.json:eva-east-gate-view"
   ],
   "looksAt": [
    -115.7,
@@ -9147,6 +9149,8 @@
    "trust": "phone location"
   },
   "citedBy": [
+   "eva_east_fronts.json:eva-58",
+   "eva_east_fronts.json:eva-east-gate-view",
    "eva_lane.json:eva-lane-east",
    "eva_lane.json:eva-lane-east-edges"
   ],
@@ -15802,6 +15806,8 @@
    "trust": "phone location"
   },
   "citedBy": [
+   "eva_east_fronts.json:eva-58",
+   "eva_east_fronts.json:eva-east-gate-view",
    "eva_lane.json:eva-lane-east",
    "eva_lane.json:eva-lane-east-edges"
   ],
@@ -17073,7 +17079,8 @@
   ],
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
-   "backdrop.json:aerial-trees"
+   "backdrop.json:aerial-trees",
+   "eva_east_fronts.json:eva-east-gate-view"
   ],
   "subject": "Calle Eva west looking north-east past an arched porch and red studded ramp toward the middle pool south-west gateway"
  },
@@ -18943,7 +18950,9 @@
    "altitude": 7.1,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "eva_east_fronts.json:eva-58"
+  ],
   "looksAt": [
    -82.1,
    65.1
@@ -19054,7 +19063,10 @@
    "altitude": 7.1,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "eva_east_fronts.json:eva-58",
+   "eva_east_fronts.json:eva-east-gate-view"
+  ],
   "looksAt": [
    -92.1,
    71.0

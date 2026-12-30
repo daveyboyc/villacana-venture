@@ -15,7 +15,8 @@ import { lime } from "../areas/W2/surfaces";
 import { cuts, replaced, axis as evaAxis } from "../areas/W2/plan";
 import { buildSouth, lawns } from "./south";
 import { middleDeck } from "./poolPlan";
-import { checkpoint, replaceBeds, replaceFront } from "../areas/W1/plan";
+import { barredWindow, miguelBay, miguelApron, bedEnd } from "./miguelBay";
+import { checkpoint, replaceBeds, replaceFront, station as w1Station } from "../areas/W1/plan";
 import { poolWestFront } from "../areas/MP1/westFronts";
 import { claimFront } from "../areas/NP1";
 import { flatRoofed, northFront } from "../areas/NP2/plan";
@@ -1368,7 +1369,8 @@ function detailFacade(B: Builders, e: EdgeInfo, rng: Rng, lanterns: LanternSpot[
     const upperBase = b===0 && north ? 3.62 : 3.4;
     const annexe = westAnnexe(e);
     const ironGround = e.kind==="pool" && westIronBay(e);
-    const undoGround = (groundOnly || (north && b===0) || annexe || ironGround)
+    const miguel = miguelBay(e,b);
+    const undoGround = (miguel || groundOnly || (north && b===0) || annexe || ironGround)
       ? checkpoint([...Object.values(B).map((m:MeshBuilder)=>m.idx),IRON_SMOOTH]) : undefined;
     const r = rng();
     if (r < 0.42) {
@@ -1395,7 +1397,8 @@ function detailFacade(B: Builders, e: EdgeInfo, rng: Rng, lanterns: LanternSpot[
     }
     if (undoGround) {
       undoGround();
-      if (ironGround) westIronGround(B,e,box,uc);
+      if (miguel) barredWindow(B,e,box,uc);
+      else if (ironGround) westIronGround(B,e,box,uc);
       else if (annexe) annexeShutters(B,e,box);
       else if (north) diningScreen(B,e,box);
     }
@@ -1521,6 +1524,7 @@ function eave(B: Builders, e: EdgeInfo, depth = 1.0): void {
 export function buildArchitecture(M: Mats): Architecture {
   const lawnDoorCentre = -3.182; // Provisional cross-axis station in GATE metres.
   const aggregate = new MeshBuilder();
+  const miguelSoil = new MeshBuilder();
   const group = new THREE.Group();
   group.name = "architecture";
   const evaWalls = new MeshBuilder();
@@ -2881,7 +2885,9 @@ export function buildArchitecture(M: Mats): Architecture {
         const flushK = (end: number) => {
           if (runK === null) return;
           const s0 = runK;
-          const s1 = end;
+          // Only the run that reaches the Miguel pier from Elena.
+          const byMiguel = l.id==="cervantes" && i===4 && side<0 && s0===0 && Math.abs(end-7.8)<.01;
+          const s1 = byMiguel ? w1Station(...a)[0]-bedEnd+.06 : end;
           const c0 = a[0] + d[0] * ((s0 + s1) / 2) + n[0] * (l.hw + 0.06);
           const c1 = a[1] + d[1] * ((s0 + s1) / 2) + n[1] * (l.hw + 0.06);
           const y = groundY(c0,c1);
@@ -2915,6 +2921,13 @@ export function buildArchitecture(M: Mats): Architecture {
             runK=null;
             return;
           }
+          // IMG_2262/2342. Only the last 82 cm of the ramp segment
+          // duplicate the rolled lawn rim. Leave the next bed and the
+          // sampling of walls, planting and obstacles unchanged.
+          if (l.id==="cervantes" && i===2 && side<0 && Math.abs(s0-4.2)<.01 && s1===len) {
+            runK=null;
+            return;
+          }
           if(l.id === "cervantes" && i === 2) {
             const point=(s:number,off:number,h:number):[number,number,number] =>
               [a[0]+d[0]*s+n[0]*off,h,a[1]+d[1]*s+n[1]*off];
@@ -2929,6 +2942,12 @@ export function buildArchitecture(M: Mats): Architecture {
             }
             runK=null;
             return;
+          }
+          if (byMiguel) {
+            const f = frameFrom(a,d);
+            fbox(B.painted,f,s1-.12,s1,-1.91,-.87,0,y+.2);
+            fbox(miguelSoil,f,s0,s1-.12,-1.90,-.87,0,RISE+.025);
+            miguelApron(B,aggregate);
           }
           B.painted.obox(c0, c1, d[0], d[1], s1 - s0, 0.12, 0, y + 0.2);
           runK = null;
@@ -3192,6 +3211,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
     m.name = "tile-mouths";
     group.add(m);
   }
+  add(miguelSoil, M.soilMound, true, "miguel-bed");
   add(aggregate, M.junctionStone, true, "elena-inserts");
   add(border,lionGlaze(),false,"elena-lion-border");
   add(B.ceramic, M.ceramicBlue, false, "ceramic");

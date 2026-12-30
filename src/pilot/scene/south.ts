@@ -40,12 +40,11 @@ function edging(b: MeshBuilder, pts: number[][], width: number, height: number) 
 // IMG_2262/2263/2342. Sweep one whitewashed section around each return.
 // A tangent arc leaves the straight runs on the traced axes. The inside
 // radius stays positive so adjacent sections never cross.
-function lawnRim(b: MeshBuilder, points: number[][], width: number, height: number, closed = false, incline = false, minHeight?: number, join?: P2) {
+function lawnRim(b: MeshBuilder, points: number[][], width: number, height: number, closed = false, incline = false, minHeight?: number, connection?: {join: P2, wallEnd?: P2}) {
   const half = width / 2, roll = Math.min(0.020, half * 0.68);
   const path = points.map(([x,z]) => new THREE.Vector2(x,z));
   const rings: number[][] = [];
-  const section = (p: THREE.Vector2, t: THREE.Vector2, rise = 0, blend = 0) => {
-    const extent = lerp(half,.06,blend);
+  const section = (p: THREE.Vector2, t: THREE.Vector2, rise = 0, blend = 0, extent = lerp(half,.06,blend)) => {
     const curve = lerp(roll,.001,blend);
     const ring: number[] = [];
     if (minHeight !== undefined) rise = Math.max(rise, minHeight - height);
@@ -92,7 +91,25 @@ function lawnRim(b: MeshBuilder, points: number[][], width: number, height: numb
       section(at,new THREE.Vector2(Math.cos(incoming.angle()+a),Math.sin(incoming.angle()+a)),rise);
     }
   });
-  if (join) {
+  const {join,wallEnd} = connection ?? {};
+  if (join && wallEnd) {
+    // IMG_2682 / IMG_2506. Widen only the back of the rim into the
+    // cypress wall. Keep the front outside the tiles through the bend.
+    const lane = frame(SOUTH_LANE.pts[0],SOUTH_LANE.pts[1]);
+    const t = new THREE.Vector2(lane.ax,lane.az);
+    const [start,offset] = toLocal(lane,path[n-1].x,path[n-1].y);
+    const [at,back] = toLocal(lane,...wallEnd);
+    const [stop] = toLocal(lane,...join);
+    for (let i=1;i<=24;i++) {
+      const s = lerp(start,stop,i/24);
+      const blend = smooth(start,stop,s);
+      const front = lerp(offset-half,SOUTH_LANE.hw,blend);
+      const rear = s < at ? lerp(offset+half,back+.04,smooth(start,at-.10,s))
+        : lerp(back+.04,SOUTH_LANE.hw+.12,smooth(at+.10,stop,s));
+      const p = new THREE.Vector2(...toWorld(lane,s,(front+rear)/2));
+      section(p,t,(.20-height)*blend,blend,(rear-front)/2);
+    }
+  } else if (join) {
     // Ease out to the 12 cm × 20 cm painted kerb. Keep each cross-section
     // across the lane so the walking side never overshoots the tile edge.
     const end = new THREE.Vector2(...join);
@@ -126,17 +143,39 @@ function lawnRim(b: MeshBuilder, points: number[][], width: number, height: numb
 }
 
 export function buildSouth(B: Builders, M: Mats, group: THREE.Group, signs: Architecture["signs"], vines: Architecture["climbers"]) {
+  // IMG_2262/2342. Continue the existing ramp-side line into the
+  // plaque wall, leaving the grass outline and cross-path bend fixed.
+  const [corner,,,lawnHead] = lawns[0];
+  const edge = frame(corner,lawnHead);
+  const [foot,next] = walls.walls.find(w=>w.id===west)!.points as P2[];
+  const [end] = toLocal(edge,...foot);
+  const contact = toWorld(edge,end,0);
   const turf = new MeshBuilder();
+  // Close the exposed tip under the rim, tapering into the shrub strip.
+  turf.horizontal([lawnHead,contact,toWorld(frame(foot,next),.85,0),
+    toWorld(frame(lawnHead,lawns[0][2]),.6,0)],.098);
   for (const ring of lawns) turf.horizontal(ring,0.098);
+  // Carry the grass under the return to the wall foot. Keep both source
+  // outlines intact for the paths and planting that use them.
+  const cypress = walls.walls.find(w=>w.id==="elena-south-cypress-wall")!;
+  const [far,tip] = cypress.points as P2[];
+  turf.horizontal([lawns[1][0],lawns[1][1],tip,far],.098);
   const mesh = new THREE.Mesh(turf.build(),M.lawn);
   mesh.name = "elena-junction-lawns";
   mesh.receiveShadow = true;
   group.add(mesh);
   const rim = new MeshBuilder();
   for (const b of divisions.borders) {
+    if (b.id === "cervantes-elena-lawn-2-curb") {
+      // Run towards the first painted kerb cell, preserving the surveyed bend.
+      const lane = frame(SOUTH_LANE.pts[0],SOUTH_LANE.pts[1]);
+      lawnRim(rim,[...b.points].reverse(),.106,.145,false,false,undefined,
+        {join:toWorld(lane,18.60,SOUTH_LANE.hw+.06),wallEnd:tip});
+      continue;
+    }
     // The ramp-facing return used to be a second, lower box in architecture.
     const incline = b.id === "cervantes-elena-lawn-1-curb";
-    const points = incline ? [lawns[0][3],...b.points] : b.points;
+    const points = incline ? [contact,...b.points] : b.points;
     // Trace is the centreline. IMG_2262 shows about a quarter tile across.
     lawnRim(rim,points,0.106,0.145,false,incline);
   }
@@ -155,7 +194,7 @@ export function buildSouth(B: Builders, M: Mats, group: THREE.Group, signs: Arch
     const join = toWorld(lane,9.90,offset); // first 30 cm cell after the traced bed
     const points = [toWorld(lane,b.s[1],offset), b.ring[2], b.ring[3], b.ring[0],
       toWorld(lane,9.20,b.o[0])];
-    lawnRim(rim,points,b.wall,b.height,false,false,undefined,join);
+    lawnRim(rim,points,b.wall,b.height,false,false,undefined,{join});
   }
   // IMG_2327/2540. Sweep one rolled face past the drain. The level
   // planter meets the rising rim 0.95 m uphill, then turns at the stair.
@@ -198,7 +237,7 @@ export function buildSouth(B: Builders, M: Mats, group: THREE.Group, signs: Arch
       if (mouth) box(B.painted,0,len,-half,half,0,plinth);
       box(B.painted,shoulder,len,-half,half,plinth,wall.height);
       box(B.painted,shoulder-0.025,len+0.025,-half-0.03,half+0.03,wall.height,wall.height+0.065);
-      if (mouth) {
+      if (mouth || wall === cypress) {
         // Close the visible underside of the projecting coping.
         const lip=half+0.03;
         B.painted.horizontal([toWorld(f,shoulder-.025,-lip),toWorld(f,len+.025,-lip),
@@ -214,6 +253,10 @@ export function buildSouth(B: Builders, M: Mats, group: THREE.Group, signs: Arch
           n:[sign*f.cx,sign*f.cz],top:vine.height+0.24,base:vine.height*0.46});
       }
       if(wall.id===west && i===1) {
+        // The underside of the overhang is visible looking up the ramp.
+        const lip=half+.03;
+        B.painted.horizontal([toWorld(f,-.025,-lip),toWorld(f,len+.025,-lip),
+          toWorld(f,len+.025,lip),toWorld(f,-.025,lip)],wall.height,false);
         const s=detail.sign;
         // IMG_2342 and IMG_2540. From the lawn, the wall axis runs
         // right to left. The last word sits nearest the ramp.

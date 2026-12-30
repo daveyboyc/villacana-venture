@@ -857,11 +857,14 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     // only the seven generic clumps and the wall-piercing agaves.
     const opposite=b.lane==="cervantes" && rs> -7.31 && rs< -3.98 && Math.abs(rc+1.403)<.01;
     if(opposite) southApproach=true;
+    // IMG_3094. Keep the three candidate draws and obstacle pins but
+    // remove the plants, soil and litter from the paved window apron.
+    const miguelApron = b.lane==="cervantes" && b.nx>0 && b.s>40.5 && b.s<42.1;
     const undo=approach || opposite ? checkpoint([cores,leafS.mats,leafS.cols,bigLeafS.mats,bigLeafS.cols,
       flowerS.mats,flowerS.cols,bladeS.mats,bladeS.cols])
       : byLamp ? checkpoint([cores,leafS.mats,leafS.cols,flowerS.mats,flowerS.cols])
       : blueBed || trough ? checkpoint([cores,mounds,leafS.mats,leafS.cols,flowerS.mats,flowerS.cols])
-      : portalBed ? discardPlant(true) : b.lane==="cervantes" && (mouth || replaceBeds(b.x,b.z)) ? discardPlant() : undefined;
+      : portalBed || miguelApron ? discardPlant(true) : b.lane==="cervantes" && (mouth || replaceBeds(b.x,b.z)) ? discardPlant() : undefined;
     // IMG_2196/2287. The two generic plantings at the garden door
     // straddled the raised planter. Fit the outer clump to the adjoining
     // bed, and the low ground cover to the strip inside the existing
