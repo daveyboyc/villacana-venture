@@ -54,7 +54,8 @@ export function addBarrakaFrontage(scene: THREE.Scene, groundY: (x: number, z: n
   const place = (parent: THREE.Object3D, x: number, z: number, heading: number, radius: number, name: string, make: (g: THREE.Group) => void) => {
     // The visible footprint (radius) must keep clear of the paseo and the Barraka walk.
     if (!clear(x, z, radius)) return;
-    const g = new THREE.Group(); g.name = name; g.position.set(x, groundY(x, z) + .05, z); g.rotation.y = heading; make(g); parent.add(g);
+    const g = new THREE.Group(); g.userData.footprintRadius = radius;
+    g.name = name; g.position.set(x, groundY(x, z) + .05, z); g.rotation.y = heading; make(g); parent.add(g);
   };
   const sofa = (g: THREE.Group) => {
     box(g, 1.9, .34, .82, 0, .26, 0, wicker); box(g, 1.9, .46, .14, 0, .6, -.34, wicker);

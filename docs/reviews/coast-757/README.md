@@ -37,6 +37,16 @@ Pixels below are rounded from the Base tree feet in the 1792 × 1792 image, meas
 | anchor:4314ae178101bd699faf502b | −296.8, 328.1 | 148, 1776 | −4.45 | 15.82 |
 | anchor:b55277bc02cdad113ab458c0 | −278.8, 317.1 | 223, 1730 | −3.79 | 0.90 |
 
+## Collision on the opened verge
+
+The #791 ground made 40 centres walkable around the original terrace solid.
+Each dining or lounge piece now contributes a footprint at its final position
+before batching. Its radius comes from the same Base placement guard, with
+14 cm of the 15 cm margin for player clearance. Rotated bounding boxes had
+clipped the paseo. The actual walk must reject all 52 centres when mounted
+and accept all 52 when the loader releases the deck and furniture together.
+The test samples 21 tracks across both the boardwalk and the nearby paseo.
+
 ## Repeat
 
 Run Vite on port 4858 and `node scripts/coverage/coast.cjs` with the repository browser setup. This checks desktop and touch-sized builds, mount, repeat mount, removal, re-entry, opening counts, rail support, collision, dining and lounge bounds against each other and the visible verge, plant restoration, planted positions, tree feet above sea level and full-width board clearance. Run `npm run test:afterlight` for the actual player and `python3 scripts/check_walkable_boundary.py` for the boundary.

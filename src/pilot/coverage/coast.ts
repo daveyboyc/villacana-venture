@@ -1,4 +1,4 @@
-import { Box3, BoxGeometry, Group, Mesh, Raycaster, Vector3, type Scene } from "three";
+import { Box3, BoxGeometry, Group, Mesh, Raycaster, Vector3, type Object3D, type Scene } from "three";
 import facade from "../../../data/barraka_facade.json";
 import { lounge } from "../../../data/barraka_frontage.json";
 import { barrakaAccess, barrakaSections } from "../../barraka-boardwalk";
@@ -33,6 +33,16 @@ function clearAisle(terrace: Vec2[]): Vec2[] {
     const inset = Math.max(0, half + 0.15 + 0.04 - ((x - a[0]) * nx + (z - a[1]) * nz));
     return [x + nx * inset, z + nz * inset];
   });
+}
+
+// Use the same radius as Base's route guard at the final position. An
+// axis-aligned box around a turned chair can reach across the paseo edge.
+function footprint(piece: Object3D): Vec2[] {
+  const { x, z } = piece.position;
+  const radius = piece.userData.footprintRadius + 0.14; // inside the guard's 15 cm margin
+  if (!Number.isFinite(radius)) throw Error("Missing footprint for " + piece.name);
+  return Array.from({ length: 12 }, (_, i) =>
+    [x + radius * Math.cos(i * Math.PI / 6), z + radius * Math.sin(i * Math.PI / 6)]);
 }
 
 export function buildTerrace(stage: Scene, solids: Vec2[][], sf: Seafront, y: Level) {
@@ -79,6 +89,7 @@ export function buildTerrace(stage: Scene, solids: Vec2[][], sf: Seafront, y: Le
     const { x, z } = piece.position;
     if (piece.name !== "barraka-terrace-rail") {
       piece.position.y = pointInRing(x, z, terrace) ? deckY(x, z) : floor(y, x, z);
+      solids.push(footprint(piece));
       continue;
     }
     // Base seats a whole run at its midpoint. Follow the falling deck at
@@ -119,6 +130,7 @@ export function buildLounge(stage: Scene, solids: Vec2[][], sf: Seafront, y: Lev
   const bounds = new Box3();
   for (const piece of garden.children) {
     if (piece === fence) continue;
+    solids.push(footprint(piece));
     const { x, z } = piece.position;
     piece.position.y += floor(y, x, z) - bounds.setFromObject(piece, true).min.y;
   }

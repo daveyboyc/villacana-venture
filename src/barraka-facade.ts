@@ -252,7 +252,8 @@ export function addBarrakaDining(
   const nearRing = (x: number, z: number) => ring.some((a, i) => closestOnSegment(x, z, a[0], a[1], ring[(i + 1) % ring.length][0], ring[(i + 1) % ring.length][1]).d < 1.2);
   const placeSeat = (x: number, z: number, yaw: number, radius: number, make: (g: THREE.Group) => void, name: string, y = 0) => {
     if (nearRing(x, z) || !clear(x, z, radius)) return;
-    const g = new THREE.Group(); g.name = name; g.position.set(x, y, z); g.rotation.y = yaw; make(g); group.add(g);
+    const g = new THREE.Group(); g.userData.footprintRadius = radius;
+    g.name = name; g.position.set(x, y, z); g.rotation.y = yaw; make(g); group.add(g);
   };
   const table = (g: THREE.Group) => {
     putBox(g, 0.72, 0.05, 0.72, 0, 0.74, 0, std("#2a2622", 0.6));

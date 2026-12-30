@@ -9,7 +9,13 @@ async function inspect(region) {
   const build = region === "coast" ? (await import("/src/pilot/areas/P2/index.ts")).buildCoast
     : region === "eva" ? (await import("/src/pilot/areas/E2/index.ts")).buildEva
     : (await import("/src/pilot/areas/J2/index.ts")).buildJorge;
-  const { group, base, walkable } = await build(new Scene());
+  const world = await build(new Scene());
+  const { group, base, walkable } = world;
+  if (region === "coast") {
+    const { extendGround } = await import("/src/pilot/baseGround.ts");
+    await extendGround(region, world);
+    base.leave();
+  }
   const check = (ok, label) => { if (!ok) throw Error(region + " " + label); };
   const named = name => group.getObjectsByProperty("name", name);
   const treeGroup = region === "coast" ? "coast-backdrop-trees" : "seaward-lane-trees";
@@ -19,6 +25,7 @@ async function inspect(region) {
   const report = { region };
   for (let mount = 0; mount < 2; mount++) {
     check(!named(treeGroup).length && !named("barraka-dining").length, "rollback");
+    const centres = [];
     await base.mount();
     await base.mount();
     group.updateMatrixWorld(true);
@@ -52,6 +59,15 @@ async function inspect(region) {
       check(plants.length > 0 && verge.length - plants.length === 4, "unexpected verge suppression");
       const bounds = new Map([...dining, ...seating, ...plants].map(o => [o, new Box3().setFromObject(o, true)]));
       const label = o => o.name + " at " + o.position.toArray().map(v => v.toFixed(2));
+      // Test the unbatched source positions against the actual #791 player
+      // floor too. A closed deck can hide a missing furniture footprint.
+      for (const piece of [...dining, ...seating]) {
+        const { x, z } = piece.getWorldPosition(new Vector3());
+        centres.push([x, z, label(piece)]);
+      }
+      check(centres.length === 52, "missing dining or lounge pieces " + centres.length);
+      const leaks = centres.filter(([x, z]) => !base.blocked(x, z) || world.walkable(x, z));
+      check(!leaks.length, leaks.length + " walk-through pieces: " + leaks.map(p => p[2]).join(", "));
       const overlaps = [];
       for (const [left, right] of [[dining, seating], [[...dining, ...seating], plants]]) {
         for (const a of left) for (const b of right) {
@@ -82,9 +98,21 @@ async function inspect(region) {
       check(worst < .02, "rail support " + worst);
       const { barrakaSections } = await import("/src/barraka-boardwalk.ts");
       for (const {a, b, left} of barrakaSections()) {
-        for (const side of [-1, 0, 1]) for (let i = 0; i <= 100; i++) {
-          const [x, z] = a.map((v,k) => v + (b[k]-v)*i/100 + side*(left[k]-v));
+        for (let j = -10; j <= 10; j++) for (let i = 0; i <= 200; i++) {
+          const side = j / 10;
+          const [x, z] = a.map((v,k) => v + (b[k]-v)*i/200 + side*(left[k]-v));
           check(!base.blocked(x,z), "blocked aisle " + [x,z]);
+        }
+      }
+      const { points, width } = map.seafront.paseo;
+      for (let i = 1; i < points.length; i++) {
+        const [x, z] = points[i-1], [u, v] = points[i];
+        if (Math.max(x,u) < 0 || Math.min(x,u) > 45) continue;
+        const dx = u-x, dz = v-z, length = Math.hypot(dx, dz);
+        for (let j = -10; j <= 10; j++) for (let k = 0; k <= 200; k++) {
+          const offset = j * width / (20 * length);
+          const a = x + dx*k/200 - dz*offset, b = z + dz*k/200 + dx*offset;
+          check(!base.blocked(a,b), "blocked paseo " + [a,b]);
         }
       }
       check(base.blocked(40, 119), "sand access behind rail");
@@ -105,6 +133,10 @@ async function inspect(region) {
       check(!base.blocked(...ring[1]), "unrelated collision");
     }
     base.leave();
+    for (const [x, z, name] of centres) {
+      check(!base.blocked(x, z) && world.walkable(x, z), "stale footprint " + name);
+    }
+    if (centres.length) report.pieces = centres.length;
     check(verge.every(o => o.visible), "verge not restored after lounge removal");
     check(!base.blocked(...map.seafront.restaurant.terrace[2]), "stale collision");
   }
