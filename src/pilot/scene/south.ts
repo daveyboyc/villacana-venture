@@ -227,7 +227,7 @@ export function buildSouth(B: Builders, M: Mats, group: THREE.Group, signs: Arch
       if (mouth) box(B.painted,0,len,-half,half,0,plinth);
       box(B.painted,shoulder,len,-half,half,plinth,wall.height);
       box(B.painted,shoulder-0.025,len+0.025,-half-0.03,half+0.03,wall.height,wall.height+0.065);
-      if (mouth) {
+      if (mouth || wall === cypress) {
         // Close the visible underside of the projecting coping.
         const lip=half+0.03;
         B.painted.horizontal([toWorld(f,shoulder-.025,-lip),toWorld(f,len+.025,-lip),
