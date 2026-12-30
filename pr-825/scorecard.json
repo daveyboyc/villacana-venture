@@ -3932,7 +3932,7 @@
     "Facades: 0 of 146 kit parts traced from photos.",
     "How sure: 4 photographed, 11 estimated, 1 inferred, 2 known gaps.",
     "Placement: 0 of 16 features verified, 2 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 0 still open; 1 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 0 still open; 6 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
@@ -3955,13 +3955,78 @@
       "features": [],
       "tasks": [],
       "state": "open"
+     },
+     {
+      "id": "photo-eva-58-returns",
+      "area": "eva",
+      "kind": "photo",
+      "ask": "At the Teodoro crossing, photograph house 58 straight on from across the lane, then obliquely from the gate side. Include the number, both doors, the lower bay behind the hedge, the high slit and a tape along the foot of the wall.",
+      "why": "The hedge obscures the bottom of the projection and the offsets of the entrances. Record the return width, sill heights and bay frames.",
+      "photoRequest": "eva-58-returns",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     },
+     {
+      "id": "photo-eva-middle-threshold",
+      "area": "eva",
+      "kind": "photo",
+      "ask": "At the Middle Pool end of Eva take level views through the gate, then across it from both sides. Show both piers, the folded leaf, garden doors, signs, the path edge and far houses. Measure from the nearer pier to the cross hedge.",
+      "why": "The near hedge masks the bottom of the opening. Check the folded leaf angle, hedge offsets, entrance spacing and sightline to the pool.",
+      "photoRequest": "eva-middle-threshold",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     },
+     {
+      "id": "photo-eva-first-bench-returns",
+      "area": "eva",
+      "kind": "photo",
+      "ask": "From the path opposite the first bench east of Teodoro, photograph the hedge ends and upper glazed corner straight on and from each side. Include the seat, lamp, garden gate and a scale along the short bed returns.",
+      "why": "The fans hide the ground floor. Fix the private door position, planting depth, short borders and glazing offsets.",
+      "photoRequest": "eva-first-bench-returns",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     },
+     {
+      "id": "photo-eva-first-bench-hood",
+      "area": "eva",
+      "kind": "photo",
+      "ask": "Opposite the first bench on Eva east, take a square view of the hooded window from the seat side. Include the foot of the wall, both drains and the round cover. Measure the sill and the distance to the paving change.",
+      "why": "Locate the opening along the plain wall and check the depth of the hood and offsets of the covers.",
+      "photoRequest": "eva-first-bench-hood",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     },
+     {
+      "id": "photo-eva-first-bench-horizon",
+      "area": "eva",
+      "kind": "photo",
+      "ask": "From the bench approach east of Teodoro take a level view along the paving to the distant hotel. Repeat at the paving change. Include the lamp, both rooflines and the first and last visible balcony.",
+      "why": "Check how much of the hotel is visible over the hedges and which bays are obscured by nearby roofs.",
+      "photoRequest": "eva-first-bench-horizon",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
      }
     ],
     "readyTasks": 2
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 1 spot",
+    "headline": "Photos needed: 6 spots",
     "requests": [
      {
       "id": "calle-alberto-22-40-inside",
@@ -3975,6 +4040,86 @@
       ],
       "ask": "Step into the CALLE ALBERTO 22 40 porch off Calle Eva east (IMG_2792) and photograph the way the passage turns, then one photo along it, and one from where it comes out (the inner courtyard, if that is where it goes).",
       "why": "Only the porch is photographed; the passage beyond it is not built (gap:calle-alberto-22-40-tunnel)",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "eva-58-returns",
+      "at": [
+       -97.87,
+       73.04
+      ],
+      "look": [
+       -101.8,
+       80
+      ],
+      "ask": "At the Teodoro crossing, photograph house 58 straight on from across the lane, then obliquely from the gate side. Include the number, both doors, the lower bay behind the hedge, the high slit and a tape along the foot of the wall.",
+      "why": "The hedge obscures the bottom of the projection and the offsets of the entrances. Record the return width, sill heights and bay frames.",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "eva-first-bench-hood",
+      "at": [
+       -83.64,
+       64.7
+      ],
+      "look": [
+       -85.4,
+       62.1
+      ],
+      "ask": "Opposite the first bench on Eva east, take a square view of the hooded window from the seat side. Include the foot of the wall, both drains and the round cover. Measure the sill and the distance to the paving change.",
+      "why": "Locate the opening along the plain wall and check the depth of the hood and offsets of the covers.",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "eva-first-bench-horizon",
+      "at": [
+       -86.66,
+       66.47
+      ],
+      "look": [
+       -60,
+       51
+      ],
+      "ask": "From the bench approach east of Teodoro take a level view along the paving to the distant hotel. Repeat at the paving change. Include the lamp, both rooflines and the first and last visible balcony.",
+      "why": "Check how much of the hotel is visible over the hedges and which bays are obscured by nearby roofs.",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "eva-first-bench-returns",
+      "at": [
+       -83.64,
+       64.7
+      ],
+      "look": [
+       -87,
+       72
+      ],
+      "ask": "From the path opposite the first bench east of Teodoro, photograph the hedge ends and upper glazed corner straight on and from each side. Include the seat, lamp, garden gate and a scale along the short bed returns.",
+      "why": "The fans hide the ground floor. Fix the private door position, planting depth, short borders and glazing offsets.",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "eva-middle-threshold",
+      "at": [
+       -108.22,
+       79.11
+      ],
+      "look": [
+       -116,
+       83
+      ],
+      "ask": "At the Middle Pool end of Eva take level views through the gate, then across it from both sides. Show both piers, the folded leaf, garden doors, signs, the path edge and far houses. Measure from the nearer pier to the cross hedge.",
+      "why": "The near hedge masks the bottom of the opening. Check the folded leaf angle, hedge offsets, entrance spacing and sightline to the pool.",
       "priority": 2,
       "state": "open",
       "photos": []
@@ -5366,7 +5511,7 @@
     "Facades: 30 of 2482 kit parts traced from photos.",
     "How sure: 128 photographed, 375 estimated, 77 inferred, 61 known gaps.",
     "Placement: 0 of 812 features verified, 73 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 63 still open; 105 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 63 still open; 110 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
@@ -6920,13 +7065,78 @@
       "features": [],
       "tasks": [],
       "state": "open"
+     },
+     {
+      "id": "photo-eva-58-returns",
+      "area": "eva",
+      "kind": "photo",
+      "ask": "At the Teodoro crossing, photograph house 58 straight on from across the lane, then obliquely from the gate side. Include the number, both doors, the lower bay behind the hedge, the high slit and a tape along the foot of the wall.",
+      "why": "The hedge obscures the bottom of the projection and the offsets of the entrances. Record the return width, sill heights and bay frames.",
+      "photoRequest": "eva-58-returns",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     },
+     {
+      "id": "photo-eva-middle-threshold",
+      "area": "eva",
+      "kind": "photo",
+      "ask": "At the Middle Pool end of Eva take level views through the gate, then across it from both sides. Show both piers, the folded leaf, garden doors, signs, the path edge and far houses. Measure from the nearer pier to the cross hedge.",
+      "why": "The near hedge masks the bottom of the opening. Check the folded leaf angle, hedge offsets, entrance spacing and sightline to the pool.",
+      "photoRequest": "eva-middle-threshold",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     },
+     {
+      "id": "photo-eva-first-bench-returns",
+      "area": "eva",
+      "kind": "photo",
+      "ask": "From the path opposite the first bench east of Teodoro, photograph the hedge ends and upper glazed corner straight on and from each side. Include the seat, lamp, garden gate and a scale along the short bed returns.",
+      "why": "The fans hide the ground floor. Fix the private door position, planting depth, short borders and glazing offsets.",
+      "photoRequest": "eva-first-bench-returns",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     },
+     {
+      "id": "photo-eva-first-bench-hood",
+      "area": "eva",
+      "kind": "photo",
+      "ask": "Opposite the first bench on Eva east, take a square view of the hooded window from the seat side. Include the foot of the wall, both drains and the round cover. Measure the sill and the distance to the paving change.",
+      "why": "Locate the opening along the plain wall and check the depth of the hood and offsets of the covers.",
+      "photoRequest": "eva-first-bench-hood",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     },
+     {
+      "id": "photo-eva-first-bench-horizon",
+      "area": "eva",
+      "kind": "photo",
+      "ask": "From the bench approach east of Teodoro take a level view along the paving to the distant hotel. Repeat at the paving change. Include the lamp, both rooflines and the first and last visible balcony.",
+      "why": "Check how much of the hotel is visible over the hedges and which bays are obscured by nearby roofs.",
+      "photoRequest": "eva-first-bench-horizon",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
      }
     ],
     "readyTasks": 42
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 90 spots",
+    "headline": "Photos needed: 95 spots",
     "requests": [
      {
       "id": "alberto",
@@ -7628,6 +7838,86 @@
       ],
       "ask": "From Calle Guillermo by the slot drain: Enrique's shop front square-on with its three awnings, and the short marble-nosed flight up to it, then the top of the long flight down to the pool deck.",
       "why": "Task enrique-shop-storey: the storey the awnings hang on is not modelled, and the lane photos are oblique",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "eva-58-returns",
+      "at": [
+       -97.87,
+       73.04
+      ],
+      "look": [
+       -101.8,
+       80
+      ],
+      "ask": "At the Teodoro crossing, photograph house 58 straight on from across the lane, then obliquely from the gate side. Include the number, both doors, the lower bay behind the hedge, the high slit and a tape along the foot of the wall.",
+      "why": "The hedge obscures the bottom of the projection and the offsets of the entrances. Record the return width, sill heights and bay frames.",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "eva-first-bench-hood",
+      "at": [
+       -83.64,
+       64.7
+      ],
+      "look": [
+       -85.4,
+       62.1
+      ],
+      "ask": "Opposite the first bench on Eva east, take a square view of the hooded window from the seat side. Include the foot of the wall, both drains and the round cover. Measure the sill and the distance to the paving change.",
+      "why": "Locate the opening along the plain wall and check the depth of the hood and offsets of the covers.",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "eva-first-bench-horizon",
+      "at": [
+       -86.66,
+       66.47
+      ],
+      "look": [
+       -60,
+       51
+      ],
+      "ask": "From the bench approach east of Teodoro take a level view along the paving to the distant hotel. Repeat at the paving change. Include the lamp, both rooflines and the first and last visible balcony.",
+      "why": "Check how much of the hotel is visible over the hedges and which bays are obscured by nearby roofs.",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "eva-first-bench-returns",
+      "at": [
+       -83.64,
+       64.7
+      ],
+      "look": [
+       -87,
+       72
+      ],
+      "ask": "From the path opposite the first bench east of Teodoro, photograph the hedge ends and upper glazed corner straight on and from each side. Include the seat, lamp, garden gate and a scale along the short bed returns.",
+      "why": "The fans hide the ground floor. Fix the private door position, planting depth, short borders and glazing offsets.",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "eva-middle-threshold",
+      "at": [
+       -108.22,
+       79.11
+      ],
+      "look": [
+       -116,
+       83
+      ],
+      "ask": "At the Middle Pool end of Eva take level views through the gate, then across it from both sides. Show both piers, the folded leaf, garden doors, signs, the path edge and far houses. Measure from the nearer pier to the cross hedge.",
+      "why": "The near hedge masks the bottom of the opening. Check the folded leaf angle, hedge offsets, entrance spacing and sightline to the pool.",
       "priority": 2,
       "state": "open",
       "photos": []
