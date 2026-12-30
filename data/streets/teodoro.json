@@ -1,0 +1,14 @@
+{
+  "street": "teodoro",
+  "scene": "E2",
+  "confidence": "inferred",
+  "basis": "Teodoro Rojo between the Eva turn and Jorge. IMG_2235, IMG_2237, IMG_2239 and IMG_2240 establish the narrow tiled lane and planting. Shutters, private doors, grilles and lamps are typical, not measured. Keep the projecting east turn, tubs, vines, stairs and tightest thresholds clear. Retain all existing passage shells and hedges.",
+  "fronts": [
+    {"building": "6264501UF1366S_part1", "edge": 12, "bays": ["terrace", "gallery"]},
+    {"building": "6264501UF1366S_part1", "edge": 13, "bays": ["terrace"], "mirror": true},
+    {"building": "6364201UF1366S_part7", "edge": 3, "bays": ["terrace"], "mirror": true},
+    {"building": "6364401UF1366S_part1", "edge": 0, "bays": ["cottage"]},
+    {"building": "6364401UF1366S_part2", "edge": 15, "bays": ["cottage"], "mirror": true}
+  ],
+  "pieces": []
+}
