@@ -772,7 +772,7 @@
    "limitations": "No new stair count or depth measurement. Check the landing behind the planting.",
    "was": "715668a8c421f22ec27419247d4f806786f2db8a02765bf00e58a9f77cb0be34",
    "now": "8254fa89d04a81aaaea94b40a43b0b30d92eb349a82b193dba480dfd61e254f5",
-   "modelDigest": "98215cc3184a906df3e2214ec7d3c6fda38514c8e8c382514044a85b5018dff7",
+   "modelDigest": "b32551e4502d7fe02b58b741a855ac9578af7e3dbcfd6455a667fdcb019b4bce",
    "sources": {
     "IMG_2642.jpg": {
      "pixels": "e16093484f017742666ef21bfbe6c73a78e973d1a9a41d6e981e9cb47ff88a95"
@@ -799,7 +799,7 @@
    "limitations": "Assignment to edge 54, sill heights and projection depth are provisional. Later bays are obscured.",
    "was": "new",
    "now": "a36b8422da419990baeb8fdb47a9c67b5ece5f44f4338864baf1c4be7afdc262",
-   "modelDigest": "b03216c0b148c522e2ffaaab2d0014f812866d03dfae7eb8b90cc24ab0b6ee0e",
+   "modelDigest": "69615c3c441c60722e04cac0ca80fc5a84b340e50b7b66782bd92881f45f1d98",
    "sources": {
     "IMG_2350.jpg": {
      "pixels": "71a196f499b2d1ea41de20837caff6e18263301f2004a85a5050fa22995fe2d7"
@@ -826,7 +826,7 @@
    "limitations": "The round shell shares the fronts fingerprint. The far-side intervals and the precise leaf angles cannot be read all the way around.",
    "was": "cf305dc0a55dae18320370e26d91340bbd31d1cd4426a493c7c8682022ae06eb",
    "now": "e6dcd2e8319ad4a587e8c9adafe691f7e1d2ffd3408f437c51b2776e85013a2d",
-   "modelDigest": "0cc898770586f1b5ad0f2810288155204f9d0a9a8e8f1a826329af79dcbef6b7",
+   "modelDigest": "48ff2ba72ec3383a55bed0ce798f96edebe7a815956d4c3063cd1ede391000a5",
    "sources": {
     "IMG_2350.jpg": {
      "pixels": "71a196f499b2d1ea41de20837caff6e18263301f2004a85a5050fa22995fe2d7"
@@ -856,7 +856,7 @@
    "limitations": "One distant view leaves the recess depth, terrace and remaining bays uncertain.",
    "was": "new",
    "now": "8a7e25daf89aec019db772e7d3fa27e7ede75655eca262837bccb22d78f54e56",
-   "modelDigest": "a62335cfc2d0d7bd50cfdaaa4d2d2375e37375a6aef3c3685258229c3403b4ed",
+   "modelDigest": "3346bc3b0ae6f243ea54b118313b4f3346b12a84b3885e15cf57d1d4b6542653",
    "sources": {
     "IMG_2349.jpg": {
      "pixels": "e78ef51ed07a92135e26f3b76ca5da247a598f1441914335179a7ae0efb63fb7"
@@ -877,7 +877,7 @@
    "limitations": "Eave projection remains approximate. The arch looks shallower in the oblique render and the adjacent bed discrepancy remains open.",
    "was": "b3f3ee63662c4f29dd250a294b49132c597ee47ffd1eac273f10fd8988158ec7",
    "now": "d54ddf1cce200015f46660ec64245fe0b9935558f497dbd371e2edf142200d42",
-   "modelDigest": "f27eeac823f478015f7aaf33aa0c3cffb65ceb65698befb4e78fb7e12820ae10",
+   "modelDigest": "b1ea7035d375db3e6d4ccc61f6f8d54f4b2583dc171a359a3f2a3d9463f35c32",
    "sources": {
     "IMG_2635.jpg": {
      "pixels": "cc3fde0e9a9c1b2ed4651d7be8843de93b45b8b352b59e9d96048e5a7286491c"
@@ -909,7 +909,7 @@
    "limitations": "Perspective and the plinth hide the rear edge. Check the short return and the hedge foot against a tape.",
    "was": "ee17503806a18dbb066b12206844ed9ee587aa2b135179386fe43b56be80e601",
    "now": "c5ba9ba2463a582084b8e88342a2cbafea57640237a3533535bbf0d953de1ea2",
-   "modelDigest": "0fc074d3173e231e4dbac691606cf658ac33d0cc03cb4d11edcb23610cac4433",
+   "modelDigest": "bbd353c0f173052114a1966ca54cb90b7fddac10a1a5b77773804477ccd682bd",
    "sources": {
     "IMG_2642.jpg": {
      "pixels": "e16093484f017742666ef21bfbe6c73a78e973d1a9a41d6e981e9cb47ff88a95"
@@ -936,7 +936,7 @@
    "limitations": "The end distance and clipped width are provisional. The foliage masks the back of the kerb.",
    "was": "03fc9d9d589247df3efc3c4eb126e5b1743a7f8175985bf1ada15addd7d1c551",
    "now": "10ba65e752259adb81a62ec95dc8fac8f7d415e430e721a749d9124e0d963879",
-   "modelDigest": "9c31d2538c1530c616893949286ace3602cb49a23cb56c8fb138b5e3c171b842",
+   "modelDigest": "b050792dc0cdc1b65bef20887c68d2ddf6cdc126e0578e5abecdcbd92b7af66f",
    "sources": {
     "IMG_2642.jpg": {
      "pixels": "e16093484f017742666ef21bfbe6c73a78e973d1a9a41d6e981e9cb47ff88a95"
@@ -963,7 +963,7 @@
    "limitations": "The comparison constrains a visible corner. It does not measure the whole flat roof or the hidden rear edge.",
    "was": "6d5cbd0e205679d5bf9ee1ef9b7552c022bf228d3d1d3b0ee70e074083faf5bd",
    "now": "ec7262df1d58c460309ebf942de8cdabbedc1b990967e5e67d8d1307c1ba11ce",
-   "modelDigest": "ff9b473bc26ae76ffbec69ac9e88f815a9517321ac682ced4baf2c5875a9bf81",
+   "modelDigest": "a182920ece26f2b96720c6a9862d6614657eb3be1b3bc4a63915ef8728d3d8d1",
    "sources": {
     "IMG_2635.jpg": {
      "pixels": "cc3fde0e9a9c1b2ed4651d7be8843de93b45b8b352b59e9d96048e5a7286491c"
@@ -990,7 +990,7 @@
    "limitations": "The north face and parapet depth remain hidden. The 0.25 m adjustment follows its neighbours.",
    "was": "69f104346884bf7682a71cc56cb9ae0934ec6bf9f09f0b868b9a9556aced5953",
    "now": "acf817c8500864cc538276f15496957a801bdc8b49c922cb4abba24b4767c24c",
-   "modelDigest": "c431d6c2579d1524690d21539a0cafe326f57ca61c37b8a9bafa754ceb17ce3d",
+   "modelDigest": "7d93bded919565838afe8d82c226ab22b8df1809b4258a0f52156f9417b026bb",
    "sources": {
     "IMG_2349.jpg": {
      "pixels": "e78ef51ed07a92135e26f3b76ca5da247a598f1441914335179a7ae0efb63fb7"
@@ -1014,7 +1014,7 @@
    "limitations": "The far half of the balcony and projection below it are partly concealed.",
    "was": "11e0a84e324f6108696e2c6bb5f2356bdeef0a0fb93572507b3a177571487cb0",
    "now": "9bdeddd2d8d7f995e878ed7fa835594f2c450b00abd295eaeec44d26f4224033",
-   "modelDigest": "d5ec214aa264e7681632ce45d00ae550f9daeb81d07bfc444f509e38c05e5891",
+   "modelDigest": "d70978e00906d181d8946676b0dd3fc3fc0a9324d2f888c43542d35a88f8b6e2",
    "sources": {
     "IMG_2349.jpg": {
      "pixels": "e78ef51ed07a92135e26f3b76ca5da247a598f1441914335179a7ae0efb63fb7"
@@ -1041,7 +1041,7 @@
    "limitations": "The extension is absent from the registry outline. Its depth and the side door need a closer view. Keep the footprint finding open.",
    "was": "8237e4cf32383c91bc8e81d92fd724f1c61eb21ee32248442ce44669cdec5a35",
    "now": "ee5f49f20037a72e0618cb2944e44b0e5a60d3e71eb8ec787e5354407d7480e2",
-   "modelDigest": "2a985d9986aea6fdd89c8712c6249dff7963b7c76df543d3765e3bfdd3e639c0",
+   "modelDigest": "d11d283cc65f03391a7667367825d9c178279404a9148308a29e8596c774a256",
    "sources": {
     "IMG_2188.jpg": {
      "pixels": "8c5fc716bb939f71217d536acf5becf67d7f73501c0ce5e25351f9984b99d371"
@@ -1070,7 +1070,7 @@
    "limitations": "The chimney cap height is estimated. The unresolved difference between the surveyed grade and the photographic lawn level remains.",
    "was": "3bc7c8c80133bb81eff76e6c038ed97b8a1812a2d13422af432722722da04c08",
    "now": "633b0f44db273cd4191589a911e7c20a4d9fc7ffb76939fa99dceaf6682e064e",
-   "modelDigest": "5afaa2a6e5fbff34323a90deaaef6068062bdb1b8d1216b38103020095ce4624",
+   "modelDigest": "69f9490e5a5937db81eb08d1fcfa5ea84c687d098cc3a1cdb0044844ffa8203b",
    "sources": {
     "IMG_2635.jpg": {
      "pixels": "cc3fde0e9a9c1b2ed4651d7be8843de93b45b8b352b59e9d96048e5a7286491c"
@@ -1099,7 +1099,7 @@
    "limitations": "The roof pitch and distance to the rear ridge are foreshortened.",
    "was": "5074aeba49cdbfb2680d012adc8686f98154573fa101a4f0b0cf81f333e73649",
    "now": "a0603a812abcb8f115da7e78ed24109bcbe5d6bff427c25199eb0342017c5149",
-   "modelDigest": "d01310f94c083ed94f66640b936b773ca348dc65f91e7892d43284d523013f63",
+   "modelDigest": "6fe131693c18c4853ddfcac73e5ab3eb938081e9d559298c17e68c6d406f50e6",
    "sources": {
     "IMG_2635.jpg": {
      "pixels": "cc3fde0e9a9c1b2ed4651d7be8843de93b45b8b352b59e9d96048e5a7286491c"

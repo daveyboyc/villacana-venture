@@ -1,1 +1,61 @@
-[]
+[
+  {
+    "name": "Sea-side hedge and shrub at the arcade",
+    "ids": [
+      "coast overlap front-plant:west-gate-hedge-sea@-93.772,0.579,201.919~2.837x1.3x2.331 + front-plant:west-tall-shrub@-94.07,0.356,202.956~0.778x1.498x0.951",
+      "jorge overlap front-plant:west-gate-hedge-sea@-93.772,0.579,201.919~2.837x1.3x2.331 + front-plant:west-tall-shrub@-94.07,0.356,202.956~0.778x1.498x0.951"
+    ],
+    "reason": "IMG_2645 shows continuous planting at the sea-side end of the gate. Both scenes draw the same clipped hedge against the taller shrub. Their foliage meets on the lawn side of the white kerb and leaves the flagstones clear."
+  },
+  {
+    "name": "Paseo yucca beside the wire fence",
+    "ids": [
+      "coast overlap paseo-retaining-wall-fence@-62.088,0.06,186.057~98.499x1.1x89.161 + paseo-yucca@-62.427,-0.236,187.776~3.502x4.772x2.973",
+      "coast lost @-62.4,187.2 50b4fe962ccea02f"
+    ],
+    "reason": "IMG_2644 and IMG_2350 place the yucca inside the fence. Only the low rosette leaves cross the wire in the Coast mesh. The single lost cell lies 0.24 m from the four-stem footprint, within the garden’s 0.30 m clearance on the lawn side."
+  },
+  {
+    "name": "Turret sill and eaves mouldings",
+    "ids": [
+      "jorge support front:6364801UF1366S_part2:white@-68.555,3,186.325~4.22x0.07x4.22 foot -67.857,3,187.04",
+      "jorge support front:6364801UF1366S_part2:white@-68.555,5.24,186.325~4.22x0.08x4.22 foot -67.857,5.24,187.04"
+    ],
+    "reason": "These are the open curved trim faces in buildTurret at y = 3.00 and 5.24 m. Both follow the 2.245 m wall at radius 2.295 m, giving the 5 cm projection under the upper windows and roof seen in IMG_3034. The close view shows continuous bands. The downward probes measure the lawn beneath those decorative faces."
+  },
+  {
+    "name": "Arcade bed returns and gate kerb",
+    "ids": [
+      "coast lost @-94.4,197.2 9297db35488abe13",
+      "coast lost @-94.4,198.8 4dd81626cc79e305",
+      "coast lost @-88,199.2 e24a7b8ff399b6ad"
+    ],
+    "reason": "The 112 cells (17.92 m²) follow the sea-side curve and the flared entrance kerb. Five follow the pool-side return and one is 0.28 m from the north hedge. IMG_2642, IMG_2645 and IMG_2977 show the raised white edges beside the flags. The L3 walk crosses the gate and both treads between the returns."
+  },
+  {
+    "name": "Pool-side bollard clearance",
+    "id": "coast lost @-93.2,196.8 57b4b1668c27dc26",
+    "reason": "The cell is 0.22 m from the footprint of the low lamp beside the return in IMG_2645 and IMG_3033. The 0.30 m garden clearance keeps the player off its base without blocking the paving."
+  },
+  {
+    "name": "West garden seat clearance",
+    "ids": [
+      "coast lost @-89.2,206.4 7f6e9f75ec9175c7",
+      "coast lost @-88.4,207.6 695b39c6f92e0f21"
+    ],
+    "reason": "Both cells are inside the 0.30 m clearance around the angled two-seat frame on the grass at the left of IMG_2645. The lawn remains open in front of the seat."
+  },
+  {
+    "name": "Turret chair and blind lawn pocket",
+    "ids": [
+      "coast isolated @-66,185.2 550677e0fa3bac88",
+      "coast lost @-69.2,190.8 1cc7f40f06b7e8ac"
+    ],
+    "reason": "IMG_3034 shows the chair tucked beside the turret hedge. One cell falls inside its 0.30 m clearance. The chair also cuts off 31 open cells (4.96 m²) at the blind end between the turret and the paseo fence. The same strip ended here on main. The closure costs lawn access but leaves all through routes and entrances open."
+  },
+  {
+    "name": "Jorge clearance at the north-end bay",
+    "id": "jorge lost @-88.4,168.4 4fb2fff843e79b62",
+    "reason": "The cell centre is 0.053 m from the projecting north-end-ground-bay on the east-north-end front in south_pool_fronts.json (IMG_2349 and IMG_3034). Drawing that front on the Jorge approach brings it inside the 0.23 m shoulder clearance against masonry, away from the lane."
+  }
+]
