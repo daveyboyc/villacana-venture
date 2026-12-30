@@ -1587,6 +1587,69 @@
      "IMG_2645.jpg": "A pale two-cushion seat with a dark frame enters at the left edge of L3W as in the photo. All four legs meet the ground in my close render. The paving under it is missing."
     }
    }
+  },
+  {
+   "id": "e2-821-eva-58",
+   "feature": "eva_east_fronts.json:eva-58",
+   "scope": "afterlight-detail",
+   "builderSession": "codex-villacana-long-b-20261230-1330",
+   "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+   "status": "awaiting-field-correction",
+   "correctionRequest": "eva-58-returns",
+   "basis": "Use the numbered door and capped garden wall in IMG_2788 to identify the return on 6264501UF1366S_part2. Follow the stepped shell and keep the hedge against the long flank seen from both ends.",
+   "comparison": "From E2 and E2A the false repeated doors are gone. IMG_2336 and IMG_2504 show climbing plants above the hedge, with a small high curved opening in IMG_2677. Looking back from the bench as in IMG_2785, the projecting shuttered bay and its rail precede the flank. The close view separates the number, garden door and recessed entrance as in IMG_2788.",
+   "limitations": "The first climber is narrower than in IMG_2504. The dark lower glazing simplifies brown arches seen through planting in IMG_2788. Widths, depths, grille and sill heights and the extent of the private return are estimates.",
+   "was": "new",
+   "now": "9319a6b45d9e2b8e550926a4fb721076e52c1618004cc94cf4b28deac40724a3",
+   "modelDigest": "ea6efde4d88076d82afdc2dab2f3b304822c047b37ce1d3afec45eea8465083b",
+   "sources": {
+    "IMG_2336.jpg": {
+     "pixels": "195341c1f266cee13b86a3dd5f2a1a536ce0c8ea63f36a6eb3dc8be7b445a6f3"
+    },
+    "IMG_2504.jpg": {
+     "pixels": "1a04de686327284926f8b3f0311c29b9967e9a6abf2e9c34418af0db416944dc"
+    },
+    "IMG_2677.jpg": {
+     "pixels": "18a3d8dc1db294dfa68582c8fc1ab7d06cfd5f91fa587b6de6bd65916d5595da"
+    },
+    "IMG_2785.jpg": {
+     "pixels": "5cf0dcaab4444e099347d8d7d69de42f304fb190393be07a94692fe56b93e263"
+    },
+    "IMG_2788.jpg": {
+     "pixels": "c85c3238075d3a442a5b7ee452a893bca9f7a82cd971335208e75dda9af2c788"
+    }
+   },
+   "openFindings": []
+  },
+  {
+   "id": "e2-821-eva-east-gate-view",
+   "feature": "eva_east_fronts.json:eva-east-gate-view",
+   "scope": "afterlight-detail",
+   "builderSession": "codex-villacana-long-b-20261230-1330",
+   "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+   "status": "awaiting-field-correction",
+   "correctionRequest": "eva-middle-threshold",
+   "basis": "Keep the Middle Pool gate axis and the existing opening. Take the sign arrangement from the pool model, use the single folded leaf by the pier in IMG_2677 and frame the view toward 6265801UF1366N_part5.",
+   "comparison": "The two garden doors and transverse hedge now interrupt the lawn as in IMG_2504. From the direction of IMG_2788 the frame leads to the planted pool approach. The ironwork, signs and distant white block are visible in the gate view as in IMG_2677. IMG_2340 from the threshold sees more pool than the lane render, where the hedge screens most water.",
+   "limitations": "Gate fittings, sign and hedge offsets, private wall lengths and the visible extent of paving and water are estimates. The far garden and pool are partial views in E2.",
+   "was": "new",
+   "now": "b328717a8b2441e63340001d21c46f88a478eb880e87db739e6418be1e176718",
+   "modelDigest": "ccd38579436430eab3f556b54c77e380edda0bf69131b254e13cadeb5f632e4f",
+   "sources": {
+    "IMG_2340.jpg": {
+     "pixels": "7401dd45a949aaf546d4c3124221d3452cb3e58cafd38d654297a9ce355cdb4b"
+    },
+    "IMG_2504.jpg": {
+     "pixels": "1a04de686327284926f8b3f0311c29b9967e9a6abf2e9c34418af0db416944dc"
+    },
+    "IMG_2677.jpg": {
+     "pixels": "18a3d8dc1db294dfa68582c8fc1ab7d06cfd5f91fa587b6de6bd65916d5595da"
+    },
+    "IMG_2788.jpg": {
+     "pixels": "c85c3238075d3a442a5b7ee452a893bca9f7a82cd971335208e75dda9af2c788"
+    }
+   },
+   "openFindings": []
   }
  ]
 }
