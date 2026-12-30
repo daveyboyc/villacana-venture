@@ -1,3 +1,4 @@
+import { addGregorio } from "./gregorio";
 import backdrop from "../../../data/backdrop.json";
 import gregorio from "../../../data/gregorio_surroundings.json";
 import { addLisaOutdoorDetails, lisaShopDetailsData as lisa } from "../../lisa-shop-details";
@@ -146,4 +147,5 @@ export async function buildNorthOutdoors(stage: Scene, _solids: P2[][], shared: 
     }
     o.material = copies.get(original)!;
   });
+  await addGregorio(stage, shared, surfaces, plants.filter(p => p.source.startsWith("gregorio_")).map(p => p.at));
 }
