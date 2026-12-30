@@ -11,7 +11,7 @@ import { clay as tileClay } from "../E2/materials";
 import { patioStone } from "../MP1/patios";
 import { louvres, plasterPier } from "../NP1/forms";
 import { rod } from "../W1/forms";
-import { APRON_END, NORTH, STEP_IN, alley, beds, box as endBox, cages, covers, doorSteps, gate, level, plinthAt, step, terraceAt, terraceWall, walls } from "./plan";
+import { APRON_END, NORTH, STEP_IN, alley, beds, box as endBox, cageLift, cages, covers, doorSteps, gate, level, plinthAt, step, terraceAt, terraceWall, walls } from "./plan";
 
 const FLOOR = 0.012;
 
@@ -20,7 +20,7 @@ export function buildAlleyGate(M: Mats): Group {
   const group = new Group();
   group.name = "NP3-alley-gate";
   group.userData.confidence = "estimated";
-  const white = new MeshBuilder(), iron = new MeshBuilder(), clay = new MeshBuilder(), gravel = new MeshBuilder();
+  const white = new MeshBuilder(), iron = new MeshBuilder(), clay = new MeshBuilder(), gravel = new MeshBuilder(), dark = new MeshBuilder();
   const stone = new MeshBuilder(), soil = new MeshBuilder(), lane = new MeshBuilder(), lids = new MeshBuilder(), riser = new MeshBuilder();
   const wood = new MeshBuilder(), bark = new MeshBuilder(), glass = new MeshBuilder();
   const at = (s: number, c: number, y: number, f: Frame = alley): V3 => { const [x, z] = toWorld(f, s, c); return [x, y, z]; };
@@ -45,8 +45,14 @@ export function buildAlleyGate(M: Mats): Group {
       face(b, [at(s, p[0], level(s) + lift), at(t, q[0], level(t) + lift), at(t, q[1], level(t) + lift), at(s, p[1], level(s) + lift)], [0, 1, 0]);
     }
   };
-  strips(gravel, NORTH, STEP_IN, walls, 0);
-  strips(gravel, STEP_IN, -gate.half, walls, 0);
+  // Dark on the west, a duller warm grey on the east. The tiles cover the join.
+  const middle = 1;
+  for (const [from, to] of [[NORTH, STEP_IN], [STEP_IN, -gate.half]]) {
+    strips(gravel, from, to, (s) => [walls(s)[0], middle], 0);
+    strips(dark, from, to, (s) => [middle, walls(s)[1]], 0);
+  }
+  // A flush strip finishes the floor square across the north mouth.
+  block(gravel, [NORTH - 0.14, NORTH + 0.01], walls(NORTH), [level(NORTH) - 0.12, level(NORTH) + 0.02]);
   // IMG_3166: the stone starts on the gate line. It runs between the plinth and the terrace wall to the pool path.
   strips(stone, -gate.half, APRON_END, (s) => (s < 0 ? [0, 2.75] : [plinthAt(s), s > 3 ? 2.2 : terraceAt(s)]), FLOOR);
 
@@ -101,25 +107,26 @@ export function buildAlleyGate(M: Mats): Group {
 
   // Low rendered plinths carry the sills, the beds sit between them.
   const wallSide = (s: P2, west: boolean, deep: number): P2 => { const [a, b] = walls((s[0] + s[1]) / 2); return west ? [b - deep, b + 0.02] : [a - 0.02, a + deep]; };
-  for (const { s, west, deep } of cages) {
-    const c = wallSide(s, west, deep), under = wallSide(s, west, deep - 0.09), sill = 0.95;
+  for (const { s, west, deep, window = 0 } of cages) {
+    const c = wallSide(s, west, deep), under = wallSide(s, west, deep - 0.09), up = cageLift(s), sill = 0.95 + up, open = sill + window, head = 2.36 + up;
     block(white, s, under, [foot(s), sill - 0.05]);
     block(clay, [s[0] - 0.04, s[1] + 0.04], wallSide(s, west, deep + 0.03), [sill - 0.05, sill]);
     // Dark shutters fill the opening behind the bars. They stand clear of the generated window beneath.
-    const wall = west ? 2.75 : 0, back = west ? 2.58 : 0.18, sides: P2 = west ? [back, wall] : [wall, back];
-    block(white, [s[0] + 0.02, s[1] - 0.02], sides, [sill, sill + 0.03]);
-    for (const e of [s[0] + 0.05, s[1] - 0.1]) block(white, [e, e + 0.05], sides, [sill, 2.36]);
-    block(white, [s[0] + 0.05, s[1] - 0.05], sides, [2.3, 2.36]);
-    block(glass, [s[0] + 0.1, s[1] - 0.1], west ? [back + 0.01, back + 0.03] : [back - 0.03, back - 0.01], [sill + 0.03, 2.3]);
+    const wall = walls((s[0] + s[1]) / 2)[west ? 1 : 0], back = wall + (west ? -0.17 : 0.18), sides: P2 = west ? [back, wall] : [wall, back];
+    block(white, [s[0] + 0.02, s[1] - 0.02], sides, [open, open + 0.03]);
+    if (window) block(clay, [s[0] + 0.02, s[1] - 0.02], west ? [back - 0.05, wall] : [wall, back + 0.05], [open - 0.035, open + 0.002]);
+    for (const e of [s[0] + 0.05, s[1] - 0.1]) block(white, [e, e + 0.05], sides, [open, head]);
+    block(white, [s[0] + 0.05, s[1] - 0.05], sides, [head - 0.06, head]);
+    block(glass, [s[0] + 0.1, s[1] - 0.1], west ? [back + 0.01, back + 0.03] : [back - 0.03, back - 0.01], [open + 0.03, head - 0.06]);
     // louvres() faces negative across, so turn the frame about for the east side.
     const f: Frame = west ? alley : { ...alley, ax: -alley.ax, az: -alley.az, cx: -alley.cx, cz: -alley.cz };
     const half = (s[1] - s[0]) / 2 - 0.1, centre = (s[0] + s[1]) / 2;
     for (const k of [-1, 1]) {
       const p = (west ? 1 : -1) * centre + (k * half) / 2;
-      louvres(wood, f, p - half / 2 + 0.004, p + half / 2 - 0.004, sill + 0.03, 2.3, west ? back - 0.03 : -back - 0.03, 1.6);
+      louvres(wood, f, p - half / 2 + 0.004, p + half / 2 - 0.004, open + 0.03, head - 0.06, west ? back - 0.03 : -back - 0.03, window ? undefined : 1.6);
     }
-    const out = west ? c[0] : c[1], inner = west ? 2.75 : 0, hi = 2.5, lo = sill + 0.05;
-    for (const y of [lo, 1.72, hi]) {
+    const out = west ? c[0] : c[1], inner = wall, hi = 2.5 + up, lo = sill + 0.05;
+    for (const y of [lo, 1.72 + up, hi]) {
       block(iron, [s[0], s[1]], [out - 0.012, out + 0.012], [y, y + 0.022]);
       for (const e of s) block(iron, [e - 0.011, e + 0.011], [Math.min(out, inner), Math.max(out, inner)], [y, y + 0.022]);
     }
@@ -138,7 +145,7 @@ export function buildAlleyGate(M: Mats): Group {
   const round = (s: P2, c: P2, r: number): P2[] => ([[s[1] - r, c[1] - r, 0], [s[0] + r, c[1] - r, 1], [s[0] + r, c[0] + r, 2], [s[1] - r, c[0] + r, 3]] as const).flatMap(([a, b, q]) =>
     Array.from({ length: 6 }, (_, i): P2 => { const t = ((q + i / 5) * Math.PI) / 2; return toWorld(alley, a + r * Math.cos(t), b + r * Math.sin(t)); }));
   const leaves: { m: Matrix4; c: Color }[] = [], straps: typeof leaves = [], petals: typeof leaves = [];
-  const green = (r: () => number, k = 1) => new Color(0.17, 0.27, 0.07).multiplyScalar((0.6 + r() * 0.75) * k);
+  const green = (r: () => number, k = 1) => new Color(0.12, 0.23, 0.055).multiplyScalar((0.6 + r() * 0.75) * k);
   const pose = new Object3D();
   const put = (list: typeof leaves, p: Vector3, tilt: number, yaw: number, roll: number, size: number, c: Color) => {
     pose.position.copy(p); pose.rotation.set(tilt, yaw, roll, "YXZ"); pose.scale.setScalar(size); pose.updateMatrix();
@@ -238,7 +245,8 @@ export function buildAlleyGate(M: Mats): Group {
   add("iron", iron, M.ironGreen, true);
   add("clay", clay, M.pot);
   add("lane", lane, laneTiles(), false, false);
-  add("gravel", gravel, M.junctionStone, false, false);
+  add("gravel", gravel, grit([0.3, 0.26, 0.22], "np-lane-east"), false, false);
+  add("dark-margin", dark, grit([0.115, 0.108, 0.098], "np-lane-west"), false, false);
   add("stone", stone, patioStone(), false, false);
   add("riser", riser, northPatioStone(), false, false);
   add("soil", soil, M.soilMound, false, false);
@@ -261,6 +269,20 @@ export function buildAlleyGate(M: Mats): Group {
   scatter("bracts", oval(), M.bracts, petals);
   return group;
 }
+
+/** Rolled aggregate beside the tiles: fine, low in contrast, with worn and dusty patches (IMG_3164, 3165). */
+const grit = (albedo: [number, number, number], key: string) => pilotMaterial({
+  key,
+  surface: `
+PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
+  PS s = newPS();
+  float grain = vnoise(wp * 190.);
+  s.albedo = vec3(${albedo.map((v) => v.toFixed(3)).join(", ")}) * (.72 + .3 * grain + .4 * fbm3(wp * 1.7));
+  s.rough = .93;
+  s.height = .0012 * grain;
+  return s;
+}`,
+});
 
 /** Calle Eva's square clay tiles. This world draws only pilotMaterial surfaces, so the texture is laid over one. */
 const laneTiles = () => pilotMaterial({

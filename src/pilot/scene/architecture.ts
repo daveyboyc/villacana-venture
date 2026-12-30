@@ -14,6 +14,7 @@ import { checkpoint, replaceBeds, replaceFront } from "../areas/W1/plan";
 import { poolWestFront } from "../areas/MP1/westFronts";
 import { claimFront } from "../areas/NP1";
 import { flatRoofed, northFront } from "../areas/NP2/plan";
+import { onAlleyWall } from "../areas/NP3/plan";
 import { westBed as gatewayBed } from "../areas/NP1/plan";
 import garden from "../../../data/cervantes_garden_door.json";
 import north from "../../../data/elena_north.json";
@@ -645,9 +646,11 @@ function detailBack(B: Builders, e: EdgeInfo, rng: Rng): void {
   for (let b = 0; b < bays; b++) {
     const uc = step * (b + 0.5);
     const r = rng();
+    // IMG_3164-3166 show other windows along the north alley (areas/NP3).
+    const pictured = fitted || onAlleyWall(e.p[0] + e.d[0] * uc, e.p[1] + e.d[1] * uc);
     // Keep the shutter draw even on replaced bays so later façades stay stable.
     const closed = r < 0.62 && rng() < 0.55;
-    if (!fitted && r < 0.62) {
+    if (!pictured && r < 0.62) {
       windowUnit(B, box, uc, 0.8, 1.0, 2.0);
       if (closed) {
         // closed green louvred shutters
@@ -658,7 +661,7 @@ function detailBack(B: Builders, e: EdgeInfo, rng: Rng): void {
         shutter(B, box, uc - 0.98, uc - 0.56, 1.01, 1.99, 0.0, B.shutterG);
         shutter(B, box, uc + 0.56, uc + 0.98, 1.01, 1.99, 0.0, B.shutterG);
       }
-    } else if (!fitted && r < 0.8) {
+    } else if (!pictured && r < 0.8) {
       windowUnit(B, box, uc, 0.5, 1.45, 1.95);
       reja(B, box, uc, 0.5, 1.45, 1.95, 0.1);
     }
@@ -675,7 +678,7 @@ function detailBack(B: Builders, e: EdgeInfo, rng: Rng): void {
         }
       }
     }
-    if (rng() < 0.3) vent(B, box, uc + 0.9, 0.3);
+    if (rng() < 0.3 && !pictured) vent(B, box, uc + 0.9, 0.3);
   }
   if (L > 3 && rng() < 0.6) downpipe(B, box, L - 0.25, e.H);
 }

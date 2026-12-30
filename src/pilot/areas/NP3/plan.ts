@@ -59,11 +59,23 @@ export const beds: { s: P2; deep: number; high: number; west: boolean; plant: "s
 ];
 /** Two tiled steps along the west wall (IMG_3165): the lower tread stands out farther. */
 export const doorSteps = { s: [-4.34, -3.06] as P2, tread: 0.32, rise: 0.17 };
-/** Barred windows on projecting tiled sills, one each side of the gate bay. */
-export const cages: { s: P2; west: boolean; deep: number }[] = [
+/** Barred windows on projecting tiled sills: one each side of the gate bay (IMG_3165/3166) and one each side of the
+ * narrow part (IMG_3164), where the shuttered window sits higher than the sill. Placed by eye between the beds. */
+export const cages: { s: P2; west: boolean; deep: number; window?: number }[] = [
   { s: [-2.06, -0.76], west: true, deep: 0.27 },
   { s: [-2.96, -1.62], west: false, deep: 0.27 },
+  { s: [-7.66, -6.4], west: true, deep: 0.27, window: 0.38 },
+  { s: [-6.72, -5.12], west: false, deep: 0.27, window: 0.38 },
 ];
+/** Heights were set on the bay by the gate. Farther up, they rise with the lane. */
+export const cageLift = (s: P2) => Math.max(0, level((s[0] + s[1]) / 2) - 0.21);
+/** A point on either wall of the lane, where the photographed openings replace generated ones. */
+export function onAlleyWall(x: number, z: number) {
+  const [s, c] = toLocal(alley, x, z);
+  if (s < NORTH - 1 || s > gate.half) return false;
+  const [a, b] = walls(s);
+  return Math.abs(c - a) < 0.2 || Math.abs(c - b) < 0.2;
+}
 /** Red-topped box and tiled step against the terrace wall, in its own frame (metres along it, metres out). */
 export const box = { a: [1.75, 2.55] as P2, out: 0.24, high: 0.86 };
 export const step = { a: [0.5, 1.45] as P2, out: 0.4, high: 0.27 };

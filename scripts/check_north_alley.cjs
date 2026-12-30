@@ -68,7 +68,7 @@ const { chromium } = require("playwright");
       for (const [name, p] of Object.entries(solid)) if (world.walkable(...at(...p))) faults.push(["leak", name]);
 
       // 2. Floor drawn where it is walked, at the walked height.
-      const floors = ["gravel", "stone", "lane"].map(part);
+      const floors = ["gravel", "dark-margin", "stone", "lane"].map(part);
       floors.forEach((m) => { m.material.side = T.DoubleSide; });
       for (let s = plan.NORTH + 0.05; s < plan.APRON_END - 0.05; s += 0.2) for (let c = -1.2; c < 2.7; c += 0.15) {
         const [x, z] = at(s, c);
@@ -153,6 +153,27 @@ const { chromium } = require("playwright");
         }
       });
       counts.strangers = Object.fromEntries(strangers);
+      // Generated house detail: nothing older than this piece may show on the lane's walls below 3 m, or cut through what was built there.
+      const old = [];
+      world.group.traverse((o) => {
+        if (!o.isMesh || o.isInstancedMesh || !o.geometry.index || !/^(stucco|painted|glass|timber|terra|iron|shutters|ceramic|lantern|coir|awning)/i.test(o.name)) return;
+        const pos = o.geometry.getAttribute("position"), ix = o.geometry.index, ids = new Map(), parent = new Map(), boxes = new Map();
+        const close = (i) => pos.getX(i) > -190 && pos.getX(i) < -179 && pos.getZ(i) > -6 && pos.getZ(i) < 10;
+        const id = (i) => { const k = [pos.getX(i), pos.getY(i), pos.getZ(i)].map((n) => Math.round(n * 500)).join(); if (!ids.has(k)) { ids.set(k, i); parent.set(i, i); } return ids.get(k); };
+        const root = (i) => { while (parent.get(i) !== i) i = parent.get(i); return i; };
+        const kept = [];
+        for (let i = 0; i < ix.count; i += 3) if (close(ix.getX(i))) { const t = [0, 1, 2].map((j) => id(ix.getX(i + j))); kept.push(t); for (const j of [1, 2]) parent.set(root(t[0]), root(t[j])); }
+        for (const t of kept) for (const i of t) { const [s, c] = toLocal(alley, pos.getX(i), pos.getZ(i)), r = root(i); if (!boxes.has(r)) boxes.set(r, { name: o.name, box: new T.Box3() }); boxes.get(r).box.expandByPoint(new T.Vector3(s, pos.getY(i), c)); }
+        old.push(...boxes.values());
+      });
+      // House walls, and the rendered garden walls the gate piers are built against (data/raised_terraces.json).
+      const isWall = ({ name, box: b }) => (b.max.y - b.min.y > 3 && b.max.x - b.min.x > 1) || (name === "stucco" && b.min.y < 0 && b.max.y <= 1.01);
+      const built = pieces.filter((p) => p.name !== "trunks").map((p) => p.box.clone().expandByScalar(-0.004)).filter((b) => !b.isEmpty());
+      const filler = ({ name, box: b }) => /^(glass|terra|shutters|timber)/i.test(name) && b.min.y < 3 && b.max.x > plan.NORTH && b.min.x < 0 && b.max.z > -0.1 && b.min.z < 2.85;
+      const judge = (list) => list.filter((p) => !isWall(p)).flatMap((p) => filler(p) ? [["generated opening", p]] : built.some((b) => b.intersectsBox(p.box)) ? [["older house detail in the new work", p]] : []);
+      counts.houseDetail = old.length;
+      if (old.length < 20) faults.push(["house geometry not found", old.length]);
+      for (const [what, p] of judge(old)) faults.push([what, p.name, ...p.box.min.toArray().map(near), "to", ...p.box.max.toArray().map(near)]);
 
       // This world's renderer skips plain three.js materials without a word.
       world.group.getObjectByName("NP3-alley-gate").traverse((o) => {
@@ -162,6 +183,9 @@ const { chromium } = require("playwright");
       // 5. The checks can fail: a lifted piece floats, a shifted bed overlaps.
       const caught = clash([...placed, ["shifted bed", { ...foot(beds[1]), s: [-3.5, -2.7] }]]).length > 0;
       const lifted = new T.Box3(new T.Vector3(-1, 5, 1), new T.Vector3(-0.9, 5.1, 1.1)).expandByScalar(0.012);
+      // The sill that showed through the west cage before review.
+      const sill = { name: "terra", box: new T.Box3(new T.Vector3(-2.07, 1.39, 2.52), new T.Vector3(-1.29, 1.45, 2.76)) };
+      if (judge([sill]).length !== 1 || judge([{ ...sill, name: "painted" }]).length !== 1) faults.push(["negative control: old sill"]);
       if (!caught || [...grounded].some((q) => lifted.intersectsBox(q.box))) faults.push(["negative control"]);
       return { counts, faults };
     });
