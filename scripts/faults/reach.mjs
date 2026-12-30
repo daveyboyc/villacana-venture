@@ -41,7 +41,13 @@ export function reachFaults(before, after) {
     const old = before[region];
     // Distinguish occupied cells from still-open but cut-off ground.
     // Newly created disconnected floor also needs an explanation.
-    const changes = g.bits.map((b, i) => (g.seen[i] ? 0 : old.seen[i] ? (b ? 2 : 1) : b && !old.bits[i] ? 2 : 0));
+    const occupied = new Set(g.occupied);
+    for (const i of old.occupied ?? []) occupied.delete(i);
+    const changes = g.bits.map((b, i) => {
+      if (g.seen[i]) return 0;
+      if (b) return old.seen[i] || !old.bits[i] ? 2 : 0;
+      return old.seen[i] && !occupied.has(i) ? 1 : 0;
+    });
     for (let i = 0; i < changes.length; i++) {
       const kind = changes[i];
       if (!kind) continue;

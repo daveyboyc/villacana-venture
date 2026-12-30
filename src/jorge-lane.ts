@@ -61,6 +61,12 @@ export function jorgeSide(dist: number, offset: number, side: string): { at: Vec
   const at: Vec2 = [f.p[0] + n[0] * offset, f.p[1] + n[1] * offset];
   return { at, face: lawnSide ? f.hedge : f.lawn };
 }
+// The gateway returns meet the house fronts. Keep a generated ground-floor
+// opening (1.2 m door) off the joint, including on the flat shutter fallback.
+const gatewayEnds = data.gateway.walls.map(w => jorgeSide(data.gateway.along, w.to, w.side).at);
+export function atJorgeGatewayReturn(x: number, z: number): boolean {
+  return gatewayEnds.some(([u, v]) => Math.hypot(x - u, z - v) < 0.6);
+}
 /** Station along the lane and signed offset: + is the lawn side, - the hedge side. */
 function at(s: number, d: number): Vec2 {
   // The mapped lane is one straight segment, so this also holds a little beyond its ends (the Guillermo planter).

@@ -1,6 +1,6 @@
 import { collect, contacts, clashes } from "./objects.mjs";
 import { collision } from "./collision.mjs";
-import { survey } from "./grid.mjs";
+import { occupiedCells, survey } from "./grid.mjs";
 
 export async function inspect(region, modern, full) {
   const T = await import("/node_modules/.vite/deps/three.js");
@@ -25,7 +25,8 @@ export async function inspect(region, modern, full) {
   const fail = (rule, id, why) => {
     faults[region + " " + rule + " " + id] = why;
   };
-  const data = collect(world.group, T, fail);
+  const { default: map } = await import("/public/map/skeleton.json");
+  const data = collect(world.group, T, fail, map.buildings);
   if (!data.objects.length || !data.surfaces.length) throw Error("Empty object or floor inventory");
   const feet = contacts(data, T, fail);
   clashes(data.objects, fail);
@@ -33,5 +34,6 @@ export async function inspect(region, modern, full) {
   Object.assign(stats, { unload: checks.length, feet, trees: data.trees, objects: data.objects.length });
   console.log(region + " " + JSON.stringify(stats));
   const grid = full ? await survey(world, region, player) : undefined;
+  if (grid) grid.occupied = occupiedCells(data.objects, world.terrainY ?? world.groundY);
   return { faults, stats, grid, checks, uncovered: data.uncovered };
 }

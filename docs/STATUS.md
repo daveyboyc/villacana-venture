@@ -9,6 +9,17 @@ Updated 29 December 2026. The coordinator is not scheduled yet.
 
 [Draft #807](https://github.com/daveyboyc/villacana-venture/pull/807) shares Elena’s tunnel components with the placed passages. The [inventory and checks](reviews/tunnel-kit/README.md) distinguish registry outlines from confirmed photo identities. The first review returned the draft for fixes to passage shadows, Silvia’s approaches and the six bare interiors. The second review led to shallower shutter recesses and supported arch ends at the alley and Cervantes. The fittings and approach grades remain inferred. No area grade or access approval changes.
 
+## Middle Pool play notes · [draft #806](https://github.com/daveyboyc/villacana-venture/pull/806)
+
+| Note | Afterlight change | Same-camera evidence |
+| --- | --- | --- |
+| [#803](https://github.com/daveyboyc/villacana-venture/issues/803) · [01a4](https://github.com/daveyboyc/villacana-venture/tree/play-notes/feedback/play-notes/2026-12-29T23-46-12Z_middle-pool_01a4) | Removed the disputed curved steps, rails and socket collision from the east shoulder. IMG_2195 shows curved treads but leaves the position uncertain. Base o26 and o27 remain estimates. | [After](reviews/pools-806/803-after.jpg) · passed at 9d83b050 |
+| [#804](https://github.com/daveyboyc/villacana-venture/issues/804) · [ua04](https://github.com/daveyboyc/villacana-venture/tree/play-notes/feedback/play-notes/2026-12-29T23-48-53Z_middle-pool_ua04) | Raised the northwest pergola and sloped both branches and the lawn to it. The [laser profile](MIDDLE_POOL_RAISED_PATIOS.md) gives a 0.58 m rise. IMG_2331, IMG_2332 and IMG_2713–14 show the fork. The edge transitions are estimated. | [After](reviews/pools-806/804-after.jpg) · passed at 9d83b050 |
+
+Both midday renders use the note cameras at 78° with exposure set to −1.35 EV for pavement and water detail.
+
+[Independent review at 9d83b050](https://github.com/daveyboyc/villacana-venture/pull/806#issuecomment-8215821336) passed both Middle Pool notes. The Main Pool repair keeps the Guillermo planter fixed, fits the lower flight against its pool face and carries the paving, runner and both basins through Jorge. IMG_2777 and IMG_2765 show the connection. The exact bend and apron remain estimated.
+
 ## North Pool, Calle Isabel gate · #802
 
 [Draft #802](https://github.com/daveyboyc/villacana-venture/pull/802) builds the iron gate, creeper wall and steps in the pool's north-east corner, and keeps the lawn and path drawn as you walk there. The corner house has its photographed shutters, bays and balcony, and the north row's private patios are closed to visitors. [Photos beside before and after](reviews/north-isabel-gate-802/README.md). Positions are estimated and the lane floor is inferred. No change to the area grade.
@@ -64,6 +75,10 @@ The three existing treads now supply player support. The lower drop remains infe
 [Draft #791 follow-up](reviews/walkable-boundary/ground.md#why-the-two-approaches-stopped) · The combined walkthrough now follows Base past the isolated paving ends and inside the mesh to the lawn. The terrace and the flight to the deck also work in both directions. Keep the keypad gate closed and the placement requests open. The following survey describes the earlier isolated builds.
 
 [Survey and controls](reviews/guillermo-645/README.md) · [Field guide](https://daveyboyc.github.io/villacana-venture/guillermo-645.html) · [#729](https://github.com/daveyboyc/villacana-venture/pull/729). The mapped second segment admits 42 of 113 samples in Jorge. The third admits none. The first refusal at (−17.955, 129.850) is a grid sample. The [computed walking limit](reviews/guillermo-645/placement/README.md) falls between samples. The gate is separate and remains restricted. Keep both gaps open in the audit. Use the existing lane and foot requests for overlapping views and scale. No grade, placement or access change.
+
+## South Pool approach and garden · draft #805
+
+[Review guide](reviews/pilot/L3-garden/README.md) · The Jorge scene now builds L3 before crossing the lawn. Check station 39 before and after transfer. The original #563 audit below describes the earlier build. Geometry review and Elena finish remain open. The revised flags reach the bed tip with two estimated drops. The north hedge screens the pool-side lamp at L3G. L3W and L3H now show its post and cap, still right of the photographed positions. The yucca clears the turret in IMG_3034 and the open leaves show slats on both faces. The gate camera bearing remains uncertain. [Independent review](https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8217508188) accepted all 23 estimates at `7517007f`. Integrating #807 preserves the eight garden signatures and requires [fresh review](PLACEMENT_VERIFICATION.md#afterlight-detail-photo-estimates) of two pool and thirteen frontage records. The four west terrace columns in Jorge stand on square bases on a continuous step. The Jorge gateway wall now meets a plain ground-floor facade where it cut through a generated shutter door. [Eight grouped exceptions](../scripts/faults/exceptions.json) cover 15 findings, including 124 lost grid cells and a 4.96 m² isolated dead end beside the turret chair.
 
 ## Ramp foot at the south pool arch · #674
 
@@ -267,9 +282,9 @@ Found by the reviewers and not yet fixed. Views open with `/afterlight?cam=<id>`
 | Picasso (X3) | X3J | The photographed garden wall on the left is missing | see `src/pilot/areas/X3/README.md` |
 | Picasso (X3) | X3C, X3K, X3L | Barrier arm colours; drain grate pattern is finer in the photo; the X3L drain ends in a blunt step | IMG_2613 |
 | Picasso (X3) | all | Palms, plane trees and cars are simple close up; leaves cover part of the Calle de Juan Gris sign | |
-| South pool (L3) | L3W, L3G | Flower beds by the arcade path are not where the photos show them (older lawn data); west row roofs 0.2-0.3 m high | IMG_2642, IMG_2645 |
-| South pool (L3) | L3E | Turret shutters all closed, some open in the photo; yuccas, bollard lights and garden furniture not built | IMG_3034 |
-| South pool (L3) | L3N | A cactus between the doors on wall 10 is missing. Houses north-east of the lawn and the row ends keep generated fronts | IMG_2349, south-pool-north-row-square-on |
+| South pool (L3) | L3W, L3G | [Draft #805](reviews/pilot/L3-garden/README.md) moves the curved bed to the sea side and lowers the west roofs 0.25 m. Full bed curve and roof heights await placement review | IMG_2642, IMG_2645 |
+| South pool (L3) | L3E | Draft #805 adds folded shutters, yucca clump, lights and seating. First paseo balcony estimated | IMG_3034 |
+| South pool (L3) | L3N | Draft #805 adds the wall 10 cactus and visible north-east return. Hidden ends remain generated pending square-on views | IMG_2349, south-pool-north-row-square-on |
 
 ## Parked
 

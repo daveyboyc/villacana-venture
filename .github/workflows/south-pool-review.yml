@@ -1,0 +1,39 @@
+name: South Pool views
+on:
+  pull_request:
+    paths:
+      - 'data/south_pool*.json'
+      - 'src/pilot/areas/L3/**'
+      - 'scripts/review_south_pool.cjs'
+      - '.github/workflows/south-pool-review.yml'
+permissions:
+  contents: read
+concurrency:
+  group: south-pool-views-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: layout-checks.local/before
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci && npm ci --prefix layout-checks.local/before
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/review_south_pool.cjs layout-checks.local/before
+      - uses: actions/upload-artifact@v4
+        with:
+          name: South-Pool-${{ github.event.pull_request.head.sha }}
+          path: layout-checks.local/south-pool/compare-*.jpg
+          if-no-files-found: error

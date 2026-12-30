@@ -5,7 +5,7 @@ import { Solids } from "./geom";
 import { lawnSolidRings } from "./main-pool-lawn";
 import { paseoWallCovers, paseoWallRings } from "./paseo-wall";
 import { picassoLawnWallRings } from "./picasso-lawn-wall";
-import { accessWallRings, POOL_TERRACE_ID, poolGroundY, poolTerraceRing } from "./pool-levels";
+import { accessWallRings, poolAccess, POOL_TERRACE_ID, poolGroundY, poolTerraceRing } from "./pool-levels";
 import { restaurantFixtureRings, restaurantGroundParts, restaurantWalkOffset } from "./restaurant-interiors";
 import { seafrontFenceRings } from "./seafront-fence";
 import { type Seaside } from "./seaside";
@@ -18,10 +18,11 @@ import { siteY } from "./terrain";
 export const MAX_GROUND_STEP = 0.45;
 
 /** Base's walk inputs, independent of cameras, renderers and the current gate animation. */
-export function baseWalk({ skeleton, buildings, mainPool, restaurants, restaurantRails, seaside, silviaY, barrakaBarbecueBoat }: {
+export function baseWalk({ skeleton, buildings, mainPool, approaches, restaurants, restaurantRails, seaside, silviaY, barrakaBarbecueBoat }: {
   skeleton: Skeleton;
   buildings: Skeleton["buildings"];
   mainPool: boolean;
+  approaches?: typeof poolAccess;
   restaurants: boolean;
   restaurantRails?: Vec2[][];
   seaside?: Seaside;
@@ -36,7 +37,7 @@ export function baseWalk({ skeleton, buildings, mainPool, restaurants, restauran
     ...silviaWallRings(),
     ...registeredAreaSolidRings(skeleton),
     ...coastalWallRings(),
-    ...accessWallRings(),
+    ...accessWallRings(approaches),
     ...seaWallRings(skeleton.seaWall?.points ?? [], seaside ? paseoWallCovers : undefined),
     ...(seaside ? paseoWallRings() : []),
     ...(seaside && mainPool ? seafrontFenceRings() : []),
@@ -54,7 +55,7 @@ export function baseWalk({ skeleton, buildings, mainPool, restaurants, restauran
         ? seaside.y(x, z) + 0.06
         : siteY(x, z) +
           registeredGroundOffset(x, z, skeleton.boundaryReference) +
-          poolGroundY(x, z) +
+          poolGroundY(x, z, approaches) +
           (restaurants ? restaurantWalkOffset(x, z) : 0) +
           (skeleton.boundaryReference ? referenceGroundHeight(skeleton.boundaryReference, x, z) : 0.06);
 

@@ -1,6 +1,6 @@
 import { baseLayer } from "../../coverage/baseLoader";
-import { shopFront } from "../../coverage/poolFamilies";
-import { LOWER_POOL_Y, POOL_TERRACE_ID, poolTerraceRing } from "../../../pool-levels";
+import { clubhouse, mainFittings, poolSteps, shopFront } from "../../coverage/poolFamilies";
+import { LOWER_POOL_Y, POOL_TERRACE_ID, poolGroundY, poolTerraceRing } from "../../../pool-levels";
 import { batchJorgePosts } from "../../scene/streetLanterns";
 import * as THREE from "three";
 import { walls } from "../../../../data/lane_walls.json";
@@ -11,13 +11,18 @@ import {
   jorgeLane as data,
 } from "../../../jorge-lane";
 import { surfaceTexture } from "../../../materials";
-import { siteYStreet } from "../../../terrain";
+import { southGarden } from "../L3";
+import { FRONT_BUILDINGS, frontGround, frontMassing, massingGeometry } from "../L3/fronts";
+import { SOUTH_POOL_HOST } from "../../../south-pool-passage";
+import { laneDrop, loweredRoads } from "../../../lowered-lanes";
+import { siteY, siteYStreet } from "../../../terrain";
 import type { Skeleton } from "../../../types";
 import { dressHouses } from "../P2/houses";
 import { bindCoastMaterials } from "../P2/materials";
 import { buildMotes } from "../../scene/motes";
 import { toLocal, type P2 } from "../../util/geom";
 import { at, axis } from "./views";
+import { streetMedian } from "../P2/flight";
 import type { World } from "../../scene/world";
 
 const g = data.guillermoPaving;
@@ -31,7 +36,8 @@ function walkable(x: number, z: number) {
   const [s, d] = local(x, z);
   if (
     onGuillermo(s) &&
-    d > -g.to + 0.25 &&
+    // The new upper landing meets the last octagon course at -g.to.
+    d >= -g.to &&
     d < -g.from - 0.25
   )
     return true;
@@ -65,12 +71,7 @@ function profile(stage: THREE.Scene) {
   };
   // The reference upper envelope also samples the nearby bank. Fit the
   // isolated lane to median street samples instead, preserving the .32 lift.
-  const median = (start: number) =>
-    Array.from({ length: 9 }, (_, i) =>
-      siteYStreet(...at(g.along, start + i)),
-    ).sort((a, b) => a - b)[4] + 0.32;
-  const inland = median(-25),
-    foot = median(-3);
+  const inland = streetMedian(-g.to), foot = streetMedian(-3);
   const north = (d: number) =>
     THREE.MathUtils.lerp(
       inland,
@@ -177,7 +178,17 @@ function houses(group: THREE.Group, y: (s: number, d: number) => number) {
     group.add(box);
   }
   for (const b of map.buildings) {
-    if (!b.floors) continue;
+    if (!b.floors || b.id === SOUTH_POOL_HOST) continue;
+    if (FRONT_BUILDINGS.includes(b.id)) {
+      const base = frontGround(b.id);
+      const model = (map as unknown as Skeleton).buildings.find(h => h.id === b.id)!;
+      const shell = new THREE.Mesh(massingGeometry(frontMassing(model).solids, 2), plaster);
+      shell.position.y = base - 2;
+      shell.name = b.id;
+      shell.castShadow = shell.receiveShadow = shell.userData.walkSolid = true;
+      group.add(shell);
+      continue;
+    }
     const [s, d] = local(b.ring[0][0], b.ring[0][1]);
     if (s < -25 || s > 170 || Math.abs(d) > 45) continue;
     const ring = (r: number[][]) => r.map(([x, z]) => new THREE.Vector2(x, -z));
@@ -245,7 +256,20 @@ export async function buildJorge(
     );
   };
   addJorgeLane(stage);
-  const y = profile(stage);
+  const lane = profile(stage);
+  const plan = map as unknown as Skeleton;
+  const roads = loweredRoads(plan.boundaryReference!);
+  const inland = (x: number, z: number) => siteY(x, z) + poolGroundY(x, z) + laneDrop(roads, x, z);
+  // The Jorge lawn used to continue over the clover. Meet the coast survey
+  // before either direction transfers at station 39, keeping the paving level.
+  const south = southGarden(plan, inland);
+  const y = (s: number, d: number) => {
+    const blend = THREE.MathUtils.smoothstep(d, 0.92, 1.95) *
+      (1 - THREE.MathUtils.smoothstep(Math.abs(s - 39), 18, 24));
+    if (!blend) return lane(s, d);
+    const [x, z] = at(s, d);
+    return THREE.MathUtils.lerp(lane(s, d), inland(x, z), blend);
+  };
   const group = new THREE.Group();
   group.name = "J2";
   const material = (name: string) =>
@@ -268,7 +292,11 @@ export async function buildJorge(
       180,
       -65,
       65,
-      y,
+      (s, d) => {
+        const h = y(s, d);
+        if (d < 2 || Math.abs(s - 39) > 20) return h;
+        return south.backing(...at(s, d), h);
+      },
       -0.055,
     ),
   );
@@ -384,18 +412,19 @@ export async function buildJorge(
     group.add(flower);
   }
   houses(group, y);
-  const plan = map as unknown as Skeleton;
+  south.build(group);
   await dressHouses(
     group,
     plan,
-    plan.buildings.filter((b) => group.getObjectByName(b.id)),
-    (b) => group.getObjectByName(b.id)!.position.y + 2,
+    plan.buildings.filter((b) => b.id === south.host.id || group.getObjectByName(b.id)),
+    (b) => b.id === south.host.id ? south.host.floor : group.getObjectByName(b.id)!.position.y + 2,
   );
   batchJorgePosts(group, (x, z) => y(...local(x, z)) - 0.055);
   bindCoastMaterials(group);
+  south.basin(group);
   group.add(new THREE.HemisphereLight(0xfffaff, 0xe4caa8, 1.8));
   scene.add(group);
-  const base = baseLayer(group, [shopFront(group), {
+  const base = baseLayer(group, [poolSteps, mainFittings, clubhouse, shopFront(group), {
     id: "seaward-lane-trees", standardMaterials: true,
     async build(stage, _solids, shared) {
       const { laneTrees } = await import("../../coverage/coastTrees");
@@ -410,7 +439,7 @@ export async function buildJorge(
     reserved: (x, z) => {
       const [s, d] = local(x, z);
       return (s >= 0 && s < g.along + 1.6 && Math.abs(d) < 1.5) ||
-        // The 25 cm inset at each end belongs to the isolated paving mesh.
+        // The 25 cm inset at the south end belongs to the isolated paving mesh.
         // IMG_2822/2488 and 2776 show the lane continuing across both drains.
         // Allow Base to test the centre only. Protect both sides and the
         // full planter return, including its deck side beside Enrique's steps.

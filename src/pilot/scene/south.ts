@@ -1,3 +1,4 @@
+import { gateRise } from "../areas/MP1/gateGrade";
 import { rise as poolRise } from "../areas/MP1/grade";
 import gate from "../../../data/middle_pool_sw_gateway.json";
 /** Geometry on the level branch from Cervantes to the middle pool.
@@ -239,11 +240,12 @@ export function buildSouth(B: Builders, M: Mats, group: THREE.Group, signs: Arch
   edging(B.painted,wall.points,wall.thickness+0.05,0.14);
   panel(f,wall.door.along,wall.door.width,wall.door.height,wall.thickness/2);
   const [a,b]=pergola.points, nf=frame(a,b), length=span(a,b);
+  const head = pergola.height + gateRise;
   const box=along(nf), d=pergola.depth/2, t=pergola.width/2;
   for (const u of [0,length]) {
-    box(B.ironG,u-t/2,u+t/2,-0.05,0.05,0,pergola.height);
-    box(B.ironG,u-t,u+t,-0.08,0.08,0,0.18);
-    box(B.painted,u-t,u+t,-d,d,pergola.height-0.1,pergola.height+0.04);
+    box(B.ironG,u-t/2,u+t/2,-0.05,0.05,gateRise,head);
+    box(B.ironG,u-t,u+t,-0.08,0.08,gateRise-0.06,gateRise+0.18);
+    box(B.painted,u-t,u+t,-d,d,head-0.1,head+0.04);
   }
   const arch=new THREE.Shape();
   arch.moveTo(-0.1,0);
@@ -255,12 +257,12 @@ export function buildSouth(B: Builders, M: Mats, group: THREE.Group, signs: Arch
   beam.rotateY(-Math.atan2(nf.az,nf.ax));
   for(const offset of [-d,0,d-0.094]) {
     const rib=new THREE.Mesh(beam,M.painted), [x,z]=toWorld(nf,0,offset);
-    rib.position.set(x,pergola.height,z);
+    rib.position.set(x,head,z);
     rib.castShadow=rib.receiveShadow=true;
     group.add(rib);
   }
   for(let i=0;i<=12;i++) {
-    const u=i/12, y=pergola.height+0.105+0.18*(1-(2*u-1)**2);
+    const u=i/12, y=head+0.105+0.18*(1-(2*u-1)**2);
     box(B.timberDark,u*length-0.022,u*length+0.022,-d-0.06,d+0.06,y,y+0.05);
   }
   const planter=middle.planter, outer=westPlanter;

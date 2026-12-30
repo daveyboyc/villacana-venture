@@ -32,6 +32,9 @@ export async function dressHouses(
   // The same buildings the 3D model leaves plain stay plain here.
   const dress = blocks.filter((b) => houses.includes(b) && !PLAIN_LAWN_BUILDINGS.has(b.id));
   const walls = facadeKitWalls(dress, false);
+  // IMG_2764/65. The pool-facing strip between part 7 and the east
+  // corner carries the clubhouse glazing, not generated house shutters.
+  if (group.name === "J2") walls.delete("6364501UF1366S_part5:19");
   for (const wall of frontWalls) walls.delete(wall); // photographed fronts, built in L3/fronts.ts
   for (const b of dress)
     b.ring.forEach(([ax, az], i) => {

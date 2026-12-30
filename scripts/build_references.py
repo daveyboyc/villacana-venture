@@ -560,7 +560,19 @@ def main():
                 nodes[-1]['id']=lid  # Preserve globally namespaced ID, not the local landmark label.
                 edges.append({'from':id,'to':lid,'relation':relation})
                 if landmark.get('modelFeature'):edges.append({'from':lid,'to':'model:'+landmark['modelFeature'],'relation':'anchors-to'})
-    for record in json.loads((ROOT/'data/placement_reviews.json').read_text()).get('ownerEstimates',[]):
+    placement_records=json.loads((ROOT/'data/placement_reviews.json').read_text())
+    estimate_records=placement_records.get('photoEstimates',[])
+    # evaluate_placements reports malformed records. Keep graph diagnostics available.
+    for record in (estimate_records if isinstance(estimate_records,list) else []):
+        if not isinstance(record,dict) or not isinstance(record.get('id'),str):continue
+        id='photo-estimate:'+record['id']
+        nodes.append({'id':id,'kind':'photo-estimate','record':record,'recordPath':'data/placement_reviews.json'})
+        edges.append({'from':'model:'+str(record.get('feature')),'to':id,'relation':'has-photo-estimate'})
+        edges.append({'from':id,'to':'photo-request:'+str(record.get('correctionRequest')),'relation':'awaits-correction-from'})
+        if isinstance(record.get('sources'),dict):
+            for photo in record['sources']:
+                edges.append({'from':id,'to':photo if photo.startswith('ref:') else 'ref:'+photo,'relation':'estimate-source'})
+    for record in placement_records.get('ownerEstimates',[]):
         id='owner-estimate:'+record['id'];nodes.append({**record,'id':id,'kind':'owner-estimate','recordPath':'data/placement_reviews.json'})
         edges+=[{'from':'model:'+f,'to':id,'relation':'owner-estimated-by','scope':'owner-accepted estimate, not placement verification'} for f in record['features']]
         edges.append({'from':id,'to':'photo-request:'+record['correctionRequest'],'relation':'awaits-correction-from'})
