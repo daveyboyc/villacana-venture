@@ -1,5 +1,10 @@
 {
  "about": "South pool garden fittings and shutter states. Positions in map metres [east, south], yaw in degrees about +Y. Opening bearings refer to the starting column in south_pool_fronts.json.",
+ "showers": [
+  {"id": "south-shower-north", "at": [-87.5, 182.65], "yaw": -17, "evidence": ["IMG_2188.jpg", "ref:web/south-pool-01-looking-north-palm.jpg"], "note": "IMG_2188 shows the right-hand neck beside the frosted panel at the near ring. Web 01 shows the pair in reverse beside the entry rails. Estimated along the northern deck arc."},
+  {"id": "south-shower-east", "at": [-84.9, 185.45], "yaw": -72, "evidence": ["IMG_2188.jpg", "ref:web/south-pool-01-looking-north-palm.jpg"], "note": "IMG_2188 shows the left-hand neck at the curved edge beyond the near ring. Web 01 shows two necks by the entry. Estimated on the east arc clear of the step sockets."},
+  {"id": "south-shower-west", "at": [-95.35, 186.9], "yaw": 93, "evidence": ["IMG_2188.jpg", "ref:web/south-pool-02-looking-south-east-sea.jpg"], "note": "Web 02 shows a foot plate, low tap and overhead rose to the right of the west ring beyond the ladder. IMG_2188 shows this separate post at far right. Estimated towards the north along the west deck."}
+ ],
  "garden": [
   {
    "id": "arcade-light-sea",

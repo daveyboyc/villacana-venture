@@ -20,6 +20,9 @@ import {
   DALI_SURFACE,
 } from "../../../door-sills";
 import { photoTexture, surfaceTexture, standardMaterial } from "../../../materials";
+import { addPoolFittings, kitModel } from "../../../pool-kit";
+import { showers } from "../../../../data/south_pool_garden.json";
+import { bindCoastMaterials } from "../P2/materials";
 import { poolLevelPoint } from "../../../pool-levels";
 import { outlineRing, surfaceGeometry, smoothLine } from "../../../smooth-path";
 import { tallPalm } from "../../../spiky-trees";
@@ -83,6 +86,18 @@ export function southGarden(map: Skeleton, inland: Height) {
     ],
   });
   const kit = buildPools(makeMats(), [south]);
+  // #624. The two entry posts overlap in the reverse view. The third
+  // stands beyond the west ladder. All three sit on the same dry apron.
+  const posts = new T.Group();
+  const places = showers.map(({ at: [x, z], yaw }) => {
+    kit.obstacles.push({ x, z, r: 0.085 });
+    return { x, y: 0, z, turn: T.MathUtils.degToRad(yaw) };
+  });
+  addPoolFittings(posts, "shower-post", places, standardMaterial({ color: 0xbec4c7 }));
+  kit.group.add(posts);
+  // The kit replaces its stand-in asynchronously. Bind the loaded meshes
+  // to Afterlight's normal attachment too, in both coast and Jorge builds.
+  void kitModel("/models/pool/shower-post.glb").then(() => bindCoastMaterials(posts));
   const deckY = inland(...south.centre);
   // The ramp stands on the same visible Dalí surface as the asphalt it meets, as it does in the 3D model (IMG_2985-86).
   const foot = approachBase() + DALI_SURFACE;
