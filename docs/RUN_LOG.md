@@ -49,6 +49,10 @@ From run 1 (25 December 2026):
 
 [Draft #801](https://github.com/daveyboyc/villacana-venture/pull/801) replaces a hoop over bare ground with the photographed gate junction. Two faults were invisible to type checks: the Elena renderer skips plain three.js materials without an error, and the coarse terrain sheet rose through a new floor when seen from fallback ground. `check_north_alley.cjs` now fails on the first. A new `floorAbove` hook on the world prevents the second.
 
+### 30 December 2026 · Shared Afterlight checks (#809)
+
+[Draft #810](https://github.com/daveyboyc/villacana-venture/pull/810) adds a separate comparison job. [Replaying the failed heads](AFTERLIGHT_FAULTS.md#failed-head-replays) found the 29 detached crowns on #799 and the 40 walk-through pieces on #798. An early version missed three pots because it treated their planting as separate furniture. The check now groups those bowls with their contents. The build and placement gate passed. No scene change or area approval. Independent review pending.
+
 ### 29 December 2026 · North lanes (#796)
 
 The first eye-height check showed bare space below 6265501. Restoring the corner of the X3 terrain cutout and banking down to the horizon fixed it. The vertex mean also fell outside its concave footprint. The revised probe checks interior points, both terrain meshes at the feet, four facade anchors and three Bolivia road samples. Independent review pending. The frozen #750 H1 capture already reports stale on main.

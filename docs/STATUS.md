@@ -15,7 +15,7 @@ Updated 29 December 2026. The coordinator is not scheduled yet.
 
 ## Shared Afterlight checks · #809
 
-The builder is testing a PR comparison for ground contact, crowns, overlaps, collision and connected ground across all four builds. No scene or placement changes. Independent verification pending.
+[Draft #810](https://github.com/daveyboyc/villacana-venture/pull/810) compares ground contact, crowns, overlaps, collision and connected ground with main across all four builds. [Run the check and replay review failures](AFTERLIGHT_FAULTS.md). No scene or placement changes. Independent verification pending.
 
 ## Shared indexes · #746
 

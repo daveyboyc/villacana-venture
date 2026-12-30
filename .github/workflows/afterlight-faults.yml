@@ -1,0 +1,35 @@
+name: Afterlight faults
+on: pull_request
+permissions:
+  contents: read
+concurrency:
+  group: afterlight-faults-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # The merge checkout includes main as its first parent. Probe the
+      # actual merge result so unrelated changes on main cancel out.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node --test tests/coverage/faults.test.mjs
+      - run: npx playwright install --with-deps chromium
+      - run: npm run check:afterlight -- --base "$BASE"
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: afterlight-faults
+          path: layout-checks.local/faults/*.json
+          if-no-files-found: ignore
