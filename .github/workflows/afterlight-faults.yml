@@ -24,9 +24,8 @@ jobs:
       - run: npm ci
       - run: node --test tests/coverage/faults.test.mjs
       - run: npx playwright install --with-deps chromium
-      - run: npm run check:afterlight -- --base "$BASE"
-        env:
-          BASE: ${{ github.event.pull_request.base.sha }}
+      # The event's base SHA can lag the synthetic merge if main moved.
+      - run: npm run check:afterlight -- --base HEAD^1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
