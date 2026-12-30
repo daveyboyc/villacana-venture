@@ -45,6 +45,12 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### North Pool · #802 · Calle Isabel gate
+
+[Draft #802](https://github.com/daveyboyc/villacana-venture/pull/802) closes the gap in the north-east corner. Most of the visible fault was the floor: anywhere without an authored walk, Afterlight hides its own ground and shows the aerial sheet. `world.ownFloor` lets an area keep its drawn ground without opening or closing anything. After #801's review, the check also compares new work with generated house detail. It caught a wall running into a porch column.
+
+The first independent review failed it on three points: unfinished ground seen through the gate, generated windows beside it, and 62 m² of patios cut off while the notes said nothing was. The fixes carry the lane to its far crossing, build the photographed openings and close the private ground on purpose. Lesson: compare the set of reachable cells with main, and look through every new opening as well as at it.
+
 ### 30 December 2026 · South Pool response to independent review · #805
 
 Villacana addressed the [four findings](https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213935096). The two lawn angles show louvres on both faces, the crown clears IMG_3034, the north hedge hides the light and the flags descend to the bed tip. The first walk caught a height discontinuity at the joint. After correction all 1,112 samples and 60 tread checks passed. Keep the 23 refreshed estimates unsigned for a new reviewer. Check the full projected crown and the reverse side of an open shutter whenever the photographs constrain what must stay out of view.
@@ -99,6 +105,17 @@ The first eye-height check showed bare space below 6265501. Restoring the corner
 - **Went wrong:** the old walking corridor was tied to the gate's position, so moving it closed the lawn edge. The circuit test caught it.
 - **Left open:** low border on the left beyond the gate; a solved camera for the gate's exact place.
 - **Owner decision:** David approved the gate at the best photo estimate. Recorded as an [owner-approved estimate](PLACEMENT_VERIFICATION.md#owner-approved-estimate-david-2026-12-29) for 11 features, still unverified. Photo request `south-gate-position` stays open.
+
+### 30 December 2026 · Dalí tree support (#758)
+
+- [Draft #799](https://github.com/daveyboyc/villacana-venture/pull/799) reproduced the review finding at 29 anchors. [Matched aisle views](reviews/dali-758/README.md) and the instance probe now show contact at all 102 trees. The shared far model is unchanged. Fresh review pending.
+- After the #791 sync, the whole-resort test caught a reverse approach into the D2 hedge. Extended collision to its outer face and tested both sides and rollback.
+- Include a check for contact between separately instanced trunks and crowns when a distant model becomes visible from the street.
+
+### 29 December 2026 · Dalí street inheritance (#758)
+
+- [Draft #799](https://github.com/daveyboyc/villacana-venture/pull/799) inherits the west fence and garden fronts. [Builder checks](reviews/dali-758/README.md) covered fence endpoints, closed leaves, open crossings and 102 backdrop anchors. Build, placement and geometry passed. Independent review pending.
+- Sampling the joints caught a leak at the final fence post. Include both endpoints when probing each barrier run.
 
 ### 29 December 2026 · Eva and Dalí toward Patricia (#676)
 

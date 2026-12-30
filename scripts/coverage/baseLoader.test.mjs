@@ -17,7 +17,7 @@ test("region changes release owned resources and collision but keep authored and
   track(borrowed, "borrowed");
   track(authored.geometry, "authored");
   const family = {
-    id: "sample", offsetY: -0.54, shared: [borrowed],
+    id: "sample", fallback: authored, offsetY: -0.54, shared: [borrowed],
     build(stage, solids) {
       const shape = track(new BoxGeometry(), "shape");
       const map = track(new Texture(), "texture");
@@ -28,8 +28,9 @@ test("region changes release owned resources and collision but keep authored and
       solids.push([[0,0],[3,0],[3,3],[0,3]]);
     }
   };
+  const retained = new Group();
   const broken = {
-    id: "broken", async build(stage, solids) {
+    id: "broken", fallback: retained, async build(stage, solids) {
       stage.add(new Mesh(track(new BoxGeometry(), "partial")));
       solids.push([[4,4],[6,4],[6,6],[4,6]]);
       throw Error("unavailable details");
@@ -40,12 +41,14 @@ test("region changes release owned resources and collision but keep authored and
   for (let trip = 1; trip <= 3; trip++) {
     await layer.mount();
     assert.equal(parent.children.length, 2);
+    assert(!authored.visible && retained.visible);
     const root = parent.children[1];
     assert.deepEqual(root.children[0].getWorldPosition(new Vector3()).toArray(), [1,2.46,2]);
     assert(layer.blocked(1,2));
     assert(!layer.blocked(5,5));
     assert.equal(count.get("partial"), trip);
     layer.leave();
+    assert(authored.visible);
     layer.leave();
     assert.deepEqual(parent.children, [authored]);
     assert(!layer.blocked(1,2));

@@ -5,6 +5,10 @@ Start with the [coordinator dashboard](COORDINATOR.md) for the release, claims a
 Use the [PR checkpoint](resort-coverage/WORKFLOW.md#resumable-checkpoint) to restart and the [completion report](WORKFLOW.md#agent-completion-report) at handoff.
 Updated 29 December 2026. The coordinator is not scheduled yet.
 
+## North Pool, Calle Isabel gate · #802
+
+[Draft #802](https://github.com/daveyboyc/villacana-venture/pull/802) builds the iron gate, creeper wall and steps in the pool's north-east corner, and keeps the lawn and path drawn as you walk there. The corner house has its photographed shutters, bays and balcony, and the north row's private patios are closed to visitors. [Photos beside before and after](reviews/north-isabel-gate-802/README.md). Positions are estimated and the lane floor is inferred. No change to the area grade.
+
 ## North Pool alley gate · #801
 
 [Draft #801](https://github.com/daveyboyc/villacana-venture/pull/801) builds the arched gate, tiled lane and stone apron where the north alley meets the pool. [Photos beside before and after](reviews/north-alley-801/README.md). Positions are estimated. No change to the area grade.
@@ -66,6 +70,10 @@ The three existing treads now supply player support. The lower drop remains infe
 [Approach diagnostics](reviews/silvia-644/README.md) · [Aerial and placement review](reviews/silvia-644/placement/README.md) · [#719](https://github.com/daveyboyc/villacana-venture/pull/719) · [Live follow-up](https://github.com/daveyboyc/villacana-venture/issues/644)
 
 **Construction on hold.** The 5.032 m offset is mapped. Neither turn has the measured placement and access evidence needed to open the route to Jorge. Keep the MP2 courses, grilles and private threshold. Preserve the separate Jorge branch. Recheck [the requests](#for-dave) and the existing `jorge-silvia-junction` request before any geometry edits.
+
+## Dalí fence and street frontage · #758
+
+[Draft #799](https://github.com/daveyboyc/villacana-venture/pull/799) carries the mapped fence, patio doors, planters, paved bay row and outer trees into Afterlight. [Eye-level comparisons and limits](reviews/dali-758/README.md). No extension to the walking boundary. The 29 separated broadleaf crowns flagged in review now meet their trunks. A fresh independent pass is pending.
 
 ## Eva, Dalí and the Patricia mouth · #676
 

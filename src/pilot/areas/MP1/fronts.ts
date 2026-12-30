@@ -17,7 +17,9 @@ export function photographedFront(B: Builders, e: Face, front: Front, lanterns: 
   const same = along[0] * e.d[0] + along[1] * e.d[1] > 0;
   const start = (front.from[0] - e.p[0]) * e.d[0] + (front.from[1] - e.p[1]) * e.d[1];
   const at = (u: number) => start + (same ? u : -u);
-  const p = (u: number, o: number, y: number): V3 => [e.p[0] + e.d[0] * u + e.n[0] * o, y, e.p[1] + e.d[1] * u + e.n[1] * o];
+  /** How far out the face being worked on stands. */
+  let set = 0;
+  const p = (u: number, o: number, y: number): V3 => [e.p[0] + e.d[0] * u + e.n[0] * (o + set), y, e.p[1] + e.d[1] * u + e.n[1] * (o + set)];
   const box = (b: MeshBuilder, u0: number, u1: number, o0: number, o1: number, y0: number, y1: number) => {
     const [x, , z] = p((u0 + u1) / 2, (o0 + o1) / 2, 0);
     b.obox(x, z, e.d[0], e.d[1], Math.abs(u1 - u0), Math.abs(o1 - o0), y0, y1);
@@ -50,9 +52,12 @@ export function photographedFront(B: Builders, e: Face, front: Front, lanterns: 
   // wholly on one face. Passing holes outside its contour can triangulate over the glass.
   const onFace = (u: number) => at(u) >= 0 && at(u) < e.len;
   const openings = front.openings.filter(o => at(o.u) - o.width / 2 > 0 && at(o.u) + o.width / 2 < e.len);
-  plate(B.stucco, [[0, -0.02], [e.len, -0.02], [e.len, e.H], [0, e.H]], 0, openings.map((o) => outline(o)));
+  // A deep bay carries its own openings, recessed from its face. A shallow one is only a skin on the wall.
+  const proud = (o: Opening) => front.bays?.find((b) => b.out > 0.3 && o.u > b.from && o.u < b.to)?.out ?? 0;
+  plate(B.stucco, [[0, -0.02], [e.len, -0.02], [e.len, e.H], [0, e.H]], 0, openings.filter((o) => !proud(o)).map((o) => outline(o)));
 
   for (const o of openings) {
+    set = proud(o);
     const ring = outline(o), c = at(o.u), hw = o.width / 2, r = rise(o.width);
     ring.forEach(([u, y], i) => {
       const [v, h] = ring[(i + 1) % ring.length];
@@ -111,7 +116,7 @@ export function photographedFront(B: Builders, e: Face, front: Front, lanterns: 
       }
       if (o.y < 0.3) box(B.timberDark, c + 0.03, c + 0.06, front0 + 0.04, front0 + 0.08, 1.02, 1.12);
       if (o.y < 0.3) box(B.terra, c - hw, c + hw, -REVEAL, 0.02, 0, o.y + 0.005);
-      else box(B.painted, c - hw - 0.08, c + hw + 0.08, 0, 0.09, o.y - 0.07, o.y);
+      else box(o.clay ? B.terra : B.painted, c - hw - 0.08, c + hw + 0.08, 0, 0.09, o.y - 0.07, o.y);
     }
     if (o.hood) { // moulding that follows the arch, turned up at the ends
       const n = 16, w = hw + 0.3, line = Array.from({ length: n + 1 }, (_, i) => { const t = (2 * i) / n - 1; return [c + t * w, o.top + 0.36 - r * 1.1 * t * t]; });
@@ -125,12 +130,18 @@ export function photographedFront(B: Builders, e: Face, front: Front, lanterns: 
     }
     if (o.rail) {
       const y = o.y, w = hw + 0.12;
-      box(B.painted, c - w, c + w, 0, 0.24, y - 0.09, y);
+      box(B.painted, c - w, c + w, 0, 0.24, y - 0.09, o.clay ? y - 0.04 : y);
+      if (o.clay) {
+        box(B.terra, c - w - 0.01, c + w + 0.01, 0, 0.255, y - 0.04, y);
+        under(B.painted, c - w, c + w, 0, 0.24, y - 0.09);
+      }
       box(B.ironB, c - w, c + w, 0.2, 0.23, y + 0.93, y + 0.96);
       for (let u = c - w; u <= c + w + 0.01; u += 0.115) box(B.ironB, u - 0.007, u + 0.007, 0.208, 0.222, y, y + 0.93);
       for (const s of [-1, 1]) box(B.ironB, c + s * w - 0.01, c + s * w + 0.01, 0, 0.23, y + 0.93, y + 0.96);
+      if (set) for (const s of [-1, 1]) for (const d of [0.05, 0.13]) box(B.ironB, c + s * w - 0.007, c + s * w + 0.007, d, d + 0.014, y, y + 0.93);
     }
   }
+  set = 0;
 
   if (front.bay && onFace((front.bay.from + front.bay.to) / 2)) {
     // The pier strips either side of the doors, and the panel over them, stand 90 mm proud under a stepped cornice.
@@ -154,7 +165,7 @@ export function photographedFront(B: Builders, e: Face, front: Front, lanterns: 
     plate(B.stucco, [[a, -0.02], [b, -0.02], [b, high], [a, high]], out, within);
     for (const u of [a, b]) both(B.stucco, [p(u, 0, -0.02), p(u, out, -0.02), p(u, out, high), p(u, 0, high)]);
     // Carry each opening's sides out through the bay.
-    for (const ring of within) ring.forEach(([u, y], i) => { const [v, h] = ring[(i + 1) % ring.length]; both(B.painted, [p(u, 0, y), p(v, 0, h), p(v, out, h), p(u, out, y)]); });
+    if (out <= 0.3) for (const ring of within) ring.forEach(([u, y], i) => { const [v, h] = ring[(i + 1) % ring.length]; both(B.painted, [p(u, 0, y), p(v, 0, h), p(v, out, h), p(u, out, y)]); });
     // Two mouldings, each a small step under a larger one.
     for (const [y, deep] of [[low, 0.05], [high, 0.09]]) for (const [y0, y1, o] of [[-0.05, 0.02, deep * 0.55], [0.02, 0.09, deep]]) {
       box(B.painted, a - o, b + o, 0, out + o, y + y0, y + y1);

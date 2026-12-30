@@ -212,7 +212,7 @@ function placeCatalogGlb(
   name: string,
   materialOverrides?: Record<string, string>,
   tiltX = 0,
-): void {
+): Promise<boolean> {
   const anchor = new THREE.Group();
   anchor.name = name;
   anchor.position.set(pos[0], pos[1], pos[2]);
@@ -220,13 +220,14 @@ function placeCatalogGlb(
   anchor.scale.setScalar(scale);
   anchor.userData.noDrape = true;
   parent.add(anchor);
-  void loadCatalogGlb(modelPath).then((loaded) => {
-    if (!loaded) return;
+  return loadCatalogGlb(modelPath).then((loaded) => {
+    if (!loaded) return false;
     const inst = instantiateGlb(loaded, materialOverrides);
     inst.traverse((o) => {
       o.userData.noDrape = true;
     });
     anchor.add(inst);
+    return true;
   });
 }
 
@@ -255,13 +256,7 @@ export function addDaliFrontageDetails(scene: THREE.Scene): void {
     placeCatalogGlb(root, arch.modelPath, [ax + ox * 0.06, y, az + oz * 0.06], Math.atan2(ox, oz), 1, arch.id);
   }
 
-  // 2. Curved-pediment wooden garden wall doors (4 Patricia-to-Jorge gaps) & north Patricia wall shutter niche.
-  for (const door of details.wallDoors) {
-    const [dx, dz] = door.at as Vec2;
-    const [ox, oz] = door.out as Vec2;
-    const y = siteY(dx, dz) + ASPHALT + door.yOffset;
-    placeCatalogGlb(root, door.modelPath, [dx, y, dz], Math.atan2(ox, oz), 1, door.id);
-  }
+  addDaliDoors(root);
 
   // 3. Facade fittings along photographed Dalí walls (ground-floor rejas, upper iron/timber balconies & windows).
   for (const fit of details.facadeFittings) {
@@ -307,13 +302,7 @@ export function addDaliFrontageDetails(scene: THREE.Scene): void {
     placeCatalogGlb(root, pot.modelPath, [px, y, pz], 0.4, pot.scale, pot.id);
   }
 
-  // 7. Sculptural giant Strelitzia nicolai clumps along the Dalí south lawn strip (IMG_3082, IMG_2473, IMG_2525, IMG_2551).
-  for (const st of details.strelitzia) {
-    const [sx, sz] = st.at as Vec2;
-    if (!clear(sx, sz, 0.3)) continue;
-    const y = groundAt(sx, sz, "strip");
-    placeCatalogGlb(root, "/models/plants/strelitzia-giant.glb", [sx, y, sz], st.yaw, st.scale, st.id);
-  }
+  addDaliStripPlants(root, clear);
 
   // 8. Towering 4-winged candelabra cactus (Euphorbia ingens) rising behind Calle Patricia's south corner wall (IMG_2293).
   if (details.candelabra) {
@@ -342,6 +331,52 @@ export function addDaliFrontageDetails(scene: THREE.Scene): void {
     }
   }
 
+  addDaliPlanterPlants(root);
+
+  // 11. Cascading bougainvillea climber rising behind Calle Patricia's north corner wall and draping over its coping (IMG_2293, IMG_2701).
+  placeCatalogGlb(
+    root,
+    "/models/plants/bougainvillea.glb",
+    [-151.50, siteY(-151.50, 150.28) + ASPHALT + 0.15, 150.28],
+    Math.atan2(0.45, 0.89),
+    0.76,
+    "dali-patricia-north-bougainvillea",
+  );
+
+  scene.add(root);
+}
+
+export function addDaliDoors(root: THREE.Group) {
+  const details = data.details;
+  const models: Promise<boolean>[] = [];
+  const place = (...args: Parameters<typeof placeCatalogGlb>) => models.push(placeCatalogGlb(...args));
+  // 2. Curved-pediment wooden garden wall doors (4 Patricia-to-Jorge gaps) & north Patricia wall shutter niche.
+  for (const door of details.wallDoors) {
+    const [dx, dz] = door.at as Vec2;
+    const [ox, oz] = door.out as Vec2;
+    const y = siteY(dx, dz) + ASPHALT + door.yOffset;
+    place(root, door.modelPath, [dx, y, dz], Math.atan2(ox, oz), 1, door.id);
+  }
+  return models;
+}
+
+export function addDaliStripPlants(root: THREE.Group, clear: Guard, surface = groundAt) {
+  const details = data.details;
+  const models: Promise<boolean>[] = [];
+  const place = (...args: Parameters<typeof placeCatalogGlb>) => models.push(placeCatalogGlb(...args));
+  // 7. Sculptural giant Strelitzia nicolai clumps along the Dalí south lawn strip (IMG_3082, IMG_2473, IMG_2525, IMG_2551).
+  for (const st of details.strelitzia) {
+    const [sx, sz] = st.at as Vec2;
+    if (!clear(sx, sz, 0.3)) continue;
+    const y = surface(sx, sz, "strip");
+    place(root, "/models/plants/strelitzia-giant.glb", [sx, y, sz], st.yaw, st.scale, st.id);
+  }
+  return models;
+}
+
+export function addDaliPlanterPlants(root: THREE.Group) {
+  const models: Promise<boolean>[] = [];
+  const place = (...args: Parameters<typeof placeCatalogGlb>) => models.push(placeCatalogGlb(...args));
   // 10. Gnarled pruned bougainvillea & clipped shrubs standing cleanly in the 5 stepped white planter boxes (IMG_2700, IMG_2699).
   const planterGreens = ["#355529", "#476a33", "#5b7e3d"];
   (data.planters as PlanterSpec[]).forEach((p, idx) => {
@@ -376,7 +411,7 @@ export function addDaliFrontageDetails(scene: THREE.Scene): void {
 
     // Gnarled bougainvillea climber rising from centre of planters 1, 3, and 5 against the white patio wall (IMG_2700, IMG_2699)
     if (idx % 2 === 0) {
-      placeCatalogGlb(
+      place(
         root,
         "/models/plants/bougainvillea.glb",
         [mx, soilY - 0.02, mz],
@@ -387,16 +422,5 @@ export function addDaliFrontageDetails(scene: THREE.Scene): void {
       );
     }
   });
-
-  // 11. Cascading bougainvillea climber rising behind Calle Patricia's north corner wall and draping over its coping (IMG_2293, IMG_2701).
-  placeCatalogGlb(
-    root,
-    "/models/plants/bougainvillea.glb",
-    [-151.50, siteY(-151.50, 150.28) + ASPHALT + 0.15, 150.28],
-    Math.atan2(0.45, 0.89),
-    0.76,
-    "dali-patricia-north-bougainvillea",
-  );
-
-  scene.add(root);
+  return models;
 }

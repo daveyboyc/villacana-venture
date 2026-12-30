@@ -1700,7 +1700,7 @@ export function buildArchitecture(M: Mats): Architecture {
           const cz0 = (p[1] + q[1]) / 2;
           while (depth < 8 && pointInPoly(cx0 - n[0] * depth, cz0 - n[1] * depth, outer)) depth += 0.2;
         }
-        if (kind === "back" && !passageWall && ring === rings[0] && len > 2.4) {
+        if (kind === "back" && !pictured && !passageWall && ring === rings[0] && len > 2.4) {
           // a side wall that faces open ground near the pilot gets windows too (no blank boxes)
           const ox = (p[0] + q[0]) / 2 + n[0] * 1.6;
           const oz = (p[1] + q[1]) / 2 + n[1] * 1.6;

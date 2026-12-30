@@ -7,6 +7,8 @@ import { pointInPoly, type P2 } from "../util/geom";
  * build cannot leave visible fragments or collision in the cached world. */
 export interface BaseFamily {
   id: string;
+  /** Hide an existing approximation only while its complete replacement is mounted. */
+  fallback?: Object3D;
   /** Base metres to region metres. Omit for an adapter using a local ground function. */
   offsetY?: number;
   /** Blend fallback terrain into a local floor while this family is mounted. */
@@ -43,7 +45,7 @@ export function baseLayer(parent: Object3D, families: BaseFamily[], search = glo
   const params = new URLSearchParams(search);
   const disabled = new Set(params.getAll("disableFamily"));
   const floors = families.filter(f => f.floor);
-  const active = new Map<string, { root: Group; solids: P2[][]; shared: Set<object> }>();
+  const active = new Map<string, { root: Group; fallbackVisible?: boolean; solids: P2[][]; shared: Set<object> }>();
   return {
     // The player serialises load and leave behind the region transition veil.
     async mount() {
@@ -62,7 +64,8 @@ export function baseLayer(parent: Object3D, families: BaseFamily[], search = glo
           root.add(...stage.children);
           if (family.standardMaterials) bindCoastMaterials(root);
           parent.add(root);
-          active.set(family.id, { root, solids, shared });
+          active.set(family.id, { root, solids, shared, fallbackVisible: family.fallback?.visible });
+          if (family.fallback) family.fallback.visible = false;
         } catch (error) {
           release(root, shared);
           release(stage, shared);
@@ -83,7 +86,9 @@ export function baseLayer(parent: Object3D, families: BaseFamily[], search = glo
     leave() {
       for (const family of families) {
         const entry = active.get(family.id);
-        if (entry) release(entry.root, entry.shared);
+        if (!entry) continue;
+        if (family.fallback) family.fallback.visible = entry.fallbackVisible!;
+        release(entry.root, entry.shared);
       }
       active.clear();
     },

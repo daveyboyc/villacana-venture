@@ -36,9 +36,7 @@ function outline(scene: THREE.Scene, points: Vec2[], color: string, height: numb
  * Barraka's timber deck: a quad subdivided to about 1 m, each vertex 0.16 m above the beach.
  * Fascia on the outer edge and the two ends only. The wall edge is the one against the building.
  */
-function addBarrakaDeck(scene: THREE.Scene, terrace: Vec2[], ring: Vec2[], ground: (x: number, z: number) => number, noDrape: boolean): void {
-  const group = new THREE.Group(); group.name = "barraka-deck"; group.userData.noDrape = noDrape; scene.add(group);
-  const deckY = (x: number, z: number) => ground(x, z) + 0.16;
+function deckGrid(terrace: Vec2[], deckY: (x: number, z: number) => number) {
   const [a, b, c, d] = terrace;
   const along = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
   const across = Math.hypot(c[0] - b[0], c[1] - b[1]) || 1;
@@ -59,6 +57,13 @@ function addBarrakaDeck(scene: THREE.Scene, terrace: Vec2[], ring: Vec2[], groun
   geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
   geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
   geometry.setIndex(indices); geometry.computeVertexNormals();
+  return geometry;
+}
+
+export function addBarrakaDeck(scene: THREE.Scene, terrace: Vec2[], ring: Vec2[], ground: (x: number, z: number) => number, noDrape: boolean, surface?: THREE.BufferGeometry): void {
+  const group = new THREE.Group(); group.name = "barraka-deck"; group.userData.noDrape = noDrape; scene.add(group);
+  const deckY = (x: number, z: number) => ground(x, z) + 0.16;
+  const geometry = surface ?? deckGrid(terrace, deckY);
   const deck = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ map: plankTexture(), roughness: 0.9, side: THREE.DoubleSide }));
   deck.name = "barraka-deck"; deck.receiveShadow = true; deck.userData.noDrape = noDrape; group.add(deck);
 
@@ -103,6 +108,7 @@ function addBarrakaDeck(scene: THREE.Scene, terrace: Vec2[], ring: Vec2[], groun
   const fasciaMesh = new THREE.Mesh(fasciaGeo, new THREE.MeshStandardMaterial({ color: "#9a7352", roughness: 0.85, side: THREE.DoubleSide }));
   fasciaMesh.name = "barraka-deck-fascia"; fasciaMesh.castShadow = fasciaMesh.receiveShadow = true; fasciaMesh.userData.noDrape = noDrape; group.add(fasciaMesh);
 
+  if (surface) return; // The Inspect outline is not part of the physical deck.
   const line: THREE.Vector3[] = [];
   for (let i = 0; i < terrace.length; i++) {
     const p = terrace[i], q = terrace[(i + 1) % terrace.length];

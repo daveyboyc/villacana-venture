@@ -71,6 +71,33 @@ const fronts: Front[] = [
   },
 ];
 
+/**
+ * The north row's corner house, either side of Calle Isabel's gate (areas/NP4). Read through IMG_2205's solved camera on the
+ * mapped walls, whose visible corners fall within 0.15 m. The bays' depth comes from both bays agreeing at 0.45 m.
+ */
+const corner = ["IMG_2205.jpg"];
+fronts.push(
+  {
+    id: "north-row-corner-patio-side", from: [-166.83, -0.9], to: [-164.15, 3.54],
+    openings: [
+      { u: 4.12, width: 0.78, y: 1.55, top: 2.65, kind: "shutters", clay: true },
+      { u: 0.62, width: 0.77, y: 4.38, top: 5.52, kind: "shutters", clay: true },
+      { u: 4.17, width: 0.78, y: 4.38, top: 5.52, kind: "shutters", clay: true },
+    ],
+    lamps: [], confidence: "estimated", evidence: corner,
+  },
+  {
+    id: "north-row-corner-lane-side", from: [-164.15, 3.54], to: [-156.41, -1.14],
+    openings: [
+      { u: 1.6, width: 0.8, y: 3.35, top: 5.5, kind: "shutters", rail: true, clay: true },
+      // Only the head and upper shutters show over the tree. Its foot and balcony copy the first bay.
+      { u: 6.98, width: 0.8, y: 3.35, top: 5.5, kind: "shutters", rail: true, clay: true },
+    ],
+    bays: [{ from: 0.28, to: 2.82, out: 0.45, low: 5.87, high: 6.27, cap: 6.66 }, { from: 5.68, to: 8.22, out: 0.45, low: 5.87, high: 6.27, cap: 6.66 }],
+    lamps: [], confidence: "estimated", evidence: corner,
+  },
+);
+
 /** The west house has a flat roof behind a plain white parapet all round (IMG_2206). */
 export const flatRoofed = (ring: P2[]) => ring.some((p, i) => { const f = northFront(p, ring[(i + 1) % ring.length]); return f && f !== "open" && f.front.id === "north-pool-west-front"; });
 

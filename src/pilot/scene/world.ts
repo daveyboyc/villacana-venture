@@ -13,7 +13,7 @@ import { buildE1 } from "../areas/E1";
 import { insetGround } from "../areas/E1/ground";
 import { eastWalk } from "../areas/E1/plan";
 import { buildD2 } from "../areas/D2";
-import { daliWalk } from "../areas/D2/plan";
+import { daliWalk, local as daliLocal } from "../areas/D2/plan";
 import { buildMP2 } from "../areas/MP2";
 import { onNorthPath } from "../areas/MP1/northGarden";
 import { buildPatios, onPrivateGround, onSouthPath, patioObstacles } from "../areas/MP1/patios";
@@ -24,6 +24,8 @@ import { gateObstacles } from "../areas/MP2/gate";
 import { buildNorthPoolSides } from "../areas/NP2";
 import { buildAlleyGate } from "../areas/NP3";
 import { alleyWalk, floorAbove } from "../areas/NP3/plan";
+import { buildIsabelGate } from "../areas/NP4";
+import { gardenFloor, isabelClosed } from "../areas/NP4/plan";
 import { frontageWalk, local as frontageLocal, sections as laneSections } from "../areas/MP2/plan";
 import { landingEnd } from "../areas/MP1/grade";
 import { buildW1 } from "../areas/W1";
@@ -74,6 +76,8 @@ export interface World {
   onBase?: (x: number, z: number) => boolean;
   /** An authored floor the coarse terrain sheet must stay under. */
   floorAbove?: (x: number, z: number) => number | undefined;
+  /** Floor this world draws itself, where Base's collision still decides who may pass. */
+  ownFloor?: (x: number, z: number) => boolean;
   slide?: typeof slidePastRing;
   groundY: (x: number, z: number) => number;
   surfaceAt: (x: number, z: number) => Surface;
@@ -157,7 +161,20 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   group.add(buildD2(M));
   group.add(buildE1(M, gmat));
   const x3 = group.getObjectByName("X3")!;
+  const straightEdge = group.getObjectByName("D2-straight-edge")!;
   const base = baseLayer(x3, [
+    {
+      id: "dali-west-fence", standardMaterials: true, fallback: straightEdge,
+      build: async (...args) => (await import("../coverage/dali")).buildDaliFence(...args),
+    },
+    {
+      id: "dali-frontages", standardMaterials: true,
+      build: async (...args) => (await import("../coverage/dali")).buildDaliFront(...args),
+    },
+    {
+      id: "dali-backdrop", standardMaterials: true,
+      build: async (...args) => (await import("../coverage/dali")).buildDaliTrees(...args),
+    },
     ...houseBlockFamilies(eastRow, gmat),
     {
       id: "north-lanes-ground", offsetY: B0_OFFSET,
@@ -196,6 +213,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   group.add(buildNorthPoolSides(M));
   group.add(buildAlleyGate(M));
   group.add(buildWestFronts(M));
+  group.add(buildIsabelGate(M));
   strip(RAMP, RUN, b0Run, -1.12, 1.12, RISE);
   // Intersect each side of the oblique Miguel passage with the south
   // edge of Cervantes. The old rectangular overlap was only 1 mm deep.
@@ -376,6 +394,13 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   progress(1, "Ready");
   const emitters = [...foliage.emitters, { x: MIDDLE_C[0], z: MIDDLE_C[1], kind: "pool" }, { x: POOL_C[0], z: POOL_C[1], kind: "pool" }];
   const reserved = (x: number, z: number) => {
+    if (isabelClosed(x, z)) return true;
+    // Only reserve the straight edge on rollback. The mounted family owns
+    // its mapped fence and hedge, which bend away from the D2 road axis.
+    if (straightEdge.visible) {
+      const [s, r] = daliLocal(x, z);
+      if (s >= -70 && s <= 105 && r >= -3.8 && r <= -2.19) return true;
+    }
     if (x3Blocked(x, z) || patioWalk(x, z) === false || alleyWalk(x, z) === false || atElenaCornerBed(x, z)) return true;
     // #789 treats the eight enclosed patios as off-route even when
     // their scenery is disabled or fails to mount.
@@ -392,5 +417,5 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
         (onPrivateGround(x, z) || bank.height(x, z) !== undefined || onPoolDeck(x, z))) ||
       obstacles.some(o => Math.hypot(x - o.x, z - o.z) < o.r + 0.2);
   };
-  return { group, base, sections, mats: M, arch, reserved, walkable, floorAbove, slide: slidePastRing, groundY, surfaceAt, coverAt, airs, lights, emitters, motes };
+  return { group, base, sections, mats: M, arch, reserved, walkable, floorAbove, ownFloor: gardenFloor, slide: slidePastRing, groundY, surfaceAt, coverAt, airs, lights, emitters, motes };
 }

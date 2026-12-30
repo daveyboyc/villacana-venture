@@ -20,7 +20,7 @@ function wickerMaterial(): THREE.MeshStandardMaterial {
   return new THREE.MeshStandardMaterial({ map: texture, roughness: 1, side: THREE.DoubleSide });
 }
 
-export function addBarrakaFrontage(scene: THREE.Scene, groundY: (x: number, z: number) => number): void {
+export function addBarrakaFrontage(scene: THREE.Scene, groundY: (x: number, z: number) => number, includeCrossing = true): void {
   if (scene.userData.layoutOnly) return;
   const routes = [...(scene.userData.protectedRoutes as ProtectedRoute[] ?? [])];
   const clear = (x: number, z: number, radius: number) => routeClearance(routes, x, z, radius);
@@ -54,7 +54,8 @@ export function addBarrakaFrontage(scene: THREE.Scene, groundY: (x: number, z: n
   const place = (parent: THREE.Object3D, x: number, z: number, heading: number, radius: number, name: string, make: (g: THREE.Group) => void) => {
     // The visible footprint (radius) must keep clear of the paseo and the Barraka walk.
     if (!clear(x, z, radius)) return;
-    const g = new THREE.Group(); g.name = name; g.position.set(x, groundY(x, z) + .05, z); g.rotation.y = heading; make(g); parent.add(g);
+    const g = new THREE.Group(); g.userData.footprintRadius = radius;
+    g.name = name; g.position.set(x, groundY(x, z) + .05, z); g.rotation.y = heading; make(g); parent.add(g);
   };
   const sofa = (g: THREE.Group) => {
     box(g, 1.9, .34, .82, 0, .26, 0, wicker); box(g, 1.9, .46, .14, 0, .6, -.34, wicker);
@@ -98,6 +99,7 @@ export function addBarrakaFrontage(scene: THREE.Scene, groundY: (x: number, z: n
     plant.position.y = .48; g.add(plant);
   }));
 
+  if (!includeCrossing) return;
   // The red and white painted crossing right outside the beach gateway (IMG_2484, IMG_2766, IMG_2767): eight bars
   // side by side across the paving, each running along the walk; flush on the paving, so no obstruction.
   const c = data.crossing, [ax, az] = c.along, [px, pz] = c.at as Vec2;
