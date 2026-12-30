@@ -45,6 +45,10 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 30 December 2026 · Covered passages (#807)
+
+Extracted the Elena bays and end levels, mounted the numbered registry spans and Silvia, and adapted the existing Miguel and Jorge 39–67 passages. Ground rays caught a mismatch at the Cervantes landing. The view along tun-005 showed outdoor awnings through the wall. Both have regression checks in the [tunnel test](../scripts/coverage/tunnels.cjs). [Placement limits and render instructions](reviews/tunnel-kit/README.md). The first review found that axial checks missed an inaccessible approach and the camera-local ground sheet. Extend the probes past both ends, include the rendered backing mesh and sample the sun’s depth map. Silvia uses per-material batches. The second review showed that a mesh can exist behind another wall. Check the first hit from eye level and the ground support under each arch foot. The revised draft needs independent review.
+
 ### 30 December 2026 · South Pool lamp · #805
 
 Villacana merged main at 659e5d8a into the draft, moved the lamp clear of the steps, removed flowers on the bare return and lowered the opposite border. [The two lawn views and the gate](reviews/pilot/L3-garden/README.md) now have visibility tests for both post and cap. The earlier gate-only test missed the block from the lawn. Keep the pixel offsets and all 23 unsigned estimates open for independent review.
@@ -70,6 +74,10 @@ Villacana reproduced the empty Jorge approach on 74ab988a. The [garden candidate
 ### North Pool · #801 · alley gate
 
 [Draft #801](https://github.com/daveyboyc/villacana-venture/pull/801) replaces a hoop over bare ground with the photographed gate junction. Two faults were invisible to type checks: the Elena renderer skips plain three.js materials without an error, and the coarse terrain sheet rose through a new floor when seen from fallback ground. `check_north_alley.cjs` now fails on the first. A new `floorAbove` hook on the world prevents the second.
+
+### 30 December 2026 · Shared Afterlight checks (#809)
+
+[Draft #810](https://github.com/daveyboyc/villacana-venture/pull/810) adds a separate comparison job. [Replaying the failed heads](AFTERLIGHT_FAULTS.md#failed-head-replays) found the 29 detached crowns on #799 and the 40 walk-through pieces on #798. An early version missed three pots because it treated their planting as separate furniture. The check now groups those bowls with their contents. Independent review failed on `1538cb54` because support rays missed plinths and decks and convex bounds covered open ground. The revision tests actual support and face geometry. Replay good placements as well as failed heads before handing off a new geometry check. The build and placement gate passed. No scene change or area approval. Independent recheck pending.
 
 ### 29 December 2026 · North lanes (#796)
 

@@ -1,3 +1,5 @@
+import { silviaProfile } from "./coverage/silvia";
+import { passageGrade } from "./coverage/passages";
 import { shop } from "../../data/main_pool_lawn.json";
 import boundary from "../../data/walkable_boundary.json";
 import map from "../../public/map/skeleton.json";
@@ -81,10 +83,22 @@ type Build = Omit<World, "arch" | "mats">;
 
 export async function extendGround(id: RegionId, world: Build) {
   const { allows, groundHeight } = base ??= resort();
+  const silvia = id === "elena" ? silviaProfile(groundHeight) : undefined;
+  const previousFloor = world.floorAbove;
+  if (silvia) world.floorAbove = (x,z) => {
+    if (world.base?.has("covered-passages")) {
+      // Pad only the coarse backing mesh. Walking grades must stop at
+      // the walls, but vertices beyond them can lift a triangle inside.
+      const cap = silvia.floorAbove(x,z);
+      if (cap !== undefined) return cap;
+      const scale = passageGrade(x,z,Math.SQRT2);
+      if (scale !== undefined) return groundHeight(x,z)*scale;
+    }
+    return previousFloor?.(x,z);
+  };
   // Only permanent meshes belong in the static index. The region loader
   // owns its live solid rings across leave, remount and rollback.
   const clearScene = drawnClearance(world.group, (x, z) => world.terrainY!(x, z));
-  await world.base?.mount();
   const permitted = (x: number, z: number) => insideBoundary(x, z) && !world.base?.blocked(x, z);
   const own = world.walkable, originalY = world.groundY;
   const authored = (x: number, z: number) => own(x, z) || onJoin(id, x, z);
@@ -106,8 +120,16 @@ export async function extendGround(id: RegionId, world: Build) {
   // to the default height of a distant authored floor.
   world.terrainY = (x, z) => {
     if (floored(x, z)) return originalY(x, z);
+    if (silvia && world.base?.has("covered-passages")) {
+      const apron = silvia.grade(x,z);
+      if (apron !== undefined) return apron;
+    }
     const height = groundHeight(x, z);
     const y = world.base?.floor(x, z, height) ?? height;
+    if (id === "elena") {
+      const scale = passageGrade(x,z);
+      if (scale !== undefined) return y*scale;
+    }
     // Approach the local datum of the nearest authored edge from the
     // unbuilt side. Never modify stair treads or a survey step in Base.
     for (const r of [0.1, 0.3, 0.6, 0.9, 1.2]) {
@@ -123,4 +145,7 @@ export async function extendGround(id: RegionId, world: Build) {
     return y;
   };
   world.groundY = (x, z) => world.onBase!(x, z) ? world.terrainY!(x, z) : originalY(x, z);
+  // Bind terrain before mounting so inherited floors sample the same
+  // levels on first entry and on every subsequent region transition.
+  await world.base?.mount();
 }

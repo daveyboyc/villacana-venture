@@ -5,6 +5,10 @@ Start with the [coordinator dashboard](COORDINATOR.md) for the release, claims a
 Use the [PR checkpoint](resort-coverage/WORKFLOW.md#resumable-checkpoint) to restart and the [completion report](WORKFLOW.md#agent-completion-report) at handoff.
 Updated 29 December 2026. The coordinator is not scheduled yet.
 
+## Covered passages · #807
+
+[Draft #807](https://github.com/daveyboyc/villacana-venture/pull/807) shares Elena’s tunnel components with the placed passages. The [inventory and checks](reviews/tunnel-kit/README.md) distinguish registry outlines from confirmed photo identities. The first review returned the draft for fixes to passage shadows, Silvia’s approaches and the six bare interiors. The second review led to shallower shutter recesses and supported arch ends at the alley and Cervantes. The fittings and approach grades remain inferred. No area grade or access approval changes.
+
 ## North Pool, Calle Isabel gate · #802
 
 [Draft #802](https://github.com/daveyboyc/villacana-venture/pull/802) builds the iron gate, creeper wall and steps in the pool's north-east corner, and keeps the lawn and path drawn as you walk there. The corner house has its photographed shutters, bays and balcony, and the north row's private patios are closed to visitors. [Photos beside before and after](reviews/north-isabel-gate-802/README.md). Positions are estimated and the lane floor is inferred. No change to the area grade.
@@ -16,6 +20,10 @@ Updated 29 December 2026. The coordinator is not scheduled yet.
 ## North lanes · #757 / #758
 
 [Draft #796](https://github.com/daveyboyc/villacana-venture/pull/796) adds two solid houses and outdoor details through the Base loader. The Calle Bolivia revision grounds the plants, replaces detached crowns and closes the terrain seams around the retained villa. [Review scope and checks](reviews/north-lanes-796/README.md) are pending independent verification.
+
+## Shared Afterlight checks · #809
+
+[Draft #810](https://github.com/daveyboyc/villacana-venture/pull/810) compares ground contact, crowns, overlaps, collision and connected ground with main across all four builds. [Run the check and replay review failures](AFTERLIGHT_FAULTS.md). The review revision tests contact on other objects and probes curved and concave meshes using their triangles. No scene or placement changes. Independent recheck pending.
 
 ## Shared indexes · #746
 
@@ -59,7 +67,7 @@ The three existing treads now supply player support. The lower drop remains infe
 
 ## South Pool approach and garden · draft #805
 
-[Review guide](reviews/pilot/L3-garden/README.md) · The Jorge scene now builds L3 before crossing the lawn. Check station 39 before and after transfer. The original #563 audit below describes the earlier build. Geometry review and Elena finish remain open. The revised flags reach the bed tip with two estimated drops. The north hedge screens the pool-side lamp at L3G. L3W and L3H now show its post and cap, still right of the photographed positions. The yucca clears the turret in IMG_3034 and the open leaves show slats on both faces. The gate camera bearing remains uncertain. [Independent photo review](PLACEMENT_VERIFICATION.md#afterlight-detail-photo-estimates) is pending for the original 21 features and both adjusted hedge ends.
+[Review guide](reviews/pilot/L3-garden/README.md) · The Jorge scene now builds L3 before crossing the lawn. Check station 39 before and after transfer. The original #563 audit below describes the earlier build. Geometry review and Elena finish remain open. The revised flags reach the bed tip with two estimated drops. The north hedge screens the pool-side lamp at L3G. L3W and L3H now show its post and cap, still right of the photographed positions. The yucca clears the turret in IMG_3034 and the open leaves show slats on both faces. The gate camera bearing remains uncertain. [Independent review](https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8217508188) accepted all 23 estimates at `7517007f`. Integrating #807 preserves the eight garden signatures and requires [fresh review](PLACEMENT_VERIFICATION.md#afterlight-detail-photo-estimates) of two pool and thirteen frontage records. The four west terrace columns in Jorge stand on square bases on a continuous step.
 
 ## Ramp foot at the south pool arch · #674
 

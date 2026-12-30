@@ -73,6 +73,7 @@ export function baseLayer(parent: Object3D, families: BaseFamily[], search = glo
         }
       }
     },
+    has(id: string) { return active.has(id); },
     floor(x: number, z: number, y: number) {
       for (const f of floors) if (active.has(f.id)) y = f.floor!(x, z, y);
       return y;
