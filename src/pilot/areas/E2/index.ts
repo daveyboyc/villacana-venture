@@ -12,6 +12,9 @@ import { buildMotes } from "../../scene/motes";
 import type { World } from "../../scene/world";
 import { axis, local } from "./views";
 import { Planting } from "./planting";
+import { addFronts, authored, gateBlock } from "./fronts";
+import { gateway } from "../../../../data/middle_pool.json";
+import { middleGateSign } from "../../../middle-pool";
 import { clay } from "./materials";
 
 // Smoothed terrain samples. Keep the entire T level, then ease into the J2 datum.
@@ -127,7 +130,7 @@ export async function buildEva(
     const pts = ring(b.ring);
     if (
       !b.floors ||
-      !pts.some((p) => p.x > -35 && p.x < 80 && p.y < 25 && p.y > -100)
+      (b.id !== gateBlock && !pts.some((p) => p.x > -35 && p.x < 80 && p.y < 25 && p.y > -100))
     )
       continue;
     const shape = new T.Shape(pts);
@@ -163,7 +166,7 @@ export async function buildEva(
       d,
     );
   }
-  // Gate silhouette beyond the closed walking limit.
+  // Gate surround at the existing transition to the pool.
   for (const side of [-1, 1]) {
     box("pier", -16.35, side * 0.95, 0.37, 2.45, 0.4, -0.15);
     box(
@@ -177,28 +180,23 @@ export async function buildEva(
     );
   }
   box("lintel", -16.35, 0, 0.49, 0.19, 2.5, 2.2);
-  box("return", -14.25, -4.7, 4.2, 1.6, 0.22, -0.15);
+
   // Details
-  // IMG_2340: iron leaf folded back, with a pair of plain notice boards.
+  // IMG_2340: folded leaf in fronts.ts, with notices on the piers.
   const iron = paint(0x262729),
     brick = paint(0x985240),
     soil = paint(0x664930);
-  for (let i = 0; i < 13; i++)
-    box(
-      "gate bar",
-      -16.34 - i * 0.115,
-      0.727,
-      0.022,
-      1.92,
-      0.022,
-      0.025,
-      iron,
-      0.004,
+  for (const sign of gateway.signs) {
+    const panel = mesh(
+      "eva-notice",
+      new T.PlaneGeometry(sign.width, sign.height),
+      new T.MeshStandardMaterial({ map: middleGateSign(sign.kind) }),
+      sign.kind === "notice" ? -16.16 : -16.22,
+      sign.y + sign.height / 2,
+      sign.along,
     );
-  for (const y of [0.09, 1.35, 1.9])
-    box("rail", -17.03, 0.727, 1.43, 0.04, 0.034, y, iron);
-  for (const side of [-1, 1])
-    box("notice", -16.153, side * 0.95, 0.025, 0.37, 0.27, 1.25, stone);
+    panel.rotation.y = Math.PI / 2;
+  }
   addEvaPosts(group, local, grade);
   // A continuous clipped core and overlapping crowns, with no detached cards.
   const foliage = new T.SphereGeometry(1, 10, 8);
@@ -405,11 +403,13 @@ export async function buildEva(
   mesh("private ramp", ramp, square, 32.58, grade(32.58, -1), -1.1325);
   box("private lawn", 31.9, -2.88, 2.65, 0.47, 2.43, -0.07, greens[2]);
   const plan = map as unknown as Skeleton;
+  addFronts(group, plan, grade);
   await dressHouses(
     group,
     plan,
-    plan.buildings.filter((b) => group.getObjectByName(b.id)),
+    plan.buildings.filter((b) => b.id !== gateBlock && group.getObjectByName(b.id)),
     () => 0, // each block starts 1 m below its floor
+    authored,
   );
   bindCoastMaterials(group);
   group.add(new T.HemisphereLight(0xfffaff, 0xe4caa8, 1.8));

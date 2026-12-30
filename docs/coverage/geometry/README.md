@@ -1,10 +1,14 @@
 # Missing geometry in Afterlight · #751 and #752
 
-[Area table and first IDs](progress.md) · [Ranked CSV](gaps.csv) · [Geometry map after deployment](https://daveyboyc.github.io/villacana-venture/coverage.html?layer=geometry) · [Source inventory](../base-v2/README.md) · [Protected views](../views-v2/README.md)
+**[Current owner checks and ranked follow-ups · #755](../../reviews/gaps-755/README.md)** supersede the build order below. Keep the original observations for comparison.
+
+## Archived scan at a7f5e5c4
+
+[Area table and first IDs](progress.md) · [Original CSV](gaps.csv) · [Geometry map after deployment](https://daveyboyc.github.io/villacana-venture/coverage.html?layer=geometry) · [Source inventory](../base-v2/README.md) · [Protected views](../views-v2/README.md)
 
 The scan flags **4,411 parts across 1,144 of 17,792 candidates**. Each has less vertical extent available in every sampled Afterlight world than its Base box requires. Treat these as inspection leads for exact reuse. A different silhouette, an offset, a distant representation or a rotated local box can also explain a difference. **16,644 more candidates lack sufficient evidence.** The only positive control is the four reviewed Juan Gris pergolas (38 parts). No area passes on this evidence.
 
-## Where to start
+## Original leads before #789–806
 
 1. Protect the existing 53 authored meshes from #750. All matched the production scan including buffer hashes. Keep Main and toddler pools with #569 / #694. The old [repair queue](../whole-resort/repairs.md) includes documented omissions that even a height comparison can miss, particularly surfaces.
 2. Recheck the four interior street breaks in [the table](progress.md) from both ends, especially Dalí and Patricia. The [#749 draft](https://github.com/daveyboyc/villacana-venture/pull/779) failed review. Its 68 interrupted segments (136 directions), three additional failed probes with unknown access and three islands are **provisional**. Access is unknown at these breaks. Protect the MP2 threshold, Guillermo gate and closed Dalí crossing. Never build a shortcut from these samples.
