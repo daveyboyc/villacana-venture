@@ -1645,6 +1645,42 @@
       "radius": 4,
       "since": "2026-12-30",
       "status": "open"
+    },
+    {
+      "id": "eva-58-returns",
+      "area": "eva",
+      "at": [
+        -97.87,
+        73.04
+      ],
+      "look": [
+        -101.8,
+        80
+      ],
+      "ask": "At the Teodoro crossing, photograph house 58 straight on from across the lane, then obliquely from the gate side. Include the number, both doors, the lower bay behind the hedge, the high slit and a tape along the foot of the wall.",
+      "why": "The hedge obscures the bottom of the projection and the offsets of the entrances. Record the return width, sill heights and bay frames.",
+      "priority": 2,
+      "radius": 3,
+      "since": "2026-12-30",
+      "status": "open"
+    },
+    {
+      "id": "eva-middle-threshold",
+      "area": "eva",
+      "at": [
+        -108.22,
+        79.11
+      ],
+      "look": [
+        -116,
+        83
+      ],
+      "ask": "At the Middle Pool end of Eva take level views through the gate, then across it from both sides. Show both piers, the folded leaf, garden doors, signs, the path edge and far houses. Measure from the nearer pier to the cross hedge.",
+      "why": "The near hedge masks the bottom of the opening. Check the folded leaf angle, hedge offsets, entrance spacing and sightline to the pool.",
+      "priority": 2,
+      "radius": 3,
+      "since": "2026-12-30",
+      "status": "open"
     }
   ]
 }
