@@ -1810,6 +1810,78 @@
      "IMG_3007.jpg": "The balcony block is centred over the lane behind the lamp as photographed. The bare pollarded tree and bougainvillea in front of it are missing, so more of it shows."
     }
    }
+  },
+  {
+   "id": "l3-624-south-shower-north",
+   "feature": "south_pool_showers.json:south-shower-north",
+   "scope": "afterlight-detail",
+   "builderSession": "codex-pool-624-20261230-2103",
+   "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+   "status": "awaiting-field-correction",
+   "correctionRequest": "south-pool-shower-bases",
+   "basis": "IMG_2188 shows the right-hand neck beside the frosted panel at the near ring. Web 01 shows the pair in reverse beside the entry rails. Estimated along the northern deck arc.",
+   "comparison": "From the north the new riser stands on the dry paving before the entry ring. From the east it reads beyond the ring. This reproduces the distinct second neck in IMG_2188 and web 01, though the screen does not give a surveyed offset.",
+   "limitations": "Unsolved views. The ring and screen overlap in projection. Socket offset and yaw are inferred on the dry edge. Base kit crown 2.234 m and reach about 0.4 m are nominal. The kit has a rounder bend than the photographed diagonal. No pump identification or survey.",
+   "was": "new",
+   "now": "0d722e6d2f26a80ddb92ab7999d505035d1f2d0a29c265012d2dec2036797a76",
+   "modelDigest": "adc22431f00fa2835627d6eb5b67a8753f5f06aebca109e94922a7d9062467d5",
+   "sources": {
+    "IMG_2188.jpg": {
+     "pixels": "8c5fc716bb939f71217d536acf5becf67d7f73501c0ce5e25351f9984b99d371"
+    },
+    "ref:web/south-pool-01-looking-north-palm.jpg": {
+     "revision": "8d48694689fb8288cb7db88c83d41d29a2fe3410"
+    }
+   },
+   "openFindings": []
+  },
+  {
+   "id": "l3-624-south-shower-east",
+   "feature": "south_pool_showers.json:south-shower-east",
+   "scope": "afterlight-detail",
+   "builderSession": "codex-pool-624-20261230-2103",
+   "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+   "status": "awaiting-field-correction",
+   "correctionRequest": "south-pool-shower-bases",
+   "basis": "IMG_2188 shows the left-hand neck at the curved edge beyond the near ring. Web 01 shows two necks by the entry. Estimated on the east arc clear of the step sockets.",
+   "comparison": "The reverse approach shows the rose at the outside of the curve with the rails to its left. The plate stays on the apron and the second head remains distinct beyond the ring as in the reverse web 01 view. Foreshortening limits the spacing estimate.",
+   "limitations": "Unsolved views. The ring and screen overlap in projection. Socket offset and yaw are inferred on the dry edge. Base kit crown 2.234 m and reach about 0.4 m are nominal. The kit has a rounder bend than the photographed diagonal. No pump identification or survey.",
+   "was": "new",
+   "now": "9fd4e89051556215806985d6d1aff5cbf4738e9027daf971c4ad5cf7c1b20a86",
+   "modelDigest": "1d82250d4c892f67a03a50fa2f000a0a6a994718d53ec403ade2e2c1a5740b53",
+   "sources": {
+    "IMG_2188.jpg": {
+     "pixels": "8c5fc716bb939f71217d536acf5becf67d7f73501c0ce5e25351f9984b99d371"
+    },
+    "ref:web/south-pool-01-looking-north-palm.jpg": {
+     "revision": "8d48694689fb8288cb7db88c83d41d29a2fe3410"
+    }
+   },
+   "openFindings": []
+  },
+  {
+   "id": "l3-624-south-shower-west",
+   "feature": "south_pool_showers.json:south-shower-west",
+   "scope": "afterlight-detail",
+   "builderSession": "codex-pool-624-20261230-2103",
+   "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+   "status": "awaiting-field-correction",
+   "correctionRequest": "south-pool-shower-bases",
+   "basis": "Web 02 shows a foot plate, low tap and overhead rose to the right of the west ring beyond the ladder. IMG_2188 shows this separate post at far right. Estimated towards the north along the west deck.",
+   "comparison": "Facing north from the ladder the new low outlet and foot plate are visible beyond the west ring on the apron, matching the separate riser in web 02 and the far side of IMG_2188. Exact distance beyond the ring is unresolved.",
+   "limitations": "Unsolved views. The ring and screen overlap in projection. Socket offset and yaw are inferred on the dry edge. Base kit crown 2.234 m and reach about 0.4 m are nominal. The kit has a rounder bend than the photographed diagonal. No pump identification or survey.",
+   "was": "new",
+   "now": "709805d681053b72dcd6ce8d8785cf61f5a76980ea9054c366d9fae0b6a0639a",
+   "modelDigest": "3571e7a9299cc7ccdf566b122ea9410a4cc511c28634a65cea806723f471640f",
+   "sources": {
+    "IMG_2188.jpg": {
+     "pixels": "8c5fc716bb939f71217d536acf5becf67d7f73501c0ce5e25351f9984b99d371"
+    },
+    "ref:web/south-pool-02-looking-south-east-sea.jpg": {
+     "revision": "8d48694689fb8288cb7db88c83d41d29a2fe3410"
+    }
+   },
+   "openFindings": []
   }
  ]
 }
