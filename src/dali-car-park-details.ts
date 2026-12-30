@@ -167,23 +167,7 @@ export function addDaliCarParkDetails(scene: THREE.Scene): void {
   root.name = data.id;
   root.userData.noDrape = true;
 
-  // 1. Parked cars at exact marked bay centres (Show details only).
-  const byRing = buildDaliBaySlots();
-  for (const spec of data.parkedCars.items) {
-    const slot = byRing.get(spec.ring)?.[spec.bay];
-    if (!slot) continue;
-    // Nose along +n (facing houses/lawn) unless reversed (backed in, nose along -n toward aisle).
-    const dirX = spec.reversed ? -slot.nx : slot.nx;
-    const dirZ = spec.reversed ? -slot.nz : slot.nz;
-    const car = carParkCar({
-      style: spec.style as CarStyle,
-      color: spec.color,
-      name: `dali-car-r${spec.ring}-b${spec.bay}`,
-    });
-    car.position.set(slot.cx, siteY(slot.cx, slot.cz) + ASPHALT, slot.cz);
-    car.rotation.y = Math.atan2(-dirZ, dirX);
-    root.add(car);
-  }
+  addDaliCars(root);
 
   // 2. West eucalyptus & Mediterranean tree screen outside the chain-link fence.
   const sprites: Partial<Record<SpriteKind, SpritePlacement[]>> = {};
@@ -515,4 +499,27 @@ export function addDaliCarParkDetails(scene: THREE.Scene): void {
   }
 
   scene.add(root);
+}
+
+/** Narrow to a paved row and let streamed regions await the Base cars before batching. */
+export function addDaliCars(root: THREE.Group, ring?: number,
+  surface = (x: number, z: number) => siteY(x, z) + ASPHALT, pending?: Promise<void>[]) {
+  // 1. Parked cars at exact marked bay centres (Show details only).
+  const byRing = buildDaliBaySlots();
+  for (const spec of data.parkedCars.items) {
+    if (ring !== undefined && spec.ring !== ring) continue;
+    const slot = byRing.get(spec.ring)?.[spec.bay];
+    if (!slot) continue;
+    // Nose along +n (facing houses/lawn) unless reversed (backed in, nose along -n toward aisle).
+    const dirX = spec.reversed ? -slot.nx : slot.nx;
+    const dirZ = spec.reversed ? -slot.nz : slot.nz;
+    const car = carParkCar({
+      style: spec.style as CarStyle,
+      color: spec.color,
+      name: `dali-car-r${spec.ring}-b${spec.bay}`,
+    }, pending);
+    car.position.set(slot.cx, surface(slot.cx, slot.cz), slot.cz);
+    car.rotation.y = Math.atan2(-dirZ, dirX);
+    root.add(car);
+  }
 }

@@ -11,6 +11,11 @@ export function local(x: number, z: number) {
   return [s, -w] as const;
 }
 export const grade = (s: number) => 0.85 - 0.04 * clamp((s - 2) / 42, 0, 1);
+export const stripEdge = (s: number) => grade(s) - 0.23 * clamp((35.5 - s) / 16, 0, 1);
+export function stripSurface(x: number, z: number) {
+  const [s, r] = local(x, z);
+  return stripEdge(s) + (grade(s) + 0.04 - stripEdge(s)) * clamp((9.1 - r) / (9.1 - 6.58), 0, 1);
+}
 export const fork = [1.35, 2.8] as const;
 // IMG_2552 shows a rounded turn around the island. The radius is estimated.
 export const mouth = fork[0] - 0.38;

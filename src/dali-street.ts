@@ -20,7 +20,7 @@ export function daliDressedFence(): Vec2[] {
   return fence!.points.slice(0, fence!.points.length - street.fence.stopBeforeLastSegments) as Vec2[];
 }
 
-function outward(a: Vec2, b: Vec2): Vec2 {
+export function daliOutward(a: Vec2, b: Vec2): Vec2 {
   const road = layout.roads.find((r) => r.id === "dali")!;
   const mid: Vec2 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
   let best = Infinity, qx = mid[0], qz = mid[1];
@@ -451,51 +451,38 @@ function addNorthDaliCornerPath(group: THREE.Group): void {
   if (wallPos.length) group.add(solid(wallPos, kerbMat, "dali-north-gateway-wing-wall"));
 }
 
+/** The mapped plinth and white curb, with no paving or lanterns. */
+export function addDaliPlinth(group: THREE.Group, dressed: Vec2[]): void {
+  const concrete = new THREE.MeshStandardMaterial({ color: "#e4e0d4", roughness: 0.92, side: THREE.DoubleSide });
+  const white = new THREE.MeshStandardMaterial({ color: "#f4f1e8", roughness: 0.8, side: THREE.DoubleSide });
+  const { plinthHeight, plinthThickness, curbHeight, curbWidth, curbOffset, curbBase } = street.fence;
+  const plinthPos: number[] = [];
+  const curbPos: number[] = [];
+  for (let i = 0; i < dressed.length - 1; i++) {
+    const a = dressed[i], b = dressed[i + 1];
+    const [ox, oz] = daliOutward(a, b);
+    addRibbon(plinthPos, a, b, ox, oz, 0, plinthThickness, -0.10, plinthHeight);
+    addRibbon(curbPos, a, b, ox, oz, -curbOffset, curbWidth, curbBase - 0.04, curbBase + curbHeight);
+  }
+  if (plinthPos.length) group.add(solid(plinthPos, concrete, street.fence.id));
+  if (curbPos.length) group.add(solid(curbPos, white, street.fence.id + "-curb"));
+}
+
 /** Plinth, curb and the house-side sidewalk. Hedge and lanterns are Details. */
 export function addDaliStreet(scene: THREE.Scene): void {
   const group = new THREE.Group();
   group.name = "dali-street-scene";
   // Every child is built at live siteY(x, z): prevent drapeScene from lifting the whole 230 m group rigidly.
   group.userData.noDrape = true;
-  const concrete = new THREE.MeshStandardMaterial({ color: "#e4e0d4", roughness: 0.92, side: THREE.DoubleSide });
-  const white = new THREE.MeshStandardMaterial({ color: "#f4f1e8", roughness: 0.8, side: THREE.DoubleSide });
   const dressed = daliDressedFence();
-  const { plinthHeight, plinthThickness, curbHeight, curbWidth, curbOffset, curbBase } = street.fence;
-  const plinthPos: number[] = [];
-  const curbPos: number[] = [];
-  for (let i = 0; i < dressed.length - 1; i++) {
-    const a = dressed[i], b = dressed[i + 1];
-    const [ox, oz] = outward(a, b);
-    addRibbon(plinthPos, a, b, ox, oz, 0, plinthThickness, -0.10, plinthHeight);
-    addRibbon(curbPos, a, b, ox, oz, -curbOffset, curbWidth, curbBase - 0.04, curbBase + curbHeight);
-  }
-  if (plinthPos.length) group.add(solid(plinthPos, concrete, street.fence.id));
-  if (curbPos.length) group.add(solid(curbPos, white, street.fence.id + "-curb"));
+  addDaliPlinth(group, dressed);
   addSidewalk(group);
   addNorthDaliCornerPath(group);
   scene.add(group);
   if (scene.userData.layoutOnly) return;
   const clear = scene.userData.decorationClearance as ((x: number, z: number, radius: number) => boolean) | undefined;
   if (!clear) return;
-  const hedgeMat = new THREE.MeshStandardMaterial({ color: "#3d6834", map: surfaceTexture("turf"), roughness: 1 });
-  const hedge = street.hedge;
-  const hedgeGroup = new THREE.Group();
-  hedgeGroup.name = hedge.id;
-  for (let i = 0; i < dressed.length - 1; i++) {
-    const a = dressed[i], b = dressed[i + 1];
-    const dx = b[0] - a[0], dz = b[1] - a[1], length = Math.hypot(dx, dz) || 1;
-    const [ox, oz] = outward(a, b);
-    const step = hedge.step;
-    for (let at = 0; at < length; at += step) {
-      const piece = Math.min(step, length - at);
-      const x = a[0] + dx / length * (at + piece / 2) + ox * hedge.outward;
-      const z = a[1] + dz / length * (at + piece / 2) + oz * hedge.outward;
-      if (!clear(x, z, Math.hypot(piece / 2, hedge.depth / 2))) continue;
-      const base = siteY(x, z) + hedge.base;
-      hedgeGroup.add(box(piece, hedge.height, hedge.depth, hedgeMat, hedge.id, x, base + hedge.height / 2, z, -Math.atan2(dz, dx)));
-    }
-  }
-  if (hedgeGroup.children.length) group.add(hedgeGroup);
+  addDaliHedge(group, dressed, clear);
 
   // The house-side lanterns are the resort's lantern post (src/lantern-post.ts), turned square to the road.
   const lamps = new THREE.Group();
@@ -510,4 +497,26 @@ export function addDaliStreet(scene: THREE.Scene): void {
     lamps.add(lamp);
   }
   if (lamps.children.length) group.add(lamps);
+}
+
+export function addDaliHedge(group: THREE.Group, dressed: Vec2[], clear: (x: number, z: number, radius: number) => boolean): void {
+  const hedgeMat = new THREE.MeshStandardMaterial({ color: "#3d6834", map: surfaceTexture("turf"), roughness: 1 });
+  const hedge = street.hedge;
+  const hedgeGroup = new THREE.Group();
+  hedgeGroup.name = hedge.id;
+  for (let i = 0; i < dressed.length - 1; i++) {
+    const a = dressed[i], b = dressed[i + 1];
+    const dx = b[0] - a[0], dz = b[1] - a[1], length = Math.hypot(dx, dz) || 1;
+    const [ox, oz] = daliOutward(a, b);
+    const step = hedge.step;
+    for (let at = 0; at < length; at += step) {
+      const piece = Math.min(step, length - at);
+      const x = a[0] + dx / length * (at + piece / 2) + ox * hedge.outward;
+      const z = a[1] + dz / length * (at + piece / 2) + oz * hedge.outward;
+      if (!clear(x, z, Math.hypot(piece / 2, hedge.depth / 2))) continue;
+      const base = siteY(x, z) + hedge.base;
+      hedgeGroup.add(box(piece, hedge.height, hedge.depth, hedgeMat, hedge.id, x, base + hedge.height / 2, z, -Math.atan2(dz, dx)));
+    }
+  }
+  if (hedgeGroup.children.length) group.add(hedgeGroup);
 }

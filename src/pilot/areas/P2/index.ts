@@ -246,6 +246,27 @@ export async function buildCoast(
         },
       },
       coastHouses(southeastRow),
+      {
+        id: "coast-backdrop", standardMaterials: true,
+        async build(stage, _solids, shared) {
+          const { backdropTrees } = await import("../../coverage/coastTrees");
+          await backdropTrees(stage, shared, group, sea.seaY, map.pools);
+        },
+      },
+      {
+        id: "barraka-terrace", standardMaterials: true,
+        async build(stage, solids) {
+          const { buildTerrace } = await import("../../coverage/coast");
+          buildTerrace(stage, solids, sf, sea.y);
+        },
+      },
+      {
+        id: "barraka-lounge", standardMaterials: true,
+        async build(stage, solids) {
+          const { buildLounge } = await import("../../coverage/coast");
+          buildLounge(stage, solids, sf, sea.y, group);
+        },
+      },
     ]),
     groundY,
     walkable,

@@ -72,6 +72,10 @@ The three existing treads now supply player support. The lower drop remains infe
 
 **Construction on hold.** The 5.032 m offset is mapped. Neither turn has the measured placement and access evidence needed to open the route to Jorge. Keep the MP2 courses, grilles and private threshold. Preserve the separate Jorge branch. Recheck [the requests](#for-dave) and the existing `jorge-silvia-junction` request before any geometry edits.
 
+## Dalí fence and street frontage · #758
+
+[Draft #799](https://github.com/daveyboyc/villacana-venture/pull/799) carries the mapped fence, patio doors, planters, paved bay row and outer trees into Afterlight. [Eye-level comparisons and limits](reviews/dali-758/README.md). No extension to the walking boundary. The 29 separated broadleaf crowns flagged in review now meet their trunks. A fresh independent pass is pending.
+
 ## Eva, Dalí and the Patricia mouth · #676
 
 [Probe, sources and field guide](reviews/dali-676/README.md) · [#744](https://github.com/daveyboyc/villacana-venture/pull/744) · [Issue and live replay](https://github.com/daveyboyc/villacana-venture/issues/676)

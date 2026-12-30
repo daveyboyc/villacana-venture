@@ -86,3 +86,12 @@ export function hash2d(x: number, z: number): number {
   const s = Math.sin(x * 127.1 + z * 311.7) * 43758.5453;
   return s - Math.floor(s);
 }
+
+/** Base ground-cover cell, before the cover and clearance tests. */
+export function scatterPoint(x: number, z: number, step: number) {
+  return {
+    x: x + (hash2d(x, z) - 0.5) * step * 0.9,
+    z: z + (hash2d(z, x) - 0.5) * step * 0.9,
+    scale: 0.75 + hash2d(x + 7, z) * 0.5,
+  };
+}
