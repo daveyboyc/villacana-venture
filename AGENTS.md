@@ -1,12 +1,16 @@
 # Villacana project direction
 
+## Street construction · David, 30 December 2026
+
+For unfinished Afterlight streets this takes priority over earlier batch sizes, finish deferrals and per-house reviews below. Reuse the [shared kit](docs/STREET_KIT.md), complete one street per draft PR and keep placements in one street file. Where photos are thin, use typical kit layouts marked **inferred**, with an explicit basis and one independent review of the whole street on the exact head. No self-review. Preserve protected areas, finished and reviewed work, private closures, registry and walkable boundary. Existing placement rules still govern model and evidence edits. Run the 120-frame North Pool review only when the change is visible from there. Leave shared status and run logs to the coordinator.
+
 **Current priority · Wave 2** · Follow the [full Base inheritance PRD](docs/resort-coverage/WAVE_2.md) and [tracker #746](https://github.com/daveyboyc/villacana-venture/issues/746) under #549. Wave 1 verified the pergolas only. Account for all Base content and protect richer work. Score geometry, public connectivity and Elena finish independently. A passing walk never proves visual parity. Defer new finish-only work. Preserve existing claims and follow the [recovery plan](docs/resort-coverage/INHERITANCE.md).
 
 Taking over from another agent? [Start here](docs/START_HERE.md) for setup, the Afterlight code map and the restart checklist.
 
 Resume from the [existing PR checkpoint](docs/resort-coverage/WORKFLOW.md#resumable-checkpoint) before claiming new work. Every agent ends its job with the [completion report](docs/WORKFLOW.md#agent-completion-report) covering TLDR, evidence, next action and possible workflow lesson.
 
-Use [Build, verify, merge and record](docs/WORKFLOW.md#build-verify-merge-and-record) for every improvement. Keep a single PR checkpoint. Apply the protected [North Pool review](docs/PILOT.md#north-pool-review) to North Pool, Calle Elena and shared rendering changes.
+Use [Build, verify, merge and record](docs/WORKFLOW.md#build-verify-merge-and-record) for every improvement. Keep a single PR checkpoint. Apply the protected [North Pool review](docs/PILOT.md#north-pool-review) to changes visible from North Pool.
 
 Use the [coordinator dashboard](docs/COORDINATOR.md) to find the last verified release, holds and live queues. Refresh its dated summary at handoff when these change. The active PR checkpoint remains the restart record.
 
@@ -90,7 +94,7 @@ the shared page (`shared.html`).
 by default (Dave, 2026-12-26); add `details=0` for the plain Layout when checking structure. A `pr-<number>/` link is only for checking unfinished work: say so when you share one.
 
 **How work is picked, claimed and handed over** is in `docs/WORKFLOW.md`; what is happening now is in `docs/STATUS.md`.
-Read both before starting, and update the status in the same PR as the work.
+Read both before starting. The coordinator updates status.
 
 Read `docs/LAYOUT_ACCURACY.md` for the current layout view, sources and remaining
 uncertainties; `docs/PHOTO_MAP_WORKFLOW.md` explains camera pins and evidence.
