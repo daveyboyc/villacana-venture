@@ -6,7 +6,7 @@ import { ELENA_TUNNEL, ELENA_END, MIGUEL_TUNNEL } from "./site";
 import { northPatios, northPatioStone, northPatioY, westPatioY } from "./northPatios";
 import poolFronts from "../../../data/north_pool_frontages.json";
 import plainFronts from "../../../data/plain_fronts.json";
-import { atElena25, elena25Mouth } from "./elena25";
+import { atElena25, elena25Mouth, elena25WallBase } from "./elena25";
 import { addElenaRepairs } from "./elenaRepairs";
 import { addElenaGrilleClimber, addElenaLaneRepairs, gateLeaf, gateTroughs } from "./elenaLaneRepairs";
 import { fronts as gardenFronts } from "../areas/MP2/plan";
@@ -1639,7 +1639,10 @@ export function buildArchitecture(M: Mats): Architecture {
         } else if (side === "open") { /* the balcony's ends */ }
         else if (pictured) photographedFront(B, { p, d, n, len, H }, pictured, lanterns);
         else if (upper) gardenCasements(B,{p,d,n,len,H},upper === "loggia");
-        else if (!claimed && west !== "traced") finish.quad([q[0], -0.02, q[1]], [p[0], -0.02, p[1]], [p[0], wallTop, p[1]], [q[0], wallTop, q[1]], 0, -0.02);
+        else if (!claimed && west !== "traced") {
+          const y = elena25WallBase(p, q);
+          finish.quad([q[0], y, q[1]], [p[0], y, p[1]], [p[0], wallTop, p[1]], [q[0], wallTop, q[1]], 0, y);
+        }
         // classify by what lies just outside
         const mx = (p[0] + q[0]) / 2 + n[0] * 0.5;
         const mz = (p[1] + q[1]) / 2 + n[1] * 0.5;

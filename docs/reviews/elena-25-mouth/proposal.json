@@ -1,0 +1,45 @@
+{
+  "id": "elena-25-near-hall-837",
+  "feature": "elena_25.json:elena-25-mouth",
+  "builderSession": "codex-837-elena-20261230-2252",
+  "scope": "private near hall, structural estimate proposed for owner decision",
+  "status": "awaiting-field-correction",
+  "base": "8d48694689fb8288cb7db88c83d41d29a2fe3410",
+  "was": "new",
+  "now": "613cadc409519e0fed44c7d8fe926b5d7c2c406b24916959ceb208cade1ca0b3",
+  "modelDigest": "5952a46ad21722be33169a488094a9a52dfb2fcc2dbfd4c7af93ba041355c332",
+  "inputs": {
+    "data/elena_25.json": "2c068f9bc1dc34e525c302b877825a609e68f686e43d8c5cf85e494848cce2ba",
+    "src/pilot/scene/elena25.ts": "0e5d10e777c71ff48043da2b012d1488e469e9975c4aad8c2206a683ce9a5e05"
+  },
+  "geometry": {
+    "points": [
+      [
+        -144.86102855947172,
+        70.37498396974533
+      ],
+      [
+        -143.66140522081508,
+        72.31387639722817
+      ]
+    ]
+  },
+  "basis": "Three marked views of the same generated infill (#722, #794, #836), confirmed missing tunnel and the 3.16 m east recess of 6265601UF1366N_part1. Metres along and east of the first elena-south segment. IMG_2508 shows continuous tiles past opposing doors. End the visual model within the block before the court at offset 9.06 m. End is a rendering limit, not a wall survey. Jambs and height estimated from IMG_2507. No surveyed alignment, through route or far mouth.",
+  "comparison": "IMG_2507 gives the white arch, impost, inset clay and paired plants. IMG_2508 gives the sequence of uninterrupted tiled floor, raised opposing timber doors and mat. The visual cut stops in shade beyond those doors. The distant daylight, pendant, sign and garden portal are not reconstructed.",
+  "limitations": "No solved cameras or taped dimensions. Station, jambs, crown, returns, door positions, height, sill and model depth are estimates. No public access or court connection. Preserve private collision and gap:elena-25-courtyard.",
+  "correctionRequest": "elena-25-from-lane",
+  "additionalRequest": "elena-25-far-end",
+  "openFindings": [],
+  "sources": {
+    "IMG_2507.jpg": {
+      "pixels": "2cb0d36044acd6f8cdc2ed414963897c41a451aeffa7e16fe1674b8362ccf9a5"
+    },
+    "IMG_2508.jpg": {
+      "pixels": "8e20f9b1ce52031baa89822bf87c43ad8e8ec4c2bfada5685446756c7842ae5b"
+    }
+  },
+  "cameraSnapshots": {
+    "IMG_2507.jpg": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738",
+    "IMG_2508.jpg": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+  }
+}
