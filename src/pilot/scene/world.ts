@@ -4,6 +4,7 @@ import { station } from "../areas/W1/plan";
 import { baseLayer } from "../coverage/baseLoader";
 import { eastRow, houseBlockFamilies, southeastRow } from "../coverage/houseBlocks";
 import { pergolaFamily } from "../coverage/juanGris";
+import { poolFamilies } from "../coverage/poolFamilies";
 import { picassoFamilies } from "../coverage/picasso";
 import { westOutline } from "./northPatios";
 import { atElenaCornerBed, atGateFrontage } from "./elenaLaneRepairs";
@@ -180,6 +181,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
       },
     },
     ...picassoFamilies,
+    ...poolFamilies(group),
     {
       id: "north-court-ground", offsetY: B0_OFFSET, shared: [gmat],
       build: async (...args) => (await import("../coverage/northCourt")).buildNorthCourtGround(gmat)(...args),

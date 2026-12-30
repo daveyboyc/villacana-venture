@@ -221,7 +221,7 @@ export function boxAwning(text: string, width: number): THREE.Group {
  * along the facade, lettered as photographed, a wall lantern above the first, menu boards to its left.
  * The facade faces the lane (south), as the lane photos look north at it; the anchor is estimated.
  */
-function addShop(group: THREE.Group, ground: Ground): void {
+export function addShop(group: THREE.Group, ground: Ground) {
   const at = data.shop.at as Vec2, base = ground(at[0], at[1]);
   const front = new THREE.Group(); front.name = "enrique-shop-front"; front.position.set(at[0], base, at[1]);
   const awnings: [string, number][] = [["FISH PORTIONS · MEATS · PUBLIC PEOPLE", 2.1], ["RACIONES · PESCADOS · CARNES · PIZZAS", 2.1], ["BAR & RESTAURANTE ENRIQUE", 2.3]];
@@ -237,6 +237,7 @@ function addShop(group: THREE.Group, ground: Ground): void {
   front.add(box("enrique-lantern", 0.2, 0.3, 0.2, glass, [lx, 0.35], 3.0));
   front.add(box("enrique-lantern-cap", 0.26, 0.06, 0.26, lamp, [lx, 0.35], 3.18));
   group.add(front);
+  return front;
 }
 
 function addDeck(group: THREE.Group, mainRing: Vec2[], toddlerRing: Vec2[], ground: Ground): void {

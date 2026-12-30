@@ -1,6 +1,8 @@
 import * as THREE from "three";
 import image from "../../public/map/ground.json";
 import { asset } from "../asset";
+import { bbox, pointInPoly } from "./util/geom";
+import { LOWER_POOL_Y, poolTerraceRing } from "../pool-levels";
 import { bindCoastMaterials } from "./areas/P2/materials";
 import type { World } from "./scene/world";
 
@@ -14,6 +16,7 @@ export function groundPatch(scene: THREE.Scene) {
   let cx = Infinity, cz = Infinity;
   let backing: THREE.Object3D | undefined;
   const span = 48;
+  const [west, north, east, south] = bbox(poolTerraceRing);
   const cache = new Map<number, number>();
   const create = () => {
     const texture = new THREE.TextureLoader().load(asset(image.image));
@@ -54,7 +57,12 @@ export function groundPatch(scene: THREE.Scene) {
       const floor = world.floorAbove?.(px, pz) ?? Infinity;
       const y = cache.get(key) ?? Math.min(world.terrainY!(px, pz), floor - 0.12);
       next.set(key, y);
-      position.setXYZ(i, px, y - 0.035, pz);
+      // The terrace roof already supports the upper walk. Run the 1 m
+      // sheet underneath its solid so interpolation cannot pull triangles
+      // up the outside wall across the west ladder. Keep the stair cutout.
+      const underRoof = px >= west && px <= east && pz >= north && pz <= south &&
+        pointInPoly(px, pz, poolTerraceRing);
+      position.setXYZ(i, px, (underRoof ? LOWER_POOL_Y : y) - 0.035, pz);
       const u = (px - image.minX) / (image.maxX - image.minX);
       const v = (image.maxZ - pz) / (image.maxZ - image.minZ);
       uv.setXY(i, u, v);
