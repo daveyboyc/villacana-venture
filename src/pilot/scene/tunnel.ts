@@ -11,7 +11,7 @@ export function fbox(mb: MeshBuilder, f: Frame, a0: number, a1: number, c0: numb
   mb.obox(cx, cz, f.ax, f.az, a1 - a0, c1 - c0, y0, y1);
 }
 
-export function shutter(B: Builders, box: Box6, u0: number, u1: number, y0: number, y1: number, o0: number, mb: MeshBuilder = B.timber): void {
+export function shutter(B: Pick<Builders,"timber">, box: Box6, u0: number, u1: number, y0: number, y1: number, o0: number, mb: MeshBuilder = B.timber): void {
   const t = 0.035;
   box(mb, u0, u0 + 0.05, o0, o0 + t, y0, y1);
   box(mb, u1 - 0.05, u1, o0, o0 + t, y0, y1);
@@ -54,7 +54,7 @@ export function tunnelEnd(B: Builders, W: Frame, plan: Tunnel, end: TunnelEnd, e
 }
 
 /** Positive depth points into the passage. Leaves sit behind the wall plane. */
-export function tunnelSide(B: Builders, W: Frame, plan: Tunnel, floor: number, side: number) {
+export function tunnelSide(B: Pick<Builders,"timber" | "timberDark" | "painted" | "terra">, W: Frame, plan: Tunnel, floor: number, side: number) {
   const box: Box6 = (mb, a0, a1, d0, d1, y0, y1) =>
     fbox(mb, W, a0, a1, side * plan.half - Math.max(side*d0, side*d1),
       side * plan.half - Math.min(side*d0, side*d1), floor+y0, floor+y1);

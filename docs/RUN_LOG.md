@@ -45,6 +45,10 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 30 December 2026 · Covered passages (#807)
+
+Extracted the Elena bays and end levels, mounted the numbered registry spans and Silvia, and adapted the existing Miguel and Jorge 39–67 passages. Ground rays caught a mismatch at the Cervantes landing. The view along tun-005 showed outdoor awnings through the wall. Both have regression checks in the [tunnel test](../scripts/coverage/tunnels.cjs). [Placement limits and render instructions](reviews/tunnel-kit/README.md). Independent review pending.
+
 ### North Pool · #801 · alley gate
 
 [Draft #801](https://github.com/daveyboyc/villacana-venture/pull/801) replaces a hoop over bare ground with the photographed gate junction. Two faults were invisible to type checks: the Elena renderer skips plain three.js materials without an error, and the coarse terrain sheet rose through a new floor when seen from fallback ground. `check_north_alley.cjs` now fails on the first. A new `floorAbove` hook on the world prevents the second.

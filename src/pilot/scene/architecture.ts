@@ -1,3 +1,4 @@
+import { facesPassage } from "../coverage/passages";
 import { silviaLocal } from "../../silvia-map";
 import { silviaTunnel } from "../../silvia-tunnel";
 import { tunnelSide, tunnelEnd, shutter, fbox, type Box6 } from "./tunnel";
@@ -1688,7 +1689,10 @@ export function buildArchitecture(M: Mats): Architecture {
         // Keep procedural candidates in their original order for B0's seeded
         // foliage stream. Discard only the geometry covered by the W1 front.
         const w1Replaced = replaceFront(mx,mz);
-        const undo = w1Replaced || claimed || west === "traced" || behind || side === "open" ? checkpoint([...Object.values(B).map((m: MeshBuilder)=>m.idx),
+        // The exterior generator also faces the registry voids. Keep its
+        // seeded draws but do not hang outdoor awnings inside a passage.
+        const covered = facesPassage(mx,mz);
+        const undo = covered || w1Replaced || claimed || west === "traced" || behind || side === "open" ? checkpoint([...Object.values(B).map((m: MeshBuilder)=>m.idx),
           IRON_SMOOTH,TILE_MOUTHS,lanterns]) : undefined;
         const e: EdgeInfo = { p, q, d, n, len, H, kind, lane };
         // how deep the house runs behind this wall (for the roof pitch)
@@ -1721,7 +1725,7 @@ export function buildArchitecture(M: Mats): Architecture {
             windowUnit(B,edgeBox(e),e.len/2,1.70,northPatioY,northPatioY+2.19);
             porchGallery(B,e);
           }
-          if (rng() < 0.35 && len > 2) climbers.push({ p, q, n, top: Math.min(H, 3.2), hidden: !!replaceAll || !!side, shadeHost: greyShadeHost(e) });
+          if (rng() < 0.35 && len > 2) climbers.push({ p, q, n, top: Math.min(H, 3.2), hidden: covered || !!replaceAll || !!side, shadeHost: greyShadeHost(e) });
         }
         if (belowGallery || ring !== rings[0]) {
           /* courtyard holes keep plain walls */

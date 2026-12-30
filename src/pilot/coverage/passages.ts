@@ -8,7 +8,7 @@ import { createSilviaTunnel, silviaPlan, silviaTunnel } from "../../silvia-tunne
 import { setSilviaPavingUvs, silviaPavingMaterial } from "../../silvia-paving";
 import { surfaceGeometry } from "../../smooth-path";
 import { tunnel } from "../../tunnel-kit";
-import { frameFrom, toLocal, toWorld, type P2 } from "../util/geom";
+import { frameFrom, pointInPoly, toLocal, toWorld, type P2 } from "../util/geom";
 import { rectRing } from "../scene/site";
 import { station } from "../areas/W1/plan";
 
@@ -33,6 +33,7 @@ export const passages = hosts.map(([id, host, a,b,c,d]) => {
   const building = map.buildings.find(o => o.id === host);
   if (!building?.passage) throw Error("Missing tunnel host " + host);
   const ring = building.ring as P2[];
+  if ([a,b,c,d].some(i => !ring[i])) throw Error("Changed tunnel outline " + host);
   const start = midpoint(ring[a],ring[b]), end = midpoint(ring[c],ring[d]);
   const frame = frameFrom(start, [end[0]-start[0],end[1]-start[1]]);
   const plan = tunnel({
@@ -46,12 +47,28 @@ export const passages = hosts.map(([id, host, a,b,c,d]) => {
   return { id, host, frame, plan, ring, edges, floors: building.floors };
 });
 
+const cervantes = passages.find(p => p.id === "tun-008")!;
+
+export function facesPassage(x: number, z: number) {
+  return passages.some(p => pointInPoly(x,z,p.ring));
+}
+
 // The Cervantes edge is inside the first 30 cm of the host. Keep the
 // existing street paving and its walking level right up to the opening.
 export function cervantesMouth(x: number, z: number) {
-  const { frame, plan } = passages[6];
+  const { frame, plan } = cervantes;
   const [s, q] = toLocal(frame,x,z);
   return s >= -0.2 && s < 0.6 && Math.abs(q) < plan.half-0.35 && station(x,z)[1] >= -1.16;
+}
+
+// Blend the measured street edge to the Base terrain continuously.
+// Discrete neighbour samples leave a series of false risers on this slope.
+export function cervantesGrade(x: number, z: number, terrain: number) {
+  const [s,q] = toLocal(cervantes.frame,x,z);
+  if (s < 0 || s > 2.5 || Math.abs(q) > cervantes.plan.half+0.1) return;
+  const run = -station(x,z)[1]-1.16;
+  if (run >= 1.3) return;
+  return terrain * Math.max(0, run/1.3);
 }
 
 export function buildPassages(stage: Scene, solids: P2[][], shared: Set<object>, ground: Ground) {
@@ -83,7 +100,7 @@ export function buildPassages(stage: Scene, solids: P2[][], shared: Set<object>,
 
     // Follow the same local ground as the player, including the raised
     // apron. Use metric paving UVs in passage coordinates.
-    const floor = surfaceGeometry([[ring]], ground, 0.008, 5);
+    const floor = surfaceGeometry([[ring]], ground, 0.008, id === "tun-008" ? 5 : 4);
     setSilviaPavingUvs(floor, (x,_y,z) => {
       const [s,q] = toLocal(frame,x,z);
       return [q,s];
@@ -99,7 +116,18 @@ export function buildPassages(stage: Scene, solids: P2[][], shared: Set<object>,
       const a = u<0 ? cut() : p, b = v<0 ? cut() : q;
       const span = distance(a,b);
       const strip = (name: string, width: number, base: number, end: number, mat: MeshStandardMaterial) => {
-        const mesh = new Mesh(new BoxGeometry(span,end-base,width),mat);
+        const kerb = name === "-kerb";
+        const geom = new BoxGeometry(span,end-base,width,kerb ? Math.ceil(span/0.25) : 1);
+        if (kerb) {
+          const pos = geom.attributes.position;
+          for (let i=0; i<pos.count; i++) {
+            const t = pos.getX(i)/span+0.5;
+            const y = ground(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t);
+            pos.setY(i, pos.getY(i)+y);
+          }
+          geom.computeVertexNormals();
+        }
+        const mesh = new Mesh(geom,mat);
         const [x,z] = midpoint(a,b);
         mesh.position.set(x,(base+end)/2,z);
         mesh.rotation.y = Math.atan2(a[1]-b[1],b[0]-a[0]);
@@ -108,7 +136,7 @@ export function buildPassages(stage: Scene, solids: P2[][], shared: Set<object>,
       };
       const low = Math.min(ground(...a),ground(...b))-0.25;
       strip("-return",0.12,low,top,white);
-      strip("-kerb",0.20,low,ground(...midpoint(a,b))+0.13,trim);
+      strip("-kerb",0.20,-0.12,0.13,trim);
       solids.push(segmentStrip(a,b,0.64));
     }
   }
@@ -132,7 +160,7 @@ export function buildPassages(stage: Scene, solids: P2[][], shared: Set<object>,
     const source = o.material;
     if (!palette.has(source)) {
       const local = source.clone();
-      if (source.map && (source.map === white.map || source.map === plasterMaterial("#f4f2e9").map)) shared.add(source.map);
+      if (source.map && source.map === white.map) shared.add(source.map);
       if (source.normalMap && source.normalMap === white.normalMap) shared.add(source.normalMap);
       local.onBeforeCompile = shader => {
         shader.fragmentShader = shader.fragmentShader.replace("#include <lights_fragment_end>",

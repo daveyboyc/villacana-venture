@@ -1,3 +1,4 @@
+import { cervantesGrade } from "./coverage/passages";
 import { shop } from "../../data/main_pool_lawn.json";
 import boundary from "../../data/walkable_boundary.json";
 import map from "../../public/map/skeleton.json";
@@ -106,6 +107,10 @@ export async function extendGround(id: RegionId, world: Build) {
     if (authored(x, z)) return originalY(x, z);
     const height = groundHeight(x, z);
     const y = world.base?.floor(x, z, height) ?? height;
+    if (id === "elena") {
+      const landing = cervantesGrade(x, z, y);
+      if (landing !== undefined) return landing;
+    }
     // Approach the local datum of the nearest authored edge from the
     // unbuilt side. Never modify stair treads or a survey step in Base.
     for (const r of [0.1, 0.3, 0.6, 0.9, 1.2]) {

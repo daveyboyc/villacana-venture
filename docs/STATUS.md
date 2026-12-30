@@ -5,6 +5,10 @@ Start with the [coordinator dashboard](COORDINATOR.md) for the release, claims a
 Use the [PR checkpoint](resort-coverage/WORKFLOW.md#resumable-checkpoint) to restart and the [completion report](WORKFLOW.md#agent-completion-report) at handoff.
 Updated 29 December 2026. The coordinator is not scheduled yet.
 
+## Covered passages · #807
+
+[Draft #807](https://github.com/daveyboyc/villacana-venture/pull/807) shares Elena’s tunnel components with the placed passages. The [inventory and checks](reviews/tunnel-kit/README.md) distinguish registry outlines from confirmed photo identities. No area grade or access approval changes.
+
 ## North Pool alley gate · #801
 
 [Draft #801](https://github.com/daveyboyc/villacana-venture/pull/801) builds the arched gate, tiled lane and stone apron where the north alley meets the pool. [Photos beside before and after](reviews/north-alley-801/README.md). Positions are estimated. No change to the area grade.

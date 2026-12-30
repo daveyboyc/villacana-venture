@@ -1,0 +1,141 @@
+// With Vite running: node scripts/coverage/tunnels.cjs http://localhost:5173
+const { chromium } = require("playwright");
+const assert = require("node:assert/strict");
+const network = require("../../public/path-network.json");
+
+async function check({ region, records }) {
+  const { measureWorld } = await import("/scripts/boundary_world.ts");
+  const { WALK_RADIUS } = await import("/src/player.ts");
+  const { insideBoundary } = await import("/src/pilot/baseGround.ts");
+  const { Box3, Raycaster, Vector3 } = await import("/node_modules/three/build/three.module.js");
+  const { world } = await measureWorld(region);
+  const errors = new Set();
+  const expect = (ok, message) => { if (!ok) errors.add(message); };
+  const { tunnel } = await import("/src/tunnel-kit.ts");
+  const { toWorld } = await import("/src/pilot/util/geom.ts");
+  const { passages } = await import("/src/pilot/coverage/passages.ts");
+  const { WALK, WALK_LEN, WALK_COURT, MIGUEL, MIGUEL_LEN, MIGUEL_HW, ELENA_SIDES, WALK_HW, BAY_DEPTH } =
+    await import("/src/pilot/scene/site.ts");
+  const { silviaWorld } = await import("/src/silvia-map.ts");
+  const { silviaTunnel, silviaPlan } = await import("/src/silvia-tunnel.ts");
+  const { passageAt, SOUTH_POOL_PASSAGE } = await import("/src/south-pool-passage.ts");
+
+  world.group.updateMatrixWorld(true);
+  const meshes = [];
+  world.group.traverseVisible(o => {
+    if (o.isMesh && !o.isInstancedMesh) meshes.push([o, new Box3().setFromObject(o)]);
+  });
+  const up = new Vector3(0,1,0), down = new Vector3(0,-1,0);
+  const hits = (origin, direction, far, candidates) => {
+    const ray = new Raycaster(origin, direction, 0, far);
+    return ray.intersectObjects(candidates.filter(([,box]) => ray.ray.intersectsBox(box)).map(([o]) => o), false);
+  };
+  function route(id, length, at, covered = () => true) {
+    const [x,z] = at(0,0), [u,v] = at(length,0);
+    const bounds = new Box3().setFromPoints([new Vector3(x,-1,z),new Vector3(u,8,v)]).expandByScalar(1);
+    const local = meshes.filter(([,box]) => box.intersectsBox(bounds));
+    for (const offset of [0,-0.2,0.2]) {
+      let prev;
+      const n = Math.ceil(length / 0.05);
+      for (let i=0; i<=n; i++) {
+        const s = length*i/n, p = at(s,offset);
+        expect(insideBoundary(...p), id+" outside David's boundary");
+        expect(world.walkable(...p), id+" blocked "+s.toFixed(2)+" "+offset);
+        if (prev) expect(world.canStep(...prev,...p) && world.canStep(...p,...prev), id+" step at "+s.toFixed(2));
+        prev = p;
+      }
+    }
+    // Cast in both directions to catch a single-sided proxy over the route.
+    const dir = new Vector3(u-x,0,v-z).normalize();
+    for (const sign of [1,-1]) {
+      const [px,pz] = at(sign>0 ? 0 : length,0);
+      const eye = new Vector3(px,world.groundY(px,pz)+1.4,pz);
+      const hit = hits(eye,dir.clone().multiplyScalar(sign),length,local)[0];
+      if (hit) errors.add(id+" obstruction "+hit.object.name+" "+hit.distance.toFixed(2));
+    }
+    for (let s=0.25; s<length-0.12; s+=0.5) {
+      const [a,b] = at(s,0), h = world.groundY(a,b);
+      const from = new Vector3(a,h+1,b);
+      const floor = hits(from,down,1.2,local)[0];
+      expect(floor && Math.abs(floor.distance-1)<0.055, id+" floor "+s+" "+floor?.distance.toFixed(3));
+      const roof = hits(from,up,3,local)[0];
+      if (covered(s)) expect(roof && roof.distance>0.88, id+" ceiling "+s+" "+roof?.distance.toFixed(3));
+    }
+  }
+
+  if (region === "coast") {
+    const len = SOUTH_POOL_PASSAGE.length;
+    route("Jorge",len,passageAt,s => s<len/3 || s>2*len/3);
+    for (const s of [2.2,16.3]) expect(!world.walkable(...passageAt(s,1)), "Jorge leaf");
+  } else {
+    const end = { rise: 0.4, risers: [0,0.5,1], rampLength: 2, split: 0 };
+    const spec = { length: 5, width: 3, height: 2.6, pattern: "square", entry: end, exit: end };
+    const trial = tunnel(spec);
+    expect(trial.floorAt(1,1) === 0.2 && trial.floorAt(4,1) === 0.2 &&
+      trial.floorAt(0,-1) === trial.floorAt(5,-1), "mirrored end levels");
+    const bay = { side: 1, from: 1, to: 2, kind: "door" };
+    for (const bad of [{ length: 3 }, { bays: [bay, { ...bay, kind: "window" }] }]) {
+      let rejected = false;
+      try { tunnel({ ...spec, ...bad }); } catch { rejected = true; }
+      expect(rejected, "accepted overlapping ends or bays");
+    }
+    route("Elena", WALK_LEN, (s,c) => toWorld(WALK,s,c));
+    route("Miguel", MIGUEL_LEN, (s,c) => toWorld(MIGUEL,s,c), s => s>1.15);
+    for (const side of [-1, 1]) {
+      expect(world.walkable(...toWorld(MIGUEL,3.1,side*(MIGUEL_HW-0.35))), "Miguel threshold blocked");
+      expect(!world.walkable(...toWorld(MIGUEL,3.1,side*MIGUEL_HW)), "Miguel door open");
+    }
+    route("Silvia", silviaPlan.length, (s,c) => silviaWorld(c,s));
+    expect(!world.walkable(...toWorld(WALK,WALK_COURT.a1,0)), "private gate open");
+    for (const { side, bays } of ELENA_SIDES) for (const a of bays) {
+      expect(world.walkable(...toWorld(WALK,a,side*(WALK_HW+0.35))), "Elena threshold blocked");
+      expect(!world.walkable(...toWorld(WALK,a,side*(WALK_HW+BAY_DEPTH))), "Elena door open");
+    }
+    for (const { side, along, depth } of silviaTunnel.entrances) {
+      const s = (along[0]+along[1])/2;
+      expect(world.walkable(...silviaWorld(side*(silviaPlan.half-WALK_RADIUS-0.01),s)), "Silvia approach blocked");
+      expect(!world.walkable(...silviaWorld(side*(silviaPlan.half+depth),s)), "Silvia door open");
+    }
+    // A seeded exterior awning used to project into tun-005.
+    for (const [mesh] of meshes) {
+      if (mesh.name !== "awnings") continue;
+      const { position } = mesh.geometry.attributes;
+      const ids = mesh.geometry.index;
+      const { pointInPoly } = await import("/src/pilot/util/geom.ts");
+      for (let i=0; i<(ids ?? position).count; i++) {
+        const p = new Vector3().fromBufferAttribute(position, ids ? ids.getX(i) : i).applyMatrix4(mesh.matrixWorld);
+        for (const { ring, id } of passages)
+          expect(!pointInPoly(p.x,p.z,ring), id+" awning overlaps corridor");
+      }
+    }
+    expect(world.group.getObjectsByProperty("name",silviaTunnel.id).length===1, "missing or duplicate Silvia");
+    expect(passages.length === 7, "missing registry passage");
+    for (const { id, host, frame, plan, edges } of passages) {
+      expect(records.find(r => r.id==="path-tunnel:"+id)?.hostIds[0] === host, id+" host mismatch");
+      expect(world.group.getObjectsByProperty("name",id+"-upper").length===1, id+" duplicate or missing shell");
+      route(id,plan.length,(s,c) => toWorld(frame,s,c));
+      for (const [a,b] of edges) {
+        const p = [(a[0]+b[0])/2,(a[1]+b[1])/2];
+        expect(!world.walkable(...p),id+" side wall leak "+p);
+      }
+    }
+  }
+  return [...errors];
+}
+
+(async () => {
+  const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE });
+  const failures = [];
+  try {
+    for (const region of ["elena","coast"]) {
+      const page = await browser.newPage();
+      await page.route("**/tunnel-test", r => r.fulfill({ contentType: "text/html", body: "<body></body>" }));
+      await page.goto((process.argv[2] || process.env.PILOT_BASE || "http://localhost:5173") + "/tunnel-test");
+      const records = network.records.filter(r => r.kind === "path-tunnel");
+      failures.push(...await page.evaluate(check, { region, records }));
+      await page.close();
+    }
+    assert.deepEqual(failures, []);
+    console.log("Tunnel floors, headroom, overlaps, collision and approaches passed.");
+  } finally { await browser.close(); }
+})().catch(e => { console.error(e); process.exitCode = 1; });
