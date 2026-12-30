@@ -128,7 +128,10 @@ const assert = require("node:assert/strict");
       const { Box3 } = await import("/node_modules/three/build/three.module.js");
       await extendGround("coast", w);
       const objects = w.group.getObjectByName("south-garden-objects");
-      const obstacles = [...plantObstacles(map), ...frontObstacles(map), pool.deck,
+      const { smoothLine, outlineRing } = await import("/src/smooth-path.ts");
+      const beds = layout.walls.map((r, i) => outlineRing(smoothLine(r.map(poolLevelPoint)),
+        (i === layout.arcadeBed.wall ? 0.22 : 0.315) + 0.024, [true, true]));
+      const obstacles = [...plantObstacles(map), ...frontObstacles(map), pool.deck, ...beds,
         ...map.buildings.filter(b => b.floors && b.ring.some(([x,z]) => x < -55 && z > 150)).map(b => b.ring)];
       const ground = ["south-lawn", "north-row-terrace", "paseo-inland-ground", "south-hinterland"]
         .map(n => w.group.getObjectByName(n));
@@ -144,6 +147,19 @@ const assert = require("node:assert/strict");
         if (obstacles.some(r => polygons.intersection([r], [footprint]).length))
           failures.push(["overlap", id]);
         obstacles.push(footprint);
+        if (kind === "bench" || kind === "chair") {
+          const frame = o.children[0], v = frame.geometry.attributes.position;
+          const feet = new Set();
+          for (let j = 0; j < v.count; j++) {
+            if (v.getY(j) > 0.2) continue;
+            const foot = frame.localToWorld(new Vector3().fromBufferAttribute(v, j));
+            const depth = support(foot.x, foot.z) - foot.y;
+            if (depth < 0 || depth > 0.03) failures.push(["foot contact", id, j, depth]);
+            feet.add([Math.sign(v.getX(j)), Math.sign(v.getZ(j))].join());
+          }
+          if (feet.size !== 4) failures.push(["feet", id, feet.size]);
+          continue;
+        }
         const box = new Box3().setFromObject(o, true);
         const sink = support(...at) - box.min.y;
         if (sink < -0.005 || sink > 0.25) failures.push(["ground", id, sink]);
@@ -172,7 +188,8 @@ const assert = require("node:assert/strict");
       for (const p of [pool.centre, [-73, 185], [-94, 206], [-109.4, 173.3]])
         if (w.walkable(...p)) failures.push(["private or wet", p]);
       let outside = 0;
-      for (let x = -123; x <= -67; x += 0.5) for (let z = 160; z <= 221; z += 0.5) {
+      // Sample from the garden to beyond the seaward edge of the resort.
+      for (let x = -123; x <= -65; x += 1) for (let z = 160; z <= 345; z += 1) {
         if (pointInRing(x, z, boundary.ring)) continue;
         outside++;
         if (w.walkable(x, z)) failures.push(["outside", x, z]);
@@ -190,6 +207,13 @@ const assert = require("node:assert/strict");
       }
       ray.ray.origin.set(pool.centre[0], 10, pool.centre[1]);
       if (ray.intersectObjects(visible, false)[0]?.object.name !== "south-water") failures.push("Jorge buried water");
+      const [jx, jz] = at(39, 0);
+      const eye = new Vector3(jx, jorge.groundY(jx, jz) + 1.62, jz);
+      const target = new Vector3(pool.centre[0], ray.intersectObjects(visible, false)[0].point.y, pool.centre[1]);
+      const sightline = new Raycaster(eye, target.sub(eye).normalize());
+      const first = sightline.intersectObject(jorge.group, true).find(h => h.object.isMesh && h.object.visible &&
+        !h.object.material?.transparent);
+      if (first?.object.name !== "south-water") failures.push(["Jorge sightline", first?.object.name, first?.point]);
       let transfer = 0;
       for (let i = 0; i <= 60; i++) {
         const p = at(39, i / 10);

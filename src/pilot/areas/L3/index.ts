@@ -348,7 +348,7 @@ export function southGarden(map: Skeleton, inland: Height) {
     );
     // Outside the lawn polygon the coastal backing can be 7 cm below
     // the analytic survey. Rest the feet on the actual drawn triangles.
-    const groundMeshes = ["south-lawn", "north-row-terrace", "south-hinterland", "paseo-inland-ground"]
+    const groundMeshes = ["south-lawn", "north-row-terrace", "south-hinterland", "paseo-inland-ground", "lawn"]
       .map(name => stage.getObjectByName(name) ?? group.getObjectByName(name))
       .filter((o): o is T.Object3D => !!o);
     const ray = new T.Raycaster(new T.Vector3(), new T.Vector3(0, -1, 0));

@@ -40,12 +40,19 @@ function bollard() {
 
 // IMG_2645, padded panels in a slim dark frame. IMG_3034 has a
 // light woven armchair tucked between the hedge and the turret.
-function seat(double: boolean) {
+function seat(double: boolean, floor: (x: number, z: number) => number) {
   const frame: T.BufferGeometry[] = [], pads: T.BufferGeometry[] = [];
   const width = double ? 1.56 : 0.7;
   for (const x of [-width / 2, width / 2]) {
-    for (const z of [-0.28, 0.28])
-      frame.push(new T.BoxGeometry(0.035, 0.68, 0.04).rotateX(z < 0 ? -0.09 : 0).translate(x, 0.30, z));
+    for (const z of [-0.28, 0.28]) {
+      // Keep the arms level while each foot meets its own patch of lawn.
+      const leg = new T.BoxGeometry(0.035, 0.68, 0.04).rotateX(z < 0 ? -0.09 : 0).translate(x, 0.30, z);
+      const v = leg.attributes.position;
+      for (let i = 0; i < v.count; i++)
+        if (v.getY(i) < 0) v.setY(i, floor(v.getX(i), v.getZ(i)) - 0.02);
+      leg.computeVertexNormals();
+      frame.push(leg);
+    }
     frame.push(new T.BoxGeometry(0.057, 0.044, 0.72).translate(x, 0.64, 0));
     if (!double) for (let i = 0; i < 15; i++)
       frame.push(new T.CylinderGeometry(0.016, 0.016, 0.36, 6).translate(x, 0.45, -0.3 + i * 0.042));
@@ -83,12 +90,15 @@ export function gardenObjects(ground: (x: number, z: number) => number) {
   const group = new T.Group();
   group.name = "south-garden-objects";
   for (const { id, kind, yaw, at: [x, z] } of garden) {
+    const angle = T.MathUtils.degToRad(yaw), y = ground(x, z);
+    const floor = (u: number, v: number) =>
+      ground(x + u * Math.cos(angle) + v * Math.sin(angle), z - u * Math.sin(angle) + v * Math.cos(angle)) - y;
     const object = kind === "yucca" ? yucca() :
       kind === "cactus" ? candelabraCactus({ height: 4.55, spread: 1.78, seed: 2349, trunks: 3 }) :
-      kind === "bollard" ? bollard() : seat(kind === "bench");
+      kind === "bollard" ? bollard() : seat(kind === "bench", floor);
     object.name = id;
-    object.rotation.y = T.MathUtils.degToRad(yaw);
-    object.position.set(x, ground(x, z) - (kind === "cactus" ? 0.035 : 0), z);
+    object.rotation.y = angle;
+    object.position.set(x, y - (kind === "cactus" ? 0.035 : 0), z);
     group.add(object);
   }
   return group;
