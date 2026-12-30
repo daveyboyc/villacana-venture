@@ -1,3 +1,4 @@
+import { tunnel } from "../../../tunnel-kit";
 import { borders } from "./planting";
 import { frontGround, frontMassing, frontObstacles, massingGeometry, southFronts } from "./fronts";
 import { frontPlanting, plantObstacles } from "./frontPlanting";
@@ -12,7 +13,7 @@ import {
   approachSurface,
   DALI_SURFACE,
 } from "../../../door-sills";
-import { photoTexture, surfaceTexture } from "../../../materials";
+import { photoTexture, surfaceTexture, standardMaterial } from "../../../materials";
 import { poolLevelPoint } from "../../../pool-levels";
 import { outlineRing, surfaceGeometry, smoothLine } from "../../../smooth-path";
 import { tallPalm } from "../../../spiky-trees";
@@ -31,7 +32,12 @@ import { poolPlan } from "../../scene/poolPlan";
 import { buildPools } from "../../scene/poolKit";
 import { makeMats } from "../../scene/materials";
 
-const { length: L, halfWidth: H } = SOUTH_POOL_PASSAGE;
+const arcadePlan = tunnel({
+  length: SOUTH_POOL_PASSAGE.length, width: SOUTH_POOL_PASSAGE.halfWidth * 2,
+  height: 2.62, pattern: "square",
+  bays: [2.2, 16.3].map(s => ({ side: 1, kind: "door", from: s-0.47, to: s+0.47 })),
+});
+const { length: L, half: H } = arcadePlan;
 const lawns = plan.lawns.map((r) => r.map(poolLevelPoint));
 const paths = plan.paths.map((r) => r.map(poolLevelPoint));
 const walls = plan.walls.map((r) => r.map(poolLevelPoint));
@@ -383,7 +389,18 @@ export function southGarden(map: Skeleton, inland: Height) {
     for (const q of [-0.98, 0, 0.98])
       fitting(-0.3, q, 4.23, 0.95, 1.36, 0.09, dark);
     fitting(-0.3, 0, 3.4, 3.34, 0.1, 0.35, plaster);
-    for (const s of [2.2, 16.3]) fitting(s, 1.02, 1, 0.09, 2, 0.94, dark);
+    // Keep the single closed leaves and open middle court. Build a
+    // stepped casing forward from the existing face on the arcade grade.
+    const wood = standardMaterial({ color: 0x694831, roughness: 0.84 });
+    for (const { side, openings } of arcadePlan.sides) for (const { from, to } of openings) {
+      const s = (from+to)/2;
+      fitting(s, side*(H-0.03), 1, 0.09, 2, to-from, dark);
+      fitting(s, side*(H-0.08), 1, 0.025, 1.88, to-from-0.12, wood);
+      for (const a of [from, to]) fitting(a, side*(H-0.06), 1.03, 0.15, 2.06, 0.07, plaster);
+      fitting(s, side*(H-0.06), 2.03, 0.15, 0.06, to-from, plaster);
+      fitting(s, side*(H-0.08), 0.035, 0.17, 0.07, to-from, plaster);
+      fitting(s+0.3, side*(H-0.12), 0.98, 0.07, 0.055, 0.055, dark);
+    }
     borders(stage, walls, inland, arcade, (x, z) => backing(x, z, inland(x, z)));
     group.add(...stage.children.slice());
   }

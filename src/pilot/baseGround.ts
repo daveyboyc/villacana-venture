@@ -84,7 +84,6 @@ export async function extendGround(id: RegionId, world: Build) {
   // Only permanent meshes belong in the static index. The region loader
   // owns its live solid rings across leave, remount and rollback.
   const clearScene = drawnClearance(world.group, (x, z) => world.terrainY!(x, z));
-  await world.base?.mount();
   const permitted = (x: number, z: number) => insideBoundary(x, z) && !world.base?.blocked(x, z);
   const own = world.walkable, originalY = world.groundY;
   const authored = (x: number, z: number) => own(x, z) || onJoin(id, x, z);
@@ -122,4 +121,7 @@ export async function extendGround(id: RegionId, world: Build) {
     return y;
   };
   world.groundY = (x, z) => world.onBase!(x, z) ? world.terrainY!(x, z) : originalY(x, z);
+  // Bind terrain before mounting so inherited floors sample the same
+  // levels on first entry and on every subsequent region transition.
+  await world.base?.mount();
 }

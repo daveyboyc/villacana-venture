@@ -1,5 +1,7 @@
+import { silviaLocal } from "../../silvia-map";
+import { silviaTunnel } from "../../silvia-tunnel";
 import { tunnelSide, tunnelEnd, shutter, fbox, type Box6 } from "./tunnel";
-import { ELENA_TUNNEL, ELENA_END } from "./site";
+import { ELENA_TUNNEL, ELENA_END, MIGUEL_TUNNEL } from "./site";
 import { northPatios, northPatioStone, northPatioY, westPatioY } from "./northPatios";
 import poolFronts from "../../../data/north_pool_frontages.json";
 import plainFronts from "../../../data/plain_fronts.json";
@@ -1631,6 +1633,16 @@ export function buildArchitecture(M: Mats): Architecture {
         if (len < 0.05) continue;
         const d: P2 = [dx / len, dz / len];
         const n: P2 = [d[1], -d[0]];
+        // Lift only the two transverse faces over the placed Silvia
+        // opening. Preserve the registry roof, side returns and upper floor.
+        const [u, a] = silviaLocal(...p), [v, b] = silviaLocal(...q);
+        const sd = silviaTunnel.dimensions;
+        if (u*v < 0 && Math.max(Math.abs(u),Math.abs(v)) <= sd.width/2+sd.wall &&
+            Math.min(a,b) >= -1.3 && Math.max(a,b) <= sd.length+0.35) {
+          const y = sd.ceiling;
+          B.stucco.quad([q[0],y,q[1]], [p[0],y,p[1]], [p[0],wallTop,p[1]], [q[0],wallTop,q[1]], 0, y);
+          continue;
+        }
         // wall faces outward along n
         const [chain, cross] = toLocal(evaAxis,(p[0]+q[0])/2,(p[1]+q[1])/2);
         const finish = chain > -2 && chain < 32 && Math.abs(cross)<12 ? evaWalls : B.stucco;
@@ -2781,8 +2793,30 @@ export function buildArchitecture(M: Mats): Architecture {
   // 3. Calle Miguel covered passage.
   const Mg = MIGUEL;
   const mt = 6.05;
-  fbox(B.stucco, Mg, MIGUEL_START, MIGUEL_LEN, -MIGUEL_HW - 0.3, -MIGUEL_HW, 0, mt);
-  fbox(B.stucco, Mg, MIGUEL_START, MIGUEL_LEN, MIGUEL_HW, MIGUEL_HW + 0.3, 0, mt);
+  // IMG_2541/2470. Cut the existing door and window stations out of
+  // the lower wall. Leave the sign, lantern, mat and pots in place.
+  for (const { side, walls, openings } of MIGUEL_TUNNEL.sides) {
+    const { box, doubleDoor, tiledWindow } = tunnelSide(B, Mg, MIGUEL_TUNNEL, RISE, side);
+    box(B.stucco, MIGUEL_START, MIGUEL_LEN, -0.3, 0, MIGUEL_TUNNEL.height, mt-RISE);
+    for (const [a,b] of walls) {
+      box(B.painted, Math.max(a, MIGUEL_START), b, -0.3, 0, -RISE, MIGUEL_TUNNEL.height);
+      box(B.painted, Math.max(a, MIGUEL_START), Math.min(b, MIGUEL_LEN-0.3), 0, 0.045, 0, 0.14);
+    }
+    for (const { from, to, kind } of openings) {
+      const mid = (from+to)/2;
+      if (kind === "window") {
+        tiledWindow(mid, (to-from)/2);
+        box(B.painted, from, to, 0, 0.045, 0, 0.14);
+      } else {
+        box(B.painted, from, to, -0.3, 0, 2.3, MIGUEL_TUNNEL.height);
+        B.painted.horizontal(rectRing(Mg, from, to, side*MIGUEL_HW, side*(MIGUEL_HW+0.3)), RISE+2.3, false);
+        box(B.painted, from-0.06, to+0.06, -0.26, 0.12, -RISE, 0.095);
+        box(B.terra, from, to, -0.26, 0.1, 0.095, 0.11);
+        doubleDoor(mid, to-from-0.2, 2.22, 0.11);
+        for (const a of [mid-0.08, mid+0.06]) box(B.ironB,a,a+0.034,-0.16,-0.08,0.92,0.98);
+      }
+    }
+  }
   fbox(B.painted, Mg, MIGUEL_START, MIGUEL_LEN, -MIGUEL_HW, MIGUEL_HW, MIGUEL_CEIL, MIGUEL_CEIL + 0.25);
   fbox(B.stucco, Mg, MIGUEL_START, MIGUEL_LEN, -MIGUEL_HW - 0.3, MIGUEL_HW + 0.3, mt - 0.2, mt);
   B.soffit.horizontal(rectRing(Mg,MIGUEL_START,MIGUEL_LEN,-MIGUEL_HW,MIGUEL_HW),MIGUEL_CEIL,false);
@@ -2804,26 +2838,6 @@ export function buildArchitecture(M: Mats): Architecture {
     eave(B, { p, q, d, n: [-Mg.ax, -Mg.az], len, H: mt, kind: "lane" });
     const sp = toWorld(Mg, 1.68, MIGUEL_HW - 0.01);
     signs.push({ x: sp[0], y: RISE+1.74, z: sp[1], nx: -Mg.cx, nz: -Mg.cz, text: "CALLE MIGUEL 1 19", w: 1.04 });
-    // IMG_2541/2470: paired panelled doors, smaller windows past the doors.
-    for (const side of [-1,1]) {
-      const box: Box6 = (mb,a,b,c,d,y,h) => fbox(mb,Mg,a,b,
-        side*MIGUEL_HW-Math.max(side*c,side*d),side*MIGUEL_HW-Math.min(side*c,side*d),RISE+y,RISE+h);
-      box(B.painted,MIGUEL_START,7.1,0,0.045,0,0.14);
-      box(B.timberDark,2.24,3.96,0,0.084,0,2.3);
-      box(B.painted,2.18,4.02,0,0.26,0,0.095);
-      box(B.terra,2.23,3.97,0.08,0.24,0.095,0.11);
-      for(const a of [2.33,3.11]){
-        box(B.timber,a,a+0.76,0.084,0.11,0.11,2.22);
-        for(const [lo,hi] of [[0.2,0.86],[0.97,2.13]]){
-          box(B.timberDark,a+0.08,a+0.68,0.11,0.132,lo,hi);
-          box(B.timber,a+0.11,a+0.65,0.132,0.145,lo+0.035,hi-0.035);
-        }
-      }
-      for (const a of [3.02,3.16]) box(B.ironB,a,a+0.034,0.11,0.19,0.92,0.98);
-      box(B.timberDark,5.13,5.91,0,0.035,1,2.08);
-      for(let i=0;i<18;i++) box(B.timber,5.16,5.88,0.035,0.056,1.04+0.055*i,1.08+0.055*i);
-      box(B.terra,5.08,5.96,0,0.13,0.96,1);
-    }
   }
   // arch and tile canopy at the far end of the inner walk
   {

@@ -1,3 +1,4 @@
+import { buildPassages, cervantesMouth } from "../coverage/passages";
 import westPatios from "../../../data/juan_gris_west_patios.json";
 import { B0_OFFSET, x3Blocked } from "../areas/X3/plan";
 import { station } from "../areas/W1/plan";
@@ -189,6 +190,10 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
       id: "north-court-houses", offsetY: B0_OFFSET, standardMaterials: true,
       build: async (...args) => (await import("../coverage/northCourt")).buildNorthCourtHouses(...args),
     },
+    {
+      id: "covered-passages", standardMaterials: true,
+      build: (...args) => buildPassages(...args, world.terrainY!),
+    },
   ]);
   group.add(buildMP2(M,q.foliageDensity));
   group.add(buildPatios(M));
@@ -276,7 +281,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     const [eva,side] = toLocal(EVA,x,z);
     if (eva>=0 && eva<sw.end && (side < -0.6 || side > sw.across[1]) && Math.abs(side)<1.4) return false;
     if (eva>2.4 && eva<3.7 && Math.abs(side)>0.61 && Math.abs(side)<1.4) return false;
-    ok = eastWalk(x,z) || daliWalk(x,z) || frontageWalk(x,z) || (access(x,z) ?? ok);
+    ok = eastWalk(x,z) || cervantesMouth(x,z) || daliWalk(x,z) || frontageWalk(x,z) || (access(x,z) ?? ok);
     if (atGrille(x,z) || (!ok && !w1Walk(x,z))) return false;
     // The north-west raised terrace clips only the corner of the
     // accessible garden. Respect its visible plinth and private floor.
@@ -391,5 +396,6 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
         (onPrivateGround(x, z) || bank.height(x, z) !== undefined || onPoolDeck(x, z))) ||
       obstacles.some(o => Math.hypot(x - o.x, z - o.z) < o.r + 0.2);
   };
-  return { group, base, sections, mats: M, arch, reserved, walkable, floorAbove, slide: slidePastRing, groundY, surfaceAt, coverAt, airs, lights, emitters, motes };
+  const world: World = { group, base, sections, mats: M, arch, reserved, walkable, floorAbove, slide: slidePastRing, groundY, surfaceAt, coverAt, airs, lights, emitters, motes };
+  return world;
 }

@@ -156,8 +156,11 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
 
   // Far planting beyond the straight sightlines. No inferred crossings.
   for (const s of [-69, 103]) {
-    block(m.lawn, s - 1, s + 1, 2, 14, 0, 0.78);
-    block(m.foliageCore, s - 1, s + 1, 2, 14, 0.79, 2.55);
+    // The northern sightline proxy used to run through tun-003.
+    // End it on the road side of the registry opening (r starts at 5 m).
+    const stop = s < 0 ? 3 : 14;
+    block(m.lawn, s - 1, s + 1, 2, stop, 0, 0.78);
+    block(m.foliageCore, s - 1, s + 1, 2, stop, 0.79, 2.55);
   }
   // Thin bay kerb and grass shoulder. Keep the last stall short of Eva.
   for (let i = 2; i < 44; i++) {
