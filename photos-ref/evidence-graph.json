@@ -6,9 +6,9 @@
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 796,
-  "photosCitedByModel": 341,
-  "modelFeaturesWithPhotoCitations": 509
+  "features": 807,
+  "photosCitedByModel": 342,
+  "modelFeaturesWithPhotoCitations": 520
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "nodes": [
@@ -1975,6 +1975,18 @@
     "IMG_2351.jpg",
     "IMG_2352.jpg",
     "IMG_2354.jpg"
+   ]
+  },
+  {
+   "id": "south_pool.json:south-pool-arcade-bed",
+   "name": "South pool arcade flower bed",
+   "kind": "reference feature",
+   "source": "Right when leaving the arcade. The tip by the sign is estimated from IMG_2645 and IMG_3033. Extent towards the paseo and flare by the hedge remain estimates. IMG_2642 shows low white kerbs against the two hedges. Offsets are metres forward from the lawn gate and across from the passage axis. The kerbs meet the bed ends, with estimated flare and height. Beyond the narrow throat the flags fan along both bed walls. IMG_2977 shows two descending flagstone edges. Each pair runs from the pool wall to the sea bed in the same local coordinates. Rise, tread depth and angle are estimated.",
+   "evidence": [
+    "IMG_2642.jpg",
+    "IMG_2645.jpg",
+    "IMG_3033.jpg",
+    "IMG_2977.jpg"
    ]
   },
   {
@@ -7070,6 +7082,26 @@
    ]
   },
   {
+   "id": "south_pool_fronts.json:north-east-return",
+   "name": "north east return",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2349.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:east-paseo-balcony",
+   "name": "east paseo balcony",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2350.jpg",
+    "IMG_3034.jpg",
+    "IMG_2644.jpg"
+   ]
+  },
+  {
    "id": "south_pool_fronts.json:west-gate-hedge-sea",
    "name": "west gate hedge sea",
    "kind": "reference feature",
@@ -7262,6 +7294,90 @@
    "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
    "evidence": [
     "IMG_2349.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_garden.json:east-turret-shutters",
+   "name": "East turret shutters",
+   "kind": "reference feature",
+   "source": "Open upper bay towards the sea, lower leaves open on both sides of the central pair. State varies between visits.",
+   "evidence": [
+    "IMG_2644.jpg",
+    "IMG_3034.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_garden.json:arcade-light-sea",
+   "name": "arcade light sea",
+   "kind": "reference feature",
+   "source": "Sea-side lamp just inside the curved return. The turn and spacing are estimates.",
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_3033.jpg",
+    "IMG_2977.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_garden.json:arcade-light-pool",
+   "name": "arcade light pool",
+   "kind": "reference feature",
+   "source": "At the lawn edge between the low pool return and the foot of the steps. IMG_2645 and IMG_3033 show the post and cap. The hedge screens both from IMG_2642. Position estimated.",
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_3033.jpg",
+    "IMG_2642.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_garden.json:east-lawn-light",
+   "name": "east lawn light",
+   "kind": "reference feature",
+   "source": "Green and cream light by the cactus hedge, estimated from IMG_3034 and the weaker IMG_2642 lawn view.",
+   "evidence": [
+    "IMG_3034.jpg",
+    "IMG_2644.jpg",
+    "IMG_2642.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_garden.json:paseo-yucca",
+   "name": "paseo yucca",
+   "kind": "reference feature",
+   "source": "Along the inside of the fence beyond the turret in IMG_2350. Keep the full crown outside IMG_3034. The weaker IMG_2642 bearing disagrees with this estimated position.",
+   "evidence": [
+    "IMG_2642.jpg",
+    "IMG_2643.jpg",
+    "IMG_2644.jpg",
+    "IMG_2350.jpg",
+    "IMG_3034.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_garden.json:north-candelabra",
+   "name": "north candelabra",
+   "kind": "reference feature",
+   "source": "Between the doors of wall 10, forward of the balcony. Spread and setback estimated from across the water.",
+   "evidence": [
+    "IMG_2349.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_garden.json:west-garden-seat",
+   "name": "west garden seat",
+   "kind": "reference feature",
+   "source": "Pale padded garden seat at the sea-end projection. Width estimated from the cropped left edge.",
+   "evidence": [
+    "IMG_2645.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_garden.json:turret-chair",
+   "name": "turret chair",
+   "kind": "reference feature",
+   "source": "Pale armchair on the sea side of the turret. Partly hidden behind the hedge.",
+   "evidence": [
+    "IMG_3034.jpg",
+    "IMG_2350.jpg"
    ]
   },
   {
@@ -19012,6 +19128,12 @@
   },
   {
    "from": "photo:IMG_2349.jpg",
+   "to": "south_pool_fronts.json:north-east-return",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2349.jpg",
    "to": "south_pool_fronts.json:east-loggia-hedge",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -19031,6 +19153,12 @@
   {
    "from": "photo:IMG_2349.jpg",
    "to": "south_pool_fronts.json:north-row-bougainvillea",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2349.jpg",
+   "to": "south_pool_garden.json:north-candelabra",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -19086,6 +19214,24 @@
   {
    "from": "photo:IMG_2350.jpg",
    "to": "paseo_details.json:paseo-white-lamp-4",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2350.jpg",
+   "to": "south_pool_fronts.json:east-paseo-balcony",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2350.jpg",
+   "to": "south_pool_garden.json:paseo-yucca",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2350.jpg",
+   "to": "south_pool_garden.json:turret-chair",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -25724,6 +25870,12 @@
   },
   {
    "from": "photo:IMG_2642.jpg",
+   "to": "south_pool.json:south-pool-arcade-bed",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2642.jpg",
    "to": "south_pool_passage.json:south-pool-dali-passage",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -25796,6 +25948,24 @@
   },
   {
    "from": "photo:IMG_2642.jpg",
+   "to": "south_pool_garden.json:arcade-light-pool",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2642.jpg",
+   "to": "south_pool_garden.json:east-lawn-light",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2642.jpg",
+   "to": "south_pool_garden.json:paseo-yucca",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2642.jpg",
    "to": "south_pool_fronts.json:east-corner-terrace",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -25833,6 +26003,12 @@
   },
   {
    "from": "photo:IMG_2643.jpg",
+   "to": "south_pool_garden.json:paseo-yucca",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2643.jpg",
    "to": "south_pool_fronts.json:east-corner-terrace",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -25864,6 +26040,30 @@
   },
   {
    "from": "photo:IMG_2644.jpg",
+   "to": "south_pool_fronts.json:east-paseo-balcony",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2644.jpg",
+   "to": "south_pool_garden.json:east-turret-shutters",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2644.jpg",
+   "to": "south_pool_garden.json:east-lawn-light",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2644.jpg",
+   "to": "south_pool_garden.json:paseo-yucca",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2644.jpg",
    "to": "south_pool_fronts.json:east-turret",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -25880,6 +26080,12 @@
    "relation": "possibly-in-view",
    "distance": 34.8,
    "angleOffset": 5.5
+  },
+  {
+   "from": "photo:IMG_2645.jpg",
+   "to": "south_pool.json:south-pool-arcade-bed",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2645.jpg",
@@ -25998,6 +26204,24 @@
   {
    "from": "photo:IMG_2645.jpg",
    "to": "south_pool_fronts.json:west-balcony-climber",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2645.jpg",
+   "to": "south_pool_garden.json:arcade-light-sea",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2645.jpg",
+   "to": "south_pool_garden.json:arcade-light-pool",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2645.jpg",
+   "to": "south_pool_garden.json:west-garden-seat",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -30915,6 +31139,18 @@
    "angleOffset": 27.4
   },
   {
+   "from": "photo:IMG_2977.jpg",
+   "to": "south_pool.json:south-pool-arcade-bed",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2977.jpg",
+   "to": "south_pool_garden.json:arcade-light-sea",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2978.jpg",
    "to": "door_sills.json:dali-south-arch-approach",
    "relation": "cited-as-source",
@@ -31238,6 +31474,12 @@
   },
   {
    "from": "photo:IMG_3033.jpg",
+   "to": "south_pool.json:south-pool-arcade-bed",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3033.jpg",
    "to": "plain_fronts.json:south-pool-front-west-grille-house",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -31357,6 +31599,18 @@
    "visualValidation": "not established by citation"
   },
   {
+   "from": "photo:IMG_3033.jpg",
+   "to": "south_pool_garden.json:arcade-light-sea",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3033.jpg",
+   "to": "south_pool_garden.json:arcade-light-pool",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_3034.jpg",
    "to": "area:paseo",
    "relation": "camera-nearby",
@@ -31439,6 +31693,12 @@
   },
   {
    "from": "photo:IMG_3034.jpg",
+   "to": "south_pool_fronts.json:east-paseo-balcony",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
    "to": "south_pool_fronts.json:east-corner-hedge",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -31488,6 +31748,30 @@
   {
    "from": "photo:IMG_3034.jpg",
    "to": "south_pool_fronts.json:turret-shrub-middle",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "south_pool_garden.json:east-turret-shutters",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "south_pool_garden.json:east-lawn-light",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "south_pool_garden.json:paseo-yucca",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "south_pool_garden.json:turret-chair",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
