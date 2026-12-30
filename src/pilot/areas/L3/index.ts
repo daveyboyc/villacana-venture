@@ -3,6 +3,7 @@ import { borders } from "./planting";
 import { frontGround, frontMassing, frontObstacles, massingGeometry, southFronts } from "./fronts";
 import { frontPlanting, plantObstacles } from "./frontPlanting";
 import * as T from "three";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import clipping from "polygon-clipping";
 import frontPlan from "../../../../data/south_pool_fronts.json";
 import plan from "../../../../data/south_pool.json";
@@ -84,14 +85,20 @@ export function southGarden(map: Skeleton, inland: Height) {
     s < 0
       ? foot + approachSurface(-s)
       : T.MathUtils.lerp(west, east, s / L);
-  const { apronLength } = plan.arcadeBed.kerb;
-  const apronEnd = L + apronLength;
+  // IMG_2642, 2645 and 2977. The straight throat fans out between the two
+  // bed walls. Both diagonal nosings descend towards the open lawn.
+  const { kerb, steps, poolReturn, wall } = plan.arcadeBed;
+  const throatEnd = L + kerb.throatLength;
+  const acrossGate = (line: number[][]) => line.map(([d, q]) => passageAt(L + d, q));
+  const [upper, lower, toe] = [steps.upperEdge, steps.lowerEdge, steps.toe].map(acrossGate);
+  const fan = [
+    [passageAt(throatEnd, -1.48), ...upper, ...walls[wall].slice(0, 3).reverse()],
+    [upper[0], lower[0], lower[1], upper[1]],
+    [lower[0], toe[0], toe[1], lower[1]],
+  ];
+  const treads: Height[] = fan.map((_, i) => (x, z) => inland(x, z) + 0.014 + (2 - i) * steps.rise);
   const apron = (s: number, q: number) =>
-    T.MathUtils.lerp(
-      east,
-      inland(...passageAt(apronEnd, q)) + 0.025,
-      (s - L) / apronLength,
-    );
+    T.MathUtils.lerp(east, treads[0](...passageAt(throatEnd, q)), (s - L) / kerb.throatLength);
   const local = (x: number, z: number) => {
     const [s, q] = passageLocal(x, z);
     const norm = approach.outward.reduce((r, v) => r + v * v, 0);
@@ -107,25 +114,33 @@ export function southGarden(map: Skeleton, inland: Height) {
     paths.some((p) => distToPolyline(x, z, p) < plan.pathWidth / 2);
   function floor(x: number, z: number) {
     const [s, q] = local(x, z);
-    if (s >= -FOOT && s <= apronEnd && Math.abs(q) <= 1.25)
+    if (s >= -FOOT && s <= throatEnd + 1e-6 && Math.abs(q) <= 1.25)
       return s < L ? arcade(s) : apron(s, q);
+    if (s >= throatEnd && s <= L + steps.toe[1][0]) {
+      const i = fan.findIndex(r => pointInPoly(x, z, r));
+      if (i >= 0) return treads[i](x, z);
+    }
     if (south.apron(x, z)) return deckY;
     return inland(x, z) + (atPath(x, z) ? 0.028 : 0);
   }
   const projections = [...frontObstacles(map), ...plantObstacles(map), ...gardenFootprints];
+  // Include the yucca beyond the eastern lawn without expanding visitor access.
+  const objectEdges = gardenFootprints.map(r => [...r, r[0]]);
   const atObject = (x: number, z: number) =>
-    gardenFootprints.some(r => pointInPoly(x, z, r) || distToPolyline(x, z, [...r, r[0]]) < 0.3);
+    objectEdges.some(r => Math.abs(x - r[0][0]) < 3 && Math.abs(z - r[0][1]) < 3 &&
+      (pointInPoly(x, z, r) || distToPolyline(x, z, r) < 0.3));
   function reserved(x: number, z: number) {
+    if (atObject(x, z)) return true;
     if (!near(x, z)) return false;
     const [s, q] = local(x, z);
-    return atObject(x, z) || (s >= -FOOT && s <= apronEnd && Math.abs(q) < 1.5) ||
+    return (s >= -FOOT && s <= throatEnd && Math.abs(q) < 1.5) ||
       south.apron(x, z) || lawns.some(r => pointInPoly(x, z, r)) || atPath(x, z) ||
       walls.some(line => distToPolyline(x, z, line) < 0.56);
   }
   function walk(x: number, z: number) {
     if (!near(x, z)) return false;
     const [s, q] = local(x, z);
-    if (s >= -FOOT && s <= apronEnd && Math.abs(q) < 1.5)
+    if (s >= -FOOT && s <= throatEnd && Math.abs(q) < 1.5)
       return (
         Math.abs(q) <
         (s < 0 ? approachInner(-s, "right") - 0.2 : s < L ? 0.51 : 0.88)
@@ -159,7 +174,7 @@ export function southGarden(map: Skeleton, inland: Height) {
     const [s, q] = local(x, z);
     // Outside the arch the ramp stands clear above the garden, so the ground beside its kerbs keeps its own level.
     if (s < -1 && s > -12 && Math.abs(q) < 3.5) return Math.min(y, arcade(s) - 0.15);
-    if (s < apronEnd + 1 && s > -12 && Math.abs(q) < 3.5)
+    if (s < throatEnd + 1 && s > -12 && Math.abs(q) < 3.5)
       return Math.min(y, floor(x, z) - 0.24);
     return y;
   }
@@ -254,16 +269,20 @@ export function southGarden(map: Skeleton, inland: Height) {
       tiles,
       new T.MeshStandardMaterial({ map: photoTexture("terracotta") }),
     );
-    add(
-      "gate-apron",
-      surfaceGeometry(
-        [[passageRect(L - 0.008, apronEnd, -1.2, 1.2)]],
-        ground,
-        -0.001,
-        3,
-      ),
-      flag,
-    );
+    const throat = [passageAt(L - 0.008, -1.2), passageAt(L + 3.45, -1.2),
+      fan[0][0], walls[wall][0], passageAt(L + 3.45, 1.2), passageAt(L - 0.008, 1.2)];
+    const flags = [surfaceGeometry([[throat]], ground, 0, 3),
+      ...fan.map((ring, i) => surfaceGeometry([[ring]], treads[i], 0, 3))];
+    add("gate-apron", mergeGeometries(flags)!, flag);
+    // White risers below the flagstone edges. The same edges and heights
+    // drive floor() so neither tread can be walked through.
+    for (const [i, line] of [upper, lower, toe].entries()) {
+      const lip = extrude(outlineRing(line, 0.01), [], -0.09, 0.088, plaster, "gate-riser");
+      const pos = lip.geometry.attributes.position;
+      for (let j = 0; j < pos.count; j++)
+        pos.setY(j, pos.getY(j) + treads[i](pos.getX(j), pos.getZ(j)));
+      lip.geometry.computeVertexNormals();
+    }
     const stations = Array.from({ length: 52 }, (_, i) => i * 0.2);
     const side = (sign: number) =>
       stations.map((t) => passageAt(-t, sign * approachInner(t, "right")));
@@ -310,7 +329,6 @@ export function southGarden(map: Skeleton, inland: Height) {
         0.23 + DALI_SURFACE + 0.1, // down to the garden ground outside
       );
     // IMG_2642 shows a low lip along the flags before each raised bed.
-    const { kerb, poolReturn, wall } = plan.arcadeBed;
     for (const sign of [-1, 1]) {
       const bed = walls[sign < 0 ? poolReturn : wall];
       const end = sign < 0 ? bed[bed.length - 1] : bed[0];
@@ -327,7 +345,7 @@ export function southGarden(map: Skeleton, inland: Height) {
       );
     const lawnY: Height = (x, z) => {
       const [s, q] = local(x, z);
-      return s >= L - 1 && s < apronEnd && Math.abs(q) < 1.4
+      return s >= L - 1 && s < throatEnd && Math.abs(q) < 1.4
         ? Math.min(inland(x, z), apron(s, q) - 0.025)
         : inland(x, z);
     };

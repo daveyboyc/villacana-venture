@@ -101,26 +101,27 @@ function solid(kit: FrontKit, finish: Finish, points: T.Vector2[], z: number, de
   shape.holes = holes.map((h) => new T.Path(h));
   kit.put(finish, new T.ExtrudeGeometry(shape, { depth, bevelEnabled: false }).translate(0, 0, z));
 }
-function slatted(kit: FrontKit, x: Range, y: Range, z: number, frame?: T.Matrix4) {
+function slatted(kit: FrontKit, x: Range, y: Range, z: number, open = false) {
   const w = x[1] - x[0], h = y[1] - y[0];
   const geo = new T.PlaneGeometry(w, h);
   const uv = geo.getAttribute("uv") as T.BufferAttribute;
   for (let i = 0; i < 4; i++) uv.setXY(i, uv.getX(i), (uv.getY(i) * h) / SLATS);
-  geo.translate((x[0] + x[1]) / 2, (y[0] + y[1]) / 2, z);
-  if (frame) geo.applyMatrix4(frame);
-  kit.put("louvre", geo);
+  const cx = (x[0] + x[1]) / 2, cy = (y[0] + y[1]) / 2;
+  // Both sides of a swung leaf are visible. Keep the slats within the 45 mm rails.
+  if (open) kit.put("louvre", geo.clone().rotateY(Math.PI).translate(cx, cy, z - 0.008));
+  kit.put("louvre", geo.translate(cx, cy, open ? z + 0.008 : z));
 }
 /** One louvred leaf: stiles, rails, a middle rail on tall leaves, and slats set back between them. */
-function leaf(kit: FrontKit, o: Opening, from: number, to: number, z: number) {
+function leaf(kit: FrontKit, o: Opening, from: number, to: number, z: number, open = false) {
   const a = from + 0.004, b = to - 0.004, stile = 0.055, foot = o.foot + 0.012;
   const top = Math.min(headAt(o, a + stile), headAt(o, b - stile)) - 0.085;
   const tall = top - foot > 1.5, mid = foot + (top - foot) * 0.46;
   const panes: Range[] = tall ? [[foot + 0.09, mid - 0.035], [mid + 0.035, top]] : [[foot + 0.07, top]];
   const hole = ([y0, y1]: Range) => [new T.Vector2(a + stile, y0), new T.Vector2(a + stile, y1), new T.Vector2(b - stile, y1), new T.Vector2(b - stile, y0)];
   solid(kit, "timber", outline(o, a, b, foot, 0.004), z, 0.045, panes.map(hole));
-  for (const p of panes) slatted(kit, [a + stile, b - stile], p, z + 0.022);
+  for (const p of panes) slatted(kit, [a + stile, b - stile], p, z + 0.022, open);
 }
-export const turretLeaf = (kit: FrontKit, o: Opening, from: number, to: number) => leaf(kit, o, from, to, 0);
+export const turretLeaf = (kit: FrontKit, o: Opening, from: number, to: number, open = false) => leaf(kit, o, from, to, 0, open);
 /** Glazed joinery: a timber frame, glazing bars and dark glass behind. */
 function glazed(kit: FrontKit, o: Opening, z: number, leaves: number) {
   const w = (o.s[1] - o.s[0]) / leaves, tall = o.spring - o.foot > 1.4;

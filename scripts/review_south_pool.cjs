@@ -5,7 +5,14 @@ const path = require("node:path");
 const { chromium } = require("playwright");
 const current = path.resolve(__dirname, "..");
 const output = path.resolve(process.argv[3] || "layout-checks.local/south-pool");
-const photos = { L3W: 2645, L3G: 2642, L3H: 3033, L3E: 3034, L3N: 2349, J2A: 2188 };
+const photos = { L3W: 2645, L3G: 2642, L3H: 3033, L3E: 3034, L3N: 2349, J2A: 2188,
+  "Turret west": 2644, "Turret east": 3034, "Gate steps": 2977 };
+// Oblique checks from the lawn. These are diagnostic views, not photo poses.
+const oblique = {
+  "Turret west": { x: -73.5, z: 196, yaw: 35, pitch: 13 },
+  "Turret east": { x: -68.2, z: 191.8, yaw: 22, pitch: 15 },
+  "Gate steps": { x: -88.2, z: 196, yaw: 211, pitch: -26 },
+};
 const name = (tag, id) => path.join(output, tag + "-" + id + ".jpg");
 const encode = file => "data:image/jpeg;base64," + fs.readFileSync(file).toString("base64");
 const write = (file, url) => fs.writeFileSync(file, Buffer.from(url.split(",")[1], "base64"));
@@ -25,16 +32,16 @@ async function capture(browser, root, tag) {
       const ids = start === "J2A" ? [start] : Object.keys(photos).filter(id => id !== "J2A");
       for (const id of ids) {
         // Read the completed WebGL frame before the browser clears the buffer.
-        const url = await page.evaluate(async id => {
+        const url = await page.evaluate(async ({ id, view }) => {
           const pilot = window.__pilot;
           if (id !== "J2A") {
             const { southViews } = await import("/src/pilot/areas/L3/views.ts");
-            pilot.goHero(southViews.find(v => v.id === id), false);
+            pilot.goHero(view ? { ...southViews[0], id, ...view, y: 1.6 } : southViews.find(v => v.id === id), false);
           }
           return new Promise(resolve => requestAnimationFrame(() => {
             resolve(document.getElementById("view").toDataURL("image/jpeg", 0.95));
           }));
-        }, id);
+        }, { id, view: oblique[id] });
         write(name(tag, id), url);
         console.log(tag, id, fs.statSync(name(tag, id)).size);
       }
@@ -66,7 +73,7 @@ async function capture(browser, root, tag) {
         ctx.fillRect(0, 0, 1800, 864);
         ctx.fillStyle = "#ffffff";
         ctx.font = "bold 25px sans-serif";
-        const labels = [id + "   /   Before", id + "   /   After", "IMG_" + photo + (id === "J2A" ? "   /   Lawn context" : "")];
+        const labels = [id + "   /   Before", id + "   /   After", "IMG_" + photo + (id === "J2A" ? "   /   Lawn context" : id.includes(" ") ? "   /   Different angle" : "")];
         for (const [i, url] of urls.entries()) {
           const image = new Image();
           image.src = url;

@@ -346,7 +346,7 @@ function buildTurret(kit: FrontKit, ground: number) {
         const hinge = frame.clone().multiply(new T.Matrix4().makeTranslation(side * (chord - 0.04), 0, 0.06));
         hinge.multiply(new T.Matrix4().makeRotationY(side * 1.63));
         hinge.multiply(new T.Matrix4().makeTranslation(side < 0 ? 0 : -width, 0, 0));
-        K.turretLeaf(kit.on(hinge), o, side < 0 ? 0 : width / 2, side < 0 ? width / 2 : width);
+        K.turretLeaf(kit.on(hinge), o, side < 0 ? 0 : width / 2, side < 0 ? width / 2 : width, true);
       }
       continue;
     }

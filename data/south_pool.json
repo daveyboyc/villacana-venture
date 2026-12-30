@@ -296,7 +296,7 @@
    "IMG_3033.jpg",
    "IMG_2977.jpg"
   ],
-  "note": "Right when leaving the arcade. The tip by the sign is estimated from IMG_2645 and IMG_3033. Extent towards the paseo and flare by the hedge remain estimates. IMG_2642 shows low white kerbs against the two hedges. Offsets are metres forward from the lawn gate and across from the passage axis. The kerbs meet the bed ends, with estimated flare and height.",
+  "note": "Right when leaving the arcade. The tip by the sign is estimated from IMG_2645 and IMG_3033. Extent towards the paseo and flare by the hedge remain estimates. IMG_2642 shows low white kerbs against the two hedges. Offsets are metres forward from the lawn gate and across from the passage axis. The kerbs meet the bed ends, with estimated flare and height. Beyond the narrow throat the flags fan along both bed walls. IMG_2977 shows two descending flagstone edges. Each pair runs from the pool wall to the sea bed in the same local coordinates. Rise, tread depth and angle are estimated.",
   "kerb": {
    "width": 0.16,
    "height": 0.135,
@@ -322,8 +322,41 @@
      1.34
     ]
    ],
-   "apronLength": 4.1
+   "throatLength": 4.1
   },
-  "poolReturn": 1
+  "poolReturn": 1,
+  "steps": {
+   "rise": 0.032,
+   "upperEdge": [
+    [
+     4.7,
+     -1.93
+    ],
+    [
+     8.12,
+     2.94
+    ]
+   ],
+   "lowerEdge": [
+    [
+     4.83,
+     -2.5
+    ],
+    [
+     9.05,
+     3.32
+    ]
+   ],
+   "toe": [
+    [
+     4.94,
+     -3.03
+    ],
+    [
+     10.01,
+     3.75
+    ]
+   ]
+  }
  }
 }

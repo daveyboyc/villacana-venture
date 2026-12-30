@@ -45,6 +45,10 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 30 December 2026 · South Pool response to independent review · #805
+
+Villacana addressed the [four findings](https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213935096). The two lawn angles show louvres on both faces, the crown clears IMG_3034, the north hedge hides the light and the flags descend to the bed tip. The first walk caught a height discontinuity at the joint. After correction all 1,112 samples and 60 tread checks passed. Keep the 23 refreshed estimates unsigned for a new reviewer. Check the full projected crown and the reverse side of an open shutter whenever the photographs constrain what must stay out of view.
+
 ### 30 December 2026 · South Pool estimate review · #805
 
 Villacana joined the gate kerbs to the beds, extended the clipped hedges and realigned the yucca. The [standing photo decision](PLACEMENT_VERIFICATION.md#afterlight-detail-photo-estimates) now has a separate review path. All 21 original records and both changed hedge ends await independent checks. The production build and 1,112 L3 route samples passed. Keep the draft on hold. Check the hedge endpoints in source data as well as in the render so the collision model follows any change.

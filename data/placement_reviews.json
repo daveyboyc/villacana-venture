@@ -713,12 +713,12 @@
    "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
    "status": "awaiting-field-correction",
    "correctionRequest": "south-pool-gate-kerbs",
-   "basis": "Trace the low paired kerbs from the flags to the two bed ends, with the long curve on the sea side. Use the notice position in the two lawn views as the tip reference.",
-   "comparison": "L3G now has white edging under both clipped hedges as in IMG_2642. In L3W and L3H the long bank turns across the lawn on the side seen in IMG_2645 and IMG_3033. IMG_2977 shows a diagonal step absent from the smooth apron.",
-   "limitations": "The 4.1 m run, flare and lip height are estimates. The broad foreground and missing step still need a scaled view.",
+   "basis": "Follow the paired low white kerbs through the 4.1 m throat. Fan the flags along both bed walls to the notice by the sea-side tip. Use the two diagonal edges of IMG_2977 to step down towards the lawn.",
+   "comparison": "L3G has continuous flags under both hedges up to the slanting lawn edge in IMG_2642. L3W and L3H keep the long bank on the side seen in IMG_2645 and IMG_3033. From the grass the two broad treads run into the curved white wall as in IMG_2977.",
+   "limitations": "The nose at roughly 10 m along the gate axis is better constrained than the angle across the path. The 32 mm rises are shallow estimates on sloping ground. The tread depths, grade and kerb height need a scaled side view.",
    "was": "new",
-   "now": "a237341885a60a44e36f1a562110fa156f1ad6944d372a910c31a42194a77396",
-   "modelDigest": "bb15f087321ef6e7bbc1a043bab0566ea77f89146bfcdd8f24176adfc5908e02",
+   "now": "1929e10b14f2662264e797b0c50666478dc01991f51efabcad2f368392ca8332",
+   "modelDigest": "198d7109ced259757ee2fabb897532d6695a7728b52f949ccd23ea94292686d4",
    "sources": {
     "IMG_2642.jpg": {
      "pixels": "e16093484f017742666ef21bfbe6c73a78e973d1a9a41d6e981e9cb47ff88a95"
@@ -748,7 +748,7 @@
    "limitations": "The height difference comes from the fence proportion. Nothing in the gate edit measures the level or the unphotographed returns.",
    "was": "61188a56b9a47a2e3a5fe83d039202378ab49e3005e83ac9cc6b6fea0aee3c5d",
    "now": "9765c0a0f84039d6c17802fa632fee7d617c715072c2fc9c30234a93df63dd15",
-   "modelDigest": "9a0493178cd226823d9e6c32c59c863797622edbeadce7efb404360ecc0f371e",
+   "modelDigest": "651750073ca4d19eedd3a016ae97e498e419f9205ae740165cd5dff42340c175",
    "sources": {
     "IMG_2188.jpg": {
      "pixels": "8c5fc716bb939f71217d536acf5becf67d7f73501c0ce5e25351f9984b99d371"
@@ -772,7 +772,7 @@
    "limitations": "No new stair count or depth measurement. Check the landing behind the planting.",
    "was": "715668a8c421f22ec27419247d4f806786f2db8a02765bf00e58a9f77cb0be34",
    "now": "8254fa89d04a81aaaea94b40a43b0b30d92eb349a82b193dba480dfd61e254f5",
-   "modelDigest": "905895d4df8855de45fd97bc9ac7930739c2b75cec6ea418676c0d007b118f07",
+   "modelDigest": "f607ac3c42dab09efa808a13ca381410db12d0b52ea563a1db6b862b54dd0548",
    "sources": {
     "IMG_2642.jpg": {
      "pixels": "e16093484f017742666ef21bfbe6c73a78e973d1a9a41d6e981e9cb47ff88a95"
@@ -799,7 +799,7 @@
    "limitations": "Assignment to edge 54, sill heights and projection depth are provisional. Later bays are obscured.",
    "was": "new",
    "now": "a36b8422da419990baeb8fdb47a9c67b5ece5f44f4338864baf1c4be7afdc262",
-   "modelDigest": "754a972cc5ccfeb8ad674dcfa4c93b1e02ae40aeee2a1a8c68224e5c10865e89",
+   "modelDigest": "b1e82282a65990ef2e472e587f29f0cade9eb8e9edfcf9197bc7de69980ffc79",
    "sources": {
     "IMG_2350.jpg": {
      "pixels": "71a196f499b2d1ea41de20837caff6e18263301f2004a85a5050fa22995fe2d7"
@@ -826,7 +826,7 @@
    "limitations": "The round shell shares the fronts fingerprint. The far-side intervals and the precise leaf angles cannot be read all the way around.",
    "was": "cf305dc0a55dae18320370e26d91340bbd31d1cd4426a493c7c8682022ae06eb",
    "now": "e6dcd2e8319ad4a587e8c9adafe691f7e1d2ffd3408f437c51b2776e85013a2d",
-   "modelDigest": "b7b74f43d8c7ae35e643dd06b25f3f86296d58c2034445d28dbbf97a8351f8f6",
+   "modelDigest": "58094a5c17e523969496a8247ec1aa0e60587dc9aeb5d3afc0e70d348d315798",
    "sources": {
     "IMG_2350.jpg": {
      "pixels": "71a196f499b2d1ea41de20837caff6e18263301f2004a85a5050fa22995fe2d7"
@@ -856,7 +856,7 @@
    "limitations": "One distant view leaves the recess depth, terrace and remaining bays uncertain.",
    "was": "new",
    "now": "8a7e25daf89aec019db772e7d3fa27e7ede75655eca262837bccb22d78f54e56",
-   "modelDigest": "d5729ffd0d8adf48517b01b1602254c43fb6fa8141d570d764c29acebfeccd07",
+   "modelDigest": "d912f3cacdb7118e32c6afbfd1c9192604d20975c8967b7592dac67b1a889e00",
    "sources": {
     "IMG_2349.jpg": {
      "pixels": "e78ef51ed07a92135e26f3b76ca5da247a598f1441914335179a7ae0efb63fb7"
@@ -877,7 +877,7 @@
    "limitations": "Eave projection remains approximate. The arch looks shallower in the oblique render and the adjacent bed discrepancy remains open.",
    "was": "b3f3ee63662c4f29dd250a294b49132c597ee47ffd1eac273f10fd8988158ec7",
    "now": "d54ddf1cce200015f46660ec64245fe0b9935558f497dbd371e2edf142200d42",
-   "modelDigest": "2f461cac94efb6bdc865988b1ea8906c6aaab08487f08006d449d5495e5e0543",
+   "modelDigest": "bf2235e93bd36a4db64f773961efe6a8b3b9a6c57776817478e98d8699786671",
    "sources": {
     "IMG_2635.jpg": {
      "pixels": "cc3fde0e9a9c1b2ed4651d7be8843de93b45b8b352b59e9d96048e5a7286491c"
@@ -909,7 +909,7 @@
    "limitations": "Perspective and the plinth hide the rear edge. Check the short return and the hedge foot against a tape.",
    "was": "ee17503806a18dbb066b12206844ed9ee587aa2b135179386fe43b56be80e601",
    "now": "c5ba9ba2463a582084b8e88342a2cbafea57640237a3533535bbf0d953de1ea2",
-   "modelDigest": "dc7ce759342c7706bf60e54c40f30c3dec0baafc7cca0c44a373f19cf7f2f102",
+   "modelDigest": "0650d1c8fd4a7a3ddf033e637ffb11aaf89d060f51dafbb7ec9343ae2e4cdc74",
    "sources": {
     "IMG_2642.jpg": {
      "pixels": "e16093484f017742666ef21bfbe6c73a78e973d1a9a41d6e981e9cb47ff88a95"
@@ -936,7 +936,7 @@
    "limitations": "The end distance and clipped width are provisional. The foliage masks the back of the kerb.",
    "was": "03fc9d9d589247df3efc3c4eb126e5b1743a7f8175985bf1ada15addd7d1c551",
    "now": "10ba65e752259adb81a62ec95dc8fac8f7d415e430e721a749d9124e0d963879",
-   "modelDigest": "c0477ff5009cdad7accea954ef0df4d3e785b9bdc3a9d24b2aabfd696536c2b1",
+   "modelDigest": "4fbb336c87a4993ba25e721acac003578f6972adc8b64ef9c7ec121e355175ca",
    "sources": {
     "IMG_2642.jpg": {
      "pixels": "e16093484f017742666ef21bfbe6c73a78e973d1a9a41d6e981e9cb47ff88a95"
@@ -963,7 +963,7 @@
    "limitations": "The comparison constrains a visible corner. It does not measure the whole flat roof or the hidden rear edge.",
    "was": "6d5cbd0e205679d5bf9ee1ef9b7552c022bf228d3d1d3b0ee70e074083faf5bd",
    "now": "ec7262df1d58c460309ebf942de8cdabbedc1b990967e5e67d8d1307c1ba11ce",
-   "modelDigest": "edd48d6b3a76da1160440fe7c29b7587b0b3ac426531275ff8f40b8560b9797f",
+   "modelDigest": "b1ecc749e3f1a661178d907ea8d5cf4fcbd2016d0b8abe55079c44ef259ca377",
    "sources": {
     "IMG_2635.jpg": {
      "pixels": "cc3fde0e9a9c1b2ed4651d7be8843de93b45b8b352b59e9d96048e5a7286491c"
@@ -990,7 +990,7 @@
    "limitations": "The north face and parapet depth remain hidden. The 0.25 m adjustment follows its neighbours.",
    "was": "69f104346884bf7682a71cc56cb9ae0934ec6bf9f09f0b868b9a9556aced5953",
    "now": "acf817c8500864cc538276f15496957a801bdc8b49c922cb4abba24b4767c24c",
-   "modelDigest": "182d6ec3501a9b7c0267ec099021543d7115d7f329a9f2ced3c43fb75d3b7bb2",
+   "modelDigest": "4919e96402c3a6dcd9cc9deec76a52a58bf6b683f36c01c597776d53ff6892e6",
    "sources": {
     "IMG_2349.jpg": {
      "pixels": "e78ef51ed07a92135e26f3b76ca5da247a598f1441914335179a7ae0efb63fb7"
@@ -1014,7 +1014,7 @@
    "limitations": "The far half of the balcony and projection below it are partly concealed.",
    "was": "11e0a84e324f6108696e2c6bb5f2356bdeef0a0fb93572507b3a177571487cb0",
    "now": "9bdeddd2d8d7f995e878ed7fa835594f2c450b00abd295eaeec44d26f4224033",
-   "modelDigest": "8d0e90e5e2e154cfed202236320c680e9f3b04cd6dd53e5020ac1ea782f08989",
+   "modelDigest": "35eff892c4736cafed3703fc1284a56e3c59085f1e8157c66ff02844d67f8100",
    "sources": {
     "IMG_2349.jpg": {
      "pixels": "e78ef51ed07a92135e26f3b76ca5da247a598f1441914335179a7ae0efb63fb7"
@@ -1041,7 +1041,7 @@
    "limitations": "The extension is absent from the registry outline. Its depth and the side door need a closer view. Keep the footprint finding open.",
    "was": "8237e4cf32383c91bc8e81d92fd724f1c61eb21ee32248442ce44669cdec5a35",
    "now": "ee5f49f20037a72e0618cb2944e44b0e5a60d3e71eb8ec787e5354407d7480e2",
-   "modelDigest": "a525012038556cbf2475d9f9a5d5d2aa8ebcecb01d374515b77b71b8965ae2eb",
+   "modelDigest": "4b58d2aa19c820731152ce00adb137629e41310c2a5f812208879d051ac5d2ae",
    "sources": {
     "IMG_2188.jpg": {
      "pixels": "8c5fc716bb939f71217d536acf5becf67d7f73501c0ce5e25351f9984b99d371"
@@ -1070,7 +1070,7 @@
    "limitations": "The chimney cap height is estimated. The unresolved difference between the surveyed grade and the photographic lawn level remains.",
    "was": "3bc7c8c80133bb81eff76e6c038ed97b8a1812a2d13422af432722722da04c08",
    "now": "633b0f44db273cd4191589a911e7c20a4d9fc7ffb76939fa99dceaf6682e064e",
-   "modelDigest": "a26472992a265aa8bf27477d68a1f92730cb14fefa4d41f66b960162cd7ddd1d",
+   "modelDigest": "3c55953aa91c147ad3d4336bfeaba9c9d535e9b515187e727db55af7b8719dda",
    "sources": {
     "IMG_2635.jpg": {
      "pixels": "cc3fde0e9a9c1b2ed4651d7be8843de93b45b8b352b59e9d96048e5a7286491c"
@@ -1099,7 +1099,7 @@
    "limitations": "The roof pitch and distance to the rear ridge are foreshortened.",
    "was": "5074aeba49cdbfb2680d012adc8686f98154573fa101a4f0b0cf81f333e73649",
    "now": "a0603a812abcb8f115da7e78ed24109bcbe5d6bff427c25199eb0342017c5149",
-   "modelDigest": "527908d07372a3c0bd74532284f7635d30bcdad61bb864eccf749c858b18e7cf",
+   "modelDigest": "70b3bddd8dd9f37bf6044a92f908a2e7a494fb79b849051f41bce5314fbe65b2",
    "sources": {
     "IMG_2635.jpg": {
      "pixels": "cc3fde0e9a9c1b2ed4651d7be8843de93b45b8b352b59e9d96048e5a7286491c"
@@ -1121,13 +1121,16 @@
    "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
    "status": "awaiting-field-correction",
    "correctionRequest": "south-pool-gate-kerbs",
-   "basis": "Use the short return on the deck side and the edge of the lawn to position the second lamp.",
-   "comparison": "The green post with a cream cap stands beyond the pool-side hedge in L3W, opposite the curved bank as in IMG_2645 and IMG_3033. It stands clear of the paved centre in L3G.",
-   "limitations": "The distance to the hedge and deck edge is estimated. The sign partly hides the pair in the photos.",
+   "basis": "Use the lawn behind the north hedge and low return, on the house side of the wall. Check concealment from the gate with IMG_2642.",
+   "comparison": "The pool-side post stands behind the short return in the reverse views IMG_2645 and IMG_3033. The clipped hedge screens its cap in L3G, leaving the paving and lawn clear as in IMG_2642.",
+   "limitations": "Occlusion constrains the side of the wall but leaves the depth and spacing to the grille house uncertain.",
    "was": "new",
-   "now": "888010902e6c0b265fa241d70729292da2b29d56397c968215351851ee44ee9b",
-   "modelDigest": "6db8fef7a7fff6e5231d9deb2f3be6eed2f473fb290657792993cf3e17782407",
+   "now": "cbb5b3113184ecb5f10e111757a28aac124320957d1dc2880d6b12fe7f814034",
+   "modelDigest": "566531dab78b1e0b9a58d6895198622d3d92d835d9690c70942266a602d69177",
    "sources": {
+    "IMG_2642.jpg": {
+     "pixels": "e16093484f017742666ef21bfbe6c73a78e973d1a9a41d6e981e9cb47ff88a95"
+    },
     "IMG_2645.jpg": {
      "pixels": "b560cd216072326eca93757376926612ac3708a2a99ed52ff03477c3b5a8d6a6"
     },
@@ -1150,7 +1153,7 @@
    "limitations": "The lamp base is hidden by flowers in the close view and the depth remains approximate.",
    "was": "new",
    "now": "1fa96952354106ccd5947dd07225e51c31d1be2252d1c8ad2acc479aa99fdc3c",
-   "modelDigest": "89152023c3b3545d11dccecd28618644e84045e5d86fcc4f32fc7243a556e62d",
+   "modelDigest": "5a9ea816c7077735e1aa5a2248ecef82534524874f1105d6a1d1bb75ae1eb441",
    "sources": {
     "IMG_2645.jpg": {
      "pixels": "b560cd216072326eca93757376926612ac3708a2a99ed52ff03477c3b5a8d6a6"
@@ -1172,12 +1175,12 @@
    "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
    "status": "awaiting-field-correction",
    "correctionRequest": "south-pool-paseo-planting",
-   "basis": "Set the dark bollard in the grass on the public side of the cactus hedge.",
-   "comparison": "The small lamp on the open strip in L3G corresponds to the one beyond the cactus in IMG_2642 and IMG_2644. IMG_3034 shows its pale cap against the hedge, partly hidden in L3E.",
-   "limitations": "The foot position and cap dimensions are estimated from oblique views.",
+   "basis": "Use the estimated intersection of the IMG_3034 and IMG_2642 bearings on the open strip beyond the cactus.",
+   "comparison": "The post is visible beyond the hedge from L3G, as in IMG_2642 and IMG_2644. Its cap is partly obscured by foreground planting in L3E compared with IMG_3034.",
+   "limitations": "The gate camera is weak. The distance to the hedge and cap dimensions need a closer side view.",
    "was": "new",
-   "now": "368e6d62d23585ac474fc083b3af16810e34f89f53e94f2cf7b3409aa4d482e7",
-   "modelDigest": "afb6a01a8fb6760ef11a4ede412724d78590b29d99ffdeccd02a677132e48194",
+   "now": "0dd3d6c58a42bf0e05a8771525dc42346c17edb81589b05193f9c3f4701775b3",
+   "modelDigest": "83b200834ba330b959c6075efca3d9a6b6a821083f66e7de880967f68f24ca1e",
    "sources": {
     "IMG_2642.jpg": {
      "pixels": "e16093484f017742666ef21bfbe6c73a78e973d1a9a41d6e981e9cb47ff88a95"
@@ -1199,12 +1202,12 @@
    "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
    "status": "awaiting-field-correction",
    "correctionRequest": "south-pool-east-row-square-on",
-   "basis": "Open one upper and two lower bays using the existing post spacing, retaining closed centre pairs.",
-   "comparison": "L3E shows the dark recess next to the central pair seen in IMG_3034. The seaward upper panel folds away as in IMG_2644, where the glazing is exposed.",
+   "basis": "Open the upper seaward bay and the two lower outer bays about their outside stiles, with slats on both faces of each leaf.",
+   "comparison": "The two oblique lawn views now show solid louvres on both halves of each swung pair. The recess beside the centre pair matches IMG_3034 and the open upper bay reveals glazing as in IMG_2644.",
    "limitations": "The photos show different visits. The simultaneous state and opening angles are illustrative.",
    "was": "new",
    "now": "7ab5f63e639b5352167887601ae28d0ce41f0ec5d69bf8ef643d8a2aed14d235",
-   "modelDigest": "8d1295f2d7213a045ebd06701a6fc311cf057685e25420e137977471f31c1d33",
+   "modelDigest": "2905bd1244fd25a6e2fd7d5e945e0b39dd0fc09065c89a6b85b1aa007ed17a8c",
    "sources": {
     "IMG_2644.jpg": {
      "pixels": "210c7a2ca38b633422a699652aa1d9ceb0b5c4ed4d2fd34c53b3607a3b020878"
@@ -1228,7 +1231,7 @@
    "limitations": "The single distant photo cannot determine the setback or spread. The top appears slightly lower than the photograph.",
    "was": "new",
    "now": "f8a7298e21e59e0ea16936e6eb45da9ee42978e9333e176ced625ad3c1be7729",
-   "modelDigest": "35a15b68f3e6ac6d1848056fb0a9f4e9965a5aed68f4b4a22724fc68179ce647",
+   "modelDigest": "50fe0a1cd68d7f59f412032f41308fa66b0db0ddcbab4395172c245fc20c0b49",
    "sources": {
     "IMG_2349.jpg": {
      "pixels": "e78ef51ed07a92135e26f3b76ca5da247a598f1441914335179a7ae0efb63fb7"
@@ -1244,12 +1247,12 @@
    "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
    "status": "awaiting-field-correction",
    "correctionRequest": "south-pool-paseo-planting",
-   "basis": "Keep three tall stems and the low rosette on the inside of the fence, spreading the stems along the wire.",
-   "comparison": "In L3G the heads stand beyond the cactus as in IMG_2642 and IMG_2643. IMG_2644 and IMG_2350 show the clump between the hedge and wire. In L3E more of the upper shutters are exposed after shifting the roots towards the fence.",
-   "limitations": "Some leaves still cross the outermost turret bay. The stems disappear into planting in the photos and their spacing is provisional.",
+   "basis": "Follow the inside of the wire fence away from the tower. Use the clear right-hand bays and absent crown in IMG_3034, whose held-out error is 0.18 m, to constrain the near end of the planting.",
+   "comparison": "L3E now shows unobstructed turret bays. The projected crown is wholly beyond the right edge of IMG_3034. From the lawn the clump is beyond the turret as in IMG_2350. IMG_2643 and IMG_2644 show the fork above a low rosette. At L3G the cactus masks most of the clump, unlike IMG_2642.",
+   "limitations": "The weak IMG_2642 camera places the yucca to the right of the light. Following that bearing would conflict with the fence or the better controlled IMG_3034 view. Root spacing and the extent along the fence remain estimates.",
    "was": "new",
-   "now": "80d86f22309e1840749695ca7a7b382c955852ab89a6d75002101a2a6123b2be",
-   "modelDigest": "ddc038ac62c5c40e8370e2a5b6a62972c5d4e005e85f28d112599f8cde89102f",
+   "now": "d3a5afbce732e2ced70a12ee953b74eeb54ac892490ec430576d37dc1d1b4fa9",
+   "modelDigest": "d9dd9436d0fbbdc86013c482e70eaaf3842aa4f07c36354ec4f0929c04f80750",
    "sources": {
     "IMG_2350.jpg": {
      "pixels": "71a196f499b2d1ea41de20837caff6e18263301f2004a85a5050fa22995fe2d7"
@@ -1262,6 +1265,9 @@
     },
     "IMG_2644.jpg": {
      "pixels": "210c7a2ca38b633422a699652aa1d9ceb0b5c4ed4d2fd34c53b3607a3b020878"
+    },
+    "IMG_3034.jpg": {
+     "pixels": "7290fe963b4e722dfa5e35067d52928bbb80c470da7272c1aea51612d26bbb06"
     }
    },
    "openFindings": []
@@ -1279,7 +1285,7 @@
    "limitations": "The angle, width and hedge clearance are estimates. The cropped photographs do not establish a full furniture set.",
    "was": "new",
    "now": "03a2f04c69d0102fbd91e065646d1e419713dc0e05d962c18698e9086bf99a46",
-   "modelDigest": "56b8436ac2d0acc40681eec989df95ffb32ff7194a139c8fc6433b399645fe6d",
+   "modelDigest": "8c8a2327a3773e916a46ede7e0cc80edd950cf8705506de9c2aa9ef3a3b4b8b7",
    "sources": {
     "IMG_2350.jpg": {
      "pixels": "71a196f499b2d1ea41de20837caff6e18263301f2004a85a5050fa22995fe2d7"
@@ -1303,7 +1309,7 @@
    "limitations": "The seat width and rotation are approximate because the end of the frame is outside the image.",
    "was": "new",
    "now": "bf43b5ee1cc4ff094c02aa38a18f571b6a9f0275cba3001dbfc90554c6b4bbda",
-   "modelDigest": "29c2b9c2ae852dbc54b1bd22469c88c590c342901f709aab37b4a63638fa3c3d",
+   "modelDigest": "e120c95236950db6a1ce4e7bb18e1da20a6f80c99640692339b78ef382d3c5c0",
    "sources": {
     "IMG_2645.jpg": {
      "pixels": "b560cd216072326eca93757376926612ac3708a2a99ed52ff03477c3b5a8d6a6"

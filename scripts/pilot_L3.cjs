@@ -59,7 +59,7 @@ const assert = require("node:assert/strict");
       const { kerb } = layout.arcadeBed;
       const path = [
         passageAt(-12.5, 0), // on the asphalt, so the walk crosses the ramp foot
-        passageAt(length + kerb.apronLength, 0),
+        passageAt(length + kerb.throatLength, 0),
         [-91.3, 199.5],
         [-91, 197],
         [-89, 196],
@@ -178,10 +178,76 @@ const assert = require("node:assert/strict");
           if (end(tip, 1).distanceTo(crown.localToWorld(centre)) > 0.001) failures.push(["crown", id]);
         }
       }
+      // Project the actual leaf tips, not just the root. The well-controlled
+      // IMG_3034 shows the full right-hand bay and no yucca anywhere in frame.
+      const { Euler, MathUtils, Quaternion } = await import("/node_modules/three/build/three.module.js");
+      const { default: poses } = await import("/data/photo_poses.json");
+      const photo = poses.photos["IMG_3034.jpg"], camera = photo.solved.pose;
+      const rad = MathUtils.degToRad;
+      const rotation = new Euler(rad(camera.pitch), -rad(camera.yaw), rad(camera.roll), "YXZ");
+      const inverse = new Quaternion().setFromEuler(rotation).invert();
+      let leftmost = Infinity;
+      for (const stem of objects.getObjectByName("paseo-yucca").children) {
+        const crown = stem.getObjectByName("dragon-tree-leaves");
+        const v = crown.geometry.attributes.position;
+        for (let j = 0; j < v.count; j++) {
+          const c = crown.localToWorld(new Vector3().fromBufferAttribute(v, j))
+            .sub(new Vector3(camera.x, camera.y, camera.z)).applyQuaternion(inverse);
+          if (c.z < 0) leftmost = Math.min(leftmost, photo.image[0] / 2 - camera.f * c.x / c.z);
+        }
+      }
+      if (!Number.isFinite(leftmost) || leftmost <= photo.image[0]) failures.push(["yucca in IMG_3034", leftmost]);
+
+      // Every swung leaf has two panes. Cast from just behind each front
+      // face towards its reverse, so a one-sided plane cannot pass.
+      const { default: fronts } = await import("/data/south_pool_fronts.json");
+      const { turret } = fronts;
+      const louvres = w.group.getObjectByName("front:" + turret.building + ":louvre");
+      const { position, normal } = louvres.geometry.attributes;
+      const panes = { lower: 0, upper: 0 };
+      for (let j = 0; j < position.count; j += 6) {
+        const centre = new Vector3().fromBufferAttribute(position, j)
+          .lerp(new Vector3().fromBufferAttribute(position, j + 4), 0.5);
+        if (Math.hypot(centre.x - turret.centre[0], centre.z - turret.centre[1]) > turret.radius + 1) continue;
+        const direction = new Vector3().fromBufferAttribute(normal, j);
+        const probe = new Raycaster(centre.clone().addScaledVector(direction, -0.03), direction, 0, 0.02);
+        if (probe.intersectObject(louvres).length) panes[centre.y > 3 ? "upper" : "lower"]++;
+      }
+      // Two lower bays and one upper, each with two leaves, two panes and two faces.
+      if (panes.lower !== 16 || panes.upper !== 8) failures.push(["open louvre faces", panes]);
+
+      const gate = southViews.find(v => v.id === "L3G");
+      const northHedge = w.group.getObjectByName("front-plant:west-gate-hedge-north");
+      const lamp = objects.getObjectByName("arcade-light-pool");
+      const origin = new Vector3(gate.x, gate.y, gate.z);
+      for (const y of [0.15, 0.35, 0.51]) {
+        const d = lamp.localToWorld(new Vector3(0, y, 0)).sub(origin);
+        const probe = new Raycaster(origin, d.clone().normalize(), 0, d.length());
+        if (!probe.intersectObject(northHedge, true).length) failures.push(["lamp visible from gate", y]);
+      }
+
+      // Step down the two broad flags at three places across the opening.
+      const { steps } = layout.arcadeBed;
+      const edges = [steps.upperEdge, steps.lowerEdge, steps.toe];
+      for (const t of [0.32, 0.5, 0.75]) {
+        const line = edges.map(([a, b]) => a.map((v, i) => v + (b[i] - v) * t));
+        for (let i = 0; i < 2; i++) {
+          const [s, q] = line[i];
+          const [ds, dq] = line[i+1].map((v, j) => v - line[i][j]);
+          const probe = (offset) => passageAt(length + s + offset * ds, q + offset * dq);
+          const drop = w.groundY(...probe(-0.02)) - w.groundY(...probe(0.02));
+          if (Math.abs(drop - steps.rise) > 0.01) failures.push(["riser", t, i, drop]);
+          for (let j = 0; j < 10; j++) {
+            const p = probe((j + 0.5) / 10), seen = hit(...p);
+            if (seen?.object.name !== "gate-apron" || !w.walkable(...p) ||
+                Math.abs(seen.point.y - w.groundY(...p)) > 0.012) failures.push(["tread", t, i, j, seen?.object.name]);
+          }
+        }
+      }
       const returns = w.group.children.filter(o => o.name === "rounded-return");
       for (const side of [-1, 1]) {
         const hedge = w.group.getObjectByName("front-plant:west-gate-hedge-" + (side < 0 ? "north" : "sea"));
-        for (let d = 0.1; d < kerb.apronLength - 0.25; d += 0.1) {
+        for (let d = 0.1; d < kerb.throatLength - 0.25; d += 0.1) {
           const [x, z] = passageAt(length + d, side * 1.19);
           ray.ray.origin.set(x, 10, z);
           if (!ray.intersectObjects(returns, false).length || w.walkable(x, z) ||
@@ -240,7 +306,7 @@ const assert = require("node:assert/strict");
       }
       if (transfer > 0.025) failures.push(["Jorge step", transfer]);
       return {
-        samples, outside, transfer, objects: garden.length,
+        samples, outside, transfer, objects: garden.length, leftmost, panes,
         maxStep,
         maxError,
         footStep,
