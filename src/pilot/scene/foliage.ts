@@ -9,6 +9,7 @@ import { gateHedges, patioHedges, patioShrubs, patioTrees } from "../areas/MP1/p
 import { benchPlants } from "../areas/MP2/gate";
 import { poolWestFront, westVines } from "../areas/MP1/westFronts";
 import * as northSides from "../areas/NP2/plan";
+import { hedge as isabelHedge } from "../areas/NP4/plan";
 import walls from "../../../data/lane_walls.json";
 import junction from "../../../data/elena_junction_details.json";
 import north from "../../../data/elena_north.json";
@@ -5644,7 +5645,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   {
     // IMG_3168: clipped by hand, with rounded shoulders and leaf to the ground. Leaves grow on every face of the core.
     const leaf = mulberry32(31681);
-    for (const { from, to, height, depth } of northSides.hedges) {
+    for (const { from, to, height, depth } of [...northSides.hedges, isabelHedge]) {
       const len = Math.hypot(to[0] - from[0], to[1] - from[1]), ux = (to[0] - from[0]) / len, uz = (to[1] - from[1]) / len;
       const [cx, cz] = [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2];
       const half = new THREE.Vector3(len / 2, height / 2, depth / 2), round = 0.2;

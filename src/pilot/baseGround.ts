@@ -92,7 +92,8 @@ export async function extendGround(id: RegionId, world: Build) {
   const fallback = (x: number, z: number) =>
     groundRegion(x, z, id, 0.85) === id && !world.reserved?.(x, z) && allows(x, z) && clearScene(x, z);
   world.walkable = (x, z) => permitted(x, z) && (authored(x, z) || fallback(x, z));
-  world.onBase = (x, z) => !authored(x, z) && permitted(x, z) && fallback(x, z);
+  const floored = (x: number, z: number) => authored(x, z) || !!world.ownFloor?.(x, z);
+  world.onBase = (x, z) => !floored(x, z) && permitted(x, z) && fallback(x, z);
   world.canStep = (x, z, nx, nz) => {
     if (authored(x, z) && authored(nx, nz)) return true;
     return Math.abs(world.groundY(x, z) - world.groundY(nx, nz)) <= MAX_GROUND_STEP;
@@ -104,13 +105,13 @@ export async function extendGround(id: RegionId, world: Build) {
   // Continue terrain under blocked cells so one wall cannot lift the mesh
   // to the default height of a distant authored floor.
   world.terrainY = (x, z) => {
-    if (authored(x, z)) return originalY(x, z);
+    if (floored(x, z)) return originalY(x, z);
     const y = groundHeight(x, z);
     // Approach the local datum of the nearest authored edge from the
     // unbuilt side. Never modify stair treads or a survey step in Base.
     for (const r of [0.1, 0.3, 0.6, 0.9, 1.2]) {
       for (const [dx, dz] of [[r, 0], [-r, 0], [0, r], [0, -r]]) {
-        if (!authored(x + dx, z + dz)) continue;
+        if (!floored(x + dx, z + dz)) continue;
         const edge = originalY(x + dx, z + dz);
         // The Guillermo planter separates the high lane from the lower
         // flight. A sample across that drop must never lift a stair tread.

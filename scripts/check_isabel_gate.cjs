@@ -1,0 +1,163 @@
+/** Calle Isabel's gate at the north pool (src/pilot/areas/NP4): things rest on something, do not run through each other, and leave the way open.
+ * PILOT_BASE=http://127.0.0.1:4731 node scripts/check_isabel_gate.cjs
+ * Builds the real meshes and walking map without a GPU. */
+const assert = require("node:assert/strict");
+const { chromium } = require("playwright");
+
+(async () => {
+  const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE });
+  try {
+    const page = await browser.newPage();
+    await page.route("**/ground-test", (r) => r.fulfill({ contentType: "text/html", body: "<!doctype html><body></body>" }));
+    await page.goto((process.env.PILOT_BASE || "http://127.0.0.1:4731") + "/ground-test");
+    const result = await page.evaluate(async () => {
+      const [{ measureWorld }, plan, { toWorld, toLocal }, { Player }, { insideBoundary }, { MAX_GROUND_STEP }, T] = await Promise.all([
+        import("/scripts/boundary_world.ts"), import("/src/pilot/areas/NP4/plan.ts"), import("/src/pilot/util/geom.ts"),
+        import("/src/pilot/camera/player.ts"), import("/src/pilot/baseGround.ts"), import("/src/base-walk.ts"), import("/node_modules/three/build/three.module.js")]);
+      const { world } = await measureWorld("elena");
+      const { gate, wall, opening, bed, steps, patioY, low, LANE } = plan, faults = [], counts = {};
+      const G = (s, c) => toWorld(gate, s, c), W = (s, c) => toWorld(wall, s, c), near = (n) => +n.toFixed(2);
+      const group = world.group.getObjectByName("NP4-isabel-gate");
+      const part = (name) => { const mesh = world.group.getObjectByName("NP4-" + name); mesh.updateWorldMatrix(true, false); return mesh; };
+
+      // 1. Walk from the pool path through the gate into the lane and back, then round by the lawn, with the visitor's controller.
+      const mid = opening.width / 2;
+      const line = [[-171, 11.6], [-166.5, 10.8], G(mid, 1.6), G(mid, 0), G(mid, -2), G(1, -5), G(0.9, -9.4)];
+      const side = [[-171, 11.6], [-166.5, 11], [-165, 14], [-165, 16.3]];
+      const player = new Player(world);
+      for (const route of [line, line.slice().reverse(), side]) {
+        player.teleport(...route[0], 0, 0);
+        let last = world.groundY(...route[0]);
+        for (const [x, z] of route.slice(1)) {
+          let i = 0;
+          for (; i < 300 && Math.hypot(player.x - x, player.z - z) > 0.12; i++) {
+            player.yaw = Math.atan2(x - player.x, player.z - z);
+            player.update(0.05, { move: { x: 0, y: 1 }, run: false, crouch: false, lookDX: 0, lookDY: 0 }, 0);
+            const y = world.groundY(player.x, player.z);
+            if (Math.abs(y - last) > MAX_GROUND_STEP) faults.push(["step", near(player.x), near(player.z), near(y - last)]);
+            if (!insideBoundary(player.x, player.z)) faults.push(["outside the walkable boundary", near(player.x), near(player.z)]);
+            if (world.onBase(player.x, player.z)) faults.push(["on the aerial sheet", near(player.x), near(player.z)]);
+            last = y;
+          }
+          if (i === 300) { faults.push(["stuck", near(player.x), near(player.z), "before", near(x), near(z)]); break; }
+        }
+      }
+      // Clear width through the gate. A visitor's centre keeps `radius` from each side, measured on a plain wall.
+      const free = (c) => { let n = 0; for (let s = -0.3; s < 2.2; s += 0.02) if (world.walkable(...G(s, c))) n += 0.02; return n; };
+      let radius = 0;
+      while (radius < 1 && !world.walkable(...G(-0.0 + radius, -2.2))) radius += 0.01;
+      counts.radius = near(radius);
+      counts.narrowest = near(Math.min(...[0.1, 0, -0.1, -0.3, -0.5, -0.7, -1.5].map(free)) + 2 * radius);
+      if (counts.narrowest < 0.9) faults.push(["narrow", counts.narrowest]);
+      // The garden is one floor at one level, and every open cell in it is inside the boundary.
+      counts.cells = 0;
+      for (let x = -178; x < -151; x += 0.25) for (let z = -1; z < 29.5; z += 0.25) {
+        if (!plan.gardenFloor(x, z) || !world.walkable(x, z)) continue;
+        counts.cells++;
+        if (!insideBoundary(x, z)) faults.push(["open outside the walkable boundary", x, z]);
+        if (world.onBase(x, z)) faults.push(["on the aerial sheet", x, z]);
+        if (Math.abs(world.groundY(x, z)) > 0.02 && z < 21) faults.push(["floor height", x, z, near(world.groundY(x, z))]);
+      }
+      // Walls, leaves, bed, steps and the private patio are closed.
+      const solid = { "left pier": G(-0.1, 0), "right pier": G(opening.width + 0.1, 0), "left leaf": G(0.04, -0.35), "right leaf": G(opening.width - 0.04, -0.35),
+        "lane wall": G(-0.1, -1.6), "low wall": G(2.1, 0), bed: W(3.3, 0.2), steps: W(3.8, 0.8), patio: W(2.4, 1.2), door: W(1.8, 0.1), "garden wall": W(2.9, -0.1) };
+      for (const [name, p] of Object.entries(solid)) if (world.walkable(...p)) faults.push(["leak", name]);
+
+      // 2. Paving drawn where it is walked, at the walked height.
+      const ray = new T.Raycaster(), floors = ["stone", "margin"].map(part);
+      floors.forEach((m) => { m.material.side = T.DoubleSide; });
+      for (let s = -0.6; s < 2; s += 0.2) for (let c = -9.6; c < 1.6; c += 0.2) {
+        const [x, z] = G(s, c);
+        if (!world.walkable(x, z) || (c > 0 && s > 1.4)) continue; // the older path stone takes over beside the east house
+        ray.set(new T.Vector3(x, 1.5, z), new T.Vector3(0, -1, 0));
+        const hit = ray.intersectObjects(floors, false)[0];
+        if (!hit || Math.abs(hit.point.y - world.groundY(x, z)) > 0.03 || hit.face.normal.y < 0.9) faults.push(["floor", near(s), near(c), hit && near(hit.point.y)]);
+      }
+
+      // 3. Grounding. Each connected piece touches the ground or another grounded piece, and the creeper runs from soil to wall top.
+      const pieces = [];
+      for (const name of ["white", "iron", "clay", "door", "trunks"]) {
+        const g = part(name).geometry, pos = g.getAttribute("position"), index = g.index.array, ids = new Map(), parent = [];
+        const find = (i) => { while (parent[i] !== i) i = parent[i] = parent[parent[i]]; return i; };
+        const key = (i) => [pos.getX(i), pos.getY(i), pos.getZ(i)].map((v) => Math.round(v * 500)).join();
+        const id = Array.from({ length: pos.count }, (_, i) => { const k = key(i); if (!ids.has(k)) { ids.set(k, parent.length); parent.push(parent.length); } return ids.get(k); });
+        for (let i = 0; i < index.length; i += 3) for (const j of [1, 2]) parent[find(id[index[i]])] = find(id[index[i + j]]);
+        const boxes = new Map();
+        for (let i = 0; i < pos.count; i++) {
+          const root = find(id[i]), [s, c] = toLocal(name === "trunks" || name === "door" ? wall : gate, pos.getX(i), pos.getZ(i));
+          if (!boxes.has(root)) boxes.set(root, { name, box: new T.Box3(), world: new T.Box3() });
+          const b = boxes.get(root);
+          b.box.expandByPoint(new T.Vector3(s, pos.getY(i), c));
+          b.world.expandByPoint(new T.Vector3(pos.getX(i), pos.getY(i), pos.getZ(i)));
+        }
+        pieces.push(...boxes.values());
+      }
+      counts.pieces = pieces.length;
+      const grounded = new Set(pieces.filter((p) => p.box.min.y <= 0.03));
+      const soil = part("soil"), dirt = soil.geometry.getAttribute("position").getY(0);
+      for (const p of pieces) if (p.name === "trunks" && p.box.min.y < dirt && p.box.min.x > bed.s[0] && p.box.max.x < bed.s[1] && p.box.min.z > 0 && p.box.max.z < bed.deep) grounded.add(p);
+      counts.roots = [...grounded].filter((p) => p.name === "trunks").length;
+      if (counts.roots < 2) faults.push(["creeper has no root in the bed", counts.roots]);
+      const touches = (a, b) => a.clone().expandByScalar(0.012).intersectsBox(b);
+      for (let queue = [...grounded]; queue.length;) {
+        const q = queue.pop();
+        // Two pieces in one frame compare there, where their boxes are tight. A stem only counts on another stem.
+        for (const p of pieces) if (!grounded.has(p) && (p.name !== "trunks" || q.name === "trunks")) {
+          const same = (p.name === "trunks" || p.name === "door") === (q.name === "trunks" || q.name === "door");
+          if (same ? touches(p.box, q.box) : touches(p.world, q.world)) { grounded.add(p); queue.push(p); }
+        }
+      }
+      for (const p of pieces) if (!grounded.has(p)) faults.push(["floating", p.name, ...p.world.getCenter(new T.Vector3()).toArray().map(near)]);
+      const stems = pieces.filter((p) => p.name === "trunks").map((p) => p.box);
+      if (Math.max(...stems.map((b) => b.max.y)) < plan.wallTop + 0.3) faults.push(["creeper stops short of the wall top"]);
+      const leaves = part("leaves"), m = new T.Matrix4(), v = new T.Vector3();
+      counts.leaves = leaves.count;
+      for (let i = 0; i < leaves.count; i += 7) {
+        leaves.getMatrixAt(i, m); v.setFromMatrixPosition(m);
+        const [s, c] = toLocal(wall, v.x, v.z), q = new T.Vector3(s, v.y, c);
+        if (!stems.some((b) => b.distanceToPoint(q) < 0.12)) { faults.push(["leaf off its branch", near(s), near(v.y), near(c)]); break; }
+      }
+
+      // 4. Overlap between separately placed things, as plan rings; and older props inside the new masonry.
+      const box = (f, s, c) => [[s[0], c[0]], [s[1], c[0]], [s[1], c[1]], [s[0], c[1]]].map((p) => toWorld(f, ...p));
+      const W0 = opening.width, D = opening.deep;
+      const placed = { bed: box(wall, bed.s, [0, bed.deep]), steps: box(wall, steps.s, [steps.c[0] + 0.01, steps.c[1]]), "left pier": box(gate, [-0.2, 0], D), "right pier": box(gate, [W0, W0 + 0.2], D),
+        "left leaf": box(gate, [0.02, 0.06], [-opening.leaf, -0.02]), "right leaf": box(gate, [W0 - 0.06, W0 - 0.02], [-opening.leaf, -0.02]),
+        "low wall": box(gate, [W0 + 0.2, low.to], [-0.08, 0.08]), hedge: (() => { const { from: a, to: b, depth } = plan.hedge, l = Math.hypot(b[0] - a[0], b[1] - a[1]), x = ((b[1] - a[1]) / l) * depth / 2, z = (-(b[0] - a[0]) / l) * depth / 2; return [[a[0] + x, a[1] + z], [b[0] + x, b[1] + z], [b[0] - x, b[1] - z], [a[0] - x, a[1] - z]]; })(),
+        cover: Array.from({ length: 12 }, (_, i) => [plan.cover.at[0] + plan.cover.r * Math.cos(i * Math.PI / 6), plan.cover.at[1] + plan.cover.r * Math.sin(i * Math.PI / 6)]) };
+      const apart = (a, b) => [a, b].some((r) => r.some((p, i) => { const q = r[(i + 1) % r.length], n = [p[1] - q[1], q[0] - p[0]], l = Math.hypot(...n), d = (o) => o.map((e) => (e[0] * n[0] + e[1] * n[1]) / l); const x = d(a), y = d(b); return Math.max(...x) < Math.min(...y) + 0.005 || Math.max(...y) < Math.min(...x) + 0.005; }));
+      const clash = (list) => list.flatMap(([n, a], i) => list.slice(i + 1).filter(([, b]) => !apart(a, b)).map(([k]) => ["overlap", n, k]));
+      faults.push(...clash(Object.entries(placed)));
+      const shapes = pieces.filter((p) => ["white", "iron"].includes(p.name)), strangers = {};
+      const own = (o) => o && (o === group || own(o.parent)), w = new T.Matrix4();
+      world.group.traverse((o) => {
+        if (!o.isMesh || !o.geometry || own(o) || !/tree|palm|trunk|pot|chair|table|lounger|lamp|yucca|NP2|awning/i.test(o.name)) return;
+        o.updateWorldMatrix(true, false);
+        const pos = o.geometry.getAttribute("position");
+        for (let k = 0; k < (o.isInstancedMesh ? o.count : 1); k++) {
+          if (o.isInstancedMesh) { o.getMatrixAt(k, w); w.premultiply(o.matrixWorld); } else w.copy(o.matrixWorld);
+          for (let i = 0; i < pos.count; i += o.isInstancedMesh ? pos.count : 1) {
+            v.fromBufferAttribute(pos, i).applyMatrix4(w);
+            if (v.x < -166 || v.x > -151 || v.z < -2 || v.z > 11) continue;
+            const [s, c] = toLocal(gate, v.x, v.z), q = new T.Vector3(s, v.y, c);
+            if (shapes.some((p) => p.box.max.x - p.box.min.x < 3 && p.box.clone().expandByScalar(-0.03).containsPoint(q))) strangers[o.name] = (strangers[o.name] || 0) + 1;
+          }
+        }
+      });
+      for (const [name, n] of Object.entries(strangers)) faults.push(["runs through the masonry", name, n]);
+
+      // This world's renderer skips plain three.js materials without a word.
+      group.traverse((o) => { if (o.isMesh && !Object.hasOwn(o.material, "onBeforeCompile")) faults.push(["not drawn: use pilotMaterial", o.name]); });
+
+      // 5. The checks can fail: a lifted piece floats, a shifted bed overlaps, a shut gate is not wide enough.
+      const lifted = new T.Box3(new T.Vector3(0, 5, 0), new T.Vector3(0.1, 5.1, 0.1));
+      const moved = box(wall, [bed.s[0], bed.s[1]], [0.3, 0.3 + bed.deep]);
+      if (pieces.some((p) => touches(lifted, p.box)) || !clash([...Object.entries(placed), ["shifted bed", moved]]).some((c) => c[1] === "steps") || LANE.width < W0) faults.push(["negative control"]);
+      return { counts, faults };
+    });
+    console.log(JSON.stringify(result.counts));
+    for (const f of result.faults.slice(0, 40)) console.log("  ", ...f);
+    assert.equal(result.faults.length, 0, `${result.faults.length} faults at the Isabel gate`);
+    console.log("Calle Isabel gate: PASS");
+  } finally { await browser.close(); }
+})().catch((e) => { console.error(e.message.slice(0, 800)); process.exit(1); });

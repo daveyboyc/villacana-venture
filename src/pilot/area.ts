@@ -90,6 +90,7 @@ export const HEROES: HeroCam[] = [
   { id: "NP5", label: "Elena front garden", photo: "IMG_3167", x: -174.6, y: 1.62, z: 25.8, yaw: 133, pitch: 5, fov: 48, ev: .3, note: "From the pool path towards the raised private terrace beside Calle Elena" },
   { id: "NP6", label: "Elena patio steps", photo: "IMG_3170", x: -162.35, y: 1.62, z: 22.56, yaw: 170, pitch: -8, fov: 55, ev: .3, note: "Looking back to the arched gate, curved bed and flight beside the yucca" },
   { id: "NP7", label: "Gateway flowers", photo: "IMG_3169", x: -165.09, y: 1.62, z: 18.70, yaw: 165, pitch: -4, fov: 60, ev: .3, note: "From the fork towards the yucca, low border and arched entrance to Calle Elena" },
+  { id: "NP10", label: "Calle Isabel gate", photo: "IMG_2205", x: -166.2, y: 1.62, z: 12.4, yaw: 37, pitch: -3, fov: 58, ev: .2, note: "From the pool path to the open iron gate, the creeper wall and the steps beside the hedge" },
 ];
 
 export function findHero(id: string | null): HeroCam | null {

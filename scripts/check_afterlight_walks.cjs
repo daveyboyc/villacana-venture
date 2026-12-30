@@ -9,6 +9,7 @@ const root = path.join(__dirname, "..");
 const walks = {
   elena: "pilot_elena.cjs", // Calle Elena, north pool, Cervantes and the middle pool
   "middle-pool": "check_middle_pool_circuit.cjs", // the stone path from the south gate round to the east gate
+  "isabel-gate": "check_isabel_gate.cjs", // Calle Isabel's gate at the north pool: grounding, overlaps and the way through
   joins: "pilot_joins.cjs", // the loop round the whole resort, through every join
   eva: "pilot_E2.cjs",
   jorge: "pilot_J2.cjs",

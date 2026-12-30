@@ -21,6 +21,8 @@ import { buildGatewayPatio } from "../areas/NP1";
 import { patioWalk } from "../areas/NP1/plan";
 import { gateObstacles } from "../areas/MP2/gate";
 import { buildNorthPoolSides } from "../areas/NP2";
+import { buildIsabelGate } from "../areas/NP4";
+import { gardenFloor, isabelClosed } from "../areas/NP4/plan";
 import { frontageWalk, local as frontageLocal, sections as laneSections } from "../areas/MP2/plan";
 import { landingEnd } from "../areas/MP1/grade";
 import { buildW1 } from "../areas/W1";
@@ -69,6 +71,8 @@ export interface World {
   canStep?: (x: number, z: number, nx: number, nz: number) => boolean;
   terrainY?: (x: number, z: number) => number;
   onBase?: (x: number, z: number) => boolean;
+  /** Floor this world draws itself, where Base's collision still decides who may pass. */
+  ownFloor?: (x: number, z: number) => boolean;
   slide?: typeof slidePastRing;
   groundY: (x: number, z: number) => number;
   surfaceAt: (x: number, z: number) => Surface;
@@ -189,6 +193,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   group.add(buildPatios(M));
   group.add(buildNorthPoolSides(M));
   group.add(buildWestFronts(M));
+  group.add(buildIsabelGate(M));
   strip(RAMP, RUN, b0Run, -1.12, 1.12, RISE);
   // Intersect each side of the oblique Miguel passage with the south
   // edge of Cervantes. The old rectangular overlap was only 1 mm deep.
@@ -367,6 +372,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   progress(1, "Ready");
   const emitters = [...foliage.emitters, { x: MIDDLE_C[0], z: MIDDLE_C[1], kind: "pool" }, { x: POOL_C[0], z: POOL_C[1], kind: "pool" }];
   const reserved = (x: number, z: number) => {
+    if (isabelClosed(x, z)) return true;
     if (x3Blocked(x, z) || patioWalk(x, z) === false || atElenaCornerBed(x, z)) return true;
     // #789 treats the eight enclosed patios as off-route even when
     // their scenery is disabled or fails to mount.
@@ -383,5 +389,5 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
         (onPrivateGround(x, z) || bank.height(x, z) !== undefined || onPoolDeck(x, z))) ||
       obstacles.some(o => Math.hypot(x - o.x, z - o.z) < o.r + 0.2);
   };
-  return { group, base, sections, mats: M, arch, reserved, walkable, slide: slidePastRing, groundY, surfaceAt, coverAt, airs, lights, emitters, motes };
+  return { group, base, sections, mats: M, arch, reserved, walkable, ownFloor: gardenFloor, slide: slidePastRing, groundY, surfaceAt, coverAt, airs, lights, emitters, motes };
 }
