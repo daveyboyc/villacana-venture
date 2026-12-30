@@ -250,7 +250,7 @@
     "Facades: 26 of 108 kit parts traced from photos.",
     "How sure: 32 photographed, 34 estimated, 2 inferred, 11 known gaps.",
     "Placement: 0 of 68 features verified, 9 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 10 still open; 12 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 10 still open; 13 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
@@ -453,13 +453,26 @@
       "features": [],
       "tasks": [],
       "state": "open"
+     },
+     {
+      "id": "photo-north-alley-walls",
+      "area": "north-pool",
+      "kind": "photo",
+      "ask": "In the alley between Calle Dalí's end and the pool gate, stand with your back to one wall and photograph the opposite wall square on, then swap. Overlap the frames from the narrow end to the gate. Include each barred window from its tiled sill to the top of the bars, the beds either side and the wall foot.",
+      "why": "IMG_3164 to 3166 look along the alley, so the windows and beds are placed by eye. Views square to each wall would fix their positions, widths and heights.",
+      "photoRequest": "north-alley-walls",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
      }
     ],
     "readyTasks": 3
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 9 spots",
+    "headline": "Photos needed: 10 spots",
     "requests": [
      {
       "id": "north-pool-elena-gate-notice",
@@ -490,6 +503,22 @@
       "ask": "From the pool path show both stair openings beside Calle Elena, full width from paving to landing. At the west gap take two offset photos showing the dark loop, any attachments and the chairs behind it. Include both cheeks and any sign. Only with permission, take reverse views from the raised side above each flight back to the lawn. Confirm separately who may use each stair.",
       "why": "The main flight is visible in IMG_3170. The west gap is distant in IMG_3167. Neither sightline establishes who may use either opening. The west step measurements are requested separately.",
       "priority": 1,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "north-alley-walls",
+      "at": [
+       -185.9,
+       2.6
+      ],
+      "look": [
+       -184.6,
+       3.6
+      ],
+      "ask": "In the alley between Calle Dalí's end and the pool gate, stand with your back to one wall and photograph the opposite wall square on, then swap. Overlap the frames from the narrow end to the gate. Include each barred window from its tiled sill to the top of the bars, the beds either side and the wall foot.",
+      "why": "IMG_3164 to 3166 look along the alley, so the windows and beds are placed by eye. Views square to each wall would fix their positions, widths and heights.",
+      "priority": 2,
       "state": "open",
       "photos": []
      },
@@ -5250,7 +5279,7 @@
     "Facades: 30 of 2482 kit parts traced from photos.",
     "How sure: 128 photographed, 359 estimated, 70 inferred, 61 known gaps.",
     "Placement: 0 of 796 features verified, 73 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 63 still open; 101 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 63 still open; 102 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
@@ -6752,13 +6781,26 @@
       "features": [],
       "tasks": [],
       "state": "open"
+     },
+     {
+      "id": "photo-north-alley-walls",
+      "area": "north-pool",
+      "kind": "photo",
+      "ask": "In the alley between Calle Dalí's end and the pool gate, stand with your back to one wall and photograph the opposite wall square on, then swap. Overlap the frames from the narrow end to the gate. Include each barred window from its tiled sill to the top of the bars, the beds either side and the wall foot.",
+      "why": "IMG_3164 to 3166 look along the alley, so the windows and beds are placed by eye. Views square to each wall would fix their positions, widths and heights.",
+      "photoRequest": "north-alley-walls",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
      }
     ],
     "readyTasks": 42
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 86 spots",
+    "headline": "Photos needed: 87 spots",
     "requests": [
      {
       "id": "alberto",
@@ -7636,6 +7678,22 @@
       ],
       "ask": "Stand about 2 m outside the middle pool's north-west gate and look in through it, with both gate posts, the hedge wall on the right, the white steps and the pool in one frame. Then one from the pool deck looking straight back at the gate with both posts in view.",
       "why": "The gate, steps and hedge walls are placed from two photos and the aerial, good to about 0.7 m; a square-on pair would fix them to about 0.3 m.",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "north-alley-walls",
+      "at": [
+       -185.9,
+       2.6
+      ],
+      "look": [
+       -184.6,
+       3.6
+      ],
+      "ask": "In the alley between Calle Dalí's end and the pool gate, stand with your back to one wall and photograph the opposite wall square on, then swap. Overlap the frames from the narrow end to the gate. Include each barred window from its tiled sill to the top of the bars, the beds either side and the wall foot.",
+      "why": "IMG_3164 to 3166 look along the alley, so the windows and beds are placed by eye. Views square to each wall would fix their positions, widths and heights.",
       "priority": 2,
       "state": "open",
       "photos": []
