@@ -1,4 +1,5 @@
 import * as T from "three";
+import notice from "../../../../data/south_pool_arcade_notice.json";
 import { arcadeBed } from "../../../../data/south_pool.json";
 import { passageAt } from "../../../south-pool-passage";
 import { smoothLine } from "../../../smooth-path";
@@ -26,7 +27,7 @@ export function borders(
   const greenLeaf = new T.Color(0x43702a).toArray();
   const silver = new T.Color(0x75826b), pale = new T.Color(0xc2c6ab);
   green.addAttr("color", 3);
-  let lowBorder = false;
+  let lowBorder = false, besideNotice = false;
   const growth = plantSprays(
     rng,
     0.62,
@@ -39,6 +40,10 @@ export function borders(
         w *= 0.62;
         rise = 0.052;
         sag = 0.018;
+      }
+      if (besideNotice) {
+        len *= 0.52;
+        w *= 0.65;
       }
       const color = lowBorder && blade === green
         ? silver.clone().lerp(pale, tint).toArray() : greenLeaf;
@@ -74,16 +79,19 @@ export function borders(
     lowBorder = low;
     for (const [x, z] of smoothLine(line, 0.29)) {
       const inGap = low && Math.hypot(x + 87.9, z - 199.7) < 0.6;
+      // IMG_2645 leaves the whole notice clear. Trim the sprays behind
+      // it without moving the roots or changing the neighbouring shrubs.
+      besideNotice = low && Math.hypot(x - notice.at[0], z - notice.at[1]) < 0.71;
       (inGap ? gap : growth).shrub(
         new T.Vector3(x, low ? wallTop(x, z) : inland(x, z) + 0.25, z),
         rng() * 6,
         low ? 0.105 + rng() * 0.03 : 0.28 + rng() * 0.12,
-        0.22,
+        besideNotice ? 0.09 : 0.22,
         1.2,
       );
     }
   }
-  lowBorder = false;
+  lowBorder = besideNotice = false;
   const at = (s: number, q: number, h: number) => {
     const [x, z] = passageAt(s, q);
     return new T.Vector3(x, arcade(s) + h, z);

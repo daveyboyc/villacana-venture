@@ -1941,7 +1941,19 @@
      "pixels": "301a18852a7c8a27c5aa6ad9f2f7aeea47d5e41e017de7e01e72b11fdb9ae07e"
     }
    },
-   "openFindings": []
+   "openFindings": [],
+   "reviewer": {
+    "session": "6b350301-f4f4-83eb-90e9-fca1d8ea9153",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "0f65c6d279c4fea89d8b1bc165fe354f7367dba280e565259b0ebcf1d278f951",
+    "checks": {
+     "IMG_2639.jpg": "From Dalí the first inset sits beside the timber door in a plain clay band among blue inserts. The render has stronger petals than the worn source.",
+     "IMG_2980.jpg": "Looking back through the court I see the separate square inside the Dalí arch. The pedestrian obscures its centre, so this fixes order only.",
+     "IMG_2983.jpg": "The reverse puts the inset opposite the raised door sill before the change to flags, as rendered. Its border is clearer in the model."
+    }
+   }
   },
   {
    "id": "l3-625-arcade-court-flower",
@@ -1965,7 +1977,18 @@
      "pixels": "8add059e829039c2ab5813c3e7213a2cb30b2313dbde3900889daaa323f62059"
     }
    },
-   "openFindings": []
+   "openFindings": [],
+   "reviewer": {
+    "session": "6b350301-f4f4-83eb-90e9-fca1d8ea9153",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "bffe1bf36fc214c02b2be185a6c502a76853149b4a67bb1d160b3deba55ceadc",
+    "checks": {
+     "IMG_2640.jpg": "Looking toward the iron gate, the foreground square is between the two covered runs, with a distinct shaded inlay beyond. The near edge is cropped in the source.",
+     "IMG_2980.jpg": "The reverse render shows eight light leaves, round hub and diagonal corner seams in a dark surround beside the side opening. The kit circle is sharper and regularised."
+    }
+   }
   },
   {
    "id": "l3-625-arcade-gate-flower",
@@ -1992,7 +2015,19 @@
      "pixels": "95e5ebe0e28cb72988bd2af4732675c633a5bd16056e5f50546ebf8629e44935"
     }
    },
-   "openFindings": []
+   "openFindings": [],
+   "reviewer": {
+    "session": "6b350301-f4f4-83eb-90e9-fca1d8ea9153",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "08a4f9dc05470bf9bc713dff87c9475d1d9802b18bfb33bedd848d0b6f64f121",
+    "checks": {
+     "IMG_2639.jpg": "The third square is visible on axis ahead of the gate, with the other two separated as in the render. Distance leaves its motif uncertain.",
+     "IMG_2640.jpg": "From the court a single dark panel falls in the covered gate bay opposite the door, with clay continuing to the ironwork. The model reads more distinctly in shade.",
+     "IMG_2979.jpg": "Looking inward I see the gate-end panel between the doorway and gate planting before the next arch. The dark source supports the square, with exact petal pattern inferred."
+    }
+   }
   },
   {
    "id": "l3-625-arcade-bed-notice",
@@ -2003,11 +2038,11 @@
    "status": "awaiting-field-correction",
    "correctionRequest": "south-pool-arcade-notice",
    "basis": "Slender cream notice on the lawn face of the low curved flowerbed beside the step toe. IMG_2645 shows the narrow rails extending below the printed face. IMG_3033 shows its thin edge at the bend, apart from the glazing and the other boards on the deck. Placement, tilt and printed blocks estimated. Lettering unresolved.",
-   "comparison": "From the lawn the pale, narrow printed face straddles the top edge of the curved bed beside the steps. The two slim white rails continue down the face as in IMG_2645. The second, oblique sightline in IMG_3033 supports a thin edge at the bend. The existing seafront bars obscure part of the direct return view. The print is represented by lines only.",
+   "comparison": "From the lawn the pale, narrow printed face straddles the top edge of the curved bed beside the steps. The two slim white rails continue down the face as in IMG_2645. The second, oblique sightline in IMG_3033 supports a thin edge at the bend. The existing seafront bars obscure part of the direct return view. The print is represented by lines only. The revised lawn view clears the lower print of leaves. On return the rails and back now read as light surfaces. Rear finish inferred from the visible edges.",
    "limitations": "Position and yaw inferred from the bend just beside the step toe. Width, height and attachments are estimates. Lettering cannot be resolved, so the face uses only typographic blocks. No inference about other signs or glass.",
    "was": "new",
    "now": "7f96e969551d09a329eb266ef1c159864eee35cbcd9f1b4ff6644e7ee010c7e6",
-   "modelDigest": "a41890792cf863fd13dc64bd4b03c8190e551746e628a61b37accd4065da6b1e",
+   "modelDigest": "5a86e725f7b1d929f838b5baad18f0193335cc8cca10c7e25597fd444f4c8dd5",
    "sources": {
     "IMG_2645.jpg": {
      "pixels": "b560cd216072326eca93757376926612ac3708a2a99ed52ff03477c3b5a8d6a6"

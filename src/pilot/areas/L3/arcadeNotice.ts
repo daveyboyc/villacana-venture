@@ -4,11 +4,11 @@ import { draw, hash } from "../../../elena-walkway-canvas";
 import notice from "../../../../data/south_pool_arcade_notice.json";
 
 // IMG_2645 resolves three sections and a footer, but no reliable wording.
-// The left margin supplies a blank finish for the back, supports and edges.
+// Keep a blank strip to the right of the printed area for the pale metalwork.
 function noticeFace() {
-  const image = draw(256, 576, g => {
+  const image = draw(384, 576, g => {
     g.fillStyle = "#efeee2";
-    g.fillRect(0, 0, 256, 576);
+    g.fillRect(0, 0, 384, 576);
     for (const [y, count] of [[14, 17], [250, 11], [413, 6], [510, 3]]) {
       g.fillStyle = y === 510 ? "#865348" : "#565451";
       g.fillRect(70, y, 116, 8);
@@ -36,9 +36,16 @@ export function arcadeNotice(wall: T.Mesh) {
     z - Math.cos(angle) * 0.26), new T.Vector3(0,-1,0));
   const cap = ray.intersectObject(wall, false)[0].point.y;
   const face = new T.BoxGeometry(width, height, 0.024);
-  const uv = face.attributes.uv;
-  // BoxGeometry stores four vertices per side, +Z at vertices 16–19.
-  for (let i = 0; i < uv.count; i++) if (i < 16 || i >= 20) uv.setXY(i, 0, 0);
+  // Non-degenerate UVs on every face. Collapsing the back and rails to
+  // one texel made them black under the visitor renderer's lighting.
+  function mapFaces(box: T.BoxGeometry) {
+    const { uv, normal } = box.attributes;
+    for (let i = 0; i < uv.count; i++) {
+      const print = box === face && normal.getZ(i) > 0.99;
+      uv.setX(i, print ? uv.getX(i) * 2/3 : 0.75 + uv.getX(i) / 6);
+    }
+  }
+  mapFaces(face);
   const parts = [face.translate(0, height/2 - 0.18, 0)];
   for (const side of [-1, 1]) {
     const rail = side * (width/2 - 0.023);
@@ -47,7 +54,7 @@ export function arcadeNotice(wall: T.Mesh) {
     const fixing = new T.BoxGeometry(0.018, 0.16, 0.024)
       .translate(rail, -0.2, -0.048);
     for (const part of [upright, fixing]) {
-      part.attributes.uv.array.fill(0);
+      mapFaces(part);
       parts.push(part);
     }
   }
