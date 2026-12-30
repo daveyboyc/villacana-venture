@@ -6,7 +6,9 @@ import { siteY } from "../../../terrain";
 import type { BaseFamily } from "../../coverage/baseLoader";
 import { skyFill } from "../../coverage/picasso";
 import { MeshBuilder, type V3 } from "../../util/mesh";
-import type { P2 } from "../../util/geom";
+import { toLocal, type P2 } from "../../util/geom";
+import { guillermoPaving } from "../../../../data/jorge_lane.json";
+import { axis } from "../J2/views";
 import { rod } from "../W1/forms";
 import { flight } from "./flight";
 
@@ -34,7 +36,11 @@ export const steps: BaseFamily["build"] = (stage, _solids, shared) => {
     for (const side of ["l","r"] as const) {
       const p = a[side], q = b[side], dx = q[0]-p[0], dz = q[1]-p[1], length = Math.hypot(dx,dz);
       const high = side === (flight.tallWall.side === "west" ? "r" : "l");
-      const top = high ? flight.tallWall.top + heights[0] : at(p,i)[1] + 0.5;
+      // The west toe passes underneath the upper Guillermo lane. End
+      // the high return at its paving and follow the rail underneath.
+      const belowLane = toLocal(axis,...q)[1] >= -guillermoPaving.to;
+      const top = high && !belowLane ? flight.tallWall.top + heights[0]
+        : heights[i] + (high ? 1.04 : 0.5);
       const x = (p[0]+q[0])/2 + (p[0]-a.c[0])*0.08;
       const z = (p[1]+q[1])/2 + (p[1]-a.c[1])*0.08;
       walls.obox(x,z,dx/length,dz/length,length+0.02,0.16,LOWER_POOL_Y-0.4,top);

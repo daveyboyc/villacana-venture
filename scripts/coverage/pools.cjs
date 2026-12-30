@@ -198,7 +198,20 @@ async function check(region) {
         const hit = new Raycaster(new Vector3(c[0], 2, c[1]), new Vector3(0,-1,0)).intersectObject(steps)[0];
         const y = siteY(...c) + 0.06 + LOWER_POOL_Y * j / flight.count;
         assert(hit && Math.abs(hit.point.y-y) < 0.001, "tread height " + j);
-        assert(!walkable(...l) && !walkable(...r), "walk through stair wall " + j);
+        assert(!walkable(...l), "east stair wall " + j);
+        if (walkable(...r)) {
+          // Only the upper lane may overlap in plan. Check that no wall
+          // crosses it and that a visitor cannot step off onto the flight.
+          const top = new Raycaster(new Vector3(r[0]+0.08*(r[0]-c[0]), 3, r[1]+0.08*(r[1]-c[1])), new Vector3(0,-1,0))
+            .intersectObject(one("enrique-cheeks"))[0];
+          const { at } = await import("/src/pilot/areas/J2/views.ts");
+          const toe = at(138.14, -23.35); // legal landing in check_pool_approaches
+          const lane = world.groundY(...r);
+          assert(region === "jorge" && !world.onBase(...r) && lane-y > 2 &&
+            top && top.point.y < lane && !walkable(...c) && walkable(...toe) &&
+            !world.canStep(...r,...toe) && !world.canStep(...toe,...r),
+            "separate upper lane at west wall " + j);
+        }
       }
       assert(named("enrique-menu").length === 2, "two menus");
       one("enrique-lantern");
