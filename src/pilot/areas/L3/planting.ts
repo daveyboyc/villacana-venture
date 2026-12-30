@@ -21,23 +21,39 @@ export function borders(
     green = new MeshBuilder(),
     bloom = new MeshBuilder(),
     gold = new MeshBuilder();
+  // The low border in IMG_2645 and 3033 is silver foliage with small
+  // yellow daisies. Keep the existing stem tips, lamp gap and RNG order.
+  const greenLeaf = new T.Color(0x43702a).toArray();
+  const silver = new T.Color(0x75826b), pale = new T.Color(0xc2c6ab);
+  green.addAttr("color", 3);
+  let lowBorder = false;
   const growth = plantSprays(
     rng,
     0.62,
     (a, b, r, t, n) => rod(wood, a, b, r, t, n),
     (root, a, len, w, rise, sag, tint) => {
       const blade = tint > 1.5 ? bloom : tint > 1 ? gold : green;
+      const daisy = lowBorder && blade === gold;
+      if (daisy) {
+        len *= 0.84;
+        w *= 0.62;
+        rise = 0.052;
+        sag = 0.018;
+      }
+      const color = lowBorder && blade === green
+        ? silver.clone().lerp(pale, tint).toArray() : greenLeaf;
       const dir = new T.Vector3(Math.cos(a), 0, Math.sin(a));
       const tip = root.clone().addScaledVector(dir, len);
       tip.y += rise - sag;
       const mid = root.clone().lerp(tip, 0.5);
       mid.y += sag * 0.25;
-      const side = new T.Vector3(-dir.z, -0.23, dir.x);
+      const side = new T.Vector3(-dir.z, daisy ? 0 : -0.23, dir.x);
       blade.quad(
         xyz(root),
         xyz(mid.clone().addScaledVector(side, w)),
         xyz(tip),
         xyz(mid.clone().addScaledVector(side, -w)),
+        0, 0, blade === green ? { color } : undefined,
       );
     },
   );
@@ -55,6 +71,7 @@ export function borders(
     // curve carries the low flowers seen between the lamps in IMG_3033.
     if (i === arcadeBed.poolReturn) continue;
     const low = i === arcadeBed.wall;
+    lowBorder = low;
     for (const [x, z] of smoothLine(line, 0.29)) {
       const inGap = low && Math.hypot(x + 87.9, z - 199.7) < 0.6;
       (inGap ? gap : growth).shrub(
@@ -66,6 +83,7 @@ export function borders(
       );
     }
   }
+  lowBorder = false;
   const at = (s: number, q: number, h: number) => {
     const [x, z] = passageAt(s, q);
     return new T.Vector3(x, arcade(s) + h, z);
@@ -93,13 +111,13 @@ export function borders(
   }
   for (const [mesh, color] of [
     [wood, 0x67482c],
-    [green, 0x43702a],
+    [green, 0xffffff],
     [bloom, 0xda3583],
     [gold, 0xffc635],
   ] as const) {
     const o = new T.Mesh(
       mesh.build(),
-      new T.MeshStandardMaterial({ color, side: T.DoubleSide, roughness: 0.9 }),
+      new T.MeshStandardMaterial({ color, vertexColors: mesh === green, side: T.DoubleSide, roughness: 0.9 }),
     );
     o.castShadow = o.receiveShadow = true;
     group.add(o);
