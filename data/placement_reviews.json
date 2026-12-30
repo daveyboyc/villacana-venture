@@ -733,7 +733,20 @@
      "pixels": "c6ccd58dab74b5c2ef779e511f3ba7f59a2b9b893b948b9708f425d08fb2762a"
     }
    },
-   "openFindings": []
+   "openFindings": [],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "72e911fee7ce18a63cef6d7685fa4d6e56bfa3696ebf69faa80c0524ba2aed21",
+    "checks": {
+     "IMG_2642.jpg": "My L3G render has flags between two low white kerbs and clipped hedges, ending on a slanting lawn edge as in the photo. Orange flowers show past the right hedge where the photo has grey foliage.",
+     "IMG_2645.jpg": "My L3W render has the long low white bank, its rounded tip and the flags running in beside it. The flowers now sit on the wall top. The short gap by the lamp is not in the photo.",
+     "IMG_2977.jpg": "Seen from the grass, two diagonal treads with white risers run into the curved wall as photographed. The photographed risers look clearly taller than the modelled 32 mm.",
+     "IMG_3033.jpg": "My L3H render has the same long white curve with a band of low flowers along it. The photo has greyer foliage and yellower flowers. The gap reads as bare wall near the sea lamp."
+    }
+   }
   },
   {
    "id": "l3-805-south-pool-seaward-level",
@@ -757,7 +770,18 @@
      "pixels": "e78ef51ed07a92135e26f3b76ca5da247a598f1441914335179a7ae0efb63fb7"
     }
    },
-   "openFindings": []
+   "openFindings": [],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "65e3ce2f0649864172f550aa135c9eacb5876739dc961a6078579b3ada09d10a",
+    "checks": {
+     "IMG_2188.jpg": "From the Jorge side the pool and lawn read as one gentle level running towards the sea, as in the photo. The render has no glass pool screen.",
+     "IMG_2349.jpg": "The photo looks over sandstone and wire at the lawn. My L3E and paseo renders keep the lawn above the paseo behind that wall, and L3N looks level across to the north row."
+    }
+   }
   },
   {
    "id": "l3-805-east-corner-terrace",
@@ -784,7 +808,19 @@
      "pixels": "7290fe963b4e722dfa5e35067d52928bbb80c470da7272c1aea51612d26bbb06"
     }
    },
-   "openFindings": []
+   "openFindings": [],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "91ca1a3ab9aa409237f717677578653f55381f15444b8b320f0d7969659bc8d1",
+    "checks": {
+     "IMG_2642.jpg": "The handrail rises to the right of the dark picture window in L3G, in the same place as the photo.",
+     "IMG_2643.jpg": "The outside stair and rail step up from the low return towards the turret, with the cactus in front, in both the photo and my lawn render.",
+     "IMG_3034.jpg": "In L3E the lower return sits between the picture-window block and the turret, partly behind the cactus as photographed."
+    }
+   }
   },
   {
    "id": "l3-805-east-paseo-balcony",
@@ -811,7 +847,19 @@
      "pixels": "7290fe963b4e722dfa5e35067d52928bbb80c470da7272c1aea51612d26bbb06"
     }
    },
-   "openFindings": []
+   "openFindings": [],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "7f05829c14f77322730727e12a44e0611c667fa212c8ee7a3e33fc9f09c74627",
+    "checks": {
+     "IMG_2350.jpg": "The photo shows a brown rail and shutters under tiles just past the turret, behind the yuccas. My close render of that bay has the same rail, shutters and tiled edge.",
+     "IMG_2644.jpg": "Only the end of a dark rail shows past the turret in the photo. The modelled balcony is on that side, and the open shutter hides most of it from the lawn.",
+     "IMG_3034.jpg": "A short length of brown rail appears right of the turret in the photo and at the same side in L3E."
+    }
+   }
   },
   {
    "id": "l3-805-east-turret",
@@ -841,7 +889,20 @@
      "pixels": "7290fe963b4e722dfa5e35067d52928bbb80c470da7272c1aea51612d26bbb06"
     }
    },
-   "openFindings": []
+   "openFindings": [],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "51ef90cbae62eefe501ea19f09cbf13ec951772da021c7661bce94c3df3742c4",
+    "checks": {
+     "IMG_2350.jpg": "Round white tower, tiled cone, pale posts and brown louvres above a plain white band all match in my paseo render.",
+     "IMG_2643.jpg": "Only the tiled cone and upper wall clear the cactus in the photo. The render shows the same cone above the cactus.",
+     "IMG_2644.jpg": "The upper bays are divided by slim white posts, and the seaward one stands open with dark glass, as in the photo.",
+     "IMG_3034.jpg": "L3E shows two tiers of arched louvred bays under the cone with the turret unobstructed, as photographed. The modelled roof tiles are darker."
+    }
+   }
   },
   {
    "id": "l3-805-north-east-return",
@@ -862,7 +923,17 @@
      "pixels": "e78ef51ed07a92135e26f3b76ca5da247a598f1441914335179a7ae0efb63fb7"
     }
    },
-   "openFindings": []
+   "openFindings": [],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "53a683c2da1e363fc7833ec9fc492c653b55b338332b6121654cec727138868f",
+    "checks": {
+     "IMG_2349.jpg": "Right of the north balcony L3N has a small square upper window over a wide dark opening, matching the bay beside the fence post. Its depth cannot be judged."
+    }
+   }
   },
   {
    "id": "l3-805-west-arcade",
@@ -894,7 +965,20 @@
    },
    "openFindings": [
     "south-pool-arcade-bed-position"
-   ]
+   ],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "8e7269f0d1f78497ac36115611c9e26630e07f14cee14c3c36f5dcd858cfa26e",
+    "checks": {
+     "IMG_2635.jpg": "The six-leaf shutter band under a short tiled eave sits between the grille house and the chimney, above the arch, in both.",
+     "IMG_2645.jpg": "L3W has the tiled eave stepping down below the left parapet, with the shutter band and gate below it, as photographed. The arch opening looks shallower than in the photo.",
+     "IMG_2978.jpg": "The green gate, side lantern, tiled passage and flags outside match the photo in my close gate render.",
+     "IMG_3033.jpg": "Seen obliquely in L3H the eave steps down from the grille house and stops at the chimney, as in the photo."
+    }
+   }
   },
   {
    "id": "l3-805-west-gate-hedge-north",
@@ -921,7 +1005,19 @@
      "pixels": "c6ccd58dab74b5c2ef779e511f3ba7f59a2b9b893b948b9708f425d08fb2762a"
     }
    },
-   "openFindings": []
+   "openFindings": [],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "cd739540e6d167b89a9691fa692ed1ad247a5a5b69c00555951a607ef6cd4333",
+    "checks": {
+     "IMG_2642.jpg": "L3G has a clipped hedge behind the left kerb. It takes up less of the frame than the photographed one.",
+     "IMG_2645.jpg": "L3W shows a clipped block right of the gate in front of the triple doors, in the same order as the photo.",
+     "IMG_3033.jpg": "In L3H the block stands beyond the gate and below the triple arches, as photographed."
+    }
+   }
   },
   {
    "id": "l3-805-west-gate-hedge-sea",
@@ -948,7 +1044,19 @@
      "pixels": "c6ccd58dab74b5c2ef779e511f3ba7f59a2b9b893b948b9708f425d08fb2762a"
     }
    },
-   "openFindings": []
+   "openFindings": [],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "528e0d3a8c907b5f05d39c1d48baddc8370d52478c9aaae76520b126f224f2a5",
+    "checks": {
+     "IMG_2642.jpg": "L3G has the tall clipped hedge along the right kerb, ending before the flowers, as in the photo.",
+     "IMG_2645.jpg": "L3W shows the hedge block left of the gate between the grille window and the arch. It stands a little taller than in the photo.",
+     "IMG_3033.jpg": "L3H has the dark block in front of the arch at the seaward side, matching the photo."
+    }
+   }
   },
   {
    "id": "l3-805-west-grille-house",
@@ -975,7 +1083,19 @@
      "pixels": "c6ccd58dab74b5c2ef779e511f3ba7f59a2b9b893b948b9708f425d08fb2762a"
     }
    },
-   "openFindings": []
+   "openFindings": [],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "ad4019200fc25f1b7c3bce9ed2eb35699be39c0ef455995d5a96df746f78ca6a",
+    "checks": {
+     "IMG_2635.jpg": "From the paseo the higher flat parapet, arched balcony door, small square window and barred window below appear in the photographed order.",
+     "IMG_2645.jpg": "L3W matches the raised parapet, single balcony door, square window and barred lower window. The plain wall reads flatter without the photographed arch relief.",
+     "IMG_3033.jpg": "In L3H this block rises above the arcade eave at the left edge, as photographed."
+    }
+   }
   },
   {
    "id": "l3-805-west-north-end",
@@ -999,7 +1119,18 @@
      "pixels": "c6ccd58dab74b5c2ef779e511f3ba7f59a2b9b893b948b9708f425d08fb2762a"
     }
    },
-   "openFindings": []
+   "openFindings": [],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "70f8a341b36785c26416698e91530c7071bfdfc8ca9171cec9f5fb8898d4cff5",
+    "checks": {
+     "IMG_2349.jpg": "The far end of the west row at the left of L3N has small upper openings above planting, as seen through the fence.",
+     "IMG_3033.jpg": "In L3H the last block sits lower and further back than the balcony bay, with paired small openings, as in the photo."
+    }
+   }
   },
   {
    "id": "l3-805-west-north-end-balcony",
@@ -1026,7 +1157,19 @@
      "pixels": "c6ccd58dab74b5c2ef779e511f3ba7f59a2b9b893b948b9708f425d08fb2762a"
     }
    },
-   "openFindings": []
+   "openFindings": [],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "f4fce7205aa0914fb90128ec40ce36d1fa79c444791a101ff0b7b6626ceddeae",
+    "checks": {
+     "IMG_2349.jpg": "The balcony end shows obliquely at the left of both views. Little more can be checked at this distance.",
+     "IMG_2645.jpg": "L3W has a shuttered door and iron rail to the right of the timber bay under a plain cornice, as photographed.",
+     "IMG_3033.jpg": "L3H continues the rail and cornice past the timber bay. The climber at its foot is thinner than in the photo."
+    }
+   }
   },
   {
    "id": "l3-805-west-sea-end",
@@ -1055,7 +1198,19 @@
    },
    "openFindings": [
     "south-pool-west-extension-footprint"
-   ]
+   ],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "39c4e53376ac2a5ec55655c51bc7d20d0c1230394c7e227129a768f0161acb6d",
+    "checks": {
+     "IMG_2188.jpg": "The seaward end of the row shows paired small upper windows set back above a lower projection. My render from this camera is partly blocked by a wall, so I compared the visible part only.",
+     "IMG_2635.jpg": "From the paseo the single-storey projection has a wide shuttered arch, corner finials and two small windows on the wall behind, as photographed.",
+     "IMG_2645.jpg": "The low projection and its pointed finial enter at the left of L3W beside the grille house, as in the photo."
+    }
+   }
   },
   {
    "id": "l3-805-west-terrace-house",
@@ -1084,7 +1239,19 @@
    },
    "openFindings": [
     "south-pool-west-lawn-height"
-   ]
+   ],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "c82dc7ff314fd93461d2a1149c5ef43cbce4cc047392641d52242a8b29fd480e",
+    "checks": {
+     "IMG_2635.jpg": "The chimney stands at the left of the flat block, over an iron balcony and three arches, in both views.",
+     "IMG_2645.jpg": "L3W has the chimney, plain parapet, long iron rail and shuttered door in the photographed order. The three lower arches look narrower than in the photo.",
+     "IMG_3033.jpg": "L3H has the chimney above the arcade join and the rail running below the parapet, as photographed."
+    }
+   }
   },
   {
    "id": "l3-805-west-timber-balcony",
@@ -1111,7 +1278,19 @@
      "pixels": "c6ccd58dab74b5c2ef779e511f3ba7f59a2b9b893b948b9708f425d08fb2762a"
     }
    },
-   "openFindings": []
+   "openFindings": [],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "529a187be7b43c2c1c3ea3b17833b5d1cb955824fe72687aa4aaf9ac8a7f79e2",
+    "checks": {
+     "IMG_2635.jpg": "The tiled eave on brown posts beside the flat block appears at the same place in the paseo render.",
+     "IMG_2645.jpg": "L3W shows the sloping tiled eave, brown posts and shutters behind the rail, matching the bay in the photo.",
+     "IMG_3033.jpg": "In L3H the posts and tiled edge recede beyond the iron balcony as photographed."
+    }
+   }
   },
   {
    "id": "l3-805-arcade-light-pool",
@@ -1138,7 +1317,19 @@
      "pixels": "c6ccd58dab74b5c2ef779e511f3ba7f59a2b9b893b948b9708f425d08fb2762a"
     }
    },
-   "openFindings": []
+   "openFindings": [],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "ce3fb1b0f36724642f0de73fcd224bba70eb56e3c17ea4ab228bf4a407392726",
+    "checks": {
+     "IMG_2642.jpg": "No lamp shows at the pool side of the gate view in the photo or in L3G, where the hedge covers it.",
+     "IMG_2645.jpg": "A green post with a cream cap now shows beside the white return in L3W. It stands clearly to the right of the photographed lamp, which is on the grass behind the wall.",
+     "IMG_3033.jpg": "The second, smaller lamp shows beyond the bed in L3H. The photo has the two lamps almost touching and mine are further apart."
+    }
+   }
   },
   {
    "id": "l3-805-arcade-light-sea",
@@ -1165,7 +1356,19 @@
      "pixels": "c6ccd58dab74b5c2ef779e511f3ba7f59a2b9b893b948b9708f425d08fb2762a"
     }
    },
-   "openFindings": []
+   "openFindings": [],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "82bc28710fbe6f36e9988bb1599276756ebf522b32769e5f834799336ac60ca6",
+    "checks": {
+     "IMG_2645.jpg": "The lamp stands just inside the curved bed near the steps in L3W, close to its place in the photo.",
+     "IMG_2977.jpg": "The green post and domed cream cap match. In the photo it rises from the flowers, while the model has it on grass just behind the wall.",
+     "IMG_3033.jpg": "L3H has the lamp just behind the flower band in nearly the same column as the photo. More of the post is visible."
+    }
+   }
   },
   {
    "id": "l3-805-east-lawn-light",
@@ -1192,7 +1395,19 @@
      "pixels": "7290fe963b4e722dfa5e35067d52928bbb80c470da7272c1aea51612d26bbb06"
     }
    },
-   "openFindings": []
+   "openFindings": [],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "4b32cee0f29bc89887a95a35f80c7892b573632012337bcbaac83776b6aea17e",
+    "checks": {
+     "IMG_2642.jpg": "A small lamp stands on the far lawn to the right of the cactus in L3G and in the photo.",
+     "IMG_2644.jpg": "The lamp stands on open grass in front of the shrubs beside the turret in both. It sits further right in my render.",
+     "IMG_3034.jpg": "The photo shows it at the shrub edge right of the cactus. In L3E the foreground hedge hides most of it, so this photo supports the bearing more than the appearance."
+    }
+   }
   },
   {
    "id": "l3-805-east-turret-shutters",
@@ -1216,7 +1431,18 @@
      "pixels": "7290fe963b4e722dfa5e35067d52928bbb80c470da7272c1aea51612d26bbb06"
     }
    },
-   "openFindings": []
+   "openFindings": [],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "3e703d847db02295a7ca97bfc8295223cd618802dd0ef99b53db25c02c4b7475",
+    "checks": {
+     "IMG_2644.jpg": "The upper seaward pair is swung open with solid louvred leaves and dark glass between, as in the photo.",
+     "IMG_3034.jpg": "Lower leaves stand open either side of the closed centre pair, and all of them have slats from both sides. The exact angles differ from the photo."
+    }
+   }
   },
   {
    "id": "l3-805-north-candelabra",
@@ -1237,7 +1463,17 @@
      "pixels": "e78ef51ed07a92135e26f3b76ca5da247a598f1441914335179a7ae0efb63fb7"
     }
    },
-   "openFindings": []
+   "openFindings": [],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "45ffc2624b1fca7466008fe52865ab2e61cf9799f407f9079cce9c99958438e8",
+    "checks": {
+     "IMG_2349.jpg": "A tall branching cactus stands against the north wall between balcony doors, just above the life ring, in L3N and in the photo. The modelled one is a little shorter."
+    }
+   }
   },
   {
    "id": "l3-805-paseo-yucca",
@@ -1270,7 +1506,21 @@
      "pixels": "7290fe963b4e722dfa5e35067d52928bbb80c470da7272c1aea51612d26bbb06"
     }
    },
-   "openFindings": []
+   "openFindings": [],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "843152e0122f543d6f774065ee68fa9c03b98d54df6e75e4cb9e96776e34df63",
+    "checks": {
+     "IMG_2350.jpg": "Spiky crowns on bare trunks rise past the turret behind the fence in both. The photographed crowns are nearer and larger.",
+     "IMG_2642.jpg": "The photo has the crowns in the open, right of the cactus. In L3G the cactus covers most of them. The record states this conflict.",
+     "IMG_2643.jpg": "The clump stands beyond the cactus towards the fence in both. It is smaller and closer to the cactus in my render.",
+     "IMG_2644.jpg": "Tall crowns above a lower rosette stand between the turret and the fence, as in the photo, but further away and smaller.",
+     "IMG_3034.jpg": "No yucca appears in the photo and none now crosses the turret in L3E."
+    }
+   }
   },
   {
    "id": "l3-805-turret-chair",
@@ -1294,7 +1544,18 @@
      "pixels": "7290fe963b4e722dfa5e35067d52928bbb80c470da7272c1aea51612d26bbb06"
     }
    },
-   "openFindings": []
+   "openFindings": [],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "490f5ab5aefac15eeb9ef438b2208caf57ea0866f1eb8d1d4e4bda333f7fe9fb",
+    "checks": {
+     "IMG_2350.jpg": "Pale furniture is just visible through the fence beside the lower turret in the photo. My render places a pale chair there.",
+     "IMG_3034.jpg": "The photo shows a pale seat back at the foot of the turret behind the hedge. L3E shows the chair in that position, partly hidden."
+    }
+   }
   },
   {
    "id": "l3-805-west-garden-seat",
@@ -1315,7 +1576,17 @@
      "pixels": "b560cd216072326eca93757376926612ac3708a2a99ed52ff03477c3b5a8d6a6"
     }
    },
-   "openFindings": []
+   "openFindings": [],
+   "reviewer": {
+    "session": "claude-code/session_01Qg1RhMjbWPSFLxmuXPUsfg",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "13e0517377c304697feeb69273b2b31cb2eabe9e8f30c0334af2f4c15940e690",
+    "checks": {
+     "IMG_2645.jpg": "A pale two-cushion seat with a dark frame enters at the left edge of L3W as in the photo. All four legs meet the ground in my close render. The paving under it is missing."
+    }
+   }
   }
  ]
 }
