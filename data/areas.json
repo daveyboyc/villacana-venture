@@ -146,14 +146,16 @@
         "data/south_pool_passage.json",
         "proposals/south-pool.json",
         "data/levels_survey.json",
-        "data/south_pool_fronts.json"
+        "data/south_pool_fronts.json",
+        "data/south_pool_garden.json"
       ],
       "src": [
         "src/south-pool.ts",
         "src/south-pool-passage.ts",
         "src/pilot/areas/L3/fronts.ts",
         "src/pilot/areas/L3/frontKit.ts",
-        "src/pilot/areas/L3/frontPlanting.ts"
+        "src/pilot/areas/L3/frontPlanting.ts",
+        "src/pilot/areas/L3/garden.ts"
       ],
       "notes": [
         "IMG_2349 and IMG_2188: the south lawn and level pool stand about 1 m above the paseo behind the sandstone wall and mesh fence. Existing paseo profile supplies that difference; south pool stays at datum 0. The legacy seaward white wall is omitted wherever sandstone replaces it in map, 3D and collision. Short end returns remain approximate, not photographed endpoints.",
@@ -162,6 +164,7 @@
         "16 November 2026: IMG_2978-2984 walk the Calle de Jorge 39-67 arcade end to end with better pins (about 5-15 m): lawn-side arched green gate (2978), covered tiled floor with blue-and-white insets and hanging lanterns (2979, 2983), the open middle bay with a pebble-mosaic panel and bougainvillea arch (2980), and the west mouth where the tile meets the flagstone ramp down to Pintor Dalí (2984). New: a tiled side lane runs north-north-west from the open bay between houses 55 and 57 to an arch (2981, 2982); it is not in data/south_pool_passage.json and its line is not measured.",
         "18 Nov: IMG_3033 and IMG_3034 look back across the lawn from the beach side: curved white planter with a flower bed, glass pool fence, and the seaward house row with a round tiled turret and tall cactus.",
         "House fronts (IMG_3033, IMG_3034, IMG_2645, IMG_2635, IMG_2349, IMG_2642, all with solved cameras): the row with the arcade is 6263501UF1366S_part1, the row with the white-columned loggia and round turret is 6364801UF1366S_part2, the far row is 6264601UF1366S_part1. Openings, balconies and roofs are in data/south_pool_fronts.json; what was seen is in docs/reviews/pilot/L3/FRONTS.md.",
+        "IMG_2642, 2645 and 3033 put the long flower bed on the right leaving the gate. IMG_2644 shows three yucca crowns and an open upper bay. IMG_2349 shows a cactus between the north balcony doors. The concealed returns still need views from the ends.",
         "IMG_2642 is taken from the arcade gate looking at the east row; IMG_2643 and IMG_2644 show that row's one-storey corner terrace, outside stair and turret."
       ]
     },

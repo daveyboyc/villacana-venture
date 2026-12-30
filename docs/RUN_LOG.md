@@ -49,11 +49,27 @@ From run 1 (25 December 2026):
 
 Extracted the Elena bays and end levels, mounted the numbered registry spans and Silvia, and adapted the existing Miguel and Jorge 39–67 passages. Ground rays caught a mismatch at the Cervantes landing. The view along tun-005 showed outdoor awnings through the wall. Both have regression checks in the [tunnel test](../scripts/coverage/tunnels.cjs). [Placement limits and render instructions](reviews/tunnel-kit/README.md). The first review found that axial checks missed an inaccessible approach and the camera-local ground sheet. Extend the probes past both ends, include the rendered backing mesh and sample the sun’s depth map. Silvia uses per-material batches. The second review showed that a mesh can exist behind another wall. Check the first hit from eye level and the ground support under each arch foot. The revised draft needs independent review.
 
+### 30 December 2026 · South Pool lamp · #805
+
+Villacana merged main at 659e5d8a into the draft, moved the lamp clear of the steps, removed flowers on the bare return and lowered the opposite border. [The two lawn views and the gate](reviews/pilot/L3-garden/README.md) now have visibility tests for both post and cap. The earlier gate-only test missed the block from the lawn. Keep the pixel offsets and all 23 unsigned estimates open for independent review.
+
 ### North Pool · #802 · Calle Isabel gate
 
 [Draft #802](https://github.com/daveyboyc/villacana-venture/pull/802) closes the gap in the north-east corner. Most of the visible fault was the floor: anywhere without an authored walk, Afterlight hides its own ground and shows the aerial sheet. `world.ownFloor` lets an area keep its drawn ground without opening or closing anything. After #801's review, the check also compares new work with generated house detail. It caught a wall running into a porch column.
 
 The first independent review failed it on three points: unfinished ground seen through the gate, generated windows beside it, and 62 m² of patios cut off while the notes said nothing was. The fixes carry the lane to its far crossing, build the photographed openings and close the private ground on purpose. Lesson: compare the set of reachable cells with main, and look through every new opening as well as at it.
+
+### 30 December 2026 · South Pool response to independent review · #805
+
+Villacana addressed the [four findings](https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213935096). The two lawn angles show louvres on both faces, the crown clears IMG_3034, the north hedge hides the light and the flags descend to the bed tip. The first walk caught a height discontinuity at the joint. After correction all 1,112 samples and 60 tread checks passed. Keep the 23 refreshed estimates unsigned for a new reviewer. Check the full projected crown and the reverse side of an open shutter whenever the photographs constrain what must stay out of view.
+
+### 30 December 2026 · South Pool estimate review · #805
+
+Villacana joined the gate kerbs to the beds, extended the clipped hedges and realigned the yucca. The [standing photo decision](PLACEMENT_VERIFICATION.md#afterlight-detail-photo-estimates) now has a separate review path. All 21 original records and both changed hedge ends await independent checks. The production build and 1,112 L3 route samples passed. Keep the draft on hold. Check the hedge endpoints in source data as well as in the render so the collision model follows any change.
+
+### 30 December 2026 · South Pool · draft #805
+
+Villacana reproduced the empty Jorge approach on 74ab988a. The [garden candidate](reviews/pilot/L3-garden/README.md) uses the coast garden from Jorge, separates the arcade beds and revises the visible fronts and planting. The independent baseline check retained #674. The hidden ends still need square-on photos. Keep placement and visual review open. Compare the grass mesh against the water from the approach as well as walking through the join.
 
 ### North Pool · #801 · alley gate
 

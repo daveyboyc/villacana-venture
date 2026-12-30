@@ -122,6 +122,33 @@ that a reference surface was itself drawn at the right height, so say in `limita
 `ground` values are text, and `raise` in the `ground_plan_*.json` files is a level surface the survey rule does not accept yet;
 neither can be approved this way.
 
+## Afterlight detail photo estimates
+
+[David's standing decision, 30 December 2026](https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420)
+
+> Yes, approve best photo estimates for the South Pool changes and for future detail work, including new items, as long as an independent reviewer checks them against the photos. Correct them later.
+
+Use this path for a changed or newly added Afterlight detail when the photographs support the design but leave its exact placement uncertain. Keep the feature **estimated** and retain open findings and the request for field correction. Independent acceptance lets this precise change pass the PR comparison. Placement stays `unreviewed` or `disputed`. No `placement-verified-by` edge, measurement, task completion or area certification follows.
+
+### Builder
+
+Append one record per feature to `photoEstimates` in `data/placement_reviews.json`. Omit `reviewer`. See the `l3-805-` records for examples.
+
+- Give the record a unique `id`, the full `feature` ID, your `builderSession`, `scope` of `afterlight-detail` and the exact decision URL above in `decision`.
+- Record the visible anchors in `basis`, compare the candidate render with the photos in `comparison`, and name the remaining uncertainties in `limitations`. Include all the feature's catalogued photos in `sources`, keyed by photo ID with snapshots from `measured_sources`. Use the full images.
+- Set `status` to `awaiting-field-correction`. Name an open request in `data/photo_requests.json` in `correctionRequest`. Include the sorted IDs of open discrepancies for this feature in `openFindings`. Keep `data/confidence.json` at `estimated` with a reason.
+- Use the base inventory's `featureDigest` for `was` (literal `new` only for a new ID), and the candidate inventory's `featureDigest` and `modelDigest` for `now` and `modelDigest`. Rebuild each inventory from its own checkout. Generated indexes on the branch can lag behind the data. Leave generated files out of the commit.
+
+The gate requires area data consumed by Afterlight. Retirements, registry changes, visit boundaries and unowned inputs remain outside this path. Keep formal placement reports and prior approvals intact. A stale or incomplete placement review cannot be replaced by an estimate. A pending packet blocks the estimate path. Preserve merged records unchanged. Later changes need fresh evidence.
+
+### Independent reviewer
+
+1. In a **separate session**, check out the exact proposed head detached, make your own renders and inspect every full-size source before reading the builder's comparison. Check that the feature is eligible detail work, that its identity and anchors are credible and that any mismatch and correction request are specific. Leave a doubtful record unsigned and report the problem.
+2. Run `python3 scripts/placement_packet.py estimate-digests`. Each line gives the pending record ID, its digest and the required photo IDs. For each accepted estimate add a `reviewer` object to that record only. Supply your own session identifier, `independent` set to true, `decision` set to `accept-estimate`, the actual UTC date in `checked` (YYYY-MM-DD), that record's `packetDigest`, and a `checks` object mapping **each** source ID to your own observation of the render against that photo. Include obscured or conflicting evidence. A single blanket approval cannot cover other records.
+3. Run `python3 scripts/test_placement_verification.py`, `npm run build` and `python3 scripts/check_placement_changes.py --base origin/main`. Record the review in the same PR, committing only the authored review file. The gate checks session separation and evidence freshness. The coordinator checks the actual independent session and the final head. Any push requires a fresh exact-head verifier pass before merge.
+
+When the requested view or measurement arrives, correct the data and use the appropriate placement or height review. Keep the historical estimate.
+
 ## Owner-approved estimate (David, 2026-12-29)
 
 David can accept a named change at the best photo estimate when the photos cannot measure it. Agents cannot. The record goes in
@@ -158,6 +185,7 @@ shared values in its file and any same-file feature it names, with the base bran
 | --- | --- |
 | Nothing in the feature; a neighbour or shared renderer code changed | Nothing. The check prints a `NOTE` naming the renderer files: feature data cannot show whether code moved something, so the reviewer compares before/after renders. |
 | Only its looks (`planting`, `species`, `material`, `colour`, `color`, `flowerColour`, when the value is a plain word; a `planting` object also holds heights and positions) | An `appearance` record in `data/discrepancies.json` whose independent review is `accepted` (`docs/ACCEPTANCE_STANDARD.md`). |
+| Changed or new Afterlight detail covered by David's standing decision | A current [independently checked photo estimate](#afterlight-detail-photo-estimates) for that exact change can also pass. The placement remains unverified. |
 | Its outline or any other field, or it is new | A current placement approval. A measured approval covers `ring` and `points` only, and must measure every corner that moved or was re-joined. A height needs a height approval of that field. An opening or shared value changed with it still fails. |
 | It was removed | Not accepted. Keep the record and mark it `retired`. |
 | It was marked `retired` and nothing else about it changed | A `retired.review` by a second agent, below. |

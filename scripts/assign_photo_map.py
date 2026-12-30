@@ -69,7 +69,12 @@ def features(s):
         add('paseo_wall.json:'+pw['wall']['id'],pw['wall']['name'],'reference feature','authored photo/map interpretation',evidence=pw['wall']['evidence'],points=pw['wall']['face'])
         # The timber edge is on the paseo beside the wall: the mapped paseo points along the wall stand in for it.
         add('paseo_wall.json:'+pw['edge']['id'],pw['edge']['name'],'reference feature','authored photo/map interpretation',evidence=pw['edge']['evidence'],points=[q for q in sf['paseo']['points'] if nearest(q,pw['wall']['face'])[0]<8],width=sf['paseo']['width'])
-    south=json.loads((ROOT/'data/south_pool.json').read_text())['seawardLevel']
+    garden=json.loads((ROOT/'data/south_pool.json').read_text())
+    bed=garden['arcadeBed']
+    angle=math.radians(26)
+    points=[[round(x*math.cos(angle)+z*math.sin(angle),3),round(z*math.cos(angle)-x*math.sin(angle),3)] for x,z in garden['walls'][bed['wall']]]
+    add('south_pool.json:'+bed['id'],'South pool arcade flower bed','reference feature',bed['note'],evidence=bed['evidence'],points=points)
+    south=garden['seawardLevel']
     add('south_pool.json:'+south['id'],south['name'],'reference feature','authored photo/map interpretation',evidence=south['evidence'],points=s['seaWall']['points'])
     for filename,key in [('cervantes_north_patios.json','walls'),('frontage_divisions.json','regions'),('cervantes_patio_walls.json','walls'),('cervantes_east_hedge.json','walls'),('dali_cervantes_threshold.json','zones'),('passages.json','passages'),('coastal_gate.json','walls')]:
         data=json.loads((ROOT/'data'/filename).read_text())
@@ -467,6 +472,11 @@ def features(s):
     wall_line=lambda b,i:[rings[b][i],rings[b][(i+1)%len(rings[b])]]
     for f in south_fronts['walls']+south_fronts['planting']:
         add('south_pool_fronts.json:'+f['id'],f['id'].replace('-',' '),'reference feature',south_fronts['accuracy'],evidence=f['evidence'],points=wall_line(f['building'],f['edge']))
+    fittings=json.loads((ROOT/'data/south_pool_garden.json').read_text())
+    shutters=fittings['shutters']
+    add('south_pool_garden.json:'+shutters['id'],'East turret shutters','reference feature',shutters['note'],evidence=shutters['evidence'],points=[south_fronts['turret']['centre']])
+    for f in fittings['garden']:
+        add('south_pool_garden.json:'+f['id'],f['id'].replace('-',' '),'reference feature',f['note'],evidence=f['evidence'],points=[f['at']])
     north = south_fronts['northTerrace']
     # The terrace note cites the georeferenced aerial. There is no ground photo of this strip.
     add('south_pool_fronts.json:'+north['id'], 'North row paved terrace', 'reference feature',
