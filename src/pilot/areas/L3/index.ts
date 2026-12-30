@@ -20,6 +20,9 @@ import {
   DALI_SURFACE,
 } from "../../../door-sills";
 import { photoTexture, surfaceTexture, standardMaterial } from "../../../materials";
+import { addPoolFittings, kitModel } from "../../../pool-kit";
+import { showers } from "../../../../data/south_pool_showers.json";
+import { bindCoastMaterials } from "../P2/materials";
 import { poolLevelPoint } from "../../../pool-levels";
 import { outlineRing, surfaceGeometry, smoothLine } from "../../../smooth-path";
 import { tallPalm } from "../../../spiky-trees";
@@ -83,6 +86,38 @@ export function southGarden(map: Skeleton, inland: Height) {
     ],
   });
   const kit = buildPools(makeMats(), [south]);
+  // #624. The two entry posts overlap in the reverse view. The third
+  // stands beyond the west ladder. All three sit on the same dry apron.
+  const posts = new T.Group();
+  const places = showers.map(({ at: [x, z], yaw }) => {
+    // The flush footplate is 18 mm high. Use the widest upright
+    // collar (32 mm radius) with the same player margin as the rails.
+    kit.obstacles.push({ x, z, r: 0.032 });
+    return { x, y: 0, z, turn: T.MathUtils.degToRad(yaw) };
+  });
+  kit.group.add(posts);
+  // One physical assembly per socket. Bake the three GLB parts into
+  // post space, retaining the original steel, chrome and nozzle groups.
+  void kitModel("/models/pool/shower-post.glb").then(model => {
+    if (!model) {
+      addPoolFittings(posts, "shower-post", places, standardMaterial({ color: 0xbec4c7 }));
+    } else {
+      const parts: T.BufferGeometry[] = [];
+      const materials: T.Material[] = [];
+      model.traverse(part => {
+        if (!(part instanceof T.Mesh)) return;
+        parts.push(part.geometry.clone().applyMatrix4(part.matrixWorld));
+        materials.push(part.material.clone());
+      });
+      const batch = new T.InstancedMesh(mergeGeometries(parts, true)!, materials, places.length);
+      batch.name = "pool-fitting:shower-post";
+      batch.castShadow = batch.receiveShadow = true;
+      places.forEach(({ x, z, turn }, i) =>
+        batch.setMatrixAt(i, new T.Matrix4().makeRotationY(turn).setPosition(x, 0, z)));
+      posts.add(batch);
+    }
+    bindCoastMaterials(posts);
+  });
   const deckY = inland(...south.centre);
   // The ramp stands on the same visible Dalí surface as the asphalt it meets, as it does in the 3D model (IMG_2985-86).
   const foot = approachBase() + DALI_SURFACE;

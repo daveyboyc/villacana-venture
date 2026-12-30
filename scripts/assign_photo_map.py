@@ -481,6 +481,8 @@ def features(s):
     fittings=json.loads((ROOT/'data/south_pool_garden.json').read_text())
     shutters=fittings['shutters']
     add('south_pool_garden.json:'+shutters['id'],'East turret shutters','reference feature',shutters['note'],evidence=shutters['evidence'],points=[south_fronts['turret']['centre']])
+    for f in json.loads((ROOT/'data/south_pool_showers.json').read_text())['showers']:
+        add('south_pool_showers.json:'+f['id'],f['id'].replace('-',' '),'reference feature',f['note'],evidence=f['evidence'],points=[f['at']])
     for f in fittings['garden']:
         add('south_pool_garden.json:'+f['id'],f['id'].replace('-',' '),'reference feature',f['note'],evidence=f['evidence'],points=[f['at']])
     north = south_fronts['northTerrace']
