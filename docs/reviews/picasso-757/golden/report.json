@@ -1,0 +1,36 @@
+{
+  "off": false,
+  "touch": false,
+  "errors": [],
+  "frames": [
+    {
+      "id": "NORTH",
+      "light": "golden",
+      "walkable": true,
+      "calls": 520,
+      "triangles": 3642176
+    },
+    {
+      "id": "SOUTH",
+      "light": "golden",
+      "walkable": true,
+      "calls": 537,
+      "triangles": 4285772
+    },
+    {
+      "id": "ALONG",
+      "light": "golden",
+      "walkable": true,
+      "calls": 435,
+      "triangles": 3530061
+    },
+    {
+      "id": "STOP",
+      "light": "golden",
+      "walkable": true,
+      "calls": 242,
+      "triangles": 1221243
+    }
+  ],
+  "structure": null
+}

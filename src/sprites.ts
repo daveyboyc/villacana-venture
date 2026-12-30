@@ -90,7 +90,7 @@ export function addSprites(scene: THREE.Scene, kind: SpriteKind, places: SpriteP
   const up = new THREE.Vector3(0, 1, 0);
   places.forEach((p, i) => {
     const s = p.scale ?? 1;
-    q.setFromAxisAngle(up, p.yaw ?? rand(p.x * 3.3, p.z * 1.9) * Math.PI);
+    q.setFromAxisAngle(up, p.yaw ?? plantYaw(p.x, p.z));
     m.compose(new THREE.Vector3(p.x, p.y ?? 0, p.z), q, new THREE.Vector3(s, s, s));
     mesh.setMatrixAt(i, m);
   });
@@ -135,7 +135,7 @@ const FAR_MODELS: Partial<Record<SpriteKind, string>> = {
   norfolk_pine: "trees/norfolk-pine-far", eucalyptus: "trees/eucalyptus-far",
 };
 const models = new Map<string, Promise<THREE.Object3D | null>>();
-function plantModel(kind: SpriteKind, far = false): Promise<THREE.Object3D | null> {
+export function plantModel(kind: SpriteKind, far = false): Promise<THREE.Object3D | null> {
   const name = (far && FAR_MODELS[kind]) || MODELS[kind]!;
   let model = models.get(name);
   if (!model) {
@@ -156,6 +156,10 @@ function hazed(material: THREE.MeshStandardMaterial): THREE.Material {
     hazedMaterials.set(material, (out = m));
   }
   return out;
+}
+
+export function plantYaw(x: number, z: number) {
+  return rand(x * 3.3, z * 1.9) * Math.PI;
 }
 
 function rand(x: number, z: number): number {

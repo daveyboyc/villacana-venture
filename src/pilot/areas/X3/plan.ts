@@ -448,36 +448,39 @@ export function x3Walk(x: number, z: number): boolean {
     ok = true;
   }
 
-  if (!ok) return false;
+  return ok && !x3Blocked(x, z);
+}
 
+export function x3Blocked(x: number, z: number) {
+  if (x < X3_BOUNDS.x0 || x > X3_BOUNDS.x1 || z < X3_BOUNDS.z0 || z > X3_BOUNDS.z1) return false;
   // Solid exclusions:
   // Long east wall (never pass through the wall between car park and Calle Pintor Picasso!)
   const [ws, we] = serviceLocal(x, z);
-  if (ws >= -WALL_LENGTH - 0.25 && ws <= 0.35 && Math.abs(we) < 0.45) return false;
+  if (ws >= -WALL_LENGTH - 0.25 && ws <= 0.35 && Math.abs(we) < 0.45) return true;
 
   // West retaining wall (solid except at the 4 m Cervantes opening s = 74.5..78.5)
   const [wls, wlw] = westLawnLocal(x, z);
   const inCervantesGap = wls >= 74.7 && wls <= 78.3;
   if (!inCervantesGap && wls >= 0.5 && wls <= 105.5 && Math.abs(wlw - 3.2) < 0.42) {
-    return false;
+    return true;
   }
 
   // Circular palm island
   if (Math.hypot(x - ISLAND_CENTRE[0], z - ISLAND_CENTRE[1]) < ISLAND_RADIUS + 0.35) {
-    return false;
+    return true;
   }
 
   // Centre-row palm kerb pits
   for (const [px, pz] of CENTRE_PALM_PITS) {
-    if (Math.hypot(x - px, z - pz) < 0.85) return false;
+    if (Math.hypot(x - px, z - pz) < 0.85) return true;
   }
 
   // Bin yard, gatehouse, formal parterre bed, parked cars, X3I service dumpsters, beach-lane bollard
-  if (pointInPoly(x, z, BIN_YARD_RING)) return false;
-  if (pointInPoly(x, z, GATEHOUSE_RING)) return false;
-  if (inLoweredArm(x, z, ENTRY_BARRIER) || inLoweredArm(x, z, EXIT_BARRIER)) return false;
-  if (pointInPoly(x, z, PARTERRE_RING)) return false;
-  if (inParkedCar(x, z)) return false;
+  if (pointInPoly(x, z, BIN_YARD_RING)) return true;
+  if (pointInPoly(x, z, GATEHOUSE_RING)) return true;
+  if (inLoweredArm(x, z, ENTRY_BARRIER) || inLoweredArm(x, z, EXIT_BARRIER)) return true;
+  if (pointInPoly(x, z, PARTERRE_RING)) return true;
+  if (inParkedCar(x, z)) return true;
   for (const [dx0, dz0] of [
     [-10.1, 49.2],
     [-9.1, 50.6],
@@ -486,9 +489,9 @@ export function x3Walk(x: number, z: number): boolean {
     const rz = z - dz0;
     const along = rx * WALL_FRAME.ax + rz * WALL_FRAME.az;
     const across = -rx * WALL_FRAME.az + rz * WALL_FRAME.ax;
-    if (Math.abs(along) < 0.78 + 0.28 && Math.abs(across) < 0.56 + 0.28) return false;
+    if (Math.abs(along) < 0.78 + 0.28 && Math.abs(across) < 0.56 + 0.28) return true;
   }
-  if (Math.hypot(x - BEACH_BOLLARD[0], z - BEACH_BOLLARD[1]) < 0.48) return false;
+  if (Math.hypot(x - BEACH_BOLLARD[0], z - BEACH_BOLLARD[1]) < 0.48) return true;
 
-  return true;
+  return false;
 }

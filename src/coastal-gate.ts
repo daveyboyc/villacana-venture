@@ -120,6 +120,7 @@ export function addCoastalGate(
     mesh.rotation.y = -Math.atan2(b[1] - a[1], b[0] - a[0]);
     mesh.userData.noDrape = true;
     mesh.castShadow = mesh.receiveShadow = true;
+    mesh.userData.walkSolid = true;
     scene.add(mesh);
     return mesh;
   };
@@ -153,6 +154,7 @@ export function addCoastalGate(
           post.position.set(x, wallTopY + (meshHeight + 0.03) / 2, z);
           post.rotation.y = -Math.atan2(b[1] - a[1], b[0] - a[0]);
           post.userData.noDrape = true;
+          post.userData.walkSolid = true;
           post.castShadow = post.receiveShadow = true;
           post.name = `${wall.id}-post`;
           scene.add(post);

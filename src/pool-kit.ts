@@ -14,7 +14,7 @@ export type PoolFitting = "ladder" | "step-rail" | "life-ring" | "pump-box" | "s
 export type FittingPlace = { x: number; y: number; z: number; turn: number };
 
 const models = new Map<string, Promise<THREE.Object3D | null>>();
-function kitModel(url: string): Promise<THREE.Object3D | null> {
+export function kitModel(url: string): Promise<THREE.Object3D | null> {
   let model = models.get(url);
   if (!model) {
     model = new GLTFLoader().loadAsync(asset(url)).then((gltf) => { gltf.scene.updateMatrixWorld(true); return gltf.scene; }, () => null);

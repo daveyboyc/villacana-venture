@@ -7,7 +7,7 @@ import { stoneGLSL } from "../../render/materials/paving";
 import { middleDeck } from "../../scene/poolRings";
 import type { Mats } from "../../scene/materials";
 import { offsetLine, outlineRing, smoothLine, smoothUnion } from "../../../smooth-path";
-import { distToPolyline, type P2 } from "../../util/geom";
+import { distToPolyline, pointInPoly, type P2 } from "../../util/geom";
 import { MeshBuilder, type V3 } from "../../util/mesh";
 import { wallRun } from "../../util/solid";
 import { rod } from "../W1/forms";
@@ -49,6 +49,18 @@ const southPaths = data.sides.flatMap((side) => "path" in side
   ? [{ line: side.path, width: side.pathWidth! }, ...side.links!].map((p) => ({ line: smoothLine(p.line as P2[]), half: p.width / 2 })) : []);
 /** On the stone between the south-west ramp, the south gate and the east gate, kept a little inside its edges. */
 export const onSouthPath = (x: number, z: number) => southPaths.some((p) => distToPolyline(x, z, p.line) < p.half - 0.12);
+
+// Include the private ground behind the stone, even where the Base
+// fixtures leave clearance to stand. The public circuit is tested first.
+const privateRings = [northPatio, northGarden, ...data.sides.flatMap(side => {
+  const at = place(side);
+  return [...side.patios.map(p => p.ring), ...side.lawns].map(r => r.map(at));
+})];
+export function onPrivateGround(x: number, z: number) {
+  return privateRings.some(r => pointInPoly(x, z, r)) ||
+    patioHedges.some(h => distToPolyline(x, z, [h.from, h.to]) < h.depth / 2 + 0.2) ||
+    southPaths.some(p => distToPolyline(x, z, p.line) < p.half + 1.25);
+}
 
 /** The east gate's tiled lane: metres along it from its pool end, and across it. */
 const gateLane = ([a, c]: number[]): P2 => [-118.05 + 0.8627 * a + 0.5057 * c, 84.87 - 0.5057 * a + 0.8627 * c];
@@ -310,6 +322,7 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 wn){
     if (!b.idx.length) return;
     const mesh = new Mesh(b.build(), m);
     mesh.name = "MP1-patio-" + name;
+    mesh.userData.walkSolid = b === white;
     mesh.castShadow = casts;
     mesh.receiveShadow = true;
     group.add(mesh);

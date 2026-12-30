@@ -11,6 +11,8 @@ export interface BaseFamily {
   fallback?: Object3D;
   /** Base metres to region metres. Omit for an adapter using a local ground function. */
   offsetY?: number;
+  /** Blend fallback terrain into a local floor while this family is mounted. */
+  floor?: (x: number, z: number, baseY: number) => number;
   /** Supply the second render target for ordinary Three.js materials. */
   standardMaterials?: boolean;
   build: (stage: Scene, solids: P2[][], shared: Set<object>) => void | Promise<void>;
@@ -42,6 +44,7 @@ function release(root: Group | Scene, keep: Set<object>) {
 export function baseLayer(parent: Object3D, families: BaseFamily[], search = globalThis.location?.search) {
   const params = new URLSearchParams(search);
   const disabled = new Set(params.getAll("disableFamily"));
+  const floors = families.filter(f => f.floor);
   const active = new Map<string, { root: Group; fallbackVisible?: boolean; solids: P2[][]; shared: Set<object> }>();
   return {
     // The player serialises load and leave behind the region transition veil.
@@ -69,6 +72,10 @@ export function baseLayer(parent: Object3D, families: BaseFamily[], search = glo
           console.warn("Afterlight kept authored scene without " + family.id, error);
         }
       }
+    },
+    floor(x: number, z: number, y: number) {
+      for (const f of floors) if (active.has(f.id)) y = f.floor!(x, z, y);
+      return y;
     },
     blocked(x: number, z: number) {
       for (const { solids } of active.values()) {

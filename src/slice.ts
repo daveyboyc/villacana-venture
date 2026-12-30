@@ -1,3 +1,4 @@
+import { baseWalk, MAX_GROUND_STEP } from "./base-walk";
 import * as THREE from "three";
 import laneFrontages from "../data/middle_pool_lane_frontages.json";
 import mainPoolLayout from "../data/main_pool.json";
@@ -8,50 +9,49 @@ import { addBarrakaBoardwalk, barrakaAccess, barrakaBarbecueBoat } from "./barra
 import { addBarrakaFacade, BARRAKA_BUILDING } from "./barraka-facade";
 import { addBarrakaFrontage } from "./barraka-frontage";
 import { addBeachVerge } from "./beach-verge";
-import { referenceGroundHeight } from "./boundaries";
-import { addCoastalGate, coastalAccess, coastalWallRings, GatedSolids } from "./coastal-gate";
+import { addCoastalGate, coastalAccess, GatedSolids } from "./coastal-gate";
 import { elenaSurfaceSamples } from "./elena-lane-paving";
 import { addFacadeKit, facadeKitWalls } from "./facade-kit";
 import { addFrontageDivisions } from "./frontages";
-import { centroid, clamp, closestOnSegment, CoastField, dampAngle, pointInRing, Solids } from "./geom";
+import { centroid, clamp, closestOnSegment, CoastField, dampAngle, pointInRing } from "./geom";
 import { addGroundPlan } from "./ground-plan";
 import { inspectionTargets } from "./inspection-targets";
 import { addLayoutRoutes } from "./layout-routes";
 import { setupLook } from "./look";
 import { laneDrop, loweredRoads, onLoweredLane } from "./lowered-lanes";
 import { addClubhouseFront, addMainPoolTerraces, addRoofFins, addSeafront } from "./main-pool";
-import { addMainPoolLawn, lawnSolidRings, PLAIN_LAWN_BUILDINGS } from "./main-pool-lawn";
+import { addMainPoolLawn, PLAIN_LAWN_BUILDINGS } from "./main-pool-lawn";
 import { shapeOf } from "./mesh-kit";
 import { settleMiddlePoolPathCover } from "./middle-pool";
 import { addPaseoDetails } from "./paseo-details";
-import { addPaseoWall, paseoWallCovers, paseoWallRings } from "./paseo-wall";
+import { addPaseoWall, paseoWallCovers } from "./paseo-wall";
 import { exportModel, photoCamera } from "./photo-camera";
-import { addPicassoLawnWall, picassoLawnWallRings } from "./picasso-lawn-wall";
+import { addPicassoLawnWall } from "./picasso-lawn-wall";
 import { plainForOpenings } from "./plain-fronts";
 import { createInspectLoader, type InspectStepId } from "./inspect-loader";
 import { Player, type MoveWorld } from "./player";
 import { addPoolDecks } from "./pool-deck";
-import { accessWallRings, addPoolAccess, LOWER_POOL_Y, POOL_TERRACE_ID, poolGroundY, poolTerraceRing } from "./pool-levels";
+import { addPoolAccess, LOWER_POOL_Y, poolGroundY } from "./pool-levels";
 import { mapLabels, referenceEditor } from "./references";
-import { addRestaurantInteriors, restaurantFixtureRings, restaurantGroundParts, restaurantInView, restaurantWalkOffset } from "./restaurant-interiors";
+import { addRestaurantInteriors, restaurantInView } from "./restaurant-interiors";
 import { propRadius, protectedRoutes, routeClearance } from "./route-clearance";
 import { areaScorecard } from "./scorecard";
 import { finishSwitch } from "./finish/finish-switch";
 import { addSeafrontOutlines } from "./seafront";
-import { addSeafrontFence, seafrontFenceRings } from "./seafront-fence";
+import { addSeafrontFence } from "./seafront-fence";
 import { addSeaside, makeSeaside, type Seaside } from "./seaside";
 import { mountNotes } from "./notes-tool";
-import { SILVIA_CANOPY, SILVIA_HOST, inSilviaFloor, silviaCloseCamera, silviaFloor, silviaGroundParts, silviaRect, silviaRotation, silviaWallRings, silviaWorld } from "./silvia-map";
+import { SILVIA_CANOPY, SILVIA_HOST, silviaCloseCamera, silviaFloor, silviaRect, silviaRotation, silviaWorld } from "./silvia-map";
 import { outdoorPavingMaterial, outdoorPavingUv } from "./silvia-outdoor-paving";
 import { createSilviaTunnel } from "./silvia-tunnel";
 import { addSky, SKY_HORIZON } from "./sky";
-import { addRegisteredAreas, isExcludedFromGeneratedGates, isExcludedFromGeneratedProps, isExcludedFromGeneratedWalls, registeredAreaSolidRings, registeredGroundOffset, suppressAreaSkeleton, type DetailStep } from "./slice-areas";
+import { addRegisteredAreas, isExcludedFromGeneratedGates, isExcludedFromGeneratedProps, isExcludedFromGeneratedWalls, suppressAreaSkeleton, type DetailStep } from "./slice-areas";
 import { addBuildings, addGardenGates, addGardenWalls, addPorches, addProps, addShutters, findSpawn, nearRing } from "./slice-buildings";
 import { isValidWalkingView, parseSliceConfig, parseTurnedSpot, type WalkingView } from "./slice-config";
 import { addGround, deckSlabCanvas } from "./slice-ground";
 import { createStrollTracker } from "./slice-stroll";
-import { addSeaWall, seaWallRings } from "./south-pool";
-import { addSouthPoolPassageFloor, passageFloorY, southPoolGroundParts } from "./south-pool-passage";
+import { addSeaWall } from "./south-pool";
+import { addSouthPoolPassageFloor } from "./south-pool-passage";
 import { batchStatic } from "./static-batch";
 import { addStationParapets } from "./station-parapet";
 import { drapeScene, refine, siteY, siteYLowered, siteYStreet } from "./terrain";
@@ -413,27 +413,6 @@ async function boot(): Promise<void> {
   const gate = addCoastalGate(scene, liveGroundY);
   if (layoutOnly && skeleton.boundaryReference) addLayoutRoutes(scene, routes, skeleton.boundaryReference, liveGroundY);
 
-  const solidBuildings = buildings.filter((b) => !b.passage && b.floors > 0);
-  const buildingParts = solidBuildings.flatMap((b) => restaurantGroundParts(b, southPoolGroundParts(b, silviaGroundParts(b))).map((p) => ({ ...p, id: b.id })));
-  const solids = new Solids(
-    [
-      ...buildingParts.map((b) => (b.id === POOL_TERRACE_ID ? poolTerraceRing : b.ring)),
-      ...(restaurants ? restaurantFixtureRings() : []),
-      ...silviaWallRings(),
-      ...registeredAreaSolidRings(skeleton),
-      ...coastalWallRings(),
-      ...accessWallRings(),
-      ...seaWallRings(skeleton.seaWall?.points ?? [], seaside ? paseoWallCovers : undefined),
-      ...(seaside ? paseoWallRings() : []),
-      ...(seaside && mainPool ? seafrontFenceRings() : []),
-      ...(mainPool ? lawnSolidRings() : []),
-      ...(mainPool ? picassoLawnWallRings() : []),
-      barrakaBarbecueBoat,
-    ],
-    Object.fromEntries(buildingParts.flatMap((b, i) => (b.id === POOL_TERRACE_ID ? [[i, -0.5]] : []))),
-    Object.fromEntries(buildingParts.map((b, i) => [i, b.holes])),
-  );
-
   const start = centroid(pool.ring);
   const spawn = findSpawn(start, pool.ring, buildings, poolRings);
   let inspectAt: { x: number; z: number; distance: number; pitch: number } | null = cfg.inspectQuery
@@ -504,25 +483,16 @@ async function boot(): Promise<void> {
   if (look) { start.x = look[0]; start.z = look[1]; }
   player.place(spawn[0], spawn[1], 0);
 
-  const baseGround = (x: number, z: number): number =>
-    host && inSilviaFloor(x, z)
-      ? silviaY + 0.06
-      : seaside?.inZone(x, z)
-        ? seaside.y(x, z) + 0.06
-        : siteY(x, z) +
-          registeredGroundOffset(x, z, skeleton.boundaryReference) +
-          poolGroundY(x, z) +
-          (restaurants ? restaurantWalkOffset(x, z) : 0) +
-          (skeleton.boundaryReference ? referenceGroundHeight(skeleton.boundaryReference, x, z) : 0.06);
+  const { solids, groundHeight } = baseWalk({ skeleton, buildings, mainPool, restaurants, seaside, silviaY: host ? silviaY : undefined, barrakaBarbecueBoat });
 
   const world: MoveWorld = {
     solids: new GatedSolids(solids, () => gate.open),
     coast,
     pools: poolRings,
-    maxGroundStep: 0.45,
+    maxGroundStep: MAX_GROUND_STEP,
     seaLevel: seaside?.seaY,
     poolFloor: (x, z) => POOL_STAND + (nearbyPools.some((p) => (p.id === "main" || p.id === "toddler") && pointInRing(x, z, p.ring)) ? LOWER_POOL_Y : 0),
-    groundHeight: (x, z) => passageFloorY(x, z, baseGround) ?? baseGround(x, z),
+    groundHeight,
     bounds: { minX: centre.x - RADIUS, maxX: centre.x + RADIUS, minZ: centre.z - RADIUS, maxZ: centre.z + RADIUS },
   };
 

@@ -162,8 +162,13 @@ export function findX3View(id: string | null): HeroCam | null {
 
 /** Off-route inspection of the inherited east row houses (#757). */
 export const EAST_ROW_BOUNDS = { x0: 28, x1: 76, z0: -50, z1: -8 };
+export const SOUTHEAST_ROW_BOUNDS = { x0: 30, x1: 95, z0: 8, z1: 52 };
 export function eastRowReview(id?: string): HeroCam | null {
   const poses: Record<string, [number, number, number, number]> = {
+    SESOUTH: [72, 47, 0, 0],
+    SENORTH: [71, 19, 174, 0],
+    SEWEST: [45, 33, 6, 0],
+    SEGAP: [58, 28, 307, 0],
     ERSOUTH: [57, -20, 8, 2],
     ERNORTH: [66, -48, 215, 2],
     ERGAP: [51.5, -23, 25, 2],
@@ -174,8 +179,8 @@ export function eastRowReview(id?: string): HeroCam | null {
   const [x, z, yaw, pitch] = poses[id];
   return {
     id, x, z, yaw, pitch, y: x3Y(x, z) - 0.1 + 1.62, fov: 62, time: "midday",
-    label: "East row", photo: "",
-    note: "Diagnostic eye height only. No photograph shows these fronts. Openings are Base's generated ones.",
+    label: id.startsWith("SE") ? "South-east row" : "East row", photo: "",
+    note: "Diagnostic eye height only. No matched photograph of these fronts. Openings are Base's generated ones.",
   };
 }
 
@@ -214,5 +219,23 @@ export function northCourtReview(id?: string): HeroCam | null {
     id, x, z, yaw, pitch, y: x3Y(x, z) - 0.1 + 1.62, fov: 62, time: "midday",
     label: "North courtyard", photo: "",
     note: "Diagnostic eye height only. No photograph shows these fronts. Openings are Base's generated ones.",
+  };
+}
+
+// Diagnostic starts only. The public route does not extend onto this ground.
+export function northLanesReview(id?: string): HeroCam | null {
+  const poses: Record<string, [number, number, number]> = {
+    NLWEST: [-204, -26, 142],
+    NLEAST: [-157, -35, 69],
+    NLLOIRA: [-169, -39, 68],
+    NLBOLIVIA: [-102, -76, 336],
+    NLCROWNS: [-103.5, -74.5, 308],
+    NLSEAMS: [-100, -72, 315],
+  };
+  if (!id || !Object.hasOwn(poses, id)) return null;
+  const [x, z, yaw] = poses[id];
+  return {
+    id, x, z, yaw, pitch: 0, y: x3Y(x, z) - 0.1 + 1.62, fov: 62, time: "midday",
+    label: "North lanes", photo: "", note: "Inspection only. Generated house openings and estimated planting.",
   };
 }

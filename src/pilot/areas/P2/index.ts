@@ -1,3 +1,6 @@
+import { baseLayer } from "../../coverage/baseLoader";
+import { mainFittings, poolPine, shopFront } from "../../coverage/poolFamilies";
+import { coastHouses, southeastRow } from "../../coverage/houseBlocks";
 import { southGarden } from "../L3";
 import { addBeach } from "../B3";
 import { addDetails } from "./details";
@@ -14,7 +17,7 @@ import {
   coastalParkingEnd,
   coastalOuterApron,
 } from "../../../coastal-gate";
-import { closestOnSegment, pointInRing } from "../../../geom";
+import { closestOnSegment, pointInRing, Solids } from "../../../geom";
 import { laneDrop, loweredRoads } from "../../../lowered-lanes";
 import { addPaseoWall, paseoWallRings } from "../../../paseo-wall";
 import { poolGroundY } from "../../../pool-levels";
@@ -38,16 +41,18 @@ function distance(line: Vec2[], x: number, z: number) {
 }
 
 // The same inland edge as the sand bank. Context only, no access to the gardens.
-function garden(edge: Vec2[], height: (x: number, z: number) => number) {
+const gardenDepth = 36;
+function garden(edge: Vec2[], height: (x: number, z: number) => number, start = 0) {
   const pos: number[] = [],
     idx: number[] = [];
   for (const [x, z] of edge) {
-    for (let i = 0; i <= 36; i++) {
+    for (let i = start; i <= start + gardenDepth; i++) {
       const px = x - i * 0.65,
         pz = z - i * 0.76;
       const k = pos.length / 3;
       pos.push(px, height(px, pz) - 0.015, pz);
-      if (k >= 37 && i) idx.push(k - 38, k - 1, k, k - 38, k, k - 37);
+      const prev = k - (gardenDepth + 1);
+      if (prev >= 0 && i > start) idx.push(prev - 1, k - 1, k, prev - 1, k, prev);
     }
   }
   const geo = new THREE.BufferGeometry();
@@ -72,7 +77,7 @@ export async function buildCoast(
     throw new Error("Missing coastal boundaries");
   const sf = map.seafront;
   const line = sf.paseo.points.slice(1, 65); // D2 apron through Picasso mouth
-  const sea = makeSeaside(sf, map.viewRotation);
+  const sea = makeSeaside(sf, map.viewRotation, { gradeWest: true });
   const roads = loweredRoads(map.boundaryReference);
   const inland = (x: number, z: number) => {
     const h = siteY(x, z) + poolGroundY(x, z) + laneDrop(roads, x, z);
@@ -172,7 +177,8 @@ export async function buildCoast(
     ...coastalClosedGateRings(),
     ...seafrontFenceRings(),
     ...paseoWallRings(),
-  ].map((ring) => [...ring, ring[0]]);
+  ];
+  const clearWalls = new Solids(walls).clearance(0.23);
   const [gx, gz] = beachGate.at,
     [ax, az] = beachGate.along;
   // Bridge the 0.5 m recess between the garden apron and the crossfall.
@@ -203,6 +209,12 @@ export async function buildCoast(
   bindCoastMaterials(group);
   south.basin(group);
   group.add(new THREE.HemisphereLight(0xfffaff, 0xe4caa8, 0.9));
+  const blocked = (x: number, z: number) => {
+    const dx = x - gx, dz = z - gz;
+    return (Math.abs(dz * ax - dx * az) < 0.44 && Math.abs(dx * ax + dz * az) < 1.1) ||
+      posts.some(([u, v]) => Math.hypot(u - x, v - z) < 0.32) ||
+      !clearWalls(x, z);
+  };
   const walkable = (x: number, z: number) => {
     const dx = x - gx,
       dz = z - gz;
@@ -218,17 +230,26 @@ export async function buildCoast(
       !pointInRing(x, z, coastalParkingEnd)
     )
       return false;
-    if (Math.abs(across) < 0.44 && Math.abs(dx * ax + dz * az) < 1.1)
-      return false;
-    if (posts.some(([u, v]) => Math.hypot(u - x, v - z) < 0.32)) return false;
-    return !walls.some(
-      (ring) => pointInRing(x, z, ring) || distance(ring, x, z) < 0.23,
-    );
+    return !blocked(x, z);
   };
   return {
     group,
+    base: baseLayer(group, [
+      poolPine, mainFittings, shopFront(group),
+      // Continue the existing lawn from its last vertex row under the rear houses only.
+      {
+        id: southeastRow.id + "-ground", standardMaterials: true,
+        build(stage) {
+          const backing = garden(sea.edge.filter(([x]) => x >= 52 && x <= 105), inland, gardenDepth);
+          backing.name = southeastRow.id + "-ground";
+          stage.add(backing);
+        },
+      },
+      coastHouses(southeastRow),
+    ]),
     groundY,
     walkable,
+    reserved: (x, z) => south.reserved(x, z) || beach.reserved(x, z) || blocked(x, z),
     surfaceAt,
     coverAt: () => 0,
     airs: [],

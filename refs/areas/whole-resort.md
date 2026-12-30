@@ -37,6 +37,7 @@ From `data/build_queue.json`; issue bodies in `refs/issues/`.
 | Priority | Task | What | Status | Photos |
 | --- | --- | --- | --- | --- |
 | P1 | `3d-browser-regression-reliability` [#143](https://github.com/daveyboyc/villacana-venture/issues/143) | Diagnose and stabilise 3D browser regressions before geometry releases | open · placement: not-applicable |  |
+| P1 | `afterlight-walkable-boundary` [#783](https://github.com/daveyboyc/villacana-venture/issues/783) | Limit Afterlight walking to David’s outline and inherit Base ground | in-progress · Codex · placement: not-verified |  |
 | P1 | `facade-kit-resort` | Facade kit on every house: Blender doors, windows and balconies resort-wide (after facade-kit-traced) | in-progress · Claude · placement: not-verified |  |
 | P1 | `loop-photo-intake` [#182](https://github.com/daveyboyc/villacana-venture/issues/182) | Photo-to-model loop: upload photos, then one command runs the loop (after loop-discrepancies, loop-measured-approval, loop-north-pool-fixes, loop-camera-solving) | open · placement: not-applicable |  |
 | P1 | `pool-detail` | Pools: photo-matched water, waterline tiles, jointed coping, straight steps and slab decks | in-progress · Claude · placement: not-verified | [IMG_2204](../../public/photos-ref/IMG_2204.jpg) |

@@ -20,9 +20,9 @@ jobs:
       matrix:
         include:
           - name: elena
-            walks: elena middle-pool
+            walks: elena middle-pool north-alley
           - name: whole resort
-            walks: joins
+            walks: joins main-pool
           - name: eva to the beach
             walks: eva jorge south-pool paseo beach
     steps:

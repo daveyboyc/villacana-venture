@@ -1,7 +1,11 @@
-import { B0_OFFSET } from "../areas/X3/plan";
+import westPatios from "../../../data/juan_gris_west_patios.json";
+import { B0_OFFSET, x3Blocked } from "../areas/X3/plan";
+import { station } from "../areas/W1/plan";
 import { baseLayer } from "../coverage/baseLoader";
-import { eastRow, houseBlockFamilies } from "../coverage/houseBlocks";
+import { eastRow, houseBlockFamilies, southeastRow } from "../coverage/houseBlocks";
 import { pergolaFamily } from "../coverage/juanGris";
+import { poolFamilies } from "../coverage/poolFamilies";
+import { picassoFamilies } from "../coverage/picasso";
 import { westOutline } from "./northPatios";
 import { atElenaCornerBed, atGateFrontage } from "./elenaLaneRepairs";
 import { groundBounds, streamDetails, surfaces } from "./sections";
@@ -12,12 +16,14 @@ import { buildD2 } from "../areas/D2";
 import { daliWalk } from "../areas/D2/plan";
 import { buildMP2 } from "../areas/MP2";
 import { onNorthPath } from "../areas/MP1/northGarden";
-import { buildPatios, onSouthPath, patioObstacles } from "../areas/MP1/patios";
+import { buildPatios, onPrivateGround, onSouthPath, patioObstacles } from "../areas/MP1/patios";
 import { buildWestFronts } from "../areas/MP1/westFronts";
 import { buildGatewayPatio } from "../areas/NP1";
 import { patioWalk } from "../areas/NP1/plan";
 import { gateObstacles } from "../areas/MP2/gate";
 import { buildNorthPoolSides } from "../areas/NP2";
+import { buildAlleyGate } from "../areas/NP3";
+import { alleyWalk, floorAbove } from "../areas/NP3/plan";
 import { frontageWalk, local as frontageLocal, sections as laneSections } from "../areas/MP2/plan";
 import { landingEnd } from "../areas/MP1/grade";
 import { buildW1 } from "../areas/W1";
@@ -37,7 +43,7 @@ import { checkCapacity, limits } from "./surfaceTable";
 import { groundMaterial } from "../render/materials/surfaces";
 import { MeshBuilder } from "../util/mesh";
 import { westPlanter } from "./south";
-import { pointInPoly, distToPolyline, frameFrom, toLocal, toWorld, type Frame } from "../util/geom";
+import { pointInPoly, distToPolyline, frameFrom, toLocal, toWorld, type Frame, type P2 } from "../util/geom";
 import { buildArchitecture, onPaving, type Architecture } from "./architecture";
 import { buildFoliage } from "./foliage";
 import { makeMats, type Mats } from "./materials";
@@ -60,6 +66,14 @@ export interface World {
   arch: Architecture;
   /** can the player stand here (centre point, metres)? */
   walkable: (x: number, z: number) => boolean;
+  /** Collision owned by this build even where the centre cannot stand. */
+  reserved?: (x: number, z: number) => boolean;
+  transfer?: (x: number, z: number) => import("../joins").RegionId | undefined;
+  canStep?: (x: number, z: number, nx: number, nz: number) => boolean;
+  terrainY?: (x: number, z: number) => number;
+  onBase?: (x: number, z: number) => boolean;
+  /** An authored floor the coarse terrain sheet must stay under. */
+  floorAbove?: (x: number, z: number) => number | undefined;
   slide?: typeof slidePastRing;
   groundY: (x: number, z: number) => number;
   surfaceAt: (x: number, z: number) => Surface;
@@ -142,7 +156,8 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   group.add(buildW1(M,gmat));
   group.add(buildD2(M));
   group.add(buildE1(M, gmat));
-  const base = baseLayer(group.getObjectByName("X3")!, [
+  const x3 = group.getObjectByName("X3")!;
+  const base = baseLayer(x3, [
     {
       id: "dali-west-fence", standardMaterials: true, fallback: group.getObjectByName("D2-straight-edge"),
       build: async (...args) => (await import("../coverage/dali")).buildDaliFence(...args),
@@ -156,6 +171,19 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
       build: async (...args) => (await import("../coverage/dali")).buildDaliTrees(...args),
     },
     ...houseBlockFamilies(eastRow, gmat),
+    {
+      id: "north-lanes-ground", offsetY: B0_OFFSET,
+      async build(stage) { (await import("../coverage/northLanes")).buildNorthGround(stage, gmat); },
+    },
+    {
+      id: "north-lanes-houses", offsetY: B0_OFFSET, standardMaterials: true,
+      async build(...args) { await (await import("../coverage/northLanes")).buildNorthHouses(...args); },
+    },
+    {
+      id: "north-lanes-outdoors", offsetY: B0_OFFSET, standardMaterials: true,
+      async build(...args) { await (await import("../coverage/northLanes")).buildNorthOutdoors(...args, x3, gmat); },
+    },
+    ...houseBlockFamilies(southeastRow, gmat),
     pergolaFamily(M, gmat),
     {
       id: "juan-gris-west-patios", offsetY: B0_OFFSET, standardMaterials: true,
@@ -164,6 +192,8 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
         buildWestPatios(...args);
       },
     },
+    ...picassoFamilies,
+    ...poolFamilies(group),
     {
       id: "north-court-ground", offsetY: B0_OFFSET, shared: [gmat],
       build: async (...args) => (await import("../coverage/northCourt")).buildNorthCourtGround(gmat)(...args),
@@ -176,6 +206,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   group.add(buildMP2(M,q.foliageDensity));
   group.add(buildPatios(M));
   group.add(buildNorthPoolSides(M));
+  group.add(buildAlleyGate(M));
   group.add(buildWestFronts(M));
   strip(RAMP, RUN, b0Run, -1.12, 1.12, RISE);
   // Intersect each side of the oblique Miguel passage with the south
@@ -233,6 +264,8 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     if (atElenaCornerBed(x, z)) return false;
     const patio = patioWalk(x, z);
     if (patio !== undefined) return patio;
+    const alley = alleyWalk(x, z);
+    if (alley !== undefined) return alley;
     // One continuous route across the apron, ramp and arch. Insetting
     // neighbouring rectangles separately leaves invisible gaps at the seams.
     const [a, c] = toLocal(WALK, x, z);
@@ -354,5 +387,22 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   scene.add(group);
   progress(1, "Ready");
   const emitters = [...foliage.emitters, { x: MIDDLE_C[0], z: MIDDLE_C[1], kind: "pool" }, { x: POOL_C[0], z: POOL_C[1], kind: "pool" }];
-  return { group, base, sections, mats: M, arch, walkable, slide: slidePastRing, groundY, surfaceAt, coverAt, airs, lights, emitters, motes };
+  const reserved = (x: number, z: number) => {
+    if (x3Blocked(x, z) || patioWalk(x, z) === false || alleyWalk(x, z) === false || atElenaCornerBed(x, z)) return true;
+    // #789 treats the eight enclosed patios as off-route even when
+    // their scenery is disabled or fails to mount.
+    if (westPatios.patios.some(p => pointInPoly(x, z, p.ring as P2[]))) return true;
+    if (x < -200 || x > -72 || z < -10 || z > 135) return false;
+    const [s, d] = station(x, z);
+    const [a, c] = frontageLocal(x, z);
+    return (s > 2 && s < 134 && Math.abs(d) < 1.15) ||
+      (a > -3 && a < 33 && Math.abs(c) < 2.5) ||
+      access(x, z) === false || RECTS.some(r => inRect(r, x, z, r.f === WALK ? 1.2 : 0.2)) ||
+      LANES.some(l => laneProject(l, x, z).d < l.front) ||
+      (x > DECK.x0 && x < DECK.x1 && z > DECK.z0 && z < DECK.z1) ||
+      (x > -148 && x < -105 && z > 72 && z < 108 &&
+        (onPrivateGround(x, z) || bank.height(x, z) !== undefined || onPoolDeck(x, z))) ||
+      obstacles.some(o => Math.hypot(x - o.x, z - o.z) < o.r + 0.2);
+  };
+  return { group, base, sections, mats: M, arch, reserved, walkable, floorAbove, slide: slidePastRing, groundY, surfaceAt, coverAt, airs, lights, emitters, motes };
 }

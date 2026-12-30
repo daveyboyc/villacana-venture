@@ -305,6 +305,7 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
   for (const [mat, builder] of batches) {
     const mesh = new THREE.Mesh(builder.build(), mat);
     mesh.name = "D2-" + mat.name;
+    mesh.userData.walkSolid = mat === m.stucco || mat === m.painted || mat === m.bark || mat === m.foliageCore || mat === m.lawn;
     mesh.receiveShadow = true;
     mesh.castShadow = mat !== asphalt && builder !== tile;
     group.add(mesh);

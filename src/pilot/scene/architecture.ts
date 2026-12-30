@@ -14,6 +14,7 @@ import { checkpoint, replaceBeds, replaceFront } from "../areas/W1/plan";
 import { poolWestFront } from "../areas/MP1/westFronts";
 import { claimFront } from "../areas/NP1";
 import { flatRoofed, northFront } from "../areas/NP2/plan";
+import { onAlleyWall } from "../areas/NP3/plan";
 import { westBed as gatewayBed } from "../areas/NP1/plan";
 import garden from "../../../data/cervantes_garden_door.json";
 import north from "../../../data/elena_north.json";
@@ -645,9 +646,11 @@ function detailBack(B: Builders, e: EdgeInfo, rng: Rng): void {
   for (let b = 0; b < bays; b++) {
     const uc = step * (b + 0.5);
     const r = rng();
+    // IMG_3164-3166 show other windows along the north alley (areas/NP3).
+    const pictured = fitted || onAlleyWall(e.p[0] + e.d[0] * uc, e.p[1] + e.d[1] * uc);
     // Keep the shutter draw even on replaced bays so later façades stay stable.
     const closed = r < 0.62 && rng() < 0.55;
-    if (!fitted && r < 0.62) {
+    if (!pictured && r < 0.62) {
       windowUnit(B, box, uc, 0.8, 1.0, 2.0);
       if (closed) {
         // closed green louvred shutters
@@ -658,7 +661,7 @@ function detailBack(B: Builders, e: EdgeInfo, rng: Rng): void {
         shutter(B, box, uc - 0.98, uc - 0.56, 1.01, 1.99, 0.0, B.shutterG);
         shutter(B, box, uc + 0.56, uc + 0.98, 1.01, 1.99, 0.0, B.shutterG);
       }
-    } else if (!fitted && r < 0.8) {
+    } else if (!pictured && r < 0.8) {
       windowUnit(B, box, uc, 0.5, 1.45, 1.95);
       reja(B, box, uc, 0.5, 1.45, 1.95, 0.1);
     }
@@ -675,7 +678,7 @@ function detailBack(B: Builders, e: EdgeInfo, rng: Rng): void {
         }
       }
     }
-    if (rng() < 0.3) vent(B, box, uc + 0.9, 0.3);
+    if (rng() < 0.3 && !pictured) vent(B, box, uc + 0.9, 0.3);
   }
   if (L > 3 && rng() < 0.6) downpipe(B, box, L - 0.25, e.H);
 }
@@ -1221,56 +1224,6 @@ function blueFront(B: Builders, e: EdgeInfo) {
     const u=mid+i*half/8;
     box(B.ironB,u-.009,u+.009,.219,.237,sill,sill+.78);
     if(i%2===0 && Math.abs(i)<8) westLozenge(e,u,sill+.39,.228);
-  }
-}
-
-// IMG_2204 x835–922. Keep Inspect's endpoint, span, depth, spring and
-// post centres. Pilot ground is at zero below both feet. The 74 mm
-// section is provisional (90 mm enters the north terrace end by 5 mm).
-function northAlleyCanopy(B: Builders) {
-  const a = poolFronts.arches.find(f=>f.id==="np-alley-arch")!;
-  const [x,z] = a.from, [bx,bz] = a.to;
-  const span = Math.hypot(bx-x,bz-z), half = span/2, depth = a.depth/2;
-  const dx = (bx-x)/span, dz = (bz-z)/span;
-  const radius = (half*half+a.rise*a.rise)/(2*a.rise);
-  const crown = (u:number) => a.height+a.rise-radius+Math.sqrt(radius*radius-u*u);
-  // Scribe the rear corner to the measured registry return from
-  // (-181.78,8.14) to (-184.11,4.20), leaving a 2 mm horizontal joint.
-  const slope = (dx*(-184.11-bx)+dz*(4.20-bz))/(-dz*(-184.11-bx)+dx*(4.20-bz));
-  const back = (u:number) => Math.max(-depth,(u-half+.002)/slope);
-  const p = (u:number,v:number,y:number):[number,number,number] =>
-    [x+dx*(u+half)-dz*v,y,z+dz*(u+half)+dx*v];
-  // White curved sheet, estimated 40 mm thick. Close the fascia,
-  // soffit and ends. Cut post heads to bear against the lower curve.
-  const m = B.painted;
-  const section = (u:number) => [
-    p(u,back(u),crown(u)),p(u,depth,crown(u)),
-    p(u,depth,crown(u)-.04),p(u,back(u),crown(u)-.04),
-  ];
-  const stations = Array.from({length:33},(_,i)=>span*i/32-half);
-  stations.push(half-.002-depth*slope);
-  stations.sort((a,b)=>a-b);
-  let left = section(-half);
-  m.quad(left[3],left[2],left[1],left[0]);
-  for (const u of stations.slice(1)) {
-    const right = section(u);
-    for (let j=0;j<4;j++) {
-      const k=(j+1)%4;
-      m.quad(left[j],left[k],right[k],right[j]);
-    }
-    left=right;
-  }
-  m.quad(left[0],left[1],left[2],left[3]);
-  for (const side of [-1,1]) {
-    const mid=side*(half-.05), h=.037;
-    const ring=[[-h,-h],[-h,h],[h,h],[h,-h]];
-    const foot=ring.map(([u,v])=>p(mid+u,v,-.03));
-    const head=ring.map(([u,v])=>p(mid+u,v,crown(mid+u)-.035));
-    for (let j=0;j<4;j++) {
-      const k=(j+1)%4;
-      m.quad(foot[j],foot[k],head[k],head[j]);
-    }
-    m.quad(head[0],head[1],head[2],head[3]);
   }
 }
 
@@ -3159,6 +3112,8 @@ export function buildArchitecture(M: Mats): Architecture {
     m.castShadow = cast;
     m.receiveShadow = true;
     m.name = name;
+    m.userData.walkSolid = mb === evaWalls || mb === sill || mb === B.stucco || mb === B.painted ||
+      mb === B.timber || mb === B.timberDark || mb === B.ironB || mb === B.ironG || mb === B.glass;
     group.add(m);
   };
   // IMG_2537: worn whitewash immediately below the clay edge. Rubbing
@@ -3230,7 +3185,6 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
   }),false,"elena-pendant-glass");
   add(evaWalls, lime(), true, "eva-whitewash");
   northRoofTanks(B);
-  northAlleyCanopy(B);
   const patioStone = northPatios(B);
   // IMG_3169, below the narrow door east of the gate. Pale stones sit
   // separately in the turf. Count, outlines and spacing are provisional.
@@ -3335,6 +3289,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
   add(B.rubber, M.rubber, false, "rubber");
   for (const [index, g] of archGeoms.entries()) {
     const m = new THREE.Mesh(g, index < 2 || paintedArches.has(g) ? M.painted : M.stucco);
+    m.userData.walkSolid = true;
     m.castShadow = true;
     m.receiveShadow = true;
     group.add(m);

@@ -11,6 +11,10 @@
     "needs-photos": "Worth improving; more photos wanted."
   },
   "features": {
+    "walkable_boundary.json:walkable-boundary": {
+      "level": "inferred",
+      "why": "Visitor limit from David’s two marked Apple Maps screenshots (#783). Seven segments need confirmation. The line does not establish physical access."
+    },
     "entrance_planters.json:silvia-pool-entry-hedge-kerb": {"level": "estimated", "why": "Seen in the cited photos; its position follows the south gate, which is an estimate.", "decision": "needs-photos", "note": "Owner-approved estimate, 29 December 2026. Awaiting a photo or tape measurement (south-gate-position)."},
     "middle_pool_lane_frontages.json:south-lane-left-border": {"level": "estimated", "why": "Seen in the cited photos; its position follows the south gate, which is an estimate.", "decision": "needs-photos", "note": "Owner-approved estimate, 29 December 2026. Awaiting a photo or tape measurement (south-gate-position)."},
     "middle_pool_lane_frontages.json:south-lane-right-far-bed": {"level": "estimated", "why": "Seen in the cited photos; its position follows the south gate, which is an estimate.", "decision": "needs-photos", "note": "Owner-approved estimate, 29 December 2026. Awaiting a photo or tape measurement (south-gate-position)."},

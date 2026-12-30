@@ -1,3 +1,5 @@
+import { baseLayer } from "../../coverage/baseLoader";
+import { evaTrees } from "../../coverage/poolFamilies";
 import { addEvaPosts } from "../../scene/streetLanterns";
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
@@ -50,6 +52,7 @@ export async function buildEva(
   ) {
     const m = new T.Mesh(geo, mat);
     m.name = name;
+    m.userData.walkSolid = geo instanceof T.ExtrudeGeometry || geo instanceof RoundedBoxGeometry;
     m.position.set(x, y, z);
     m.receiveShadow = true;
     m.castShadow = name !== "course";
@@ -413,8 +416,14 @@ export async function buildEva(
   scene.add(group);
   return {
     group,
+    base: baseLayer(group, [evaTrees(group)]),
     groundY: (x, z) => grade(...local(x, z)),
     walkable,
+    reserved: (x, z) => {
+      const [s, d] = local(x, z);
+      return (s > -17 && s < 53 && Math.abs(d) < 1.5) ||
+        (d > 0 && d < 80 && Math.abs(s) < 1.5);
+    },
     surfaceAt: () => "tile",
     coverAt: () => 0,
     airs: [],
