@@ -18,7 +18,10 @@ async function visit({ id, view }) {
   const pilot = window.__pilot;
   const { sun, renderer } = pilot.pipeline;
   const reverse = view === "exit";
-  const s = view === "inside" ? plan.length/2 : reverse ? plan.length+1.7 : -1.7;
+  // Cervantes runs across the mouth of tun-008. Stay on the street
+  // instead of stepping through its opposite frontage to take a view.
+  const entry = id === "tun-008" ? -0.85 : -1.7;
+  const s = view === "inside" ? plan.length/2 : reverse ? plan.length+1.7 : entry;
   const [x,z] = toWorld(frame,s,0);
   const yaw = Math.atan2(frame.ax,-frame.az)*180/Math.PI + (reverse ? 180 : 0);
   pilot.goHero({ id,x,z,yaw,pitch:-9 }, false);
@@ -72,7 +75,8 @@ async function visit({ id, view }) {
       for (const view of dir ? ["inside","entry","exit"] : ["inside"]) {
         const { image,...r } = await page.evaluate(visit,{id,view});
         if (dir) fs.writeFileSync(dir+"/"+id+"-"+view+".png",Buffer.from(image.split(",")[1],"base64"));
-        console.log(id,view,r.walkable,r.shaded,r.total,r.middle,r.middleTotal);
+        console.log(JSON.stringify(r));
+        if (!r.walkable) failures.push(r);
         if (id !== "silvia" && (r.shaded < r.total*0.5 || r.middle < r.middleTotal*0.9)) failures.push(r);
       }
     }

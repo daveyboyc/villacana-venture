@@ -1,4 +1,4 @@
-import { BoxGeometry, ExtrudeGeometry, Group, Mesh, MeshStandardMaterial, type Scene } from "three";
+import { BoxGeometry, DoubleSide, ExtrudeGeometry, Group, Mesh, MeshStandardMaterial, type Scene } from "three";
 import clipping from "polygon-clipping";
 import map from "../../../public/map/skeleton.json";
 import { plasterMaterial, standardMaterial } from "../../materials";
@@ -228,6 +228,9 @@ export function buildPassages(stage: Scene, solids: P2[][], shared: Set<object>,
     const source = o.material;
     if (!palette.has(source)) {
       const local = source.clone();
+      // Back faces alone start at the soffit. With shadow bias that leaks
+      // a bright line into the ceiling joint. Include the upper faces too.
+      if (source === white) local.shadowSide = DoubleSide;
       if (source.map && source.map === white.map) shared.add(source.map);
       if (source.normalMap && source.normalMap === white.normalMap) shared.add(source.normalMap);
       local.onBeforeCompile = shader => {
