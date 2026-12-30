@@ -9,19 +9,18 @@ async function exercise() {
   const { insideBoundary } = await import("/src/pilot/baseGround.ts");
   const { MAX_GROUND_STEP } = await import("/src/base-walk.ts");
   const { at } = await import("/src/pilot/areas/J2/views.ts");
-  const { poolAccess, accessSection, poolLevelPoint } = await import("/src/pool-levels.ts");
+  const { accessSection, poolLevelPoint } = await import("/src/pool-levels.ts");
   const { beachGate } = await import("/src/seafront-fence.ts");
   const { streets } = await import("/data/street_layout.json");
   const { surfaces } = await import("/data/ground_plan_main_pool.json");
   const worlds = {};
   for (const id of ["jorge", "coast", "elena"]) worlds[id] = (await measureWorld(id)).world;
-  const flight = poolAccess.find(a => a.id === "main-pool-ramp");
+  const { flight } = await import("/src/pilot/areas/P2/flight.ts");
   const path = id => surfaces.find(a => a.id === id).lines[0];
   const lower = streets.find(s => s.id === "guillermo").points.slice(1);
-  const stair = flight.points.map(p => p.slice());
-  // Follow the open side of the flight beside the J2 planter return.
-  // Its centre line and the projected planter overlap near the bottom.
-  stair.splice(-1, 1, at(138.14, -25.1), at(138.14, -23.35));
+  // Follow the whole rendered centreline, including its final bend.
+  const stair = flight.points;
+  const toe = [-30.5643, 104.583];
   const pink = path("lawn-pink-paths");
   const routes = {
     lower: [at(136.16, -6), ...lower, ...path("lawn-inner-path").slice(1),
@@ -29,7 +28,7 @@ async function exercise() {
     terrace: [at(135.72, -33.15), at(137.85, -33.15), [-35.7, 96.2], [-34.85, 92]],
     lawn: [pink[1], [-5, 128], [4, 112]],
     enrique: [at(136.16, -20), at(135.72, -24), at(135.72, -33.15),
-      at(137.85, -33.15), ...stair, at(138.25, -22.4), at(141, -21), pink.at(-1)],
+      at(137.85, -33.15), ...stair, toe, at(138.25, -22.4), at(141, -21), pink.at(-1)],
   };
   // Walk across the former radial cliff along the normal to the first
   // paseo segment. The farthest crossing starts just inside the dune line.
@@ -54,6 +53,28 @@ async function exercise() {
     water: [[-20, 90], [-9.66, 83]],
   };
   const failures = [], trips = [];
+  // Cross the deck next to the lower cheek in actual player increments.
+  // The overlap must take a step into Elena without a gap or a second
+  // disconnected row of Jorge ground beyond the transfer.
+  for (const d of [-27.53, -26.63, -25.19, -24.30, -22.86]) {
+    let from = at(141.1, d);
+    let world = worlds.jorge;
+    if (!world.walkable(...from) || world.transfer(...from)) throw Error("Jorge deck start " + d);
+    for (let k = 1; k <= 10; ++k) {
+      const p = at(141.1 + 0.08 * k, d);
+      if (!world.walkable(...p) || !world.canStep(...from, ...p)) throw Error("Deck crossing " + p);
+      const to = world.transfer(...p);
+      if (to) {
+        if (to !== "elena" || !worlds.elena.walkable(...p) ||
+            Math.abs(world.groundY(...p) - worlds.elena.groundY(...p)) > MAX_GROUND_STEP)
+          throw Error("Deck transfer " + p);
+        world = worlds.elena;
+      }
+      from = p;
+    }
+    if (world !== worlds.elena || worlds.jorge.walkable(...at(141.6, d)))
+      throw Error("Deck ownership " + d);
+  }
   for (const [name, points] of Object.entries(routes)) {
     for (const line of [points, points.slice().reverse()]) {
       let region = groundRegion(...line[0]);
@@ -98,13 +119,6 @@ async function exercise() {
   for (const [name, points] of Object.entries(blocked)) {
     for (const p of points) for (const [id, world] of Object.entries(worlds)) {
       if (!world.walkable(...p)) continue;
-      // At the west toe the projected wall lies UNDER the upper J2 lane.
-      // Require that exact separate support and reject a step across levels.
-      if (name === "stairs" && p === sides.at(-1) && id === "jorge") {
-        const toe = stair.at(-1);
-        if (!world.onBase(...p) && world.groundY(...p) - world.groundY(...toe) > 2 &&
-            !world.canStep(...p, ...toe) && !world.canStep(...toe, ...p)) continue;
-      }
       failures.push(["leak", name, id, ...p]);
     }
   }

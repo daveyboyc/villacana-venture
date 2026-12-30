@@ -19,9 +19,13 @@ async function frame({batch,light,mode}) {
         menu.value=light
         menu.dispatchEvent(new Event('change'))
       }
-      if (view.hero) pilot.goHero(view.hero)
+      // #804 raises the fork. Reproduce the original absolute eye for
+      // these three comparisons, like the play-note cameras. Keep the
+      // fixtures, reference images, walkability and pose checks intact.
+      const eye = ['H15','MP1','hedge-west'].includes(view.id) ? 1.62 : view.y
+      if (view.hero) pilot.goHero({...view.hero,y:eye})
       else {
-        pilot.player.teleport(...view.pose,view.y)
+        pilot.player.teleport(...view.pose,eye)
         pilot.updateSections(true)
       }
     } else {

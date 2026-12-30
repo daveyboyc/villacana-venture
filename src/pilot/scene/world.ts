@@ -31,6 +31,7 @@ import { gardenFloor, isabelClosed } from "../areas/NP4/plan";
 import { buildWestPath } from "../areas/NP5";
 import { westOnly, westPath } from "../areas/NP5/plan";
 import { frontageWalk, local as frontageLocal, sections as laneSections } from "../areas/MP2/plan";
+import { gradeSurface } from "../areas/MP1/gateGrade";
 import { landingEnd } from "../areas/MP1/grade";
 import { buildW1 } from "../areas/W1";
 import { atGrille, b0Run, w1Walk } from "../areas/W1/plan";
@@ -253,6 +254,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   };
   upper.quad(evaMouth(-1.27,true),evaMouth(1.27,true),evaMouth(1.27,false),evaMouth(-1.27,false));
   bank.draw(upper);
+  gradeSurface(upper, 0);
   const raised = new THREE.Mesh(upper.build(), gmat);
   raised.receiveShadow = true;
   raised.name = "cervantes-upper-lane";

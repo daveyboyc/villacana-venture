@@ -89,7 +89,7 @@ function box(w: number, h: number, d: number, material: THREE.Material, x = 0, y
 }
 
 /** A flat sign panel painted on a canvas: the white community notice or the blue dog-rule pair. */
-function signTexture(kind: string): THREE.CanvasTexture {
+export function middleGateSign(kind: string): THREE.CanvasTexture {
   const canvas = document.createElement("canvas");
   canvas.width = 128; canvas.height = kind === "notice" ? 180 : 80;
   const g = canvas.getContext("2d")!;
@@ -153,7 +153,7 @@ export function addMiddlePool(scene: THREE.Scene, canPlace: (x: number, z: numbe
   scene.add(door);
   // Notices on the street face of the north-west pier and wall (IMG_2340).
   for (const sign of gateway.signs) {
-    const panel = new THREE.Mesh(new THREE.PlaneGeometry(sign.width, sign.height), new THREE.MeshStandardMaterial({ map: signTexture(sign.kind), roughness: 0.6 }));
+    const panel = new THREE.Mesh(new THREE.PlaneGeometry(sign.width, sign.height), new THREE.MeshStandardMaterial({ map: middleGateSign(sign.kind), roughness: 0.6 }));
     const face = sign.along > lo - pw ? pd / 2 + 0.012 : th / 2 + 0.012;
     const [x, z] = at(sign.along, -face);
     panel.position.set(x, sign.y + sign.height / 2, z);
