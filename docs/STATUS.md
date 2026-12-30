@@ -9,6 +9,10 @@ Updated 29 December 2026. The coordinator is not scheduled yet.
 
 [Draft #802](https://github.com/daveyboyc/villacana-venture/pull/802) builds the iron gate, creeper wall and steps in the pool's north-east corner, and keeps the lawn and path drawn as you walk there. [Photos beside before and after](reviews/north-isabel-gate-802/README.md). Positions are estimated and the lane floor is inferred. No change to the area grade.
 
+## North Pool alley gate · #801
+
+[Draft #801](https://github.com/daveyboyc/villacana-venture/pull/801) builds the arched gate, tiled lane and stone apron where the north alley meets the pool. [Photos beside before and after](reviews/north-alley-801/README.md). Positions are estimated. No change to the area grade.
+
 ## North lanes · #757 / #758
 
 [Draft #796](https://github.com/daveyboyc/villacana-venture/pull/796) adds two solid houses and outdoor details through the Base loader. The Calle Bolivia revision grounds the plants, replaces detached crowns and closes the terrain seams around the retained villa. [Review scope and checks](reviews/north-lanes-796/README.md) are pending independent verification.

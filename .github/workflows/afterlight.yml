@@ -20,7 +20,7 @@ jobs:
       matrix:
         include:
           - name: elena
-            walks: elena middle-pool isabel-gate
+            walks: elena middle-pool north-alley isabel-gate
           - name: whole resort
             walks: joins main-pool
           - name: eva to the beach

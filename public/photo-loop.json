@@ -430,6 +430,19 @@
      "features": [],
      "tasks": [],
      "state": "open"
+    },
+    {
+     "id": "photo-north-alley-walls",
+     "area": "north-pool",
+     "kind": "photo",
+     "ask": "In the alley between Calle Dalí's end and the pool gate, stand with your back to one wall and photograph the opposite wall square on, then swap. Overlap the frames from the narrow end to the gate. Include each barred window from its tiled sill to the top of the bars, the beds either side and the wall foot.",
+     "why": "IMG_3164 to 3166 look along the alley, so the windows and beds are placed by eye. Views square to each wall would fix their positions, widths and heights.",
+     "photoRequest": "north-alley-walls",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
     }
    ],
    "cameras": [
@@ -11219,6 +11232,19 @@
      "ask": "From the public approach at the west end of the bridge, photograph the end of the fence, the path and the shore in overlapping views. Include the bridge threshold and a fixed landmark on the beach side.",
      "why": "Check the inferred closure from the near bridge end to the water. David accepted the walkable outline as an estimate on 29 December. Keep all five questions in walkable_boundary.json open until the relevant evidence or his answers arrive.",
      "photoRequest": "walkable-boundary-bridge-end",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-north-alley-walls",
+     "area": "north-pool",
+     "kind": "photo",
+     "ask": "In the alley between Calle Dalí's end and the pool gate, stand with your back to one wall and photograph the opposite wall square on, then swap. Overlap the frames from the narrow end to the gate. Include each barred window from its tiled sill to the top of the bars, the beds either side and the wall foot.",
+     "why": "IMG_3164 to 3166 look along the alley, so the windows and beds are placed by eye. Views square to each wall would fix their positions, widths and heights.",
+     "photoRequest": "north-alley-walls",
      "status": "open",
      "sources": [],
      "features": [],

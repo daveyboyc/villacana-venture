@@ -4,6 +4,7 @@ import { station } from "../areas/W1/plan";
 import { baseLayer } from "../coverage/baseLoader";
 import { eastRow, houseBlockFamilies, southeastRow } from "../coverage/houseBlocks";
 import { pergolaFamily } from "../coverage/juanGris";
+import { poolFamilies } from "../coverage/poolFamilies";
 import { picassoFamilies } from "../coverage/picasso";
 import { westOutline } from "./northPatios";
 import { atElenaCornerBed, atGateFrontage } from "./elenaLaneRepairs";
@@ -21,6 +22,8 @@ import { buildGatewayPatio } from "../areas/NP1";
 import { patioWalk } from "../areas/NP1/plan";
 import { gateObstacles } from "../areas/MP2/gate";
 import { buildNorthPoolSides } from "../areas/NP2";
+import { buildAlleyGate } from "../areas/NP3";
+import { alleyWalk, floorAbove } from "../areas/NP3/plan";
 import { buildIsabelGate } from "../areas/NP4";
 import { gardenFloor, isabelClosed } from "../areas/NP4/plan";
 import { frontageWalk, local as frontageLocal, sections as laneSections } from "../areas/MP2/plan";
@@ -71,6 +74,8 @@ export interface World {
   canStep?: (x: number, z: number, nx: number, nz: number) => boolean;
   terrainY?: (x: number, z: number) => number;
   onBase?: (x: number, z: number) => boolean;
+  /** An authored floor the coarse terrain sheet must stay under. */
+  floorAbove?: (x: number, z: number) => number | undefined;
   /** Floor this world draws itself, where Base's collision still decides who may pass. */
   ownFloor?: (x: number, z: number) => boolean;
   slide?: typeof slidePastRing;
@@ -180,6 +185,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
       },
     },
     ...picassoFamilies,
+    ...poolFamilies(group),
     {
       id: "north-court-ground", offsetY: B0_OFFSET, shared: [gmat],
       build: async (...args) => (await import("../coverage/northCourt")).buildNorthCourtGround(gmat)(...args),
@@ -192,6 +198,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   group.add(buildMP2(M,q.foliageDensity));
   group.add(buildPatios(M));
   group.add(buildNorthPoolSides(M));
+  group.add(buildAlleyGate(M));
   group.add(buildWestFronts(M));
   group.add(buildIsabelGate(M));
   strip(RAMP, RUN, b0Run, -1.12, 1.12, RISE);
@@ -250,6 +257,8 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     if (atElenaCornerBed(x, z)) return false;
     const patio = patioWalk(x, z);
     if (patio !== undefined) return patio;
+    const alley = alleyWalk(x, z);
+    if (alley !== undefined) return alley;
     // One continuous route across the apron, ramp and arch. Insetting
     // neighbouring rectangles separately leaves invisible gaps at the seams.
     const [a, c] = toLocal(WALK, x, z);
@@ -373,7 +382,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   const emitters = [...foliage.emitters, { x: MIDDLE_C[0], z: MIDDLE_C[1], kind: "pool" }, { x: POOL_C[0], z: POOL_C[1], kind: "pool" }];
   const reserved = (x: number, z: number) => {
     if (isabelClosed(x, z)) return true;
-    if (x3Blocked(x, z) || patioWalk(x, z) === false || atElenaCornerBed(x, z)) return true;
+    if (x3Blocked(x, z) || patioWalk(x, z) === false || alleyWalk(x, z) === false || atElenaCornerBed(x, z)) return true;
     // #789 treats the eight enclosed patios as off-route even when
     // their scenery is disabled or fails to mount.
     if (westPatios.patios.some(p => pointInPoly(x, z, p.ring as P2[]))) return true;
@@ -389,5 +398,5 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
         (onPrivateGround(x, z) || bank.height(x, z) !== undefined || onPoolDeck(x, z))) ||
       obstacles.some(o => Math.hypot(x - o.x, z - o.z) < o.r + 0.2);
   };
-  return { group, base, sections, mats: M, arch, reserved, walkable, ownFloor: gardenFloor, slide: slidePastRing, groundY, surfaceAt, coverAt, airs, lights, emitters, motes };
+  return { group, base, sections, mats: M, arch, reserved, walkable, floorAbove, ownFloor: gardenFloor, slide: slidePastRing, groundY, surfaceAt, coverAt, airs, lights, emitters, motes };
 }

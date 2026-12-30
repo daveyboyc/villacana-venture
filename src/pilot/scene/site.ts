@@ -1,3 +1,4 @@
+import { alleyHeight } from "../areas/NP3/plan";
 import { patioHeight } from "../areas/NP1/plan";
 import { eastHeight } from "../areas/E1/plan";
 import { daliHeight } from "../areas/D2/plan";
@@ -180,6 +181,8 @@ export function evaHeight(a: number,c: number) {
 export function groundY(x: number, z: number): number {
   const patio = patioHeight(x,z);
   if (patio !== undefined) return patio;
+  const alley = alleyHeight(x,z);
+  if (alley !== undefined) return alley;
   const east = eastHeight(x,z);
   if (east !== undefined) return east;
   const w1 = w1Ground(x,z);

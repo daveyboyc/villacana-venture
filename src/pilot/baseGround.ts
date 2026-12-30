@@ -106,7 +106,8 @@ export async function extendGround(id: RegionId, world: Build) {
   // to the default height of a distant authored floor.
   world.terrainY = (x, z) => {
     if (floored(x, z)) return originalY(x, z);
-    const y = groundHeight(x, z);
+    const height = groundHeight(x, z);
+    const y = world.base?.floor(x, z, height) ?? height;
     // Approach the local datum of the nearest authored edge from the
     // unbuilt side. Never modify stair treads or a survey step in Base.
     for (const r of [0.1, 0.3, 0.6, 0.9, 1.2]) {
