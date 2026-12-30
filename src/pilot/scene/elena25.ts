@@ -89,8 +89,8 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
   // terminal face suggesting another white facade in the unsurveyed space.
   float depth = dot(wp.xz - vec2(${bay.ox}, ${bay.oz}), vec2(${bay.ax}, ${bay.az}));
   float shade = smoothstep(${plan.doorFrom}, ${plan.hallEnd}, depth);
-  s.ao = 1. - .88*shade;
-  s.albedo *= 1. - .96*shade;
+  s.ao = 1. - .48*shade;
+  s.albedo *= 1. - (.60 + .12*smoothstep(.1, 2.6, wp.y))*shade;
   return s;
 }`
   }));
