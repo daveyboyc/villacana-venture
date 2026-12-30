@@ -192,6 +192,11 @@ def features(s):
     for f in [north['cap'],north['wall'],north['pergola'],north['steps']]:
         add('middle_pool_north.json:'+f['id'],f['name'],'reference feature','authored photo/map interpretation',evidence=f['evidence'],**{k:f[k] for k in ('ring','points') if k in f})
     result[-1]['points']=[north['steps']['foot'],north['steps']['toward']]
+    for row in json.loads((ROOT/'data/eva_east_fronts.json').read_text())['rows']:
+        ring=next(b['ring'] for b in s['buildings'] if b['id']==row['building'])
+        edge_points=[ring[i] for i in row['edges']]+[ring[(row['edges'][-1]+1)%len(ring)]]
+        add('eva_east_fronts.json:'+row['id'],row['name'],'reference feature',row['trust'],
+            points=edge_points,evidence=row['evidence'])
     eva=json.loads((ROOT/'data/eva_walled_lawn.json').read_text())
     add('eva_walled_lawn.json:'+eva['id'],eva['name'],'reference feature','authored photo/map interpretation',ring=eva['lawn']['ring'],evidence=eva['evidence']+eva['evaLawn']['evidence'])
     lane=json.loads((ROOT/'data/eva_lane.json').read_text())

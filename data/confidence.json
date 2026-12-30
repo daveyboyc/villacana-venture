@@ -11,6 +11,8 @@
     "needs-photos": "Worth improving; more photos wanted."
   },
   "features": {
+    "eva_east_fronts.json:eva-58": {"level":"estimated","why":"IMG_2788 and IMG_2677 establish the bay, shutter, gate and high opening. Their dimensions and the planting behind the kerb are estimates."},
+    "eva_east_fronts.json:eva-east-gate-view": {"level":"estimated","why":"IMG_2504 and IMG_2677 show the hedge, distant shutters and open gate. Depth and alignment to the west block remain estimates."},
     "walkable_boundary.json:walkable-boundary": {
       "level": "inferred",
       "why": "Visitor limit from David’s two marked Apple Maps screenshots (#783). Seven segments need confirmation. The line does not establish physical access."
