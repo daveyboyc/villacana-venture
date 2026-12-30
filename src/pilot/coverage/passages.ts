@@ -48,9 +48,10 @@ export const passages = hosts.map(([id, host, a,b,c,d]) => {
   const edges: [P2,P2][] = [];
   for (const [i,j] of [[b,c],[d,a]]) {
     for (let k=i; k!==j; k=(k+1)%ring.length) {
-      // Third mouth of the T junction. Edge 0–1 spans the existing
-      // NP3 public alley, between its 0.53 m and 2.20 m returns.
-      if (id === "tun-005" && k === 0) continue;
+      // Two side mouths. Edge 0–1 spans the existing NP3 public alley,
+      // between its 0.53 m and 2.20 m returns. Edge 3–4 takes the public
+      // lane from the north-west.
+      if (id === "tun-005" && (k === 0 || k === 3)) continue;
       edges.push([ring[k],ring[(k+1)%ring.length]]);
     }
   }
@@ -59,11 +60,13 @@ export const passages = hosts.map(([id, host, a,b,c,d]) => {
   // from the first pair of wall corners inside the street setback.
   if (id === "tun-008") mouths[0] = [ring[5],ring[0]];
   if (id === "tun-005") {
-    // Carry just the west arch's alley-side foot down to grade. The
-    // short return follows the arch depth and leaves the turn open.
+    // Both feet of the west arch stand beside a side mouth. Carry each
+    // down to grade on a short return no deeper than the arch.
     const [p,q] = mouths[1];
-    const foot = frameFrom(p, [p[1]-q[1],q[0]-p[0]]);
-    edges.push([toWorld(foot,archStart,0),toWorld(foot,archStart+archDepth,0)]);
+    for (const corner of [p,q]) {
+      const foot = frameFrom(corner, [p[1]-q[1],q[0]-p[0]]);
+      edges.push([toWorld(foot,archStart,0),toWorld(foot,archStart+archDepth,0)]);
+    }
   }
   return { id, host, frame, plan, ring, edges, mouths, floors: building.floors };
 });
