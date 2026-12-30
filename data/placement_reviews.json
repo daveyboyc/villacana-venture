@@ -1833,7 +1833,18 @@
      "revision": "8d48694689fb8288cb7db88c83d41d29a2fe3410"
     }
    },
-   "openFindings": []
+   "openFindings": [],
+   "reviewer": {
+    "session": "6b350301-f4f4-83eb-90e9-fca1d8ea9153",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "45d0ff65ed7532e216ee54e95040756356361c1d446334538eb4a3378fe7f35a",
+    "checks": {
+     "IMG_2188.jpg": "Looking south from the lawn I see a second neck to the right of the near ring, as over the frosted panel. The photo hides its base. The kit bend is rounder.",
+     "ref:web/south-pool-01-looking-north-palm.jpg": "The reverse view places this post beside the entry rails on their dry side. The two necks nearly overlap in the photo, so their separation and yaw are estimates."
+    }
+   }
   },
   {
    "id": "l3-624-south-shower-east",
@@ -1857,7 +1868,18 @@
      "revision": "8d48694689fb8288cb7db88c83d41d29a2fe3410"
     }
    },
-   "openFindings": []
+   "openFindings": [],
+   "reviewer": {
+    "session": "6b350301-f4f4-83eb-90e9-fca1d8ea9153",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "77d5a69b5d2e4b2b97ebbc65f23314c4844e50694b5320b7ebeb895441b0b2a0",
+    "checks": {
+     "IMG_2188.jpg": "The leftmost neck follows the curved lawn edge beyond the near ring in my north approach. Glass obscures the photographed socket and the kit has a shorter-looking diagonal.",
+     "ref:web/south-pool-01-looking-north-palm.jpg": "My return from the east shows a separate plate clear of the step rails. The reverse photo supports the pairing by the steps, though the screen and overlapping heads leave its exact offset uncertain."
+    }
+   }
   },
   {
    "id": "l3-624-south-shower-west",
@@ -1881,7 +1903,18 @@
      "revision": "8d48694689fb8288cb7db88c83d41d29a2fe3410"
     }
    },
-   "openFindings": []
+   "openFindings": [],
+   "reviewer": {
+    "session": "6b350301-f4f4-83eb-90e9-fca1d8ea9153",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "bc6ff310681bf0246bcca0c22214eb775b9b36163a74d0d0a8565c6f1a44fcb7",
+    "checks": {
+     "IMG_2188.jpg": "I see a separate west riser across the pool from the entry pair. The far-right neck by the umbrella supports this, but the signs obscure the lower post.",
+     "ref:web/south-pool-02-looking-south-east-sea.jpg": "From the west ladder I can distinguish the footplate, low outlet and rose past the ring as in the photo. The kit crook is rounder and the distance to the glass is unresolved."
+    }
+   }
   }
  ]
 }
