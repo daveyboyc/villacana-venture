@@ -1,3 +1,4 @@
+import * as THREE from "three";
 import { toWorld, type Frame } from "../util/geom";
 import type { MeshBuilder } from "../util/mesh";
 import type { Builders } from "./architecture";
@@ -11,6 +12,7 @@ export function fbox(mb: MeshBuilder, f: Frame, a0: number, a1: number, c0: numb
   mb.obox(cx, cz, f.ax, f.az, a1 - a0, c1 - c0, y0, y1);
 }
 
+/** Louvred shutter panel with individual slats. */
 export function shutter(B: Pick<Builders,"timber">, box: Box6, u0: number, u1: number, y0: number, y1: number, o0: number, mb: MeshBuilder = B.timber): void {
   const t = 0.035;
   box(mb, u0, u0 + 0.05, o0, o0 + t, y0, y1);
@@ -109,4 +111,33 @@ export function tunnelSide(B: Pick<Builders,"timber" | "timberDark" | "painted" 
     shutter(B, box, win, win + half, 1, 2.08, -0.16, B.timberDark);
   }
   return { box, doubleDoor, tiledWindow };
+}
+
+/** Wall with a round-arched opening, extruded thick along the frame axis starting at along = a. */
+export function archWall(f: Frame, a: number, halfW: number, y0: number, y1: number, open: number, spring: number, thick: number, rise = open): THREE.BufferGeometry {
+  const s = new THREE.Shape();
+  s.moveTo(-halfW, y0);
+  s.lineTo(-open, y0);
+  s.lineTo(-open, spring);
+  s.absellipse(0, spring, open, rise, Math.PI, 0, true, 0);
+  s.lineTo(open, y0);
+  s.lineTo(halfW, y0);
+  s.lineTo(halfW, y1);
+  s.lineTo(-halfW, y1);
+  s.lineTo(-halfW, y0);
+  const g = new THREE.ExtrudeGeometry(s, { depth: thick, bevelEnabled: false, curveSegments: 28 });
+  const [ox, oz] = toWorld(f, a, 0);
+  const m = new THREE.Matrix4().makeBasis(new THREE.Vector3(f.az, 0, -f.ax), new THREE.Vector3(0, 1, 0), new THREE.Vector3(f.ax, 0, f.az));
+  m.setPosition(ox, 0, oz);
+  g.applyMatrix4(m);
+  return g;
+}
+
+export function carriageLamp(B: Pick<Builders,"ironB" | "lantern">, box: Box6, uc: number, y: number) {
+  box(B.ironB, uc - 0.015, uc + 0.015, 0, 0.26, y + 0.33, y + 0.36);
+  box(B.ironB, uc - 0.04, uc + 0.04, 0, 0.02, y + 0.2, y + 0.42);
+  box(B.lantern, uc - 0.07, uc + 0.07, 0.17, 0.31, y, y + 0.28);
+  box(B.ironB, uc - 0.095, uc + 0.095, 0.145, 0.335, y + 0.28, y + 0.33);
+  box(B.ironB, uc - 0.05, uc + 0.05, 0.19, 0.29, y + 0.33, y + 0.38);
+  box(B.ironB, uc - 0.08, uc + 0.08, 0.16, 0.32, y - 0.04, y);
 }

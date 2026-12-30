@@ -23,6 +23,7 @@ import { afterlightHref, baseHref, markPreview, readPose } from "../site-links";
 import { MAIN_PARKING_RING, NORTH_ENTRANCE_RING, X3_CARPARK_SHADOW, X3_SOUTH_SHADOW, serviceLocal } from "./areas/X3/plan";
 import { EAST_ROW_BOUNDS, SOUTHEAST_ROW_BOUNDS, eastRowReview, findX3View, juanGrisReview, NORTH_COURT_BOUNDS, northCourtReview, northLanesReview, x3Views } from "./areas/X3/views";
 import { pointInPoly } from "./util/geom";
+import { passageShadow } from "./coverage/passages";
 import { groundPatch } from "./groundPatch";
 import { MAX_GROUND_STEP } from "../base-walk";
 import { extendGround } from "./baseGround";
@@ -136,6 +137,7 @@ async function boot(): Promise<void> {
   // Keep both rows of casters around the North Pool in the shadow map.
   const poolBounds = { x0:-203, x1:-137, z0:-4, z1:47 };
   let nearNorthPool = false;
+  let passage: ReturnType<typeof passageShadow>;
   let x3ShadowZone: 0 | 1 | 2 = 0;
   pipeline.viewEV = start().ev ?? 0;
   let skyState: SkyState = applyLook(store.value.time);
@@ -146,7 +148,7 @@ async function boot(): Promise<void> {
   // The off-route western row lies outside the ordinary visitor shadow boxes.
   const rowBounds = eastRow?.id.startsWith("SE") ? SOUTHEAST_ROW_BOUNDS : EAST_ROW_BOUNDS;
   const reviewBounds = north ? { x0: -235, x1: -75, z0: -110, z1: -5 } : eastRow ? rowBounds : northCourt ? NORTH_COURT_BOUNDS : review ? { x0: -229, x1: -187, z0: -22, z1: 10 } : undefined;
-  const shadowBounds = () => REGIONS[region].bounds ?? reviewBounds ?? (nearNorthPool ? poolBounds : [undefined, X3_CARPARK_SHADOW, X3_SOUTH_SHADOW][x3ShadowZone]);
+  const shadowBounds = () => REGIONS[region].bounds ?? reviewBounds ?? passage?.bounds ?? (nearNorthPool ? poolBounds : [undefined, X3_CARPARK_SHADOW, X3_SOUTH_SHADOW][x3ShadowZone]);
   const refitShadow = (): void => {
     fitSunShadow(sun, skyState.dir, PRESETS[store.value.quality].shadowSize, shadowBounds());
     renderer.shadowMap.needsUpdate = true;
@@ -241,7 +243,10 @@ async function boot(): Promise<void> {
     const pad = nearNorthPool ? 3 : 0;
     const pool = region === "elena" && !inX3 &&
       player.x > -195-pad && player.x < -143+pad && player.z > 1-pad && player.z < 37+pad;
-    if (zone !== x3ShadowZone || pool !== nearNorthPool) {
+    const nextPassage = region === "elena" && world.base?.has("covered-passages")
+      ? passageShadow(player.x, player.z, direct ? undefined : passage) : undefined;
+    if (zone !== x3ShadowZone || pool !== nearNorthPool || nextPassage !== passage) {
+      passage = nextPassage;
       nearNorthPool = pool;
       x3ShadowZone = zone;
       if (G.uSkyWarm.value !== wantSkyWarm()) applyTime();

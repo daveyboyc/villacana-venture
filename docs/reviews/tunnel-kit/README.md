@@ -15,13 +15,15 @@ Use the existing model coordinates. The [network](../../../public/path-network.j
 | Jorge | Placed 39–67 arcade in `south_pool_passage.json`, IMG_2283, 2294–95, 2639–45 | Unplaced entrance:J group (IMG_2185, 2187) needs a signed reverse view and shared features to tie it to a host. |
 | CALLE MIGUEL | Estimated Afterlight H4, IMG_2541, 2469 and 2544 | IMG_2288 shows the same door, palm, mat and bench arrangement as IMG_2541. No separate registered portal. A reverse view tied to surveyed anchors would establish depth. |
 
-No new position for an unmatched source group. No extra doors or windows inferred from the registry alone.
+No new position for an unmatched source group. The registry fixes the footprint only. The six inferred shuttered windows create no new entrances.
 
 ## What to check
 
 - H1, H2 and H9 use the original batches, lighting, pebble mats, coir, pots and measured-in-tiles stair profile. The kit splits the walls, builds the panelled leaves and shuttered windows and supplies both the ramp geometry and the walking height.
 - H4 uses the existing bay stations. Jorge 39–67 keeps the two L3 door locations and open centre court. IMG_2639, IMG_2640 and IMG_2983 show the paired panels, white threshold and inset paving. Silvia retains the owner's four single leaves, round knobs and four full pots.
-- On tun-002 through tun-008 the walls follow the registry edges, including the jog and third opening to the North Pool alley in tun-005. The upper floor uses Base's 2.6 m clearance above the high end. Kerb section and square-and-dot paving are provisional finishes. The 2.2 m Dalí return stays in place. The north sightline hedge stops before tun-003. No evidence for individual fittings on these strips.
+- On tun-002 through tun-008 the walls follow the registry edges, including the jog and third opening to the North Pool alley in tun-005. The upper floor uses Base's 2.6 m clearance above the high end. Kerb section and square-and-dot paving are provisional finishes. The 2.2 m Dalí return stays in place. The north sightline hedge stops before tun-003. The shallow arch at each end, wall lamp and single closed window with a tiled sill on the longest wall of tun-003 through tun-008 are inferred. The corresponding building IDs in `data/confidence.json` cover the fittings, without changing any registry outline.
+- [First independent review](https://github.com/daveyboyc/villacana-venture/pull/807#issuecomment-8214514602) found light leaks, terrain crossing Silvia’s west tiles and a disconnected east arch. The roof, returns and reveals now cast into a local shadow camera. Run `node scripts/coverage/tunnel-shadows.cjs http://localhost:5173 /tmp/passage-views` against Vite. It reads the rendered midday shadow depths and captures both ends and the interior. A sunlit strip at an open mouth is possible.
+- Base’s `silvia-outdoor-apron` connects to the MP2 lane at station 14.62 m. The public apron crosses the lane reservation, away from the two private brick thresholds. The estimated slopes join the unchanged lane and west terrain to the level slab. The test continues 2.5 m beyond each end and checks the actual backing triangles. The provisional host and disputed heading remain unchanged.
 - The collision probe samples three lines at 5 cm intervals against the real region and David’s boundary. It checks step limits in both directions, floor support, overhead clearance, obstructing faces, side walls, private doors, overlapping bays and the 36/34 gate. Run `node scripts/check_afterlight_walks.cjs tunnels`.
 
 ## Matched renders

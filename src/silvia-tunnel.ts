@@ -41,7 +41,7 @@ function pebbleTexture(){return texture((g,n)=>{
  });}
 function woodTexture(){return texture((g,n)=>{g.fillStyle='#775a40';g.fillRect(0,0,n,n);for(let i=0;i<550;i++){g.strokeStyle=i%2?'#b79c6a12':'#1b160e18';g.lineWidth=i%3+1;const x=(i*31.7)%n;g.beginPath();g.moveTo(x,0);g.bezierCurveTo(x+9,n*.3,x-8,n*.7,x,n);g.stroke();}},512);}
 
-export function createSilviaTunnel(details=true,gardenClearance?:(x:number,z:number,r:number)=>boolean, includeGarden=true){
+export function createSilviaTunnel(details=true,gardenClearance?:(x:number,z:number,r:number)=>boolean, includeGarden=true, slabApron=1.25){
  const root=new THREE.Group();root.name=data.id;root.userData.noDrape=true;root.userData.sourceFrame=data.frame;
  const plaster=plasterMaterial('#f4f2e9');
  const trim=standardMaterial({color:'#f8f5e9',roughness:.88});
@@ -53,7 +53,7 @@ export function createSilviaTunnel(details=true,gardenClearance?:(x:number,z:num
  function box(name:string,x:number,y:number,z:number,w:number,h:number,l:number,mat:THREE.Material=plaster,parent:THREE.Object3D=root){return mesh(new THREE.BoxGeometry(w,h,l),mat,name,x,y,z,parent);}
  // A level slab, flat ceiling and actual U-shaped recess returns, not doors painted on a wall.
  const floor=silviaPavingMaterial();
- const slab=box('T05-patterned-floor',0,.025,d.length/2,d.width+2.2,.05,d.length+2.5,floor);
+ const slab=box('T05-patterned-floor',0,.025,d.length/2,d.width+2.2,.05,d.length+2*slabApron,floor);
  setSilviaPavingUvs(slab.geometry,(x,_y,z)=>[x,z+d.length/2]);
  box('T02-flat-ceiling',0,d.ceiling+.15,d.length/2,d.width+2.1,.3,d.length);
  for(const p of tunnelWallParts()){

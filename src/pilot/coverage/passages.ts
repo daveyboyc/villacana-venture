@@ -3,8 +3,9 @@ import clipping from "polygon-clipping";
 import map from "../../../public/map/skeleton.json";
 import { plasterMaterial, standardMaterial } from "../../materials";
 import { segmentStrip, shapeOf } from "../../mesh-kit";
-import { silviaPlacement, silviaRotation, silviaWorld } from "../../silvia-map";
-import { createSilviaTunnel, silviaPlan, silviaTunnel } from "../../silvia-tunnel";
+import { archWall, carriageLamp, tunnelSide } from "../scene/tunnel";
+import { MeshBuilder } from "../util/mesh";
+import { buildSilvia } from "./silvia";
 import { setSilviaPavingUvs, silviaPavingMaterial } from "../../silvia-paving";
 import { surfaceGeometry } from "../../smooth-path";
 import { tunnel } from "../../tunnel-kit";
@@ -49,8 +50,22 @@ export const passages = hosts.map(([id, host, a,b,c,d]) => {
       edges.push([ring[k],ring[(k+1)%ring.length]]);
     }
   }
-  return { id, host, frame, plan, ring, edges, floors: building.floors };
+  const mouths: [P2,P2][] = [[ring[a],ring[b]], [ring[c],ring[d]]];
+  return { id, host, frame, plan, ring, edges, mouths, floors: building.floors };
 });
+
+// Fit a local receiver box while entering a passage. The default Elena
+// frustum misses the north-west returns, and the Picasso box misses tun-006.
+// Keep the usual shadow resolution elsewhere, including the Elena heroes.
+const shadowZones = passages.map(({ frame, plan }) => {
+  const [x,z] = toWorld(frame,plan.length/2,0);
+  return { x, z, bounds: { x0:x-42, x1:x+42, z0:z-42, z1:z+42 } };
+});
+
+export function passageShadow(x: number, z: number, previous?: typeof shadowZones[number]) {
+  if (previous && Math.hypot(previous.x-x,previous.z-z) < 15) return previous;
+  return shadowZones.find(p => Math.hypot(p.x-x,p.z-z) < 11);
+}
 
 const cervantes = passages.find(p => p.id === "tun-008")!;
 
@@ -76,11 +91,56 @@ export function cervantesGrade(x: number, z: number, terrain: number) {
   return terrain * Math.max(0, run/1.3);
 }
 
+// A single closed bay on the longest uninterrupted wall. Derive its
+// plane from that wall (the centreline alone misses the registry jogs).
+function windowBay(group: Group, p: P2, q: P2, centre: P2, top: number, ground: Ground) {
+  const span = distance(p,q);
+  const edge = frameFrom(p,[q[0]-p[0],q[1]-p[1]]);
+  const side = -Math.sign(toLocal(edge,...centre)[1]);
+  const floor = ground(...midpoint(p,q));
+  const bay = { side, kind:"window" as const, from:span/2-0.46, to:span/2+0.46 };
+  const plan = tunnel({ length:span, width:2*Math.abs(toLocal(edge,...centre)[1]),
+    height:top-floor, pattern:"square", bays:[bay] });
+  const origin = toWorld(edge,0,-side*(plan.half+0.06));
+  const frame = frameFrom(origin,[edge.ax,edge.az]);
+  const painted = new MeshBuilder(), timberDark = new MeshBuilder(), terra = new MeshBuilder();
+  const ironB = new MeshBuilder(), lantern = new MeshBuilder();
+  const { box, tiledWindow } = tunnelSide({ painted, timberDark, timber:timberDark, terra },frame,plan,floor,side);
+  tiledWindow(span/2,(bay.to-bay.from)/2);
+  // Close the sill base below grade and line the reveals up to the timber.
+  box(painted,bay.from,bay.to,-0.12,0,-0.25,0);
+  for (const at of [bay.from,bay.to]) box(painted,at-0.018,at+0.018,-0.25,0.018,1,2.08);
+  carriageLamp({ ironB, lantern },box,bay.from-0.48,1.97);
+  function add(label: string, builder: MeshBuilder, color: number) {
+    const mesh = new Mesh(builder.build(),standardMaterial({color}));
+    mesh.name = group.name+label;
+    mesh.castShadow = true;
+    group.add(mesh);
+  }
+  add("-reveal",painted,0xf7f7ee);
+  add("-shutters",timberDark,0x68452e);
+  add("-sill",terra,0xb7704b);
+  add("-lamp",ironB,0x302d29);
+  add("-glass",lantern,0xffedbe);
+  return plan.sides.find(s => s.side === side)!.walls;
+}
+
+function portal(group: Group, [a,b]: [P2,P2], top: number, white: MeshStandardMaterial) {
+  // Opening endpoints are in ring order. Work inwards from each edge.
+  const frame = frameFrom(midpoint(a,b), [a[1]-b[1],b[0]-a[0]]);
+  const half = distance(a,b)/2;
+  const spring = top-0.83;
+  const arch = new Mesh(archWall(frame,-0.015,half+0.055,spring-0.04,top,half-0.065,spring,0.25,0.72),white);
+  arch.name = group.name+"-arch";
+  arch.castShadow = true;
+  group.add(arch);
+}
+
 export function buildPassages(stage: Scene, solids: P2[][], shared: Set<object>, ground: Ground) {
   const white = plasterMaterial("#f7f7ee");
   const trim = standardMaterial({color: 0xfffdf5, roughness: 0.94});
   const tile = silviaPavingMaterial();
-  for (const { id, host, frame, plan, ring, edges, floors } of passages) {
+  for (const { id, host, frame, plan, ring, edges, mouths, floors } of passages) {
     const group = new Group();
     group.name = id;
     group.userData.host = host;
@@ -104,6 +164,7 @@ export function buildPassages(stage: Scene, solids: P2[][], shared: Set<object>,
     }).rotateX(-Math.PI/2), white);
     roof.name = id+"-upper";
     roof.position.y = top;
+    roof.castShadow = true;
     group.add(roof);
 
     // Follow the same local ground as the player, including the raised
@@ -117,15 +178,18 @@ export function buildPassages(stage: Scene, solids: P2[][], shared: Set<object>,
     paving.name = id+"-tiles";
     group.add(paving);
 
+    const detail = id !== "tun-002";
+    if (detail) for (const mouth of mouths) portal(group,mouth,top,white);
+    const longest = edges.reduce((a,b) => distance(...a) >= distance(...b) ? a : b);
     for (const [p,q] of edges) {
       const u = inset(p), v = inset(q);
       if (u <= 0 && v <= 0) continue;
       const cut = (): P2 => [p[0]+(q[0]-p[0])*u/(u-v),p[1]+(q[1]-p[1])*u/(u-v)];
       const a = u<0 ? cut() : p, b = v<0 ? cut() : q;
       const span = distance(a,b);
-      const strip = (name: string, width: number, base: number, end: number, mat: MeshStandardMaterial) => {
+      const strip = (name: string, width: number, base: number, end: number, mat: MeshStandardMaterial, from=0, to=span) => {
         const kerb = name === "-kerb";
-        const geom = new BoxGeometry(span,end-base,width,kerb ? Math.ceil(span/0.25) : 1);
+        const geom = new BoxGeometry(to-from,end-base,width,kerb ? Math.ceil(span/0.25) : 1);
         if (kerb) {
           const pos = geom.attributes.position;
           for (let i=0; i<pos.count; i++) {
@@ -136,29 +200,25 @@ export function buildPassages(stage: Scene, solids: P2[][], shared: Set<object>,
           geom.computeVertexNormals();
         }
         const mesh = new Mesh(geom,mat);
-        const [x,z] = midpoint(a,b);
+        const t = (from+to)/(2*span);
+        const x = a[0]+(b[0]-a[0])*t, z = a[1]+(b[1]-a[1])*t;
         mesh.position.set(x,(base+end)/2,z);
         mesh.rotation.y = Math.atan2(a[1]-b[1],b[0]-a[0]);
         mesh.name = id+name;
+        mesh.castShadow = !kerb;
         group.add(mesh);
       };
       const low = Math.min(ground(...a),ground(...b))-0.25;
-      strip("-return",0.12,low,top,white);
+      if (detail && p === longest[0]) {
+        const walls = windowBay(group,a,b,toWorld(frame,length/2,0),top,ground);
+        for (const [from,to] of walls) strip("-return",0.12,low,top,white,from,to);
+      } else strip("-return",0.12,low,top,white);
       strip("-kerb",0.20,-0.12,0.13,trim);
       solids.push(segmentStrip(a,b,0.64));
     }
   }
 
-  // Keep Silvia's four single leaves, pebble inset, plaque, lamp and full
-  // pots. Do not transplant the study's unregistered garden beyond the exit.
-  const silvia = createSilviaTunnel(true, undefined, false);
-  const [x,z] = silviaPlacement.entry;
-  silvia.rotation.y = silviaRotation;
-  silvia.position.set(x,ground(...silviaWorld(0,silviaPlan.length/2))-0.05,z);
-  stage.add(silvia);
-  for (const { at: [u,s], radius } of silviaTunnel.pots) {
-    solids.push(segmentStrip(silviaWorld(u,s-radius-0.2),silviaWorld(u,s+radius+0.2),2*(radius+0.2)));
-  }
+  buildSilvia(stage, solids, ground);
 
   // Isolate the cached Base palette from the pilot shader and loader disposal.
   const palette = new Map<MeshStandardMaterial, MeshStandardMaterial>();

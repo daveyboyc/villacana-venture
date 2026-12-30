@@ -85,7 +85,27 @@ async function check({ region, records }) {
       expect(world.walkable(...toWorld(MIGUEL,3.1,side*(MIGUEL_HW-0.35))), "Miguel threshold blocked");
       expect(!world.walkable(...toWorld(MIGUEL,3.1,side*MIGUEL_HW)), "Miguel door open");
     }
-    route("Silvia", silviaPlan.length, (s,c) => silviaWorld(c,s));
+    const approach = 2.5;
+    route("Silvia", silviaPlan.length + 2*approach,
+      (s,c) => silviaWorld(c,s-approach), s => s > approach && s < approach+silviaPlan.length);
+    const silvia = world.group.getObjectByName(silviaTunnel.id);
+    let draws = 0;
+    silvia.traverseVisible(o => { if (o.isMesh) draws++; });
+    expect(draws <= 30, "Silvia material batching lost: "+draws+" visible meshes");
+    // The backing sheet is camera-local. It is absent from measureWorld
+    // until we enter the region and ask for it as the render loop does.
+    const { groundPatch } = await import("/src/pilot/groundPatch.ts");
+    const scene = world.group.parent;
+    groundPatch(scene)(world,...silviaWorld(0,silviaPlan.length+1));
+    const patch = scene.getObjectByName("base-walk-ground");
+    expect(patch?.visible, "Silvia west backing sheet missing");
+    for (let u=-1.4; u<=1.4; u+=0.2) {
+      for (let s=0; s<=silviaPlan.length+2.5; s+=0.1) {
+        const [x,z] = silviaWorld(u,s);
+        const hit = new Raycaster(new Vector3(x,2,z),down).intersectObject(patch)[0];
+        expect(hit && hit.point.y < world.terrainY(x,z), "terrain above Silvia "+[u,s]);
+      }
+    }
     expect(!world.walkable(...toWorld(WALK,WALK_COURT.a1,0)), "private gate open");
     for (const { side, bays } of ELENA_SIDES) for (const a of bays) {
       expect(world.walkable(...toWorld(WALK,a,side*(WALK_HW+0.35))), "Elena threshold blocked");
@@ -123,6 +143,16 @@ async function check({ region, records }) {
     for (const { id, host, frame, plan, edges } of passages) {
       expect(records.find(r => r.id==="path-tunnel:"+id)?.hostIds[0] === host, id+" host mismatch");
       expect(world.group.getObjectsByProperty("name",id+"-upper").length===1, id+" duplicate or missing shell");
+      const shell = world.group.getObjectByName(id);
+      for (const suffix of ["-upper","-return"]) {
+        const parts = shell.getObjectsByProperty("name",id+suffix);
+        expect(parts.length && parts.every(m => m.castShadow),id+suffix+" missing shadow");
+      }
+      if (id !== "tun-002") {
+        expect(shell.getObjectsByProperty("name",id+"-arch").length === 2,id+" missing arches");
+        for (const label of ["-lamp","-shutters","-sill"])
+          expect(shell.getObjectByName(id+label),id+" missing "+label);
+      }
       route(id,plan.length,(s,c) => toWorld(frame,s,c));
       for (const [a,b] of edges) {
         const p = [(a[0]+b[0])/2,(a[1]+b[1])/2];

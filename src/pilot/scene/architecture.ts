@@ -1,7 +1,7 @@
 import { facesPassage } from "../coverage/passages";
 import { silviaLocal } from "../../silvia-map";
 import { silviaTunnel } from "../../silvia-tunnel";
-import { tunnelSide, tunnelEnd, shutter, fbox, type Box6 } from "./tunnel";
+import { archWall, carriageLamp, tunnelSide, tunnelEnd, shutter, fbox, type Box6 } from "./tunnel";
 import { ELENA_TUNNEL, ELENA_END, MIGUEL_TUNNEL } from "./site";
 import { northPatios, northPatioStone, northPatioY, westPatioY } from "./northPatios";
 import poolFronts from "../../../data/north_pool_frontages.json";
@@ -376,7 +376,6 @@ function shutterAjar(B: Builders, e: { p: P2; d: P2; n: P2 }, hinge: number, w: 
   for (let y = y0 + 0.08; y < y1 - 0.08; y += 0.055) B.timber.obox(cx, cz, dd[0], dd[1], w - 0.08, 0.026, y, y + 0.035);
 }
 
-/** Louvred shutter panel (slats as thin boxes) between u0..u1, y0..y1, standing o0..o0+0.04 off the wall. */
 /** Projecting window grille (reja) with a cornice and a tile ledge (IMG_2461, IMG_2686). */
 function reja(B: Builders, box: Box6, uc: number, w: number, y0: number, y1: number, depth: number, insetMounts = false): void {
   const hw = w / 2 + 0.06;
@@ -696,12 +695,7 @@ function balcony(B: Builders, box: Box6, uc: number, y: number): void {
 }
 
 function carriageLantern(B: Builders, box: Box6, uc: number, y: number, out: LanternSpot[], e: EdgeInfo): void {
-  box(B.ironB, uc - 0.015, uc + 0.015, 0, 0.26, y + 0.33, y + 0.36);
-  box(B.ironB, uc - 0.04, uc + 0.04, 0, 0.02, y + 0.2, y + 0.42);
-  box(B.lantern, uc - 0.07, uc + 0.07, 0.17, 0.31, y, y + 0.28);
-  box(B.ironB, uc - 0.095, uc + 0.095, 0.145, 0.335, y + 0.28, y + 0.33);
-  box(B.ironB, uc - 0.05, uc + 0.05, 0.19, 0.29, y + 0.33, y + 0.38);
-  box(B.ironB, uc - 0.08, uc + 0.08, 0.16, 0.32, y - 0.04, y);
+  carriageLamp(B,box,uc,y);
   const cx = e.p[0] + e.d[0] * uc + e.n[0] * 0.24;
   const cz = e.p[1] + e.d[1] * uc + e.n[1] * 0.24;
   out.push({ x: cx, y: y + 0.14, z: cz, hanging: false });
@@ -1524,27 +1518,6 @@ function eave(B: Builders, e: EdgeInfo, depth = 1.0): void {
   }
 }
 
-/** Wall with a round-arched opening, extruded thick along the frame axis starting at along = a. */
-export function archWall(f: Frame, a: number, halfW: number, y0: number, y1: number, open: number, spring: number, thick: number): THREE.BufferGeometry {
-  const s = new THREE.Shape();
-  s.moveTo(-halfW, y0);
-  s.lineTo(-open, y0);
-  s.lineTo(-open, spring);
-  s.absarc(0, spring, open, Math.PI, 0, true);
-  s.lineTo(open, y0);
-  s.lineTo(halfW, y0);
-  s.lineTo(halfW, y1);
-  s.lineTo(-halfW, y1);
-  s.lineTo(-halfW, y0);
-  const g = new THREE.ExtrudeGeometry(s, { depth: thick, bevelEnabled: false, curveSegments: 28 });
-  const [ox, oz] = toWorld(f, a, 0);
-  const m = new THREE.Matrix4().makeBasis(new THREE.Vector3(f.az, 0, -f.ax), new THREE.Vector3(0, 1, 0), new THREE.Vector3(f.ax, 0, f.az));
-  m.setPosition(ox, 0, oz);
-  g.applyMatrix4(m);
-  return g;
-}
-
-/** Oriented box in a frame (a along, c across). */
 export function buildArchitecture(M: Mats): Architecture {
   const lawnDoorCentre = -3.182; // Provisional cross-axis station in GATE metres.
   const aggregate = new MeshBuilder();

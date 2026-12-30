@@ -1,3 +1,4 @@
+import { silviaMouth } from "../coverage/silvia";
 import { buildPassages, cervantesMouth } from "../coverage/passages";
 import westPatios from "../../../data/juan_gris_west_patios.json";
 import { B0_OFFSET, x3Blocked } from "../areas/X3/plan";
@@ -407,7 +408,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     const [s, d] = station(x, z);
     const [a, c] = frontageLocal(x, z);
     return (s > 2 && s < 134 && Math.abs(d) < 1.15) ||
-      (a > -3 && a < 33 && Math.abs(c) < 2.5) ||
+      (a > -3 && a < 33 && Math.abs(c) < 2.5 && !(base.has("covered-passages") && silviaMouth(x,z))) ||
       access(x, z) === false || RECTS.some(r => inRect(r, x, z, r.f === WALK ? 1.2 : 0.2)) ||
       LANES.some(l => laneProject(l, x, z).d < l.front) ||
       (x > DECK.x0 && x < DECK.x1 && z > DECK.z0 && z < DECK.z1) ||

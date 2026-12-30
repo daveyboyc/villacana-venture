@@ -1,3 +1,4 @@
+import { silviaProfile } from "./coverage/silvia";
 import { cervantesGrade } from "./coverage/passages";
 import { shop } from "../../data/main_pool_lawn.json";
 import boundary from "../../data/walkable_boundary.json";
@@ -82,6 +83,10 @@ type Build = Omit<World, "arch" | "mats">;
 
 export async function extendGround(id: RegionId, world: Build) {
   const { allows, groundHeight } = base ??= resort();
+  const silvia = id === "elena" ? silviaProfile(groundHeight) : undefined;
+  const previousFloor = world.floorAbove;
+  if (silvia) world.floorAbove = (x,z) =>
+    (world.base?.has("covered-passages") ? silvia.floorAbove(x,z) : undefined) ?? previousFloor?.(x,z);
   // Only permanent meshes belong in the static index. The region loader
   // owns its live solid rings across leave, remount and rollback.
   const clearScene = drawnClearance(world.group, (x, z) => world.terrainY!(x, z));
@@ -105,6 +110,10 @@ export async function extendGround(id: RegionId, world: Build) {
   // to the default height of a distant authored floor.
   world.terrainY = (x, z) => {
     if (authored(x, z)) return originalY(x, z);
+    if (silvia && world.base?.has("covered-passages")) {
+      const apron = silvia.grade(x,z);
+      if (apron !== undefined) return apron;
+    }
     const height = groundHeight(x, z);
     const y = world.base?.floor(x, z, height) ?? height;
     if (id === "elena") {
