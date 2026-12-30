@@ -1,14 +1,73 @@
-import { Group, InstancedMesh, Line, Matrix4, Mesh, Raycaster, Scene, Texture, Vector3, type Object3D } from "three";
+import { BoxGeometry, DoubleSide, EdgesGeometry, Group, MeshStandardMaterial, type Material, type PlaneGeometry, InstancedMesh, Line, Matrix4, Mesh, Raycaster, Scene, Texture, Vector3, type Object3D } from "three";
 import { addGregorioRestaurant } from "../../gregorio-restaurant";
 import { addGregorioSurroundings } from "../../gregorio-surroundings";
 import { plantModel, plantYaw, type SpriteKind, type SpritePlacement } from "../../sprites";
 import { batchStatic } from "../../static-batch";
 import data from "../../../data/gregorio_surroundings.json";
+import { BOOM_HEIGHT, BOOM_DEPTH, REST_POST } from "../../car-park-barrier";
+import type { P2 } from "../util/geom";
+import { MeshBuilder } from "../util/mesh";
+import { siteY } from "../../terrain";
 import { B0_OFFSET } from "../areas/X3/plan";
+
+// Base draws the driveway beside raised Loira asphalt. X3 drops its terrain
+// under roads. Close the exposed section along the actual draped edges
+// without extending the paving or moving the walking surface.
+function closeEdges(floors: Mesh[]) {
+  const sides = new MeshBuilder();
+  for (const floor of floors) {
+    const edges = new EdgesGeometry(floor.geometry, 180);
+    const p = edges.getAttribute("position");
+    for (let i = 0; i < p.count; i += 2) {
+      const x = p.getX(i), z = p.getZ(i), u = p.getX(i+1), v = p.getZ(i+1);
+      sides.quad([x, p.getY(i), z], [u, p.getY(i+1), v],
+        [u, siteY(u,v) - 0.6, v], [x, siteY(x,z) - 0.6, z]);
+    }
+    edges.dispose();
+  }
+  const rim = new Mesh(sides.build(), new MeshStandardMaterial({ color: "#82776a", side: DoubleSide }));
+  rim.name = "gregorio-surface-edges";
+  rim.receiveShadow = true;
+  return rim;
+}
+
+// The two painted planes stand 25 mm proud of the white frieze. Fill
+// behind them and return the lower edge, keeping Base's exact face planes.
+// These sections and the hardware brackets are inferred, not surveyed.
+function mounts(group: Group) {
+  const white = new MeshStandardMaterial({ color: "#f4f2ec" });
+  for (const name of ["gregorio-sign-se", "gregorio-sign-ne"]) {
+    const face = group.getObjectByName(name) as Mesh<PlaneGeometry>;
+    const { width, height } = face.geometry.parameters;
+    const backing = new Mesh(new BoxGeometry(width, height, 0.026), white);
+    backing.position.z = -0.014;
+    const lip = new Mesh(new BoxGeometry(width + 0.024, 0.012, 0.04), white);
+    lip.position.set(0, -height / 2 - 0.006, -0.011);
+    // Siblings retain the same frame through static batching.
+    for (const part of [backing, lip]) {
+      part.applyMatrix4(face.matrix);
+      face.parent!.add(part);
+    }
+  }
+
+  const { id, pivot, rest } = data.calleDeLaLuz.barrier;
+  const arm = group.getObjectByName(id)!;
+  const length = Math.hypot(rest[0] - pivot[0], rest[1] - pivot[1]);
+  // The boom stays level across the crossfall. Bed the rest plate into
+  // the road and attach the sensor and hub to the post and cabinet.
+  const steel = new MeshStandardMaterial({ color: "#514d48", roughness: 0.65 });
+  const pad = new Mesh(new BoxGeometry(REST_POST.plate, 0.1, REST_POST.plate), steel);
+  pad.position.set(length, -0.05, 0);
+  const sensor = new Mesh(new BoxGeometry(0.07, 0.015, 0.06), steel);
+  sensor.position.set(length - REST_POST.size / 2, 0.49 - 0.0075, 0);
+  const hub = new Mesh(new BoxGeometry(0.16, 0.05, 0.16), steel);
+  hub.position.set(-0.04, BOOM_HEIGHT + BOOM_DEPTH / 2 - 0.06 - 0.025, -0.09);
+  arm.add(pad, sensor, hub);
+}
 
 // Exterior context across Loira. Stay in Base metres until north-lanes-outdoors
 // applies its offset. No new walking floor, entry point or access exception.
-export async function addGregorio(stage: Scene, shared: Set<object>, terrain: Object3D[], existing: number[][]) {
+export async function addGregorio(stage: Scene, shared: Set<object>, terrain: Object3D[], existing: number[][], solids: P2[][]) {
   const site = new Scene();
   const plants = new Map<SpriteKind, SpritePlacement[]>();
   function collect(_: Scene, kind: SpriteKind, rows: SpritePlacement[]) {
@@ -22,8 +81,28 @@ export async function addGregorio(stage: Scene, shared: Set<object>, terrain: Ob
   group.name = "gregorio-exterior";
   group.add(...site.children);
   group.updateMatrixWorld(true);
+  mounts(group);
+  // The sign's small camper arrow projects past the plinth on the Loira
+  // side. Block the actual oriented parts, leaving the space between free.
+  const sign = group.getObjectByName(data.monumentSign.id)!;
+  sign.traverse(part => {
+    if (!(part instanceof Mesh)) return;
+    part.geometry.computeBoundingBox();
+    const { min, max } = part.geometry.boundingBox!;
+    const pad = 0.04;
+    solids.push([[min.x-pad,min.z-pad], [max.x+pad,min.z-pad],
+      [max.x+pad,max.z+pad], [min.x-pad,max.z+pad]].map(([u,v]): P2 => {
+      const { x, z } = new Vector3(u,0,v).applyMatrix4(part.matrixWorld);
+      return [x,z];
+    }));
+  });
   const floors = [data.drivewayForecourt, data.swRaisedLawn, data.neLawnIsland, data.calleDeLaLuz]
-    .map(f => group.getObjectByName(f.id)!);
+    .map(f => group.getObjectByName(f.id) as Mesh);
+  for (const floor of floors) {
+    floor.userData.referenceSurface = true;
+    floor.userData.noBatch = true;
+  }
+  group.add(closeEdges(floors));
   const ray = new Raycaster();
   ray.ray.direction.set(0, -1, 0);
   const models = await Promise.all([...plants.keys()].map(kind => plantModel(kind, kind !== "tree")));
@@ -43,7 +122,8 @@ export async function addGregorio(stage: Scene, shared: Set<object>, terrain: Ob
       if (!(o instanceof Mesh)) return;
       shared.add(o.geometry);
       const mesh = new InstancedMesh(o.geometry, o.material, rows.length);
-      mesh.name = "gregorio-" + kind;
+      mesh.name = "plant:" + kind;
+      mesh.userData.confidence = "estimated";
       poses.forEach((m,j) => mesh.setMatrixAt(j, new Matrix4().multiplyMatrices(m,o.matrixWorld)));
       group.add(mesh);
     });
@@ -59,7 +139,7 @@ export async function addGregorio(stage: Scene, shared: Set<object>, terrain: Ob
   for (const line of outlines) line.removeFromParent();
   batchStatic(group);
   // Base and GLTF caches outlive region transitions. Bind MRT only on copies.
-  const copies = new Map();
+  const copies = new Map<Material, Material>();
   group.traverse(o => {
     if (!(o instanceof Mesh)) return;
     const materials = [o.material].flat().map(m => {
@@ -67,7 +147,7 @@ export async function addGregorio(stage: Scene, shared: Set<object>, terrain: Ob
         for (const value of Object.values(m)) if (value instanceof Texture) shared.add(value);
         copies.set(m, m.clone());
       }
-      return copies.get(m);
+      return copies.get(m)!;
     });
     o.material = Array.isArray(o.material) ? materials : materials[0];
   });

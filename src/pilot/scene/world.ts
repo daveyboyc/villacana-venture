@@ -1,3 +1,4 @@
+import { gregorioFloor } from "../coverage/gregorioFloor";
 import { silviaMouth } from "../coverage/silvia";
 import { buildPassages, cervantesMouth } from "../coverage/passages";
 import westPatios from "../../../data/juan_gris_west_patios.json";
@@ -428,6 +429,8 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
         (onPrivateGround(x, z) || bank.height(x, z) !== undefined || onPoolDeck(x, z))) ||
       obstacles.some(o => Math.hypot(x - o.x, z - o.z) < o.r + 0.2);
   };
-  const world: World = { group, base, sections, mats: M, arch, reserved, walkable, floorAbove, ownFloor: gardenFloor, slide: slidePastRing, groundY, surfaceAt, coverAt, airs, lights, emitters, motes };
+  const world: World = { group, base, sections, mats: M, arch, reserved, walkable,
+    floorAbove: (x, z) => floorAbove(x,z) ?? (base.has("north-lanes-outdoors") ? gregorioFloor(x,z) : undefined),
+    ownFloor: gardenFloor, slide: slidePastRing, groundY, surfaceAt, coverAt, airs, lights, emitters, motes };
   return world;
 }
