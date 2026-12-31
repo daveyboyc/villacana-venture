@@ -17,3 +17,11 @@ For each vine, take its lowest rendered vertex within 30 cm of its anchor. Cast 
 A second check sampled five tracks in Jorge coordinates at s = 135.1, 135.6, 136.16, 136.45 and 137.2 m. For each of the four distinct camera positions, compare the highest visible Guillermo paving or Enrique tread against the local turf and active aerial at 10 cm spacing from d = 4.9 through −33.4 m. All 1,920 samples per position cleared the backing by at least 39 mm. Walking permissions are checked separately.
 
 The repair replay used the visitor thumbstick via touch events, followed by the reverse movement to the original position. The displayed backing changed from aerial to authored lawn and back. In the same order, the full-frame WebGL draw counts were 145, 144 and 145. The eight lowest vertices were 19, 33, 23, 13, 13, 11, 15 and 10 mm below visible turf in all three samples, rounded to the nearest millimetre. The Silvia strip still followed the survey backing. No vine was moved.
+
+## South return · 31 December
+
+[Second finding](https://github.com/daveyboyc/villacana-venture/pull/833#issuecomment-8237014612) on `fca35e0d`. The comparison above describes the first repair. At J2C (−16.765, 129.965), (−16.679, 130.342) and (−17.640, 130.908) the old turf stood 293, 259 and 100 mm above the player. Look down at 160°, −47° at the planter, then out along the lane at 150°, −17°. Return facing 330°.
+
+IMG_2823 supports octagonal paving beyond the planter. The repair continues the existing texture, phase and width to the building return near Jorge d = 11 m. This extent and the adjoining turf are inferred. Keep the same walking limits. The return samples the existing terrain after mount. Its grid follows the discrete offsets in `baseGround.ts` near the end of the authored floor. Recheck the join if those offsets change.
+
+For each of the inside and south camera states, cast down through visible ground meshes with visible ancestors. Sample Jorge s = 134.85 through 138.10 and d = 4.701 through 7.951 at 5 cm intervals. Of 2,949 walkable samples in each state, 2,478 hit the octagons first and 471 hit turf. The highest ground was 6–44 mm below the player grade. This checks sampled support only. The aerial remains beyond the buildings outside the local repair. The greenery is inferred and more regular than the originals. Whole-area finish remains open.

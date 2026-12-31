@@ -125,17 +125,36 @@ function sheet(
   d1: number,
   y: (s: number, d: number) => number,
   offset = 0,
+  course = 0.5,
+  step = name === "lawn" || name === "guillermo-turf" ? 1 : 0.1,
 ) {
   const pos: number[] = [],
     uv: number[] = [],
     indices: number[] = [];
-  const step = name === "lawn" || name === "guillermo-turf" ? 1 : 0.1;
-  const n = Math.ceil((s1 - s0) / step),
-    m = Math.ceil((d1 - d0) * 2);
+  // Only the first metre around the planter end needs the fine grid.
+  const rows = [d0];
+  while (rows[rows.length - 1] < d1 - 1e-6) {
+    const d = rows[rows.length - 1];
+    const spacing = course < 0.5 && (d < -g.from - 0.51 || d > -g.from + 0.99)
+      ? 0.5 : course;
+    rows.push(Math.min(d + spacing, d1));
+  }
+  if (course < 0.5) {
+    // terrainY approaches the lane at discrete map-axis offsets. Bracket
+    // those breaks so interpolation cannot spread a drop across a tile.
+    for (const radius of [0.1, 0.3, 0.6, 0.9, 1.2]) {
+      for (const component of [axis.cx, axis.cz]) {
+        const edge = -g.from - 0.25 + radius * component;
+        rows.push(edge - 0.00002, edge + 0.00002);
+      }
+    }
+    rows.sort((a, b) => a - b);
+  }
+  const n = Math.ceil((s1 - s0) / step), m = rows.length - 1;
   for (let i = 0; i <= n; i++)
     for (let j = 0; j <= m; j++) {
       const s = Math.min(s0 + i * step, s1),
-        d = Math.min(d0 + j / 2, d1),
+        d = rows[j],
         [x, z] = at(s, d),
         k = pos.length / 3;
       pos.push(x, y(s, d) + offset, z);
@@ -296,6 +315,9 @@ export async function buildJorge(
       65,
       (s, d) => {
         const h = y(s, d);
+        // Leave room for the survey-fitted return on the authored backing too.
+        if (s >= 133 && s <= 141 && d >= 4 && d <= 11.5)
+          return Math.min(h, inland(...at(s, d)) - 0.25);
         if (d < 2 || Math.abs(s - 39) > 20) return h;
         return south.backing(...at(s, d), h);
       },
@@ -308,22 +330,39 @@ export async function buildJorge(
   // Narrow at the landing to stay west of the descending Enrique flight.
   const west = Math.floor(data.guillermoWest.wall.from[0]) - 1;
   const northEnd = -39; // far end of the shop return in the Jorge frame
-  const southEnd = -g.from + 3;
+  const turn = -g.from;
+  const southEnd = turn + 6; // building return at d ≈ 11
   const verges = [
-    { east: data.guillermoPlanter.along, north: -g.to, south: southEnd },
+    { east: data.guillermoPlanter.along, north: -g.to, south: turn - 1 },
+    { east: 133, north: turn - 1, south: turn + 3 },
     { east: 136.5, north: northEnd, south: -g.to },
   ];
   // End behind the planter and stair cheek to the east. Turn the exposed
   // edges down into the survey instead of leaving a raised sheet edge.
   const vergeY = (s: number, d: number) => {
     const top = y(s, d) - 0.04;
-    const inset = Math.min(s - west, d - northEnd, southEnd - d);
+    const inset = Math.min(s - west, d - northEnd, turn + 3 - d);
     if (inset >= 1) return top;
     const foot = Math.min(top - 0.2, inland(...at(s, d)) - 0.1);
-    return THREE.MathUtils.lerp(foot, top, inset);
+    return THREE.MathUtils.lerp(foot, top, Math.max(0, inset));
   };
   for (const { east, north, south } of verges)
     group.add(sheet("guillermo-turf", turf, west, east, north, south, vergeY));
+  // IMG_2823 shows the same octagons beyond the planter. Continue the
+  // existing course and UV phase past the walkable end (extent inferred).
+  // Replace the southern octagon run up to its seam with the squares.
+  // A single strip lets the final half metre ease into the lower survey.
+  const original = stage.children.find(o => o instanceof THREE.Mesh &&
+    o.name === "jorge-guillermo-octagons" && o.geometry.attributes.uv.getX(0) === g.from)!;
+  original.removeFromParent();
+  const paving = sheet("guillermo-return", octagon, join, g.along + g.half,
+    -(g.octagonsFrom - 6), southEnd, y, 0, 0.05, 0.05);
+  const uv = paving.geometry.attributes.uv;
+  for (let i = 0; i < uv.count; i++)
+    uv.setXY(i, -uv.getY(i), uv.getX(i) - g.along);
+  // Align the turf grid to the same tile vertices over the survey steps.
+  const flank = sheet("guillermo-turf", turf, join - 2, 140, turn - 1, southEnd, y, 0, 0.05, 0.05);
+  group.add(paving, flank);
   branches.forEach((p, i) =>
     group.add(
       sheet(
@@ -460,8 +499,39 @@ export async function buildJorge(
       await laneTrees(stage, shared, group, "lawn", plan.pools);
     },
   }]);
-  return {
-    base,
+  // extendGround installs the real survey sampler before mount. Fit only
+  // the return meshes, leaving route heights and collision ownership alone.
+  const world: Omit<World, "arch" | "mats"> = {
+    base: {
+      ...base,
+      async mount() {
+        await base.mount();
+        if (!world.terrainY) return;
+        for (const mesh of [paving, flank]) {
+          const pos = mesh.geometry.attributes.position;
+          for (let i = 0; i < pos.count; i++) {
+            const x = pos.getX(i), z = pos.getZ(i);
+            const [s, d] = local(x, z);
+            if (d < turn - 1.01) continue;
+            const grade = world.terrainY(x, z);
+            const inset = Math.min(140 - s, southEnd - d);
+            // Past the planter centreline the low side is already on survey.
+            const seam = s >= data.guillermoPlanter.along - 0.001 ? 1
+              : THREE.MathUtils.smoothstep(d, turn - 0.5, turn);
+            const backing = grade - 0.03;
+            const top = THREE.MathUtils.lerp(vergeY(s, d), backing, seam * THREE.MathUtils.smoothstep(s, 133, 134));
+            const height = mesh === paving
+              ? THREE.MathUtils.lerp(y(s, d), grade - 0.012,
+                  THREE.MathUtils.smoothstep(d, turn - 0.35, turn - 0.25))
+              : THREE.MathUtils.lerp(grade - 0.25, top, THREE.MathUtils.clamp(inset, 0, 1));
+            pos.setY(i, height);
+          }
+          pos.needsUpdate = true;
+          mesh.geometry.computeVertexNormals();
+          mesh.geometry.computeBoundingSphere();
+        }
+      },
+    },
     group,
     groundY: (x, z) => y(...local(x, z)),
     // Only the aerial triangles need clearance. Include neighbours up to
@@ -469,6 +539,8 @@ export async function buildJorge(
     floorAbove: (x, z) => {
       const [s, d] = local(x, z);
       const pad = Math.SQRT2;
+      if (s >= 132 && s <= 140 && d >= turn - 1 && d <= southEnd)
+        return Math.min(y(s, d), world.terrainY?.(x, z) ?? Infinity);
       for (const { east, north, south } of verges) {
         if (s >= west - pad && s <= east + pad && d >= north - pad && d <= south + pad)
           return y(s, d);
@@ -493,4 +565,5 @@ export async function buildJorge(
     emitters: [],
     motes: buildMotes([]),
   };
+  return world;
 }
