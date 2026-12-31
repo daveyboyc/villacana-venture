@@ -1,4 +1,4 @@
-import { elena25Pot, threshold } from "./elena25";
+import { elena25FarPots, elena25Pot, threshold } from "./elena25";
 import { addElenaPosts } from "./streetLanterns";
 import poolFronts from "../../../data/north_pool_frontages.json";
 import { northPatioY } from "./northPatios";
@@ -352,6 +352,7 @@ export function buildProps(M: Mats, archi: Architecture): Props {
     const [x,z] = elena25Pot(side);
     pot(x, threshold, z, true, "none", false, 0, true);
   }
+  for (const [x,z] of elena25FarPots) pot(x, threshold, z, true, "none", false, 0, true);
   for (const c of [-1.0, 1.0]) {
     const [x, z] = toWorld(WALK, 8.25, c);
     pot(x, WALK_FLOOR, z, true, "none", false, c);

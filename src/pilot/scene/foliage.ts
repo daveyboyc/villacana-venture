@@ -15,7 +15,7 @@ import junction from "../../../data/elena_junction_details.json";
 import north from "../../../data/elena_north.json";
 import objects from "../../../data/objects.json";
 import { BIN_OFFSET } from "./props";
-import { atElena25, elena25Pot, threshold } from "./elena25";
+import { atElena25, elena25FarPots, elena25Pot, elena25Shrubs, threshold } from "./elena25";
 import bedsSouth from "../../../data/elena_south_beds.json";
 import { lawns } from "./south";
 import { onPoolDeck } from "./poolPlan";
@@ -586,6 +586,14 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   for (const side of [-1, 1]) {
     const [x,z] = elena25Pot(side);
     leafBall(x, threshold + .80, z, .36, 620, 1, leafS, .083, undefined, entranceLeaves);
+  }
+  // IMG_2508: potted plants inside the far arch, patio hedges and bougainvillea.
+  for (const [x,z] of elena25FarPots) {
+    leafBall(x, threshold + .85, z, .36, 420, 1, leafS, .09, undefined, entranceLeaves);
+    leafBall(x, threshold + 1.35, z, .27, 260, 1, leafS, .10, undefined, entranceLeaves);
+  }
+  for (const {x, z, y, r, flowers} of elena25Shrubs) {
+    leafBall(x, y, z, r, 460, 1, leafS, .10, flowers ? { col: () => new THREE.Color(.62, .03, .25), frac: .42, sc: flowerS, size: .06 } : undefined, entranceLeaves);
   }
   for (const b of balls) {
     // Keep the legacy random stream for every other planting group.

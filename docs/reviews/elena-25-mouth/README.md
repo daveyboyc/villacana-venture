@@ -1,4 +1,4 @@
-# Elena 25 · private near hall
+# Elena 25 · passage and gated patios
 
 Refs #722, #794, #836, #567 and #147. Compare [the three original uploads](https://github.com/daveyboyc/villacana-venture/tree/play-notes/feedback/play-notes) against the [registry survey](../elena-722/README.md). #814 is a different passage.
 
@@ -6,13 +6,23 @@ Refs #722, #794, #836, #567 and #147. Compare [the three original uploads](https
 |---|---|
 | White curved reveal, projecting impost, flush patterned threshold and potted foliage | Calle Elena 25 name tiles, opposing doors, pendant, mat and distant garden arch |
 
-All three uploads identify the generated garden barrier in front of the east recess of 6265601UF1366N_part1. The later box hits foliage, stucco and the painted kerb. Dave confirms a missing tunnel. The previous 1.108 m reveal ended against solid plaster in the original portrait. Lift just the lower face across the recess in Afterlight. The surveyed footprint, upper storey, court elevation and private walking boundary stay intact. Neither photo is solved. Keep elena-25-from-lane, elena-25-far-end and gap:elena-25-courtyard open.
+All three uploads identify the generated garden barrier in front of the east recess of 6265601UF1366N_part1. The first version stopped at a dark wall 5.92 m in. David rejected it on 31 December: too short, without the recessed doors or the gated patios. He confirmed from the aerial that this is one long passage divided by four central gated patios.
 
-## Estimate for a decision
+## Current layout · awaiting David's approval of these estimates
 
-The [new structural proposal](proposal.json) uses the first south lane segment as datum. At station 16.46 m the face is 0.88 m east of the centreline. Estimate 2.28 m clear between jambs, a 2.57 m crown, a 2.70 m wide interior and a 2.65 m soffit. The opposed door bays run from offsets 2.85 to 4.55 m with 0.12 m sills and 2.18 m door heads above the patterned floor. End the visible run at offset 6.80 m (5.92 m from the face), before the mapped court edge at about 9.06 m. This is a rendering limit. IMG_2508 shows more daylight and a garden beyond. No exit or access is inferred.
+The passage reuses the Elena 18–36 parts: `recessedDoors` and `pairedGates` in `architecture.ts`, the pendant, tiles, pots and far arch. IMG_2255, IMG_2202 and IMG_2508 show the same arrangement. The 18–36 triangles are identical to main.
 
-The proposal digest from `placement_verification.packet_digest` is `f3722dda1b62d0577f72ceb6893d836ad42725ff828e54ed787f8d0bfaf4f1db`. David [approved these estimated measurements](https://github.com/daveyboyc/villacana-venture/pull/837#issuecomment-8239564573) on 30 December and allowed this one first registration on 31 December. It is recorded as the owner estimate `elena-25-mouth-837` in `data/placement_reviews.json`. Placement stays unverified. The proposal itself is **not** an eligible detail packet. The change lifts a house face in the scene renderer. The standing Afterlight area detail decision does not cover it. Solved lane and jamb evidence should replace the estimate through the measured route. Neither path grants access.
+| Part | Estimate | Basis |
+|---|---|---|
+| Hall | 8.18 m long, 3.10 m wide, 2.65 m high | Street face at 0.88 m and mapped courtyard edge at 9.06 m from the lane centre |
+| Doors each side | Recessed doors at 1.72 and 4.38 m, 1.2 m double door at 3.05 m, window at 6.30 m from the face | IMG_2508 order, 18–36 spacing |
+| Far arch | 2.30 m wide, 2.57 m crown | 18–36 west arch |
+| Twin gates | 17.6 m from the lane centre | IMG_2508 at 26 mm with the far arch as scale gives 16.9–18.2 m. The mapped court narrows at 14.1–18.6 m |
+| Middle wall | 23.05 m, 2.2 m high | IMG_2508 gives 22.4–25.3 m. The mapped court is symmetrical about 23.05 m |
+
+The two Elena-side patios are built. The two Alberto-side patios and the CALLE ALBERTO 22–40 mouth (IMG_2792, IMG_2793) are the same passage from the other end and stay with #670. Planting, divider and bed widths are inferred. The collision boundary is unchanged, so visitors look in from the lane and cannot enter. Neither photo is solved. Keep elena-25-from-lane, elena-25-far-end and gap:elena-25-courtyard open.
+
+[proposal.json](proposal.json) and the registered owner estimate describe the earlier short hall. They do not cover this layout, and the placement check fails until David approves the new figures.
 
 ## Intake handoff for the coordinator
 
