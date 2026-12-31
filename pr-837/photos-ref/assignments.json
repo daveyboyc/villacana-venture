@@ -20806,6 +20806,7 @@
     }
    ],
    "citedBy": [
+    "south_pool_passage.json:south-pool-dali-passage",
     "south_pool_arcade_floor.json:arcade-gate-flower"
    ],
    "geometryReview": "observed",
@@ -20834,6 +20835,7 @@
     }
    ],
    "citedBy": [
+    "south_pool_passage.json:south-pool-dali-passage",
     "south_pool_arcade_floor.json:arcade-dali-flower",
     "south_pool_arcade_floor.json:arcade-court-flower"
    ],
@@ -20920,6 +20922,7 @@
     }
    ],
    "citedBy": [
+    "south_pool_passage.json:south-pool-dali-passage",
     "door_sills.json:dali-south-arch-approach",
     "south_pool_arcade_floor.json:arcade-dali-flower"
    ],
