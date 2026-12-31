@@ -483,6 +483,12 @@ def features(s):
     add('south_pool_garden.json:'+shutters['id'],'East turret shutters','reference feature',shutters['note'],evidence=shutters['evidence'],points=[south_fronts['turret']['centre']])
     for f in json.loads((ROOT/'data/south_pool_showers.json').read_text())['showers']:
         add('south_pool_showers.json:'+f['id'],f['id'].replace('-',' '),'reference feature',f['note'],evidence=f['evidence'],points=[f['at']])
+    for f in json.loads((ROOT/'data/south_pool_arcade_floor.json').read_text())['panels']:
+        s, h = f['station'], f['width'] / 2
+        add('south_pool_arcade_floor.json:'+f['id'],f['id'].replace('-',' '),'reference feature',f['note'],evidence=f['evidence'],
+            ring=[jat(s-h,-h),jat(s+h,-h),jat(s+h,h),jat(s-h,h)])
+    notice=json.loads((ROOT/'data/south_pool_arcade_notice.json').read_text())
+    add('south_pool_arcade_notice.json:'+notice['id'],'Arcade bed notice','reference feature',notice['note'],evidence=notice['evidence'],points=[notice['at']])
     for f in fittings['garden']:
         add('south_pool_garden.json:'+f['id'],f['id'].replace('-',' '),'reference feature',f['note'],evidence=f['evidence'],points=[f['at']])
     north = south_fronts['northTerrace']

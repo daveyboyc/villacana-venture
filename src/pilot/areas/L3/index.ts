@@ -1,7 +1,9 @@
 import { gardenFootprints, gardenObjects } from "./garden";
 import { MeshBuilder } from "../../util/mesh";
 import { tunnelSide } from "../../scene/tunnel";
-import { setSilviaPavingUvs, silviaPavingMaterial } from "../../../silvia-paving";
+import { arcadePanels, arcadePaving } from "./arcadeFloor";
+import { arcadeNotice } from "./arcadeNotice";
+import { setSilviaPavingUvs } from "../../../silvia-paving";
 import { shapeOf } from "../../../mesh-kit";
 import { tunnel } from "../../../tunnel-kit";
 import { borders } from "./planting";
@@ -237,7 +239,7 @@ export function southGarden(map: Skeleton, inland: Height) {
       color: 0x879d56,
       roughness: 1,
     });
-    const add = (name: string, geo: T.BufferGeometry, m: T.Material) => {
+    const add = (name: string, geo: T.BufferGeometry, m: T.Material | T.Material[]) => {
       const mesh = new T.Mesh(geo, m);
       mesh.name = name;
       mesh.receiveShadow = true;
@@ -292,9 +294,10 @@ export function southGarden(map: Skeleton, inland: Height) {
       return s > L ? apron(s, q) : arcade(s);
     };
     // Continue the same tile grid into the open court, under the side reveals.
+    const panels = arcadePanels(ground, local);
     const tiles = surfaceGeometry(
       [
-        [passageRect(0, L, -H, H)],
+        [passageRect(0, L, -H, H), ...panels.holes],
         [passageRect(6.8, 13.6, -3.35, -H)],
         [passageRect(6.8, 13.6, H, 2.35)],
       ],
@@ -306,7 +309,9 @@ export function southGarden(map: Skeleton, inland: Height) {
       const [s,q] = local(x,z);
       return [q+H,s];
     });
-    add("arcade-tiles", tiles, silviaPavingMaterial());
+    // Keep a single continuous floor for walk rays, with two material groups.
+    add("arcade-tiles", mergeGeometries([tiles, panels.geometry], true)!,
+      [arcadePaving(), panels.material]);
     const throat = [passageAt(L - 0.008, -1.2), passageAt(L + 3.45, -1.2),
       fan[0][0], walls[wall][0], passageAt(L + 3.45, 1.2), passageAt(L - 0.008, 1.2)];
     const flags = [surfaceGeometry([[throat]], ground, 0, 3),
@@ -354,7 +359,9 @@ export function southGarden(map: Skeleton, inland: Height) {
       for (let i = 0; i < pos.count; i++)
         pos.setY(i, pos.getY(i) + base(pos.getX(i), pos.getZ(i)) - sunk);
       geo.computeVertexNormals();
-      add("rounded-return", geo, plaster).castShadow = true;
+      const wall = add("rounded-return", geo, plaster);
+      wall.castShadow = true;
+      return wall;
     }
     for (const sign of [-1, 1])
       edge(
@@ -373,8 +380,11 @@ export function southGarden(map: Skeleton, inland: Height) {
       const run = kerb.offsets.map(([d, q]) => passageAt(L + d, sign * q));
       edge(smoothLine([...run, end]), kerb.width, kerb.height, ground);
     }
-    for (const [i, line] of walls.entries())
-      edge(smoothLine(line), i === plan.arcadeBed.wall ? 0.44 : 0.63, 0.37, inland);
+    for (const [i, line] of walls.entries()) {
+      const bed = i === plan.arcadeBed.wall;
+      const wall = edge(smoothLine(line), bed ? 0.44 : 0.63, 0.37, inland);
+      if (bed) stage.add(arcadeNotice(wall));
+    }
     for (const line of paths)
       add(
         "garden-path",
