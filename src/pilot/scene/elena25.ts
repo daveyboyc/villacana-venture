@@ -106,6 +106,8 @@ function patio(B: Builders, floor: MeshBuilder) {
   const bedEnd = at(plan.court.bedEnd), wide = at(plan.court.wide);
   // Red tiles from the arch, through the gates and up to the middle wall.
   fbox(floor, H, a0, bedEnd, -half, half, -.02, threshold);
+  // Back the joint under the arch so no pinholes show between the two floors.
+  fbox(floor, H, a0 - .02, a0 + .02, -1.5, 1.5, -.02, threshold - .001);
   fbox(floor, H, bedEnd, wide, neck[0], neck[1], -.02, threshold);
   fbox(floor, H, wide, end, span[0], span[1], -.02, threshold);
   for (const side of [-1, 1]) {

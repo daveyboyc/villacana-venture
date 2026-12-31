@@ -7,10 +7,10 @@
   "base": "c223e554363cd1a7fa987489892aeb89eb9e9d09",
   "was": "new",
   "now": "77763a2285124fd98967985c10cf1c765249ef5030dca57c009b26953ac38242",
-  "modelDigest": "172bb760adf5d5ad5d8049183935b4cd3c52ab6492827a0538f8f2aa44aaea98",
+  "modelDigest": "68e889e258a8e2a1d1f3884c3b98e48c668c1479a9595880bc8811adc82438ae",
   "inputs": {
     "data/elena_25.json": "fa99c187415d2b550ce20c217728e89d5f0dd87ea6d8dba6552d4160c7dc8750",
-    "src/pilot/scene/elena25.ts": "1de4842b33b3bf41a6c3140881198134e9e5294c60b3df11ce20b8cc724b00e1"
+    "src/pilot/scene/elena25.ts": "acba03380b006e69451233d3d456c78a104301620687cc4c1bd5c7b3647ef4d9"
   },
   "geometry": {
     "points": [
