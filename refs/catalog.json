@@ -9281,7 +9281,9 @@
    "altitude": 5.2,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "elena_25.json:elena-25-mouth"
+  ],
   "looksAt": [
    -142.0,
    71.0
@@ -9289,6 +9291,7 @@
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
    "backdrop.json:aerial-trees",
+   "elena_25.json:elena-25-mouth",
    "elena_lane_paving.json:elena-south-three-column",
    "street:elena-south"
   ],
@@ -9321,7 +9324,9 @@
    "altitude": 6.0,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "elena_25.json:elena-25-mouth"
+  ],
   "looksAt": [
    -138.0,
    66.0

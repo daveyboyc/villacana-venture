@@ -6,9 +6,9 @@
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 819,
-  "photosCitedByModel": 353,
-  "modelFeaturesWithPhotoCitations": 532
+  "features": 820,
+  "photosCitedByModel": 355,
+  "modelFeaturesWithPhotoCitations": 533
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "nodes": [
@@ -4362,6 +4362,16 @@
     "IMG_2967.jpg",
     "IMG_2799.jpg",
     "IMG_2463.jpg"
+   ]
+  },
+  {
+   "id": "elena_25.json:elena-25-mouth",
+   "name": "Elena 25 · inferred street arch",
+   "kind": "reference feature",
+   "source": "Three marked views of the same generated infill (#722, #794, #836), a missing tunnel confirmed by David, and the 3.16 m east recess of 6265601UF1366N_part1. Metres along and east of the first elena-south segment. IMG_2508 matches the measured Elena 18-36 passage (IMG_2255, IMG_2202): recessed doors either side of a tall double door, a shuttered window, pendant, pebble mat, far arch, potted plants and twin gates. Reuse that layout. The far arch sits on the registry courtyard edge at offset 9.06 m. IMG_2508 (26 mm lens, 2.30 m far arch as scale) puts the twin gates at 16.9–18.2 m and the planted wall behind them at 22.4–25.3 m. The registry courtyard narrows at 14.1–18.6 m and is symmetrical about 23.05 m. David confirms from the aerial (31 December) one long passage from Elena to Alberto divided by four central gated patios. The two Elena-side patios are built up to the middle wall. The Alberto half stays with #670. Not surveyed. No visitor access.",
+   "evidence": [
+    "IMG_2507.jpg",
+    "IMG_2508.jpg"
    ]
   },
   {
@@ -22440,6 +22450,12 @@
    "angleOffset": 5.9
   },
   {
+   "from": "photo:IMG_2507.jpg",
+   "to": "elena_25.json:elena-25-mouth",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2508.jpg",
    "to": "street:elena-south",
    "relation": "camera-nearby",
@@ -22458,6 +22474,12 @@
    "relation": "possibly-in-view",
    "distance": 36.0,
    "angleOffset": 29.1
+  },
+  {
+   "from": "photo:IMG_2508.jpg",
+   "to": "elena_25.json:elena-25-mouth",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2509.jpg",

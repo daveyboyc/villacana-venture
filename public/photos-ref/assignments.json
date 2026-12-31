@@ -6,9 +6,9 @@
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 819,
-  "photosCitedByModel": 353,
-  "modelFeaturesWithPhotoCitations": 532
+  "features": 820,
+  "photosCitedByModel": 355,
+  "modelFeaturesWithPhotoCitations": 533
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "photos": [
@@ -9282,7 +9282,9 @@
      "angleOffset": 5.9
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "elena_25.json:elena-25-mouth"
+   ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
     "x": -143.3,
@@ -9319,7 +9321,9 @@
      "angleOffset": 29.1
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "elena_25.json:elena-25-mouth"
+   ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
     "x": -144.0,
