@@ -97,7 +97,7 @@ export function alberto22Mouth(B: Builders, group: THREE.Group) {
     band(thickness, entryEnd, entryHalf, halfSpan, 0, ceiling);
     // Square pier: heavier foot and projecting impost, both returned through the reveal.
     for (const [y0, y1, out] of [[0, G + plinth, .035], [spring - .05, spring + .035, .055]]) {
-      band(-.03 - out, -.002, opening - out, halfSpan + .02, y0, y1);
+      band(-.03 - out, -.0004, opening - out, halfSpan + .02, y0, y1);
       band(0, thickness, opening - out, opening - .006, y0, Math.min(y1, spring - .004));
     }
   }

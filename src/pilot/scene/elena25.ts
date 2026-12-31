@@ -46,8 +46,8 @@ export const elena25Sign = {
   x: signX, z: signZ, y: plan.signUp, nx: -HALL_25.cx, nz: -HALL_25.cz, text: "CALLE ELENA 25", w: plan.signWidth, darkTiles: true,
 };
 
-/** Clear run between the two arches, so the bay walls stop at their faces. */
-export const ELENA_25_CLEAR: [number, number] = [plan.thickness, LENGTH - .3];
+/** Run of the bay walls. The street arch stands 0.5 m proud of the house front, so they start behind that front. */
+export const ELENA_25_CLEAR: [number, number] = [.54, LENGTH - .3];
 /** Lane beds beside the arch. Their agaves are wider than the bed and would pierce the piers. */
 export function besideElena25(x: number, z: number) {
   const [depth, across] = toLocal(bay, x, z);
@@ -204,7 +204,9 @@ export function elena25Mouth(B: Builders, group: THREE.Group) {
   ];
   // The box builder leaves undersides open, so add the soffit as its own face.
   fbox(lining, H, thickness, LENGTH, -halfSpan, halfSpan, ceiling, top);
-  lining.horizontal(rectRing(H, thickness, LENGTH, -hallHalf - .3, hallHalf + .3), ceiling, false);
+  // Reach over the door bays only behind the house front, so nothing hangs out beside the arch.
+  lining.horizontal(rectRing(H, thickness, ELENA_25_CLEAR[0], -halfSpan + .01, halfSpan - .01), ceiling, false);
+  lining.horizontal(rectRing(H, ELENA_25_CLEAR[0], LENGTH, -hallHalf - .3, hallHalf + .3), ceiling, false);
   // IMG_2507/8. The small blue inserts meet plain lane clay without a step.
   fbox(lining, bay, SOUTH_LANE.hw, plan.far, -halfSpan, halfSpan, -.02, threshold);
   gatedPatios(B, lining, H, front, { ...plan.court, start: plan.far });

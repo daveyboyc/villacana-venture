@@ -264,6 +264,10 @@ const INDIRECT = /* glsl */ `
     float hAcross = uCoverB[i].y - abs(dot(q, vec2(-uCoverA[i].w, uCoverA[i].z)));
     float hTop = uCoverB[i].z - vPWorld.y;
     float hall = smoothstep(-0.35,0.0,hAcross) * smoothstep(-0.1,0.0,hTop) * smoothstep(-0.2,0.5,hAlong);
+    // At the street end only the arch itself is inside. Keep the light off the house front beside it.
+    float mouth = dot(q, uCoverA[i].zw) + uCoverB[i].x;
+    hall *= 1.0 - (1.0-step(0.54,mouth)) * step(1.565, abs(dot(q, vec2(-uCoverA[i].w, uCoverA[i].z))));
+    hall *= smoothstep(0.0,0.3,mouth);
     float hOcc = 1.0 - 0.26 * exp(-abs(hAcross)*6.0) - 0.18 * exp(-abs(hTop)*7.0);
     float grey = dot(iblIrradiance, vec3(0.333));
     iblIrradiance = mix(iblIrradiance, grey * vec3(1.03,1.0,0.97), 0.75 * hall);
