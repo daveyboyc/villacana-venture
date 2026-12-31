@@ -1,3 +1,4 @@
+import { alberto22BigLeaf, alberto22FarPots, alberto22Jade, HALL_22_FLOOR } from "./alberto22";
 import { elena25FarPots, elena25Pot, threshold } from "./elena25";
 import { addElenaPosts } from "./streetLanterns";
 import poolFronts from "../../../data/north_pool_frontages.json";
@@ -353,6 +354,7 @@ export function buildProps(M: Mats, archi: Architecture): Props {
     pot(x, threshold, z, true, "none", false, 0, true);
   }
   for (const [x,z] of elena25FarPots) pot(x, threshold, z, true, "none", false, 0, true);
+  for (const [x,z] of [...alberto22FarPots, alberto22Jade, alberto22BigLeaf]) pot(x, HALL_22_FLOOR + threshold, z, true, "none", false, 0, true);
   for (const c of [-1.0, 1.0]) {
     const [x, z] = toWorld(WALK, 8.25, c);
     pot(x, WALK_FLOOR, z, true, "none", false, c);

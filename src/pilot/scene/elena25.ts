@@ -3,7 +3,7 @@ import { MeshBuilder } from "../util/mesh";
 import { pilotMaterial } from "../render/materials/common";
 import { TERRACOTTA_GLSL } from "../render/materials/surfaces";
 import plan from "../../../data/elena_25.json";
-import { frameFrom, toLocal, toWorld, type P2 } from "../util/geom";
+import { frameFrom, toLocal, toWorld, type Frame, type P2 } from "../util/geom";
 import { BAY_DEPTH, BAY_WIDTH, lanePoint, rectRing, SOUTH_LANE } from "./site";
 import { archWall, fbox } from "./tunnel";
 import { tunnel, type TunnelBay } from "../../tunnel-kit";
@@ -22,22 +22,24 @@ export const ELENA_25_CEIL = plan.ceiling;
 export const ELENA_25_LAMP = plan.lampAlong;
 const LENGTH = plan.far - plan.front;
 export const ELENA_25_COURT = {
-  a0: LENGTH, a1: plan.court.gate - plan.front, end: plan.court.back - plan.front,
-  gate: plan.court.gateHalf, half: plan.court.half, path: plan.court.path,
+  a1: plan.court.gate - plan.front, end: plan.court.back - plan.front, gate: plan.court.gateHalf,
 };
 const offset = plan.doorWidth / 2 + 0.26 + BAY_WIDTH / 2;
-export const ELENA_25_SIDES = [-1, 1].map(side => ({
-  side, along: plan.doorAlong, width: plan.doorWidth, height: plan.doorHeight,
-  bays: [plan.doorAlong - offset, plan.doorAlong + offset], window: plan.windowAlong,
+type Doors = Pick<typeof plan, "doorAlong" | "doorWidth" | "doorHeight" | "windowAlong" | "hallHalf">;
+export const passageSides = (p: Doors) => [-1, 1].map(side => ({
+  side, along: p.doorAlong, width: p.doorWidth, height: p.doorHeight,
+  bays: [p.doorAlong - offset, p.doorAlong + offset], window: p.windowAlong,
 }));
-export const ELENA_25_TUNNEL = tunnel({
-  width: 2 * plan.hallHalf, length: LENGTH, height: plan.ceiling - threshold, pattern: "octagon",
-  bays: ELENA_25_SIDES.flatMap(({ side, along, width, bays, window }): TunnelBay[] => [
+export const passageTunnel = (p: Doors, length: number, height: number) => tunnel({
+  width: 2 * p.hallHalf, length, height, pattern: "octagon",
+  bays: passageSides(p).flatMap(({ side, along, width, bays, window }): TunnelBay[] => [
     ...bays.map(a => ({ side, kind: "entrance" as const, from: a - BAY_WIDTH / 2, to: a + BAY_WIDTH / 2 })),
     { side, kind: "door", from: along - width / 2 - .1, to: along + width / 2 + .1 },
     { side, kind: "window", from: window - .44, to: window + .44 },
   ]),
 });
+export const ELENA_25_SIDES = passageSides(plan);
+export const ELENA_25_TUNNEL = passageTunnel(plan, LENGTH, plan.ceiling - threshold);
 
 const [signX, signZ] = toWorld(HALL_25, plan.signAlong, plan.hallHalf);
 export const elena25Sign = {
@@ -73,36 +75,44 @@ export const elena25Cover: [number,number,number,number,number,number,number,num
 ];
 
 /** Clipped shrubs along both patio beds, then the planting inside the gated patios (IMG_2508). */
-export const elena25Shrubs = [
-  ...[-1, 1].flatMap(side => [
-    { a: LENGTH + .95, c: side * 1.62, y: .62, r: .55, flowers: false },
-    { a: LENGTH + 1.95, c: side * 1.70, y: .74, r: .60, flowers: false },
-    { a: LENGTH + 3.05, c: side * 1.68, y: .82, r: .60, flowers: false },
-    { a: LENGTH + 4.15, c: side * 1.70, y: .78, r: .58, flowers: false },
-    { a: LENGTH + 2.60, c: side * 2.25, y: 1.75, r: .55, flowers: true },
-    { a: LENGTH + 4.20, c: side * 2.20, y: 2.00, r: .58, flowers: true },
-  ]),
-  ...[-.95, -.4, .45, 1.05, 1.8, 2.7, 3.6].map((c, i) => ({ a: ELENA_25_COURT.end - .5, c, y: .62 + .08 * (i % 2), r: .36, flowers: false })),
-  ...[-1.0, -.2, .6, 1.4, 2.3, 3.3].map((c, i) => ({ a: ELENA_25_COURT.end + .1, c, y: 2.45 + .16 * (i % 2), r: .55, flowers: true })),
-].map(({ a, c, ...rest }) => {
-  const [x, z] = toWorld(HALL_25, a, c);
-  return { x, z, ...rest };
-});
+export function patioShrubs(H: Frame, length: number, end: number, flip = 1, wall = true) {
+  return [
+    ...[-1, 1].flatMap(side => [
+      { a: length + .95, c: side * 1.62, y: .62, r: .55, flowers: false },
+      { a: length + 1.95, c: side * 1.70, y: .74, r: .60, flowers: false },
+      { a: length + 3.05, c: side * 1.68, y: .82, r: .60, flowers: false },
+      { a: length + 4.15, c: side * 1.70, y: .78, r: .58, flowers: false },
+      { a: length + 2.60, c: side * 2.25, y: 1.75, r: .55, flowers: true },
+      { a: length + 4.20, c: side * 2.20, y: 2.00, r: .58, flowers: true },
+    ]),
+    ...[-.95, -.4, .45, 1.05, 1.8, 2.7, 3.6].map((c, i) => ({ a: end - .5, c: flip * c, y: .62 + .08 * (i % 2), r: .36, flowers: false })),
+    ...(wall ? [-1.0, -.2, .6, 1.4, 2.3, 3.3] : []).map((c, i) => ({ a: end + .1, c, y: 2.45 + .16 * (i % 2), r: .55, flowers: true })),
+  ].map(({ a, c, ...rest }) => {
+    const [x, z] = toWorld(H, a, c);
+    return { x, z, ...rest };
+  });
+}
+export const elena25Shrubs = patioShrubs(HALL_25, LENGTH, ELENA_25_COURT.end);
 /** The pots stand just inside the far arch. */
 export const elena25FarPots = [-1, 1].map(side => toWorld(HALL_25, LENGTH - .72, side * 1.12));
 
-function patio(B: Builders, floor: MeshBuilder) {
-  const { a0, a1, end, half, path, gate } = ELENA_25_COURT;
-  const H = HALL_25, { kerb, backHeight, neck, span, divider } = plan.court;
-  const at = (depth: number) => depth - plan.front;
-  const bedEnd = at(plan.court.bedEnd), wide = at(plan.court.wide);
+export type Court = Omit<typeof plan.court, "backHeight"> & { start: number };
+/**
+ * Planted patio, twin gate walls and two gated patios. `front` is the depth origin of the court figures,
+ * `y` the floor level. Elena 25 and Alberto 22-40 share the middle wall, built from the Elena side.
+ */
+export function gatedPatios(B: Builders, floor: MeshBuilder, H: Frame, front: number, court: Court, y = 0) {
+  const { kerb, neck, span, divider, half, path, gateHalf: gate } = court;
+  const at = (depth: number) => depth - front;
+  const a0 = at(court.start), a1 = at(court.gate), end = at(court.back);
+  const bedEnd = at(court.bedEnd), wide = at(court.wide);
   // Red tiles from the arch, through the gates and up to the middle wall.
-  fbox(floor, H, a0, bedEnd, -half, half, -.02, threshold);
-  fbox(floor, H, bedEnd, wide, neck[0], neck[1], -.02, threshold);
-  fbox(floor, H, wide, end, span[0], span[1], -.02, threshold);
+  fbox(floor, H, a0, bedEnd, -half, half, -.02, y + threshold);
+  fbox(floor, H, bedEnd, wide, neck[0], neck[1], -.02, y + threshold);
+  fbox(floor, H, wide, end, span[0], span[1], -.02, y + threshold);
   for (const side of [-1, 1]) {
     const run = (m: MeshBuilder, u: number, v: number, a: number, b: number, y0: number, y1: number) =>
-      fbox(m, H, a, b, Math.min(side*u, side*v), Math.max(side*u, side*v), y0, y1);
+      fbox(m, H, a, b, Math.min(side*u, side*v), Math.max(side*u, side*v), y + y0, y + y1);
     run(B.painted, path, path + .1, a0 + .35, bedEnd, 0, kerb);
     run(B.painted, path + .1, half, a0 + .35, a0 + .45, 0, kerb);
     run(B.painted, path + .1, half, bedEnd - .1, bedEnd, 0, kerb);
@@ -113,39 +123,34 @@ function patio(B: Builders, floor: MeshBuilder) {
     run(B.painted, gate - .02, edge, a1 - .13, a1 + .13, 2.02, 2.08);
   }
   // One gate each: a wall from the centre pier separates the two patios.
-  fbox(B.stucco, H, a1 + .13, end, -divider, divider, 0, 1.9);
-  fbox(B.painted, H, a1 + .13, end, -divider - .03, divider + .03, 1.9, 1.96);
-  // The middle wall backs onto the two Calle Alberto patios.
-  fbox(B.painted, H, end - .95, end - .83, span[0], span[1], 0, .42);
-  fbox(B.coir, H, end - .83, end, span[0], span[1], 0, .38);
-  fbox(B.stucco, H, end, end + .2, span[0], span[1], 0, backHeight);
-  fbox(B.painted, H, end - .03, end + .23, span[0], span[1], backHeight, backHeight + .06);
+  fbox(B.stucco, H, a1 + .13, end, -divider, divider, y, y + 1.9);
+  fbox(B.painted, H, a1 + .13, end, -divider - .03, divider + .03, y + 1.9, y + 1.96);
+  // Planter along the middle wall.
+  fbox(B.painted, H, end - .95, end - .83, span[0], span[1], y, y + .42);
+  fbox(B.coir, H, end - .83, end, span[0], span[1], y, y + .38);
 }
 
-export function elena25Mouth(B: Builders, group: THREE.Group) {
-  const { front, halfSpan, opening, spring, rise, thickness, ceiling, hallHalf } = plan;
-  const H = HALL_25;
-  const lining = new MeshBuilder();
-  const top = ceiling + .35;
-  const arches = [
-    archWall(bay, front, halfSpan, -.01, top, opening, spring, thickness, rise),
-    archWall(H, LENGTH - .3, 1.72, -.01, top, plan.farOpening, plan.farSpring, .32),
-  ];
-  // The box builder leaves undersides open, so add the soffit as its own face.
-  fbox(lining, H, thickness, LENGTH, -halfSpan, halfSpan, ceiling, top);
-  lining.horizontal(rectRing(H, thickness, LENGTH, -hallHalf - .3, hallHalf + .3), ceiling, false);
-  // IMG_2507/8. The small blue inserts meet plain lane clay without a step.
-  fbox(lining, bay, SOUTH_LANE.hw, front + thickness, -halfSpan, halfSpan, -.02, threshold);
-  fbox(lining, H, thickness, LENGTH, -hallHalf, hallHalf, -.02, threshold);
-  patio(B, lining);
-  const [m0, m1, m2, m3] = plan.mat;
-  const hall = new THREE.Mesh(lining.build(), pilotMaterial({
-    key: "elena-25-hall",
+/** Plaster band at the springing of a far arch, on both faces. */
+export function farImposts(B: Builders, H: Frame, length: number, opening: number, half: number, y: number) {
+  for (const side of [-1, 1]) {
+    const u = Math.min(side*(opening-.04), side*half), v = Math.max(side*(opening-.04), side*half);
+    for (const [a, b] of [[length - .36, length - .3], [length + .02, length + .08]]) {
+      fbox(B.painted, H, a, b, u, v, y - .05, y + .03);
+      B.painted.horizontal(rectRing(H, a, b, u, v), y - .05, false);
+    }
+  }
+}
+
+/** Blue-inset tiles with the river-pebble mat set flush in them, plaster everywhere else. */
+export function passageMaterial(key: string, H: Frame, mat: number[], floor = 0) {
+  const [m0, m1, m2, m3] = mat;
+  return pilotMaterial({
+    key,
     surface: TERRACOTTA_GLSL + `
 PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
   PS s = newPS();
   g_fw = pfwidth(uv);
-  if (wn.y > .9 && wp.y < .01) {
+  if (wn.y > .9 && wp.y < ${(floor + .01).toFixed(3)}) {
     vec2 rel = wp.xz - vec2(${H.ox}, ${H.oz});
     vec2 at = vec2(dot(rel, vec2(${H.ax}, ${H.az})), dot(rel, vec2(${H.cx}, ${H.cz})));
     float glaze;
@@ -172,7 +177,31 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
   }
   return s;
 }`
-  }));
+  });
+}
+
+export function elena25Mouth(B: Builders, group: THREE.Group) {
+  const { front, halfSpan, opening, spring, rise, thickness, ceiling, hallHalf } = plan;
+  const H = HALL_25;
+  const lining = new MeshBuilder();
+  const top = ceiling + .35;
+  const arches = [
+    archWall(bay, front, halfSpan, -.01, top, opening, spring, thickness, rise),
+    archWall(H, LENGTH - .3, 1.72, -.01, top, plan.farOpening, plan.farSpring, .32),
+  ];
+  // The box builder leaves undersides open, so add the soffit as its own face.
+  fbox(lining, H, thickness, LENGTH, -halfSpan, halfSpan, ceiling, top);
+  lining.horizontal(rectRing(H, thickness, LENGTH, -hallHalf - .3, hallHalf + .3), ceiling, false);
+  // IMG_2507/8. The small blue inserts meet plain lane clay without a step.
+  fbox(lining, bay, SOUTH_LANE.hw, front + thickness, -halfSpan, halfSpan, -.02, threshold);
+  fbox(lining, H, thickness, LENGTH, -hallHalf, hallHalf, -.02, threshold);
+  gatedPatios(B, lining, H, front, { ...plan.court, start: plan.far });
+  // The middle wall backs onto the two Calle Alberto patios.
+  const { end } = ELENA_25_COURT, { span, backHeight } = plan.court;
+  fbox(B.stucco, H, end, end + .2, span[0], span[1], 0, backHeight);
+  fbox(B.painted, H, end - .03, end + .23, span[0], span[1], backHeight, backHeight + .06);
+  farImposts(B, H, LENGTH, plan.farOpening, hallHalf, plan.farSpring);
+  const hall = new THREE.Mesh(lining.build(), passageMaterial("elena-25-hall", H, plan.mat));
   hall.name = "elena-25-hall";
   hall.castShadow = true;
   hall.receiveShadow = true;
@@ -185,13 +214,6 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
       centre - half - .035, centre + half + .035, spring - .05, spring + .015);
     fbox(B.painted, bay, front - .01, front,
       centre - half - .018, centre + half + .018, 0, .32);
-    // Plaster band at the springing of the far arch, on both faces.
-    const o = plan.farOpening, y = plan.farSpring;
-    const u = Math.min(side*(o-.04), side*hallHalf), v = Math.max(side*(o-.04), side*hallHalf);
-    for (const [a, b] of [[LENGTH - .36, LENGTH - .3], [LENGTH + .02, LENGTH + .08]]) {
-      fbox(B.painted, H, a, b, u, v, y - .05, y + .03);
-      B.painted.horizontal(rectRing(H, a, b, u, v), y - .05, false);
-    }
     // Wall returns between the street arch and the first recessed door.
     fbox(B.painted, H, thickness, .9, Math.min(side*hallHalf, side*halfSpan), Math.max(side*hallHalf, side*halfSpan), 0, ceiling);
   }

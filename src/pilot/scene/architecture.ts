@@ -7,6 +7,7 @@ import { northPatios, northPatioStone, northPatioY, westPatioY } from "./northPa
 import poolFronts from "../../../data/north_pool_frontages.json";
 import plainFronts from "../../../data/plain_fronts.json";
 import { atElena25, elena25Mouth, elena25Sign, elena25WallBase, ELENA_25_CEIL, ELENA_25_COURT, ELENA_25_LAMP, ELENA_25_SIDES, ELENA_25_TUNNEL, HALL_25, HALL_25_FLOOR } from "./elena25";
+import { alberto22Mouth, alberto22Sign, alberto22WallBase, ALBERTO_22_CEIL, ALBERTO_22_GATE, ALBERTO_22_LAMP, ALBERTO_22_SIDES, ALBERTO_22_TUNNEL, atAlberto22, HALL_22, HALL_22_FLOOR } from "./alberto22";
 import type { Tunnel } from "../../tunnel-kit";
 import { addElenaRepairs } from "./elenaRepairs";
 import { addElenaGrilleClimber, addElenaLaneRepairs, gateLeaf, gateTroughs } from "./elenaLaneRepairs";
@@ -326,7 +327,7 @@ function pendant(B: Builders, f: Frame, a: number, ceiling: number, panes = B.pa
   const [x, z] = toWorld(f, a, 0);
   for (const da of [-0.077, 0.077]) for (const c of [-0.077, 0.077])
     fbox(B.ironB, f, a + da - 0.006, a + da + 0.006, c - 0.006, c + 0.006, base, base + 0.245);
-  if (f === WALK || f === HALL_25) {
+  if (f === WALK || f === HALL_25 || f === HALL_22) {
     // IMG_2690: turned rim and socket visible through the unlit glass.
     IRON_SMOOTH.push(latheAt([[0,0],[.017,0],[.019,.007],[.017,.012],[.021,.032],[.021,.043]], x, base+.202,z));
     for (const [h,r] of [[.252,.132],[.28,.084],[.345,.019]]) {
@@ -360,7 +361,7 @@ function pendant(B: Builders, f: Frame, a: number, ceiling: number, panes = B.pa
   }
   fbox(B.ironB, f, a - 0.09, a + 0.09, -0.09, 0.09, base - 0.012, base + 0.01);
   IRON_SMOOTH.push(latheAt([[0,0],[0.134,0],[0.13,0.014],[0.07,0.041],[0.02,0.095],[0.011,0.106],[0.011,0.23],[0.054,0.245],[0.06,0.265]], x, base + 0.245, z));
-  if (f === WALK || f === HALL_25) {
+  if (f === WALK || f === HALL_25 || f === HALL_22) {
     IRON_SMOOTH.push(latheAt([[0,0],[.009,.004],[.013,.011],[.009,.019],[.022,.026],[.022,.031]],x,base-.07,z));
   } else IRON_SMOOTH.push(latheAt([[0,0],[0.015,0.012],[0.013,0.032],[0.083,0.06],[0.09,0.068]], x, base - 0.07, z));
 }
@@ -1643,7 +1644,7 @@ export function buildArchitecture(M: Mats): Architecture {
         else if (pictured) photographedFront(B, { p, d, n, len, H }, pictured, lanterns);
         else if (upper) gardenCasements(B,{p,d,n,len,H},upper === "loggia");
         else if (!claimed && west !== "traced") {
-          const y = elena25WallBase(p, q);
+          const y = alberto22WallBase(p, q) ?? elena25WallBase(p, q);
           finish.quad([q[0], y, q[1]], [p[0], y, p[1]], [p[0], wallTop, p[1]], [q[0], wallTop, q[1]], 0, y);
         }
         // classify by what lies just outside
@@ -1693,7 +1694,7 @@ export function buildArchitecture(M: Mats): Architecture {
           const near = ox > BOUNDS.x0 - 12 && ox < BOUNDS.x1 + 12 && oz > BOUNDS.z0 - 12 && oz < BOUNDS.z1 + 12;
           let open = near && !insideMasses(masses, ox, oz);
           for (const r of RECTS) if (inRect(r, ox, oz, 0.6)) open = false;
-          if (open) detailBack(B, e, mulberry32(hashString("b" + p[0].toFixed(2) + "," + p[1].toFixed(2))));
+          if (open && !atAlberto22(mx,mz)) detailBack(B, e, mulberry32(hashString("b" + p[0].toFixed(2) + "," + p[1].toFixed(2))));
         }
         if (blueBay(e)) {
           blueFront(B,e);
@@ -1703,13 +1704,13 @@ export function buildArchitecture(M: Mats): Architecture {
           // Generated openings and climbers give way to a photographed front. Later planting keeps its random draws.
           const replaceAll = pictured && !pictured.groundOnly;
           const generated = replaceAll || creamPorch(e) ? checkpoint([...Object.values(B).map((m: MeshBuilder)=>m.idx),IRON_SMOOTH,lanterns]) : undefined;
-          detailFacade(B, e, rng, lanterns, pictured?.groundOnly || atElena25(mx,mz));
+          detailFacade(B, e, rng, lanterns, pictured?.groundOnly || atElena25(mx,mz) || atAlberto22(mx,mz));
           generated?.();
           if (creamPorch(e)) {
             windowUnit(B,edgeBox(e),e.len/2,1.70,northPatioY,northPatioY+2.19);
             porchGallery(B,e);
           }
-          if (rng() < 0.35 && len > 2) climbers.push({ p, q, n, top: Math.min(H, 3.2), hidden: covered || atElena25(mx,mz) || !!replaceAll || !!side, shadeHost: greyShadeHost(e) });
+          if (rng() < 0.35 && len > 2) climbers.push({ p, q, n, top: Math.min(H, 3.2), hidden: covered || atElena25(mx,mz) || atAlberto22(mx,mz) || !!replaceAll || !!side, shadeHost: greyShadeHost(e) });
         }
         if (belowGallery || ring !== rings[0]) {
           /* courtyard holes keep plain walls */
@@ -2221,6 +2222,8 @@ export function buildArchitecture(M: Mats): Architecture {
   recessedDoors(W, ELENA_TUNNEL, WALK_FLOOR, ELENA_SIDES);
   recessedDoors(HALL_25, ELENA_25_TUNNEL, HALL_25_FLOOR, ELENA_25_SIDES);
   pairedGates(HALL_25, ELENA_25_COURT.a1, ELENA_25_COURT.gate, HALL_25_FLOOR);
+  recessedDoors(HALL_22, ALBERTO_22_TUNNEL, HALL_22_FLOOR, ALBERTO_22_SIDES);
+  pairedGates(HALL_22, ALBERTO_22_GATE.along, ALBERTO_22_GATE.half, HALL_22_FLOOR);
   const grilles = new THREE.Mesh(mergeGeoms(grilleRods),M.ironGreen);
   grilles.name = "elena-door-grilles";
   grilles.castShadow = grilles.receiveShadow = true;
@@ -2231,13 +2234,14 @@ export function buildArchitecture(M: Mats): Architecture {
   const sign = walkway.signs[0];
   const [sx, sz] = toWorld(W, Math.min(sign.along, rampLength - sign.width / 2 - 0.05), WALK_HW);
   signs.push({ x: sx, z: sz, y: WALK_FLOOR + sign.up, nx: -W.cx, nz: -W.cz, text: sign.text.join(" "), w: sign.width });
-  signs.push(elena25Sign);
+  signs.push(elena25Sign, alberto22Sign);
   const h = walkway.hatch;
   fbox(B.painted, W, h.along - h.width / 2, h.along + h.width / 2, WALK_HW - 0.025, WALK_HW, h.up - h.height / 2, h.up + h.height / 2);
   // IMG_2519, 2520 and 2690 show one pendant beside the pebble mat.
   const hallPanes = new MeshBuilder();
   pendant(B, W, walkway.lantern.along, WALK_CEIL, hallPanes);
   pendant(B, HALL_25, ELENA_25_LAMP, ELENA_25_CEIL, hallPanes);
+  pendant(B, HALL_22, ALBERTO_22_LAMP, ALBERTO_22_CEIL, hallPanes);
   const [lampX,lampZ] = toWorld(W,walkway.lantern.along,0);
   const globe = new THREE.Mesh(latheAt([[0,0],[.018,.006],[.03,.021],[.031,.038],[.016,.067],[.014,.082]],
     lampX,WALK_CEIL-.386,lampZ,16),M.ceramicWhite);
@@ -3055,7 +3059,7 @@ export function buildArchitecture(M: Mats): Architecture {
     });
   }
 
-  archGeoms.push(...elena25Mouth(B, group));
+  archGeoms.push(...elena25Mouth(B, group), ...alberto22Mouth(B, group));
   addElenaRepairs(B);
   addElenaLaneRepairs(B);
   addElenaGrilleClimber(group, M);
