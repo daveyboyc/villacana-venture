@@ -2051,7 +2051,18 @@
      "pixels": "c6ccd58dab74b5c2ef779e511f3ba7f59a2b9b893b948b9708f425d08fb2762a"
     }
    },
-   "openFindings": []
+   "openFindings": [],
+   "reviewer": {
+    "session": "6b350301-f4f4-83eb-90e9-fca1d8ea9153",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-31",
+    "packetDigest": "bae5c1815512718f22feac41d70e9e5f5c3fb797db5c83af7a10cd5e1c5ccb88",
+    "checks": {
+     "IMG_2645.jpg": "The lawn view puts the pale upright on the outer curve beside the two steps, with narrow rails below the print. The low render shows a clear face above the silver and yellow border. The board looks broader than in the oblique photo. Dimensions and text remain unresolved.",
+     "IMG_3033.jpg": "The side view shows a slim pale edge by the bend, distinct from the deck notices and glass. My return render now shows a light back and rails. The photograph is nearly edge-on, so back finish, mounting depth and angle are inferred."
+    }
+   }
   }
  ]
 }
