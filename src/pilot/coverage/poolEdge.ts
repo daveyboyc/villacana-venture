@@ -56,10 +56,15 @@ export const mainPool: BaseFamily["build"] = async (stage, solids, shared) => {
         x, y - 0.02, z, 200 * Math.PI / 180, 0.5);
       bed.getObjectByName("lawn-strelitzia")!.scale.y = 0.75;
     } else if (kind === "silver") {
+      // looseShrub scatters by area. Build at twice size for four times
+      // the leaf density, then restore the Base envelope. The default dark
+      // green interior reads almost black against the silver tips in shade.
       const shrub = looseShrub({
-        width: 1.5, depth: 1.1, height: 0.45, seed: 17, leaf: "small",
-        leafSize: [0.04, 0.03], greens: ["#b7b8b0", "#9aa096", "#c8c9c2"], stems: 6,
+        width: 3, depth: 2.2, height: 0.9, seed: 17, leaf: "small",
+        leafSize: [0.13, 0.09], greens: ["#a0a99b", "#879585", "#b3bcad"],
+        inside: "#829184", stems: 6,
       });
+      shrub.scale.setScalar(0.5);
       shrub.name = "lawn-silver-bush";
       shrub.position.set(x, y, z);
       bed.add(shrub);
