@@ -1,6 +1,8 @@
 import { streetLanterns } from "../../../../data/street_lanterns";
 import { buildSeawardLamp } from "../../../dali-car-park-details";
 import * as THREE from "three";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { hedge } from "../../../../data/main_pool_lawn.json";
 import { crossing } from "../../../../data/barraka_frontage.json";
 import { seawardEnd } from "../../../../data/dali_car_park_details.json";
 import { inheritStreetLanterns } from "../../scene/streetLanterns";
@@ -19,6 +21,7 @@ export function addDetails(
   floor: Level,
   inland: Level,
 ) {
+  lawnShower(group, inland);
   const posts: Vec2[] = [];
   const clear = [
     {
@@ -167,4 +170,82 @@ export function addDetails(
   }
   posts.push([x, z]);
   return posts;
+}
+
+// Main Pool's lawn shower, IMG_2759/2761. Keep the Base centre and yaw.
+// The shared Base builder also adds walls, shop and deck, already owned here.
+function lawnShower(group: THREE.Group, inland: Level) {
+  const [x, z] = hedge.shower;
+  const yaw = THREE.MathUtils.degToRad(hedge.showerFacing);
+  const fence = group.getObjectByName("seafront-fence")!;
+  fence.updateWorldMatrix(true, true);
+  // Measure the cap at the riser, on the wall side of the panel. The coast
+  // wall follows the paseo and has a different datum from the lawn.
+  const foot = inland(x, z);
+  const down = new THREE.Raycaster(
+    new THREE.Vector3(x - Math.sin(yaw) * 0.08, foot + 3, z - Math.cos(yaw) * 0.08),
+    new THREE.Vector3(0, -1, 0),
+  );
+  const cap = down.intersectObject(fence)[0]?.point.y;
+  if (cap === undefined) return;
+  const height = cap - foot;
+  const shower = new THREE.Group();
+  shower.name = "lawn-sea-hedge";
+  shower.userData.evidence = "estimated";
+  shower.position.set(x, foot, z);
+  shower.rotation.y = yaw;
+  group.add(shower);
+
+  // Adapt Base's grey-green palette to the dark single-course frame. The
+  // bottom beds into the lawn through both states of the aerial backing.
+  const canvas = document.createElement("canvas");
+  const columns = 16, rows = Math.round(height * columns / 0.9);
+  canvas.width = columns * 16;
+  canvas.height = rows * 16;
+  const g = canvas.getContext("2d")!;
+  g.fillStyle = "#d8d8d2";
+  g.fillRect(0, 0, canvas.width, canvas.height);
+  const tones = ["#8f948e", "#9da19a", "#868b86", "#a7aaa3", "#7f847f"];
+  for (let j = 0; j < rows; j++) {
+    for (let i = 0; i < columns; i++) {
+      const border = !j || !i || i === columns - 1;
+      g.fillStyle = border ? "#293034" : tones[(i * i + 3 * j + i * j) % tones.length];
+      g.fillRect(i * 16, j * 16, 15, 15);
+    }
+  }
+  const map = new THREE.CanvasTexture(canvas);
+  map.colorSpace = THREE.SRGBColorSpace;
+  const panel = new THREE.Mesh(
+    new THREE.BoxGeometry(0.9, height - 0.02, 0.04),
+    new THREE.MeshStandardMaterial({ map, roughness: 0.55 }),
+  );
+  panel.name = "lawn-shower-panel";
+  panel.position.y = height / 2 - 0.06;
+  panel.castShadow = panel.receiveShadow = true;
+  shower.add(panel);
+
+  // Only the pipe above the cap is exposed. Two round fittings sit against
+  // the mosaic. Leave the grated foot (3077) until the path has support.
+  const pipe = (radius: number, length: number) =>
+    new THREE.CylinderGeometry(radius, radius, length, 16);
+  const pieces = [
+    pipe(0.034, 0.02).translate(0, height + 0.008, -0.08),
+    pipe(0.0175, 0.24).translate(0, height + 0.115, -0.08),
+    pipe(0.0175, 0.44).rotateX(Math.PI / 2).translate(0, height + 0.22, 0.14),
+    pipe(0.0175, 0.075).translate(0, height + 0.19, 0.36),
+    new THREE.CylinderGeometry(0.045, 0.09, 0.065, 20).translate(0, height + 0.13, 0.36),
+  ];
+  for (const y of [1.05, 0.34]) {
+    pieces.push(
+      pipe(0.047, 0.018).rotateX(Math.PI / 2).translate(0, y, 0.028),
+      pipe(0.024, 0.06).rotateX(Math.PI / 2).translate(0, y, 0.065),
+    );
+  }
+  const metal = new THREE.Mesh(
+    mergeGeometries(pieces),
+    new THREE.MeshStandardMaterial({ color: 0xd5d8dc, metalness: 0.65, roughness: 0.25 }),
+  );
+  metal.name = "lawn-shower";
+  metal.castShadow = metal.receiveShadow = true;
+  shower.add(metal);
 }
