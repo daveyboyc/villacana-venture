@@ -1810,6 +1810,259 @@
      "IMG_3007.jpg": "The balcony block is centred over the lane behind the lamp as photographed. The bare pollarded tree and bougainvillea in front of it are missing, so more of it shows."
     }
    }
+  },
+  {
+   "id": "l3-624-south-shower-north",
+   "feature": "south_pool_showers.json:south-shower-north",
+   "scope": "afterlight-detail",
+   "builderSession": "codex-pool-624-20261230-2103",
+   "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+   "status": "awaiting-field-correction",
+   "correctionRequest": "south-pool-shower-bases",
+   "basis": "IMG_2188 shows the right-hand neck beside the frosted panel at the near ring. Web 01 shows the pair in reverse beside the entry rails. Estimated along the northern deck arc.",
+   "comparison": "From the north the new riser stands on the dry paving before the entry ring. From the east it reads beyond the ring. This reproduces the distinct second neck in IMG_2188 and web 01, though the screen does not give a surveyed offset.",
+   "limitations": "Unsolved views. The ring and screen overlap in projection. Socket offset and yaw are inferred on the dry edge. Base kit crown 2.234 m and reach about 0.4 m are nominal. The kit has a rounder bend than the photographed diagonal. No pump identification or survey.",
+   "was": "new",
+   "now": "0d722e6d2f26a80ddb92ab7999d505035d1f2d0a29c265012d2dec2036797a76",
+   "modelDigest": "adc22431f00fa2835627d6eb5b67a8753f5f06aebca109e94922a7d9062467d5",
+   "sources": {
+    "IMG_2188.jpg": {
+     "pixels": "8c5fc716bb939f71217d536acf5becf67d7f73501c0ce5e25351f9984b99d371"
+    },
+    "ref:web/south-pool-01-looking-north-palm.jpg": {
+     "revision": "8d48694689fb8288cb7db88c83d41d29a2fe3410"
+    }
+   },
+   "openFindings": [],
+   "reviewer": {
+    "session": "6b350301-f4f4-83eb-90e9-fca1d8ea9153",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "45d0ff65ed7532e216ee54e95040756356361c1d446334538eb4a3378fe7f35a",
+    "checks": {
+     "IMG_2188.jpg": "Looking south from the lawn I see a second neck to the right of the near ring, as over the frosted panel. The photo hides its base. The kit bend is rounder.",
+     "ref:web/south-pool-01-looking-north-palm.jpg": "The reverse view places this post beside the entry rails on their dry side. The two necks nearly overlap in the photo, so their separation and yaw are estimates."
+    }
+   }
+  },
+  {
+   "id": "l3-624-south-shower-east",
+   "feature": "south_pool_showers.json:south-shower-east",
+   "scope": "afterlight-detail",
+   "builderSession": "codex-pool-624-20261230-2103",
+   "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+   "status": "awaiting-field-correction",
+   "correctionRequest": "south-pool-shower-bases",
+   "basis": "IMG_2188 shows the left-hand neck at the curved edge beyond the near ring. Web 01 shows two necks by the entry. Estimated on the east arc clear of the step sockets.",
+   "comparison": "The reverse approach shows the rose at the outside of the curve with the rails to its left. The plate stays on the apron and the second head remains distinct beyond the ring as in the reverse web 01 view. Foreshortening limits the spacing estimate.",
+   "limitations": "Unsolved views. The ring and screen overlap in projection. Socket offset and yaw are inferred on the dry edge. Base kit crown 2.234 m and reach about 0.4 m are nominal. The kit has a rounder bend than the photographed diagonal. No pump identification or survey.",
+   "was": "new",
+   "now": "9fd4e89051556215806985d6d1aff5cbf4738e9027daf971c4ad5cf7c1b20a86",
+   "modelDigest": "1d82250d4c892f67a03a50fa2f000a0a6a994718d53ec403ade2e2c1a5740b53",
+   "sources": {
+    "IMG_2188.jpg": {
+     "pixels": "8c5fc716bb939f71217d536acf5becf67d7f73501c0ce5e25351f9984b99d371"
+    },
+    "ref:web/south-pool-01-looking-north-palm.jpg": {
+     "revision": "8d48694689fb8288cb7db88c83d41d29a2fe3410"
+    }
+   },
+   "openFindings": [],
+   "reviewer": {
+    "session": "6b350301-f4f4-83eb-90e9-fca1d8ea9153",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "77d5a69b5d2e4b2b97ebbc65f23314c4844e50694b5320b7ebeb895441b0b2a0",
+    "checks": {
+     "IMG_2188.jpg": "The leftmost neck follows the curved lawn edge beyond the near ring in my north approach. Glass obscures the photographed socket and the kit has a shorter-looking diagonal.",
+     "ref:web/south-pool-01-looking-north-palm.jpg": "My return from the east shows a separate plate clear of the step rails. The reverse photo supports the pairing by the steps, though the screen and overlapping heads leave its exact offset uncertain."
+    }
+   }
+  },
+  {
+   "id": "l3-624-south-shower-west",
+   "feature": "south_pool_showers.json:south-shower-west",
+   "scope": "afterlight-detail",
+   "builderSession": "codex-pool-624-20261230-2103",
+   "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+   "status": "awaiting-field-correction",
+   "correctionRequest": "south-pool-shower-bases",
+   "basis": "Web 02 shows a foot plate, low tap and overhead rose to the right of the west ring beyond the ladder. IMG_2188 shows this separate post at far right. Estimated towards the north along the west deck.",
+   "comparison": "Facing north from the ladder the new low outlet and foot plate are visible beyond the west ring on the apron, matching the separate riser in web 02 and the far side of IMG_2188. Exact distance beyond the ring is unresolved.",
+   "limitations": "Unsolved views. The ring and screen overlap in projection. Socket offset and yaw are inferred on the dry edge. Base kit crown 2.234 m and reach about 0.4 m are nominal. The kit has a rounder bend than the photographed diagonal. No pump identification or survey.",
+   "was": "new",
+   "now": "709805d681053b72dcd6ce8d8785cf61f5a76980ea9054c366d9fae0b6a0639a",
+   "modelDigest": "3571e7a9299cc7ccdf566b122ea9410a4cc511c28634a65cea806723f471640f",
+   "sources": {
+    "IMG_2188.jpg": {
+     "pixels": "8c5fc716bb939f71217d536acf5becf67d7f73501c0ce5e25351f9984b99d371"
+    },
+    "ref:web/south-pool-02-looking-south-east-sea.jpg": {
+     "revision": "8d48694689fb8288cb7db88c83d41d29a2fe3410"
+    }
+   },
+   "openFindings": [],
+   "reviewer": {
+    "session": "6b350301-f4f4-83eb-90e9-fca1d8ea9153",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "bc6ff310681bf0246bcca0c22214eb775b9b36163a74d0d0a8565c6f1a44fcb7",
+    "checks": {
+     "IMG_2188.jpg": "I see a separate west riser across the pool from the entry pair. The far-right neck by the umbrella supports this, but the signs obscure the lower post.",
+     "ref:web/south-pool-02-looking-south-east-sea.jpg": "From the west ladder I can distinguish the footplate, low outlet and rose past the ring as in the photo. The kit crook is rounder and the distance to the glass is unresolved."
+    }
+   }
+  },
+  {
+   "id": "l3-625-arcade-dali-flower",
+   "feature": "south_pool_arcade_floor.json:arcade-dali-flower",
+   "scope": "afterlight-detail",
+   "builderSession": "codex-pool-625-20261230-2251",
+   "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+   "status": "awaiting-field-correction",
+   "correctionRequest": "south-pool-arcade-inlays",
+   "basis": "Pale worn pebble flower centred in the covered Dalí bay. IMG_2639 shows the adjoining door and clay strip. IMG_2983 shows the reverse from the courtyard. The far inlay in IMG_2980 separates this from the central one.",
+   "comparison": "From the Dalí mouth, a faded light flower lies between two bands of blue ceramic inserts. The clay surround and dark mitres follow IMG_2639. The receding squares are distinct as in the reverse IMG_2980. The modelled flower is still clearer than the worn centre in IMG_2983.",
+   "limitations": "The relative order is clear but these are unsolved photos. The three equal bays and axis come from the existing passage. Stations, clay surrounds and dimensions are estimates. Exact pebble patterns at the two ends are less legible than in the court. Insert motifs use kit approximations.",
+   "was": "new",
+   "now": "75eb7da6c178fadd799a611ec1d7c4b0bad19892a1a54b4e871443e11972bf2f",
+   "modelDigest": "3fcce551c732b2f93eba692d0dd25a53df748d7e90ffd6edf5d35a947d1c83e5",
+   "sources": {
+    "IMG_2639.jpg": {
+     "pixels": "9a2de44cc5b642eb770754db5fe44c113ef794df8ba8441d129923b5a3793c02"
+    },
+    "IMG_2980.jpg": {
+     "pixels": "8add059e829039c2ab5813c3e7213a2cb30b2313dbde3900889daaa323f62059"
+    },
+    "IMG_2983.jpg": {
+     "pixels": "301a18852a7c8a27c5aa6ad9f2f7aeea47d5e41e017de7e01e72b11fdb9ae07e"
+    }
+   },
+   "openFindings": [],
+   "reviewer": {
+    "session": "6b350301-f4f4-83eb-90e9-fca1d8ea9153",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "0f65c6d279c4fea89d8b1bc165fe354f7367dba280e565259b0ebcf1d278f951",
+    "checks": {
+     "IMG_2639.jpg": "From Dalí the first inset sits beside the timber door in a plain clay band among blue inserts. The render has stronger petals than the worn source.",
+     "IMG_2980.jpg": "Looking back through the court I see the separate square inside the Dalí arch. The pedestrian obscures its centre, so this fixes order only.",
+     "IMG_2983.jpg": "The reverse puts the inset opposite the raised door sill before the change to flags, as rendered. Its border is clearer in the model."
+    }
+   }
+  },
+  {
+   "id": "l3-625-arcade-court-flower",
+   "feature": "south_pool_arcade_floor.json:arcade-court-flower",
+   "scope": "afterlight-detail",
+   "builderSession": "codex-pool-625-20261230-2251",
+   "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+   "status": "awaiting-field-correction",
+   "correctionRequest": "south-pool-arcade-inlays",
+   "basis": "Open court between the two arches. IMG_2980 shows eight light leaves, a round centre and a mitred dark border with pale diagonal seams. IMG_2640 shows the near edge and the next inlay beyond.",
+   "comparison": "From station 7.4 the pale eight-leaf centre, circular outline and diagonal corner seams read against the darker pebble border in the same order as IMG_2980. The square in the arch beyond is separate as in IMG_2640. The court walls are plainer than in the photo and the clear width is inherited.",
+   "limitations": "The relative order is clear but these are unsolved photos. The three equal bays and axis come from the existing passage. Stations, clay surrounds and dimensions are estimates. Exact pebble patterns at the two ends are less legible than in the court. Insert motifs use kit approximations.",
+   "was": "new",
+   "now": "59475af0005c66fcaaedced2f9484b608caf10b70d91b755e19833a6da40920b",
+   "modelDigest": "ee018e2edd141f3222f1036f7ce076bb964cc436256bbb49c55d29e8d607ac08",
+   "sources": {
+    "IMG_2640.jpg": {
+     "pixels": "84258df92e38372d794258b4784eb1040dde974266032d1e30277485de2d9bdc"
+    },
+    "IMG_2980.jpg": {
+     "pixels": "8add059e829039c2ab5813c3e7213a2cb30b2313dbde3900889daaa323f62059"
+    }
+   },
+   "openFindings": [],
+   "reviewer": {
+    "session": "6b350301-f4f4-83eb-90e9-fca1d8ea9153",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "bffe1bf36fc214c02b2be185a6c502a76853149b4a67bb1d160b3deba55ceadc",
+    "checks": {
+     "IMG_2640.jpg": "Looking toward the iron gate, the foreground square is between the two covered runs, with a distinct shaded inlay beyond. The near edge is cropped in the source.",
+     "IMG_2980.jpg": "The reverse render shows eight light leaves, round hub and diagonal corner seams in a dark surround beside the side opening. The kit circle is sharper and regularised."
+    }
+   }
+  },
+  {
+   "id": "l3-625-arcade-gate-flower",
+   "feature": "south_pool_arcade_floor.json:arcade-gate-flower",
+   "scope": "afterlight-detail",
+   "builderSession": "codex-pool-625-20261230-2251",
+   "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+   "status": "awaiting-field-correction",
+   "correctionRequest": "south-pool-arcade-inlays",
+   "basis": "Dark square inside the covered lawn bay between the door and gate planting in IMG_2979. IMG_2640 shows this panel alone in the far arch. The partly obscured pattern is estimated from its companion at the Dalí end in IMG_2639.",
+   "comparison": "At station 14.7 the last dark inlay is centred on the approach. The terracotta continues beyond to the gate before the change to flags. IMG_2979 shows this from the other side and IMG_2640 separates it from the court. The pattern taken from IMG_2639 reads more clearly here than in the shaded gate photo.",
+   "limitations": "The relative order is clear but these are unsolved photos. The three equal bays and axis come from the existing passage. Stations, clay surrounds and dimensions are estimates. Exact pebble patterns at the two ends are less legible than in the court. Insert motifs use kit approximations.",
+   "was": "new",
+   "now": "bbdac8e15f499254200d3e398fbe9d29e5db88305fbc574a1003f33066792e3d",
+   "modelDigest": "1fdcff677f1e61d3eb7312962360ea62a4a543de6c125210178a88ca9522bbb2",
+   "sources": {
+    "IMG_2639.jpg": {
+     "pixels": "9a2de44cc5b642eb770754db5fe44c113ef794df8ba8441d129923b5a3793c02"
+    },
+    "IMG_2640.jpg": {
+     "pixels": "84258df92e38372d794258b4784eb1040dde974266032d1e30277485de2d9bdc"
+    },
+    "IMG_2979.jpg": {
+     "pixels": "95e5ebe0e28cb72988bd2af4732675c633a5bd16056e5f50546ebf8629e44935"
+    }
+   },
+   "openFindings": [],
+   "reviewer": {
+    "session": "6b350301-f4f4-83eb-90e9-fca1d8ea9153",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-30",
+    "packetDigest": "08a4f9dc05470bf9bc713dff87c9475d1d9802b18bfb33bedd848d0b6f64f121",
+    "checks": {
+     "IMG_2639.jpg": "The third square is visible on axis ahead of the gate, with the other two separated as in the render. Distance leaves its motif uncertain.",
+     "IMG_2640.jpg": "From the court a single dark panel falls in the covered gate bay opposite the door, with clay continuing to the ironwork. The model reads more distinctly in shade.",
+     "IMG_2979.jpg": "Looking inward I see the gate-end panel between the doorway and gate planting before the next arch. The dark source supports the square, with exact petal pattern inferred."
+    }
+   }
+  },
+  {
+   "id": "l3-625-arcade-bed-notice",
+   "feature": "south_pool_arcade_notice.json:arcade-bed-notice",
+   "scope": "afterlight-detail",
+   "builderSession": "codex-pool-625-20261230-2251",
+   "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+   "status": "awaiting-field-correction",
+   "correctionRequest": "south-pool-arcade-notice",
+   "basis": "Slender cream notice on the lawn face of the low curved flowerbed beside the step toe. IMG_2645 shows the narrow rails extending below the printed face. IMG_3033 shows its thin edge at the bend, apart from the glazing and the other boards on the deck. Placement, tilt and printed blocks estimated. Lettering unresolved.",
+   "comparison": "From the lawn the pale, narrow printed face straddles the top edge of the curved bed beside the steps. The two slim white rails continue down the face as in IMG_2645. The second, oblique sightline in IMG_3033 supports a thin edge at the bend. The existing seafront bars obscure part of the direct return view. The print is represented by lines only. The revised lawn view clears the lower print of leaves. On return the rails and back now read as light surfaces. Rear finish inferred from the visible edges.",
+   "limitations": "Position and yaw inferred from the bend just beside the step toe. Width, height and attachments are estimates. Lettering cannot be resolved, so the face uses only typographic blocks. No inference about other signs or glass.",
+   "was": "new",
+   "now": "7f96e969551d09a329eb266ef1c159864eee35cbcd9f1b4ff6644e7ee010c7e6",
+   "modelDigest": "5a86e725f7b1d929f838b5baad18f0193335cc8cca10c7e25597fd444f4c8dd5",
+   "sources": {
+    "IMG_2645.jpg": {
+     "pixels": "b560cd216072326eca93757376926612ac3708a2a99ed52ff03477c3b5a8d6a6"
+    },
+    "IMG_3033.jpg": {
+     "pixels": "c6ccd58dab74b5c2ef779e511f3ba7f59a2b9b893b948b9708f425d08fb2762a"
+    }
+   },
+   "openFindings": [],
+   "reviewer": {
+    "session": "6b350301-f4f4-83eb-90e9-fca1d8ea9153",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-31",
+    "packetDigest": "bae5c1815512718f22feac41d70e9e5f5c3fb797db5c83af7a10cd5e1c5ccb88",
+    "checks": {
+     "IMG_2645.jpg": "The lawn view puts the pale upright on the outer curve beside the two steps, with narrow rails below the print. The low render shows a clear face above the silver and yellow border. The board looks broader than in the oblique photo. Dimensions and text remain unresolved.",
+     "IMG_3033.jpg": "The side view shows a slim pale edge by the bend, distinct from the deck notices and glass. My return render now shows a light back and rails. The photograph is nearly edge-on, so back finish, mounting depth and angle are inferred."
+    }
+   }
   }
  ]
 }

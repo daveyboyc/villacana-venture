@@ -382,7 +382,10 @@
   "citedBy": [
    "south_pool.json:south-pool-seaward-level",
    "plain_fronts.json:south-pool-front-west-sea-end",
-   "south_pool_fronts.json:west-sea-end"
+   "south_pool_fronts.json:west-sea-end",
+   "south_pool_showers.json:south-shower-north",
+   "south_pool_showers.json:south-shower-east",
+   "south_pool_showers.json:south-shower-west"
   ],
   "looksAt": [
    -88.4,
@@ -14268,7 +14271,9 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "south_pool_passage.json:south-pool-dali-passage"
+   "south_pool_passage.json:south-pool-dali-passage",
+   "south_pool_arcade_floor.json:arcade-dali-flower",
+   "south_pool_arcade_floor.json:arcade-gate-flower"
   ],
   "looksAt": [
    -100.5,
@@ -14309,7 +14314,9 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "south_pool_passage.json:south-pool-dali-passage"
+   "south_pool_passage.json:south-pool-dali-passage",
+   "south_pool_arcade_floor.json:arcade-court-flower",
+   "south_pool_arcade_floor.json:arcade-gate-flower"
   ],
   "looksAt": [
    -97.9,
@@ -14566,6 +14573,7 @@
    "south_pool_fronts.json:west-strap-leaves",
    "south_pool_fronts.json:west-tall-shrub",
    "south_pool_fronts.json:west-balcony-climber",
+   "south_pool_arcade_notice.json:arcade-bed-notice",
    "south_pool_garden.json:arcade-light-sea",
    "south_pool_garden.json:arcade-light-pool",
    "south_pool_garden.json:west-garden-seat"
@@ -20847,14 +20855,17 @@
    "altitude": 5.8,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "south_pool_arcade_floor.json:arcade-gate-flower"
+  ],
   "looksAt": [
    -101.7,
    202.7
   ],
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
-   "south_pool_passage.json:south-pool-dali-passage"
+   "south_pool_passage.json:south-pool-dali-passage",
+   "south_pool_arcade_floor.json:arcade-gate-flower"
   ],
   "subject": "Calle de Jorge 39-67 arcade from the lawn-side gate looking toward Pintor Dalí"
  },
@@ -20887,7 +20898,10 @@
    "altitude": 4.8,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "south_pool_arcade_floor.json:arcade-dali-flower",
+   "south_pool_arcade_floor.json:arcade-court-flower"
+  ],
   "looksAt": [
    -101.0,
    198.9
@@ -21014,7 +21028,8 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "door_sills.json:dali-south-arch-approach"
+   "door_sills.json:dali-south-arch-approach",
+   "south_pool_arcade_floor.json:arcade-dali-flower"
   ],
   "looksAt": [
    -107.1,
@@ -21566,6 +21581,7 @@
    "south_pool_fronts.json:west-terrace-hedge",
    "south_pool_fronts.json:west-north-hedge",
    "south_pool_fronts.json:west-balcony-climber",
+   "south_pool_arcade_notice.json:arcade-bed-notice",
    "south_pool_garden.json:arcade-light-sea",
    "south_pool_garden.json:arcade-light-pool"
   ],
@@ -27836,10 +27852,12 @@
    "facades",
    "planting"
   ],
-  "sourceRevision": null,
+  "sourceRevision": "8d48694689fb8288cb7db88c83d41d29a2fe3410",
   "note": "Found on the web. Reference only, never publish.",
   "citedBy": [
-   "pool_decks.json:south-deck"
+   "pool_decks.json:south-deck",
+   "south_pool_showers.json:south-shower-north",
+   "south_pool_showers.json:south-shower-east"
   ]
  },
  {
@@ -27857,10 +27875,11 @@
    "layout",
    "view"
   ],
-  "sourceRevision": null,
+  "sourceRevision": "8d48694689fb8288cb7db88c83d41d29a2fe3410",
   "note": "Found on the web. Reference only, never publish.",
   "citedBy": [
-   "pool_decks.json:south-deck"
+   "pool_decks.json:south-deck",
+   "south_pool_showers.json:south-shower-west"
   ]
  },
  {

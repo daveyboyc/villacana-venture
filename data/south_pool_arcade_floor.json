@@ -1,0 +1,8 @@
+{
+ "about": "Calle de Jorge 39–67. Centre station from the Dalí arch in metres along the existing passage axis. Width includes the narrow clay surround. Wear is a visual blend, not a measurement.",
+ "panels": [
+  {"id":"arcade-dali-flower","station":3.4,"width":1.44,"wear":0.37,"evidence":["IMG_2639.jpg","IMG_2983.jpg","IMG_2980.jpg"],"note":"Pale worn pebble flower centred in the covered Dalí bay. IMG_2639 shows the adjoining door and clay strip. IMG_2983 shows the reverse from the courtyard. The far inlay in IMG_2980 separates this from the central one."},
+  {"id":"arcade-court-flower","station":10.2,"width":1.44,"wear":0.04,"evidence":["IMG_2980.jpg","IMG_2640.jpg"],"note":"Open court between the two arches. IMG_2980 shows eight light leaves, a round centre and a mitred dark border with pale diagonal seams. IMG_2640 shows the near edge and the next inlay beyond."},
+  {"id":"arcade-gate-flower","station":17,"width":1.38,"wear":0.23,"evidence":["IMG_2979.jpg","IMG_2640.jpg","IMG_2639.jpg"],"note":"Dark square inside the covered lawn bay between the door and gate planting in IMG_2979. IMG_2640 shows this panel alone in the far arch. The partly obscured pattern is estimated from its companion at the Dalí end in IMG_2639."}
+ ]
+}
