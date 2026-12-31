@@ -1,16 +1,16 @@
-import { BoxGeometry, DoubleSide, EdgesGeometry, Group, MeshStandardMaterial, type Material, PlaneGeometry, InstancedMesh, Line, Matrix4, Mesh, Raycaster, Scene, Texture, Vector3, type Object3D } from "three";
+import { BufferGeometry, Float32BufferAttribute, BoxGeometry, DoubleSide, EdgesGeometry, Group, MeshStandardMaterial, type Material, PlaneGeometry, InstancedMesh, Line, Matrix4, Mesh, Raycaster, Scene, Texture, Vector3, type Object3D } from "three";
 import { addGregorioRestaurant } from "../../gregorio-restaurant";
 import { addGregorioSurroundings } from "../../gregorio-surroundings";
 import { plantModel, plantYaw, type SpriteKind, type SpritePlacement } from "../../sprites";
 import { batchStatic } from "../../static-batch";
 import data from "../../../data/gregorio_surroundings.json";
 import { BOOM_HEIGHT, BOOM_DEPTH, REST_POST } from "../../car-park-barrier";
-import { distToPolyline, pointInPoly, type P2 } from "../util/geom";
+import { distToPolyline, lerp, type P2 } from "../util/geom";
 import { MeshBuilder } from "../util/mesh";
 import { polylineRibbon } from "../../mesh-kit";
 import { siteY } from "../../terrain";
-import { apronY } from "./gregorioFloor";
-import { B0_OFFSET, NORTH_ENTRANCE_RING } from "../areas/X3/plan";
+import { apronY, entrance, forward, shoulderDirection } from "./gregorioFloor";
+import { B0_OFFSET } from "../areas/X3/plan";
 
 // The Base triangles subdivide independently. Redraping their T-junctions
 // over the steeper X3 transition opens cracks. Sample the same ribbon with
@@ -18,7 +18,7 @@ import { B0_OFFSET, NORTH_ENTRANCE_RING } from "../areas/X3/plan";
 function luzGrid() {
   const { points, width } = data.calleDeLaLuz;
   const ring = polylineRibbon(points as P2[], width);
-  const across = 26, rows = 50;
+  const across = 52, rows = 100;
   const grid = new PlaneGeometry(1, 1, across, rows * (points.length - 1));
   const { position, uv } = grid.attributes;
   for (let j = 0; j < position.count; j++) {
@@ -36,41 +36,19 @@ function luzGrid() {
   return grid;
 }
 
-// Match the one-metre backing triangles across the X3 blend. Its vertices
-// sample stepped distances to the authored road. Straight interpolation
-// can otherwise expose the aerial through the finer asphalt between them.
-function luzHeight(terrainY: (x: number, z: number) => number) {
-  const heights = new Map<string, number>();
-  function sample(x: number, z: number) {
-    const key = x + "," + z;
-    if (!heights.has(key)) heights.set(key, terrainY(x,z));
-    return heights.get(key)!;
-  }
-  return (x: number, z: number) => {
-    const i = Math.floor(x), j = Math.floor(z), u = x-i, v = z-j;
-    const sheet = sample(i+1,j) * Math.min(u,1-v) + sample(i,j+1) * Math.min(v,1-u) +
-      (u+v <= 1 ? sample(i,j) * (1-u-v) : sample(i+1,j+1) * (u+v-1));
-    return Math.max(terrainY(x,z), sheet);
-  };
-}
-
 // Fill only the exposed ground between the unkerbed end and X3's
 // entrance polygon. The shoulder is inferred. Keep it distinct from
 // the traced asphalt and tuck the far edge below X3's existing paving.
 function luzMargin(road: Mesh<PlaneGeometry>, grade: (x: number, z: number) => number) {
   const across = road.geometry.parameters.widthSegments;
-  const rows = 16;
+  const rows = 32;
   const grid = new PlaneGeometry(1, 1, across, rows);
   const p = road.geometry.attributes.position;
-  const [a,b] = data.calleDeLaLuz.points;
-  const dx = a[0]-b[0], dz = a[1]-b[1];
   for (let i = 0; i <= across; i++) {
     const x = p.getX(i), z = p.getZ(i);
-    let end = 0;
-    while (end < 0.5 && !pointInPoly(x+dx*end, z+dz*end, NORTH_ENTRANCE_RING)) end += 0.005;
+    const [ex,ez] = entrance(x,z,...forward);
     for (let j = 0; j <= rows; j++) {
-      const t = (end + 0.01) * (1 - j/rows);
-      const u = x+dx*t, v = z+dz*t;
+      const u = lerp(ex,x,j/rows), v = lerp(ez,z,j/rows);
       const y = j === rows ? p.getY(i) : grade(u,v) - B0_OFFSET - (j === 0 ? 0.025 : 0);
       grid.attributes.position.setXYZ(j*(across+1)+i, u, y, v);
     }
@@ -81,6 +59,103 @@ function luzMargin(road: Mesh<PlaneGeometry>, grade: (x: number, z: number) => n
   margin.userData = { referenceSurface: true, noBatch: true, confidence: "inferred" };
   margin.receiveShadow = true;
   return margin;
+}
+
+// Carry the outer lip into X3 rather than closing it with a vertical face.
+// Share all vertices along the two source edges. The material is inferred,
+// and the heights come from the same terrain callback as the road.
+function luzShoulder(road: Mesh<PlaneGeometry>, mouth: Mesh<PlaneGeometry>, grade: (x: number, z: number) => number) {
+  const start = mouth.geometry.parameters.heightSegments;
+  const rows = start + road.geometry.parameters.heightSegments / 2;
+  const across = 64;
+  const grid = new PlaneGeometry(1, 1, across, rows);
+  for (let j = 0; j <= rows; j++) {
+    const source = j < start ? mouth : road;
+    const p = source.geometry.attributes.position;
+    const k = (j < start ? j : j-start) * (source.geometry.parameters.widthSegments+1);
+    const x = p.getX(k), z = p.getZ(k);
+    const [ex,ez] = entrance(x,z,...shoulderDirection);
+    for (let i = 0; i <= across; i++) {
+      const t = i/across;
+      const u = lerp(x,ex,t), v = lerp(z,ez,t);
+      const y = grade(u,v) - B0_OFFSET - (i === across ? 0.03 : 0);
+      grid.attributes.position.setXYZ(j*(across+1)+across-i,u,i ? y : p.getY(k),v);
+    }
+  }
+  grid.computeVertexNormals();
+  const shoulder = new Mesh(grid, mouth.material);
+  shoulder.name = "gregorio-luz-shoulder";
+  shoulder.userData = { ...mouth.userData };
+  shoulder.receiveShadow = true;
+  return shoulder;
+}
+
+// Most of the ribbon is on a single surveyed datum. Cache that offset
+// only inside cells whose four corners agree. Keep sampling the actual
+// walking function across mixed cells, including the X3 transition.
+function localGrade(terrainY: (x: number, z: number) => number) {
+  const corners = new Map<number, number>();
+  function offset(x: number, z: number) {
+    const key = x+65536*z;
+    if (!corners.has(key)) corners.set(key,terrainY(x,z)-siteY(x,z));
+    return corners.get(key)!;
+  }
+  return (x: number, z: number) => {
+    const i = Math.floor(x), j = Math.floor(z);
+    const a = offset(i,j), b = offset(i+1,j), c = offset(i,j+1), d = offset(i+1,j+1);
+    return Math.max(a,b,c,d) - Math.min(a,b,c,d) < 1e-6 ? siteY(x,z)+a : terrainY(x,z);
+  };
+}
+
+// terrainY samples the authored edge at discrete offsets. A coarse
+// triangle straddling one of those steps bridges up to 14 cm of height.
+// Locate each change along the shared edge, retaining common vertices on
+// both sides of a short bevel. Only the affected triangles are split.
+function fitTransitions(mesh: Mesh, grade: (x: number, z: number) => number) {
+  const original = mesh.geometry;
+  const points = Array.from(original.attributes.position.array);
+  // Carry the continuous grid normals through the split. A quantised
+  // height sample is not evidence of a separate kerb or stair.
+  const normals = Array.from(original.attributes.normal.array);
+  const indices: number[] = [];
+  const cuts = new Map<number, number[]>();
+  function cut(i: number, j: number): number[] {
+    const key = i * original.attributes.position.count + j;
+    const prior = cuts.get(key);
+    if (prior) return prior;
+    const x = points[3*i], z = points[3*i+2], y = points[3*i+1];
+    const u = points[3*j], v = points[3*j+2];
+    let lo = 0, hi = 1;
+    for (let k = 0; k < 10; k++) {
+      const t = (lo+hi)/2;
+      if (Math.abs(grade(lerp(x,u,t),lerp(z,v,t)) - B0_OFFSET - y) < .06) lo = t;
+      else hi = t;
+    }
+    const a = points.length/3;
+    points.push(lerp(x,u,lo), y, lerp(z,v,lo), lerp(x,u,hi), points[3*j+1], lerp(z,v,hi));
+    for (const t of [lo,hi]) for (let n = 0; n < 3; n++) {
+      normals.push(lerp(normals[3*i+n],normals[3*j+n],t));
+    }
+    cuts.set(key,[a,a+1]);
+    cuts.set(j * original.attributes.position.count + i,[a+1,a]);
+    return [a,a+1];
+  }
+  const idx = original.index!;
+  for (let k = 0; k < idx.count; k += 3) {
+    const tri = [idx.getX(k),idx.getX(k+1),idx.getX(k+2)];
+    const high = tri.find(i => tri.every(j => i === j || Math.abs(points[3*i+1]-points[3*j+1]) > .065));
+    if (high === undefined) { indices.push(...tri); continue; }
+    const i = tri.indexOf(high), b = tri[(i+1)%3], c = tri[(i+2)%3];
+    const [d,e] = cut(high,b), [f,g] = cut(high,c);
+    indices.push(high,d,f, d,e,f, e,g,f, e,b,c, e,c,g);
+  }
+  const geo = new BufferGeometry();
+  geo.setAttribute("position",new Float32BufferAttribute(points,3));
+  geo.setIndex(indices);
+  geo.setAttribute("normal",new Float32BufferAttribute(normals,3));
+  geo.normalizeNormals();
+  mesh.geometry = geo;
+  original.dispose();
 }
 
 // Base draws the driveway beside raised Loira asphalt. X3 drops its terrain
@@ -98,6 +173,10 @@ function closeEdges(floors: Mesh[]) {
       const x = p.getX(i), z = p.getZ(i), u = p.getX(i+1), v = p.getZ(i+1);
       // The two grids share this row. Neither needs an internal skirt.
       if (atMouth(x,z) && atMouth(u,v)) continue;
+      if (floor.name === data.calleDeLaLuz.id || floor.name === "gregorio-luz-margin") {
+        const edge = (a[0]-x)*forward[1] - (a[1]-z)*forward[0];
+        if (edge < -data.calleDeLaLuz.width/2 + 0.02 && z > b[1]-2) continue;
+      }
       sides.quad([x, p.getY(i), z], [u, p.getY(i+1), v],
         [u, siteY(u,v) - 0.6, v], [x, siteY(x,z) - 0.6, z]);
     }
@@ -185,9 +264,10 @@ export async function addGregorio(stage: Scene, shared: Set<object>, terrain: Ob
   }
   floors[3].geometry.dispose();
   floors[3].geometry = luzGrid();
-  const luzY = luzHeight(terrainY);
+  // Use the raised bed itself as the solid, including the open tip between returns.
+  solids.push(data.neLawnIsland.ring as P2[]);
+  const grade = localGrade(terrainY);
   for (const floor of [floors[0], floors[3]]) {
-    const grade = floor === floors[3] ? luzY : terrainY;
     const position = floor.geometry.attributes.position;
     for (let j = 0; j < position.count; j++) {
       position.setY(j, apronY(position.getX(j), position.getZ(j), position.getY(j), grade));
@@ -206,8 +286,11 @@ export async function addGregorio(stage: Scene, shared: Set<object>, terrain: Ob
       part.position.y += apronY(x,z,road,terrainY) - road;
     }
   }
-  const margin = luzMargin(floors[3] as Mesh<PlaneGeometry>, luzY);
-  group.add(margin, closeEdges([...floors, margin]));
+  const road = floors[3] as Mesh<PlaneGeometry>;
+  const margin = luzMargin(road, grade);
+  const shoulder = luzShoulder(road, margin, grade);
+  group.add(margin, shoulder, closeEdges([...floors, margin]));
+  for (const surface of [road, margin, shoulder]) fitTransitions(surface, grade);
   const ray = new Raycaster();
   ray.ray.direction.set(0, -1, 0);
   const models = await Promise.all([...plants.keys()].map(kind => plantModel(kind, kind !== "tree")));

@@ -72,7 +72,8 @@ async function check() {
     const scene = new T.Scene();
     const update = groundPatch(scene);
     const floors = new Set([find("gregorio-driveway-forecourt"), find("calle-de-la-luz-road"),
-      find("gregorio-luz-margin"), find("north-lanes-ground"), find("ground")]);
+      find("gregorio-luz-margin"), find("gregorio-luz-shoulder"), find("gregorio-ne-lawn-island"),
+      find("gregorio-sw-raised-lawn"), find("north-lanes-ground"), find("ground")]);
     const drawn = [], x3 = find("X3");
     group.traverseVisible(m => {
       if (m.isMesh && (floors.has(m) || (m.parent === x3 && !m.castShadow))) drawn.push(m);
@@ -85,7 +86,7 @@ async function check() {
       // X3 batches by material. Start below overhangs and include the
       // separately mounted aerial only when its ancestors are visible.
       ray.ray.origin.set(x, y + .5, z);
-      const meshes = drawn.filter(visible);
+      const meshes = drawn.filter(m => visible(m) && m.material.visible !== false);
       scene.traverseVisible(m => { if (m.isMesh) meshes.push(m); });
       const hit = ray.intersectObjects(meshes, false)[0];
       assert(hit && world.walkable(x,z), "unsupported " + [x,z]);
@@ -94,20 +95,50 @@ async function check() {
     const exact = [
       [-113.3,-71.4,1.3085,"base-walk-ground"], [-119,-70,1.355,"base-walk-ground"],
       [-120,-70,1.37,"gregorio-driveway-forecourt"], [-112.4,-75.3,1.2825,"calle-de-la-luz-road"],
-      [-113.338,-71.347,1.31,"base-walk-ground"], [-109,-73,.73,"gregorio-luz-margin"]
+      [-113.338,-71.347,1.31,"base-walk-ground"], [-109,-73,.73,"gregorio-luz-margin"],
+      [-110.7,-73.1,.699,"calle-de-la-luz-road"], [-110.7115,-73.1273,.6983,"calle-de-la-luz-road"],
+      [-110.49,-72.58,.7126,"gregorio-luz-margin"]
     ].map(([x,z,y,surface]) => {
       const p = probe(x,z);
       assert(p.gap < .045 && Math.abs(p.y - y) < .002 && p.surface === surface, "ground " + [x,z,p.surface,p.gap]);
-      return p.hit;
+      return { x, z, support: p.hit, signed: p.hit - p.y };
     });
 
-    const route = [[-117,-68],[-120,-70],[-119,-70],[-115,-69],[-113.338,-71.347],
-      [-112.4,-75.3],[-113.3,-71.4],[-115,-69],[-113,-70],[-110,-70],[-111.8,-63.5],
+    const island = find("gregorio-ne-lawn-island");
+    for (const [x,z] of [[-116.1,-74],[-116.1363,-74.0191]]) {
+      ray.ray.origin.set(x,10,z);
+      assert(visible(island) && ray.intersectObject(island,false).length && base.blocked(x,z) &&
+        !world.walkable(x,z), "entered raised bed " + [x,z]);
+    }
+    // Aim for the same footprint as the review, then reverse out without
+    // teleporting. A blocked waypoint alone would miss a walk-through.
+    const input = { move: new T.Vector2(), lookDX: 0, lookDY: 0, run: false, crouch: false };
+    const toe = new Player(world);
+    toe.teleport(-115.42,-73.04,0,0);
+    input.move.y = 1;
+    for (let i = 0; i < 60; i++) {
+      toe.yaw = Math.atan2(-116.1-toe.x, toe.z+74);
+      toe.update(1/30, input, 0);
+      assert(probe(toe.x,toe.z).gap < .055, "island approach");
+    }
+    assert(Math.hypot(toe.x+116.1,toe.z+74) > .2, "inside island");
+
+    for (let i = 0; i < 90; i++) {
+      toe.yaw = Math.atan2(-114.9-toe.x,toe.z+72.8);
+      input.move.y = Math.min(1, Math.hypot(toe.x+114.9,toe.z+72.8));
+      toe.update(1/30, input, 0);
+      assert(probe(toe.x,toe.z).gap < .055,"island return");
+    }
+    assert(Math.hypot(toe.x+114.9,toe.z+72.8) < .04, "trapped at retaining toe");
+
+    const route = [[-117,-68],[-120,-70],[-119,-70],[-115,-69],[-114.9,-72.8],[-115.42,-73.04],
+      [-115,-72.7],[-115,-69],[-113.338,-71.347],
+      [-112.4,-75.3],[-110.246,-77.061],[-110.7,-73.1],[-110.49,-72.58],[-109,-73],
+      [-110.49,-72.58],[-110.7,-73.1],[-112.4,-75.3],[-113.3,-71.4],[-115,-69],[-113,-70],[-110,-70],[-111.8,-63.5],
       [-111.8,-61.4],[-107.8,-61.9],[-111.8,-61.4],[-111.8,-63.5],[-107,-69],[-106,-74.5]];
     const player = new Player(world);
     player.teleport(...route[0],310,4);
-    const input = { move: new T.Vector2(), lookDX: 0, lookDY: 0, run: false, crouch: false };
-    let worst = 0;
+    let worst = 0, lowest = Infinity, highest = -Infinity, samples = 0;
     for (const [x,z] of [...route, ...route.slice(0,-1).reverse()]) {
       const distance = () => Math.hypot(player.x - x, player.z - z);
       for (let i = 0; i < 400 && distance() > .01; i++) {
@@ -115,7 +146,10 @@ async function check() {
         input.move.y = Math.min(1, distance() * 1.5);
         player.update(1/30, input, 0);
         if (i % 3 === 0) {
-          const { gap } = probe(player.x, player.z);
+          const { gap, hit, y } = probe(player.x, player.z);
+          lowest = Math.min(lowest,hit-y);
+          highest = Math.max(highest,hit-y);
+          samples++;
           // Beyond the apron the 1 m backing interpolates the stepped X3
           // transition. Compare that short crossing separately against main.
           const transition = player.x > -112 && player.x < -110 && Math.abs(player.z + 70) < .1;
@@ -143,7 +177,7 @@ async function check() {
       overlaps++;
     }
     assert(overlaps > 20000 && min > .01, "sett cover " + [overlaps,min]);
-    return { exact, worst, overlaps, min };
+    return { exact, worst, lowest, highest, samples, overlaps, min };
   }
   const first = approach();
   base.leave();
@@ -162,6 +196,6 @@ async function check() {
     const page = await browser.newPage();
     await page.route("**/gregorio-test", r => r.fulfill({ contentType: "text/html", body: "<html></html>" }));
     await page.goto(process.env.PILOT_BASE + "/gregorio-test");
-    console.log(await page.evaluate(check));
+    console.log(JSON.stringify(await page.evaluate(check), null, 2));
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

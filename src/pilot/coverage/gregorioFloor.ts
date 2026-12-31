@@ -2,17 +2,41 @@ import boundary from "../../../data/walkable_boundary.json";
 import data from "../../../data/gregorio_surroundings.json";
 import { siteY } from "../../terrain";
 import { polylineRibbon } from "../../mesh-kit";
-import { B0_OFFSET } from "../areas/X3/plan";
+import { B0_OFFSET, NORTH_ENTRANCE_RING } from "../areas/X3/plan";
 import { bbox, distToPolyline, pointInPoly, type P2 } from "../util/geom";
 
 // The coarse aerial follows the fallback camera. Cap its triangles only
 // under the mounted Gregorio surfaces, never changing the walking grade.
 const guard = Math.SQRT2;
+const luz = data.calleDeLaLuz;
+const ribbon = polylineRibbon(luz.points as P2[], luz.width);
+
+// Only depress backing vertices whose incident triangles are entirely
+// covered by the road, apron, shoulder or the entrance paving.
+const [a,b] = luz.points;
+export function entrance(x: number, z: number, dx: number, dz: number): P2 {
+  let t = 0;
+  while (t < 20 && !pointInPoly(x+dx*t,z+dz*t,NORTH_ENTRANCE_RING)) t += 0.025;
+  return [x+dx*(t+0.06), z+dz*(t+0.06)];
+}
+const len = Math.hypot(a[0]-b[0],a[1]-b[1]);
+export const forward: P2 = [(a[0]-b[0])/len,(a[1]-b[1])/len];
+const westEnd = entrance(...ribbon[ribbon.length-1], ...forward);
+export const shoulderDirection: P2 = [1,0.55]; // inferred crossfall toward Bolivia
+const sideEnd = entrance(...ribbon[1], ...shoulderDirection);
+const cover = [ribbon[1], ...ribbon.slice(2), westEnd, ...NORTH_ENTRANCE_RING.slice(2,4), sideEnd];
+// Neighbours in the one-metre PlaneGeometry grid. All six incident
+// triangles must lie beneath solid cover before lowering a shared vertex.
+const neighbours = [[1,0],[0,1],[-1,1],[-1,0],[0,-1],[1,-1]];
+function covered(x: number, z: number) {
+  return pointInPoly(x,z,cover) || pointInPoly(x,z,NORTH_ENTRANCE_RING);
+}
+
 const rings = [
   data.drivewayForecourt.ring as P2[],
   data.swRaisedLawn.ring as P2[],
   data.neLawnIsland.ring as P2[],
-  polylineRibbon(data.calleDeLaLuz.points as P2[], data.calleDeLaLuz.width),
+  ribbon,
 ].map(ring => ({ ring, rim: [...ring, ring[0]] }));
 const [west, north, east, south] = bbox(rings.flatMap(({ ring }) => ring));
 
@@ -31,6 +55,10 @@ export function apronY(x: number, z: number, original: number, terrainY: (x: num
 }
 
 export function gregorioFloor(x: number, z: number) {
+  if (x >= westEnd[0]-guard && x <= sideEnd[0] && z >= ribbon[1][1] && z <= westEnd[1] &&
+      pointInPoly(x,z,cover) && neighbours.every(([dx,dz]) => covered(x+dx,z+dz))) {
+    return siteY(x,z) + B0_OFFSET;
+  }
   if (x < west-guard || x > east+guard || z < north-guard || z > south+guard) return;
   if (!rings.some(({ ring, rim }) => pointInPoly(x,z,ring) || distToPolyline(x,z,rim) <= guard)) return;
   const distance = setback(x,z);
