@@ -6,7 +6,23 @@
   "halfWidth": 1.05,
   "overrun": 1.2,
   "arch": { "pier": 0.22, "spring": 2.05, "crown": 2.48, "thickness": 0.32 },
+  "arcadeFinish": {
+    "note": "Estimated stations from the existing Dalí mouth toward the gate. IMG_2639 and IMG_2983 bracket the pale leaves and recessed timber door. IMG_2640 and IMG_2980 show the woody climber on the same side of both court arches with a low white bed and stepped pier bands. IMG_2641 and IMG_2979 show paired darker beds ending before the gate. IMG_2639 and IMG_2979 each show one narrow arched reveal and clay sill on opposite walls. Pendants hang on the centreline in the two covered bays. No surveyed dimensions or change of footprint.",
+    "reveals": [{"station": 5.33, "side": 1, "sill": 1.04}, {"station": 15.94, "side": -1, "sill": 1.21}],
+    "pendants": [3.4, 17],
+    "beds": [
+      {"from": 0.55, "to": 1.56, "sides": [-1, 1], "plant": "strap"},
+      {"from": 4.68, "to": 6.77, "sides": [-1, 1], "plant": "strap"},
+      {"from": 7.16, "to": 8.12, "sides": [-1], "plant": "vine"},
+      {"from": 12.54, "to": 13.56, "sides": [-1], "plant": "vine"},
+      {"from": 13.96, "to": 15.52, "sides": [-1, 1], "plant": "box"},
+      {"from": 18.02, "to": 19.64, "sides": [-1, 1], "plant": "box"}
+    ]
+  },
   "evidence": [
+    "IMG_2979.jpg",
+    "IMG_2980.jpg",
+    "IMG_2983.jpg",
     "IMG_2283.jpg",
     "IMG_2294.jpg",
     "IMG_2295.jpg",
