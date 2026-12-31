@@ -94,7 +94,9 @@ export function alberto22Mouth(B: Builders, group: THREE.Group) {
     return [x, y, z];
   };
   const slope = (a: number) => G + .005 + (plan.rise - .005) * (a - START) / (rampEnd - START);
-  B.painted.quad(flank(0, 0), flank(START, 0), flank(START, slope(START)), flank(0, slope(0)));
+  B.painted.quad(flank(0, slope(0)), flank(START, slope(START)), flank(START, 0), flank(0, 0));
+  // One face over the joint in the first riser, which let slivers of the lit step through.
+  fbox(B.painted, H, START - .004, START + .001, -entryHalf - .001, split, 0, G + plan.rise / 2);
   fbox(lining, H, risers[1] + .04, rampEnd, -hallHalf, split, -.02, F + threshold);
   fbox(lining, H, rampEnd, length, -hallHalf, hallHalf, -.02, F + threshold);
   gatedPatios(B, lining, H, 0, { ...plan.court, start: length }, F);
@@ -116,6 +118,10 @@ export function alberto22Mouth(B: Builders, group: THREE.Group) {
   }
   const h = plan.hatch, y = F + h.up;
   fbox(B.painted, H, h.along - h.width/2, h.along + h.width/2, entryHalf - .018, entryHalf, y - h.height/2, y + h.height/2);
-  fbox(B.painted, H, h.along - h.width/2 + .025, h.along + h.width/2 - .025, entryHalf - .024, entryHalf - .017, y - h.height/2 + .025, y + h.height/2 - .025);
+  // A shadow gap round the white door, so frame and door read apart (IMG_2792, IMG_2793).
+  const door = (m: MeshBuilder, inset: number, proud: number) => fbox(m, H, h.along - h.width/2 + inset, h.along + h.width/2 - inset,
+    entryHalf - proud, entryHalf - .017, y - h.height/2 + inset, y + h.height/2 - inset);
+  door(B.ironB, .024, .0195);
+  door(B.painted, .032, .0215);
   return arches;
 }
