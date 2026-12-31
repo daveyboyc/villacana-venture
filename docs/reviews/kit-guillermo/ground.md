@@ -25,3 +25,13 @@ The repair replay used the visitor thumbstick via touch events, followed by the 
 IMG_2823 supports octagonal paving beyond the planter. The repair continues the existing texture, phase and width to the building return near Jorge d = 11 m. This extent and the adjoining turf are inferred. Keep the same walking limits. The return samples the existing terrain after mount. Its grid follows the discrete offsets in `baseGround.ts` near the end of the authored floor. Recheck the join if those offsets change.
 
 For each of the inside and south camera states, cast down through visible ground meshes with visible ancestors. Sample Jorge s = 134.85 through 138.10 and d = 4.701 through 7.951 at 5 cm intervals. Of 2,949 walkable samples in each state, 2,478 hit the octagons first and 471 hit turf. The highest ground was 6–44 mm below the player grade. This checks sampled support only. The aerial remains beyond the buildings outside the local repair. The greenery is inferred and more regular than the originals. Whole-area finish remains open.
+
+Matched J2C frames at 390 × 844, midday Performance, with controls. Before is fca35e0d. After is 24ec16c, before restoring the original octagon mesh name for Jorge’s floor lookup. The player followed the lane out to the east verge and back using movement inputs.
+
+| Pose | Before | After |
+|---|---|---|
+| −16.765, 129.965, 160, −47 | [Before](planter-old.jpg) | [After](planter-new.jpg) |
+| −16.679, 130.342, 160, −47 | [Before](east-old.jpg) | [After](east-new.jpg) |
+| −17.640, 130.908, 150, −17 | [Before](centre-old.jpg) | [After](centre-new.jpg) |
+| −17.571, 130.975, 150, −17 | [Before](out-old.jpg) | [After](out-new.jpg) |
+| −18.323, 129.676, 150, −17 | [Before](lane-old.jpg) | [After](lane-new.jpg) |

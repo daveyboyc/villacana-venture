@@ -355,7 +355,7 @@ export async function buildJorge(
   const original = stage.children.find(o => o instanceof THREE.Mesh &&
     o.name === "jorge-guillermo-octagons" && o.geometry.attributes.uv.getX(0) === g.from)!;
   original.removeFromParent();
-  const paving = sheet("guillermo-return", octagon, join, g.along + g.half,
+  const paving = sheet(original.name, octagon, join, g.along + g.half,
     -(g.octagonsFrom - 6), southEnd, y, 0, 0.05, 0.05);
   const uv = paving.geometry.attributes.uv;
   for (let i = 0; i < uv.count; i++)
