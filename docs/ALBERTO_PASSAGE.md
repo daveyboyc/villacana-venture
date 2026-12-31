@@ -70,3 +70,21 @@ for the turn, a view along the passage and its far end.
   - the plants are only in Details and clear of routes.
 - The before/after render through IMG_2792's hand-set camera is in
   `docs/reviews/alberto-passage-porch/` and recorded in `data/photo_checks.json`.
+
+## Afterlight · the full passage from the Alberto end (31 December 2026, #670)
+
+David confirmed from the aerial that Elena 25 and Alberto 22-40 are one passage, divided by four central gated
+patios. Afterlight builds this half in `src/pilot/scene/alberto22.ts` from the `passage` block of
+`data/alberto_passage.json`. Base keeps the closed porch above.
+
+| Part | Estimate | Basis |
+|---|---|---|
+| Entrance | 3.16 m recess, 2.48 m arch, two steps and a studded ramp rising 0.30 m | IMG_2792, IMG_2793, Elena 18-36 ramp |
+| Hall | 8.4 m long, 3.1 m wide, 2.65 m high | IMG_2793 order, mapped courtyard edge, Elena 25 spacing |
+| Twin gates | 16.7 m from the facade | mirrors Elena 25 |
+| Middle wall | 22.2 m from the facade | shared with Elena 25 |
+
+The doors, gates, ramp, floor, lantern and pots are the parts already used at Elena 18-36 and Elena 25. No photo
+shows inside the gated patios, so their planting and dividing wall are inferred. The stone pavers outside the entrance
+(IMG_2792) are not built. Visitors look in and cannot enter. The gap `gap:calle-alberto-22-40-tunnel` and photo request
+`calle-alberto-22-40-inside` stay open for the measurements. Placement is unverified.

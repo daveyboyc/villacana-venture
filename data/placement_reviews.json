@@ -622,6 +622,31 @@
  ],
  "ownerEstimates": [
   {
+   "id": "alberto-22-40-passage",
+   "decision": {
+    "by": "David (project owner)",
+    "date": "2026-12-31",
+    "statement": "Yes, to: Do you approve the new Elena sign position and the Calle Alberto measurements?",
+    "source": "https://github.com/daveyboyc/villacana-venture/pull/837#issuecomment-8253607524"
+   },
+   "author": "Claude Code builder of #670",
+   "basis": "IMG_2792 and IMG_2793 show the arch, two steps beside a studded ramp, name tiles, hatch, recessed doors, pendant, mat, far arch and white gate piers. The layout mirrors Elena 25 from the only recess in this face of 6265601UF1366N_part1. Hall 8.4 m long, 3.1 m wide and 2.65 m high, rise 0.30 m, twin gates 16.7 m and shared middle wall 22.2 m from the facade.",
+   "limitations": "Unverified placement. Neither photo is solved. No photo shows inside the gated patios, so the divider and planting are inferred. The stone pavers outside are not built. The mapped route itself did not move; its digest covers the whole file. No visitor access.",
+   "evidence": "docs/reviews/alberto-22-passage/README.md",
+   "status": "awaiting-field-correction",
+   "correctionRequest": "calle-alberto-22-40-inside",
+   "features": {
+    "alberto_passage.json:calle-alberto-22-40-porch": {
+     "was": "d151bb8918d9e385ff0ece7308641373808af74faa0c52e86c474a3c7f209ed3",
+     "now": "0899ff0d2c099ea2f95f2ae48be7ae7edd1cb202983408ddf518279e01ffcb4e"
+    },
+    "alberto_passage.json:calle-alberto-22-40-route": {
+     "was": "2ce9edf53df5f57d56dd7464320e26281b5eee55c0675ab0ba32f5e8eb84bbc7",
+     "now": "60902454081d5e2eeade306b983dce6871055b76d02aaacc3dee23d97dbda30b"
+    }
+   }
+  },
+  {
    "id": "elena-25-mouth-837",
    "decision": {
     "by": "David (project owner)",
