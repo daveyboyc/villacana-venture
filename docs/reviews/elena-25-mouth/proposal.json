@@ -4,13 +4,13 @@
   "builderSession": "Claude Code builder of #837",
   "scope": "private passage and two Elena-side gated patios, approved by the owner as an estimate",
   "status": "awaiting-field-correction",
-  "base": "5dca5a90f48443fd4c7ecf5588e79a9a57427f9d",
+  "base": "c223e554363cd1a7fa987489892aeb89eb9e9d09",
   "was": "new",
-  "now": "3a25a229319a5014fb130a0dbbcf6742013918c9a36f8d32f40c6f1f9f214308",
-  "modelDigest": "ef9e5d44b5b1cc156251d21a12333aff384104280beb6374df5224b284a52eee",
+  "now": "77763a2285124fd98967985c10cf1c765249ef5030dca57c009b26953ac38242",
+  "modelDigest": "172bb760adf5d5ad5d8049183935b4cd3c52ab6492827a0538f8f2aa44aaea98",
   "inputs": {
-    "data/elena_25.json": "be79e0ec4ac4840d7663aec3e429fa9fda5008d0e1fd2c58f97720187d29dc27",
-    "src/pilot/scene/elena25.ts": "3f8ec16040ed4222dec9e73a60375f1669603ea999c6314de8a5b3682236361b"
+    "data/elena_25.json": "fa99c187415d2b550ce20c217728e89d5f0dd87ea6d8dba6552d4160c7dc8750",
+    "src/pilot/scene/elena25.ts": "1de4842b33b3bf41a6c3140881198134e9e5294c60b3df11ce20b8cc724b00e1"
   },
   "geometry": {
     "points": [
@@ -42,5 +42,5 @@
     "IMG_2507.jpg": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738",
     "IMG_2508.jpg": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
   },
-  "decision": "https://github.com/daveyboyc/villacana-venture/pull/837#issuecomment-8251637712"
+  "decision": "https://github.com/daveyboyc/villacana-venture/pull/837#issuecomment-8253607524"
 }
