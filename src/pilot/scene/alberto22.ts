@@ -82,8 +82,8 @@ export function alberto22Mouth(B: Builders, group: THREE.Group) {
     rise: plan.rise, risers: risers.map(a => a - START), rampLength: rampEnd - START, split,
   });
   fbox(B.painted, H, START, risers[1] + .04, -entryHalf - .001, -entryHalf + .02, 0, G + plan.rise / 2);
-  fbox(lining, H, risers[1] + .04, length, -hallHalf, split, -.02, F + threshold);
-  fbox(lining, H, rampEnd, length, split, hallHalf, -.02, F + threshold);
+  fbox(lining, H, risers[1] + .04, rampEnd, -hallHalf, split, -.02, F + threshold);
+  fbox(lining, H, rampEnd, length, -hallHalf, hallHalf, -.02, F + threshold);
   gatedPatios(B, lining, H, 0, { ...plan.court, start: length }, F);
   farImposts(B, H, length, plan.farOpening, hallHalf, F + plan.farSpring);
   const hall = new THREE.Mesh(lining.build(), passageMaterial("alberto-22-hall", H, plan.mat, F));
