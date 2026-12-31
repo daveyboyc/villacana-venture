@@ -6,9 +6,9 @@
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 813,
-  "photosCitedByModel": 353,
-  "modelFeaturesWithPhotoCitations": 526
+  "features": 820,
+  "photosCitedByModel": 355,
+  "modelFeaturesWithPhotoCitations": 533
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "nodes": [
@@ -7379,6 +7379,78 @@
    ]
   },
   {
+   "id": "south_pool_showers.json:south-shower-north",
+   "name": "south shower north",
+   "kind": "reference feature",
+   "source": "IMG_2188 shows the right-hand neck beside the frosted panel at the near ring. Web 01 shows the pair in reverse beside the entry rails. Estimated along the northern deck arc.",
+   "evidence": [
+    "IMG_2188.jpg",
+    "ref:web/south-pool-01-looking-north-palm.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_showers.json:south-shower-east",
+   "name": "south shower east",
+   "kind": "reference feature",
+   "source": "IMG_2188 shows the left-hand neck at the curved edge beyond the near ring. Web 01 shows two necks by the entry. Estimated on the east arc clear of the step sockets.",
+   "evidence": [
+    "IMG_2188.jpg",
+    "ref:web/south-pool-01-looking-north-palm.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_showers.json:south-shower-west",
+   "name": "south shower west",
+   "kind": "reference feature",
+   "source": "Web 02 shows a foot plate, low tap and overhead rose to the right of the west ring beyond the ladder. IMG_2188 shows this separate post at far right. Estimated towards the north along the west deck.",
+   "evidence": [
+    "IMG_2188.jpg",
+    "ref:web/south-pool-02-looking-south-east-sea.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_arcade_floor.json:arcade-dali-flower",
+   "name": "arcade dali flower",
+   "kind": "reference feature",
+   "source": "Pale worn pebble flower centred in the covered Dalí bay. IMG_2639 shows the adjoining door and clay strip. IMG_2983 shows the reverse from the courtyard. The far inlay in IMG_2980 separates this from the central one.",
+   "evidence": [
+    "IMG_2639.jpg",
+    "IMG_2983.jpg",
+    "IMG_2980.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_arcade_floor.json:arcade-court-flower",
+   "name": "arcade court flower",
+   "kind": "reference feature",
+   "source": "Open court between the two arches. IMG_2980 shows eight light leaves, a round centre and a mitred dark border with pale diagonal seams. IMG_2640 shows the near edge and the next inlay beyond.",
+   "evidence": [
+    "IMG_2980.jpg",
+    "IMG_2640.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_arcade_floor.json:arcade-gate-flower",
+   "name": "arcade gate flower",
+   "kind": "reference feature",
+   "source": "Dark square inside the covered lawn bay between the door and gate planting in IMG_2979. IMG_2640 shows this panel alone in the far arch. The partly obscured pattern is estimated from its companion at the Dalí end in IMG_2639.",
+   "evidence": [
+    "IMG_2979.jpg",
+    "IMG_2640.jpg",
+    "IMG_2639.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_arcade_notice.json:arcade-bed-notice",
+   "name": "Arcade bed notice",
+   "kind": "reference feature",
+   "source": "Slender cream notice on the lawn face of the low curved flowerbed beside the step toe. IMG_2645 shows the narrow rails extending below the printed face. IMG_3033 shows its thin edge at the bend, apart from the glazing and the other boards on the deck. Placement, tilt and printed blocks estimated. Lettering unresolved.",
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_3033.jpg"
+   ]
+  },
+  {
    "id": "south_pool_garden.json:arcade-light-sea",
    "name": "arcade light sea",
    "kind": "reference feature",
@@ -12879,6 +12951,24 @@
   {
    "from": "photo:IMG_2188.jpg",
    "to": "south_pool_fronts.json:west-sea-end",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2188.jpg",
+   "to": "south_pool_showers.json:south-shower-north",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2188.jpg",
+   "to": "south_pool_showers.json:south-shower-east",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2188.jpg",
+   "to": "south_pool_showers.json:south-shower-west",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -25923,6 +26013,18 @@
    "visualValidation": "not established by citation"
   },
   {
+   "from": "photo:IMG_2639.jpg",
+   "to": "south_pool_arcade_floor.json:arcade-dali-flower",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2639.jpg",
+   "to": "south_pool_arcade_floor.json:arcade-gate-flower",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2640.jpg",
    "to": "area:paseo",
    "relation": "camera-nearby",
@@ -25949,6 +26051,18 @@
   {
    "from": "photo:IMG_2640.jpg",
    "to": "south_pool_passage.json:south-pool-dali-passage",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2640.jpg",
+   "to": "south_pool_arcade_floor.json:arcade-court-flower",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2640.jpg",
+   "to": "south_pool_arcade_floor.json:arcade-gate-flower",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -26312,6 +26426,12 @@
   {
    "from": "photo:IMG_2645.jpg",
    "to": "south_pool_fronts.json:west-balcony-climber",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2645.jpg",
+   "to": "south_pool_arcade_notice.json:arcade-bed-notice",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -31356,11 +31476,29 @@
    "angleOffset": 22.6
   },
   {
+   "from": "photo:IMG_2979.jpg",
+   "to": "south_pool_arcade_floor.json:arcade-gate-flower",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2980.jpg",
    "to": "building:6263501UF1366S_part1",
    "relation": "possibly-in-view",
    "distance": 16.6,
    "angleOffset": 11.7
+  },
+  {
+   "from": "photo:IMG_2980.jpg",
+   "to": "south_pool_arcade_floor.json:arcade-dali-flower",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2980.jpg",
+   "to": "south_pool_arcade_floor.json:arcade-court-flower",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2981.jpg",
@@ -31393,6 +31531,12 @@
   {
    "from": "photo:IMG_2983.jpg",
    "to": "door_sills.json:dali-south-arch-approach",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2983.jpg",
+   "to": "south_pool_arcade_floor.json:arcade-dali-flower",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -31811,6 +31955,12 @@
   {
    "from": "photo:IMG_3033.jpg",
    "to": "south_pool_fronts.json:west-balcony-climber",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3033.jpg",
+   "to": "south_pool_arcade_notice.json:arcade-bed-notice",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -36411,8 +36561,26 @@
    "visualValidation": "not established by citation"
   },
   {
+   "from": "ref:web/south-pool-01-looking-north-palm.jpg",
+   "to": "south_pool_showers.json:south-shower-north",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "ref:web/south-pool-01-looking-north-palm.jpg",
+   "to": "south_pool_showers.json:south-shower-east",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "ref:web/south-pool-02-looking-south-east-sea.jpg",
    "to": "pool_decks.json:south-deck",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "ref:web/south-pool-02-looking-south-east-sea.jpg",
+   "to": "south_pool_showers.json:south-shower-west",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   }
