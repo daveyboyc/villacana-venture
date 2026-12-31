@@ -2113,7 +2113,27 @@
      "pixels": "301a18852a7c8a27c5aa6ad9f2f7aeea47d5e41e017de7e01e72b11fdb9ae07e"
     }
    },
-   "openFindings": []
+   "openFindings": [],
+   "reviewer": {
+    "session": "6b350301-f4f4-83eb-90e9-fca1d8ea9153",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-31",
+    "packetDigest": "15733b8b44be183e16dd15f4f4ebd9de82cce0c82845d8d5b5e841c91467a8e4",
+    "checks": {
+     "IMG_2283.jpg": "The approach keeps the hooked kerbs framing the shaded passage and the light on axis. The parking trees and upper facade are much sparser. Distance hides the bed ends.",
+     "IMG_2294.jpg": "The first pale tufts just inside the clay seam sit on both sides as seen through the arch. The exterior border has less colour variation and the small drain holes are missing.",
+     "IMG_2295.jpg": "The delicate vine outside remains separate from the new dense court growth. The light is visible under the flat soffit. Shadow conceals the inner margins and the upper awning is unresolved in the render.",
+     "IMG_2639.jpg": "Facing the lawn I see pale straps either side before the arch, a clay ledge on my right and a tapered central light. The stems are repetitive, the reveal shallower and the suspension shorter than in the picture.",
+     "IMG_2640.jpg": "Across the open court the trunk comes up on my left and flowers spread over the arch. The shrub at its foot is undersized, the court narrower and the upper rail absent.",
+     "IMG_2641.jpg": "The low white beds flank the approach to the iron gate and end short of the leaves. Low and reverse views confirm both, though the dark plants look more clipped and the utility detail is missing.",
+     "IMG_2642.jpg": "The tiled exit still opens to flags and a hedge with the pool to the left. The gate leaf stays clear. This outward view cannot constrain the indoor beds or lamp drops.",
+     "IMG_2645.jpg": "The lawn return keeps the arched gate behind the curved bed and notice. The outside pair of wall lights are distinct from the pendants. The oblique view gives no reliable depth inside.",
+     "IMG_2979.jpg": "From the gate the dark plant returns frame the inset, with the door on my left and arched sill on my right. The new light reads as a framed lantern, though it lacks the long linked chain.",
+     "IMG_2980.jpg": "Looking back across the court the climber now rises on my right and turns over the arch, with pale beds beyond. The base shrub and vine spread are modest and the right drain is absent.",
+     "IMG_2983.jpg": "Looking to parking, the pendant sits over the flower panel and pale leaves resume beyond the left door. The threshold mat, house markings and tree-filled distance remain underrepresented."
+    }
+   }
   }
  ]
 }
