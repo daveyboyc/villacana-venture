@@ -7,7 +7,7 @@
   "suggested": 369,
   "photos": 646,
   "features": 820,
-  "photosCitedByModel": 355,
+  "photosCitedByModel": 356,
   "modelFeaturesWithPhotoCitations": 533
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
@@ -19246,7 +19246,10 @@
      "angleOffset": 30.9
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "alberto_passage.json:calle-alberto-22-40-porch",
+    "alberto_passage.json:calle-alberto-22-40-route"
+   ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
     "x": -103.7,
