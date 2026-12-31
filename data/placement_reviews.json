@@ -622,6 +622,27 @@
  ],
  "ownerEstimates": [
   {
+   "id": "elena-25-mouth-837",
+   "decision": {
+    "by": "David (project owner)",
+    "date": "2026-12-30",
+    "statement": "Approve estimate measurements",
+    "source": "https://github.com/daveyboyc/villacana-venture/pull/837#issuecomment-8239564573"
+   },
+   "author": "Codex codex-837-elena-20261230-2252, registered by the Claude Code builder of #837",
+   "basis": "IMG_2507 and IMG_2508 show the arch, flush inset tiles, opposed doors and mat. The three notes #722, #794 and #836 mark the generated wall in the 3.16 m recess of 6265601UF1366N_part1. Station 16.46 m, face offset 0.88 m, 2.28 m clear arch, 2.57 m crown, 2.70 m wide hall and 2.65 m soffit are estimates.",
+   "limitations": "Unverified placement. Neither photo is solved. The dark stop 5.92 m behind the face is a rendering limit, not a wall seen on site. The far arch, garden gate and any link to the courtyard or Middle Pool are not built. No visitor access.",
+   "evidence": "docs/reviews/elena-25-mouth/README.md",
+   "status": "awaiting-field-correction",
+   "correctionRequest": "elena-25-from-lane",
+   "features": {
+    "elena_25.json:elena-25-mouth": {
+     "was": "new",
+     "now": "613cadc409519e0fed44c7d8fe926b5d7c2c406b24916959ceb208cade1ca0b3"
+    }
+   }
+  },
+  {
    "id": "south-gate-617",
    "decision": {
     "by": "David (project owner)",
