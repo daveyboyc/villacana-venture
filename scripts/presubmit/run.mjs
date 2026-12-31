@@ -1,6 +1,6 @@
 // Run from the clean candidate root. All checks below run on the branch.
 import { execFileSync, spawn } from "node:child_process";
-import { mkdirSync, mkdtempSync, openSync, closeSync, writeFileSync, cpSync, existsSync, symlinkSync, rmdirSync } from "node:fs";
+import { readFileSync, mkdirSync, mkdtempSync, openSync, closeSync, writeFileSync, cpSync, existsSync, symlinkSync, rmdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { resolve } from "node:path";
 import { parseArgs } from "node:util";
@@ -12,8 +12,10 @@ const { values: { base, control, fixture, only }, positionals: walks } = parseAr
   options: { base: { type:"string", default:"origin/main" }, control:{type:"string"},
     fixture:{type:"string"}, only:{type:"string"} }
 });
-if (only && !["branch","ground"].includes(only)) throw Error("--only branch or --only ground");
-if (only !== "branch" && !(fixture && control)) throw Error("Supply --fixture JSON and --control clean base checkout");
+if (only && !["branch","ground","placement","faults","routes"].includes(only)) throw Error("Unknown --only selection");
+const ground = !only || only === "ground";
+const branch = !only || only === "branch";
+if (ground && !(fixture && control)) throw Error("Supply --fixture JSON and --control clean base checkout");
 const git = (cwd,...args) => execFileSync("git", args, { cwd, encoding:"utf8" }).trim();
 const assertClean = (dir, sha) => {
   if (git(dir,"rev-parse","HEAD") !== sha || git(dir,"status","--porcelain"))
@@ -24,7 +26,7 @@ const main = git(root,"rev-parse","--verify","--end-of-options",base+"^{commit}"
 const head = git(root,"rev-parse","HEAD");
 const meta = { main, head, tree:git(root,"rev-parse","HEAD^{tree}"), scope:only || "branch and ground", checks:[] };
 assertClean(root, head);
-if (only !== "branch") assertClean(control,main);
+if (ground) assertClean(control,main);
 mkdirSync("layout-checks.local",{recursive:true});
 const out = mkdtempSync(resolve("layout-checks.local/presubmit-"));
 console.log(out, meta);
@@ -59,8 +61,8 @@ async function serve(dir, action) {
     await action("http://127.0.0.1:"+server.httpServer.address().port);
   } finally { await server.close(); }
 }
-if (only !== "ground") {
-  await run("prediction","git","merge-tree","--write-tree",main,head);
+await run("prediction","git","merge-tree","--write-tree",main,head);
+if (branch || only === "placement") {
   // As in evidence.yml, placement reads the freshly generated graph. Keep
   // generator output and build products out of the caller's checkout.
   const temp = mkdtempSync(resolve(tmpdir(),"presubmit-"));
@@ -77,14 +79,21 @@ if (only !== "ground") {
     git(root,"worktree","remove","--force",scratch);
     rmdirSync(temp);
   }
+}
+if (branch || only === "faults") {
   await run("faults","npm","run","check:afterlight","--","--base",main,"--head",head);
   const reports = "layout-checks.local/faults";
-  if (existsSync(reports+"/stats.json")) cpSync(reports,out+"/faults",{recursive:true});
+  if (existsSync(reports+"/stats.json")) {
+    const stats = JSON.parse(readFileSync(reports+"/stats.json","utf8"));
+    if (stats.base === main && stats.head === head) cpSync(reports,out+"/faults",{recursive:true});
+  }
+}
+if (branch || only === "routes") {
   await run("walks",process.execPath,"scripts/check_afterlight_walks.cjs",...walks);
   try { await serve(root,url=>run("boundary",process.execPath,"scripts/check_boundary_ground.cjs",url)); }
   catch (e) { record("boundary-server",performance.now(),String(e)); }
 }
-if (only !== "branch") {
+if (ground) {
   const probe = fileURLToPath(new URL("./ground.cjs",import.meta.url));
   for (const [label,dir] of [["main", control],["head",root]]) {
     try {

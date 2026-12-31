@@ -57,11 +57,17 @@ async function measure({ surfaces, points, routes, joins, patches, sight }) {
       return hit ? {mesh:hit.object.name, face:hit.faceIndex, height:hit.point.y} : {mesh:null};
     }
     const samples = [], blocked = [], triggers = [], skirts = [];
-    function at(kind,x,z,y,active,list) {
+    function at(kind,x,z,y,active,list,direction=null) {
       const hit = support(x,z,y,list);
       const open = world.walkable(x,z);
-      samples.push({kind,x:round(x),z:round(z),active,open,...hit,
-        feet:open?y:null,mm:open && hit.mesh!==null ? (hit.height-y)*1000 : null});
+      const target = open ? world.groundY(x,z) : null;
+      // Preserve exact sub-millimetre coordinates. Rounding is only for pairing.
+      samples.push({kind,x:round(x),z:round(z),actual:[x,z],region:"elena",active,open,...hit,
+        onBase:!!world.onBase(x,z),backingVisible:list.some(m=>m.name==="base-walk-ground"),
+        direction,target,feet:direction?y:null,
+        surfaceMinusTargetMm:open && hit.mesh!==null ? (hit.height-target)*1000 : null,
+        targetMinusFeetMm:direction ? (target-y)*1000 : null,
+        mm:open && hit.mesh!==null ? (hit.height-y)*1000 : null});
     }
     function select(x,z) {
       update(world,x,z);
@@ -83,7 +89,8 @@ async function measure({ surfaces, points, routes, joins, patches, sight }) {
         input.move.y=0;
         for(let j=0;j<60;j++) tick();
         if (distance()>.000001) { blocked.push({index,i,x,z,actual:[p.x,p.z]}); break; }
-        at("walk-"+index+"-"+i,p.x,p.z,p.y,select(p.x,p.z),meshes());
+        at("walk-"+index+"-"+i,p.x,p.z,p.y,select(p.x,p.z),meshes(),
+          i===0?"start":i<route.length?"out":"return");
       }
     }
     // Trigger real backing transitions from nearby public positions. Static
