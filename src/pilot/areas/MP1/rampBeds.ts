@@ -1,8 +1,9 @@
-import { Color, DoubleSide, Float32BufferAttribute, Group, Mesh, MeshStandardMaterial, Vector3 } from "three";
+import { Color, DoubleSide, Float32BufferAttribute, Group, Mesh, Vector3 } from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import raised from "../../../../data/raised_terraces.json";
 import steps from "../../../../data/middle_pool_steps.json";
 import gate from "../../../../data/middle_pool_sw_gateway.json";
+import { pilotMaterial } from "../../render/materials/common";
 import { Planting } from "../../kit/planting";
 import type { Mats } from "../../scene/materials";
 import { EVA, evaHeight } from "../../scene/site";
@@ -29,7 +30,18 @@ export function rampBeds(group: Group, m: Mats, white: MeshBuilder, soil: MeshBu
     const [x, z] = toWorld(EVA, (a + b) / 2, (c + d) / 2);
     mesh.obox(x, z, EVA.ax, EVA.az, b - a, Math.abs(d - c), base, top);
   };
-  const green = new MeshStandardMaterial({ vertexColors: true, side: DoubleSide });
+  const green = pilotMaterial({
+    key: "MP1-ramp-planting",
+    params: { vertexColors: true, side: DoubleSide },
+    translucency: true,
+    surface: `PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
+      PS s = newPS();
+      s.albedo = vec3(0.92 + 0.22 * vnoise(wp * 55.));
+      s.rough = .68;
+      s.trans = .5;
+      return s;
+    }`,
+  });
   function blade(root: Vector3, angle: number, length: number, lift: number, width: number, colour: Color) {
     const tip = root.clone().add(new Vector3(length * Math.cos(angle), lift, length * Math.sin(angle)));
     const mid = root.clone().lerp(tip, 0.46);
@@ -48,7 +60,8 @@ export function rampBeds(group: Group, m: Mats, white: MeshBuilder, soil: MeshBu
     const length = Math.hypot(q[0] - p[0], q[1] - p[1]);
     const depth = Math.hypot(back[0] - p[0], back[1] - p[1]);
     // Leave the existing planter return and both folded iron leaves clear.
-    const start = Math.max(hedge ? 0.24 : 0.63, toLocal(EVA, ...p)[0]);
+    // West planter ring ends at s=0.6235, with 90 mm of render on either side.
+    const start = Math.max(hedge ? 0.24 : 0.715, toLocal(EVA, ...p)[0]);
     const end = Math.min(start + length, gate.gatewayAlong - 0.99);
     const top = (hedge ? 0 : rise) + t.rise;
     const { thickness, coping } = t.face;
@@ -95,7 +108,11 @@ export function rampBeds(group: Group, m: Mats, white: MeshBuilder, soil: MeshBu
       }
       const crown = new Mesh(new RoundedBoxGeometry(span, h - 0.14, w, 3, 0.12), m.foliageCore);
       crown.position.y = (h + 0.14) / 2;
-      const sprays = new Mesh(plants.takeGeometry().scale(1, 1, w / 0.45), green);
+      const sprayGeometry = plants.takeGeometry().scale(1, 1, w / 0.45);
+      const n = sprayGeometry.attributes.position.count;
+      sprayGeometry.setAttribute("aSeed", new Float32BufferAttribute(new Float32Array(n), 1));
+      sprayGeometry.setAttribute("uv", new Float32BufferAttribute(new Float32Array(n * 2), 2));
+      const sprays = new Mesh(sprayGeometry, green);
       const bush = new Group();
       bush.name = id;
       bush.position.set(...point((start + end) / 2, centre, top));
@@ -128,7 +145,11 @@ export function rampBeds(group: Group, m: Mats, white: MeshBuilder, soil: MeshBu
         const root = new Vector3(...point(s, centre + 0.07 * (random() - 0.5), top - 0.018));
         for (let k = 0; k < 8; k++) {
           const tip = new Vector3(
-            ...point(s + 0.34 * (random() - 0.5), centre + 0.46 * (random() - 0.5), top + 0.42 + 0.34 * random()),
+            ...point(
+              s + 0.34 * (random() - 0.5),
+              centre - 0.12 + 0.52 * (random() - 0.5),
+              top + 0.54 + 0.42 * random(),
+            ),
           );
           rod(stems, root, tip, 0.009, 0.003, 5);
           for (let j = 0; j < 9; j++) {

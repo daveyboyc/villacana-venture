@@ -55,7 +55,9 @@ const assert = require("node:assert/strict");
         for (const side of [-1, 1]) {
           const where = toWorld(EVA, s, side * 0.94);
           const cap = height(...where, [walls]);
-          if (!(Math.abs(cap - (side < 0 ? 0.585 : 0.735)) < 0.001)) errors.push(["coping", s, side, cap]);
+          if (side > 0 && s < 0.715) {
+            if (cap !== undefined) errors.push(["west planter overlap", s, side, cap]);
+          } else if (!(Math.abs(cap - (side < 0 ? 0.585 : 0.735)) < 0.001)) errors.push(["coping", s, side, cap]);
           for (const c of [0.87, 1.12, 1.38, 1.64, 1.78]) {
             if (world.walkable(...toWorld(EVA, s, c * side))) errors.push(["access", s, c * side]);
             blocked++;
