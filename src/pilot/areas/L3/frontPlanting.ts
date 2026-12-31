@@ -47,7 +47,10 @@ function strapLeaves(length: number, depth: number, height: number, seed: number
       const y = t < crest
         ? peak * (1 - (1 - t / crest) ** 2)
         : peak - (peak - tip) * ((t - crest) / (1 - crest)) ** 2;
-      return new T.Vector3(dx * a * reach - dz * side, y + Math.abs(edge) * 0.006, dz * b * reach + dx * side);
+      // The Jorge lawn can sit 35 mm below the folded base. Bury only
+      // the first row in both backings, leaving the crest and tips alone.
+      const root = t === 0 ? 0.045 : 0;
+      return new T.Vector3(dx * a * reach - dz * side, y + Math.abs(edge) * 0.006 - root, dz * b * reach + dx * side);
     }
     for (let k = 0; k < 9; k++) {
       const t = k / 9, u = (k + 1) / 9;
@@ -64,29 +67,21 @@ function strapLeaves(length: number, depth: number, height: number, seed: number
   return leaves;
 }
 
-// IMG_2642 close to the kerb, IMG_2645 and 3033 from the lawn. Clipped
-// shoots end in little fans of leathery, spoon-shaped leaves. The instance
-// frame scales x and y by leaf size but leaves z (the outward normal) in metres.
-function gateLeafFan() {
-  const blades = new MeshBuilder();
-  blades.addAttr("color", 3);
-  for (const angle of [-0.88, 0, 0.93]) {
-    const reach = angle === 0 ? 1 : 0.76;
-    function point(t: number, edge: number) {
-      const width = 0.06 + 0.36 * Math.sin(Math.PI * t ** 1.35) ** 0.58;
-      const x = edge * width, y = t * reach;
-      const z = 0.068 * t - 0.024 * t * t + edge * width * angle * 0.015;
-      return new T.Vector3(x * Math.cos(angle) + y * Math.sin(angle), y * Math.cos(angle) - x * Math.sin(angle), z);
-    }
-    // Three strips per leaf: the two hedges already carry thousands of instances.
-    for (let k = 0; k < 3; k++) {
-      const t = k / 3, u = (k + 1) / 3;
-      const tone = (0.53 + 0.75 * t) * (angle === 0 ? 1 : 0.81);
-      blades.quad(xyz(point(t, -1)), xyz(point(t, 1)), xyz(point(u, 1)), xyz(point(u, -1)),
-        0, 0, { color: [tone * 1.13, tone, tone * 0.68] });
-    }
-  }
-  return blades.build();
+// IMG_2642 at the kerb, IMG_2645 and 3033 from the lawn. One broad,
+// cupped leaf per shoot. The instance scales x/y but z is in metres.
+function gateLeaf() {
+  const leaf = new T.BufferGeometry();
+  leaf.setAttribute("position", new T.Float32BufferAttribute([
+    0, 0, 0, 0.61, 0.53, 0.039, 0.32, 0.94, 0.046,
+    -0.25, 1, 0.044, -0.62, 0.62, 0.036,
+  ], 3));
+  leaf.setAttribute("color", new T.Float32BufferAttribute([
+    0.48, 0.44, 0.32, 0.84, 0.77, 0.56, 1.21, 1.09, 0.78,
+    1.15, 1.04, 0.73, 0.76, 0.69, 0.49,
+  ], 3));
+  leaf.setIndex([0, 1, 2, 0, 2, 3, 0, 3, 4]);
+  leaf.computeVertexNormals();
+  return leaf;
 }
 
 /** A coat of glossy leaves over the points `surface` picks, round a dark core. */
@@ -97,7 +92,7 @@ function leafy(core: T.BufferGeometry | null, count: number, rng: () => number, 
   const leaf = new T.BufferGeometry();
   leaf.setAttribute("position", new T.Float32BufferAttribute([0, 0, 0, 0.5, 0.45, 0.1, 0, 1, 0.04, 0, 0, 0, 0, 1, 0.04, -0.5, 0.45, 0.1], 3));
   leaf.computeVertexNormals();
-  const leaves = new T.InstancedMesh(gate ? gateLeafFan() : leaf,
+  const leaves = new T.InstancedMesh(gate ? gateLeaf() : leaf,
     new T.MeshStandardMaterial({ roughness: gate ? 0.4 : 0.55, side: T.DoubleSide, vertexColors: gate }), count);
   for (let i = 0; i < count; i++) {
     const { at, n } = surface(), petal = !!flower && n.y > -0.1 && rng() < petals;
@@ -124,7 +119,10 @@ function clipped(length: number, depth: number, height: number, seed: number, ga
     [length * depth, (u, v) => new T.Vector3(u * a, height, (v * 2 - 1) * b), new T.Vector3(0, 1, 0)],
   ];
   const total = faces.reduce((n, f) => n + f[0], 0);
-  return leafy(new T.BoxGeometry(length - 0.1, height - 0.05, depth - 0.1).translate(0, (height - 0.05) / 2, 0), Math.round(total * 620), rng, () => {
+  // Three triangles per gate leaf at two thirds density keeps the
+  // original two-triangle coat budget on each clipped face.
+  const count = Math.round(total * 620);
+  return leafy(new T.BoxGeometry(length - 0.1, height - 0.05, depth - 0.1).translate(0, (height - 0.05) / 2, 0), gate ? Math.floor(count * 2 / 3) : count, rng, () => {
     let pick = rng() * total;
     const f = faces.find((x) => (pick -= x[0]) <= 0) ?? faces[4];
     return { at: f[1](rng() * 2 - 1, rng()), n: f[2].clone() };
