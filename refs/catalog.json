@@ -19290,7 +19290,10 @@
    "altitude": 7.1,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "alberto_passage.json:calle-alberto-22-40-porch",
+   "alberto_passage.json:calle-alberto-22-40-route"
+  ],
   "looksAt": [
    -113.0,
    49.0

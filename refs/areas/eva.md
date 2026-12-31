@@ -54,8 +54,10 @@ graph LR
   A["Calle Eva"]
   A --> F0["Calle Alberto 22-40 · covered porch off Calle Eva east · unreviewed"]
   F0 --> PIMG_2792_jpg(["IMG_2792"])
+  F0 --> PIMG_2793_jpg(["IMG_2793"])
   A --> F1["Calle Alberto 22-40 · likely passage to the inner courtyard · unreviewed"]
   F1 --> PIMG_2792_jpg(["IMG_2792"])
+  F1 --> PIMG_2793_jpg(["IMG_2793"])
   A --> F2["Eva east · corner and garden fronts behind the first bench · unreviewed"]
   F2 --> PIMG_2731_jpg(["IMG_2731"])
   F2 --> PIMG_2732_jpg(["IMG_2732"])
@@ -141,7 +143,7 @@ graph LR
 
 | Feature | Placement | Photo diagnostics | Blockers |
 | --- | --- | --- | --- |
-| `alberto_passage.json:calle-alberto-22-40-porch` | unreviewed | matches | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `alberto_passage.json:calle-alberto-22-40-porch` | unreviewed | incomplete | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `alberto_passage.json:calle-alberto-22-40-route` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `eva_bench_fronts.json:eva-bench-gardens` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `eva_bench_fronts.json:eva-bench-sightline` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
@@ -198,6 +200,7 @@ Renders from each photo's camera compared with the photo (`data/photo_checks.jso
 | [IMG_2703.jpg](../../public/photos-ref/IMG_2703.jpg) | ground | layout, materials, planting | Eva west footpath beside the Dali road, looking north **Note:** Altitude reads above 9 m, but the picture is at eye level on the lane (GPS height noise). _Used by: eva_west_frontages.json:eva-west-frontages, door_sills.json:dali-footpath-kerb, plain_fronts.json:dali-marta-west-face._ |
 | [IMG_2785.jpg](../../public/photos-ref/IMG_2785.jpg) | ground | layout, materials, planting | Calle Eva east: octagonal paving between hedged planters _Used by: eva_east_fronts.json:eva-58, eva_bench_fronts.json:eva-bench-gardens, eva_bench_fronts.json:eva-bench-window._ |
 | [IMG_2792.jpg](../../public/photos-ref/IMG_2792.jpg) | ground | facades, layout, levels, materials, signage | Passage mouth with a CALLE ALBERTO 22-40 sign **Looks at:** The CALLE ALBERTO 22 40 covered porch: arch, red studded ramp, tiled step, plaque and AGUA POTABLE hatch on the back wall. **Note:** Pin (+/-4.7 m) is just east of registry block 6265601UF1366N_part1, facing the only recess in its facade (3.1 m wide, 1 m deep); the porch is built there. The plaque names houses 22-40 of Calle Alberto, reached through this porch off Calle Eva east, so the map's Calle Alberto label in the north lanes covers at most part of the street. _Used by: alberto_passage.json:calle-alberto-22-40-porch, alberto_passage.json:calle-alberto-22-40-route._ |
+| [IMG_2793.jpg](../../public/photos-ref/IMG_2793.jpg) | ground | layout, facades, materials, levels, signage | Inside the CALLE ALBERTO 22 40 covered passage looking through to the garden arch **Looks at:** The CALLE ALBERTO 22 40 covered passage looking west-south-west from its ramp and plaque through the far arch to the garden path beyond. _Used by: alberto_passage.json:calle-alberto-22-40-porch, alberto_passage.json:calle-alberto-22-40-route._ |
 | [IMG_2731.jpg](../../public/photos-ref/IMG_2731.jpg) | ground | layout, materials, facades, planting | Calle Eva east: octagonal tiles, white wall with arched hood and strelitzia **Looks at:** Calle Eva east looking west-south-west toward the Teodoro Rojo junction. _Used by: eva_bench_fronts.json:eva-bench-gardens, eva_bench_fronts.json:eva-bench-window._ |
 | [IMG_2340.jpg](../../public/photos-ref/IMG_2340.jpg) | ground | layout, facades, signage | Calle Eva: east gateway into the middle pool courtyard **Looks at:** Middle pool east gateway from Calle Eva, open iron leaf and notices. **Note:** The middle pool east gate from Calle Eva; IMG_2244 shows it from inside. Subject reviewed from pixels 2026-11-13; look-at marker is approximate, not a solved camera or measured fitting anchor. _Used by: middle_pool.json:middle-pool-east-gateway, eva_east_fronts.json:eva-east-gate-view._ |
 | [IMG_2676.jpg](../../public/photos-ref/IMG_2676.jpg) | ground | layout, materials, planting | Terracotta path between hedge and lawn at the Teodoro Rojo end of Calle Eva **Looks at:** Eva tiled lane looking south-west: grey aggregate margins, white raised kerb and hedge on the left, lawn on the right. **Note:** Pin is at the NE corner by Teodoro Rojo; view runs SW along the path past the lawn toward the middle pool entrance gateway. _Used by: eva_lane.json:eva-lane-east, eva_lane.json:eva-lane-east-edges._ |
@@ -215,7 +218,6 @@ Renders from each photo's camera compared with the photo (`data/photo_checks.jso
 | [IMG_2339.jpg](../../public/photos-ref/IMG_2339.jpg) | ground | planting, materials | Calle Eva: walled lawn corner with espaliered bougainvillea **Looks at:** White-walled lawn corner northwest of middle pool east gateway; trained bougainvillea and green bollard. **Note:** Subject coordinate is an approximate photo-content interpretation, not a surveyed location. _Used by: eva_walled_lawn.json:eva-walled-lawn._ |
 | [IMG_2732.jpg](../../public/photos-ref/IMG_2732.jpg) | ground | layout, materials | Calle Eva east: bench, lantern and octagonal paving _Used by: eva_bench_fronts.json:eva-bench-gardens._ |
 | [IMG_2787.jpg](../../public/photos-ref/IMG_2787.jpg) | ground | planting, materials | Eva east: strelitzia and azulejo bench, closer _Used by: eva_bench_fronts.json:eva-bench-gardens._ |
-| [IMG_2793.jpg](../../public/photos-ref/IMG_2793.jpg) | ground | layout, facades, materials, levels, signage | Inside the CALLE ALBERTO 22 40 covered passage looking through to the garden arch **Looks at:** The CALLE ALBERTO 22 40 covered passage looking west-south-west from its ramp and plaque through the far arch to the garden path beyond. |
 | [IMG_2546.jpg](../../public/photos-ref/IMG_2546.jpg) | ground | layout, facades, planting, materials | Inner walk-through south end: lantern arch, monstera planting and inset tiles **Note:** Pin is +/-4.6 m in the block between Dali and the middle pool; area attribution (eva/south end) is inferred from the continuing bearing toward the Eva corner. |
 | [IMG_2557.jpg](../../public/photos-ref/IMG_2557.jpg) | ground | layout, materials, signage, facades | Arched covered passage with blue-and-white tiled floor and a 'CALLE MART...' sign **Note:** Street name is cut off, so which lane this is cannot be established. Pin altitude 9.3 m reads 'above ground', but the picture is clearly at floor level (GPS height noise). |
 | [IMG_2709.jpg](../../public/photos-ref/IMG_2709.jpg) | ground | layout, materials, levels, facades | Calle Eva west: porch with red ramp, tiles and middle pool gate ahead **Looks at:** Calle Eva west looking north-east past an arched porch and red studded ramp toward the middle pool south-west gateway. |
