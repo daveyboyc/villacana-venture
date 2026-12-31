@@ -56,7 +56,8 @@ function nearHall(B: Builders, lining: MeshBuilder) {
   fbox(B.coir, bay, doorFrom+.1, doorTo-.3, -.79, .79, threshold, threshold+.012);
   // The far end is unsolved. Terminate in shade beyond the doors, inside
   // the private mass, without creating an exit or exposing the court.
-  fbox(lining, bay, hallEnd, hallEnd+.04, -kit.half, kit.half, threshold, ceiling);
+  // Overlap the floor, sides and soffit so no light shows through the seams.
+  fbox(lining, bay, hallEnd, hallEnd+.04, -kit.half-.03, kit.half+.03, -.02, ceiling+.05);
 }
 
 export function elena25Mouth(B: Builders, group: THREE.Group) {
