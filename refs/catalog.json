@@ -382,7 +382,10 @@
   "citedBy": [
    "south_pool.json:south-pool-seaward-level",
    "plain_fronts.json:south-pool-front-west-sea-end",
-   "south_pool_fronts.json:west-sea-end"
+   "south_pool_fronts.json:west-sea-end",
+   "south_pool_showers.json:south-shower-north",
+   "south_pool_showers.json:south-shower-east",
+   "south_pool_showers.json:south-shower-west"
   ],
   "looksAt": [
    -88.4,
@@ -27836,10 +27839,12 @@
    "facades",
    "planting"
   ],
-  "sourceRevision": null,
+  "sourceRevision": "8d48694689fb8288cb7db88c83d41d29a2fe3410",
   "note": "Found on the web. Reference only, never publish.",
   "citedBy": [
-   "pool_decks.json:south-deck"
+   "pool_decks.json:south-deck",
+   "south_pool_showers.json:south-shower-north",
+   "south_pool_showers.json:south-shower-east"
   ]
  },
  {
@@ -27857,10 +27862,11 @@
    "layout",
    "view"
   ],
-  "sourceRevision": null,
+  "sourceRevision": "8d48694689fb8288cb7db88c83d41d29a2fe3410",
   "note": "Found on the web. Reference only, never publish.",
   "citedBy": [
-   "pool_decks.json:south-deck"
+   "pool_decks.json:south-deck",
+   "south_pool_showers.json:south-shower-west"
   ]
  },
  {

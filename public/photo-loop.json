@@ -1066,6 +1066,19 @@
      "state": "open"
     },
     {
+     "id": "photo-south-pool-shower-bases",
+     "area": "south-pool",
+     "kind": "photo",
+     "ask": "Photograph both sides of the entry ring and the west ring from inside and outside the deck. Include each complete post and foot, with tape distances to the ring post and nearest ladder or step socket. Measure rose height, reach and direction. Include the southern ring in the reverse view.",
+     "why": "Separate overlapping ring and shower silhouettes in IMG_2188 and check the three estimated socket positions and kit dimensions.",
+     "photoRequest": "south-pool-shower-bases",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
      "id": "photo-south-pool-west-roof-line",
      "area": "south-pool",
      "kind": "photo",
@@ -11297,6 +11310,19 @@
      "ask": "From the east lawn by the hatch, frame the entire shower shaft through the glass and include its foot, the nearest panel clamps, the vented pump cover and coping. Move several metres towards the entrance and repeat with the same landmarks visible.",
      "why": "The two roof images share a station. The recorded shower point intersects the cover and the alternative flange position is unverified.",
      "photoRequest": "north-pool-east-shower-foot",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-south-pool-shower-bases",
+     "area": "south-pool",
+     "kind": "photo",
+     "ask": "Photograph both sides of the entry ring and the west ring from inside and outside the deck. Include each complete post and foot, with tape distances to the ring post and nearest ladder or step socket. Measure rose height, reach and direction. Include the southern ring in the reverse view.",
+     "why": "Separate overlapping ring and shower silhouettes in IMG_2188 and check the three estimated socket positions and kit dimensions.",
+     "photoRequest": "south-pool-shower-bases",
      "status": "open",
      "sources": [],
      "features": [],
