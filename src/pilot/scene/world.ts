@@ -191,7 +191,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     },
     {
       id: "north-lanes-outdoors", offsetY: B0_OFFSET, standardMaterials: true,
-      async build(...args) { await (await import("../coverage/northLanes")).buildNorthOutdoors(...args, x3, gmat); },
+      async build(...args) { await (await import("../coverage/northLanes")).buildNorthOutdoors(...args, x3, gmat, world.terrainY!); },
     },
     ...houseBlockFamilies(southeastRow, gmat),
     pergolaFamily(M, gmat),

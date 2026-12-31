@@ -32,3 +32,5 @@ The setts now reach the public-side mouth without the first pass's aerial bleed.
 The first sign collision left a 0.16 m² pocket beside the camper arrow on the 40 cm survey. Its centre was 19 cm from the projecting board. The revised post and board clearance uses the existing 23 cm shoulder radius. The phone pass above predates this collision-only adjustment. The local regression rechecked the affected point and all six public starts afterwards.
 
 [Western approach](west.jpg) and [Bolivia return](return.jpg) from 764aef9 show nearby routes before the final apron adjustment. The [Base overview](base-whole.jpg) and [Afterlight overview](port-overview.jpg) are elevated inspection renders with different crops, not visitor starts. The terrain limits beyond the restaurant are visible from above. Check the actual approach with controls before passing the change.
+
+See [the current inventory and grounding repair](inventory.md) for matched captures, limitations and next work after the 9434dde review.

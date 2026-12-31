@@ -83,7 +83,7 @@ function northPlants(): Plant[] {
   return plants;
 }
 
-export async function buildNorthOutdoors(stage: Scene, solids: P2[][], shared: Set<object>, x3: Object3D, terrain: Material) {
+export async function buildNorthOutdoors(stage: Scene, solids: P2[][], shared: Set<object>, x3: Object3D, terrain: Material, terrainY: (x: number, z: number) => number) {
   // X3 already has the photographed Bolivia villa (IMG_3125/3129). Its arch,
   // balcony and wall overlap the Base storefront. Keep its frontage intact.
   const garden = new Group();
@@ -147,5 +147,5 @@ export async function buildNorthOutdoors(stage: Scene, solids: P2[][], shared: S
     }
     o.material = copies.get(original)!;
   });
-  await addGregorio(stage, shared, surfaces, plants.filter(p => p.source.startsWith("gregorio_")).map(p => p.at), solids);
+  await addGregorio(stage, shared, surfaces, plants.filter(p => p.source.startsWith("gregorio_")).map(p => p.at), solids, terrainY);
 }
