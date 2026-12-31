@@ -921,6 +921,44 @@ class PlacementPolicy(unittest.TestCase):
         for key in ('id', 'decision', 'was', 'now'):
             self.assertTrue(gate(claim={**estimate, key:'0'*64}), key)
 
+    def test_first_registration_covers_only_the_elena_25_tunnel(self):
+        from placement_verification import OWNER_ESTIMATES, owner_estimates
+        feature, decision = 'elena_25.json:elena-25-mouth', 'elena-25-mouth-837'
+        now = '77763a2285124fd98967985c10cf1c765249ef5030dca57c009b26953ac38242'
+        source = 'https://github.com/daveyboyc/villacana-venture/pull/837#issuecomment-8253607524'
+        self.assertEqual(OWNER_ESTIMATES[decision], {'source':source, 'changes':{feature:('new',now)}})
+        self.assertEqual([k for k,v in OWNER_ESTIMATES.items() if any(was=='new' for was,_ in v['changes'].values())], [decision])
+        root = Path(__file__).resolve().parents[1]
+        spec = json.loads((root/'data/placement_reviews.json').read_text())
+        record = next(r for r in spec['ownerEstimates'] if r['id'] == decision)
+        inventory = {feature:{'featureDigest':now}, 'sample.json:object':{'featureDigest':now}}
+        errors = []
+        estimate = owner_estimates(root, {'ownerEstimates':[record]}, inventory, errors)[feature]
+        self.assertEqual(errors, [])
+        # 'new' is refused in any other record or for any other feature, even if someone registers it.
+        for edit in ({'id':'other'}, {'features':{'sample.json:object':{'was':'new','now':now}}}):
+            other = {**record, **edit}
+            trusted = {other['id']:{'source':source,'changes':{f:(c['was'],c['now']) for f,c in other['features'].items()}}}
+            with patch.dict('placement_verification.OWNER_ESTIMATES', trusted):
+                errors = []
+                self.assertEqual(owner_estimates(root, {'ownerEstimates':[other]}, inventory, errors), {})
+                self.assertTrue(any('different digests' in e for e in errors), edit)
+        def state(digest):
+            return dict(featureDigest=digest, record={'w':digest}, basis='b', geometry={})
+        def gate(base=(), target=feature, digest=now, claim=estimate):
+            before = dict(nodes=[], modelFiles={}, modelOrder={}, modelState=dict(base))
+            node = dict(id='model:'+target, kind='model-feature', featureId=target,
+                        placement=dict(status='unreviewed', ownerEstimate=claim))
+            after = dict(nodes=[node], modelFiles={}, modelOrder={}, modelState={target:state(digest)})
+            return change_errors(before, after, ['data/elena_25.json'])
+        self.assertEqual(gate(), [])
+        self.assertTrue(gate({feature:state('0'*64)}))        # main already has it, so this is a later change
+        self.assertTrue(gate(target='sample.json:object'))    # another new feature
+        self.assertTrue(gate(digest='0'*64))                  # different measurements
+        self.assertTrue(gate(claim=None))
+        for key in ('id', 'decision', 'was', 'now'):
+            self.assertTrue(gate(claim={**estimate, key:'0'*64}), key)
+
     def test_gate_accepts_only_the_change_the_owner_estimated(self):
         def graph(digests,estimate=None):
             state={id:{'featureDigest':d,'record':{'w':d},'basis':'b','geometry':{}} for id,d in digests.items()}

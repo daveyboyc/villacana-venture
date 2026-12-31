@@ -1,0 +1,46 @@
+{
+  "id": "elena-25-passage-837",
+  "feature": "elena_25.json:elena-25-mouth",
+  "builderSession": "Claude Code builder of #837",
+  "scope": "private passage and two Elena-side gated patios, approved by the owner as an estimate",
+  "status": "awaiting-field-correction",
+  "base": "c223e554363cd1a7fa987489892aeb89eb9e9d09",
+  "was": "new",
+  "now": "77763a2285124fd98967985c10cf1c765249ef5030dca57c009b26953ac38242",
+  "modelDigest": "68e889e258a8e2a1d1f3884c3b98e48c668c1479a9595880bc8811adc82438ae",
+  "inputs": {
+    "data/elena_25.json": "fa99c187415d2b550ce20c217728e89d5f0dd87ea6d8dba6552d4160c7dc8750",
+    "src/pilot/scene/elena25.ts": "acba03380b006e69451233d3d456c78a104301620687cc4c1bd5c7b3647ef4d9"
+  },
+  "geometry": {
+    "points": [
+      [
+        -144.86102855947172,
+        70.37498396974533
+      ],
+      [
+        -143.66140522081508,
+        72.31387639722817
+      ]
+    ]
+  },
+  "basis": "Three marked views of the same generated infill (#722, #794, #836), a missing tunnel confirmed by David, and the 3.16 m east recess of 6265601UF1366N_part1. Metres along and east of the first elena-south segment. IMG_2508 matches the measured Elena 18-36 passage (IMG_2255, IMG_2202): recessed doors either side of a tall double door, a shuttered window, pendant, pebble mat, far arch, potted plants and twin gates. Reuse that layout. The far arch sits on the registry courtyard edge at offset 9.06 m. IMG_2508 (26 mm lens, 2.30 m far arch as scale) puts the twin gates at 16.9–18.2 m and the planted wall behind them at 22.4–25.3 m. The registry courtyard narrows at 14.1–18.6 m and is symmetrical about 23.05 m. David confirms from the aerial (31 December) one long passage from Elena to Alberto divided by four central gated patios. The two Elena-side patios are built up to the middle wall. The Alberto half stays with #670. Not surveyed. No visitor access.",
+  "comparison": "IMG_2508 gives the tiled floor, recessed and double doors, pendant, mat, name tiles, far arch, potted plants and twin gates. The build follows that order. Planting species and door colour are simplified.",
+  "limitations": "No solved cameras or taped dimensions. Depths, widths, door positions, patio division and planting are estimates. Alberto half not built. No public access. Preserve private collision and gap:elena-25-courtyard.",
+  "correctionRequest": "elena-25-from-lane",
+  "additionalRequest": "elena-25-far-end",
+  "openFindings": [],
+  "sources": {
+    "IMG_2507.jpg": {
+      "pixels": "2cb0d36044acd6f8cdc2ed414963897c41a451aeffa7e16fe1674b8362ccf9a5"
+    },
+    "IMG_2508.jpg": {
+      "pixels": "8e20f9b1ce52031baa89822bf87c43ad8e8ec4c2bfada5685446756c7842ae5b"
+    }
+  },
+  "cameraSnapshots": {
+    "IMG_2507.jpg": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738",
+    "IMG_2508.jpg": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+  },
+  "decision": "https://github.com/daveyboyc/villacana-venture/pull/837#issuecomment-8253607524"
+}

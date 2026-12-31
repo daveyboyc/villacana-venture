@@ -622,6 +622,27 @@
  ],
  "ownerEstimates": [
   {
+   "id": "elena-25-mouth-837",
+   "decision": {
+    "by": "David (project owner)",
+    "date": "2026-12-31",
+    "statement": "Yes, to: Do you approve the new Elena sign position and the Calle Alberto measurements? The other Elena 25 measurements were approved earlier the same day.",
+    "source": "https://github.com/daveyboyc/villacana-venture/pull/837#issuecomment-8253607524"
+   },
+   "author": "Claude Code builder of #837, continuing codex-837-elena-20261230-2252",
+   "basis": "IMG_2507 and IMG_2508 show the arch, recessed and double doors, far arch and twin gates. The layout follows the matching Elena 18-36 passage and the mapped courtyard of 6265601UF1366N_part1. Hall 8.18 m long, 3.10 m wide and 2.65 m high, far arch 2.30 m wide, twin gates 17.6 m and middle wall 23.05 m from the lane centre, wall 2.2 m high.",
+   "limitations": "Unverified placement. Neither photo is solved. Patio division, planting and divider are inferred. The two Alberto patios and the Alberto mouth are not built (#670). No visitor access.",
+   "evidence": "docs/reviews/elena-25-mouth/README.md",
+   "status": "awaiting-field-correction",
+   "correctionRequest": "elena-25-from-lane",
+   "features": {
+    "elena_25.json:elena-25-mouth": {
+     "was": "new",
+     "now": "77763a2285124fd98967985c10cf1c765249ef5030dca57c009b26953ac38242"
+    }
+   }
+  },
+  {
    "id": "south-gate-617",
    "decision": {
     "by": "David (project owner)",

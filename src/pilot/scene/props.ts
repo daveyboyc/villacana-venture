@@ -1,3 +1,4 @@
+import { elena25FarPots, elena25Pot, threshold } from "./elena25";
 import { addElenaPosts } from "./streetLanterns";
 import poolFronts from "../../../data/north_pool_frontages.json";
 import { northPatioY } from "./northPatios";
@@ -329,7 +330,7 @@ export function buildProps(M: Mats, archi: Architecture): Props {
       return s;
     }`,
   });
-  const pot = (x: number, y: number, z: number, big: boolean, flower: PlantBall["flower"] = "none", glazed = false, hallSide = 0) => {
+  const pot = (x: number, y: number, z: number, big: boolean, flower: PlantBall["flower"] = "none", glazed = false, hallSide = 0, ownLeaves = false) => {
     const m = hallSide ? new THREE.Mesh(hallPot, [hallClay, M.soil]) : new THREE.Mesh(glazed ? glazedPot : big ? potGeo : smallPot, glazed ? M.ceramicBlue : M.pot);
     if (hallSide && !big) m.scale.set(.66, .64, .66);
     m.position.set(x, y + (hallSide ? 0.012 * (big ? 1 : 0.7) : 0.03), z);
@@ -344,9 +345,14 @@ export function buildProps(M: Mats, archi: Architecture): Props {
     m.receiveShadow = true;
     group.add(m);
     const top = big ? 0.5 : glazed ? 0.55 : 0.31;
-    balls.push({ x, y: y + top + (hallSide && big ? 0.47 - hallSide * 0.055 : big ? 0.45 : 0.26), z, r: hallSide && big ? 0.46 : big ? 0.48 : 0.28, n: big ? 520 : 180, flower, hall: !!hallSide });
+    if (!ownLeaves) balls.push({ x, y: y + top + (hallSide && big ? 0.47 - hallSide * 0.055 : big ? 0.45 : 0.26), z, r: hallSide && big ? 0.46 : big ? 0.48 : 0.28, n: big ? 520 : 180, flower, hall: !!hallSide });
     obstacles.push({ x, z, r: big ? 0.38 : 0.25 });
   };
+  for (const side of [-1, 1]) {
+    const [x,z] = elena25Pot(side);
+    pot(x, threshold, z, true, "none", false, 0, true);
+  }
+  for (const [x,z] of elena25FarPots) pot(x, threshold, z, true, "none", false, 0, true);
   for (const c of [-1.0, 1.0]) {
     const [x, z] = toWorld(WALK, 8.25, c);
     pot(x, WALK_FLOOR, z, true, "none", false, c);
