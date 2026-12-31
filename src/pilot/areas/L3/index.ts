@@ -1,7 +1,10 @@
+import { arcadeReturns } from "./arcadeReturns";
 import { gardenFootprints, gardenObjects } from "./garden";
 import { MeshBuilder } from "../../util/mesh";
 import { tunnelSide } from "../../scene/tunnel";
-import { setSilviaPavingUvs, silviaPavingMaterial } from "../../../silvia-paving";
+import { arcadePanels, arcadePaving } from "./arcadeFloor";
+import { arcadeNotice } from "./arcadeNotice";
+import { setSilviaPavingUvs } from "../../../silvia-paving";
 import { shapeOf } from "../../../mesh-kit";
 import { tunnel } from "../../../tunnel-kit";
 import { borders } from "./planting";
@@ -20,6 +23,9 @@ import {
   DALI_SURFACE,
 } from "../../../door-sills";
 import { photoTexture, surfaceTexture, standardMaterial } from "../../../materials";
+import { addPoolFittings, kitModel } from "../../../pool-kit";
+import { showers } from "../../../../data/south_pool_showers.json";
+import { bindCoastMaterials } from "../P2/materials";
 import { poolLevelPoint } from "../../../pool-levels";
 import { outlineRing, surfaceGeometry, smoothLine } from "../../../smooth-path";
 import { tallPalm } from "../../../spiky-trees";
@@ -83,6 +89,38 @@ export function southGarden(map: Skeleton, inland: Height) {
     ],
   });
   const kit = buildPools(makeMats(), [south]);
+  // #624. The two entry posts overlap in the reverse view. The third
+  // stands beyond the west ladder. All three sit on the same dry apron.
+  const posts = new T.Group();
+  const places = showers.map(({ at: [x, z], yaw }) => {
+    // The flush footplate is 18 mm high. Use the widest upright
+    // collar (32 mm radius) with the same player margin as the rails.
+    kit.obstacles.push({ x, z, r: 0.032 });
+    return { x, y: 0, z, turn: T.MathUtils.degToRad(yaw) };
+  });
+  kit.group.add(posts);
+  // One physical assembly per socket. Bake the three GLB parts into
+  // post space, retaining the original steel, chrome and nozzle groups.
+  void kitModel("/models/pool/shower-post.glb").then(model => {
+    if (!model) {
+      addPoolFittings(posts, "shower-post", places, standardMaterial({ color: 0xbec4c7 }));
+    } else {
+      const parts: T.BufferGeometry[] = [];
+      const materials: T.Material[] = [];
+      model.traverse(part => {
+        if (!(part instanceof T.Mesh)) return;
+        parts.push(part.geometry.clone().applyMatrix4(part.matrixWorld));
+        materials.push(part.material.clone());
+      });
+      const batch = new T.InstancedMesh(mergeGeometries(parts, true)!, materials, places.length);
+      batch.name = "pool-fitting:shower-post";
+      batch.castShadow = batch.receiveShadow = true;
+      places.forEach(({ x, z, turn }, i) =>
+        batch.setMatrixAt(i, new T.Matrix4().makeRotationY(turn).setPosition(x, 0, z)));
+      posts.add(batch);
+    }
+    bindCoastMaterials(posts);
+  });
   const deckY = inland(...south.centre);
   // The ramp stands on the same visible Dalí surface as the asphalt it meets, as it does in the 3D model (IMG_2985-86).
   const foot = approachBase() + DALI_SURFACE;
@@ -202,7 +240,7 @@ export function southGarden(map: Skeleton, inland: Height) {
       color: 0x879d56,
       roughness: 1,
     });
-    const add = (name: string, geo: T.BufferGeometry, m: T.Material) => {
+    const add = (name: string, geo: T.BufferGeometry, m: T.Material | T.Material[]) => {
       const mesh = new T.Mesh(geo, m);
       mesh.name = name;
       mesh.receiveShadow = true;
@@ -257,9 +295,10 @@ export function southGarden(map: Skeleton, inland: Height) {
       return s > L ? apron(s, q) : arcade(s);
     };
     // Continue the same tile grid into the open court, under the side reveals.
+    const panels = arcadePanels(ground, local);
     const tiles = surfaceGeometry(
       [
-        [passageRect(0, L, -H, H)],
+        [passageRect(0, L, -H, H), ...panels.holes],
         [passageRect(6.8, 13.6, -3.35, -H)],
         [passageRect(6.8, 13.6, H, 2.35)],
       ],
@@ -271,7 +310,9 @@ export function southGarden(map: Skeleton, inland: Height) {
       const [s,q] = local(x,z);
       return [q+H,s];
     });
-    add("arcade-tiles", tiles, silviaPavingMaterial());
+    // Keep a single continuous floor for walk rays, with two material groups.
+    add("arcade-tiles", mergeGeometries([tiles, panels.geometry], true)!,
+      [arcadePaving(), panels.material]);
     const throat = [passageAt(L - 0.008, -1.2), passageAt(L + 3.45, -1.2),
       fan[0][0], walls[wall][0], passageAt(L + 3.45, 1.2), passageAt(L - 0.008, 1.2)];
     const flags = [surfaceGeometry([[throat]], ground, 0, 3),
@@ -319,7 +360,9 @@ export function southGarden(map: Skeleton, inland: Height) {
       for (let i = 0; i < pos.count; i++)
         pos.setY(i, pos.getY(i) + base(pos.getX(i), pos.getZ(i)) - sunk);
       geo.computeVertexNormals();
-      add("rounded-return", geo, plaster).castShadow = true;
+      const wall = add("rounded-return", geo, plaster);
+      wall.castShadow = true;
+      return wall;
     }
     for (const sign of [-1, 1])
       edge(
@@ -338,8 +381,11 @@ export function southGarden(map: Skeleton, inland: Height) {
       const run = kerb.offsets.map(([d, q]) => passageAt(L + d, sign * q));
       edge(smoothLine([...run, end]), kerb.width, kerb.height, ground);
     }
-    for (const [i, line] of walls.entries())
-      edge(smoothLine(line), i === plan.arcadeBed.wall ? 0.44 : 0.63, 0.37, inland);
+    for (const [i, line] of walls.entries()) {
+      const bed = i === plan.arcadeBed.wall;
+      const wall = edge(smoothLine(line), bed ? 0.44 : 0.63, 0.37, inland);
+      if (bed) stage.add(arcadeNotice(wall));
+    }
     for (const line of paths)
       add(
         "garden-path",
@@ -411,11 +457,7 @@ export function southGarden(map: Skeleton, inland: Height) {
       box.rotation.y = Math.atan2(-approach.outward[0], -approach.outward[1]);
       box.castShadow = true;
     }
-    for (const s of [3.4, 17]) {
-      fitting(s, 0, 2.3, 0.16, 0.22, 0.16, dark);
-      fitting(s, 0, 2.49, 0.028, 0.22, 0.028, dark);
-      fitting(s, 0, 2.4, 0.23, 0.044, 0.23, dark);
-    }
+    stage.add(arcadeReturns(arcade, arcadeGroup.position.y));
     fitting(-0.16, 0, 4.23, 3.18, 1.64, 0.24, plaster);
     for (const q of [-0.98, 0, 0.98])
       fitting(-0.3, q, 4.23, 0.95, 1.36, 0.09, dark);

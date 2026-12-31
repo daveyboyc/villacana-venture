@@ -2,6 +2,7 @@ import { Group, Material, Mesh, Vector3 } from "three";
 import clipping, { type MultiPolygon, type Polygon } from "polygon-clipping";
 import data from "./patioPlan";
 import { gradeSurface } from "./gateGrade";
+import { rampBeds } from "./rampBeds";
 import { northBed, northGarden, northHedges, northLawn, northPathRings, northPatio } from "./northGarden";
 import { pilotMaterial } from "../../render/materials/common";
 import { stoneGLSL } from "../../render/materials/paving";
@@ -328,6 +329,7 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 wn){
     mesh.receiveShadow = true;
     group.add(mesh);
   };
+  rampBeds(group, M, white, soil, pebble);
   add("tiles", tiles, M.terracotta, false);
   add("stone", stone, patioStone(), false);
   add("lawns", turf, M.lawn, false);

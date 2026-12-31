@@ -919,7 +919,7 @@
     "generated": 27
    },
    "placement": {
-    "features": 59,
+    "features": 66,
     "verified": 0,
     "disputed": 2
    },
@@ -935,7 +935,7 @@
    },
    "confidence": {
     "photographed": 0,
-    "estimated": 59,
+    "estimated": 66,
     "inferred": 0,
     "registry": 0,
     "gaps": 1
@@ -945,9 +945,9 @@
     "Footprints: one house, too few to fit against the survey.",
     "Photos: 26, 23 placed; 7 cameras solved, 1 station holding.",
     "Facades: 0 of 27 kit parts traced from photos.",
-    "How sure: 0 photographed, 59 estimated, 0 inferred, 1 known gap.",
-    "Placement: 0 of 59 features verified.",
-    "Model loop: 0 tracked findings accepted, 3 still open; 8 evidence requests. This is not whole-area acceptance."
+    "How sure: 0 photographed, 66 estimated, 0 inferred, 1 known gap.",
+    "Placement: 0 of 66 features verified.",
+    "Model loop: 0 tracked findings accepted, 3 still open; 12 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
@@ -965,6 +965,58 @@
       "ask": "Walk the lane from the middle pool's south gate to the south pool: one photo at every step, ramp or drain, pointing along the lane.",
       "why": "levels item south-lawn-over-paseo: whether the south pool sits lower",
       "photoRequest": "south-lane-walk",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     },
+     {
+      "id": "photo-south-pool-arcade-margins",
+      "area": "south-pool",
+      "kind": "photo",
+      "ask": "Photograph both court arch returns, the low planters beside each timber door and the end of each bed at the gate with a scale. Measure bed width, stations from the Dalí threshold and the drop of both pendant lanterns.",
+      "why": "IMG_2639, IMG_2641, IMG_2979 and IMG_2980 leave return lengths, sill depths and lamp heights uncertain.",
+      "photoRequest": "south-pool-arcade-margins",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     },
+     {
+      "id": "photo-south-pool-arcade-inlays",
+      "area": "south-pool",
+      "kind": "photo",
+      "ask": "Photograph each of the three pebble squares straight down including its clay frame and a tape. Measure both sides and the distance from each centre to the Dalí threshold. Include each neighbouring arch in a second frame.",
+      "why": "Resolve motif, wear, dimensions and spacing in IMG_2639, IMG_2640, IMG_2979, IMG_2980 and IMG_2983.",
+      "photoRequest": "south-pool-arcade-inlays",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     },
+     {
+      "id": "photo-south-pool-arcade-notice",
+      "area": "south-pool",
+      "kind": "photo",
+      "ask": "Take a straight-on and a side view of the flowerbed notice at the steps. Include the complete mount and a scale, its angle to the wall and the offset to the lowest step corner.",
+      "why": "IMG_2645 and IMG_3033 leave lettering, mounting details and angle uncertain.",
+      "photoRequest": "south-pool-arcade-notice",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     },
+     {
+      "id": "photo-south-pool-shower-bases",
+      "area": "south-pool",
+      "kind": "photo",
+      "ask": "Photograph both sides of the entry ring and the west ring from inside and outside the deck. Include each complete post and foot, with tape distances to the ring post and nearest ladder or step socket. Measure rose height, reach and direction. Include the southern ring in the reverse view.",
+      "why": "Separate overlapping ring and shower silhouettes in IMG_2188 and check the three estimated socket positions and kit dimensions.",
+      "photoRequest": "south-pool-shower-bases",
       "status": "open",
       "sources": [],
       "features": [],
@@ -1067,7 +1119,7 @@
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 8 spots",
+    "headline": "Photos needed: 12 spots",
     "requests": [
      {
       "id": "south-lane-walk",
@@ -1081,6 +1133,54 @@
       ],
       "ask": "Walk the lane from the middle pool's south gate to the south pool: one photo at every step, ramp or drain, pointing along the lane.",
       "why": "levels item south-lawn-over-paseo: whether the south pool sits lower",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "south-pool-arcade-inlays",
+      "at": [
+       -105.52,
+       207.01
+      ],
+      "look": [
+       -98.92,
+       202.86
+      ],
+      "ask": "Photograph each of the three pebble squares straight down including its clay frame and a tape. Measure both sides and the distance from each centre to the Dalí threshold. Include each neighbouring arch in a second frame.",
+      "why": "Resolve motif, wear, dimensions and spacing in IMG_2639, IMG_2640, IMG_2979, IMG_2980 and IMG_2983.",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "south-pool-arcade-margins",
+      "at": [
+       -105.52,
+       207.01
+      ],
+      "look": [
+       -98.92,
+       202.86
+      ],
+      "ask": "Photograph both court arch returns, the low planters beside each timber door and the end of each bed at the gate with a scale. Measure bed width, stations from the Dalí threshold and the drop of both pendant lanterns.",
+      "why": "IMG_2639, IMG_2641, IMG_2979 and IMG_2980 leave return lengths, sill depths and lamp heights uncertain.",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "south-pool-arcade-notice",
+      "at": [
+       -83.8,
+       197.42
+      ],
+      "look": [
+       -85.35,
+       199.585
+      ],
+      "ask": "Take a straight-on and a side view of the flowerbed notice at the steps. Include the complete mount and a scale, its angle to the wall and the offset to the lowest step corner.",
+      "why": "IMG_2645 and IMG_3033 leave lettering, mounting details and angle uncertain.",
       "priority": 2,
       "state": "open",
       "photos": []
@@ -1161,6 +1261,22 @@
       ],
       "ask": "Look along the fence towards the turret. Include the yucca roots, hedge, chair, lamp and terrace, then look back from the turret. Show the fence height and the drop to the paseo with a tape.",
       "why": "Check root and furniture setbacks and the height of the lawn above the paseo.",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "south-pool-shower-bases",
+      "at": [
+       -88,
+       183
+      ],
+      "look": [
+       -85,
+       185
+      ],
+      "ask": "Photograph both sides of the entry ring and the west ring from inside and outside the deck. Include each complete post and foot, with tape distances to the ring post and nearest ladder or step socket. Measure rose height, reach and direction. Include the southern ring in the reverse view.",
+      "why": "Separate overlapping ring and shower silhouettes in IMG_2188 and check the three estimated socket positions and kit dimensions.",
       "priority": 2,
       "state": "open",
       "photos": []
@@ -2637,7 +2753,7 @@
     "generated": 127
    },
    "placement": {
-    "features": 63,
+    "features": 62,
     "verified": 0,
     "disputed": 3
    },
@@ -2686,7 +2802,7 @@
    },
    "confidence": {
     "photographed": 21,
-    "estimated": 27,
+    "estimated": 26,
     "inferred": 15,
     "registry": 0,
     "gaps": 2
@@ -2696,8 +2812,8 @@
     "Footprints: 95% stand on surveyed roof; best fit moves them 1.3 m.",
     "Photos: 68, 68 placed; no camera solved.",
     "Facades: 0 of 127 kit parts traced from photos.",
-    "How sure: 21 photographed, 27 estimated, 15 inferred, 2 known gaps.",
-    "Placement: 0 of 63 features verified, 8 open discrepancies.",
+    "How sure: 21 photographed, 26 estimated, 15 inferred, 2 known gaps.",
+    "Placement: 0 of 62 features verified, 8 open discrepancies.",
     "Model loop: 0 tracked findings accepted, 1 still open; 4 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
@@ -4209,7 +4325,7 @@
     "generated": 597
    },
    "placement": {
-    "features": 22,
+    "features": 23,
     "verified": 0,
     "disputed": 3
    },
@@ -4242,7 +4358,7 @@
    },
    "confidence": {
     "photographed": 0,
-    "estimated": 18,
+    "estimated": 19,
     "inferred": 4,
     "registry": 0,
     "gaps": 6
@@ -4252,8 +4368,8 @@
     "Footprints: 84% stand on surveyed roof; best fit moves them 1.6 m.",
     "Photos: 159, 159 placed; 1 cameras solved, none holding.",
     "Facades: 0 of 597 kit parts traced from photos.",
-    "How sure: 0 photographed, 18 estimated, 4 inferred, 6 known gaps.",
-    "Placement: 0 of 22 features verified, 4 open discrepancies.",
+    "How sure: 0 photographed, 19 estimated, 4 inferred, 6 known gaps.",
+    "Placement: 0 of 23 features verified, 4 open discrepancies.",
     "Model loop: 0 tracked findings accepted, 1 still open; 17 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
@@ -5248,7 +5364,7 @@
     "generated": 2452
    },
    "placement": {
-    "features": 812,
+    "features": 819,
     "verified": 0,
     "disputed": 87
    },
@@ -5557,7 +5673,7 @@
    },
    "confidence": {
     "photographed": 128,
-    "estimated": 375,
+    "estimated": 382,
     "inferred": 77,
     "registry": 228,
     "gaps": 61
@@ -5567,9 +5683,9 @@
     "Footprints: 82% stand on surveyed roof; best fit moves them 1.3 m.",
     "Photos: 662, 642 placed; 29 cameras solved, 17 stations holding.",
     "Facades: 30 of 2482 kit parts traced from photos.",
-    "How sure: 128 photographed, 375 estimated, 77 inferred, 61 known gaps.",
-    "Placement: 0 of 812 features verified, 73 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 63 still open; 112 evidence requests. This is not whole-area acceptance."
+    "How sure: 128 photographed, 382 estimated, 77 inferred, 61 known gaps.",
+    "Placement: 0 of 819 features verified, 73 open discrepancies.",
+    "Model loop: 0 tracked findings accepted, 63 still open; 116 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
@@ -7008,6 +7124,58 @@
       "state": "open"
      },
      {
+      "id": "photo-south-pool-arcade-margins",
+      "area": "south-pool",
+      "kind": "photo",
+      "ask": "Photograph both court arch returns, the low planters beside each timber door and the end of each bed at the gate with a scale. Measure bed width, stations from the Dalí threshold and the drop of both pendant lanterns.",
+      "why": "IMG_2639, IMG_2641, IMG_2979 and IMG_2980 leave return lengths, sill depths and lamp heights uncertain.",
+      "photoRequest": "south-pool-arcade-margins",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     },
+     {
+      "id": "photo-south-pool-arcade-inlays",
+      "area": "south-pool",
+      "kind": "photo",
+      "ask": "Photograph each of the three pebble squares straight down including its clay frame and a tape. Measure both sides and the distance from each centre to the Dalí threshold. Include each neighbouring arch in a second frame.",
+      "why": "Resolve motif, wear, dimensions and spacing in IMG_2639, IMG_2640, IMG_2979, IMG_2980 and IMG_2983.",
+      "photoRequest": "south-pool-arcade-inlays",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     },
+     {
+      "id": "photo-south-pool-arcade-notice",
+      "area": "south-pool",
+      "kind": "photo",
+      "ask": "Take a straight-on and a side view of the flowerbed notice at the steps. Include the complete mount and a scale, its angle to the wall and the offset to the lowest step corner.",
+      "why": "IMG_2645 and IMG_3033 leave lettering, mounting details and angle uncertain.",
+      "photoRequest": "south-pool-arcade-notice",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     },
+     {
+      "id": "photo-south-pool-shower-bases",
+      "area": "south-pool",
+      "kind": "photo",
+      "ask": "Photograph both sides of the entry ring and the west ring from inside and outside the deck. Include each complete post and foot, with tape distances to the ring post and nearest ladder or step socket. Measure rose height, reach and direction. Include the southern ring in the reverse view.",
+      "why": "Separate overlapping ring and shower silhouettes in IMG_2188 and check the three estimated socket positions and kit dimensions.",
+      "photoRequest": "south-pool-shower-bases",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     },
+     {
       "id": "photo-south-pool-west-roof-line",
       "area": "south-pool",
       "kind": "photo",
@@ -7220,7 +7388,7 @@
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 97 spots",
+    "headline": "Photos needed: 101 spots",
     "requests": [
      {
       "id": "alberto",
@@ -8551,6 +8719,54 @@
       "photos": []
      },
      {
+      "id": "south-pool-arcade-inlays",
+      "at": [
+       -105.52,
+       207.01
+      ],
+      "look": [
+       -98.92,
+       202.86
+      ],
+      "ask": "Photograph each of the three pebble squares straight down including its clay frame and a tape. Measure both sides and the distance from each centre to the Dalí threshold. Include each neighbouring arch in a second frame.",
+      "why": "Resolve motif, wear, dimensions and spacing in IMG_2639, IMG_2640, IMG_2979, IMG_2980 and IMG_2983.",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "south-pool-arcade-margins",
+      "at": [
+       -105.52,
+       207.01
+      ],
+      "look": [
+       -98.92,
+       202.86
+      ],
+      "ask": "Photograph both court arch returns, the low planters beside each timber door and the end of each bed at the gate with a scale. Measure bed width, stations from the Dalí threshold and the drop of both pendant lanterns.",
+      "why": "IMG_2639, IMG_2641, IMG_2979 and IMG_2980 leave return lengths, sill depths and lamp heights uncertain.",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "south-pool-arcade-notice",
+      "at": [
+       -83.8,
+       197.42
+      ],
+      "look": [
+       -85.35,
+       199.585
+      ],
+      "ask": "Take a straight-on and a side view of the flowerbed notice at the steps. Include the complete mount and a scale, its angle to the wall and the offset to the lowest step corner.",
+      "why": "IMG_2645 and IMG_3033 leave lettering, mounting details and angle uncertain.",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
       "id": "south-pool-corner-terrace",
       "at": [
        -76.5,
@@ -8626,6 +8842,22 @@
       ],
       "ask": "Look along the fence towards the turret. Include the yucca roots, hedge, chair, lamp and terrace, then look back from the turret. Show the fence height and the drop to the paseo with a tape.",
       "why": "Check root and furniture setbacks and the height of the lawn above the paseo.",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "south-pool-shower-bases",
+      "at": [
+       -88,
+       183
+      ],
+      "look": [
+       -85,
+       185
+      ],
+      "ask": "Photograph both sides of the entry ring and the west ring from inside and outside the deck. Include each complete post and foot, with tape distances to the ring post and nearest ladder or step socket. Measure rose height, reach and direction. Include the southern ring in the reverse view.",
+      "why": "Separate overlapping ring and shower silhouettes in IMG_2188 and check the three estimated socket positions and kit dimensions.",
       "priority": 2,
       "state": "open",
       "photos": []

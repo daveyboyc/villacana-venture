@@ -334,15 +334,6 @@ graph LR
   F61 --> PIMG_2294_jpg(["IMG_2294"])
   F61 --> PIMG_2295_jpg(["IMG_2295"])
   F61 --> PIMG_2984_jpg(["IMG_2984"])
-  A --> F62["Calle de Jorge 39–67 passage, from the south-pool lawn into Pintor Dalí · unreviewed"]
-  F62 --> PIMG_2283_jpg(["IMG_2283"])
-  F62 --> PIMG_2294_jpg(["IMG_2294"])
-  F62 --> PIMG_2295_jpg(["IMG_2295"])
-  F62 --> PIMG_2639_jpg(["IMG_2639"])
-  F62 --> PIMG_2640_jpg(["IMG_2640"])
-  F62 --> PIMG_2641_jpg(["IMG_2641"])
-  F62 --> PIMG_2642_jpg(["IMG_2642"])
-  F62 --> PIMG_2645_jpg(["IMG_2645"])
 ```
 
 ## Placement evidence
@@ -413,7 +404,6 @@ graph LR
 | `plain_fronts.json:dali-patricia-jorge-west-face` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `plain_fronts.json:dali-south-arch-flanks` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `plain_fronts.json:dali-south-arch-recess` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
-| `south_pool_passage.json:south-pool-dali-passage` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 
 ## Photo checks
 
@@ -491,12 +481,12 @@ Renders from each photo's camera compared with the photo (`data/photo_checks.jso
 | [IMG_2551.jpg](../../public/photos-ref/IMG_2551.jpg) | ground | layout, materials, signage, planting | Calle Eva west footpath at the Dali end, terracotta path beside a lawn island **Looks at:** Eva west stretch looking south-west to the Dali car park: kerbed bed left, kerbed lawn island and lantern right. **Note:** Pin is at the Eva/Dali junction. _Used by: eva_lane.json:eva-lane-west, eva_lane.json:eva-lane-west-edges, eva_west_frontages.json:eva-west-frontages._ |
 | [IMG_2552.jpg](../../public/photos-ref/IMG_2552.jpg) | ground | layout, materials, levels | Curved kerbed footpath meeting the Dali car park aisle **Looks at:** Eva west end: the tiled path curving onto the Dali footpath between white kerbs, slot drain, lawn and lantern. _Used by: eva_lane.json:eva-lane-west, eva_lane.json:eva-lane-west-edges, eva_west_frontages.json:eva-west-frontages._ |
 | [IMG_2703.jpg](../../public/photos-ref/IMG_2703.jpg) | ground | layout, materials, planting | Eva west footpath beside the Dali road, looking north **Note:** Altitude reads above 9 m, but the picture is at eye level on the lane (GPS height noise). _Used by: eva_west_frontages.json:eva-west-frontages, door_sills.json:dali-footpath-kerb, plain_fronts.json:dali-marta-west-face._ |
+| [IMG_2983.jpg](../../public/photos-ref/IMG_2983.jpg) | ground | layout, materials, facades | Arcade west half: covered tiled walk to the arch onto Pintor Dalí **Looks at:** west half of the Calle de Jorge 39-67 arcade toward the Pintor Dalí arch. _Used by: south_pool_passage.json:south-pool-dali-passage, door_sills.json:dali-south-arch-approach, south_pool_arcade_floor.json:arcade-dali-flower._ |
 | [IMG_2468.jpg](../../public/photos-ref/IMG_2468.jpg) | ground | layout, facades, planting | Cervantes west end: arcaded porch on the left, dracaena and shrub bed on the right **Looks at:** West end of the lane towards Dali. **Note:** Pin (-167.1, 65.2) +-2.3 m. The arch is the mouth of the south-side covered passage seen in IMG_2288/2469. looksAt estimated 20 m along heading 242. _Used by: lane_walls.json:cervantes-north-garden-wall-west, cervantes_lane_edges.json:cervantes-north-bed-west._ |
 | [IMG_2638.jpg](../../public/photos-ref/IMG_2638.jpg) | ground | layout, levels, materials | Paseo wall end and kerbed junction near Dali car park _Used by: dali_coastal_patios.json:dali-south-seaward-lawn, dali_coastal_patios.json:dali-coastal-garden-end-wall._ |
 | [IMG_2704.jpg](../../public/photos-ref/IMG_2704.jpg) | ground | layout, materials, planting | Eva west footpath with kerbed grass strip, looking north **Note:** Altitude reads above 9 m, but the picture is at eye level on the lane (GPS height noise). _Used by: eva_west_frontages.json:eva-west-frontages, door_sills.json:dali-footpath-kerb._ |
 | [IMG_3087.jpg](../../public/photos-ref/IMG_3087.jpg) | ground | layout, planting, materials | Raised white planter on the north side of the Cervantes apron, with fan palms **Looks at:** raised planter at the Cervantes apron. _Used by: dali_strip_levels.json:dali-north-lawn-bed, dali_strip_levels.json:dali-apron-bed-pier._ |
 | [IMG_3088.jpg](../../public/photos-ref/IMG_3088.jpg) | ground | planting, layout | Cervantes apron looking west onto Pintor Dalí: fan palms in the raised planter, ivy hedge **Looks at:** fan palm clump in the apron planter. _Used by: dali_strip_levels.json:dali-north-lawn-bed, dali_strip_levels.json:dali-south-lawn-kerb._ |
-| [IMG_2983.jpg](../../public/photos-ref/IMG_2983.jpg) | ground | layout, materials, facades | Arcade west half: covered tiled walk to the arch onto Pintor Dalí **Looks at:** west half of the Calle de Jorge 39-67 arcade toward the Pintor Dalí arch. _Used by: door_sills.json:dali-south-arch-approach._ |
 | [IMG_2471.jpg](../../public/photos-ref/IMG_2471.jpg) | ground | layout, levels, materials | Dalí footpath ramp with white mailbox pillar |
 | [IMG_2218.jpg](../../public/photos-ref/IMG_2218.jpg) | roof | facades, view | Roof terrace looking south-west: roofs and tall pines along Pintor Dalí |
 | [IMG_2289.jpg](../../public/photos-ref/IMG_2289.jpg) | ground | layout, levels | Cervantes exit: white-edged tiled approach |

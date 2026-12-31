@@ -6,6 +6,7 @@ import walkway from "../../../../data/elena_walkway.json";
 import { elenaLight } from "./elena";
 import { limits } from "../../scene/surfaceTable";
 import type { groundUniforms } from "../../scene/b0Ground";
+import { deckFinish } from "../../areas/MP1/deckFinish";
 import { frontageTiles } from "../../areas/MP2/tiles";
 import { cervantes, cervantesGLSL, eva, gl, stoneGLSL } from "./paving";
 import { groundPatches as northSides } from "../../areas/NP2/plan";
@@ -1552,6 +1553,8 @@ ${ring.map(([x, z], i) => { const [a, b] = ring[(i + ring.length - 1) % ring.len
       s.ao *= (.61+.39*smoothstep(.064,.109,radius))*(.34+.66*smoothstep(0.,.14,toe));
       rough = .65+.15*stain+.08*pit+.04*joint;
       h = .0015*wash+.00055*grain+.0008*mineral-.0011*pit-.0013*joint;
+    } else if (middle && plan.g > .5) {
+      ${deckFinish}
     } else {
       // large-format tumbled travertine (60 x 40 cm, staggered): per-slab tone, banded veins, pores, crisp dark joints
       Tile t = tileLattice(p, vec2(0.6, 0.4), 0.5);

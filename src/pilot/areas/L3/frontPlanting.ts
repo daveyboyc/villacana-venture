@@ -4,7 +4,7 @@ import { candelabraCactus } from "../../../candelabra-cactus";
 import { seeded } from "../../../clipped-plants";
 import type { Skeleton, Vec2 } from "../../../types";
 import { MeshBuilder } from "../../util/mesh";
-import { rod } from "../W1/forms";
+import { rod, xyz } from "../W1/forms";
 import { finishes } from "./frontKit";
 import { frontEdge } from "./fronts";
 
@@ -14,20 +14,86 @@ type Plant = {
 };
 const plants = plan.planting as unknown as Plant[];
 type Point = { at: T.Vector3; n: T.Vector3 };
-/** A coat of glossy leaves over the points `surface` picks, round a dark core. */
-function leafy(core: T.BufferGeometry | null, count: number, rng: () => number, surface: () => Point, flower?: string, petals = 0.09, scale = 1): T.Group {
-  const group = new T.Group();
-  if (core) {
-    const inside = new T.Mesh(core, new T.MeshStandardMaterial({ color: 0x1f2f1a, roughness: 1 }));
-    inside.castShadow = inside.receiveShadow = true;
-    inside.userData.walkSolid = true;
-    group.add(inside);
+function addCore(group: T.Group, core: T.BufferGeometry, render = true) {
+  const inside = new T.Mesh(core, new T.MeshStandardMaterial({ color: 0x1f2f1a, roughness: 1 }));
+  inside.material.visible = render;
+  inside.castShadow = inside.receiveShadow = render;
+  inside.userData.walkSolid = true;
+  group.add(inside);
+}
+
+// IMG_2645, wall 32: the low clump under the grille has arching ribbons,
+// unlike its round neighbours. Adapt Elena's segmented strap to the existing
+// shrub envelope. Only the visible leaves change, never the solid or origin.
+function strapLeaves(length: number, depth: number, height: number, seed: number) {
+  const rng = seeded(seed), blades = new MeshBuilder();
+  blades.addAttr("color", 3);
+  const a = length / 2, b = depth / 2;
+  const shade = new T.Color(0x344321), light = new T.Color(0x97a451);
+  for (let i = 0; i < 175; i++) {
+    const angle = i * 2.4 + rng() * 0.21;
+    const dx = Math.cos(angle), dz = Math.sin(angle);
+    const spread = 0.13 + rng() ** 0.68 * 0.87;
+    const width = 0.013 + rng() * 0.014;
+    const bend = (rng() - 0.5) * 0.11;
+    const tint = shade.clone().lerp(light, rng() ** 2);
+    // Upright inner blades, outer tips curling back towards the ground.
+    const peak = height * (0.97 - 0.38 * spread + rng() * 0.09);
+    const tip = peak * (0.98 - 0.96 * spread ** 1.5);
+    function point(t: number, edge: number) {
+      const side = bend * t * t + edge * width * (1 - 0.93 * t ** 3);
+      const reach = spread * (0.16 + 0.84 * t);
+      const crest = 0.73 - spread * 0.26;
+      const y = t < crest
+        ? peak * (1 - (1 - t / crest) ** 2)
+        : peak - (peak - tip) * ((t - crest) / (1 - crest)) ** 2;
+      // The Jorge lawn can sit 35 mm below the folded base. Bury only
+      // the first row in both backings, leaving the crest and tips alone.
+      const root = t === 0 ? 0.045 : 0;
+      return new T.Vector3(dx * a * reach - dz * side, y + Math.abs(edge) * 0.006 - root, dz * b * reach + dx * side);
+    }
+    for (let k = 0; k < 9; k++) {
+      const t = k / 9, u = (k + 1) / 9;
+      for (const j of [-1, 0]) {
+        const color = tint.clone().multiplyScalar((0.46 + 0.62 * t) * (j ? 1 : 0.78)).toArray();
+        blades.quad(xyz(point(t, j)), xyz(point(t, j + 1)), xyz(point(u, j + 1)), xyz(point(u, j)), 0, 0, { color });
+      }
+    }
   }
+  const leaves = new T.Mesh(blades.build(), new T.MeshStandardMaterial({
+    side: T.DoubleSide, vertexColors: true, roughness: 0.58,
+  }));
+  leaves.castShadow = leaves.receiveShadow = true;
+  return leaves;
+}
+
+// IMG_2642 at the kerb, IMG_2645 and 3033 from the lawn. One broad,
+// cupped leaf per shoot. The instance scales x/y but z is in metres.
+function gateLeaf() {
+  const leaf = new T.BufferGeometry();
+  leaf.setAttribute("position", new T.Float32BufferAttribute([
+    0, 0, 0, 0.61, 0.53, 0.039, 0.32, 0.94, 0.046,
+    -0.25, 1, 0.044, -0.62, 0.62, 0.036,
+  ], 3));
+  leaf.setAttribute("color", new T.Float32BufferAttribute([
+    0.48, 0.44, 0.32, 0.84, 0.77, 0.56, 1.21, 1.09, 0.78,
+    1.15, 1.04, 0.73, 0.76, 0.69, 0.49,
+  ], 3));
+  leaf.setIndex([0, 1, 2, 0, 2, 3, 0, 3, 4]);
+  leaf.computeVertexNormals();
+  return leaf;
+}
+
+/** A coat of glossy leaves over the points `surface` picks, round a dark core. */
+function leafy(core: T.BufferGeometry | null, count: number, rng: () => number, surface: () => Point, flower?: string, petals = 0.09, scale = 1, gate = false): T.Group {
+  const group = new T.Group();
+  if (core) addCore(group, core);
   // One leaf: a shallow fold along the midrib.
   const leaf = new T.BufferGeometry();
   leaf.setAttribute("position", new T.Float32BufferAttribute([0, 0, 0, 0.5, 0.45, 0.1, 0, 1, 0.04, 0, 0, 0, 0, 1, 0.04, -0.5, 0.45, 0.1], 3));
   leaf.computeVertexNormals();
-  const leaves = new T.InstancedMesh(leaf, new T.MeshStandardMaterial({ roughness: 0.55, side: T.DoubleSide }), count);
+  const leaves = new T.InstancedMesh(gate ? gateLeaf() : leaf,
+    new T.MeshStandardMaterial({ roughness: gate ? 0.4 : 0.55, side: T.DoubleSide, vertexColors: gate }), count);
   for (let i = 0; i < count; i++) {
     const { at, n } = surface(), petal = !!flower && n.y > -0.1 && rng() < petals;
     const out = n.clone().add(new T.Vector3(rng() - 0.5, rng() - 0.25, rng() - 0.5).multiplyScalar(1.3)).normalize();
@@ -43,7 +109,7 @@ function leafy(core: T.BufferGeometry | null, count: number, rng: () => number, 
   return group.add(leaves);
 }
 /** A square-clipped hedge, x along it, z across. */
-function clipped(length: number, depth: number, height: number, seed: number): T.Group {
+function clipped(length: number, depth: number, height: number, seed: number, gate: boolean): T.Group {
   const rng = seeded(seed), a = length / 2, b = depth / 2;
   const faces: [number, (u: number, v: number) => T.Vector3, T.Vector3][] = [
     [length * height, (u, v) => new T.Vector3(u * a, v * height, b), new T.Vector3(0, 0, 1)],
@@ -53,14 +119,17 @@ function clipped(length: number, depth: number, height: number, seed: number): T
     [length * depth, (u, v) => new T.Vector3(u * a, height, (v * 2 - 1) * b), new T.Vector3(0, 1, 0)],
   ];
   const total = faces.reduce((n, f) => n + f[0], 0);
-  return leafy(new T.BoxGeometry(length - 0.1, height - 0.05, depth - 0.1).translate(0, (height - 0.05) / 2, 0), Math.round(total * 620), rng, () => {
+  // Three triangles per gate leaf at two thirds density keeps the
+  // original two-triangle coat budget on each clipped face.
+  const count = Math.round(total * 620);
+  return leafy(new T.BoxGeometry(length - 0.1, height - 0.05, depth - 0.1).translate(0, (height - 0.05) / 2, 0), gate ? Math.floor(count * 2 / 3) : count, rng, () => {
     let pick = rng() * total;
     const f = faces.find((x) => (pick -= x[0]) <= 0) ?? faces[4];
     return { at: f[1](rng() * 2 - 1, rng()), n: f[2].clone() };
-  });
+  }, undefined, 0.09, 1, gate);
 }
 /** A full, rounded shrub that sits on the ground: widest a third of the way up. */
-function mound(length: number, depth: number, height: number, seed: number, flower?: string): T.Group {
+function mound(length: number, depth: number, height: number, seed: number, plant: Plant): T.Group {
   const rng = seeded(seed), mid = height * 0.36, a = length / 2, b = depth / 2, lump = rng() * 6;
   const skin = (t: number, y: number, k: number) => {
     const r = Math.sqrt(1 - y * y) * (1 + 0.07 * Math.sin(t * 3 + lump) + 0.05 * Math.sin(t * 5 + y * 4 + lump)) * k;
@@ -72,10 +141,16 @@ function mound(length: number, depth: number, height: number, seed: number, flow
     p.setXYZ(i, q.x, q.y, q.z);
   }
   core.computeVertexNormals();
+  if (plant.id === "west-strap-leaves") {
+    const group = new T.Group();
+    // Keep the existing walkSolid envelope. The ribbons cast their own shadows.
+    addCore(group, core, false);
+    return group.add(strapLeaves(length, depth, height, seed));
+  }
   return leafy(core, Math.round(Math.PI * (a + b) * height * 900), rng, () => {
     const t = rng() * Math.PI * 2, y = -0.55 + rng() * 1.55, at = skin(t, Math.min(1, y), 1);
     return { at, n: new T.Vector3(at.x / a / a, (at.y - mid) / (height - mid) ** 2, at.z / b / b).normalize() };
-  }, flower);
+  }, plant.flower);
 }
 const CACTUS_TRUNK = 0.45;
 
@@ -156,11 +231,11 @@ export function frontPlanting(map: Skeleton, ground: (x: number, z: number) => n
       out = (a + b) / 2;
       if (p.kind === "hedge") {
         // Gate setbacks are in the data so the collision and leaf runs agree.
-        const depth = b - a;
-        o = new T.Group().add(along ? clipped(length, depth, p.height, seed) : clipped(depth, length, p.height, seed));
+        const depth = b - a, gate = p.id === "west-gate-hedge-sea" || p.id === "west-gate-hedge-north";
+        o = new T.Group().add(along ? clipped(length, depth, p.height, seed, gate) : clipped(depth, length, p.height, seed, gate));
         if (!along) o.children[0].rotation.y = Math.PI / 2;
       } else
-        o = mound(length, b - a, p.height, seed, p.flower);
+        o = mound(length, b - a, p.height, seed, p);
     }
     const [x, z] = f.at(s, out), [gx, gz] = f.at(mid, out + 0.3);
     o.position.set(x, (p.kind === "climber" ? Math.min(ground(x, z), ground(gx, gz)) : ground(x, z)) - 0.03, z);
