@@ -99,7 +99,12 @@ async function check() {
       [-110.7,-73.1,.699,"calle-de-la-luz-road"], [-110.7115,-73.1273,.6983,"calle-de-la-luz-road"],
       [-110.49,-72.58,.7126,"gregorio-luz-margin"], [-109.4,-71.3,.85346,"gregorio-luz-margin"],
       [-109.375,-71.3,.85394,"gregorio-luz-margin"], [-109.365,-71.31,.854,"gregorio-luz-margin"],
-      [-109.4,-71.275,.85398,"gregorio-luz-margin"]
+      [-109.4,-71.275,.85398,"gregorio-luz-margin"],
+      [-111.375,-74.325,1.04542,"calle-de-la-luz-road"], [-110.775,-74.325,.77612,"calle-de-la-luz-road"],
+      [-110.375,-75.475,1.17906,"calle-de-la-luz-road"], [-110.1,-75.85,1.03717,"calle-de-la-luz-road"],
+      [-110.1,-75.55,.90356,"calle-de-la-luz-road"], [-109.65,-71.275,.99037,"gregorio-luz-margin"],
+      [-109.975,-71.25,1.12388,"gregorio-luz-margin"], [-110,-70.925,.85553,"gregorio-luz-margin"],
+      [-110.9,-70.1,.86181,"gregorio-luz-margin"], [-110.5,-71.375,1.33812,"gregorio-luz-margin"]
     ].map(([x,z,y,surface]) => {
       const p = probe(x,z);
       assert(p.gap < .045 && Math.abs(p.y - y) < .002 && p.surface === surface, "ground " + [x,z,p.surface,p.gap]);
@@ -116,10 +121,12 @@ async function check() {
     // Reach the narrow band from both sides through real movement.
     // Settle much closer than a normal waypoint tolerance at this join.
     const edge = new Player(world);
-    edge.teleport(-110.7,-73.1,0,0);
-    for (const [x,z] of [[-109.4,-71.3],[-108.1,-70.6],[-109.4,-71.3],[-110.7,-73.1]]) {
+    const crossing = [[-110.7,-73.1],[-111.375,-74.325],[-110.775,-74.325],[-110.7,-73.1],
+      [-109.65,-71.275],[-109.4,-71.3],[-108.1,-70.6]];
+    edge.teleport(...crossing[0],0,0);
+    for (const [x,z] of [...crossing.slice(1), ...crossing.slice(0,-1).reverse()]) {
       const remaining = () => Math.hypot(edge.x-x, edge.z-z);
-      for (let i = 0; i < 400 && remaining() > .0000005; i++) {
+      for (let i = 0; i < 400 && (remaining() > .0000005 || edge.speed > .000001); i++) {
         edge.yaw = Math.atan2(x-edge.x,edge.z-z);
         input.move.y = Math.min(1,remaining()*1.5);
         edge.update(1/30,input,0);

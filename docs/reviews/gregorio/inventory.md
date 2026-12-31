@@ -1,5 +1,7 @@
 # Gregorio area inventory
 
+Latest [walking-surface return](surface.md) supersedes the earlier ground and material observations.
+
 See the [Luz transition return](edge.md) and the [second review follow-up](return.md) for updated ground, island and walk evidence. The area finish remains open.
 
 Scope is the exterior visible from Loira, the car park and the Bolivia approach. #838 brings in the Base exterior. The next draft should improve the complete public view after that repair lands. Keep #640 and #656 open. Nothing here establishes permission to enter.

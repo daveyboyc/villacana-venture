@@ -37,8 +37,8 @@ function luzGrid() {
 }
 
 // Fill only the exposed ground between the unkerbed end and X3's
-// entrance polygon. The shoulder is inferred. Keep it distinct from
-// the traced asphalt and tuck the far edge below X3's existing paving.
+// entrance polygon. The shoulder is inferred. Continue the Base asphalt finish,
+// keep the separate inferred footprint and tuck the far edge below X3's existing paving.
 function luzMargin(road: Mesh<PlaneGeometry>, grade: (x: number, z: number) => number) {
   const across = road.geometry.parameters.widthSegments;
   const rows = 32;
@@ -54,7 +54,7 @@ function luzMargin(road: Mesh<PlaneGeometry>, grade: (x: number, z: number) => n
     }
   }
   grid.computeVertexNormals();
-  const margin = new Mesh(grid, new MeshStandardMaterial({ color: "#887f71", roughness: 1 }));
+  const margin = new Mesh(grid, road.material);
   margin.name = "gregorio-luz-margin";
   margin.userData = { referenceSurface: true, noBatch: true, confidence: "inferred" };
   margin.receiveShadow = true;
@@ -114,9 +114,6 @@ function localGrade(terrainY: (x: number, z: number) => number) {
 function fitTransitions(mesh: Mesh, grade: (x: number, z: number) => number) {
   const original = mesh.geometry;
   const points = Array.from(original.attributes.position.array);
-  // Carry the continuous grid normals through the split. A quantised
-  // height sample is not evidence of a separate kerb or stair.
-  const normals = Array.from(original.attributes.normal.array);
   const indices: number[] = [];
   const cuts = new Map<string, number[]>();
   function cut(i: number, j: number): number[] {
@@ -131,11 +128,13 @@ function fitTransitions(mesh: Mesh, grade: (x: number, z: number) => number) {
       if (Math.abs(grade(lerp(x,u,t),lerp(z,v,t)) - B0_OFFSET - y) < .06) lo = t;
       else hi = t;
     }
+    // Keep both sampled endpoints clear of the short bevel after Float32
+    // quantisation of world positions roughly 110 metres from the origin.
+    const pad = Math.min(.25,.00005 / Math.hypot(x-u,z-v));
+    lo = Math.min(1-2*pad,Math.max(pad,lo));
+    hi = Math.max(2*pad,Math.min(1-pad,hi));
     const a = points.length/3;
     points.push(lerp(x,u,lo), y, lerp(z,v,lo), lerp(x,u,hi), points[3*j+1], lerp(z,v,hi));
-    for (const t of [lo,hi]) for (let n = 0; n < 3; n++) {
-      normals.push(lerp(normals[3*i+n],normals[3*j+n],t));
-    }
     cuts.set(key,[a,a+1]);
     cuts.set(j + "," + i,[a+1,a]);
     return [a,a+1];
@@ -154,13 +153,39 @@ function fitTransitions(mesh: Mesh, grade: (x: number, z: number) => number) {
     if (Math.abs(y-(points[3*i+1]+points[3*j+1])/2) > .065) {
       mid = points.length/3;
       points.push(x,y,z);
-      for (let n = 0; n < 3; n++) normals.push((normals[3*i+n]+normals[3*j+n])/2);
     }
     midpoints.set(key,mid);
     return mid;
   }
-  function fit(tri: number[], refine = 0) {
-    if (mesh.name === "gregorio-luz-margin") {
+  const contourDepth = 5;
+  const margin = mesh.name === "gregorio-luz-margin";
+  const shoulder = mesh.name === "gregorio-luz-shoulder";
+  // The entrance has discontinuous grade boundaries. Anchor the margin
+  // and shoulder to the walking surface in world coordinates before contouring
+  // it. The oblique ribbon grid by itself cannot resolve a narrow return.
+  function anchor(tri: number[], refine: number) {
+    const [a,b,c] = tri.map(i => i*3);
+    const x = points[a], z = points[a+2];
+    const dx = points[b]-x, dz = points[b+2]-z, ex = points[c]-x, ez = points[c+2]-z;
+    const det = dx*ez-dz*ex;
+    const scale = 40; // four intervals per 100 mm Base ribbon cell
+    let best = .0001, u = NaN, v = NaN;
+    for (let i = Math.ceil(Math.min(x,points[b],points[c])*scale); i <= Math.max(x,points[b],points[c])*scale; i++) {
+      for (let j = Math.ceil(Math.min(z,points[b+2],points[c+2])*scale); j <= Math.max(z,points[b+2],points[c+2])*scale; j++) {
+        const r = ((i/scale-x)*ez-(j/scale-z)*ex) / det;
+        const s = (dx*(j/scale-z)-dz*(i/scale-x)) / det;
+        const inside = Math.min(r,s,1-r-s);
+        if (inside > best) { best = inside; u = i/scale; v = j/scale; }
+      }
+    }
+    if (!Number.isFinite(u)) return false;
+    const mid = points.length/3;
+    points.push(u,grade(u,v)-B0_OFFSET,v);
+    for (let k = 0; k < 3; k++) fit([tri[k],tri[(k+1)%3],mid],refine,true);
+    return true;
+  }
+  function fit(tri: number[], refine = contourDepth, anchored = false) {
+    if (margin && !anchored) {
       for (let k = 0; k < 3; k++) {
         const i = tri[k], j = tri[(k+1)%3], other = tri[(k+2)%3];
         if (Math.max(i,j) >= original.attributes.position.count) continue;
@@ -172,13 +197,17 @@ function fitTransitions(mesh: Mesh, grade: (x: number, z: number) => number) {
       }
     }
     const high = tri.find(i => tri.every(j => i === j || Math.abs(points[3*i+1]-points[3*j+1]) > .065));
+    // A curved band can enter and leave a child face whose three corners
+    // share a datum. Complete all anchors in the original crossing.
+    const crossing = high !== undefined && refine === contourDepth;
+    if ((margin || shoulder) && (anchored || crossing) && anchor(tri,refine)) return;
     if (high === undefined) { indices.push(...tri); return; }
     const i = tri.indexOf(high), b = tri[(i+1)%3], c = tri[(i+2)%3];
     const [d,e] = cut(high,b), [f,g] = cut(high,c);
     // At a turn the straight chord between cuts may miss the tip.
     // Test both sides of its midpoint and split only on a disagreement.
     // Interior splits leave each shared edge and its cached cuts intact.
-    if (refine) {
+    if (refine && Math.hypot(points[3*d]-points[3*f],points[3*d+2]-points[3*f+2]) > .001) {
       for (const [u,v] of [[d,f],[e,g]]) {
         const mean = (a: number[], n: number) => (a[3*u+n]+a[3*v+n])/2;
         const x = mean(points,0), z = mean(points,2);
@@ -186,7 +215,6 @@ function fitTransitions(mesh: Mesh, grade: (x: number, z: number) => number) {
         if (Math.abs(y-mean(points,1)) <= .065) continue;
         const mid = points.length/3;
         points.push(x,y,z);
-        normals.push(mean(normals,0),mean(normals,1),mean(normals,2));
         for (let k = 0; k < 3; k++) fit([tri[k],tri[(k+1)%3],mid],refine-1);
         return;
       }
@@ -198,7 +226,14 @@ function fitTransitions(mesh: Mesh, grade: (x: number, z: number) => number) {
   const geo = new BufferGeometry();
   geo.setAttribute("position",new Float32BufferAttribute(points,3));
   geo.setIndex(indices);
-  geo.setAttribute("normal",new Float32BufferAttribute(normals,3));
+  geo.setAttribute("normal",new Float32BufferAttribute(new Float32Array(points.length),3));
+  // Sample lighting normals on the continuous Base terrain. The discrete
+  // fallback offsets are camera datums, not photographed kerbs or treads.
+  const normal = geo.attributes.normal;
+  for (let i = 0; i < normal.count; i++) {
+    const x = points[3*i], z = points[3*i+2];
+    normal.setXYZ(i,siteY(x-.1,z)-siteY(x+.1,z),.2,siteY(x,z-.1)-siteY(x,z+.1));
+  }
   geo.normalizeNormals();
   mesh.geometry = geo;
   original.dispose();
