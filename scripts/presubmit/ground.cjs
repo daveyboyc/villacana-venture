@@ -140,10 +140,17 @@ async function measure({ surfaces, points, routes, joins, patches, sight }) {
 
 function compare(a,b) {
   const key = p => [p.kind,p.x,p.z,p.active].join("/");
-  const before = new Map(a.samples.map(s=>[key(s),s]));
+  // Pair repeated coordinates in fixture order, consuming each baseline once.
+  const before = new Map();
+  for (const s of a.samples) {
+    const id = key(s);
+    if (!before.has(id)) before.set(id,[]);
+    before.get(id).push(s);
+  }
+  for (const bucket of before.values()) bucket.reverse();
   const counts = {}, changes = [];
   for(const s of b.samples) {
-    const old = before.get(key(s));
+    const old = before.get(key(s))?.pop();
     let change;
     if (!old) change="unmatched";
     else if (old.open!==s.open) change="access changed";
@@ -156,7 +163,12 @@ function compare(a,b) {
     }
     counts[change]=(counts[change]||0)+1;
     if (!["same margin","unchanged"].includes(change) || s.kind!=="scan")
-      changes.push({change,...s,baseline:old});
+      changes.push({...s,change,baseline:old ?? null});
+  }
+  for (const bucket of before.values()) while (bucket.length) {
+    const baseline = bucket.pop();
+    counts.unmatched = (counts.unmatched || 0) + 1;
+    changes.push({change:"unmatched",baseline,candidate:null});
   }
   return {counts,changes};
 }
@@ -171,19 +183,37 @@ async function main([mode,arg,out]) {
       console.log(label,{blocked:r.blocked,stable:r.stable,skirts:r.skirts.length,triggers:r.triggers});
     // Raw deltas only. No invented surface tolerance or photographic verdict.
     if (!a.stable || !b.stable || b.blocked.length || result.counts.worse ||
-        result.counts["lost support"] || result.counts.unmatched || b.skirts.length>a.skirts.length)
+        result.counts["lost support"] || result.counts["access changed"] ||
+        result.counts.unmatched || b.skirts.length>a.skirts.length)
       process.exitCode=1;
     return;
   }
-  const browser=await require("playwright").chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE});
+  if (!mode || !arg || !out) throw Error("Supply URL, fixture and output, or compare <directory>");
+  const fixture=read(arg);
+  const browser=await require("playwright").chromium.launch({
+    executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE, handleSIGTERM:false
+  });
+  let closing;
+  const close = () => closing ??= browser.close();
+  process.once("SIGTERM",close);
   try {
     const page=await browser.newPage();
     await page.route("**/surface-test",r=>r.fulfill({contentType:"text/html",body:"<!doctype html><body>"}));
     await page.goto(mode+"/surface-test");
-    const result=await page.evaluate(measure,read(arg));
+    const result=await page.evaluate(measure,fixture);
     save(out,result);
     console.log(result.samples.length,"samples",result.stable,"stable");
-  } finally { await browser.close(); }
+  } finally {
+    process.off("SIGTERM",close);
+    await close();
+  }
 }
-if (require.main===module) main(process.argv.slice(2)).catch(e=>{ console.error(e); process.exitCode=1; });
-module.exports={compare};
+
+async function cli(args) {
+  const { bounded, browserLimit } = require("./bounded.cjs");
+  const command = [process.execPath,require.resolve("./probe.mjs"),"direct",...args];
+  const {code} = await bounded(command,{ms:args[0]==="compare" ? undefined : browserLimit()});
+  process.exitCode = code === 0 || code === 1 ? code : 2;
+}
+if (require.main===module) cli(process.argv.slice(2)).catch(e=>{ console.error(e); process.exitCode=2; });
+module.exports={compare,main};
