@@ -259,15 +259,27 @@ graph LR
   F60 --> PIMG_3034_jpg(["IMG_3034"])
   A --> F61["west garden seat · unreviewed"]
   F61 --> PIMG_2645_jpg(["IMG_2645"])
-  A --> F62["south shower east · unreviewed"]
-  F62 --> PIMG_2188_jpg(["IMG_2188"])
-  F62 --> Pref_web_south_pool_01_looking_north_palm_jpg(["south-pool-01-looking-north-palm"])
-  A --> F63["south shower north · unreviewed"]
+  A --> F62["Calle de Jorge 39–67 passage, from the south-pool lawn into Pintor Dalí · unreviewed"]
+  F62 --> PIMG_2283_jpg(["IMG_2283"])
+  F62 --> PIMG_2294_jpg(["IMG_2294"])
+  F62 --> PIMG_2295_jpg(["IMG_2295"])
+  F62 --> PIMG_2639_jpg(["IMG_2639"])
+  F62 --> PIMG_2640_jpg(["IMG_2640"])
+  F62 --> PIMG_2641_jpg(["IMG_2641"])
+  F62 --> PIMG_2642_jpg(["IMG_2642"])
+  F62 --> PIMG_2645_jpg(["IMG_2645"])
+  F62 --> PIMG_2979_jpg(["IMG_2979"])
+  F62 --> PIMG_2980_jpg(["IMG_2980"])
+  F62 --> PIMG_2983_jpg(["IMG_2983"])
+  A --> F63["south shower east · unreviewed"]
   F63 --> PIMG_2188_jpg(["IMG_2188"])
   F63 --> Pref_web_south_pool_01_looking_north_palm_jpg(["south-pool-01-looking-north-palm"])
-  A --> F64["south shower west · unreviewed"]
+  A --> F64["south shower north · unreviewed"]
   F64 --> PIMG_2188_jpg(["IMG_2188"])
-  F64 --> Pref_web_south_pool_02_looking_south_east_sea_jpg(["south-pool-02-looking-south-east-sea"])
+  F64 --> Pref_web_south_pool_01_looking_north_palm_jpg(["south-pool-01-looking-north-palm"])
+  A --> F65["south shower west · unreviewed"]
+  F65 --> PIMG_2188_jpg(["IMG_2188"])
+  F65 --> Pref_web_south_pool_02_looking_south_east_sea_jpg(["south-pool-02-looking-south-east-sea"])
 ```
 
 ## Placement evidence
@@ -338,6 +350,7 @@ graph LR
 | `south_pool_garden.json:paseo-yucca` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `south_pool_garden.json:turret-chair` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `south_pool_garden.json:west-garden-seat` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `south_pool_passage.json:south-pool-dali-passage` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `south_pool_showers.json:south-shower-east` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `south_pool_showers.json:south-shower-north` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `south_pool_showers.json:south-shower-west` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
@@ -358,12 +371,12 @@ graph LR
 | [IMG_2644.jpg](../../public/photos-ref/IMG_2644.jpg) | ground | planting, layout, view, facades | South lawn seaward edge: hedges, palms and mesh fence above the paseo **Note:** Good GPS (+-2 m) at the seaward corner of the south lawn. _Used by: south_pool_fronts.json:east-paseo-balcony, south_pool_garden.json:east-turret-shutters, south_pool_garden.json:east-lawn-light, south_pool_garden.json:paseo-yucca, south_pool_fronts.json:east-turret._ |
 | [IMG_2984.jpg](../../public/photos-ref/IMG_2984.jpg) | ground | layout, levels, materials | West mouth of the arcade: tile floor meets the crazy-paved ramp to Pintor Dalí **Looks at:** west mouth of the arcade and the flagstone ramp down to Pintor Dalí. _Used by: dali_coastal_patios.json:dali-west-patio-4, dali_coastal_patios.json:dali-west-garden-4, dali_coastal_patios.json:dali-west-patio-4-front-wall, door_sills.json:dali-south-arch-approach, plain_fronts.json:dali-south-arch-recess._ |
 | [IMG_2978.jpg](../../public/photos-ref/IMG_2978.jpg) | ground | layout, materials, facades, planting | Arched green iron gate from the south pool lawn into the Calle de Jorge arcade **Looks at:** lawn-side gate of the Calle de Jorge 39-67 arcade (south pool to Pintor Dalí passage). _Used by: door_sills.json:dali-south-arch-approach, plain_fronts.json:south-pool-front-west-arcade, south_pool_fronts.json:west-arcade._ |
+| [IMG_2980.jpg](../../public/photos-ref/IMG_2980.jpg) | ground | layout, materials, facades, planting | Open middle bay of the arcade: bougainvillea arch and pebble-mosaic panel **Looks at:** open middle bay of the Calle de Jorge 39-67 arcade. _Used by: south_pool_passage.json:south-pool-dali-passage, south_pool_arcade_floor.json:arcade-dali-flower, south_pool_arcade_floor.json:arcade-court-flower._ |
+| [IMG_2983.jpg](../../public/photos-ref/IMG_2983.jpg) | ground | layout, materials, facades | Arcade west half: covered tiled walk to the arch onto Pintor Dalí **Looks at:** west half of the Calle de Jorge 39-67 arcade toward the Pintor Dalí arch. _Used by: south_pool_passage.json:south-pool-dali-passage, door_sills.json:dali-south-arch-approach, south_pool_arcade_floor.json:arcade-dali-flower._ |
 | `reference/web/south-pool-01-looking-north-palm.jpg` | ground | facades, planting | South pool looking north: date palm, two-storey terraces, hedged patios **Note:** Found on the web. Reference only, never publish. _Used by: pool_decks.json:south-deck, south_pool_showers.json:south-shower-north, south_pool_showers.json:south-shower-east._ |
 | [IMG_2977.jpg](../../public/photos-ref/IMG_2977.jpg) | ground | materials, levels, layout, planting | Stepped crazy-paving path and white kerb beside the south pool lawn **Looks at:** stepped crazy-paving path and curved planter wall on the south pool lawn. **Note:** Phone altitude reads 9.3 m but the picture is taken standing on the south pool lawn (ground). _Used by: south_pool.json:south-pool-arcade-bed, south_pool_garden.json:arcade-light-sea._ |
-| [IMG_2980.jpg](../../public/photos-ref/IMG_2980.jpg) | ground | layout, materials, facades, planting | Open middle bay of the arcade: bougainvillea arch and pebble-mosaic panel **Looks at:** open middle bay of the Calle de Jorge 39-67 arcade. _Used by: south_pool_arcade_floor.json:arcade-dali-flower, south_pool_arcade_floor.json:arcade-court-flower._ |
-| [IMG_2983.jpg](../../public/photos-ref/IMG_2983.jpg) | ground | layout, materials, facades | Arcade west half: covered tiled walk to the arch onto Pintor Dalí **Looks at:** west half of the Calle de Jorge 39-67 arcade toward the Pintor Dalí arch. _Used by: door_sills.json:dali-south-arch-approach, south_pool_arcade_floor.json:arcade-dali-flower._ |
+| [IMG_2979.jpg](../../public/photos-ref/IMG_2979.jpg) | ground | layout, materials, facades | Through the open gate: the tiled arcade with lantern, mat and arches **Looks at:** Calle de Jorge 39-67 arcade from the lawn-side gate looking toward Pintor Dalí. _Used by: south_pool_passage.json:south-pool-dali-passage, south_pool_arcade_floor.json:arcade-gate-flower._ |
 | `reference/web/south-pool-02-looking-south-east-sea.jpg` | ground | layout, view | South pool looking south-east: sea beyond, low white wall and fence at the seaward edge **Note:** Found on the web. Reference only, never publish. _Used by: pool_decks.json:south-deck, south_pool_showers.json:south-shower-west._ |
-| [IMG_2979.jpg](../../public/photos-ref/IMG_2979.jpg) | ground | layout, materials, facades | Through the open gate: the tiled arcade with lantern, mat and arches **Looks at:** Calle de Jorge 39-67 arcade from the lawn-side gate looking toward Pintor Dalí. _Used by: south_pool_arcade_floor.json:arcade-gate-flower._ |
 | [IMG_2981.jpg](../../public/photos-ref/IMG_2981.jpg) | ground | facades, materials, planting, layout | Side court off the arcade: door 57, barred windows and planters **Looks at:** house 57 front on the side court off the arcade's open bay. |
 | [IMG_2982.jpg](../../public/photos-ref/IMG_2982.jpg) | ground | layout, materials, facades, planting | Tiled side lane north from the arcade between houses 55 and 57 **Looks at:** tiled side lane running north-north-west from the arcade's open bay. **Note:** New: a tiled side lane leaves the open middle bay of the arcade toward Calle Jorge/Silvia. Not in data/south_pool_passage.json; where it runs is not measured. |
 | `reference/web/south-pool-03-lawn-from-north-west.jpg` | ground | layout, materials | South lawn from the north-west: curved low white wall, bollard lights, loungers **Note:** Found on the web; has people in it. Reference only, never publish. |

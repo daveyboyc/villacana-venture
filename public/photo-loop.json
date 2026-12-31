@@ -1066,6 +1066,19 @@
      "state": "open"
     },
     {
+     "id": "photo-south-pool-arcade-margins",
+     "area": "south-pool",
+     "kind": "photo",
+     "ask": "Photograph both court arch returns, the low planters beside each timber door and the end of each bed at the gate with a scale. Measure bed width, stations from the Dalí threshold and the drop of both pendant lanterns.",
+     "why": "IMG_2639, IMG_2641, IMG_2979 and IMG_2980 leave return lengths, sill depths and lamp heights uncertain.",
+     "photoRequest": "south-pool-arcade-margins",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
      "id": "photo-south-pool-arcade-inlays",
      "area": "south-pool",
      "kind": "photo",
@@ -11336,6 +11349,19 @@
      "ask": "From the east lawn by the hatch, frame the entire shower shaft through the glass and include its foot, the nearest panel clamps, the vented pump cover and coping. Move several metres towards the entrance and repeat with the same landmarks visible.",
      "why": "The two roof images share a station. The recorded shower point intersects the cover and the alternative flange position is unverified.",
      "photoRequest": "north-pool-east-shower-foot",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-south-pool-arcade-margins",
+     "area": "south-pool",
+     "kind": "photo",
+     "ask": "Photograph both court arch returns, the low planters beside each timber door and the end of each bed at the gate with a scale. Measure bed width, stations from the Dalí threshold and the drop of both pendant lanterns.",
+     "why": "IMG_2639, IMG_2641, IMG_2979 and IMG_2980 leave return lengths, sill depths and lamp heights uncertain.",
+     "photoRequest": "south-pool-arcade-margins",
      "status": "open",
      "sources": [],
      "features": [],
