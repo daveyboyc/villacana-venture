@@ -24,7 +24,7 @@ try {
       ).href,
       { waitUntil: "domcontentloaded", timeout: 90000 },
     );
-    await page.waitForFunction(() => window.__pilot?.frames > 0, null, { timeout: 600000 });
+    await page.waitForFunction(() => window.__pilot?.frames > 3, null, { timeout: 600000 });
     const results = await page.evaluate(async (phone) => {
       const a = window.__pilot,
         p = a.player;

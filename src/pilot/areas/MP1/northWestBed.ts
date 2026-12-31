@@ -1,12 +1,14 @@
 import { DoubleSide, Float32BufferAttribute, Group, Mesh, Vector3 } from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import north from "../../../../data/middle_pool_north.json";
 import raised from "../../../../data/raised_terraces.json";
 import { offsetLine } from "../../../smooth-path";
 import { Planting } from "../../kit/planting";
 import { pilotMaterial } from "../../render/materials/common";
 import type { Mats } from "../../scene/materials";
-import type { P2 } from "../../util/geom";
+import { SIDE_STAIR } from "../../scene/site";
+import { toLocal, toWorld, type P2 } from "../../util/geom";
 import type { MeshBuilder } from "../../util/mesh";
 import { wallRun } from "../../util/solid";
 import { gateHeight } from "./gateGrade";
@@ -19,7 +21,17 @@ const front = ring.slice(0, planting.edges.length + 1);
 
 // IMG_2331 shows stone right up to the render. Bridge the gap (up to
 // 38 cm) into the existing stone polygon, without widening navigation.
-export const westStoneEdge = [...front, ...offsetLine(front, planting.inset).reverse()];
+const atSide = (p: P2) => toWorld(SIDE_STAIR, toLocal(SIDE_STAIR, ...p)[0], north.steps.width / 2);
+const path = offsetLine(front, planting.inset).reverse();
+const toe = north.steps.risers[0];
+export const westStoneEdge = [
+  ...front,
+  atSide(front[front.length - 1]),
+  toWorld(SIDE_STAIR, toe, north.steps.width / 2),
+  toWorld(SIDE_STAIR, toe, 0),
+  toWorld(SIDE_STAIR, toLocal(SIDE_STAIR, ...path[0])[0], 0),
+  ...path,
+];
 
 // IMG_2331 looking down and IMG_2332/2713 looking back. A level top
 // above a climbing path. Only the three registered front edges are render.
@@ -27,20 +39,29 @@ export function northWestBed(group: Group, mats: Mats, white: MeshBuilder, soil:
   const back = ring.slice(front.length).reverse();
   const inner = offsetLine(front, -thickness);
   const lip = offsetLine(front, coping.overhang);
+  // IMG_2331: finish the last section flush with the painted stair side.
+  // Keep every traced station, including the end of the hedge.
+  const face = front.slice();
+  for (const edge of [face, inner, lip, back]) edge.push(atSide(edge[edge.length - 1]));
   // Same base point and rise as terraceFloorY, in the local #806 grade.
   const top = gateHeight(bed.base[0], bed.base[1])! + bed.rise;
   wallRun(
     white,
-    front.map((left, i) => ({ left, right: inner[i], base: 0, top })),
+    face.map((left, i) => ({ left, right: inner[i], base: 0, top })),
   );
   wallRun(
     white,
     lip.map((left, i) => ({ left, right: inner[i], base: top, top: top + coping.height })),
   );
-  wallRun(
-    soil,
-    inner.map((left, i) => ({ left, right: back[i], base: 0, top })),
-  );
+  // Mulch belongs on the horizontal surface only. Finish the exposed
+  // cuts in plain render up to soil level, without a raised return or cap.
+  const fill = [...inner, ...back.reverse()];
+  soil.horizontal(fill, top);
+  for (let i = inner.length - 1; i < fill.length; i++) {
+    const [x, z] = fill[i];
+    const [u, v] = fill[(i + 1) % fill.length];
+    white.quad([x, 0, z], [x, top, z], [u, top, v], [u, 0, v]);
+  }
 
   const line = offsetLine(front, -planting.inset);
   const depth = planting.depth!,
