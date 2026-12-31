@@ -1,6 +1,7 @@
-import { gregorioFloor } from "../coverage/gregorioFloor";
+import { elena25Cover, inElena25 } from "./elena25";
 import { silviaMouth } from "../coverage/silvia";
 import { buildPassages, cervantesMouth } from "../coverage/passages";
+import { gregorioFloor } from "../coverage/gregorioFloor";
 import westPatios from "../../../data/juan_gris_west_patios.json";
 import { B0_OFFSET, x3Blocked } from "../areas/X3/plan";
 import { station } from "../areas/W1/plan";
@@ -357,12 +358,14 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     covers.push([ix,iz,INNER.ax,INNER.az,INNER_LENGTH/2,1.27,MIGUEL_CEIL,1.5]);
     covers.push([mx, mz, MIGUEL.ax, MIGUEL.az, (MIGUEL_LEN - MIGUEL_START) / 2, MIGUEL_HW, MIGUEL_CEIL, 2.2]);
   }
+  const airs: AirBox[] = covers.map((c) => ({ cx: c[0], cz: c[1], ax: c[2], az: c[3], halfLen: c[4] + 1.2, halfWidth: c[5] + 0.2, height: c[6] + 0.2, density: 0.2 }));
+  // Closed private hall needs ambient occlusion only, no sun shaft.
+  covers.push(elena25Cover);
   checkCapacity("covered passages", covers.length, G.uCoverA.value.length);
   covers.forEach((c, i) => {
     G.uCoverA.value[i].set(c[0], c[1], c[2], c[3]);
     G.uCoverB.value[i].set(c[4], c[5], c[6], c[7]);
   });
-  const airs: AirBox[] = covers.map((c) => ({ cx: c[0], cz: c[1], ax: c[2], az: c[3], halfLen: c[4] + 1.2, halfWidth: c[5] + 0.2, height: c[6] + 0.2, density: 0.2 }));
   {
     // dusty air in the court and garden, where the low sun comes in
     const a0 = WALK_COURT.a0;
@@ -405,7 +408,8 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   progress(1, "Ready");
   const emitters = [...foliage.emitters, { x: MIDDLE_C[0], z: MIDDLE_C[1], kind: "pool" }, { x: POOL_C[0], z: POOL_C[1], kind: "pool" }];
   const reserved = (x: number, z: number) => {
-    if (isabelClosed(x, z)) return true;
+    // Opening the near reveal must not expose Base fallback cells in the private recess.
+    if (inElena25(x,z) || isabelClosed(x, z)) return true;
     // Only reserve the straight edge on rollback. The mounted family owns
     // its mapped fence and hedge, which bend away from the D2 road axis.
     if (straightEdge.visible) {

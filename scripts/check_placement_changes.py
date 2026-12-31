@@ -7,7 +7,7 @@ import sys
 import tempfile
 from pathlib import Path
 from street_placements import street_errors
-from placement_verification import LOOKS_FIELDS, OUTLINE_FIELDS, OWNER_ESTIMATES, UI_MODULES, WORKFLOW_DATA, file_hash
+from placement_verification import LOOKS_FIELDS, OUTLINE_FIELDS, OWNER_ESTIMATES, UI_MODULES, WORKFLOW_DATA, file_hash, first_registration
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -67,6 +67,12 @@ def owner_estimated(before, id, new, placement):
         return (old is None and pair is not None and estimate.get('decision') == trusted['source']
                 and (estimate['was'], estimate['now']) == pair
                 and (before.get('boundaryOverlaySha256'), new['featureDigest']) == pair)
+    if estimate and first_registration(estimate['id'], id):
+        # Main must not have the feature, and the digest must be exactly the approved one.
+        trusted = OWNER_ESTIMATES[estimate['id']]
+        return (old is None and estimate.get('decision') == trusted['source']
+                and (estimate['was'], estimate['now']) == trusted['changes'][id]
+                and new['featureDigest'] == estimate['now'])
     return bool(old and estimate) and estimate['was']==old['featureDigest'] and estimate['now'] in (new['featureDigest'],new.get('unreviewedDigest'))
 
 

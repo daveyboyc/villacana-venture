@@ -256,6 +256,27 @@ const INDIRECT = /* glsl */ `
   float falloff = 0.55 + 1.2 * exp(-max(ends,0.0)*0.52);
   float occ = 1.0 - 0.26 * exp(-abs(edge)*6.0) - 0.18 * exp(-abs(ceiling)*7.0);
   iblIrradiance += vec3(1.0,0.97,0.92) * inside * occ * falloff * 2.5;
+  // The matching passages on the block opposite (covers from index 3) take the same
+  // neutral daylight. Remove most of the terracotta cast from their white plaster.
+  for (int i = 3; i < 4; i++) {
+    vec2 q = vPWorld.xz - uCoverA[i].xy;
+    float hAlong = uCoverB[i].x - abs(dot(q, uCoverA[i].zw));
+    float hAcross = uCoverB[i].y - abs(dot(q, vec2(-uCoverA[i].w, uCoverA[i].z)));
+    float hTop = uCoverB[i].z - vPWorld.y;
+    float hall = smoothstep(-0.35,0.0,hAcross) * smoothstep(-0.1,0.0,hTop) * smoothstep(-0.2,0.5,hAlong);
+    float hOcc = 1.0 - 0.26 * exp(-abs(hAcross)*6.0) - 0.18 * exp(-abs(hTop)*7.0);
+    float grey = dot(iblIrradiance, vec3(0.333));
+    iblIrradiance = mix(iblIrradiance, grey * vec3(1.03,1.0,0.97), 0.75 * hall);
+    iblIrradiance += vec3(1.0,0.97,0.92) * hall * hOcc * (0.55 + 1.2*exp(-max(hAlong,0.0)*0.52)) * 2.5;
+    // Their open patios lie past the inner end. White walls and red tiles warm the sky fill
+    // there, so the floor keeps its colour through the arch (IMG_2508, IMG_2793).
+    float past = dot(q, uCoverA[i].zw) - uCoverB[i].x;
+    float patio = smoothstep(-0.8,0.6,past) * (1.0-smoothstep(13.9,14.3,past));
+    patio *= (1.0-smoothstep(4.4,4.8,abs(dot(q, vec2(-uCoverA[i].w, uCoverA[i].z))))) * (1.0-smoothstep(2.4,4.2,vPWorld.y));
+    float sky = dot(iblIrradiance, vec3(0.333));
+    iblIrradiance = mix(iblIrradiance, sky * vec3(1.12,1.0,0.86), 0.85 * patio);
+    iblIrradiance += vec3(1.0,0.90,0.76) * patio * (4.0 + 5.0*max(nWorld.y,0.0)) * uBounce;
+  }
   // The small open court receives sky light above the arch.
   float court = smoothstep(-1.4,0.8,along-uCoverB[0].x) * (1.0-smoothstep(4.5,6.0,along-uCoverB[0].x));
   court *= 1.0 - smoothstep(1.1,1.5,across);

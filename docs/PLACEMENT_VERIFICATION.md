@@ -176,6 +176,10 @@ correct the feature through a measured or full approval.
 
 Check the [source comparison](reviews/walkable-boundary/placement/comparison.md), all five open questions, the owner comment and the one registered digest pair during review. Keep placement unverified and the field request open.
 
+### First registration · Elena 25 tunnel · #837
+
+[David's approval](https://github.com/daveyboyc/villacana-venture/pull/837#issuecomment-8251637712) of 31 December 2026 covers the estimated Elena 25 passage and its two Elena-side patios, which main did not have. [A second approval](https://github.com/daveyboyc/villacana-venture/pull/837#issuecomment-8253607524) the same day moved its name sign clear of the arch, and the registered digest is that version. It replaces the 30 December approval of a shorter hall. David also [allowed the checker to accept it](https://github.com/daveyboyc/villacana-venture/pull/837#issuecomment-8250586413) for this feature only. For this one record `was` is the literal `new`. It passes only while main has no `elena_25.json:elena-25-mouth` and the feature digest is exactly the approved one. No other record or feature can use `new`, and later changes to the tunnel need their own approval. Keep placement unverified and both field requests open.
+
 ## What the PR check asks for
 
 `scripts/check_placement_changes.py` compares each feature's own record, plus the

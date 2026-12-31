@@ -6,6 +6,8 @@ import { ELENA_TUNNEL, ELENA_END, MIGUEL_TUNNEL } from "./site";
 import { northPatios, northPatioStone, northPatioY, westPatioY } from "./northPatios";
 import poolFronts from "../../../data/north_pool_frontages.json";
 import plainFronts from "../../../data/plain_fronts.json";
+import { atElena25, elena25Mouth, elena25Sign, elena25WallBase, ELENA_25_CEIL, ELENA_25_CLEAR, ELENA_25_COURT, ELENA_25_LAMP, ELENA_25_SIDES, ELENA_25_TUNNEL, HALL_25, HALL_25_FLOOR } from "./elena25";
+import type { Tunnel } from "../../tunnel-kit";
 import { addElenaRepairs } from "./elenaRepairs";
 import { addElenaGrilleClimber, addElenaLaneRepairs, gateLeaf, gateTroughs } from "./elenaLaneRepairs";
 import { fronts as gardenFronts } from "../areas/MP2/plan";
@@ -324,7 +326,7 @@ function pendant(B: Builders, f: Frame, a: number, ceiling: number, panes = B.pa
   const [x, z] = toWorld(f, a, 0);
   for (const da of [-0.077, 0.077]) for (const c of [-0.077, 0.077])
     fbox(B.ironB, f, a + da - 0.006, a + da + 0.006, c - 0.006, c + 0.006, base, base + 0.245);
-  if (f === WALK) {
+  if (f === WALK || f === HALL_25) {
     // IMG_2690: turned rim and socket visible through the unlit glass.
     IRON_SMOOTH.push(latheAt([[0,0],[.017,0],[.019,.007],[.017,.012],[.021,.032],[.021,.043]], x, base+.202,z));
     for (const [h,r] of [[.252,.132],[.28,.084],[.345,.019]]) {
@@ -358,7 +360,7 @@ function pendant(B: Builders, f: Frame, a: number, ceiling: number, panes = B.pa
   }
   fbox(B.ironB, f, a - 0.09, a + 0.09, -0.09, 0.09, base - 0.012, base + 0.01);
   IRON_SMOOTH.push(latheAt([[0,0],[0.134,0],[0.13,0.014],[0.07,0.041],[0.02,0.095],[0.011,0.106],[0.011,0.23],[0.054,0.245],[0.06,0.265]], x, base + 0.245, z));
-  if (f === WALK) {
+  if (f === WALK || f === HALL_25) {
     IRON_SMOOTH.push(latheAt([[0,0],[.009,.004],[.013,.011],[.009,.019],[.022,.026],[.022,.031]],x,base-.07,z));
   } else IRON_SMOOTH.push(latheAt([[0,0],[0.015,0.012],[0.013,0.032],[0.083,0.06],[0.09,0.068]], x, base - 0.07, z));
 }
@@ -1521,6 +1523,8 @@ function eave(B: Builders, e: EdgeInfo, depth = 1.0): void {
   }
 }
 
+type PassageSide = { side: number; along: number; width: number; height: number; bays: number[]; window: number };
+
 export function buildArchitecture(M: Mats): Architecture {
   const lawnDoorCentre = -3.182; // Provisional cross-axis station in GATE metres.
   const aggregate = new MeshBuilder();
@@ -1638,7 +1642,10 @@ export function buildArchitecture(M: Mats): Architecture {
         } else if (side === "open") { /* the balcony's ends */ }
         else if (pictured) photographedFront(B, { p, d, n, len, H }, pictured, lanterns);
         else if (upper) gardenCasements(B,{p,d,n,len,H},upper === "loggia");
-        else if (!claimed && west !== "traced") finish.quad([q[0], -0.02, q[1]], [p[0], -0.02, p[1]], [p[0], wallTop, p[1]], [q[0], wallTop, q[1]], 0, -0.02);
+        else if (!claimed && west !== "traced") {
+          const y = elena25WallBase(p, q);
+          finish.quad([q[0], y, q[1]], [p[0], y, p[1]], [p[0], wallTop, p[1]], [q[0], wallTop, q[1]], 0, y);
+        }
         // classify by what lies just outside
         const mx = (p[0] + q[0]) / 2 + n[0] * 0.5;
         const mz = (p[1] + q[1]) / 2 + n[1] * 0.5;
@@ -1696,13 +1703,13 @@ export function buildArchitecture(M: Mats): Architecture {
           // Generated openings and climbers give way to a photographed front. Later planting keeps its random draws.
           const replaceAll = pictured && !pictured.groundOnly;
           const generated = replaceAll || creamPorch(e) ? checkpoint([...Object.values(B).map((m: MeshBuilder)=>m.idx),IRON_SMOOTH,lanterns]) : undefined;
-          detailFacade(B, e, rng, lanterns, pictured?.groundOnly);
+          detailFacade(B, e, rng, lanterns, pictured?.groundOnly || atElena25(mx,mz));
           generated?.();
           if (creamPorch(e)) {
             windowUnit(B,edgeBox(e),e.len/2,1.70,northPatioY,northPatioY+2.19);
             porchGallery(B,e);
           }
-          if (rng() < 0.35 && len > 2) climbers.push({ p, q, n, top: Math.min(H, 3.2), hidden: covered || !!replaceAll || !!side, shadeHost: greyShadeHost(e) });
+          if (rng() < 0.35 && len > 2) climbers.push({ p, q, n, top: Math.min(H, 3.2), hidden: covered || atElena25(mx,mz) || !!replaceAll || !!side, shadeHost: greyShadeHost(e) });
         }
         if (belowGallery || ring !== rings[0]) {
           /* courtyard holes keep plain walls */
@@ -1820,24 +1827,6 @@ export function buildArchitecture(M: Mats): Architecture {
   courtWall(B.stucco, 12.33,12.71,-reveal,0,2.46,3.4);
   courtWall(B.timberDark,12.33,12.71,-reveal,-.12,.82,2.46);
   reja(B,courtWall,12.52,.38,.85,2.43,.095,true);
-  // IMG_2202 and IMG_2361: paired iron gates across the private entry.
-  const step = gate.opening / 2 + gate.pierWidth / 2;
-  // The centre pier is about 7–8% of the framed opening in both photos.
-  // Keep the registered outside width, measured stops and jambs unchanged.
-  const centreHalf = .075;
-  const outerEdge = step - gate.pierWidth / 2;
-  const leafCentre = (outerEdge + centreHalf) / 2;
-  // Provisional height from IMG_2202 and 2521. The previous estimate
-  // hid both distant upper windows. Preserve gate footprint and stops.
-  const head = WALK_FLOOR + 2.00;
-  const leafTop = head - WALK_FLOOR - .06;
-  const ringY = leafTop / 2;
-  const gd0 = ct.a1;
-  for (const c of [-step, 0, step]) {
-    const hw = c === 0 ? centreHalf : gate.pierWidth / 2;
-    fbox(B.painted, W, gd0 - 0.13, gd0 + 0.13, c - hw, c + hw, WALK_FLOOR, head);
-    fbox(B.painted, W, gd0 - 0.17, gd0 + 0.17, c - hw - 0.04, c + hw + 0.04, head - .055, head);
-  }
   // IMG_2202 and 2361 show shallow twin rises over the leaves.
   // Both gates have a fine projecting lip following a rounded double
   // wave. Separate the crown and its narrower web so the edge casts shade.
@@ -1867,52 +1856,73 @@ export function buildArchitecture(M: Mats): Architecture {
       archGeoms.push(cap);
     }
   };
-  pairedCoping(gd0,0,ct.hw,leafCentre,head,.16);
-  for (const side of [-1, 1]) {
-    const c = side * leafCentre;
-    const half = (outerEdge - centreHalf) / 2;
-    // IMG_2202. Small dark inserts on the white gate heads. Keep them
-    // blank and inset the back into the web below the projecting lip.
-    // Provisional 85 × 80 mm silhouette. The photo shows near-square tiles.
-    const left = c - .0425, right = c + .0425, bottom = head + .014;
-    fbox(B.ironB,W,gd0-.151,gd0-.138,left,right,bottom,bottom+.08);
-    B.ironB.horizontal(rectRing(W,gd0-.151,gd0-.138,left,right),bottom,false);
-    // IMG_2202: slender pickets behind square perimeter stiles. Keep the
-    // private stop intact and let daylight show through the open ironwork.
-    const bar = (offset: number, r: number, low: number, high: number) =>
-      fbox(B.ironB, W, gd0 - r, gd0 + r, c + offset - r, c + offset + r, WALK_FLOOR + low, WALK_FLOOR + high);
-    // IMG_2202 shows two rings interrupting the outer bars and mirrored
-    // scrolls rising from the central bar. All ironwork stays on the leaf.
-    for (const sign of [-1, 1]) {
-      bar(sign*(half-.02), .019, .05, leafTop);
-      const offset = sign*(half-.02)*.63;
-      bar(offset,.011,.05,ringY-.042);
-      bar(offset,.011,ringY+.042,leafTop);
-      const [x,z] = toWorld(W, gd0, c + offset);
-      const ring = new THREE.TorusGeometry(.045,.010,6,16);
-      ring.rotateY(Math.atan2(-W.cz,W.cx)).translate(x,WALK_FLOOR+ringY,z);
-      IRON_SMOOTH.push(ring);
-      bar(sign*(half-.02)*.31,.009,.05,leafTop);
-      for (const up of [-1, 1]) {
-        const points = [[0,0],[.074,.042],[.107,.121],[.081,.153],[.055,.13],
-          [.07,.106],[.089,.12]].map(([u,v]) => {
-            const [px,pz] = toWorld(W,gd0,c+sign*u);
-            return new THREE.Vector3(px,WALK_FLOOR+ringY+up*v,pz);
-          });
-        IRON_SMOOTH.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),14,.007,5,false));
+  // Shared by the Elena 18-36 and Elena 25 patios, which have the same twin gates.
+  const pairedGates = (W: Frame, gd0: number, halfW: number, floor: number) => {
+    // IMG_2202 and IMG_2361: paired iron gates across the private entry.
+    const step = gate.opening / 2 + gate.pierWidth / 2;
+    // The centre pier is about 7–8% of the framed opening in both photos.
+    // Keep the registered outside width, measured stops and jambs unchanged.
+    const centreHalf = .075;
+    const outerEdge = step - gate.pierWidth / 2;
+    const leafCentre = (outerEdge + centreHalf) / 2;
+    // Provisional height from IMG_2202 and 2521. The previous estimate
+    // hid both distant upper windows. Preserve gate footprint and stops.
+    const head = floor + 2.00;
+    const leafTop = head - floor - .06;
+    const ringY = leafTop / 2;
+    for (const c of [-step, 0, step]) {
+      const hw = c === 0 ? centreHalf : gate.pierWidth / 2;
+      fbox(B.painted, W, gd0 - 0.13, gd0 + 0.13, c - hw, c + hw, floor, head);
+      fbox(B.painted, W, gd0 - 0.17, gd0 + 0.17, c - hw - 0.04, c + hw + 0.04, head - .055, head);
+    }
+    pairedCoping(gd0,0,halfW,leafCentre,head,.16,W);
+    for (const side of [-1, 1]) {
+      const c = side * leafCentre;
+      const half = (outerEdge - centreHalf) / 2;
+      // IMG_2202. Small dark inserts on the white gate heads. Keep them
+      // blank and inset the back into the web below the projecting lip.
+      // Provisional 85 × 80 mm silhouette. The photo shows near-square tiles.
+      const left = c - .0425, right = c + .0425, bottom = head + .014;
+      fbox(B.ironB,W,gd0-.151,gd0-.138,left,right,bottom,bottom+.08);
+      B.ironB.horizontal(rectRing(W,gd0-.151,gd0-.138,left,right),bottom,false);
+      // IMG_2202: slender pickets behind square perimeter stiles. Keep the
+      // private stop intact and let daylight show through the open ironwork.
+      const bar = (offset: number, r: number, low: number, high: number) =>
+        fbox(B.ironB, W, gd0 - r, gd0 + r, c + offset - r, c + offset + r, floor + low, floor + high);
+      // IMG_2202 shows two rings interrupting the outer bars and mirrored
+      // scrolls rising from the central bar. All ironwork stays on the leaf.
+      for (const sign of [-1, 1]) {
+        bar(sign*(half-.02), .019, .05, leafTop);
+        const offset = sign*(half-.02)*.63;
+        bar(offset,.011,.05,ringY-.042);
+        bar(offset,.011,ringY+.042,leafTop);
+        const [x,z] = toWorld(W, gd0, c + offset);
+        const ring = new THREE.TorusGeometry(.045,.010,6,16);
+        ring.rotateY(Math.atan2(-W.cz,W.cx)).translate(x,floor+ringY,z);
+        IRON_SMOOTH.push(ring);
+        bar(sign*(half-.02)*.31,.009,.05,leafTop);
+        for (const up of [-1, 1]) {
+          const points = [[0,0],[.074,.042],[.107,.121],[.081,.153],[.055,.13],
+            [.07,.106],[.089,.12]].map(([u,v]) => {
+              const [px,pz] = toWorld(W,gd0,c+sign*u);
+              return new THREE.Vector3(px,floor+ringY+up*v,pz);
+            });
+          IRON_SMOOTH.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),14,.007,5,false));
+        }
       }
+      bar(0,.010,.05,leafTop);
+      // A slim lock case and turned hinge pins belong to the leaf, clear of the public route.
+      const pivot = c + side * (half - .02), latch = c - side * (half - .055);
+      fbox(B.ironB, W, gd0-.041, gd0+.029, latch-.05, latch+.05, floor+ringY-.15, floor+ringY+.025);
+      for (const y of [.17, leafTop-.405]) {
+        fbox(B.ironB, W, gd0-.031, gd0+.031, pivot-.049, pivot+.049, floor+y, floor+y+.045);
+        const [px,pz] = toWorld(W,gd0-.028,pivot);
+        IRON_SMOOTH.push(latheAt([[0,0],[.014,0],[.014,.081],[.017,.085],[0,.095]],px,floor+y-.02,pz,10));
+      }
+      for (const y of [0.05, leafTop-.045]) fbox(B.ironB, W, gd0 - 0.034, gd0 + 0.034, c - half, c + half, floor + y, floor + y + 0.045);
     }
-    bar(0,.010,.05,leafTop);
-    // A slim lock case and turned hinge pins belong to the leaf, clear of the public route.
-    const pivot = c + side * (half - .02), latch = c - side * (half - .055);
-    fbox(B.ironB, W, gd0-.041, gd0+.029, latch-.05, latch+.05, WALK_FLOOR+ringY-.15, WALK_FLOOR+ringY+.025);
-    for (const y of [.17, leafTop-.405]) {
-      fbox(B.ironB, W, gd0-.031, gd0+.031, pivot-.049, pivot+.049, WALK_FLOOR+y, WALK_FLOOR+y+.045);
-      const [px,pz] = toWorld(W,gd0-.028,pivot);
-      IRON_SMOOTH.push(latheAt([[0,0],[.014,0],[.014,.081],[.017,.085],[0,.095]],px,WALK_FLOOR+y-.02,pz,10));
-    }
-    for (const y of [0.05, leafTop-.045]) fbox(B.ironB, W, gd0 - 0.034, gd0 + 0.034, c - half, c + half, WALK_FLOOR + y, WALK_FLOOR + y + 0.045);
-  }
+  };
+  pairedGates(W, ct.a1, ct.hw, WALK_FLOOR);
   // Planted backdrop beyond the gates
   const gd = WALK_GARDEN;
   const gwH = WALK_FLOOR + 2.25;
@@ -2080,129 +2090,142 @@ export function buildArchitecture(M: Mats): Architecture {
   const grilleRods: THREE.BufferGeometry[] = [];
   const sill = new MeshBuilder();
   const border = new MeshBuilder();
-  const knob = (a: number, c: number, y: number, r: number) => {
-    const [x, z] = toWorld(W, a, c);
-    // Stepped escutcheon and a short stem set the ball clear of the stile.
-    const axis = new THREE.Vector3(-Math.sign(c)*W.cx,0,-Math.sign(c)*W.cz);
-    const rotation = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),axis);
-    const rose = latheAt([[.032,0],[.032,.004],[.026,.007],[.012,.01],[.011,.03]],0,0,0,16);
-    knobs.push(rose.applyQuaternion(rotation).translate(x,WALK_FLOOR+y,z));
-    knobs.push(new THREE.SphereGeometry(r,14,10).translate(x+.045*axis.x,WALK_FLOOR+y,z+.045*axis.z));
-  };
-  for (const { side, along, width, height, bays, window: win } of ELENA_SIDES) {
-    const wall = tunnelSide(B, W, ELENA_TUNNEL, WALK_FLOOR, side);
-    const { box } = wall;
-    const left = along - width / 2, right = along + width / 2;
-    const half = BAY_WIDTH / 2;
-    const start = bays[0] - half, endBay = bays[1] + half;
-    for (const [lo, hi] of ELENA_TUNNEL.sides.find(s => s.side === side)!.walls) {
-      box(B.painted, lo, hi, -BAY_DEPTH - 0.06, 0, -WALK_FLOOR, ELENA_TUNNEL.height);
-    }
-    // One white edge along the raised terracotta thresholds.
-    box(sill, start, endBay, -0.025, 0.016, -0.04, THRESHOLD);
-    box(B.painted, left - 0.1, right + 0.1, -0.3, 0, height + 0.08, ELENA_TUNNEL.height);
-    B.painted.horizontal(rectRing(W, left - 0.1, right + 0.1, side * WALK_HW, side * (WALK_HW + 0.27)), WALK_FLOOR + height + 0.08, false);
-    box(B.terra, left - 0.1, right + 0.1, -0.26, -0.025, 0, THRESHOLD);
-    for (const mid of bays) {
-      const lo = mid - half, hi = mid + half;
-      const depth = BAY_DEPTH, y = THRESHOLD;
-      box(B.terra, lo, hi, -depth - 0.04, -0.025, 0, y);
-      // Segmental plaster vault. Extrude along the cross-passage axis.
-      const shape = new THREE.Shape();
-      shape.moveTo(-half, 2.10);
-      shape.quadraticCurveTo(0, 2.32, half, 2.10);
-      shape.lineTo(half, ELENA_TUNNEL.height);
-      shape.lineTo(-half, ELENA_TUNNEL.height);
-      shape.closePath();
-      const vault = new THREE.ExtrudeGeometry(shape, { depth: depth + 0.05, bevelEnabled: false, curveSegments: 18 });
-      const [vx, vz] = toWorld(W, mid, side * WALK_HW + Math.min(side, 0) * (depth + 0.05));
-      vault.applyMatrix4(new THREE.Matrix4().makeBasis(new THREE.Vector3(W.ax,0,W.az),
-        new THREE.Vector3(0,1,0), new THREE.Vector3(W.cx,0,W.cz)).setPosition(vx,WALK_FLOOR,vz));
-      const mesh = new THREE.Mesh(vault, M.painted);
-      mesh.castShadow = mesh.receiveShadow = true;
-      group.add(mesh);
+// Shared by both Elena passages: recessed front doors either side of a tall double door, then a window.
+  const recessedDoors = (W: Frame, plan: Tunnel, floor: number, sides: PassageSide[], clear?: [number, number]) => {
+    const halfW = plan.half;
+    const knob = (a: number, c: number, y: number, r: number) => {
+      const [x, z] = toWorld(W, a, c);
+      // Stepped escutcheon and a short stem set the ball clear of the stile.
+      const axis = new THREE.Vector3(-Math.sign(c)*W.cx,0,-Math.sign(c)*W.cz);
+      const rotation = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),axis);
+      const rose = latheAt([[.032,0],[.032,.004],[.026,.007],[.012,.01],[.011,.03]],0,0,0,16);
+      knobs.push(rose.applyQuaternion(rotation).translate(x,floor+y,z));
+      knobs.push(new THREE.SphereGeometry(r,14,10).translate(x+.045*axis.x,floor+y,z+.045*axis.z));
+    };
+    for (const { side, along, width, height, bays, window: win } of sides) {
+      const wall = tunnelSide(B, W, plan, floor, side);
+      const { box } = wall;
+      const left = along - width / 2, right = along + width / 2;
+      const half = BAY_WIDTH / 2;
+      const start = bays[0] - half, endBay = bays[1] + half;
+      for (const [lo, hi] of plan.sides.find(s => s.side === side)!.walls) {
+        box(B.painted, Math.max(lo, clear?.[0] ?? lo), Math.min(hi, clear?.[1] ?? hi), -BAY_DEPTH - 0.06, 0, -floor, plan.height);
+      }
+      // One white edge along the raised terracotta thresholds.
+      if (clear) {
+        // Stop the edge at the wall face, and return it only across the openings.
+        box(sill, start, endBay, 0.001, 0.016, -floor, THRESHOLD);
+        for (const [lo, hi] of [...bays.map(b => [b - half, b + half]), [left - 0.1, right + 0.1]])
+          box(sill, lo + 0.001, hi - 0.001, -0.025, 0, -floor, THRESHOLD);
+      } else box(sill, start, endBay, -0.025, 0.016, -0.04, THRESHOLD);
+      box(B.painted, left - 0.1, right + 0.1, -0.3, 0, height + 0.08, plan.height);
+      B.painted.horizontal(rectRing(W, left - 0.1, right + 0.1, side * halfW, side * (halfW + 0.27)), floor + height + 0.08, false);
+      box(B.terra, left - 0.1, right + 0.1, -0.26, -0.025, 0, THRESHOLD);
+      for (const mid of bays) {
+        const lo = mid - half, hi = mid + half;
+        const depth = BAY_DEPTH, y = THRESHOLD;
+        box(B.terra, lo, hi, -depth - 0.04, -0.025, 0, y);
+        // Segmental plaster vault. Extrude along the cross-passage axis.
+        const shape = new THREE.Shape();
+        shape.moveTo(-half, 2.10);
+        shape.quadraticCurveTo(0, 2.32, half, 2.10);
+        shape.lineTo(half, plan.height);
+        shape.lineTo(-half, plan.height);
+        shape.closePath();
+        const vault = new THREE.ExtrudeGeometry(shape, { depth: depth + 0.05, bevelEnabled: false, curveSegments: 18 });
+        const [vx, vz] = toWorld(W, mid, side * halfW + Math.min(side, 0) * (depth + 0.05));
+        vault.applyMatrix4(new THREE.Matrix4().makeBasis(new THREE.Vector3(W.ax,0,W.az),
+          new THREE.Vector3(0,1,0), new THREE.Vector3(W.cx,0,W.cz)).setPosition(vx,floor,vz));
+        const mesh = new THREE.Mesh(vault, M.painted);
+        mesh.castShadow = mesh.receiveShadow = true;
+        group.add(mesh);
 
-      // IMG_2537: the north-west grille door is darker than its paired neighbour.
-      const northWestBay = side > 0 && mid === bays[1];
-      const leaf = northWestBay ? B.timberDark : B.timber;
-      // Dark stile-and-rail door, green iron grille and brass knob.
-      const face: Box6 = (mb, a0, a1, d0, d1, y0, y1) =>
-        box(mb, mid + a0, mid + a1, d0 - depth, d1 - depth, y + y0, y + y1);
-      face(B.timberDark, -half, half, -0.07, -0.015, 0, 2.14);
-      face(B.timberDark, -0.415, 0.415, -0.016, 0.008, 0.015, 1.99);
-      for (const sign of [-1, 1]) {
-        face(B.timberDark, sign * 0.438 - 0.023, sign * 0.438 + 0.023, -0.016, 0.036, 0, 2.045);
-        face(leaf, sign * 0.373 - 0.036, sign * 0.373 + 0.036, 0.007, 0.026, 0.02, 1.98);
-      }
-      for (const y0 of [0.02, 0.82, 1.90]) face(leaf, -0.34, 0.34, 0.007, 0.026, y0, y0 + 0.08);
-      for (let k = 0; k < 6; k++) {
-        const u = -0.33 + k * 0.11;
-        // IMG_2537: a negative timber seed carries the inset board height
-        // for the local contact shadow in timber(). Leave the rails unmarked.
-        const priorSeed = leaf.seed;
-        for (const [y0,y1] of [[.10,.82],[.90,1.90]]) {
-          if (northWestBay) leaf.seed = -(y1-y0);
-          face(leaf, u, u + .106, .008, .017, y0, y1);
+        // IMG_2537: the north-west grille door is darker than its paired neighbour.
+        const northWestBay = W === WALK && side > 0 && mid === bays[1];
+        const leaf = northWestBay ? B.timberDark : B.timber;
+        // Dark stile-and-rail door, green iron grille and brass knob.
+        const face: Box6 = (mb, a0, a1, d0, d1, y0, y1) =>
+          box(mb, mid + a0, mid + a1, d0 - depth, d1 - depth, y + y0, y + y1);
+        face(B.timberDark, -half, half, -0.07, -0.015, 0, 2.14);
+        face(B.timberDark, -0.415, 0.415, -0.016, 0.008, 0.015, 1.99);
+        for (const sign of [-1, 1]) {
+          face(B.timberDark, sign * 0.438 - 0.023, sign * 0.438 + 0.023, -0.016, 0.036, 0, 2.045);
+          face(leaf, sign * 0.373 - 0.036, sign * 0.373 + 0.036, 0.007, 0.026, 0.02, 1.98);
         }
-        leaf.seed = priorSeed;
-      }
-      face(B.glass, -0.117, 0.117, 0.017, 0.02, 1.23, 1.49);
-      for (const off of [-0.11, 0, 0.11]) {
-        // Rounded green bars reflect the opposite wall along their edges.
-        const [vx,vz] = toWorld(W,mid+off,side*(WALK_HW+depth-.034));
-        grilleRods.push(new THREE.CylinderGeometry(.011,.011,.36,10).translate(vx,WALK_FLOOR+y+1.36,vz));
-        // Round feet anchor the grille to the door outside the glazing.
-        for (const y0 of [1.19,1.53]) {
-          const [x,z] = toWorld(W,mid+off,side*(WALK_HW+depth-.023));
-          IRON_SMOOTH.push(new THREE.SphereGeometry(.017,10,6).translate(x,WALK_FLOOR+y+y0,z));
+        for (const y0 of [0.02, 0.82, 1.90]) face(leaf, -0.34, 0.34, 0.007, 0.026, y0, y0 + 0.08);
+        for (let k = 0; k < 6; k++) {
+          const u = -0.33 + k * 0.11;
+          // IMG_2537: a negative timber seed carries the inset board height
+          // for the local contact shadow in timber(). Leave the rails unmarked.
+          const priorSeed = leaf.seed;
+          for (const [y0,y1] of [[.10,.82],[.90,1.90]]) {
+            if (northWestBay) leaf.seed = -(y1-y0);
+            face(leaf, u, u + .106, .008, .017, y0, y1);
+          }
+          leaf.seed = priorSeed;
         }
-        const [hx,hz] = toWorld(W,mid,side*(WALK_HW+depth-.051));
-        const across = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(W.ax,0,W.az));
-        grilleRods.push(new THREE.CylinderGeometry(.01,.01,.36,10)
-          .applyQuaternion(across).translate(hx,WALK_FLOOR+y+1.36+off,hz));
+        face(B.glass, -0.117, 0.117, 0.017, 0.02, 1.23, 1.49);
+        for (const off of [-0.11, 0, 0.11]) {
+          // Rounded green bars reflect the opposite wall along their edges.
+          const [vx,vz] = toWorld(W,mid+off,side*(halfW+depth-.034));
+          grilleRods.push(new THREE.CylinderGeometry(.011,.011,.36,10).translate(vx,floor+y+1.36,vz));
+          // Round feet anchor the grille to the door outside the glazing.
+          for (const y0 of [1.19,1.53]) {
+            const [x,z] = toWorld(W,mid+off,side*(halfW+depth-.023));
+            IRON_SMOOTH.push(new THREE.SphereGeometry(.017,10,6).translate(x,floor+y+y0,z));
+          }
+          const [hx,hz] = toWorld(W,mid,side*(halfW+depth-.051));
+          const across = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(W.ax,0,W.az));
+          grilleRods.push(new THREE.CylinderGeometry(.01,.01,.36,10)
+            .applyQuaternion(across).translate(hx,floor+y+1.36+off,hz));
+        }
+        knob(mid - 0.32, side * (halfW + depth - 0.025), y + 0.86, 0.03);
+        // Terracotta landing, tiled surround and coir inset (IMG_2523).
+        // In IMG_2537 the opposite rug sits on clay, with a narrow fired
+        // edge. Keep the blue lion border on the near (south) landing.
+        if (northWestBay) {
+          box(B.terra,mid-.307,mid+.307,-.82,-.203,y,y+.004);
+        } else {
+          box(B.painted, mid - 0.37, mid + 0.37, -0.82, -0.14, y, y + 0.004);
+          // Ten tiles across in IMG_2523. Other border pitches and the
+          // corner pattern are provisional. Face the lion towards the door.
+          const tile = (u: number,d: number) => {
+            const c = side*(halfW+d);
+            border.horizontal(rectRing(W,u-.035,u+.035,c-.035,c+.035),
+              floor+y+.006,true,(x,z)=>{
+                const [a,v] = toLocal(W,x,z);
+                return [.5-side*(a-u)/.07,.5+side*(v-c)/.07];
+              });
+          };
+          for (let k=0;k<10;k++) tile(mid+(k-4.5)*.073,.18);
+          for (const sign of [-1,1]) for (let k=1;k<=8;k++) tile(mid+sign*.3285,.18+k*.073);
+        }
+        box(B.coir, mid - 0.29, mid + 0.29, -0.81, -0.22, y + 0.004, y + 0.019);
+        box(B.painted, lo, lo + 0.022, -0.46, -0.38, 1.16, 1.25);
       }
-      knob(mid - 0.32, side * (WALK_HW + depth - 0.025), y + 0.86, 0.03);
-      // Terracotta landing, tiled surround and coir inset (IMG_2523).
-      // In IMG_2537 the opposite rug sits on clay, with a narrow fired
-      // edge. Keep the blue lion border on the near (south) landing.
-      if (northWestBay) {
-        box(B.terra,mid-.307,mid+.307,-.82,-.203,y,y+.004);
-      } else {
-        box(B.painted, mid - 0.37, mid + 0.37, -0.82, -0.14, y, y + 0.004);
-        // Ten tiles across in IMG_2523. Other border pitches and the
-        // corner pattern are provisional. Face the lion towards the door.
-        const tile = (u: number,d: number) => {
-          const c = side*(WALK_HW+d);
-          border.horizontal(rectRing(W,u-.035,u+.035,c-.035,c+.035),
-            WALK_FLOOR+y+.006,true,(x,z)=>{
-              const [a,v] = toLocal(W,x,z);
-              return [.5-side*(a-u)/.07,.5+side*(v-c)/.07];
-            });
-        };
-        for (let k=0;k<10;k++) tile(mid+(k-4.5)*.073,.18);
-        for (const sign of [-1,1]) for (let k=1;k<=8;k++) tile(mid+sign*.3285,.18+k*.073);
+      wall.doubleDoor(along, width, height, THRESHOLD);
+      // Three small paired brass fittings along the meeting stiles in IMG_2691.
+      for (const offset of [-.042,.042]) for (const y of [.24,.85,1.81]) {
+        const [x,z] = toWorld(W,along+offset,side*(halfW+.154));
+        knobs.push(latheAt([[0,0],[.011,.004],[.009,.01],[.009,.049],[.011,.055],[0,.059]],x,floor+y-.03,z,10));
       }
-      box(B.coir, mid - 0.29, mid + 0.29, -0.81, -0.22, y + 0.004, y + 0.019);
-      box(B.painted, lo, lo + 0.022, -0.46, -0.38, 1.16, 1.25);
+      knob(along + side*(width/2-.042), side*(halfW+.16), .85, .021);
+      wall.tiledWindow(win, 0.44);
+      const vent = win - .95;
+      // IMG_2537 and 2691: a low, nearly square grille near the shutter.
+      // Keep the white cover shallow, with dark slots behind the louvres.
+      box(B.ironB,vent,vent+.28,.001,.004,.196,.426);
+      for (const u of [vent-.025,vent+.276]) box(B.painted,u,u+.029,0,.019,.17,.45);
+      for (const y of [.17,.422]) box(B.painted,vent+.004,vent+.276,0,.019,y,y+.028);
+      for (let k=0; k<10; k++) {
+        const y=.198+.0224*k;
+        box(B.painted,vent+.004,vent+.276,.004,.014,y,y+.019);
+      }
     }
-    wall.doubleDoor(along, width, height, THRESHOLD);
-    // Three small paired brass fittings along the meeting stiles in IMG_2691.
-    for (const offset of [-.042,.042]) for (const y of [.24,.85,1.81]) {
-      const [x,z] = toWorld(W,along+offset,side*(WALK_HW+.154));
-      knobs.push(latheAt([[0,0],[.011,.004],[.009,.01],[.009,.049],[.011,.055],[0,.059]],x,WALK_FLOOR+y-.03,z,10));
-    }
-    knob(along + side*(width/2-.042), side*(WALK_HW+.16), .85, .021);
-    wall.tiledWindow(win, 0.44);
-    // IMG_2537 and 2691: a low, nearly square grille near the shutter.
-    // Keep the white cover shallow, with dark slots behind the louvres.
-    box(B.ironB,5.60,5.88,.001,.004,.196,.426);
-    for (const u of [5.575,5.876]) box(B.painted,u,u+.029,0,.019,.17,.45);
-    for (const y of [.17,.422]) box(B.painted,5.604,5.876,0,.019,y,y+.028);
-    for (let k=0; k<10; k++) {
-      const y=.198+.0224*k;
-      box(B.painted,5.604,5.876,.004,.014,y,y+.019);
-    }
-  }
+  };
+  recessedDoors(W, ELENA_TUNNEL, WALK_FLOOR, ELENA_SIDES);
+  recessedDoors(HALL_25, ELENA_25_TUNNEL, HALL_25_FLOOR, ELENA_25_SIDES, ELENA_25_CLEAR);
+  pairedGates(HALL_25, ELENA_25_COURT.a1, ELENA_25_COURT.gate, HALL_25_FLOOR);
   const grilles = new THREE.Mesh(mergeGeoms(grilleRods),M.ironGreen);
   grilles.name = "elena-door-grilles";
   grilles.castShadow = grilles.receiveShadow = true;
@@ -2213,11 +2236,13 @@ export function buildArchitecture(M: Mats): Architecture {
   const sign = walkway.signs[0];
   const [sx, sz] = toWorld(W, Math.min(sign.along, rampLength - sign.width / 2 - 0.05), WALK_HW);
   signs.push({ x: sx, z: sz, y: WALK_FLOOR + sign.up, nx: -W.cx, nz: -W.cz, text: sign.text.join(" "), w: sign.width });
+  signs.push(elena25Sign);
   const h = walkway.hatch;
   fbox(B.painted, W, h.along - h.width / 2, h.along + h.width / 2, WALK_HW - 0.025, WALK_HW, h.up - h.height / 2, h.up + h.height / 2);
   // IMG_2519, 2520 and 2690 show one pendant beside the pebble mat.
   const hallPanes = new MeshBuilder();
   pendant(B, W, walkway.lantern.along, WALK_CEIL, hallPanes);
+  pendant(B, HALL_25, ELENA_25_LAMP, ELENA_25_CEIL, hallPanes);
   const [lampX,lampZ] = toWorld(W,walkway.lantern.along,0);
   const globe = new THREE.Mesh(latheAt([[0,0],[.018,.006],[.03,.021],[.031,.038],[.016,.067],[.014,.082]],
     lampX,WALK_CEIL-.386,lampZ,16),M.ceramicWhite);
@@ -2964,7 +2989,8 @@ export function buildArchitecture(M: Mats): Architecture {
             // already closes the end of this ramp segment. The final
             // 0.824 m generated return and both caps cross the plaques.
             const plaqueReturn=i===2 && side<0 && Math.abs(s0-4.2)<.01 && s1===len;
-            const undo = l.id==="cervantes" && (plaqueReturn || replaceBeds(c0,c1))
+            const mouth = l === SOUTH_LANE && atElena25(c0,c1);
+            const undo = mouth || l.id==="cervantes" && (plaqueReturn || replaceBeds(c0,c1))
               ? checkpoint([B.stucco.idx,B.painted.idx]) : undefined;
             const h = 1.85;
             B.stucco.obox(c0, c1, d[0], d[1], s1 - s0, 0.26, -0.02, h);
@@ -2973,7 +2999,7 @@ export function buildArchitecture(M: Mats): Architecture {
             undo?.();
             const pA: P2 = [a[0] + d[0] * s0 + n[0] * l.front, a[1] + d[1] * s0 + n[1] * l.front];
             const pB: P2 = [a[0] + d[0] * s1 + n[0] * l.front, a[1] + d[1] * s1 + n[1] * l.front];
-            climbers.push({ p: pA, q: pB, n: [-n[0], -n[1]], top: h + 0.1 });
+            climbers.push({ p: pA, q: pB, n: [-n[0], -n[1]], top: h + 0.1, hidden: mouth });
           }
           runW = null;
         };
@@ -2991,8 +3017,9 @@ export function buildArchitecture(M: Mats): Architecture {
           const lawnEdge = l.id === "cervantes" && side < 0 && alongSouth(kx,kz);
           if (gardenGap || lawn || traced || lawnEdge) kerbOk = false;
           const newKerb = l.id === "cervantes" && replaceBeds(kx,kz);
-          if (kerbOk && !newKerb && runK === null) runK = s;
-          if (!kerbOk || newKerb) flushK(s);
+          const cut = l === SOUTH_LANE && atElena25(kx,kz);
+          if (kerbOk && !newKerb && !cut && runK === null) runK = s;
+          if (!kerbOk || newKerb || cut) flushK(s);
           const wx = a[0] + d[0] * sm + n[0] * (l.front + 0.15);
           const wz = a[1] + d[1] * sm + n[1] * (l.front + 0.15);
           let wallOk = !inMass(wx, wz) && !inPassage(wx, wz) && !onPaving(wx, wz, 0.3);
@@ -3033,6 +3060,7 @@ export function buildArchitecture(M: Mats): Architecture {
     });
   }
 
+  archGeoms.push(...elena25Mouth(B, group));
   addElenaRepairs(B);
   addElenaLaneRepairs(B);
   addElenaGrilleClimber(group, M);
