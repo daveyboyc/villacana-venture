@@ -1,3 +1,4 @@
+import { arcadeReturns } from "./arcadeReturns";
 import { gardenFootprints, gardenObjects } from "./garden";
 import { MeshBuilder } from "../../util/mesh";
 import { tunnelSide } from "../../scene/tunnel";
@@ -456,11 +457,7 @@ export function southGarden(map: Skeleton, inland: Height) {
       box.rotation.y = Math.atan2(-approach.outward[0], -approach.outward[1]);
       box.castShadow = true;
     }
-    for (const s of [3.4, 17]) {
-      fitting(s, 0, 2.3, 0.16, 0.22, 0.16, dark);
-      fitting(s, 0, 2.49, 0.028, 0.22, 0.028, dark);
-      fitting(s, 0, 2.4, 0.23, 0.044, 0.23, dark);
-    }
+    stage.add(arcadeReturns(arcade, arcadeGroup.position.y));
     fitting(-0.16, 0, 4.23, 3.18, 1.64, 0.24, plaster);
     for (const q of [-0.98, 0, 0.98])
       fitting(-0.3, q, 4.23, 0.95, 1.36, 0.09, dark);

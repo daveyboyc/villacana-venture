@@ -2063,6 +2063,77 @@
      "IMG_3033.jpg": "The side view shows a slim pale edge by the bend, distinct from the deck notices and glass. My return render now shows a light back and rails. The photograph is nearly edge-on, so back finish, mounting depth and angle are inferred."
     }
    }
+  },
+  {
+   "id": "l3-625-arcade-margins",
+   "feature": "south_pool_passage.json:south-pool-dali-passage",
+   "scope": "afterlight-detail",
+   "builderSession": "codex-pool-625-20261230-2251",
+   "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+   "status": "awaiting-field-correction",
+   "correctionRequest": "south-pool-arcade-margins",
+   "basis": "Estimated stations from the existing Dalí mouth toward the gate. IMG_2639 and IMG_2983 bracket the pale leaves and recessed timber door. IMG_2640 and IMG_2980 show the woody climber on the same side of both court arches with a low white bed and stepped pier bands. IMG_2641 and IMG_2979 show paired darker beds ending before the gate. IMG_2639 and IMG_2979 each show one narrow arched reveal and clay sill on opposite walls. Pendants hang on the centreline in the two covered bays. No surveyed dimensions or change of footprint.",
+   "comparison": "The Dalí approach shows the hanging tapered light above the square and pale strappy margins beside the doorway as in IMG_2639 and IMG_2983. The woody stem is left looking through the court and right looking back, with a denser pink canopy in the forward direction as in IMG_2640 and IMG_2980. The return shows the dark clipped beds, clay ledge and lantern in IMG_2979. The narrow phone crop toward the gate cuts off much of the paired beds seen in IMG_2641. The existing court remains narrower and its upper wall plainer than the originals. IMG_2283, IMG_2294 and IMG_2295 anchor the Dalí end, IMG_2642 and IMG_2645 the lawn end. The entry, iron gate and thresholds stay in place.",
+   "limitations": "The existing 20.4 m passage and equal bay spacing are estimates. New beds, plant types and coverage, lantern drop, trim profiles and sill offsets are inferred within those margins. The reveal backs are shaded infills, not new access. The photos do not resolve what is behind them. No change to the host, public corridor, levels, private stops, gate or pool.",
+   "was": "9ce508b31d6111a808b04f80a246ee80973a487cb4a99f3f7948939e34bcbee5",
+   "now": "40102960c3f5e7290b14a630f3a02dca73613c934c4cad11ece089ecfc6074ab",
+   "modelDigest": "9127f476e2c7ce34b8f185bad9bc8352eaf9b6fbc02355ce065fc39482edf973",
+   "sources": {
+    "IMG_2283.jpg": {
+     "pixels": "dbd9ff634fced54e00890f623fd23a9da1e129142855a67d07ea76a97b442a11"
+    },
+    "IMG_2294.jpg": {
+     "pixels": "317b028111e76ef28dd73b5227c4b9f1634f5ab08c8fc8314738c9d7eddaa58f"
+    },
+    "IMG_2295.jpg": {
+     "pixels": "18208365bf0412d5f42da05f6288c44ae261a6a497f02ac938362965a03bf21f"
+    },
+    "IMG_2639.jpg": {
+     "pixels": "9a2de44cc5b642eb770754db5fe44c113ef794df8ba8441d129923b5a3793c02"
+    },
+    "IMG_2640.jpg": {
+     "pixels": "84258df92e38372d794258b4784eb1040dde974266032d1e30277485de2d9bdc"
+    },
+    "IMG_2641.jpg": {
+     "pixels": "01f02b590ddb19784aaa2a3df3b8cc18d2a5aa17381d47cdc1a7f971c93cb2be"
+    },
+    "IMG_2642.jpg": {
+     "pixels": "e16093484f017742666ef21bfbe6c73a78e973d1a9a41d6e981e9cb47ff88a95"
+    },
+    "IMG_2645.jpg": {
+     "pixels": "b560cd216072326eca93757376926612ac3708a2a99ed52ff03477c3b5a8d6a6"
+    },
+    "IMG_2979.jpg": {
+     "pixels": "95e5ebe0e28cb72988bd2af4732675c633a5bd16056e5f50546ebf8629e44935"
+    },
+    "IMG_2980.jpg": {
+     "pixels": "8add059e829039c2ab5813c3e7213a2cb30b2313dbde3900889daaa323f62059"
+    },
+    "IMG_2983.jpg": {
+     "pixels": "301a18852a7c8a27c5aa6ad9f2f7aeea47d5e41e017de7e01e72b11fdb9ae07e"
+    }
+   },
+   "openFindings": [],
+   "reviewer": {
+    "session": "6b350301-f4f4-83eb-90e9-fca1d8ea9153",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2026-12-31",
+    "packetDigest": "15733b8b44be183e16dd15f4f4ebd9de82cce0c82845d8d5b5e841c91467a8e4",
+    "checks": {
+     "IMG_2283.jpg": "The approach keeps the hooked kerbs framing the shaded passage and the light on axis. The parking trees and upper facade are much sparser. Distance hides the bed ends.",
+     "IMG_2294.jpg": "The first pale tufts just inside the clay seam sit on both sides as seen through the arch. The exterior border has less colour variation and the small drain holes are missing.",
+     "IMG_2295.jpg": "The delicate vine outside remains separate from the new dense court growth. The light is visible under the flat soffit. Shadow conceals the inner margins and the upper awning is unresolved in the render.",
+     "IMG_2639.jpg": "Facing the lawn I see pale straps either side before the arch, a clay ledge on my right and a tapered central light. The stems are repetitive, the reveal shallower and the suspension shorter than in the picture.",
+     "IMG_2640.jpg": "Across the open court the trunk comes up on my left and flowers spread over the arch. The shrub at its foot is undersized, the court narrower and the upper rail absent.",
+     "IMG_2641.jpg": "The low white beds flank the approach to the iron gate and end short of the leaves. Low and reverse views confirm both, though the dark plants look more clipped and the utility detail is missing.",
+     "IMG_2642.jpg": "The tiled exit still opens to flags and a hedge with the pool to the left. The gate leaf stays clear. This outward view cannot constrain the indoor beds or lamp drops.",
+     "IMG_2645.jpg": "The lawn return keeps the arched gate behind the curved bed and notice. The outside pair of wall lights are distinct from the pendants. The oblique view gives no reliable depth inside.",
+     "IMG_2979.jpg": "From the gate the dark plant returns frame the inset, with the door on my left and arched sill on my right. The new light reads as a framed lantern, though it lacks the long linked chain.",
+     "IMG_2980.jpg": "Looking back across the court the climber now rises on my right and turns over the arch, with pale beds beyond. The base shrub and vine spread are modest and the right drain is absent.",
+     "IMG_2983.jpg": "Looking to parking, the pendant sits over the flower panel and pale leaves resume beyond the left door. The threshold mat, house markings and tree-filled distance remain underrepresented."
+    }
+   }
   }
  ]
 }
