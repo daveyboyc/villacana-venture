@@ -272,7 +272,7 @@ const INDIRECT = /* glsl */ `
     // there, so the floor keeps its colour through the arch (IMG_2508, IMG_2793).
     float past = dot(q, uCoverA[i].zw) - uCoverB[i].x;
     float patio = smoothstep(-0.8,0.6,past) * (1.0-smoothstep(13.9,14.3,past));
-    patio *= (1.0-smoothstep(4.4,4.8,abs(dot(q, vec2(-uCoverA[i].w, uCoverA[i].z))))) * (1.0-smoothstep(2.4,4.2,vPWorld.y));
+    patio *= (1.0-smoothstep(5.2,5.6,abs(dot(q, vec2(-uCoverA[i].w, uCoverA[i].z))))) * (1.0-smoothstep(3.0,6.5,vPWorld.y));
     float sky = dot(iblIrradiance, vec3(0.333));
     iblIrradiance = mix(iblIrradiance, sky * vec3(1.12,1.0,0.86), 0.85 * patio);
     iblIrradiance += vec3(1.0,0.90,0.76) * patio * (4.0 + 5.0*max(nWorld.y,0.0)) * uBounce;
