@@ -2116,7 +2116,7 @@ export function buildArchitecture(M: Mats): Architecture {
         // Stop the edge at the wall face, and return it only across the openings.
         box(sill, start, endBay, 0.001, 0.016, -floor, THRESHOLD);
         for (const [lo, hi] of [...bays.map(b => [b - half, b + half]), [left - 0.1, right + 0.1]])
-          box(sill, lo + 0.001, hi - 0.001, -0.025, 0.001, -floor, THRESHOLD);
+          box(sill, lo + 0.001, hi - 0.001, -0.025, 0, -floor, THRESHOLD);
       } else box(sill, start, endBay, -0.025, 0.016, -0.04, THRESHOLD);
       box(B.painted, left - 0.1, right + 0.1, -0.3, 0, height + 0.08, plan.height);
       B.painted.horizontal(rectRing(W, left - 0.1, right + 0.1, side * halfW, side * (halfW + 0.27)), floor + height + 0.08, false);
