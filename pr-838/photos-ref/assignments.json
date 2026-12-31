@@ -6,9 +6,9 @@
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 815,
-  "photosCitedByModel": 351,
-  "modelFeaturesWithPhotoCitations": 528
+  "features": 819,
+  "photosCitedByModel": 353,
+  "modelFeaturesWithPhotoCitations": 532
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "photos": [
@@ -14240,7 +14240,9 @@
    ],
    "inViewCandidates": [],
    "citedBy": [
-    "south_pool_passage.json:south-pool-dali-passage"
+    "south_pool_passage.json:south-pool-dali-passage",
+    "south_pool_arcade_floor.json:arcade-dali-flower",
+    "south_pool_arcade_floor.json:arcade-gate-flower"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
@@ -14287,7 +14289,9 @@
    ],
    "inViewCandidates": [],
    "citedBy": [
-    "south_pool_passage.json:south-pool-dali-passage"
+    "south_pool_passage.json:south-pool-dali-passage",
+    "south_pool_arcade_floor.json:arcade-court-flower",
+    "south_pool_arcade_floor.json:arcade-gate-flower"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
@@ -14494,6 +14498,7 @@
     "south_pool_fronts.json:west-strap-leaves",
     "south_pool_fronts.json:west-tall-shrub",
     "south_pool_fronts.json:west-balcony-climber",
+    "south_pool_arcade_notice.json:arcade-bed-notice",
     "south_pool_garden.json:arcade-light-sea",
     "south_pool_garden.json:arcade-light-pool",
     "south_pool_garden.json:west-garden-seat"
@@ -20796,7 +20801,10 @@
      "angleOffset": 22.6
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "south_pool_passage.json:south-pool-dali-passage",
+    "south_pool_arcade_floor.json:arcade-gate-flower"
+   ],
    "geometryReview": "observed",
    "camera": {
     "x": -92.8,
@@ -20822,7 +20830,11 @@
      "angleOffset": 11.7
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "south_pool_passage.json:south-pool-dali-passage",
+    "south_pool_arcade_floor.json:arcade-dali-flower",
+    "south_pool_arcade_floor.json:arcade-court-flower"
+   ],
    "geometryReview": "observed",
    "camera": {
     "x": -93.8,
@@ -20906,7 +20918,9 @@
     }
    ],
    "citedBy": [
-    "door_sills.json:dali-south-arch-approach"
+    "south_pool_passage.json:south-pool-dali-passage",
+    "door_sills.json:dali-south-arch-approach",
+    "south_pool_arcade_floor.json:arcade-dali-flower"
    ],
    "geometryReview": "observed",
    "camera": {
@@ -21355,6 +21369,7 @@
     "south_pool_fronts.json:west-terrace-hedge",
     "south_pool_fronts.json:west-north-hedge",
     "south_pool_fronts.json:west-balcony-climber",
+    "south_pool_arcade_notice.json:arcade-bed-notice",
     "south_pool_garden.json:arcade-light-sea",
     "south_pool_garden.json:arcade-light-pool"
    ],
