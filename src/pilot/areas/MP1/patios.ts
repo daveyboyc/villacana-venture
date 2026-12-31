@@ -3,6 +3,7 @@ import clipping, { type MultiPolygon, type Polygon } from "polygon-clipping";
 import data from "./patioPlan";
 import { gradeSurface } from "./gateGrade";
 import { rampBeds } from "./rampBeds";
+import { northWestBed, westStoneEdge } from "./northWestBed";
 import { northBed, northGarden, northHedges, northLawn, northPathRings, northPatio } from "./northGarden";
 import { pilotMaterial } from "../../render/materials/common";
 import { stoneGLSL } from "../../render/materials/paving";
@@ -77,7 +78,7 @@ const circuit = clipping.union(clipping.difference(
   smoothUnion([...northPathRings, ...southPaths.map((p) => outlineRing(p.line, p.half)), quad(-0.75, THRESHOLD, 0.86), southCorner], 1.1, 0.2)
     .map((rings) => rings.map((r) => [...r, r[0]])) as MultiPolygon,
   poly(quad(THRESHOLD, 3, 1.8)), poly(middleDeck)),
-  poly(southGate.gateStone!.map(place(southGate))));
+  poly(westStoneEdge), poly(southGate.gateStone!.map(place(southGate))));
 /** The lawn between that stone and the pool deck. Its west edge is read off the December 2020 upstairs view. */
 const poolLawn = clipping.difference(poly([
   [-134.3, 95.15], [-134.05, 97.6], [-133.96, 98.33], [-133.8, 99.06], [-133.24, 99.63], [-132.6, 100.9], [-129.4, 102.1], [-127.6, 102.3],
@@ -330,6 +331,7 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 wn){
     group.add(mesh);
   };
   rampBeds(group, M, white, soil, pebble);
+  northWestBed(group, M, white, soil);
   add("tiles", tiles, M.terracotta, false);
   add("stone", stone, patioStone(), false);
   add("lawns", turf, M.lawn, false);
