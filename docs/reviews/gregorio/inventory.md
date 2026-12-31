@@ -1,5 +1,7 @@
 # Gregorio area inventory
 
+[Current off-grid review return](contours.md) supersedes the earlier walking-surface measurements.
+
 Latest [walking-surface return](surface.md) supersedes the earlier ground and material observations.
 
 See the [Luz transition return](edge.md) and the [second review follow-up](return.md) for updated ground, island and walk evidence. The area finish remains open.

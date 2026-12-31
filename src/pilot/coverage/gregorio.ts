@@ -5,12 +5,12 @@ import { plantModel, plantYaw, type SpriteKind, type SpritePlacement } from "../
 import { batchStatic } from "../../static-batch";
 import data from "../../../data/gregorio_surroundings.json";
 import { BOOM_HEIGHT, BOOM_DEPTH, REST_POST } from "../../car-park-barrier";
-import { distToPolyline, lerp, type P2 } from "../util/geom";
+import { distToPolyline, pointInPoly, lerp, type P2 } from "../util/geom";
 import { MeshBuilder } from "../util/mesh";
 import { polylineRibbon } from "../../mesh-kit";
 import { siteY } from "../../terrain";
 import { apronY, entrance, forward, shoulderDirection } from "./gregorioFloor";
-import { B0_OFFSET } from "../areas/X3/plan";
+import { B0_OFFSET, BOLIVIA_PTS, NORTH_ENTRANCE_RING } from "../areas/X3/plan";
 
 // The Base triangles subdivide independently. Redraping their T-junctions
 // over the steeper X3 transition opens cracks. Sample the same ribbon with
@@ -221,10 +221,120 @@ function fitTransitions(mesh: Mesh, grade: (x: number, z: number) => number) {
     }
     indices.push(high,d,f, d,e,f, e,g,f, e,b,c, e,c,g);
   }
+  // A single crossing face can span the round end of Bolivia AND the
+  // straight X3 entrance. Trace the boundary inside the face. The offsets
+  // are the search radii from extendGround. They select a side only.
+  // Each height still comes from the walking callback on that side.
+  const radii = [.1,.3,.6,.9,1.2];
+  const [pole, next] = BOLIVIA_PTS;
+  const hx = next[0]-pole[0], hz = next[1]-pole[1];
+  const length2 = hx*hx+hz*hz;
+  const radius = 2.3; // X3/plan.x3Walk, Bolivia pedestrian extent
+  function inside(x: number, z: number) {
+    const dx = x-pole[0], dz = z-pole[1];
+    const t = Math.max(0,Math.min(1,(dx*hx+dz*hz)/length2));
+    return (dx-hx*t)**2+(dz-hz*t)**2 <= radius*radius || pointInPoly(x,z,NORTH_ENTRANCE_RING);
+  }
+  function band(x: number, z: number) {
+    for (const r of radii) {
+      if (inside(x+r,z) || inside(x-r,z) || inside(x,z+r) || inside(x,z-r)) return r;
+    }
+    return Infinity;
+  }
+  // Bound the exposed arc in a triangular face. A complete disk of
+  // radius reach around its centroid contains all three vertices.
+  const [start,end] = NORTH_ENTRANCE_RING.slice(1,3);
+  const slope = (end[1]-start[1])/(end[0]-start[0]);
+  function touchesEnd(x: number, z: number, reach: number, corner = false) {
+    const dx = x-pole[0], dz = z-pole[1];
+    const d = start[1]+slope*(x-start[0])-z;
+    const along = dx*hx+dz*hz;
+    for (const r of radii) {
+      if (d < r-reach*Math.hypot(1,slope)) continue;
+      const dist = Math.hypot(dx,dz)-radius;
+      if (dist < -reach || dist > r+reach) continue;
+      const u = Math.hypot(Math.abs(dx)-r,dz)-radius;
+      const v = Math.hypot(dx,Math.abs(dz)-r)-radius;
+      if (Math.abs(Math.min(u,v)) > reach) continue;
+      if (corner && Math.abs(u-v) > 2*reach && Math.abs(d-r) > reach*Math.hypot(1,slope)) continue;
+      if (along <= reach*Math.sqrt(length2)+r*Math.max(Math.abs(hx),Math.abs(hz))) return true;
+    }
+    return false;
+  }
+  const levels: number[] = [];
+  function level(i: number) {
+    return levels[i] ??= band(points[3*i],points[3*i+2]);
+  }
+  function splitEdge(i: number, j: number) {
+    const x = (points[3*i]+points[3*j])/2, z = (points[3*i+2]+points[3*j+2])/2;
+    const l = band(x,z), n = points.length/3;
+    // Interpolate only within a single level. Never average across a rise.
+    const y = level(i) === l && level(j) === l ? (points[3*i+1]+points[3*j+1])/2
+      : level(i) === l ? points[3*i+1] : level(j) === l ? points[3*j+1] : grade(x,z)-B0_OFFSET;
+    levels[n] = l;
+    points.push(x,y,z);
+    return n;
+  }
+  function trace(a: number, b: number, c: number, depth: number) {
+    const la = level(a), lb = level(b), lc = level(c);
+    const flat = la === lb && la === lc;
+    const x = (points[a*3]+points[b*3]+points[c*3])/3, z = (points[a*3+2]+points[b*3+2]+points[c*3+2])/3;
+    const reach = Math.max(...[a,b,c].map(i=>Math.hypot(points[3*i]-x,points[3*i+2]-z)));
+    if (!depth && !touchesEnd(x,z,reach)) {
+      if (!shoulder || flat) return false;
+      const heights = [a,b,c].map(v=>points[3*v+1]);
+      if (Math.max(...heights)-Math.min(...heights) < .065) return false;
+    }
+    if (flat && (depth >= 14 || !touchesEnd(x,z,reach,depth >= 2))) {
+      indices.push(a,b,c);
+      return true;
+    }
+    if (!flat) {
+      const [i,j,k] = la === lb ? [c,a,b] : la === lc ? [b,c,a] : [a,b,c];
+      const l = level(i);
+      function edge(t: number) {
+        const x = points[i*3], z = points[i*3+2], u = points[t*3], v = points[t*3+2];
+        let lo = 0, hi = 1;
+        for (let step=0; step<21; step++) {
+          const m = (lo+hi)/2;
+          if (band(lerp(x,u,m),lerp(z,v,m)) === l) lo=m; else hi=m;
+        }
+        const pad = Math.min(.25,.0000008 / Math.hypot(x-u,z-v));
+        const blend = Math.max(pad,Math.min(1-pad,(lo+hi)/2));
+        return [lerp(x,u,blend),lerp(z,v,blend)];
+      }
+      const p = edge(j), q = edge(k);
+      const mx = (p[0]+q[0])/2, mz = (p[1]+q[1])/2;
+      const dx = points[3*i]-mx, dz = points[3*i+2]-mz;
+      if (margin && !touchesEnd(mx,mz,Math.hypot(p[0]-q[0],p[1]-q[1])/2)) {
+        fit([a,b,c]);
+        return true;
+      }
+      const epsilon = .0000008 / Math.max(.0000008,Math.hypot(dx,dz));
+      if (depth >= 15 || (band(mx+dx*epsilon,mz+dz*epsilon) === l && band(mx-dx*epsilon,mz-dz*epsilon) !== l)) {
+        const d=points.length/3;
+        for (const [px,pz,y] of [[...p,i],[...p,j],[...q,i],[...q,k]]) points.push(px,points[3*y+1],pz);
+        indices.push(i,d,d+2,d,d+1,d+2,d+1,d+3,d+2,d+1,j,k,d+1,k,d+3);
+        return true;
+      }
+    }
+    const ab=splitEdge(a,b), bc=splitEdge(b,c), ca=splitEdge(c,a);
+    for (const [i,j,k] of [[a,ab,ca],[ab,b,bc],[ca,bc,c],[ab,bc,ca]]) trace(i,j,k,depth+1);
+    return true;
+  }
   const idx = original.index!;
-  for (let k = 0; k < idx.count; k += 3) fit([idx.getX(k),idx.getX(k+1),idx.getX(k+2)]);
+  for (let k = 0; k < idx.count; k += 3) {
+    const a=idx.getX(k),b=idx.getX(k+1),c=idx.getX(k+2);
+    if (!trace(a,b,c,0)) fit([a,b,c]);
+  }
   const geo = new BufferGeometry();
-  geo.setAttribute("position",new Float32BufferAttribute(points,3));
+  const local = new Float32Array(points);
+  for (let i=0; i<points.length; i+=3) {
+    local[i] = points[i]-Math.round(pole[0]);
+    local[i+2] = points[i+2]-Math.round(pole[1]);
+  }
+  mesh.position.set(Math.round(pole[0]),0,Math.round(pole[1]));
+  geo.setAttribute("position",new Float32BufferAttribute(local,3));
   geo.setIndex(indices);
   geo.setAttribute("normal",new Float32BufferAttribute(new Float32Array(points.length),3));
   // Sample lighting normals on the continuous Base terrain. The discrete

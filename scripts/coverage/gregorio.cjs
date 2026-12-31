@@ -123,18 +123,26 @@ async function check() {
     const edge = new Player(world);
     const crossing = [[-110.7,-73.1],[-111.375,-74.325],[-110.775,-74.325],[-110.7,-73.1],
       [-109.65,-71.275],[-109.4,-71.3],[-108.1,-70.6]];
-    edge.teleport(...crossing[0],0,0);
-    for (const [x,z] of [...crossing.slice(1), ...crossing.slice(0,-1).reverse()]) {
-      const remaining = () => Math.hypot(edge.x-x, edge.z-z);
-      for (let i = 0; i < 400 && (remaining() > .0000005 || edge.speed > .000001); i++) {
-        edge.yaw = Math.atan2(x-edge.x,edge.z-z);
-        input.move.y = Math.min(1,remaining()*1.5);
-        edge.update(1/30,input,0);
+    const returns = [[-110.7,-73.1],[-111.385,-74.3],[-110.3625,-75.4775],[-110.3975,-75.4575],
+      [-110.775,-74.325],[-110.7,-73.1],[-109.635,-71.265],[-109.63,-71.265],[-109.365,-71.3075],[-108.1,-70.6]];
+    for (const path of [crossing,returns]) {
+      edge.teleport(...path[0],0,0);
+      for (const [x,z] of [...path.slice(1), ...path.slice(0,-1).reverse()]) {
+        const remaining = () => Math.hypot(edge.x-x, edge.z-z);
+        for (let i = 0; i < 400 && (remaining() > .0000005 || edge.speed > .000001); i++) {
+          edge.yaw = Math.atan2(x-edge.x,edge.z-z);
+          input.move.y = Math.min(1,remaining()*1.5);
+          edge.update(1/30,input,0);
+          if (i%6 === 0 && edge.speed > .01) {
+            const p = probe(edge.x,edge.z);
+            assert(p.gap < .055, "moving across Luz " + [edge.x,edge.z,p.gap]);
+          }
+        }
+        input.move.y = 0;
+        for (let i = 0; i < 40; i++) edge.update(1/30,input,0);
+        const p = probe(edge.x,edge.z);
+        assert(remaining() < .000001 && Math.abs(edge.y-p.hit) < .01, "Luz edge " + [edge.x,edge.z,p.gap]);
       }
-      input.move.y = 0;
-      for (let i = 0; i < 40; i++) edge.update(1/30,input,0);
-      const p = probe(edge.x,edge.z);
-      assert(remaining() < .000001 && Math.abs(edge.y-p.hit) < .01, "Luz edge " + [edge.x,edge.z,p.gap]);
     }
     // Aim for the same footprint as the review, then reverse out without
     // teleporting. A blocked waypoint alone would miss a walk-through.
