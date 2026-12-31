@@ -6,9 +6,9 @@ Refs #722, #794, #836, #567 and #147. Compare [the three original uploads](https
 |---|---|
 | White curved reveal, projecting impost, flush patterned threshold and potted foliage | Calle Elena 25 name tiles, opposing doors, pendant, mat and distant garden arch |
 
-All three uploads identify the generated garden barrier in front of the east recess of 6265601UF1366N_part1. The first version stopped at a dark wall 5.92 m in. David rejected it on 31 December: too short, without the recessed doors or the gated patios. He confirmed from the aerial that this is one long passage divided by four central gated patios.
+All three uploads identify the generated garden barrier in front of the east recess of 6265601UF1366N_part1. The first version stopped at a dark wall 5.92 m in. David rejected it on 31 December: too short, without the recessed doors or the gated patios. The aerial, David confirmed, shows one long passage divided by four central gated patios.
 
-## Current layout · awaiting David's approval of these estimates
+## Current layout · [estimates approved by David](https://github.com/daveyboyc/villacana-venture/pull/837#issuecomment-8251637712), 31 December
 
 The passage reuses the Elena 18–36 parts: `recessedDoors` and `pairedGates` in `architecture.ts`, the pendant, tiles, pots and far arch. IMG_2255, IMG_2202 and IMG_2508 show the same arrangement. The 18–36 triangles are identical to main.
 
@@ -22,7 +22,7 @@ The passage reuses the Elena 18–36 parts: `recessedDoors` and `pairedGates` in
 
 The two Elena-side patios are built. The two Alberto-side patios and the CALLE ALBERTO 22–40 mouth (IMG_2792, IMG_2793) are the same passage from the other end and stay with #670. Planting, divider and bed widths are inferred. The collision boundary is unchanged, so visitors look in from the lane and cannot enter. Neither photo is solved. Keep elena-25-from-lane, elena-25-far-end and gap:elena-25-courtyard open.
 
-[proposal.json](proposal.json) and the registered owner estimate describe the earlier short hall. They do not cover this layout, and the placement check fails until David approves the new figures.
+[proposal.json](proposal.json) and the registered owner estimate pin this exact layout. Any change to it needs a new approval. Placement stays unverified.
 
 ## Intake handoff for the coordinator
 

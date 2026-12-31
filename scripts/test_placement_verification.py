@@ -924,8 +924,8 @@ class PlacementPolicy(unittest.TestCase):
     def test_first_registration_covers_only_the_elena_25_tunnel(self):
         from placement_verification import OWNER_ESTIMATES, owner_estimates
         feature, decision = 'elena_25.json:elena-25-mouth', 'elena-25-mouth-837'
-        now = '613cadc409519e0fed44c7d8fe926b5d7c2c406b24916959ceb208cade1ca0b3'
-        source = 'https://github.com/daveyboyc/villacana-venture/pull/837#issuecomment-8239564573'
+        now = '3a25a229319a5014fb130a0dbbcf6742013918c9a36f8d32f40c6f1f9f214308'
+        source = 'https://github.com/daveyboyc/villacana-venture/pull/837#issuecomment-8251637712'
         self.assertEqual(OWNER_ESTIMATES[decision], {'source':source, 'changes':{feature:('new',now)}})
         self.assertEqual([k for k,v in OWNER_ESTIMATES.items() if any(was=='new' for was,_ in v['changes'].values())], [decision])
         root = Path(__file__).resolve().parents[1]

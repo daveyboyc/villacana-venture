@@ -44,9 +44,9 @@ OWNER_ESTIMATES = {
     }},
     # First registration of a new feature, allowed by David for this tunnel only (#837, 31 December 2026).
     # 'new' means main has no such feature. No other entry may use it.
-    'elena-25-mouth-837': {'source': 'https://github.com/daveyboyc/villacana-venture/pull/837#issuecomment-8239564573', 'changes': {
+    'elena-25-mouth-837': {'source': 'https://github.com/daveyboyc/villacana-venture/pull/837#issuecomment-8251637712', 'changes': {
         'elena_25.json:elena-25-mouth':
-            ('new', '613cadc409519e0fed44c7d8fe926b5d7c2c406b24916959ceb208cade1ca0b3'),
+            ('new', '3a25a229319a5014fb130a0dbbcf6742013918c9a36f8d32f40c6f1f9f214308'),
     }},
     'south-gate-617': {'source': 'https://github.com/daveyboyc/villacana-venture/pull/742#issuecomment-8194740704', 'changes': {
         'entrance_planters.json:silvia-pool-entry-hedge-kerb':
