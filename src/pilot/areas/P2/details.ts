@@ -2,6 +2,7 @@ import { streetLanterns } from "../../../../data/street_lanterns";
 import { buildSeawardLamp } from "../../../dali-car-park-details";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { seeded } from "../../../clipped-plants";
 import { hedge } from "../../../../data/main_pool_lawn.json";
 import { crossing } from "../../../../data/barraka_frontage.json";
 import { seawardEnd } from "../../../../data/dali_car_park_details.json";
@@ -196,55 +197,76 @@ function lawnShower(group: THREE.Group, inland: Level) {
   shower.rotation.y = yaw;
   group.add(shower);
 
-  // Adapt Base's grey-green palette to the dark single-course frame. The
-  // bottom beds into the lawn through both states of the aerial backing.
+  // IMG_2761 has about 21 cells across, including the single dark course.
+  // The shaded centre reads as warm grey. Keep the foot under both surfaces.
   const canvas = document.createElement("canvas");
-  const columns = 16, rows = Math.round(height * columns / 0.9);
+  const columns = 21, rows = Math.round(height * columns / 0.9);
   canvas.width = columns * 16;
   canvas.height = rows * 16;
   const g = canvas.getContext("2d")!;
   g.fillStyle = "#d8d8d2";
   g.fillRect(0, 0, canvas.width, canvas.height);
-  const tones = ["#8f948e", "#9da19a", "#868b86", "#a7aaa3", "#7f847f"];
+  const tones = ["#bfb3a6", "#c7bbae", "#b4a99e", "#c8bfb4", "#afa498"];
+  const random = seeded(2761);
   for (let j = 0; j < rows; j++) {
     for (let i = 0; i < columns; i++) {
       const border = !j || !i || i === columns - 1;
-      g.fillStyle = border ? "#293034" : tones[(i * i + 3 * j + i * j) % tones.length];
+      g.fillStyle = border ? "#2a262a" : tones[Math.floor(random() * tones.length)];
       g.fillRect(i * 16, j * 16, 15, 15);
     }
   }
   const map = new THREE.CanvasTexture(canvas);
   map.colorSpace = THREE.SRGBColorSpace;
+  map.anisotropy = 4;
   const panel = new THREE.Mesh(
-    new THREE.BoxGeometry(0.9, height - 0.02, 0.04),
+    new THREE.BoxGeometry(0.9, height + 0.005, 0.04),
     new THREE.MeshStandardMaterial({ map, roughness: 0.55 }),
   );
   panel.name = "lawn-shower-panel";
-  panel.position.y = height / 2 - 0.06;
+  panel.position.y = height / 2 - 0.0475;
   panel.castShadow = panel.receiveShadow = true;
   shower.add(panel);
 
-  // Only the pipe above the cap is exposed. Two round fittings sit against
-  // the mosaic. Leave the grated foot (3077) until the path has support.
+  // Keep the existing cap contact and reach. In 2761 the bell spans about
+  // one seventh of the frame width. Its lip sits just above the plaster.
   const pipe = (radius: number, length: number) =>
-    new THREE.CylinderGeometry(radius, radius, length, 16);
-  const pieces = [
-    pipe(0.034, 0.02).translate(0, height + 0.008, -0.08),
-    pipe(0.0175, 0.24).translate(0, height + 0.115, -0.08),
-    pipe(0.0175, 0.44).rotateX(Math.PI / 2).translate(0, height + 0.22, 0.14),
-    pipe(0.0175, 0.075).translate(0, height + 0.19, 0.36),
-    new THREE.CylinderGeometry(0.045, 0.09, 0.065, 20).translate(0, height + 0.13, 0.36),
+    new THREE.CylinderGeometry(radius, radius, length, 20);
+  const disc = (r: number, depth: number, y: number, z: number) =>
+    pipe(r, depth).rotateX(Math.PI / 2).translate(0, y, z);
+  const pieces: THREE.BufferGeometry[] = [
+    pipe(0.025, 0.012).translate(0, height + 0.004, -0.08),
+    pipe(0.01, 0.236).translate(0, height + 0.117, -0.08),
+    disc(0.01, 0.46, height + 0.2275, 0.14),
+    pipe(0.01, 0.119).translate(0, height + 0.176, 0.36),
+    pipe(0.019, 0.024).translate(0, height + 0.118, 0.36),
+    new THREE.CylinderGeometry(0.018, 0.063, 0.035, 24).translate(0, height + 0.093, 0.36),
+    pipe(0.066, 0.025).translate(0, height + 0.064, 0.36),
   ];
-  for (const y of [1.05, 0.34]) {
-    pieces.push(
-      pipe(0.047, 0.018).rotateX(Math.PI / 2).translate(0, y, 0.028),
-      pipe(0.024, 0.06).rotateX(Math.PI / 2).translate(0, y, 0.065),
-    );
-  }
+  // The upper button has a pale annular face. The smaller lower fitting
+  // projects farther and has a dark tip. No inference about its plumbing.
+  const upper = height * 0.62, lower = height * 0.22;
+  pieces.push(
+    disc(0.043, 0.012, upper, 0.025),
+    new THREE.TorusGeometry(0.035, 0.007, 8, 24).translate(0, upper, 0.032),
+    disc(0.017, 0.018, upper, 0.039),
+    disc(0.032, 0.012, lower, 0.025),
+    disc(0.021, 0.052, lower, 0.055),
+    disc(0.025, 0.012, lower, 0.085),
+  );
   const metal = new THREE.Mesh(
     mergeGeometries(pieces),
-    new THREE.MeshStandardMaterial({ color: 0xd5d8dc, metalness: 0.65, roughness: 0.25 }),
+    new THREE.MeshStandardMaterial({ color: 0xeeeae4, metalness: 0.42, roughness: 0.24 }),
   );
+  // Inner faces stay dark against the reflective rims in open shade.
+  const faces = new THREE.Mesh(
+    mergeGeometries([
+      disc(0.013, 0.003, lower, 0.092),
+      pipe(0.055, 0.003).translate(0, height + 0.051, 0.36),
+    ]),
+    new THREE.MeshStandardMaterial({ color: 0x434244, roughness: 0.65 }),
+  );
+  faces.name = "lawn-shower-faces";
+  shower.add(faces);
   metal.name = "lawn-shower";
   metal.castShadow = metal.receiveShadow = true;
   shower.add(metal);
