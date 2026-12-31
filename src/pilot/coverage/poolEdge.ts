@@ -1,9 +1,12 @@
 import {
   Box3, CanvasTexture, DoubleSide, Group, Mesh, MeshStandardMaterial,
-  Scene,
+  Scene, Raycaster, Vector3,
 } from "three";
 import type { Skeleton } from "../../types";
 import map from "../../../public/map/skeleton.json";
+import { rooms } from "../../../data/main_pool_lawn.json";
+import { looseShrub } from "../../clipped-plants";
+import { plantModel } from "../../sprites";
 import { addShop } from "../../main-pool-lawn";
 import { bindCoastMaterials } from "../areas/P2/materials";
 import { kitModel } from "../../pool-kit";
@@ -33,6 +36,35 @@ export const mainPool: BaseFamily["build"] = async (stage, solids, shared) => {
   const rings = ids.map(id => map.pools.find(p => p.id === id)!.ring as P2[]);
   const deck = ground(...rings[0][0]) + 0.06;
   const { finish, outer } = await mainDeck(map as unknown as Skeleton, rings, shared);
+  // IMG_2762 and the right edge of IMG_2759. The two estimated Base
+  // anchors sit on the draped lawn, above both the aerial and P2 backing.
+  const turf = finish.getObjectByName("main-deck-surround")!;
+  const bed = new Group();
+  bed.name = rooms.id;
+  bed.userData.evidence = "estimated";
+  finish.add(bed);
+  const down = new Raycaster(new Vector3(), new Vector3(0, -1, 0));
+  for (const { kind, at: [x,z] } of rooms.plants) {
+    down.ray.origin.set(x, 5, z);
+    const hit = down.intersectObject(turf, false)[0];
+    if (!hit) continue;
+    const y = hit.point.y;
+    if (kind === "strelitzia") {
+      // Turn the broadest fan away from the kiosk corner. Keep the
+      // clustered stems tall and the footprint clear of the plaster.
+      place(bed, shared, await plantModel("bird_of_paradise"), "lawn-strelitzia",
+        x, y - 0.02, z, 200 * Math.PI / 180, 0.5);
+      bed.getObjectByName("lawn-strelitzia")!.scale.y = 0.75;
+    } else if (kind === "silver") {
+      const shrub = looseShrub({
+        width: 1.5, depth: 1.1, height: 0.45, seed: 17, leaf: "small",
+        leafSize: [0.04, 0.03], greens: ["#b7b8b0", "#9aa096", "#c8c9c2"], stems: 6,
+      });
+      shrub.name = "lawn-silver-bush";
+      shrub.position.set(x, y, z);
+      bed.add(shrub);
+    }
+  }
   stage.add(finish);
   const basins = new Group();
   basins.name = "main-toddler-basins";
