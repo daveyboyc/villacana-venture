@@ -22,6 +22,8 @@ The passage reuses the Elena 18–36 parts: `recessedDoors` and `pairedGates` in
 
 The two Elena-side patios are built. The two Alberto-side patios and the CALLE ALBERTO 22–40 mouth (IMG_2792, IMG_2793) are the same passage from the other end and stay with #670. Planting, divider and bed widths are inferred. The collision boundary is unchanged, so visitors look in from the lane and cannot enter. Neither photo is solved. Keep elena-25-from-lane, elena-25-far-end and gap:elena-25-courtyard open.
 
+The independent review of `cee396f4` failed on a sign buried in the pier, leaves through the arch and overlapping surfaces. The sign now starts 15 cm further in and is 5 cm narrower, [approved by David](https://github.com/daveyboyc/villacana-venture/pull/837#issuecomment-8253607524). The other faults were fixed without changing a measurement.
+
 [proposal.json](proposal.json) and the registered owner estimate pin this exact layout. Any change to it needs a new approval. Placement stays unverified.
 
 ## Intake handoff for the coordinator
