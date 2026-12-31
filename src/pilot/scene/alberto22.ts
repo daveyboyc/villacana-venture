@@ -21,6 +21,7 @@ export const ALBERTO_22_GATE = { along: plan.court.gate, half: plan.court.gateHa
 export const ALBERTO_22_SIDES = passageSides(plan);
 export const ALBERTO_22_TUNNEL = passageTunnel(plan, plan.length, plan.ceiling);
 
+export const ALBERTO_22_CLEAR: [number, number] = [plan.thickness, plan.length - .3];
 const START = plan.risers[0];
 const [signX, signZ] = toWorld(HALL_22, plan.sign.along, plan.entryHalf);
 export const alberto22Sign = {
@@ -40,6 +41,11 @@ export function inAlberto22(x: number, z: number) {
   if (a < START - .05 || a > back + .3) return false;
   if (a < plan.length) return Math.abs(c) < plan.halfSpan + .1;
   return c > (a > wide ? span[0] : -half) - .2 && c < half + .2;
+}
+/** Keep the one-metre terrain sheet under the tiles. The pad covers triangles that reach past the walls. */
+export function alberto22FloorAbove(x: number, z: number) {
+  const [a, c] = toLocal(HALL_22, x, z), { back, half, span } = plan.court;
+  return a > .6 && a < back + 1.5 && c > span[0] - 1.5 && c < half + 1.5 ? HALL_22_FLOOR : undefined;
 }
 // Lift only the recess wall and the courtyard wall over the passage.
 export function alberto22WallBase(p: P2, q: P2) {
@@ -89,10 +95,11 @@ export function alberto22Mouth(B: Builders, group: THREE.Group) {
       fbox(B.painted, H, a, b, Math.min(side*u, side*v), Math.max(side*u, side*v), y0, y1);
     // The entry walls stand proud of the door bays. The name tiles and hatch are on the right one.
     band(thickness, entryEnd, entryHalf, halfSpan, 0, ceiling);
-    // Square pier: heavier foot, projecting impost.
-    band(-.05, thickness + .02, opening - .035, halfSpan + .02, 0, G + plinth);
-    band(-.07, thickness + .02, opening - .055, halfSpan + .03, spring - .05, spring + .035);
-    B.painted.horizontal(rectRing(H, -.07, thickness + .02, Math.min(side*(opening-.055), side*(halfSpan+.03)), Math.max(side*(opening-.055), side*(halfSpan+.03))), spring - .05, false);
+    // Square pier: heavier foot and projecting impost, both returned through the reveal.
+    for (const [y0, y1, out] of [[0, G + plinth, .035], [spring - .05, spring + .035, .055]]) {
+      band(-.03 - out, -.002, opening - out, halfSpan + .02, y0, y1);
+      band(0, thickness, opening - out, opening - .006, y0, Math.min(y1, spring - .004));
+    }
   }
   const h = plan.hatch, y = F + h.up;
   fbox(B.painted, H, h.along - h.width/2, h.along + h.width/2, entryHalf - .018, entryHalf, y - h.height/2, y + h.height/2);

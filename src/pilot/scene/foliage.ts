@@ -15,7 +15,7 @@ import junction from "../../../data/elena_junction_details.json";
 import north from "../../../data/elena_north.json";
 import objects from "../../../data/objects.json";
 import { BIN_OFFSET } from "./props";
-import { atElena25, elena25FarPots, elena25Pot, elena25Shrubs, threshold } from "./elena25";
+import { atElena25, besideElena25, elena25FarPots, elena25Pot, elena25Shrubs, threshold } from "./elena25";
 import { alberto22BigLeaf, alberto22FarPots, alberto22Jade, alberto22Shrubs, HALL_22_FLOOR } from "./alberto22";
 import bedsSouth from "../../../data/elena_south_beds.json";
 import { lawns } from "./south";
@@ -586,12 +586,13 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   const entranceLeaves = mulberry32(2507);
   for (const side of [-1, 1]) {
     const [x,z] = elena25Pot(side);
-    leafBall(x, threshold + .80, z, .36, 620, 1, leafS, .083, undefined, entranceLeaves);
+    leafBall(x, threshold + .82, z, .40, 620, 1, leafS, .12, undefined, entranceLeaves);
   }
   // IMG_2508: potted plants inside the far arch, patio hedges and bougainvillea.
   for (const [x,z] of elena25FarPots) {
-    leafBall(x, threshold + .85, z, .36, 420, 1, leafS, .09, undefined, entranceLeaves);
-    leafBall(x, threshold + 1.35, z, .27, 260, 1, leafS, .10, undefined, entranceLeaves);
+    leafBall(x, threshold + .85, z, .33, 300, 1, leafS, .13, undefined, entranceLeaves);
+    leafBall(x, threshold + 1.22, z, .30, 150, 1, leafS, .21, undefined, entranceLeaves);
+    leafBall(x, threshold + 1.58, z, .22, 90, 1, leafS, .21, undefined, entranceLeaves);
   }
   for (const {x, z, y, r, flowers} of elena25Shrubs) {
     leafBall(x, y, z, r, 460, 1, leafS, .10, flowers ? { col: () => new THREE.Color(.62, .03, .25), frac: .42, sc: flowerS, size: .06 } : undefined, entranceLeaves);
@@ -599,11 +600,11 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   // IMG_2792/3: the same planting from the Alberto end, plus a jade and a big-leaved plant by the steps.
   const albertoLeaves = mulberry32(2793), y22 = HALL_22_FLOOR + threshold;
   for (const [x,z] of alberto22FarPots) {
-    leafBall(x, y22 + .85, z, .38, 420, 1, leafS, .09, undefined, albertoLeaves);
-    leafBall(x, y22 + 1.25, z, .30, 260, 1, leafS, .10, undefined, albertoLeaves);
+    leafBall(x, y22 + .85, z, .38, 400, 1, leafS, .11, undefined, albertoLeaves);
+    leafBall(x, y22 + 1.28, z, .30, 220, 1, leafS, .12, undefined, albertoLeaves);
   }
   leafBall(alberto22Jade[0], y22 + .80, alberto22Jade[1], .36, 900, 1, leafS, .06, undefined, albertoLeaves);
-  for (const [h, r] of [[.95,.3],[1.4,.42],[1.85,.42]]) leafBall(alberto22BigLeaf[0], y22 + h, alberto22BigLeaf[1], r, 170, 1, leafS, .22, undefined, albertoLeaves);
+  for (const [h, r] of [[.95,.3],[1.4,.42],[1.85,.42]]) leafBall(alberto22BigLeaf[0], y22 + h, alberto22BigLeaf[1], r, 110, 1, bigLeafS, .34, undefined, albertoLeaves);
   for (const {x, z, y, r, flowers} of alberto22Shrubs) {
     leafBall(x, y, z, r, 460, 1, leafS, .10, flowers ? { col: () => new THREE.Color(.62, .03, .25), frac: .42, sc: flowerS, size: .06 } : undefined, albertoLeaves);
   }
@@ -891,7 +892,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       flowerS.mats,flowerS.cols,bladeS.mats,bladeS.cols])
       : byLamp ? checkpoint([cores,leafS.mats,leafS.cols,flowerS.mats,flowerS.cols])
       : blueBed || trough ? checkpoint([cores,mounds,leafS.mats,leafS.cols,flowerS.mats,flowerS.cols])
-      : portalBed || miguelApron || (b.lane === "elena-south" && atElena25(b.x,b.z)) ? discardPlant(true) : b.lane==="cervantes" && (mouth || replaceBeds(b.x,b.z)) ? discardPlant() : undefined;
+      : portalBed || miguelApron || (b.lane === "elena-south" && atElena25(b.x,b.z)) ? discardPlant(true) : b.lane === "elena-south" && besideElena25(b.x,b.z) ? checkpoint([bladeS.mats,bladeS.cols]) : b.lane==="cervantes" && (mouth || replaceBeds(b.x,b.z)) ? discardPlant() : undefined;
     // IMG_2196/2287. The two generic plantings at the garden door
     // straddled the raised planter. Fit the outer clump to the adjoining
     // bed, and the low ground cover to the strip inside the existing

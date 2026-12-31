@@ -6,8 +6,8 @@ import { ELENA_TUNNEL, ELENA_END, MIGUEL_TUNNEL } from "./site";
 import { northPatios, northPatioStone, northPatioY, westPatioY } from "./northPatios";
 import poolFronts from "../../../data/north_pool_frontages.json";
 import plainFronts from "../../../data/plain_fronts.json";
-import { atElena25, elena25Mouth, elena25Sign, elena25WallBase, ELENA_25_CEIL, ELENA_25_COURT, ELENA_25_LAMP, ELENA_25_SIDES, ELENA_25_TUNNEL, HALL_25, HALL_25_FLOOR } from "./elena25";
-import { alberto22Mouth, alberto22Sign, alberto22WallBase, ALBERTO_22_CEIL, ALBERTO_22_GATE, ALBERTO_22_LAMP, ALBERTO_22_SIDES, ALBERTO_22_TUNNEL, atAlberto22, HALL_22, HALL_22_FLOOR } from "./alberto22";
+import { atElena25, elena25Mouth, elena25Sign, elena25WallBase, ELENA_25_CEIL, ELENA_25_CLEAR, ELENA_25_COURT, ELENA_25_LAMP, ELENA_25_SIDES, ELENA_25_TUNNEL, HALL_25, HALL_25_FLOOR } from "./elena25";
+import { alberto22Mouth, alberto22Sign, alberto22WallBase, ALBERTO_22_CEIL, ALBERTO_22_CLEAR, ALBERTO_22_GATE, ALBERTO_22_LAMP, ALBERTO_22_SIDES, ALBERTO_22_TUNNEL, atAlberto22, HALL_22, HALL_22_FLOOR } from "./alberto22";
 import type { Tunnel } from "../../tunnel-kit";
 import { addElenaRepairs } from "./elenaRepairs";
 import { addElenaGrilleClimber, addElenaLaneRepairs, gateLeaf, gateTroughs } from "./elenaLaneRepairs";
@@ -2092,7 +2092,7 @@ export function buildArchitecture(M: Mats): Architecture {
   const sill = new MeshBuilder();
   const border = new MeshBuilder();
 // Shared by both Elena passages: recessed front doors either side of a tall double door, then a window.
-  const recessedDoors = (W: Frame, plan: Tunnel, floor: number, sides: PassageSide[]) => {
+  const recessedDoors = (W: Frame, plan: Tunnel, floor: number, sides: PassageSide[], clear?: [number, number]) => {
     const halfW = plan.half;
     const knob = (a: number, c: number, y: number, r: number) => {
       const [x, z] = toWorld(W, a, c);
@@ -2110,10 +2110,15 @@ export function buildArchitecture(M: Mats): Architecture {
       const half = BAY_WIDTH / 2;
       const start = bays[0] - half, endBay = bays[1] + half;
       for (const [lo, hi] of plan.sides.find(s => s.side === side)!.walls) {
-        box(B.painted, lo, hi, -BAY_DEPTH - 0.06, 0, -floor, plan.height);
+        box(B.painted, Math.max(lo, clear?.[0] ?? lo), Math.min(hi, clear?.[1] ?? hi), -BAY_DEPTH - 0.06, 0, -floor, plan.height);
       }
       // One white edge along the raised terracotta thresholds.
-      box(sill, start, endBay, -0.025, 0.016, -0.04, THRESHOLD);
+      if (clear) {
+        // Stop the edge at the wall face, and return it only across the openings.
+        box(sill, start, endBay, 0.001, 0.016, -floor, THRESHOLD);
+        for (const [lo, hi] of [...bays.map(b => [b - half, b + half]), [left - 0.1, right + 0.1]])
+          box(sill, lo + 0.001, hi - 0.001, -0.025, 0.001, -floor, THRESHOLD);
+      } else box(sill, start, endBay, -0.025, 0.016, -0.04, THRESHOLD);
       box(B.painted, left - 0.1, right + 0.1, -0.3, 0, height + 0.08, plan.height);
       B.painted.horizontal(rectRing(W, left - 0.1, right + 0.1, side * halfW, side * (halfW + 0.27)), floor + height + 0.08, false);
       box(B.terra, left - 0.1, right + 0.1, -0.26, -0.025, 0, THRESHOLD);
@@ -2220,9 +2225,9 @@ export function buildArchitecture(M: Mats): Architecture {
     }
   };
   recessedDoors(W, ELENA_TUNNEL, WALK_FLOOR, ELENA_SIDES);
-  recessedDoors(HALL_25, ELENA_25_TUNNEL, HALL_25_FLOOR, ELENA_25_SIDES);
+  recessedDoors(HALL_25, ELENA_25_TUNNEL, HALL_25_FLOOR, ELENA_25_SIDES, ELENA_25_CLEAR);
   pairedGates(HALL_25, ELENA_25_COURT.a1, ELENA_25_COURT.gate, HALL_25_FLOOR);
-  recessedDoors(HALL_22, ALBERTO_22_TUNNEL, HALL_22_FLOOR, ALBERTO_22_SIDES);
+  recessedDoors(HALL_22, ALBERTO_22_TUNNEL, HALL_22_FLOOR, ALBERTO_22_SIDES, ALBERTO_22_CLEAR);
   pairedGates(HALL_22, ALBERTO_22_GATE.along, ALBERTO_22_GATE.half, HALL_22_FLOOR);
   const grilles = new THREE.Mesh(mergeGeoms(grilleRods),M.ironGreen);
   grilles.name = "elena-door-grilles";

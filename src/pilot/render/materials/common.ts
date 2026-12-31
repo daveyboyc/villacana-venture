@@ -29,8 +29,8 @@ uniform sampler3D uProbeD;
 uniform vec3 uProbeOrigin;
 uniform vec3 uProbeSize;
 uniform float uFlash;
-uniform vec4 uCoverA[4];
-uniform vec4 uCoverB[4];
+uniform vec4 uCoverA[5];
+uniform vec4 uCoverB[5];
 uniform vec3 uGroundBounce;
 uniform float uSkyWarm;
 #define PILOT_RECEIVER
@@ -38,7 +38,7 @@ float g_sunVis = 1.0;
 /** 0 in the open, rising to 1 deep inside a covered passage (walkway, Calle Miguel). */
 float pilotCover(vec3 wp){
   float cov = 0.0;
-  for (int i = 0; i < 4; i++) {
+  for (int i = 0; i < 5; i++) {
     vec2 q = wp.xz - uCoverA[i].xy;
     float a = dot(q, uCoverA[i].zw);
     float c = dot(q, vec2(-uCoverA[i].w, uCoverA[i].z));
@@ -256,6 +256,19 @@ const INDIRECT = /* glsl */ `
   float falloff = 0.55 + 1.2 * exp(-max(ends,0.0)*0.52);
   float occ = 1.0 - 0.26 * exp(-abs(edge)*6.0) - 0.18 * exp(-abs(ceiling)*7.0);
   iblIrradiance += vec3(1.0,0.97,0.92) * inside * occ * falloff * 2.5;
+  // The matching passages on the block opposite (covers from index 3) take the same
+  // neutral daylight. Remove most of the terracotta cast from their white plaster.
+  for (int i = 3; i < 5; i++) {
+    vec2 q = vPWorld.xz - uCoverA[i].xy;
+    float hAlong = uCoverB[i].x - abs(dot(q, uCoverA[i].zw));
+    float hAcross = uCoverB[i].y - abs(dot(q, vec2(-uCoverA[i].w, uCoverA[i].z)));
+    float hTop = uCoverB[i].z - vPWorld.y;
+    float hall = smoothstep(-0.35,0.0,hAcross) * smoothstep(-0.1,0.0,hTop) * smoothstep(-0.2,0.5,hAlong);
+    float hOcc = 1.0 - 0.26 * exp(-abs(hAcross)*6.0) - 0.18 * exp(-abs(hTop)*7.0);
+    float grey = dot(iblIrradiance, vec3(0.333));
+    iblIrradiance = mix(iblIrradiance, grey * vec3(1.03,1.0,0.97), 0.75 * hall);
+    iblIrradiance += vec3(1.0,0.97,0.92) * hall * hOcc * (0.55 + 1.2*exp(-max(hAlong,0.0)*0.52)) * 2.5;
+  }
   // The small open court receives sky light above the arch.
   float court = smoothstep(-1.4,0.8,along-uCoverB[0].x) * (1.0-smoothstep(4.5,6.0,along-uCoverB[0].x));
   court *= 1.0 - smoothstep(1.1,1.5,across);

@@ -43,8 +43,16 @@ export const ELENA_25_TUNNEL = passageTunnel(plan, LENGTH, plan.ceiling - thresh
 
 const [signX, signZ] = toWorld(HALL_25, plan.signAlong, plan.hallHalf);
 export const elena25Sign = {
-  x: signX, z: signZ, y: plan.signUp, nx: -HALL_25.cx, nz: -HALL_25.cz, text: "CALLE ELENA 25", w: plan.signWidth,
+  x: signX, z: signZ, y: plan.signUp, nx: -HALL_25.cx, nz: -HALL_25.cz, text: "CALLE ELENA 25", w: plan.signWidth, darkTiles: true,
 };
+
+/** Clear run between the two arches, so the bay walls stop at their faces. */
+export const ELENA_25_CLEAR: [number, number] = [plan.thickness, LENGTH - .3];
+/** Lane beds beside the arch. Their agaves are wider than the bed and would pierce the piers. */
+export function besideElena25(x: number, z: number) {
+  const [depth, across] = toLocal(bay, x, z);
+  return depth < plan.back && depth > 0 && Math.abs(across) < plan.halfSpan + 1.4;
+}
 
 export function atElena25(x: number, z: number) {
   const [depth, across] = toLocal(bay, x, z);
@@ -117,10 +125,13 @@ export function gatedPatios(B: Builders, floor: MeshBuilder, H: Frame, front: nu
     run(B.painted, path + .1, half, a0 + .35, a0 + .45, 0, kerb);
     run(B.painted, path + .1, half, bedEnd - .1, bedEnd, 0, kerb);
     run(B.coir, path + .1, half, a0 + .45, bedEnd - .1, 0, kerb - .03);
+    // Woody stems carry the patio bougainvillea.
+    for (const [a, c, h] of [[a0 + 2.6, 2.25, 1.75], [a0 + 4.2, 2.2, 2.0]])
+      run(B.timberDark, c - .025, c + .025, a - .025, a + .025, 0, h);
     // White walls join the gate piers to the houses.
     const edge = side < 0 ? -neck[0] : neck[1];
     run(B.painted, gate, edge, a1 - .1, a1 + .1, 0, 2.02);
-    run(B.painted, gate - .02, edge, a1 - .13, a1 + .13, 2.02, 2.08);
+    run(B.painted, gate, edge, a1 - .13, a1 + .13, 2.02, 2.08);
   }
   // One gate each: a wall from the centre pier separates the two patios.
   fbox(B.stucco, H, a1 + .13, end, -divider, divider, y, y + 1.9);
@@ -193,8 +204,7 @@ export function elena25Mouth(B: Builders, group: THREE.Group) {
   fbox(lining, H, thickness, LENGTH, -halfSpan, halfSpan, ceiling, top);
   lining.horizontal(rectRing(H, thickness, LENGTH, -hallHalf - .3, hallHalf + .3), ceiling, false);
   // IMG_2507/8. The small blue inserts meet plain lane clay without a step.
-  fbox(lining, bay, SOUTH_LANE.hw, front + thickness, -halfSpan, halfSpan, -.02, threshold);
-  fbox(lining, H, thickness, LENGTH, -hallHalf, hallHalf, -.02, threshold);
+  fbox(lining, bay, SOUTH_LANE.hw, plan.far, -halfSpan, halfSpan, -.02, threshold);
   gatedPatios(B, lining, H, front, { ...plan.court, start: plan.far });
   // The middle wall backs onto the two Calle Alberto patios.
   const { end } = ELENA_25_COURT, { span, backHeight } = plan.court;
@@ -210,8 +220,11 @@ export function elena25Mouth(B: Builders, group: THREE.Group) {
   for (const side of [-1, 1]) {
     const centre = side * (halfSpan + opening) / 2;
     const half = (halfSpan - opening) / 2;
-    fbox(B.painted, bay, front - .045, front,
+    fbox(B.painted, bay, front - .045, front - .002,
       centre - half - .035, centre + half + .035, spring - .05, spring + .015);
+    // The band returns through the reveal (IMG_2507).
+    fbox(B.painted, bay, front, front + thickness, Math.min(side*(opening-.035), side*(opening-.006)),
+      Math.max(side*(opening-.035), side*(opening-.006)), spring - .05, spring - .004);
     fbox(B.painted, bay, front - .01, front,
       centre - half - .018, centre + half + .018, 0, .32);
     // Wall returns between the street arch and the first recessed door.
