@@ -1,6 +1,6 @@
 # Gregorio area inventory
 
-See the [second review follow-up](return.md) for updated ground, island and walk evidence. The area finish remains open.
+See the [Luz transition return](edge.md) and the [second review follow-up](return.md) for updated ground, island and walk evidence. The area finish remains open.
 
 Scope is the exterior visible from Loira, the car park and the Bolivia approach. #838 brings in the Base exterior. The next draft should improve the complete public view after that repair lands. Keep #640 and #656 open. Nothing here establishes permission to enter.
 
@@ -55,3 +55,17 @@ After #838 lands, start a separate Gregorio detail draft from current main. Reus
 The new shoulder between the traced Luz road and X3's entrance is inferred and visual only. The road follows the higher of the local walking surface and the one-metre backing interpolation where they cross. This prevents the aerial showing through without excavating exposed margins. A separate 10 cm grid sampled 2,900 road/backing overlaps near the mouth. None exposed the backing. The largest walking-height difference there was about 165 mm near (−110.7,−73.1), on the stepped transition away from the four reported points. Check that transition separately before signing off broader connectivity or finish. No grade or collision adjustment is included.
 
 From Bolivia a dark side face remains along the raised Luz edge against lower X3 ground. The new mouth shoulder and lateral edges are visually plain. Neither is a final material or drainage treatment.
+
+## Published JPEG manifest
+
+These are the seven saved public files used above. The links identify their origin. Availability from the reviewer's network is unverified. Compare the published JPEG bytes before resizing or recompression. No original images are attached here.
+
+| Source | Pixels | SHA-256 |
+|---|---|---|
+| [Restaurante-Camper-park-Gregorio-Beach.jpg](https://gregoriobeach.com/wp-content/uploads/2023/05/Restaurante-Camper-park-Gregorio-Beach.jpg) | 1150 × 500 | `c2e8a42f22f719f932105f1e94ba84d07238ba429da27dd73c0e993720a2f3ee` |
+| [restaurante-secundaria.jpg](https://gregoriobeach.com/wp-content/uploads/2023/05/restaurante-secundaria.jpg) | 300 × 300 | `8e40ea02d8aeb00cad1aaf64f3c6785faf4f9b1ffc68c4b035dd8e6355925057` |
+| [terraza-restaurante.jpg](https://gregoriobeach.com/wp-content/uploads/2023/05/terraza-restaurante.jpg) | 300 × 300 | `18b44bca1f6752e2afa2f64f24cfac34e944a6022bdff8910c91b91368f0d6d1` |
+| [restaurante-galeria.jpg](https://gregoriobeach.com/wp-content/uploads/2023/05/restaurante-galeria.jpg) | 500 × 500 | `ca70d7e32a4d6c70d93cf7b5ba56ac26203a228a066d45521791f53b805047e8` |
+| [Galeria-entrada.jpg](https://gregoriobeach.com/wp-content/uploads/2023/05/Galeria-entrada.jpg) | 500 × 500 | `77ec3e746e4f5a3cf85fb718c39688666cab6d854bc70f8a40c7e5e50afa6fd3` |
+| [Galeria-entrada-camping.jpg](https://gregoriobeach.com/wp-content/uploads/2023/05/Galeria-entrada-camping.jpg) | 500 × 500 | `b632bb0c355cdda274d1f74fcefa1a0414bac773a44f32e65bc7a85c39c9a568` |
+| [parking-galeria.jpg](https://gregoriobeach.com/wp-content/uploads/2023/05/parking-galeria.jpg) | 500 × 500 | `19c16d207e7e5fb726c1e2a4b19c78d6e1d81ce6967fc2608fe04f65a710a76f` |

@@ -118,9 +118,9 @@ function fitTransitions(mesh: Mesh, grade: (x: number, z: number) => number) {
   // height sample is not evidence of a separate kerb or stair.
   const normals = Array.from(original.attributes.normal.array);
   const indices: number[] = [];
-  const cuts = new Map<number, number[]>();
+  const cuts = new Map<string, number[]>();
   function cut(i: number, j: number): number[] {
-    const key = i * original.attributes.position.count + j;
+    const key = i + "," + j;
     const prior = cuts.get(key);
     if (prior) return prior;
     const x = points[3*i], z = points[3*i+2], y = points[3*i+1];
@@ -137,18 +137,64 @@ function fitTransitions(mesh: Mesh, grade: (x: number, z: number) => number) {
       normals.push(lerp(normals[3*i+n],normals[3*j+n],t));
     }
     cuts.set(key,[a,a+1]);
-    cuts.set(j * original.attributes.position.count + i,[a+1,a]);
+    cuts.set(j + "," + i,[a+1,a]);
     return [a,a+1];
   }
-  const idx = original.index!;
-  for (let k = 0; k < idx.count; k += 3) {
-    const tri = [idx.getX(k),idx.getX(k+1),idx.getX(k+2)];
+  // The curved Bolivia limit almost meets the straight X3 apron. An
+  // edge can cross the intervening grade twice, leaving BOTH endpoints
+  // at the same height. Split such edges before fitting the two cuts.
+  const midpoints = new Map<number, number>();
+  function hiddenBand(i: number, j: number) {
+    if (Math.abs(points[3*i+1]-points[3*j+1]) > .065) return -1;
+    const key = Math.min(i,j) * original.attributes.position.count + Math.max(i,j);
+    if (midpoints.has(key)) return midpoints.get(key)!;
+    const x = (points[3*i]+points[3*j])/2, z = (points[3*i+2]+points[3*j+2])/2;
+    const y = grade(x,z) - B0_OFFSET;
+    let mid = -1;
+    if (Math.abs(y-(points[3*i+1]+points[3*j+1])/2) > .065) {
+      mid = points.length/3;
+      points.push(x,y,z);
+      for (let n = 0; n < 3; n++) normals.push((normals[3*i+n]+normals[3*j+n])/2);
+    }
+    midpoints.set(key,mid);
+    return mid;
+  }
+  function fit(tri: number[], refine = 0) {
+    if (mesh.name === "gregorio-luz-margin") {
+      for (let k = 0; k < 3; k++) {
+        const i = tri[k], j = tri[(k+1)%3], other = tri[(k+2)%3];
+        if (Math.max(i,j) >= original.attributes.position.count) continue;
+        const mid = hiddenBand(i,j);
+        if (mid < 0) continue;
+        fit([i,mid,other],8);
+        fit([mid,j,other],8);
+        return;
+      }
+    }
     const high = tri.find(i => tri.every(j => i === j || Math.abs(points[3*i+1]-points[3*j+1]) > .065));
-    if (high === undefined) { indices.push(...tri); continue; }
+    if (high === undefined) { indices.push(...tri); return; }
     const i = tri.indexOf(high), b = tri[(i+1)%3], c = tri[(i+2)%3];
     const [d,e] = cut(high,b), [f,g] = cut(high,c);
+    // At a turn the straight chord between cuts may miss the tip.
+    // Test both sides of its midpoint and split only on a disagreement.
+    // Interior splits leave each shared edge and its cached cuts intact.
+    if (refine) {
+      for (const [u,v] of [[d,f],[e,g]]) {
+        const mean = (a: number[], n: number) => (a[3*u+n]+a[3*v+n])/2;
+        const x = mean(points,0), z = mean(points,2);
+        const y = grade(x,z)-B0_OFFSET;
+        if (Math.abs(y-mean(points,1)) <= .065) continue;
+        const mid = points.length/3;
+        points.push(x,y,z);
+        normals.push(mean(normals,0),mean(normals,1),mean(normals,2));
+        for (let k = 0; k < 3; k++) fit([tri[k],tri[(k+1)%3],mid],refine-1);
+        return;
+      }
+    }
     indices.push(high,d,f, d,e,f, e,g,f, e,b,c, e,c,g);
   }
+  const idx = original.index!;
+  for (let k = 0; k < idx.count; k += 3) fit([idx.getX(k),idx.getX(k+1),idx.getX(k+2)]);
   const geo = new BufferGeometry();
   geo.setAttribute("position",new Float32BufferAttribute(points,3));
   geo.setIndex(indices);

@@ -97,7 +97,9 @@ async function check() {
       [-120,-70,1.37,"gregorio-driveway-forecourt"], [-112.4,-75.3,1.2825,"calle-de-la-luz-road"],
       [-113.338,-71.347,1.31,"base-walk-ground"], [-109,-73,.73,"gregorio-luz-margin"],
       [-110.7,-73.1,.699,"calle-de-la-luz-road"], [-110.7115,-73.1273,.6983,"calle-de-la-luz-road"],
-      [-110.49,-72.58,.7126,"gregorio-luz-margin"]
+      [-110.49,-72.58,.7126,"gregorio-luz-margin"], [-109.4,-71.3,.85346,"gregorio-luz-margin"],
+      [-109.375,-71.3,.85394,"gregorio-luz-margin"], [-109.365,-71.31,.854,"gregorio-luz-margin"],
+      [-109.4,-71.275,.85398,"gregorio-luz-margin"]
     ].map(([x,z,y,surface]) => {
       const p = probe(x,z);
       assert(p.gap < .045 && Math.abs(p.y - y) < .002 && p.surface === surface, "ground " + [x,z,p.surface,p.gap]);
@@ -110,9 +112,25 @@ async function check() {
       assert(visible(island) && ray.intersectObject(island,false).length && base.blocked(x,z) &&
         !world.walkable(x,z), "entered raised bed " + [x,z]);
     }
+    const input = { move: new T.Vector2(), lookDX: 0, lookDY: 0, run: false, crouch: false };
+    // Reach the narrow band from both sides through real movement.
+    // Settle much closer than a normal waypoint tolerance at this join.
+    const edge = new Player(world);
+    edge.teleport(-110.7,-73.1,0,0);
+    for (const [x,z] of [[-109.4,-71.3],[-108.1,-70.6],[-109.4,-71.3],[-110.7,-73.1]]) {
+      const remaining = () => Math.hypot(edge.x-x, edge.z-z);
+      for (let i = 0; i < 400 && remaining() > .0000005; i++) {
+        edge.yaw = Math.atan2(x-edge.x,edge.z-z);
+        input.move.y = Math.min(1,remaining()*1.5);
+        edge.update(1/30,input,0);
+      }
+      input.move.y = 0;
+      for (let i = 0; i < 40; i++) edge.update(1/30,input,0);
+      const p = probe(edge.x,edge.z);
+      assert(remaining() < .000001 && Math.abs(edge.y-p.hit) < .01, "Luz edge " + [edge.x,edge.z,p.gap]);
+    }
     // Aim for the same footprint as the review, then reverse out without
     // teleporting. A blocked waypoint alone would miss a walk-through.
-    const input = { move: new T.Vector2(), lookDX: 0, lookDY: 0, run: false, crouch: false };
     const toe = new Player(world);
     toe.teleport(-115.42,-73.04,0,0);
     input.move.y = 1;
