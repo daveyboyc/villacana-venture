@@ -116,6 +116,8 @@ export function gatedPatios(B: Builders, floor: MeshBuilder, H: Frame, front: nu
   const bedEnd = at(court.bedEnd), wide = at(court.wide);
   // Red tiles from the arch, through the gates and up to the middle wall.
   fbox(floor, H, a0, bedEnd, -half, half, -.02, y + threshold);
+  // Back the joint under the arch so no pinholes show between the two floors.
+  fbox(floor, H, a0 - .02, a0 + .02, -1.5, 1.5, -.02, y + threshold - .001);
   fbox(floor, H, bedEnd, wide, neck[0], neck[1], -.02, y + threshold);
   fbox(floor, H, wide, end, span[0], span[1], -.02, y + threshold);
   for (const side of [-1, 1]) {
