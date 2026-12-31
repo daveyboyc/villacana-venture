@@ -34,6 +34,11 @@ export function atAlberto22(x: number, z: number) {
   const [a, c] = toLocal(HALL_22, x, z);
   return a > -.1 && a < plan.back + .7 && Math.abs(c) < plan.halfSpan;
 }
+/** The generated meter box beside the downpipe would sit across the right pier. The photos show none. */
+export function atAlberto22Pier(x: number, z: number) {
+  const [a, c] = toLocal(HALL_22, x, z);
+  return Math.abs(a) < .3 && Math.abs(c) < plan.halfSpan + .5;
+}
 /** Steps, hall and patios. Visitors look in from the lane and cannot enter. */
 export function inAlberto22(x: number, z: number) {
   const [a, c] = toLocal(HALL_22, x, z);
@@ -82,6 +87,14 @@ export function alberto22Mouth(B: Builders, group: THREE.Group) {
     rise: plan.rise, risers: risers.map(a => a - START), rampLength: rampEnd - START, split,
   });
   fbox(B.painted, H, START, risers[1] + .04, -entryHalf - .001, -entryHalf + .02, 0, G + plan.rise / 2);
+  // The lane sheet dips a little below the plan level here. Carry the step and ramp fronts down into it.
+  fbox(B.painted, H, START, START + .04, -entryHalf + .02, entryHalf, 0, G);
+  const flank = (a: number, y: number): [number, number, number] => {
+    const [x, z] = toWorld(H, a, entryHalf);
+    return [x, y, z];
+  };
+  const slope = (a: number) => G + .005 + (plan.rise - .005) * (a - START) / (rampEnd - START);
+  B.painted.quad(flank(0, 0), flank(START, 0), flank(START, slope(START)), flank(0, slope(0)));
   fbox(lining, H, risers[1] + .04, rampEnd, -hallHalf, split, -.02, F + threshold);
   fbox(lining, H, rampEnd, length, -hallHalf, hallHalf, -.02, F + threshold);
   gatedPatios(B, lining, H, 0, { ...plan.court, start: length }, F);
@@ -103,6 +116,6 @@ export function alberto22Mouth(B: Builders, group: THREE.Group) {
   }
   const h = plan.hatch, y = F + h.up;
   fbox(B.painted, H, h.along - h.width/2, h.along + h.width/2, entryHalf - .018, entryHalf, y - h.height/2, y + h.height/2);
-  fbox(B.ceramic, H, h.along - h.width/2 + .025, h.along + h.width/2 - .025, entryHalf - .024, entryHalf - .017, y - h.height/2 + .025, y + h.height/2 - .025);
+  fbox(B.painted, H, h.along - h.width/2 + .025, h.along + h.width/2 - .025, entryHalf - .024, entryHalf - .017, y - h.height/2 + .025, y + h.height/2 - .025);
   return arches;
 }

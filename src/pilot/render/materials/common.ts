@@ -268,6 +268,12 @@ const INDIRECT = /* glsl */ `
     float mouth = dot(q, uCoverA[i].zw) + uCoverB[i].x;
     hall *= 1.0 - (1.0-step(0.54,mouth)) * step(1.565, abs(dot(q, vec2(-uCoverA[i].w, uCoverA[i].z))));
     hall *= smoothstep(0.0,0.3,mouth);
+    // IMG_2793: the Calle Alberto ramp and treads keep one tone from the hall out to the lane.
+    if (i == 4) {
+      float rise = vPWorld.y - uCoverB[i].z + 2.65;
+      hall = max(hall, 0.85 * smoothstep(0.6,0.9,nWorld.y) * step(-0.56,mouth) * (1.0-step(1.301,abs(dot(q, vec2(-uCoverA[i].w, uCoverA[i].z)))))
+        * step(-0.298,rise) * (1.0-smoothstep(0.02,0.05,rise)) * (1.0-smoothstep(1.2,2.4,mouth)));
+    }
     float hOcc = 1.0 - 0.26 * exp(-abs(hAcross)*6.0) - 0.18 * exp(-abs(hTop)*7.0);
     float grey = dot(iblIrradiance, vec3(0.333));
     iblIrradiance = mix(iblIrradiance, grey * vec3(1.03,1.0,0.97), 0.75 * hall);

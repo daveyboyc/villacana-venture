@@ -7,7 +7,7 @@ import { northPatios, northPatioStone, northPatioY, westPatioY } from "./northPa
 import poolFronts from "../../../data/north_pool_frontages.json";
 import plainFronts from "../../../data/plain_fronts.json";
 import { atElena25, elena25Mouth, elena25Sign, elena25WallBase, ELENA_25_CEIL, ELENA_25_CLEAR, ELENA_25_COURT, ELENA_25_LAMP, ELENA_25_SIDES, ELENA_25_TUNNEL, HALL_25, HALL_25_FLOOR } from "./elena25";
-import { alberto22Mouth, alberto22Sign, alberto22WallBase, ALBERTO_22_CEIL, ALBERTO_22_CLEAR, ALBERTO_22_GATE, ALBERTO_22_LAMP, ALBERTO_22_SIDES, ALBERTO_22_TUNNEL, atAlberto22, HALL_22, HALL_22_FLOOR } from "./alberto22";
+import { alberto22Mouth, alberto22Sign, alberto22WallBase, ALBERTO_22_CEIL, ALBERTO_22_CLEAR, ALBERTO_22_GATE, ALBERTO_22_LAMP, ALBERTO_22_SIDES, ALBERTO_22_TUNNEL, atAlberto22, atAlberto22Pier, HALL_22, HALL_22_FLOOR } from "./alberto22";
 import type { Tunnel } from "../../tunnel-kit";
 import { addElenaRepairs } from "./elenaRepairs";
 import { addElenaGrilleClimber, addElenaLaneRepairs, gateLeaf, gateTroughs } from "./elenaLaneRepairs";
@@ -466,12 +466,18 @@ function vent(B: Builders, box: Box6, uc: number, y: number): void {
   for (let k = -2; k <= 2; k++) box(B.ironB, uc - 0.1, uc + 0.1, 0.0, 0.035, y + k * 0.028 - 0.006, y + k * 0.028 + 0.006);
 }
 
+/** True where the box beside a downpipe would cover the Calle Alberto 22-40 pier. */
+function meterOnPier(e: EdgeInfo, u: number): boolean {
+  return atAlberto22Pier(e.p[0] + e.d[0] * (u + .29), e.p[1] + e.d[1] * (u + .29));
+}
+
 /** Round downpipe with brackets and a shoe at the foot. */
-function downpipe(B: Builders, box: Box6, u: number, H: number): void {
+function downpipe(B: Builders, box: Box6, u: number, H: number, bare = false): void {
   box(B.painted, u - 0.045, u + 0.045, 0.04, 0.13, 0.12, H - 0.15);
   for (let y = 0.6; y < H - 0.3; y += 1.2) box(B.ironB, u - 0.06, u + 0.06, 0.0, 0.05, y, y + 0.03);
   box(B.painted, u - 0.05, u + 0.12, 0.04, 0.16, 0.0, 0.14);
   box(B.painted, u - 0.11, u + 0.11, 0.0, 0.2, H - 0.22, H - 0.12);
+  if (bare) return;
   // grey utility junction box beside the pipe
   box(B.painted, u + 0.16, u + 0.42, 0, 0.09, 0.55, 0.88);
 }
@@ -630,7 +636,7 @@ function gardenLoggia(B: Builders, e: EdgeInfo): void {
 }
 
 /** Side / rear walls that still face open ground: shuttered windows with deep reveals and sills, upper casements. */
-function detailBack(B: Builders, e: EdgeInfo, rng: Rng): void {
+function detailBack(B: Builders, e: EdgeInfo, rng: Rng, upperOnly = false): void {
   const box = edgeBox(e);
   const L = e.len;
   if (L < 2.4) return;
@@ -644,7 +650,7 @@ function detailBack(B: Builders, e: EdgeInfo, rng: Rng): void {
     const uc = step * (b + 0.5);
     const r = rng();
     // IMG_3164-3166 show other windows along the north alley (areas/NP3).
-    const pictured = fitted || onAlleyWall(e.p[0] + e.d[0] * uc, e.p[1] + e.d[1] * uc);
+    const pictured = upperOnly || fitted || onAlleyWall(e.p[0] + e.d[0] * uc, e.p[1] + e.d[1] * uc);
     // Keep the shutter draw even on replaced bays so later façades stay stable.
     const closed = r < 0.62 && rng() < 0.55;
     if (!pictured && r < 0.62) {
@@ -677,7 +683,7 @@ function detailBack(B: Builders, e: EdgeInfo, rng: Rng): void {
     }
     if (rng() < 0.3 && !pictured) vent(B, box, uc + 0.9, 0.3);
   }
-  if (L > 3 && rng() < 0.6) downpipe(B, box, L - 0.25, e.H);
+  if (L > 3 && rng() < 0.6) downpipe(B, box, L - 0.25, e.H, meterOnPier(e, L - 0.25));
 }
 
 /** Whitewashed chimney stack with a little pantile hood. */
@@ -1455,8 +1461,8 @@ function detailFacade(B: Builders, e: EdgeInfo, rng: Rng, lanterns: LanternSpot[
     if (b % 3 === 1 && rng() < 0.7) carriageLantern(B, box, Math.min(L - 0.3, uc + step * 0.5), 2.25, lanterns, e);
   }
   // downpipes at the ends of longer fronts
-  if (L > 3 && rng() < 0.75) downpipe(B, box, 0.25, e.H);
-  if (L > 7 && rng() < 0.5) downpipe(B, box, L - 0.25, e.H);
+  if (L > 3 && rng() < 0.75) downpipe(B, box, 0.25, e.H, meterOnPier(e, 0.25));
+  if (L > 7 && rng() < 0.5) downpipe(B, box, L - 0.25, e.H, meterOnPier(e, L - 0.25));
 }
 
 function range01(r: Rng): number {
@@ -1694,7 +1700,7 @@ export function buildArchitecture(M: Mats): Architecture {
           const near = ox > BOUNDS.x0 - 12 && ox < BOUNDS.x1 + 12 && oz > BOUNDS.z0 - 12 && oz < BOUNDS.z1 + 12;
           let open = near && !insideMasses(masses, ox, oz);
           for (const r of RECTS) if (inRect(r, ox, oz, 0.6)) open = false;
-          if (open && !atAlberto22(mx,mz)) detailBack(B, e, mulberry32(hashString("b" + p[0].toFixed(2) + "," + p[1].toFixed(2))));
+          if (open) detailBack(B, e, mulberry32(hashString("b" + p[0].toFixed(2) + "," + p[1].toFixed(2))), atAlberto22(mx,mz));
         }
         if (blueBay(e)) {
           blueFront(B,e);

@@ -3,6 +3,7 @@ import gardenPlan from "../../../../data/ground_plan_north_pool.json";
 import northFrontages from "../../../../data/north_pool_frontages.json";
 import garden from "../../../../data/cervantes_garden_door.json";
 import walkway from "../../../../data/elena_walkway.json";
+import alberto from "../../../../data/alberto_passage.json";
 import { elenaLight } from "./elena";
 import { limits } from "../../scene/surfaceTable";
 import type { groundUniforms } from "../../scene/b0Ground";
@@ -1906,9 +1907,17 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   vec2 axis=uCoverA[0].zw;
   vec2 local=vec2(dot(rel,axis)+uCoverB[0].x,dot(rel,vec2(-axis.y,axis.x)));
   vec2 pixel=max(fwidth(local),vec2(.0004));
-  if (local.x>=-.001 && local.x<${gl(walkway.level.rampLength)}+.001 &&
-      local.y>=${gl(walkway.level.rampAcross[0])}-.001 && local.y<=${gl(WALK_HW)}+.001) {
-    vec2 ramp=vec2(local.x*1.029,local.y-${gl(walkway.level.rampAcross[0])});
+  bool elena=local.x>=-.001 && local.x<${gl(walkway.level.rampLength)}+.001 &&
+      local.y>=${gl(walkway.level.rampAcross[0])}-.001 && local.y<=${gl(WALK_HW)}+.001;
+  // IMG_2793: the same pads at Calle Alberto 22-40, more faded.
+  vec2 relB=wp.xz-uCoverA[4].xy, axisB=uCoverA[4].zw;
+  vec2 other=vec2(dot(relB,axisB)+uCoverB[4].x-(${gl(alberto.passage.risers[0])}),dot(relB,vec2(-axisB.y,axisB.x)));
+  bool faded=other.x>=-.001 && other.x<${gl(alberto.passage.rampEnd - alberto.passage.risers[0])}+.001 &&
+      other.y>=${gl(alberto.passage.split)}-.001 && other.y<=${gl(alberto.passage.entryHalf)}+.001;
+  if (faded) pixel=max(fwidth(other),vec2(.0004));
+  if (elena || faded) {
+    vec2 ramp=faded ? vec2(other.x*1.015,other.y-${gl(alberto.passage.split)})
+      : vec2(local.x*1.029,local.y-${gl(walkway.level.rampAcross[0])});
     // Estimated 22 mm pitch. Average both axes at oblique angles
     // instead of letting the raised dots shimmer during a walk.
     vec2 d=abs(fract(ramp/.022)-.5)*.022;
@@ -1921,6 +1930,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     float powder=clamp(.07+.11*(1.-cap)+.19*scuff+.12*edge+.07*grain,0.,1.);
     vec3 rubber=vec3(.247,.024,.027)*(.72+.35*cap+.16*dust);
     s.albedo=mix(rubber,vec3(.345,.171,.142),powder);
+    if (faded) s.albedo=mix(s.albedo,vec3(.36,.13,.12),.35);
     s.rough=.87-.19*cap+.06*scuff;
     s.height=.0019*cap+.00025*grain;
   }
