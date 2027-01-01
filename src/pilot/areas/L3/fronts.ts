@@ -409,12 +409,19 @@ function courtFronts(kit: FrontKit, host: SkeletonBuilding, floor: (s: number) =
   for (const edge of court.galleries) {
     wall(edge);
     const width = axes(ring[edge[0]], ring[edge[1]], ring).length;
+    // The stepped sill bears on a plaster architrave running down to
+    // both existing piers. Keep the full passage width beneath it.
     const s = shutters(width / 2, width - 0.4, 3.39, 1.24, 6);
+    K.panel(kit, [0, width], [-0.15, 4.97], 0.095, 0.12, [
+      { s: [width / 2 - 1.12, width / 2 + 1.12], foot: -0.08, spring: 2.95, crown: 2.95, kind: "open", leaves: 1 },
+      { s, foot: 3.39, spring: 4.63, crown: 4.63, kind: "open", leaves: 1 },
+    ]);
     K.band(kit, s, [3.21, 3.36], 0.09, 0.105);
-    K.hood(kit, s, 4.65, 0.19, 0.02);
+    K.hood(kit, s, 4.65, 0.19, 0.09);
   }
   // Door on the right looking lawnwards, with a short balcony above.
   const opposite = wall(court.return);
+  kit.box("white", [0.1, 4.01], [-0.135, 5.08], [-0.018, 0.006]);
   doorway(3.15);
   tiles.plate(opposite, "63", 3.15, 2.248, 0.198);
   kit.box("iron", [3.618, 3.706], [1.24, 1.47], [0.19, 0.219]);
@@ -432,15 +439,22 @@ function courtFronts(kit: FrontKit, host: SkeletonBuilding, floor: (s: number) =
   for (const { edge, door, window, lamp, number } of court.sideFronts) {
     const frame = wall(edge);
     bedFrames.push(frame);
+    // Carry the upper sill, iron bracket and window hood on the same
+    // continuous plaster facing, with a recess around the louvres.
+    K.panel(kit, [0.04, 3.95], [-0.14, 5.08], 0.109, 0.13, [
+      { s: [door - 0.45, door + 0.45], foot: 0.09, spring: 2.04, crown: 2.18, kind: "open", leaves: 1 },
+      { s: [door - 0.5, door + 0.5], foot: 2.78, spring: 4.69, crown: 4.81, kind: "open", leaves: 1 },
+      { s: [window - 0.59, window + 0.59], foot: 0.86, spring: 2.11, crown: 2.23, kind: "open", leaves: 1 },
+    ]);
     doorway(door);
-    tiles.plate(frame, number, door - 0.745, 1.93, 0.018);
+    tiles.plate(frame, number, door - 0.745, 1.93, 0.116);
     const upper = shutters(door, 1.0, 2.78, 1.91, 2, 0.12);
     bars(upper, 2.75, 3.58, 0.25);
     K.band(kit, upper, [2.58, 2.74], 0.09, 0.2);
     const lower = shutters(window, 1.18, 0.86, 1.25, 2, 0.12);
     bars(lower, 0.69, 2.38, 0.265);
     K.hood(kit, lower, 2.36, 0.21, 0.12, 0.19);
-    K.lantern(kit, lamp, 2.12, 0.012, "black");
+    K.lantern(kit, lamp, 2.12, 0.108, "black");
     shutters(4.72, 1.46, 3.11, 1.46, 3);
     kit.box("white", [1.85, 6.18], [-0.08, 0.18], [-0.03, 0.55]);
     kit.box("dark", [1.91, 6.12], [0.18, 0.185], [0, 0.49]);
@@ -451,9 +465,10 @@ function courtFronts(kit: FrontKit, host: SkeletonBuilding, floor: (s: number) =
   const arch: Opening = { s: [1.04, 2.76], foot: -0.03, spring: 1.76, crown: 2.58, kind: "open", leaves: 1 };
   K.panel(kit, [0, 3.8], [-0.12, 2.85], 0.48, 0.5, [arch]);
   K.archHood(kit, [0.94, 2.86], 1.76, 2.72, 0.47);
+  kit.box("white", [0.04, 3.76], [2.82, 5.21], [-0.02, 0.03]);
   shutters(1.9, 2.72, 3.16, 1.64, 6);
   K.tileRoof(kit, [0.06, 3.74], [0.45, 5.16], [-0.24, 5.48]);
-  K.lantern(kit, 1.9, 2.72, 0.49, "black");
+  K.lantern(kit, 1.9, 2.72, 0.478, "black");
   K.band(kit, [0.34, 3.46], [2.97, 3.12], 0.04, 0.13);
 
   // IMG_2641. Right-hand wall, read from inside the passage.
@@ -462,7 +477,7 @@ function courtFronts(kit: FrontKit, host: SkeletonBuilding, floor: (s: number) =
   tiles.plate(plaque, "67", 0.115, 2.12, 0.015);
   tiles.plate(plaque, "39", -0.115, 2.12, 0.015);
   ["CALLE", "DE", "JORGE"].forEach((label, i) => tiles.plate(plaque, label, 0, 1.94 - i * 0.18, 0.015));
-  kit.on(plaque).box("white", [-0.18, 0.18], [0.36, 0.61], [0, 0.027]);
+  kit.on(plaque).box("white", [-0.18, 0.18], [-0.06, 0.61], [0, 0.027]);
   return new T.Group().add(tiles.mesh(), courtPlanting(bedFrames, endFrame, kit));
 }
 
