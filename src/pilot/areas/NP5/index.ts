@@ -4,6 +4,7 @@ import type { Mats } from "../../scene/materials";
 import { MeshBuilder, type V3 } from "../../util/mesh";
 import type { P2 } from "../../util/geom";
 import { curves, sign, wall } from "./plan";
+import { westVerge } from "./verge";
 
 /** One smooth white wall with a softly rounded top, in place of a box for each mapped point (IMG_2204, IMG_2206). */
 export function curvedWall(b: MeshBuilder) {
@@ -82,5 +83,5 @@ export function buildWestPath(M: Mats): Group {
   };
   add("sign", plate, M.painted);
   add("ink", ink, cloth(new Color(0.03, 0.03, 0.032), "np-west-sign"));
-  return group;
+  return westVerge().add(group);
 }
