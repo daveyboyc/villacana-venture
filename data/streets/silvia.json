@@ -2,12 +2,26 @@
   "street": "silvia",
   "scene": "J2",
   "confidence": "inferred",
-  "basis": "South Silvia facing the Jorge branch on existing registry shells. Typical upper ironwork and private door bays. IMG_2657 and IMG_2671 give lane character but do not locate the ramp passages here. Preserve MP2, its reviewed tunnel and the hold on the Patricia crossing (#644).",
+  "basis": "South Silvia on the existing J2 shells. Keep the five reviewed bays. IMG_2572, 2651 and 2653 suggest clipped garden margins and climbers. IMG_2575, 2659, 2665 and 2671 inform low white beds, grille planting and a bracket lamp. All positions and sizes are typical, including the kerb beside the short tiled branch. No ramp, fork or gate located here. Preserve MP2, its reviewed tunnel and the Patricia hold (#644).",
   "fronts": [
     {"building": "6264601UF1366S_part1", "edge": 6, "bays": ["terrace"]},
     {"building": "6264601UF1366S_part1", "edge": 7, "bays": ["terrace", "gallery"], "mirror": true},
     {"building": "6264601UF1366S_part1", "edge": 9, "bays": ["terrace"]},
     {"building": "6364201UF1366S_part4", "edge": 2, "bays": ["gallery"], "mirror": true}
   ],
-  "pieces": []
+  "pieces": [
+    {"kind": "wall", "x": -96.7825, "z": 165.6543, "yaw": 120.073, "width": 2.22, "height": 0.208, "lift": -0.056},
+    {"kind": "hedge", "x": -97.0767, "z": 165.8247, "yaw": 120.073, "width": 2.09, "height": 0.75, "lift": -0.09},
+    {"kind": "lamp", "x": -94.7478, "z": 165.151, "yaw": -59.48, "height": 2.01},
+    {"kind": "planter", "x": -95.9147, "z": 163.8461, "yaw": -59.48, "width": 2.52, "height": 0.29, "lift": -0.118},
+    {"kind": "vine", "x": -94.943, "z": 164.8758, "yaw": -59.48, "width": 0.54, "height": 2.87, "lift": -0.135},
+    {"kind": "vine", "x": -98.0953, "z": 159.5274, "yaw": -59.48, "width": 1.06, "height": 3.18, "lift": -0.136},
+    {"kind": "hedge", "x": -98.8708, "z": 157.2841, "yaw": -59.93, "width": 2.45, "height": 0.91, "lift": -0.129},
+    {"kind": "vine", "x": -101.1358, "z": 158.7805, "yaw": 120.68, "width": 0.74, "height": 2.64, "lift": -0.142},
+    {"kind": "planter", "x": -100.8254, "z": 154.2675, "yaw": -59.93, "width": 2.78, "height": 0.42, "lift": -0.15},
+    {"kind": "vine", "x": -104.4439, "z": 152.249, "yaw": 120.49, "width": 1.1, "height": 3.17, "lift": -0.18},
+    {"kind": "hedge", "x": -103.1004, "z": 149.8995, "yaw": -59.93, "width": 3.62, "height": 1.13, "lift": -0.186},
+    {"kind": "vine", "x": -106.845, "z": 148.162, "yaw": 120.98, "width": 1.04, "height": 2.98, "lift": -0.194},
+    {"kind": "vine", "x": -108.8182, "z": 144.8441, "yaw": 120.98, "width": 0.65, "height": 2.89, "lift": -0.197}
+  ]
 }
