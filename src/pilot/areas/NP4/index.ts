@@ -9,7 +9,7 @@ import { mulberry32 } from "../../util/rng";
 import { patioStone } from "../MP1/patios";
 import { lathe } from "../NP1/forms";
 import { rod } from "../W1/forms";
-import { LANE, bed, cover, door, gate, low, margin, opening, passage, patio, patioY, paving, plinthEnd, steps, wall, wallEnd, wallTop } from "./plan";
+import { EAST, LANE, bed, cover, door, gate, low, margin, opening, passage, patio, patioY, paving, plinthEnd, steps, wall, wallEnd, wallTop } from "./plan";
 
 const FLOOR = 0.012;
 
@@ -105,11 +105,10 @@ export function buildIsabelGate(M: Mats): Group {
   block(iron, gate, [0, 0.014], [-1.45, -1.05], [1.58, 1.78]); // the small dark plate; its lettering is not legible
 
   // Red tile threshold across the opening.
-  block(clay, gate, [0, W], [-0.09, 0.09], [-0.02, 0.034]);
-
-  for (let i = 1; i < 5; i++) {
+  block(gravel, gate, [0, W], [-0.09, 0.09], [-0.02, 0.027]);
+  for (let i = 0; i < 5; i++) {
     const s = W * i / 5;
-    block(gravel, gate, [s - 0.004, s + 0.004], [-0.09, 0.09], [0.031, 0.035]);
+    block(clay, gate, [s + 0.003, s + W / 5 - 0.003], [-0.09, 0.09], [0.027, 0.034]);
   }
 
   // Both leaves: a square frame, close bars and scrolls at half height.
@@ -131,23 +130,30 @@ export function buildIsabelGate(M: Mats): Group {
   // Inferred beyond IMG_2205. Follow the photographed garden's white
   // kerb treatment, ending inside the hedge before the open crossing.
   const end = passage.near + 0.23;
-  block(white, gate, [-0.19, -0.015], [end, -LANE.wall], [-0.04, 0.17]);
-  block(white, gate, [-0.205, 0], [end, -LANE.wall], [0.17, 0.205]);
-  block(white, gate, [-0.76, -0.19], [end, end + 0.14], [-0.04, 0.205]);
+  block(white, gate, [-0.2, -0.075], [end, -LANE.wall], [-0.025, 0.09]);
+  block(white, gate, [-0.2, -0.055], [end, -LANE.wall], [0.09, 0.12]);
+  block(white, gate, [-0.76, -0.2], [end, end + 0.14], [-0.025, 0.12]);
 
   // The registry wall steps in twice. Leave the whole tun-007 mouth
   // between the second and third runs, and the turn at the last corner.
   const pieces: Placement[] = [];
-  const frontage = (a: P2, b: P2, depth: number, details: [number, Placement["kind"], number][], opening?: P2) => {
+  const frontage = (a: P2, b: P2, depth: number, details: [number, Placement["kind"], number][], pipe = false) => {
     const f = frame(a, b), length = Math.hypot(b[0] - a[0], b[1] - a[1]);
     const yaw = Math.atan2(-f.cx, -f.cz) * 180 / Math.PI;
+    // Leave the last 40 cm for the existing downpipe and its shoe.
+    const runs: P2[] = [[0, length - (pipe ? 0.4 : 0)]];
     for (const [along, kind, width] of details) {
       // Set the reveals slightly into the render. The closed shutters
       // and the projecting sill remain on the lane side of the shell.
       const [x, z] = toWorld(f, along, kind === "vine" ? 0.045 : 0.04);
       pieces.push({ kind, x, z, yaw, width, lift: kind === "vine" ? 0.21 : 0 });
+      if (kind === "terrace" || kind === "gallery") {
+        // These two wide bays put the 1.34 m threshold on the left in this frame.
+        const middle = along - width * 0.24;
+        runs[0][1] = middle - 0.67;
+        runs.push([middle + 0.67, length]);
+      }
     }
-    const runs: P2[] = opening ? [[0, opening[0]], [opening[1], length]] : [[0, length]];
     for (const run of runs) {
       block(white, f, run, [-depth, 0.018], [-0.045, 0.19]);
       block(white, f, run, [-depth - 0.012, 0.018], [0.19, 0.225]);
@@ -156,20 +162,24 @@ export function buildIsabelGate(M: Mats): Group {
   // 6265401UF1366N_part3 edges 8 and 10, part4 edges 12–13 and 15.
   // Existing green shutters, arched windows and their upper floors stay.
   frontage([-160.33, 8.53], [-156.64, 6.31], 0.07, [[3.62, "vine", 1.1]]);
-  frontage([-156.86, 5.97], [-152.6, 3.41], 0.07, [[0.58, "vine", 1.22]]);
-  frontage([-149.83, 1.57], [-145.41, -0.9], 0.075, [[0.92, "vine", 1.4]]);
-  frontage([-145.25, -0.59], [-141.35, -2.94], 0.15, [[2.3, "terrace", 4.1]], [0.67, 1.96]);
+  frontage([-156.86, 5.97], [-152.6, 3.41], 0.07, [[0.58, "vine", 1.22]], true);
+  frontage([-149.83, 1.57], [-145.41, -0.9], 0.075, [[0.92, "vine", 1.4]], true);
+  frontage([-145.25, -0.59], [-141.35, -2.94], 0.15, [[2.3, "terrace", 4.1]]);
   // End wall across the lane, 6265501UF1366N_part2 edge 0. Only
   // dress the stretch over NP4's paving. Both lateral exits stay clear.
   frontage([-132.97, -5.39], [-136.36, -11.13], 0.075, [
-    [1.94, "vine", 1.3], [3.56, "gallery", 3.8], [5.77, "vine", 1.1],
-  ], [2.0, 3.3]);
+    [1.82, "vine", 1.3], [3.56, "gallery", 3.8], [5.77, "vine", 1.1],
+  ]);
   const detail = streetKit("NP4", pieces, () => FLOOR);
   for (const m of detail.children) m.userData.source = "NP4/index.ts · inferred Calle Isabel fronts";
   group.add(detail);
 
   // Ground: crazy paving with the round cover set flush.
   for (const ring of paving) stone.horizontal(ring, FLOOR);
+  // The lane edge used to leave a soil wedge between the folded leaf
+  // and the short return. Butt the stone against its inner face.
+  stone.horizontal([paving[1].at(-1)!, EAST, toWorld(gate, low.to - 0.16, -0.79),
+    toWorld(gate, low.to - 0.16, -0.15)], FLOOR);
   gravel.horizontal(margin, FLOOR / 2);
   lathe(lid, cover.at, 0, [[cover.r, FLOOR + 0.001], [cover.r - 0.012, FLOOR + 0.006], [0, FLOOR + 0.006]], 28);
 

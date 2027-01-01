@@ -172,7 +172,14 @@ export function buildAlleyGate(M: Mats): Group {
   const entry = streetKit("NP3", [{
     kind: "door", x, z, yaw: Math.atan2(-alley.cx, -alley.cz) * 180 / Math.PI, width: 0.86,
   }], () => threshold);
-  for (const m of entry.children) m.userData.source = "NP3/index.ts · IMG_3165 steps, inferred door";
+  for (const m of entry.children) {
+    m.userData.source = "NP3/index.ts · IMG_3165 steps, inferred door";
+    // The kit normally sinks its base into soil. Stop at the tile instead.
+    if (m instanceof Mesh && m.userData.walkSolid) {
+      const p = m.geometry.getAttribute("position");
+      for (let i = 0; i < p.count; i++) if (p.getY(i) < threshold) p.setY(i, threshold);
+    }
+  }
   group.add(entry);
 
   const round = (s: P2, c: P2, r: number): P2[] => ([[s[1] - r, c[1] - r, 0], [s[0] + r, c[1] - r, 1], [s[0] + r, c[0] + r, 2], [s[1] - r, c[0] + r, 3]] as const).flatMap(([a, b, q]) =>
