@@ -437,8 +437,8 @@
   "looksAtFeatures": [
    "middle_pool_south_gate.json:middle-pool-south-forecourt",
    "street:silvia-north",
-   "backdrop.json:aerial-trees",
-   "entrance_planters.json:silvia-pool-entry-hedge-kerb"
+   "middle_pool_garden.json:middle-pool-south-east-garden",
+   "backdrop.json:aerial-trees"
   ],
   "subject": "The middle pool south gateway at the end of Calle Silvia north, about 28 m ahead"
  },
@@ -559,8 +559,8 @@
   "looksAtFeatures": [
    "street:eva",
    "backdrop.json:aerial-trees",
-   "middle_pool_south_gate.json:middle-pool-south-forecourt",
-   "street:silvia-north"
+   "middle_pool_garden.json:middle-pool-south-east-garden",
+   "middle_pool_south_gate.json:middle-pool-south-forecourt"
   ]
  },
  {
@@ -590,6 +590,7 @@
    "trust": "phone location"
   },
   "citedBy": [
+   "middle_pool_garden.json:middle-pool-south-east-garden",
    "middle_pool.json:middle-pool-shower",
    "raised_terraces.json:middle-pool-north-terrace",
    "ground_plan_middle_pool.json:middle-pool-north-path",
@@ -5177,7 +5178,8 @@
    "middle_pool_lane_frontages.json:south-lane-right-near-bed",
    "middle_pool_lane_frontages.json:south-lane-right-far-bed",
    "middle_pool_lane_frontages.json:south-lane-right-near-grille",
-   "middle_pool_lane_frontages.json:south-lane-right-far-grille"
+   "middle_pool_lane_frontages.json:south-lane-right-far-grille",
+   "middle_pool_garden.json:middle-pool-south-east-garden"
   ],
   "looksAt": [
    -127.3,
@@ -5188,7 +5190,7 @@
    "middle_pool_south_gate.json:middle-pool-south-forecourt",
    "backdrop.json:aerial-trees",
    "street:silvia-north",
-   "middle_pool_south_gate.json:middle-pool-south-gate"
+   "middle_pool_garden.json:middle-pool-south-east-garden"
   ],
   "subject": "south gate, double iron leaves and the planter to its right"
  },
@@ -5434,6 +5436,7 @@
   },
   "citedBy": [
    "middle_pool.json:middle-pool-east-gateway",
+   "middle_pool_garden.json:middle-pool-south-east-garden",
    "eva_east_fronts.json:eva-east-gate-view"
   ],
   "looksAt": [
@@ -15376,7 +15379,9 @@
    "altitude": 7.6,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "middle_pool_garden.json:middle-pool-south-east-garden"
+  ],
   "looksAt": [
    -119.3,
    117.3
@@ -15579,7 +15584,9 @@
    "altitude": 8.4,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "middle_pool_garden.json:middle-pool-south-east-garden"
+  ],
   "looksAt": [
    -127,
    105
@@ -15867,7 +15874,9 @@
    "altitude": 7.3,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "middle_pool_garden.json:middle-pool-south-east-garden"
+  ],
   "looksAt": [
    -118.0,
    83.4
@@ -15911,6 +15920,7 @@
    "trust": "phone location"
   },
   "citedBy": [
+   "middle_pool_garden.json:middle-pool-south-east-garden",
    "middle_pool.json:middle-pool-shower",
    "ground_plan_middle_pool.json:middle-pool-north-lawn",
    "ground_plan_middle_pool.json:middle-pool-north-path",
@@ -27666,9 +27676,11 @@
    "materials",
    "view"
   ],
-  "sourceRevision": null,
+  "sourceRevision": "fa69c134a8809327e92faf797651edb13e0bfa2d",
   "note": "Shows a glass safety fence; Dave decided to skip it.",
-  "citedBy": []
+  "citedBy": [
+   "middle_pool_garden.json:middle-pool-south-east-garden"
+  ]
  },
  {
   "id": "ref:photos/03-north-pool-down-over-roof-tiles-hedges.jpg",
