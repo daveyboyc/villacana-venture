@@ -6,9 +6,9 @@
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 820,
-  "photosCitedByModel": 355,
-  "modelFeaturesWithPhotoCitations": 533
+  "features": 821,
+  "photosCitedByModel": 361,
+  "modelFeaturesWithPhotoCitations": 534
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "photos": [
@@ -570,6 +570,7 @@
     }
    ],
    "citedBy": [
+    "middle_pool_garden.json:middle-pool-south-east-garden",
     "middle_pool.json:middle-pool-shower",
     "raised_terraces.json:middle-pool-north-terrace",
     "ground_plan_middle_pool.json:middle-pool-north-path",
@@ -5195,7 +5196,8 @@
     "middle_pool_lane_frontages.json:south-lane-right-near-bed",
     "middle_pool_lane_frontages.json:south-lane-right-far-bed",
     "middle_pool_lane_frontages.json:south-lane-right-near-grille",
-    "middle_pool_lane_frontages.json:south-lane-right-far-grille"
+    "middle_pool_lane_frontages.json:south-lane-right-far-grille",
+    "middle_pool_garden.json:middle-pool-south-east-garden"
    ],
    "geometryReview": "observed; geometry comparison pending",
    "camera": {
@@ -5425,6 +5427,7 @@
    "inViewCandidates": [],
    "citedBy": [
     "middle_pool.json:middle-pool-east-gateway",
+    "middle_pool_garden.json:middle-pool-south-east-garden",
     "eva_east_fronts.json:eva-east-gate-view"
    ],
    "geometryReview": "observed; geometry comparison pending",
@@ -15399,7 +15402,9 @@
      "angleOffset": 15.0
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "middle_pool_garden.json:middle-pool-south-east-garden"
+   ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
     "x": -115.4,
@@ -15572,7 +15577,9 @@
     }
    ],
    "inViewCandidates": [],
-   "citedBy": [],
+   "citedBy": [
+    "middle_pool_garden.json:middle-pool-south-east-garden"
+   ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
     "x": -118.4,
@@ -15827,7 +15834,9 @@
     }
    ],
    "inViewCandidates": [],
-   "citedBy": [],
+   "citedBy": [
+    "middle_pool_garden.json:middle-pool-south-east-garden"
+   ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
     "x": -113.4,
@@ -15865,6 +15874,7 @@
     }
    ],
    "citedBy": [
+    "middle_pool_garden.json:middle-pool-south-east-garden",
     "middle_pool.json:middle-pool-shower",
     "ground_plan_middle_pool.json:middle-pool-north-lawn",
     "ground_plan_middle_pool.json:middle-pool-north-path",
@@ -19246,7 +19256,10 @@
      "angleOffset": 30.9
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "alberto_passage.json:calle-alberto-22-40-porch",
+    "alberto_passage.json:calle-alberto-22-40-route"
+   ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
     "x": -103.7,
@@ -20864,7 +20877,9 @@
      "angleOffset": 25.3
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "south_pool_passage.json:south-pool-dali-passage"
+   ],
    "geometryReview": "observed",
    "camera": {
     "x": -95.5,
@@ -20895,7 +20910,9 @@
      "angleOffset": 18.8
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "south_pool_passage.json:south-pool-dali-passage"
+   ],
    "geometryReview": "observed",
    "camera": {
     "x": -96.7,

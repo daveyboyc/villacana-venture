@@ -48,6 +48,14 @@ OWNER_ESTIMATES = {
         'elena_25.json:elena-25-mouth':
             ('new', '77763a2285124fd98967985c10cf1c765249ef5030dca57c009b26953ac38242'),
     }},
+    'alberto-22-40-passage': {'source': 'https://github.com/daveyboyc/villacana-venture/pull/837#issuecomment-8253607524', 'changes': {
+        'alberto_passage.json:calle-alberto-22-40-porch':
+            ('d151bb8918d9e385ff0ece7308641373808af74faa0c52e86c474a3c7f209ed3',
+             '0899ff0d2c099ea2f95f2ae48be7ae7edd1cb202983408ddf518279e01ffcb4e'),
+        'alberto_passage.json:calle-alberto-22-40-route':
+            ('2ce9edf53df5f57d56dd7464320e26281b5eee55c0675ab0ba32f5e8eb84bbc7',
+             '60902454081d5e2eeade306b983dce6871055b76d02aaacc3dee23d97dbda30b'),
+    }},
     'south-gate-617': {'source': 'https://github.com/daveyboyc/villacana-venture/pull/742#issuecomment-8194740704', 'changes': {
         'entrance_planters.json:silvia-pool-entry-hedge-kerb':
             ('bb4a8ddad4b85adc5e2cf213cd9c21b65f7a9e93912483b927c59273846e14fa',

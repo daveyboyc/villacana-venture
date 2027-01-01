@@ -34,8 +34,8 @@ export const G = {
   uPcss: { value: new THREE.Vector4(100, 0.02, 0.0092, 14) },
   uWind: { value: 1 },
   uFlash: { value: 0 },
-  uCoverA: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 0, 1, 0)) },
-  uCoverB: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 0, -100, 1)) },
+  uCoverA: { value: [0, 1, 2, 3, 4].map(() => new THREE.Vector4(0, 0, 1, 0)) },
+  uCoverB: { value: [0, 1, 2, 3, 4].map(() => new THREE.Vector4(0, 0, -100, 1)) },
   uGroundBounce: { value: new THREE.Color(0.25, 0.14, 0.08) },
   /** 0 normal golden hour, 1 a deeper amber sky band and warmer shade (the north pool view) */
   uSkyWarm: { value: 0 },

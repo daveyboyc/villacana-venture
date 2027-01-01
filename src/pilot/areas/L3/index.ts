@@ -1,3 +1,4 @@
+import { courtDrain, seatPaving, stoneNose } from "./westFinish";
 import { arcadeReturns } from "./arcadeReturns";
 import { gardenFootprints, gardenObjects } from "./garden";
 import { MeshBuilder } from "../../util/mesh";
@@ -280,7 +281,7 @@ export function southGarden(map: Skeleton, inland: Height) {
     }
     // Upper floors at the photographed heights, one block of roof behind each front.
     add("arcade-upper", massingGeometry(massing.solids.slice(1), frontGround(host.id)), plaster).castShadow = true;
-    stage.add(southFronts(map), frontPlanting(map, inland));
+    stage.add(southFronts(map, arcade), frontPlanting(map, inland));
     stage.userData.layoutOnly = true;
     addSouthPoolPassage(stage);
     const arcadeGroup = stage.getObjectByName(SOUTH_POOL_PASSAGE.id)!;
@@ -296,11 +297,14 @@ export function southGarden(map: Skeleton, inland: Height) {
     };
     // Continue the same tile grid into the open court, under the side reveals.
     const panels = arcadePanels(ground, local);
+    const [start, end, offset] = SOUTH_POOL_PASSAGE.arcadeFinish.court.drain;
+    const sideLane = clipping.intersection([host.holes![0]], [passageRect(8, 13, -17, -3.35)]) as Vec2[][][];
     const tiles = surfaceGeometry(
       [
         [passageRect(0, L, -H, H), ...panels.holes],
         [passageRect(6.8, 13.6, -3.35, -H)],
         [passageRect(6.8, 13.6, H, 2.35)],
+        ...sideLane,
       ],
       ground,
       0,
@@ -312,7 +316,7 @@ export function southGarden(map: Skeleton, inland: Height) {
     });
     // Keep a single continuous floor for walk rays, with two material groups.
     add("arcade-tiles", mergeGeometries([tiles, panels.geometry], true)!,
-      [arcadePaving(), panels.material]);
+      [courtDrain(arcadePaving(), passageAt(start, offset), passageAt(end, offset)), panels.material]);
     const throat = [passageAt(L - 0.008, -1.2), passageAt(L + 3.45, -1.2),
       fan[0][0], walls[wall][0], passageAt(L + 3.45, 1.2), passageAt(L - 0.008, 1.2)];
     const flags = [surfaceGeometry([[throat]], ground, 0, 3),
@@ -320,11 +324,16 @@ export function southGarden(map: Skeleton, inland: Height) {
     add("gate-apron", mergeGeometries(flags)!, flag);
     // White risers below the flagstone edges. The same edges and heights
     // drive floor() so neither tread can be walked through.
+    const nose = stoneNose();
     for (const [i, line] of [upper, lower, toe].entries()) {
-      const lip = extrude(outlineRing(line, 0.01), [], -0.09, 0.088, plaster, "gate-riser");
+      const lip = extrude(outlineRing(line, 0.01), [], -0.09, 0.088, nose, "gate-riser");
       const pos = lip.geometry.attributes.position;
-      for (let j = 0; j < pos.count; j++)
+      const [x, z] = line[0];
+      for (let j = 0; j < pos.count; j++) {
+        const run = Math.hypot(pos.getX(j) - x, pos.getZ(j) - z);
+        lip.geometry.attributes.uv.setXY(j, run / 1.45, (pos.getY(j) + 0.09) / 0.088);
         pos.setY(j, pos.getY(j) + treads[i](pos.getX(j), pos.getZ(j)));
+      }
       lip.geometry.computeVertexNormals();
     }
     const stations = Array.from({ length: 52 }, (_, i) => i * 0.2);
@@ -401,7 +410,7 @@ export function southGarden(map: Skeleton, inland: Height) {
     add(
       "south-lawn",
       surfaceGeometry([[lawns[0], south.deck], [lawns[1]]], lawnY, 0, 4),
-      turf,
+      seatPaving(turf),
     );
     // The lawns stop short of the north row, and nothing was drawn between there and the lanes behind: the view fell
     // through to the far backdrop 3 m below. Fill it on the same survey ground, a little under the finished surfaces.

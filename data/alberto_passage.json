@@ -3,7 +3,8 @@
  "name": "Calle Alberto 22-40 · covered porch off Calle Eva east",
  "hostBuilding": "6265601UF1366N_part1",
  "evidence": [
-  "IMG_2792.jpg"
+  "IMG_2792.jpg",
+  "IMG_2793.jpg"
  ],
  "trust": "IMG_2792 shows the porch: an arch on square piers with a stepped impost, a red studded ramp running in beside the south pier (right in the photo), a tiled step platform with a potted jade and a big-leaved plant to the north (left), and a plain white back wall about 1-2 m in carrying black letter tiles CALLE ALBERTO 22 40 and a white AGUA POTABLE hatch; the passage must turn out of view. The camera pin (+/-4.7 m) faces the only recess in this registry facade, 3.1 m wide and 1.0 m deep, so the porch is placed in it; its exact width, depth, arch span, step heights and furniture positions are estimates. The phone compass reads 289 degrees, about 50 degrees west of the direction into this recess (239); compass error beside walls is common in this set, but it is why the placement stays an estimate.",
  "frame": {
@@ -107,5 +108,73 @@
    ]
   ],
   "why": "The registry footprint of this block has an inner courtyard whose east edge is about 7.4 m beyond the porch's back wall; the porch is the only recess in the facade and its plaque names the houses 22-40, so a covered passage most likely links it to the courtyard. Which way it turns behind the back wall, its width, height and line are not seen; drawn on the map only, not cut through the house in 3D."
+ },
+ "passage": {
+  "about": "Afterlight only. Mirrors data/elena_25.json from the Alberto end. Depths run into the house from the facade line. Positive across is on the right when entering. Heights are above the lane.",
+  "basis": "IMG_2793 looks straight through: red studded ramp on the right beside two tiled steps, name tiles and AGUA POTABLE hatch on a wall that stands proud of the door bays, recessed doors either side of a tall double door, pendant, pebble mat, far round arch, potted plants, red path and white gate piers beyond. This is the Elena 25 layout from the other end, with the Elena 18-36 ramp and steps. The far arch sits on the registry courtyard edge 8.4 m in. The court then narrows at 13.4-17.9 m and is symmetrical about the middle wall shared with Elena 25. David confirms from the aerial (31 December) one long passage divided by four central gated patios. Not surveyed. No visitor access.",
+  "ground": 0.27,
+  "rise": 0.3,
+  "ceiling": 2.65,
+  "risers": [
+   -0.55,
+   -0.1
+  ],
+  "split": 0.05,
+  "entryHalf": 1.3,
+  "rampEnd": 1.15,
+  "entryEnd": 1.25,
+  "halfSpan": 1.58,
+  "opening": 1.24,
+  "spring": 1.9,
+  "archRise": 0.92,
+  "thickness": 0.24,
+  "back": 1.0,
+  "plinth": 1.0,
+  "length": 8.4,
+  "hallHalf": 1.55,
+  "doorAlong": 3.05,
+  "doorWidth": 1.2,
+  "doorHeight": 2.05,
+  "windowAlong": 6.3,
+  "farOpening": 1.15,
+  "farSpring": 1.42,
+  "lampAlong": 4.1,
+  "mat": [
+   2.3,
+   4.1,
+   -0.85,
+   0.85
+  ],
+  "sign": {
+   "text": "CALLE ALBERTO 22 40",
+   "along": 0.72,
+   "width": 0.9,
+   "up": 1.55
+  },
+  "hatch": {
+   "along": 0.66,
+   "width": 0.34,
+   "height": 0.3,
+   "up": 0.42
+  },
+  "court": {
+   "gate": 16.72,
+   "gateHalf": 1.22,
+   "half": 2.9,
+   "path": 1.0,
+   "kerb": 0.12,
+   "bedEnd": 13.25,
+   "neck": [
+    -1.35,
+    1.75
+   ],
+   "wide": 17.9,
+   "back": 22.16,
+   "span": [
+    -4.55,
+    1.85
+   ],
+   "divider": 0.07
+  }
  }
 }

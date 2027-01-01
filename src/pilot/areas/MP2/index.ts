@@ -7,6 +7,10 @@ import { hashString, mulberry32 } from "../../util/rng";
 import { plantSprays } from "../../util/planting";
 import { slab } from "../../util/solid";
 import { rod, xyz } from "../W1/forms";
+import { gardenDetails } from "./finish";
+import { southNotice } from "./notice";
+import { bindCoastMaterials } from "../P2/materials";
+import { eastCovers } from "./covers";
 import { buildSouthGate } from "./gate";
 import { at, beds, fronts } from "./plan";
 
@@ -57,7 +61,7 @@ function planter(bed: (typeof beds)[number], wall: MeshBuilder, cap: MeshBuilder
   return surface;
 }
 
-function grille(o: (typeof fronts)[number], wood: MeshBuilder, iron: MeshBuilder, sill: MeshBuilder) {
+function grille(o: (typeof fronts)[number], wood: MeshBuilder, iron: MeshBuilder, sill: MeshBuilder, plaster: MeshBuilder) {
   const { width, bottom, height, projection, bars, mid, frame } = o;
   // Face is the exact registry segment, normal toward the lane (negative across).
   function block(b: MeshBuilder, l: number, r: number, inset: number, out: number, y: number, top: number) {
@@ -71,6 +75,11 @@ function grille(o: (typeof fronts)[number], wood: MeshBuilder, iron: MeshBuilder
     p = projection,
     h = bottom + height;
   block(sill, -w - 0.07, w + 0.07, 0, p + 0.035, bottom - 0.055, bottom);
+  // IMG_2671 and IMG_2666. Three projecting plaster courses over the
+  // straight cage and a small iron eye at mid-height on each internal bar.
+  block(plaster, -w - 0.05, w + 0.05, 0, p + 0.03, h, h + 0.055);
+  block(plaster, -w - 0.08, w + 0.08, 0, p + 0.06, h + 0.055, h + 0.095);
+  block(plaster, -w - 0.105, w + 0.105, 0, p + 0.085, h + 0.095, h + 0.14);
   block(wood, -w, w, 0, 0.038, bottom, h);
   for (const a of [-w, 0, w]) block(wood, a - 0.025, a + 0.025, 0.038, 0.073, bottom, h);
   for (let y = bottom + 0.045; y < h - 0.05; y += 0.088)
@@ -80,7 +89,20 @@ function grille(o: (typeof fronts)[number], wood: MeshBuilder, iron: MeshBuilder
     }
   for (let i = 0; i < bars; i++) {
     const x = -w + (i * width) / (bars - 1);
-    block(iron, x - 0.012, x + 0.012, p - 0.012, p + 0.012, bottom, h);
+    const y = bottom + height * 0.52;
+    const bar = (low: number, high: number) =>
+      block(iron, x - 0.012, x + 0.012, p - 0.012, p + 0.012, low, high);
+    if (!i || i === bars - 1) bar(bottom, h);
+    else {
+      bar(bottom, y - 0.067);
+      bar(y + 0.067, h);
+      const eye = (j: number) => {
+        const t = Math.PI * j / 5;
+        const [u, v] = toWorld(frame, mid + x + 0.036 * Math.sin(t), -p);
+        return new Vector3(u, y + 0.072 * Math.cos(t), v);
+      };
+      for (let j = 0; j < 10; j++) rod(iron, eye(j), eye(j + 1), 0.009, 0.009, 5);
+    }
   }
   for (const side of [-1, 1]) {
     const x = side * w;
@@ -147,7 +169,11 @@ export function buildMP2(M: Mats, density: number) {
       }
     }
   }
-  for (const o of fronts) grille(o, batch("timberDark"), batch("ironBlack"), batch("terracotta"));
+  for (const o of fronts) grille(o, batch("timberDark"), batch("ironBlack"), batch("terracotta"), batch("painted"));
+  const garden = gardenDetails(batch);
+  garden.add(southNotice());
+  bindCoastMaterials(garden);
+  const covers = eastCovers();
   const mat = pilotMaterial({
     key: "MP2-leaf",
     translucency: true,
@@ -171,10 +197,12 @@ export function buildMP2(M: Mats, density: number) {
   add("leaves", leaves, mat);
   for (const [k, b] of builders) add(k, b, M[k]);
   const south = buildSouthGate(M);
-  group.add(south);
+  group.add(south, garden, covers);
   group.userData.dispose = () => {
     group.removeFromParent();
     for (const child of [...group.children, ...south.children]) if (child instanceof Mesh) child.geometry.dispose();
+    garden.userData.dispose();
+    covers.material.dispose();
     mat.dispose();
   };
   return group;

@@ -16,6 +16,7 @@ import north from "../../../data/elena_north.json";
 import objects from "../../../data/objects.json";
 import { BIN_OFFSET } from "./props";
 import { atElena25, besideElena25, elena25FarPots, elena25Pot, elena25Shrubs, threshold } from "./elena25";
+import { alberto22BigLeaf, alberto22FarPots, alberto22Jade, alberto22Shrubs, HALL_22_FLOOR } from "./alberto22";
 import bedsSouth from "../../../data/elena_south_beds.json";
 import { lawns } from "./south";
 import { onPoolDeck } from "./poolPlan";
@@ -595,6 +596,17 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   }
   for (const {x, z, y, r, flowers} of elena25Shrubs) {
     leafBall(x, y, z, r, 460, 1, leafS, .10, flowers ? { col: () => new THREE.Color(.62, .03, .25), frac: .42, sc: flowerS, size: .06 } : undefined, entranceLeaves);
+  }
+  // IMG_2792/3: the same planting from the Alberto end, plus a jade and a big-leaved plant by the steps.
+  const albertoLeaves = mulberry32(2793), y22 = HALL_22_FLOOR + threshold;
+  for (const [x,z] of alberto22FarPots) {
+    leafBall(x, y22 + .85, z, .38, 400, 1, leafS, .11, undefined, albertoLeaves);
+    leafBall(x, y22 + 1.28, z, .30, 220, 1, leafS, .12, undefined, albertoLeaves);
+  }
+  leafBall(alberto22Jade[0], y22 + .80, alberto22Jade[1], .36, 900, 1, leafS, .06, undefined, albertoLeaves);
+  for (const [h, r] of [[.95,.3],[1.4,.42],[1.85,.42]]) leafBall(alberto22BigLeaf[0], y22 + h, alberto22BigLeaf[1], r, 110, 1, bigLeafS, .34, undefined, albertoLeaves);
+  for (const {x, z, y, r, flowers} of alberto22Shrubs) {
+    leafBall(x, y, z, r, 460, 1, leafS, .10, flowers ? { col: () => new THREE.Color(.62, .03, .25), frac: .42, sc: flowerS, size: .06 } : undefined, albertoLeaves);
   }
   for (const b of balls) {
     // Keep the legacy random stream for every other planting group.

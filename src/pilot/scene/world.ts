@@ -1,4 +1,5 @@
 import { elena25Cover, inElena25 } from "./elena25";
+import { alberto22Cover, alberto22FloorAbove, inAlberto22 } from "./alberto22";
 import { silviaMouth } from "../coverage/silvia";
 import { buildPassages, cervantesMouth } from "../coverage/passages";
 import { gregorioFloor } from "../coverage/gregorioFloor";
@@ -360,7 +361,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   }
   const airs: AirBox[] = covers.map((c) => ({ cx: c[0], cz: c[1], ax: c[2], az: c[3], halfLen: c[4] + 1.2, halfWidth: c[5] + 0.2, height: c[6] + 0.2, density: 0.2 }));
   // Closed private hall needs ambient occlusion only, no sun shaft.
-  covers.push(elena25Cover);
+  covers.push(elena25Cover, alberto22Cover);
   checkCapacity("covered passages", covers.length, G.uCoverA.value.length);
   covers.forEach((c, i) => {
     G.uCoverA.value[i].set(c[0], c[1], c[2], c[3]);
@@ -409,7 +410,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   const emitters = [...foliage.emitters, { x: MIDDLE_C[0], z: MIDDLE_C[1], kind: "pool" }, { x: POOL_C[0], z: POOL_C[1], kind: "pool" }];
   const reserved = (x: number, z: number) => {
     // Opening the near reveal must not expose Base fallback cells in the private recess.
-    if (inElena25(x,z) || isabelClosed(x, z)) return true;
+    if (inElena25(x,z) || inAlberto22(x,z) || isabelClosed(x, z)) return true;
     // Only reserve the straight edge on rollback. The mounted family owns
     // its mapped fence and hedge, which bend away from the D2 road axis.
     if (straightEdge.visible) {
@@ -434,7 +435,8 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
       obstacles.some(o => Math.hypot(x - o.x, z - o.z) < o.r + 0.2);
   };
   const world: World = { group, base, sections, mats: M, arch, reserved, walkable,
-    floorAbove: (x, z) => floorAbove(x,z) ?? (base.has("north-lanes-outdoors") ? gregorioFloor(x,z) : undefined),
+    floorAbove: (x, z) => alberto22FloorAbove(x, z) ?? floorAbove(x, z) ??
+      (base.has("north-lanes-outdoors") ? gregorioFloor(x, z) : undefined),
     ownFloor: gardenFloor, slide: slidePastRing, groundY, surfaceAt, coverAt, airs, lights, emitters, motes };
   return world;
 }

@@ -84,6 +84,7 @@
         "data/raised_terraces.json",
         "data/reference_packs/entrance.json",
         "data/middle_pool_lane_frontages.json",
+        "data/middle_pool_garden.json",
         "data/entrance_planters.json"
       ],
       "src": [
