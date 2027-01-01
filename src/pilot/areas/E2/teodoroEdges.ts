@@ -6,8 +6,10 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 export function teodoroEdges(grade: (s: number, d: number) => number) {
   const parts: T.BufferGeometry[] = [];
   function strip(x0: number, x1: number, start: number, end: number, colour: number, top = 0) {
-    const geometry = new T.BoxGeometry(x1 - x0, 0.1, end - start, 1, 1, Math.ceil((end - start) / 0.25))
-      .translate((x0 + x1) / 2, top - 0.05, (start + end) / 2);
+    // Sink the edge through the lowest survey backing, including the
+    // north garden where the main lawn can be hidden.
+    const geometry = new T.BoxGeometry(x1 - x0, 0.2, end - start, 1, 1, Math.ceil((end - start) / 0.25))
+      .translate((x0 + x1) / 2, top - 0.1, (start + end) / 2);
     const p = geometry.attributes.position;
     const tint = new T.Color(colour);
     const rgb = new Float32Array(p.count * 3);
