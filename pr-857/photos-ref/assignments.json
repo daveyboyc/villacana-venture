@@ -7,7 +7,7 @@
   "suggested": 369,
   "photos": 646,
   "features": 821,
-  "photosCitedByModel": 359,
+  "photosCitedByModel": 361,
   "modelFeaturesWithPhotoCitations": 534
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
@@ -20877,7 +20877,9 @@
      "angleOffset": 25.3
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "south_pool_passage.json:south-pool-dali-passage"
+   ],
    "geometryReview": "observed",
    "camera": {
     "x": -95.5,
@@ -20908,7 +20910,9 @@
      "angleOffset": 18.8
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "south_pool_passage.json:south-pool-dali-passage"
+   ],
    "geometryReview": "observed",
    "camera": {
     "x": -96.7,

@@ -7,7 +7,7 @@
   "suggested": 369,
   "photos": 646,
   "features": 821,
-  "photosCitedByModel": 359,
+  "photosCitedByModel": 361,
   "modelFeaturesWithPhotoCitations": 534
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
@@ -3057,7 +3057,7 @@
    "id": "middle_pool_garden.json:middle-pool-south-east-garden",
    "name": "Middle Pool · south garden fronts and east path fittings",
    "kind": "reference feature",
-   "source": "IMG_2334, IMG_2671 and IMG_2666 show the white stepped hoods and iron eyes over the clay sills, climbing stems rooted alongside grilles, and a notice facing the street. Existing lane and gate frames set the anchors. The upstairs 2020 image and IMG_2193 show garden breaks, high trained growth and shrubs between patios. Use the existing south and east house axes and infer the less visible return bays from the adjoining garden. IMG_2679 places the cream bollard on the turf by the bin. IMG_2678 and IMG_2340 show a pair of dark and pale lids near the stone transition and a round cover at the eastern gate. Positions and sizes estimated from the paving pitch and relative distances to the trim and hedge.",
+   "source": "IMG_2334, IMG_2671 and IMG_2666 show the white stepped hoods and iron eyes over the clay sills, climbing stems rooted alongside grilles, and a notice facing the street. Existing lane and gate frames set the anchors. The upstairs 2020 image and IMG_2193 show garden breaks, high trained growth and shrubs between patios. Use the existing south and east house axes and infer the less visible return bays from the adjoining garden. IMG_2679 shows a strip of turf between the bin and the cream bollard. Fit its full foot on the excluded lawn between the hedge return and the meter box. The offset from the bin is estimated. IMG_2678 and IMG_2340 show a pair of dark and pale lids near the stone transition and a round cover at the eastern gate. Positions and sizes estimated from the paving pitch and relative distances to the trim and hedge.",
    "evidence": [
     "IMG_2334.jpg",
     "IMG_2671.jpg",
@@ -3304,6 +3304,8 @@
    "evidence": [
     "IMG_2979.jpg",
     "IMG_2980.jpg",
+    "IMG_2981.jpg",
+    "IMG_2982.jpg",
     "IMG_2983.jpg",
     "IMG_2283.jpg",
     "IMG_2294.jpg",
@@ -31600,6 +31602,12 @@
    "angleOffset": 25.3
   },
   {
+   "from": "photo:IMG_2981.jpg",
+   "to": "south_pool_passage.json:south-pool-dali-passage",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2982.jpg",
    "to": "building:6264601UF1366S_part1",
    "relation": "possibly-in-view",
@@ -31612,6 +31620,12 @@
    "relation": "possibly-in-view",
    "distance": 42.1,
    "angleOffset": 18.8
+  },
+  {
+   "from": "photo:IMG_2982.jpg",
+   "to": "south_pool_passage.json:south-pool-dali-passage",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2983.jpg",
