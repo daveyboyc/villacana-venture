@@ -33,3 +33,41 @@ This follows the original survey above, from the gateway wing around the curve, 
 | Planting | Built clipped masses, red flowers, climber, yucca beyond and three inferred pots. Low growth missing at exposed soil edges. Preserve the clipped line and forked wood. Root locations behind the hedge not photographed. |
 | Fittings | Built lamps, shutter hardware, wrapped parasol, chairs, table and chiminea. Lamp collars, shutter fastenings and fine joinery unresolved in the photos. No identifiable sign, name, hatch or extra fixture to locate. |
 | Pool | Built water, deck and ladder outside the enclosure. No patio water feature photographed. Check the view from the pool and leave its edge and equipment alone. |
+
+## Builder checkpoint · overnight extension · 1 January 2027
+
+Codex NP1-Jan01 · #871 · `kit/np1-gateway-patio` · no transfer. The PR body carries the current UTC heartbeat, exact head and check results. Recheck the remote head before resuming.
+
+### One inferred group for independent review
+
+The scope is the render dressing in `buildGatewayPatio` only. Source IDs providing support are `north-pool-gateway-patio`, `north-pool-gateway-planter`, `north-pool-gateway-west-bed`, `gateway-patio-door-east`, `gateway-patio-door-west` and `station-folded-parasol`. The registered features, confidence records, grades and collision decisions stay as found. No measured change or new placement approval. Apply [David's photo estimate procedure](../../PLACEMENT_VERIFICATION.md#afterlight-detail-photo-estimates) to the group. The reviewer must independently inspect the originals and render the pushed head.
+
+| Part | Basis, change and limits |
+|---|---|
+| Long and short hedge walls, turn at the gateway, west edge | 3167, 3169 and 3170 show white render and a rounded bend. The added lip follows the registered faces and coping overhang below the existing crown. The first pass touched the gate wing. The revision leaves the original rounded finish there. The low white edge follows the closed west drop only. No gate or new wall across the dark ground. |
+| Glazed and louvred fronts, gallery cheek | 3167 and 3169 show the order, shutter shapes and projection. The white feet return around the jambs and the proud bay. Small supporting courses beneath the existing clay sills, paired brows and terminal mouldings are inferred. The high white surfaces remain plain as in 3169. |
+| Bed backs and pots | 2207 and 3170 show green clipped growth and occasional red. The hedge hides plant stations. Low blade clusters and shared-kit ground cover follow the earth behind it. A second, taller layer fills the broad west and long beds. Two small turned pots and a taller jar sit at the gallery end, one pot beside the glazed bay and a single low trough at the closed west edge. Count, species, colour distribution and locations inferred. |
+| Fittings | 3169 shows pierced white lamps. 3170 shows glass and folded shutters. 2207 shows the parasol. Added white mounting feet and collars on four lamps, pulls, hinge ends, glazing beads and a sleeve tie. Fine profiles, sizes and materials are inferred. The doors stay shut. |
+
+### Repeat the comparisons
+
+Use 390 × 844 Performance at midday and golden hour. Pose columns are world X, Z, yaw, pitch and eye height above grade. The gallery compares identical render poses with related photos. The photo views are unsolved, so the comparisons do not measure residuals.
+
+| View | Pose | Compare |
+|---|---|---|
+| Main flight | `-162.35,22.56,205.85,-9,1.62` | 3170 and H2 for the meeting of risers, wall and paving |
+| Gate bed from above the stair | `-164.33,26.73,82,-32,1.62` | 3170 and H12 for the turn and low foliage |
+| Along the patio | `-163.28,28.54,239,-9,1.62` | 2207 and 3167 for chairs, open floor and gallery |
+| Back at low level | `-163.28,28.54,242,-4,0.57` | Seat legs, paving and the west edge |
+| West stair from lawn | `-174.6,25.8,126,2,1.62` | 3167 and H11 for the two hedge ends |
+| West bed and return | `-169.94,29.58,286,-24,1.62` and `-169.94,29.58,215,-18,1.62` | Underplanting and exposed end of the stone |
+| Gallery jar | `-168.86,33.12,234,-4,0.68` | Foot, rim, soil and wall clearance |
+| Reverse along both doors | `-169.32,32.51,73,-14,1.62` | 3169 and H1/H9 for jambs, lamps, sills and pots |
+| East corner | `-163.28,28.54,107,-24,1.62` | Foot returning into the corner. A glimpse of grass behind the planter belongs to ground outside the patio |
+| Leave for the path | `-164.33,26.73,25.85,-27,1.62` and `-169.94,29.58,327.43,-26,1.62` | Both openings, H6 and NP5/NP6/NP7 |
+
+Keep the west and reverse requests above open. Reconcile the count and location of pots, beds and fittings against an authorised continuous reverse view along both walls, including the obscured west limit and the inner face of the wing. The plain ground beyond the west drop, the unconfirmed dark loop and the lane gate angle remain unresolved. No extension into Calle Elena or the neighbouring areas. The protected North Pool review and independent whole-area verdict remain separate from scoped correctness.
+
+Workflow lesson for this pass: include the bed backs and the two downward looks before judging hedge density. The path view alone hid the largest strip of exposed soil.
+
+Last builder pass at 23:22 UTC. The first low-angle return views showed exposed soil between the new plants and the existing hedge, a narrow upright jar crown and an abrupt end to the stone. The later comparison shows two planting depths, a more open crown and a planted trough inside the white edge. The tapered leaves and kit cover share one foliage batch. All 585 points across the trough footprint returned stone at 0.45 m. Seven usable off-centre approaches stopped outside its rim. Check the PR body for the final automated results and handoff.
