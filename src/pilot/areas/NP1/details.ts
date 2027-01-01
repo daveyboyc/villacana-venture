@@ -8,12 +8,14 @@ import { rod } from "../W1/forms";
 import { pilotMaterial } from "../../render/materials/common";
 import { archBand, bar, lathe } from "./forms";
 import { bays, floor, skin } from "./plan";
+import { plantReturns } from "./beds";
+import { finishFittings } from "./fittings";
 import { finishReturns } from "./returns";
 
 // One inferred group. The photos locate the bays and lanterns, but the hedge
 // hides the floor along the house. Keep the pots within the existing 0.48 m
 // house exclusion, clear of the projecting east bay, shutters and both sills.
-export function dressPatio(group: Group, white: MeshBuilder, pieces: MeshBuilder, clay: number, iron: number) {
+export function dressPatio(group: Group, white: MeshBuilder, wood: MeshBuilder, pieces: MeshBuilder, clay: number, iron: number) {
   finishReturns(white);
   const leaves = new Planting(3167);
   const [west, east] = bays;
@@ -72,6 +74,9 @@ export function dressPatio(group: Group, white: MeshBuilder, pieces: MeshBuilder
   pot(west, .43, .31, .15, .335, true);
   pot(west, .805, .28, .118, .20, false);
   pot(east, .43, .31, .15, .27, true);
+
+  plantReturns(leaves, pieces, clay, iron, petals, colours, flower);
+  finishFittings(white, wood, pieces, iron);
 
   const blooms = new BufferGeometry();
   blooms.setAttribute("position", new Float32BufferAttribute(petals, 3));

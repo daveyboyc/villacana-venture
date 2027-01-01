@@ -127,7 +127,7 @@ export function buildGatewayPatio(M: Mats) {
 
   // 4. Furniture.
   for (const f of furniture) stand(f);
-  dressPatio(group, white, small, CLAY, DARK);
+  dressPatio(group, white, brown, small, CLAY, DARK);
 
   /** Solid steps with white risers under thick stone treads whose broken front edges stand a little proud. */
   function steps(f: Frame, risers: number, tread: number, width: number, gap: number) {

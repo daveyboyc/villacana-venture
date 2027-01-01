@@ -21,15 +21,16 @@ export function finishReturns(white: MeshBuilder) {
   long[0] = toWorld(stairFrame, .025, pier.across);
   lip(patio, long);
   lip(patio, [...short, westBed.outline[1]]);
-  // The closing edge at the wing, around the planter to the main steps.
-  lip(planter, [planter.outline.at(-1)!, ...planter.outline.slice(0, 32)]);
+  // Leave the original rounded termination against the gateway wing.
+  // Its closing edge and first three facets meet the painted gate wall.
+  lip(planter, planter.outline.slice(3, 32));
 
   // Narrow white edge finish on the existing closed end, from the hedge
   // back to the gallery. Keep the limit of the patio and drop beyond it.
   const end = terraceEdge(patio, notch.edge + 3);
   const endFrame = frameFrom(end.a, end.u);
-  const back = toWorld(endFrame, end.length, -.09);
-  plasterWall(white, [toWorld(endFrame, 1.06, -.09), back], .12, floor - .02, wallTop(patio), inward(patio));
+  const back = toWorld(endFrame, end.length, -.01);
+  plasterWall(white, [toWorld(endFrame, 1.06, -.01), back], .12, floor - .02, wallTop(patio), inward(patio));
 
   // Closed soffits matter when looking back up from the lawn.
   function course(f: Frame, l: number, r: number, c: number, out: number, y: number, h: number) {
@@ -69,6 +70,13 @@ export function finishReturns(white: MeshBuilder) {
       const l = Math.min(...lamps) - .2, r = Math.max(...lamps) + .2;
       foot(frame, 0, l, -skin);
       foot(frame, r, length, -skin);
+      // Finish the NP1 corner beside the climber. Wrap the skirting
+      // back into the cheek and stop short of the separate gateway.
+      const cheekFrame = frameFrom(toWorld(frame, length, -skin), [frame.cx, frame.cz]);
+      foot(cheekFrame, 0, skin + .02, 0);
+      course(frame, length - .125, length, -skin, .019, floor + .158, 2.18);
+      course(frame, length - .15, length, -skin, .037, floor + 2.338, .054);
+      course(frame, length - .163, length, -skin, .05, floor + 2.392, .058);
       foot(frame, l, at - half - .09, -skin - .12);
       foot(frame, at + half + .09, r, -skin - .12);
       for (const sign of [-1, 1]) {
