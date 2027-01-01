@@ -50,7 +50,7 @@ export function arcadeFinish(
     const x = mouth.length / 2 + side * 1.28;
     lantern(kit, x, 2.02, -0.009, "black");
     // Short plaster shoulders from the lanterns up to the projecting sill.
-    kit.box("white", [x - 0.13, x + 0.13], [2.56, 3.12], [-0.01, 0.074]);
+    kit.box("white", [x - 0.13, x + 0.13], [2.605, 3.08], [-0.01, 0.074]);
     for (const y of [2.56, 3.08])
       kit.box("white", [x - 0.17, x + 0.17], [y, y + 0.045], [-0.01, 0.105]);
   }
