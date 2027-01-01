@@ -6,9 +6,9 @@
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 820,
-  "photosCitedByModel": 356,
-  "modelFeaturesWithPhotoCitations": 533
+  "features": 821,
+  "photosCitedByModel": 359,
+  "modelFeaturesWithPhotoCitations": 534
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "nodes": [
@@ -3051,6 +3051,22 @@
     "IMG_2333.jpg",
     "IMG_2331.jpg",
     "IMG_2245.jpg"
+   ]
+  },
+  {
+   "id": "middle_pool.json:middle-pool-south-east-garden",
+   "name": "Middle Pool · south garden fronts and east path fittings",
+   "kind": "reference feature",
+   "source": "IMG_2334, IMG_2671 and IMG_2666 show the white stepped hoods and iron eyes over the clay sills, climbing stems rooted alongside grilles, and a notice facing the street. Existing lane and gate frames set the anchors. The upstairs 2020 image and IMG_2193 show garden breaks, high trained growth and shrubs between patios. Use the existing south and east house axes and infer the less visible return bays from the adjoining garden. IMG_2679 places the cream bollard on the turf by the bin. IMG_2678 and IMG_2340 show a pair of dark and pale lids near the stone transition and a round cover at the eastern gate. Positions and sizes estimated from the paving pitch and relative distances to the trim and hedge.",
+   "evidence": [
+    "IMG_2334.jpg",
+    "IMG_2671.jpg",
+    "IMG_2666.jpg",
+    "IMG_2193.jpg",
+    "ref:photos/02-pool-from-upper-floor-2020-12.png",
+    "IMG_2679.jpg",
+    "IMG_2678.jpg",
+    "IMG_2340.jpg"
    ]
   },
   {
@@ -12605,6 +12621,11 @@
    "name": "ref:google-maps/12-street-view-bolivia-west-wall-2024-10.jpg"
   },
   {
+   "id": "ref:photos/02-pool-from-upper-floor-2020-12.png",
+   "kind": "reference",
+   "name": "ref:photos/02-pool-from-upper-floor-2020-12.png"
+  },
+  {
    "id": "ref:web/south-pool-01-looking-north-palm.jpg",
    "kind": "reference",
    "name": "ref:web/south-pool-01-looking-north-palm.jpg"
@@ -13152,6 +13173,12 @@
    "relation": "possibly-in-view",
    "distance": 43.4,
    "angleOffset": 11.0
+  },
+  {
+   "from": "photo:IMG_2193.jpg",
+   "to": "middle_pool.json:middle-pool-south-east-garden",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2193.jpg",
@@ -18709,6 +18736,12 @@
    "visualValidation": "not established by citation"
   },
   {
+   "from": "photo:IMG_2334.jpg",
+   "to": "middle_pool.json:middle-pool-south-east-garden",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2335.jpg",
    "to": "street:eva",
    "relation": "camera-nearby",
@@ -18876,6 +18909,12 @@
   {
    "from": "photo:IMG_2340.jpg",
    "to": "middle_pool.json:middle-pool-east-gateway",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2340.jpg",
+   "to": "middle_pool.json:middle-pool-south-east-garden",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -27028,6 +27067,12 @@
    "angleOffset": 15.0
   },
   {
+   "from": "photo:IMG_2666.jpg",
+   "to": "middle_pool.json:middle-pool-south-east-garden",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2667.jpg",
    "to": "street:silvia-north",
    "relation": "camera-nearby",
@@ -27117,6 +27162,12 @@
    "to": "street:silvia-north",
    "relation": "camera-nearby",
    "gap": 0
+  },
+  {
+   "from": "photo:IMG_2671.jpg",
+   "to": "middle_pool.json:middle-pool-south-east-garden",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2672.jpg",
@@ -27280,6 +27331,12 @@
    "gap": 1.7
   },
   {
+   "from": "photo:IMG_2678.jpg",
+   "to": "middle_pool.json:middle-pool-south-east-garden",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2679.jpg",
    "to": "street:eva",
    "relation": "camera-nearby",
@@ -27298,6 +27355,12 @@
    "relation": "possibly-in-view",
    "distance": 44.4,
    "angleOffset": 8.2
+  },
+  {
+   "from": "photo:IMG_2679.jpg",
+   "to": "middle_pool.json:middle-pool-south-east-garden",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2679.jpg",
@@ -36586,6 +36649,12 @@
   {
    "from": "ref:google-maps/12-street-view-bolivia-west-wall-2024-10.jpg",
    "to": "lisa_shop_details.json:lisa-shop-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "ref:photos/02-pool-from-upper-floor-2020-12.png",
+   "to": "middle_pool.json:middle-pool-south-east-garden",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
