@@ -21,7 +21,15 @@ function gardenLeaves() {
     if (kind !== "shrub") continue;
     const { frame, side } = houses.find((h) => h.house.id === front)!;
     const [x, z] = toWorld(frame, along, side * out);
-    for (let i = 0; i < 8; i++) {
+    // Set the leaf bases just inside the existing kit ellipsoid. Distribute
+    // by projected area so the larger clipped bushes have no bare fronts.
+    for (let i = 0; i < Math.ceil(7 * width * height); i++) {
+      plants.cover(
+        new Vector3(x, 0.06, z),
+        new Vector3(width * 0.463, height * 0.926, width * 0.463),
+      );
+    }
+    for (let i = 0; i < 4; i++) {
       const t = 0.18 + 0.7 * rng(),
         a = i * 2.4;
       const r = width * 0.38 * Math.sqrt(1 - t * t);
@@ -46,7 +54,23 @@ function gardenLeaves() {
       );
     }
   }
-  const parts = [plants.takeGeometry()];
+  const shrubs = plants.takeGeometry();
+  const { position: p } = shrubs.attributes;
+  // Widen the leaf, not its stem spacing. Planting.cover emits two
+  // triangles per blade with a common first vertex.
+  for (let i = 0; i < p.count; i += 6) {
+    const root = new Vector3().fromBufferAttribute(p, i);
+    const f = 1.26 + rng() * 0.46;
+    for (let j = i + 1; j < i + 6; j++) {
+      const tip = new Vector3()
+        .fromBufferAttribute(p, j)
+        .sub(root)
+        .multiplyScalar(f)
+        .add(root);
+      p.setXYZ(j, tip.x, Math.max(0.028, tip.y), tip.z);
+    }
+  }
+  const parts = [shrubs];
   // IMG_2678 and IMG_2193. Only these two patio sides belong to MP2.
   for (const side of patios.sides.filter((s) =>
     /^middle-pool-(south|east)-/.test(s.id),
@@ -112,15 +136,19 @@ export function canopy(garden: Group) {
     const g = kit.takeGeometry(),
       { position: p, color } = g.attributes;
     const phase = rng() * Math.PI * 2;
+    // A trained cane turns out along the lintel. Keep its lowest third
+    // upright, then let the last branches run almost horizontally.
+    const trained = Math.abs(reach) > 1.6;
     for (let i = 0; i < p.count; i++) {
       const t = p.getY(i) / 2.53;
+      const rise = trained ? t * (1.9 - 0.9 * t) : t;
       const u =
         p.getZ(i) * 1.46 + reach * t * t + 0.1 * t * Math.sin(8 * t + phase);
       const v = (p.getX(i) + 0.97) * 1.15;
       p.setXYZ(
         i,
         x + along[0] * u - along[1] * v,
-        root + t * height,
+        root + rise * height,
         z + along[1] * u + along[0] * v,
       );
     }
@@ -148,7 +176,9 @@ export function canopy(garden: Group) {
     // The long canes stay visible below each crown.
     parts.push(g);
     const blooms = new Planting(Math.floor(rng() * 1e6));
-    for (const t of [0.54, 0.72, 0.86, 0.96]) {
+    for (const t of trained
+      ? [0.58, 0.76, 0.87, 0.94, 0.97, 0.996]
+      : [0.54, 0.72, 0.86, 0.96]) {
       if (rng() < 0.15) continue;
       let pick = 0,
         best = Infinity;
@@ -162,7 +192,7 @@ export function canopy(garden: Group) {
       const centre = new Vector3().fromBufferAttribute(p, pick);
       blooms.cover(
         centre,
-        new Vector3(0.145 + rng() * 0.13, 0.11 + rng() * 0.135, 0.14),
+        new Vector3(0.15 + rng() * 0.12, 0.13 + rng() * 0.16, 0.16),
       );
     }
     const crown = blooms.takeGeometry();
@@ -189,8 +219,26 @@ export function canopy(garden: Group) {
     const { frame: f, side } = houses.find(({ house }) => house.id === front)!;
     const root = toWorld(f, along, side * (out + 0.1));
     const tangent: P2 = [side * f.ax, side * f.az];
-    leader(root, tangent, 0.34, height * 0.86, 0.62 + rng() * 0.72, 0.48);
-    leader(root, tangent, 0.34, height * 1.08, -0.75 - rng() * 0.8, 0.33);
+    // IMG_2193/4 and the upper-floor view. Alternate trailing and upright
+    // habits according to the available wall, leaving the balcony post clear.
+    const balcony = out > 1;
+    const end = front.endsWith("south-east-front") && along > 4;
+    leader(
+      root,
+      tangent,
+      0.34,
+      height * (0.73 + 0.19 * rng()),
+      balcony ? 0.84 : 1.68 + rng() * 0.57,
+      0.56,
+    );
+    leader(
+      root,
+      tangent,
+      0.34,
+      height * (0.91 + 0.22 * rng()),
+      end ? -2.69 : -0.58 - rng() * 0.77,
+      0.39,
+    );
   }
   for (const { bed, along, across, height } of plan.lane) {
     const soil = beds.find((b) => b.id === bed)!.height - 0.052;
@@ -211,7 +259,7 @@ export function canopy(garden: Group) {
   for (const u of [-1.53, 1.36]) {
     const root = east.at(u, 0.33);
     leader(root, east.along, 0, 2.96, Math.sign(u) * 1.36, 0.55);
-    leader(root, east.along, 0, 3.38, -Math.sign(u) * 0.86, 0.6);
+    leader(root, east.along, 0, 3.38, -Math.sign(u) * 1.69, 0.6);
   }
   for (const [x, y, z] of benchPlants.climber.slice(3, 8))
     kit.cover(

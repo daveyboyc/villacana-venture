@@ -206,8 +206,10 @@ export function returnDetails(batch: Batch) {
           mount(kit, frame, side, toWorld(frame, u, 0));
           hood(
             kit,
-            [-width / 2 - 0.18, width / 2 + 0.18],
-            top + 0.03,
+            rail ? [-1.035, 1.035] : [-width / 2 - 0.18, width / 2 + 0.18],
+            // On the east return the moulding runs below the rail,
+            // above the ground shutters (IMG_2193). Leave the top plain.
+            rail ? y - 0.49 : top + 0.03,
             0.195,
             0,
           );
