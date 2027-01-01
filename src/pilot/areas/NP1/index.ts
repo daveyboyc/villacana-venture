@@ -9,6 +9,7 @@ import { MeshBuilder, type V3 } from "../../util/mesh";
 import { wallPanel } from "../../util/solid";
 import { rod } from "../W1/forms";
 import { arch, archBand, bar, lathe, louvres, plasterPier, plasterWall } from "./forms";
+import { dressPatio } from "./details";
 import { buildGallery } from "./gallery";
 import * as plan from "./plan";
 import { apron, bays, floor, furniture, inward, notch, notchFrame, patio, patioFront, pier, planter, skin, stair, stairFrame, table, wallTop, type Bay } from "./plan";
@@ -126,6 +127,7 @@ export function buildGatewayPatio(M: Mats) {
 
   // 4. Furniture.
   for (const f of furniture) stand(f);
+  dressPatio(group, white, small, CLAY, DARK);
 
   /** Solid steps with white risers under thick stone treads whose broken front edges stand a little proud. */
   function steps(f: Frame, risers: number, tread: number, width: number, gap: number) {
