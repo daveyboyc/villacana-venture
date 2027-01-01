@@ -2236,7 +2236,29 @@
      "pixels": "301a18852a7c8a27c5aa6ad9f2f7aeea47d5e41e017de7e01e72b11fdb9ae07e"
     }
    },
-   "openFindings": []
+   "openFindings": [],
+   "reviewer": {
+    "session": "6b350301-f4f4-83eb-90e9-fca1d8ea9153",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2027-01-01",
+    "packetDigest": "2cf300d484b2fdf3afe7984d43260911c4b45536284b23aabd4fe30fdadcf37e",
+    "checks": {
+     "IMG_2283.jpg": "The flared white kerbs and scored ramp foot lead to the same arch sequence. The exterior screen is plainer, with little of the deep planting and tree shade. The court widths are hidden.",
+     "IMG_2294.jpg": "The flags meet the clay floor at the shaded mouth, with the lawn visible through both bays. Paired exterior lanterns and mixed blue and pink border planting are missing here.",
+     "IMG_2295.jpg": "The dark upper band and arch line up over the approach. The outer roof tiles, stepped trim and trained vine are much less developed. This angle cannot fix the inner galleries.",
+     "IMG_2639.jpg": "The Dalí bay retains the right timber leaf, pendant, pale bed ends and pebble square before the court. The mat and small notices remain indistinct.",
+     "IMG_2640.jpg": "Lawnwards the drain runs left of the middle flower, opposite door 63 under the short balcony. The new louvres sit above the climbing branch. The actual vine spreads farther across the soffit.",
+     "IMG_2641.jpg": "I can read 67 then 39 over CALLE / DE / JORGE inside the right gate wall. The low planting and grille still frame the flags. Tile spacing and the small service hatch are approximate.",
+     "IMG_2642.jpg": "The grille, clipped sides and flag fan still open toward the cactus and lawn. The pool glass visible at left is missing. This view does not establish the court stations.",
+     "IMG_2645.jpg": "The padded seat now stands on paving beside the west return and the gate approach retains its hedge, lamps and notice. The photo crops the pad, so its full rectangle, red grid and border are inferred.",
+     "IMG_2979.jpg": "Returning through the grille I see the raised left door, right reveal, pendant and first inset before the court. The modeled clay has a stronger red and less reflected light.",
+     "IMG_2980.jpg": "In reverse the slot strip and clipped bed are on the right of the flower, below a vine rising at right. Shutters cover the upper wall. The photo only shows part of their height.",
+     "IMG_2981.jpg": "57 is left of the arched door with a barred window, lantern and low white edging beyond. The drain crosses the mouth. The planting lacks the striped, long leaves and the door lacks its small grille.",
+     "IMG_2982.jpg": "55 faces 57 across the patterned spur. The new end shutters, roof and flowering arch follow the sightline. The model is wider and sparser, with a blind arch where the photo shows light beyond. No onward access inferred.",
+     "IMG_2983.jpg": "The return keeps the pendant above the inlay, left door and pale plants at the ramp. The distant parking hedge, tree cover and wall markings are sparse or absent."
+    }
+   }
   }
  ]
 }
