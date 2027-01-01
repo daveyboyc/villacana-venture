@@ -1,8 +1,15 @@
 import { Group, Mesh, type Material } from "three";
 import type { Mats } from "../../scene/materials";
 import { MeshBuilder, type V3 } from "../../util/mesh";
-import { furnisher, patioCloth } from "../MP1/patios";
+import { furnisher, patioCloth, patioObstacles } from "../MP1/patios";
 import { furniture, patioWalls, walledPatio } from "./plan";
+
+import { dining, gateIronwork, patioTiles } from "./finish";
+import { garden, patioStops } from "./garden";
+
+// world.ts copies the shared patio stops after building both pool groups.
+// Register only our own stops, once even if the scene is built repeatedly.
+const stops = patioStops();
 
 /** Patios on the east side of the north pool and in its south-west corner: tiles, garden walls, gates and furniture. The grass and stone are in the ground. */
 export function buildNorthPoolSides(M: Mats) {
@@ -10,6 +17,10 @@ export function buildNorthPoolSides(M: Mats) {
   group.name = "NP2-patios";
   const tiles = new MeshBuilder(), white = new MeshBuilder();
   const timber = new MeshBuilder(), cloth = new MeshBuilder(), dark = new MeshBuilder();
+
+  const brass = new MeshBuilder(), clay = new MeshBuilder();
+  garden(group, dark, white, clay);
+  if (!patioObstacles.includes(stops[0])) patioObstacles.push(...stops);
 
   tiles.horizontal(walledPatio, 0.022);
 
@@ -49,6 +60,12 @@ export function buildNorthPoolSides(M: Mats) {
       slope(c + d0, c + d1, 0.1, [foot, foot], y);
       slope(c + d0, c + d1, 0.16, y, y.map((v) => v + 0.07));
     }
+    // Recess both edges in a fixed lining. Close the gap under the
+    // boards with a sill on the inside of the existing private leaf.
+    bar(white, c - h, c + h, .1, 0, .05);
+    for (const edge of [c - h, c + h]) bar(timber, edge - .03, edge + .03, .074, .05, gate.height);
+    bar(timber, c - h, c + h, .071, gate.height - .04, gate.height);
+    gateIronwork(at, c, h, gate.height, dark, brass);
     const plank = gate.width / 6;
     for (let i = 0; i < 6; i++) bar(timber, c - h + plank * i + 0.006, c - h + plank * (i + 1) - 0.006, 0.025, 0.05, gate.height);
     bar(timber, c - h, c + h, 0.012, 0.05, gate.height); // tongues behind the joints: IMG_2208 shows tight boards
@@ -56,17 +73,26 @@ export function buildNorthPoolSides(M: Mats) {
   }
 
   const pale = furnisher({ cloth, tiles, white, frame: white, wood: white }), iron = furnisher({ cloth, tiles, white, frame: dark, wood: dark });
-  for (const f of furniture) (f.dark ? iron : pale)(f, f.at[0], 0.022, f.at[1], f.angle);
+  for (const f of furniture) {
+    if (f.kind === "table" || f.kind === "bistro") dining(f, dark, white);
+    else {
+      // Only the lilac canopy stands inside the raised tile finish.
+      const y = f.kind === "parasol" && !f.closed ? .022 : 0;
+      (f.dark ? iron : pale)(f, f.at[0], y, f.at[1], f.angle);
+    }
+  }
 
   const add = (name: string, b: MeshBuilder, m: Material, casts = true) => {
     const mesh = new Mesh(b.build(), m);
     mesh.name = "NP2-patio-" + name;
-    mesh.userData.walkSolid = b === white || b === timber;
+    mesh.userData.walkSolid = b === white || b === timber || b === dark || b === clay;
     mesh.castShadow = casts;
     mesh.receiveShadow = true;
     group.add(mesh);
   };
-  add("tiles", tiles, M.terracotta, false);
+  add("tiles", tiles, patioTiles(), false);
+  add("handles", brass, M.brass, false);
+  add("pots", clay, M.pot);
   add("white", white, M.painted);
   add("gates", timber, M.timberDark);
   add("cloth", cloth, patioCloth());
