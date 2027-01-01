@@ -76,6 +76,9 @@ export function roofTrim(parent: T.Group, roof: T.BufferGeometry) {
       g.translate(s, h, z).rotateY(yaw).translate(a.x, a.y, a.z);
     d.put(at(new T.BoxGeometry(width, 0.075, 0.82), width / 2, -0.065, -0.425), 0xf8f3e6);
     d.put(at(new T.BoxGeometry(width, 0.038, 0.13), width / 2, -0.112, -0.078), 0xd9ceb5);
+    // Recess the drip line inside the fascia and bed the turned tile ends.
+    d.put(at(new T.BoxGeometry(width, 0.041, 0.115), width / 2, -0.016, -0.078), 0xb08669);
+    d.put(at(new T.BoxGeometry(width, 0.026, 0.042), width / 2, -0.111, -0.176), 0xa38e79);
     const n = Math.round(width / 0.202);
     for (let k = 0; k < n; k++) {
       const s = (k + 0.5) * width / n;

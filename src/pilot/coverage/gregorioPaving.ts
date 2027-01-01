@@ -1,6 +1,7 @@
 import * as T from "three";
 import { DecalGeometry } from "three/examples/jsm/geometries/DecalGeometry.js";
 import data from "../../../data/gregorio_surroundings.json";
+import { grain } from "../../gregorio-finishes";
 import { siteY } from "../../terrain";
 import { bindCoastMaterials } from "../areas/P2/materials";
 
@@ -18,6 +19,7 @@ function inlay(group: T.Group, floor: T.Mesh, name: string, from: Point, to: Poi
   const ctx = canvas.getContext("2d")!;
   ctx.scale(canvas.width / length, canvas.height / width);
   paint(ctx, length);
+  grain(ctx, 28);
   const map = new T.CanvasTexture(canvas);
   map.colorSpace = T.SRGBColorSpace;
   map.anisotropy = 8;
@@ -40,14 +42,33 @@ export function paving(group: T.Group, court: T.Mesh, road: T.Mesh) {
   const across = (s: number) => [x + s * Math.cos(yaw) - 1.35 * Math.sin(yaw),
     z + s * Math.sin(yaw) + 1.35 * Math.cos(yaw)];
   inlay(group, road, "gregorio-luz-grate", across(-0.38), across(width - 0.72), 0.24, (g, len) => {
-    g.fillStyle = "#adaaa1";
+    // Recessed channels and separate bolted frames. Keep the projection
+    // flush to avoid bridging the crowned asphalt with straight bars.
+    g.fillStyle = "#252426";
     g.fillRect(0, 0, len, 0.24);
-    g.fillStyle = "#292829";
-    g.fillRect(0, 0.023, len, 0.194);
-    g.fillStyle = "#706e69";
-    for (let i = 0; i < len; i += 0.037) g.fillRect(i, 0.039, 0.016, 0.162);
-    g.fillRect(0, 0.113, len, 0.013);
-    for (let i = 0; i < len; i += 0.48) g.fillRect(i, 0.026, 0.025, 0.188);
+    const bays = Math.round(len / 0.48), pitch = len / bays;
+    for (let i = 0; i < bays; i++) {
+      const x = i * pitch;
+      g.fillStyle = "#77746c";
+      g.fillRect(x + 0.006, 0.008, pitch - 0.012, 0.224);
+      g.fillStyle = "#252324";
+      g.fillRect(x + 0.024, 0.035, pitch - 0.048, 0.17);
+      for (let j = 1; j < 12; j++) {
+        const bar = x + 0.024 + j * (pitch - 0.048) / 12;
+        g.fillStyle = "#655e54";
+        g.fillRect(bar - 0.009, 0.034, 0.018, 0.172);
+        g.fillStyle = "#a49c91";
+        g.fillRect(bar - 0.009, 0.034, 0.006, 0.172);
+      }
+      g.fillStyle = "#87857e";
+      g.fillRect(x + 0.02, 0.112, pitch - 0.04, 0.016);
+      for (const y of [0.019, 0.211]) {
+        g.fillStyle = "#bdb6a7";
+        g.fillRect(x + 0.01, y, pitch - 0.02, 0.008);
+        g.fillStyle = "#383430";
+        for (const u of [0.02, pitch - 0.04]) g.fillRect(x + u, y - 0.005, 0.019, 0.018);
+      }
+    }
   });
   const [a, b] = data.drivewayForecourt.ring;
   const point = (t: number, inset: number) => [a[0] + (b[0] - a[0]) * t - inset * 0.514,
@@ -58,6 +79,10 @@ export function paving(group: T.Group, court: T.Mesh, road: T.Mesh) {
     for (let i = 0; i < len; i += 0.118) {
       g.fillStyle = i % 0.354 < 0.118 ? "#bfb7a9" : "#a9a69d";
       g.fillRect(i, 0.009, 0.111, 0.262);
+      g.fillStyle = "#fff6d957";
+      g.fillRect(i, 0.009, 0.111, 0.012);
+      g.fillStyle = "#30211647";
+      g.fillRect(i + 0.102, 0.015, 0.009, 0.256);
     }
   });
   inlay(group, court, "gregorio-pier-cover", point(0.77, 1.08), point(0.85, 1.08), 0.56, g => {
@@ -68,6 +93,12 @@ export function paving(group: T.Group, court: T.Mesh, road: T.Mesh) {
     g.fillStyle = "#858078";
     for (let j = 0; j < 15; j++) for (let i = 0; i < 15; i++)
       g.fillRect(0.057 + i * 0.03, 0.057 + j * 0.03, 0.023, 0.023);
+    for (const x of [0.083, 0.415]) {
+      g.fillStyle = "#b2a795";
+      g.fillRect(x, 0.234, 0.06, 0.09);
+      g.fillStyle = "#2a2826";
+      g.fillRect(x + 0.014, 0.244, 0.032, 0.066);
+    }
   });
 }
 
