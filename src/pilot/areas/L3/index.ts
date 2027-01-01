@@ -1,3 +1,4 @@
+import { courtDrain, seatPaving, stoneNose } from "./westFinish";
 import { arcadeReturns } from "./arcadeReturns";
 import { gardenFootprints, gardenObjects } from "./garden";
 import { MeshBuilder } from "../../util/mesh";
@@ -312,7 +313,7 @@ export function southGarden(map: Skeleton, inland: Height) {
     });
     // Keep a single continuous floor for walk rays, with two material groups.
     add("arcade-tiles", mergeGeometries([tiles, panels.geometry], true)!,
-      [arcadePaving(), panels.material]);
+      [courtDrain(arcadePaving(), passageAt(9.1, -1.13), passageAt(11.3, -1.13)), panels.material]);
     const throat = [passageAt(L - 0.008, -1.2), passageAt(L + 3.45, -1.2),
       fan[0][0], walls[wall][0], passageAt(L + 3.45, 1.2), passageAt(L - 0.008, 1.2)];
     const flags = [surfaceGeometry([[throat]], ground, 0, 3),
@@ -320,11 +321,16 @@ export function southGarden(map: Skeleton, inland: Height) {
     add("gate-apron", mergeGeometries(flags)!, flag);
     // White risers below the flagstone edges. The same edges and heights
     // drive floor() so neither tread can be walked through.
+    const nose = stoneNose();
     for (const [i, line] of [upper, lower, toe].entries()) {
-      const lip = extrude(outlineRing(line, 0.01), [], -0.09, 0.088, plaster, "gate-riser");
+      const lip = extrude(outlineRing(line, 0.01), [], -0.09, 0.088, nose, "gate-riser");
       const pos = lip.geometry.attributes.position;
-      for (let j = 0; j < pos.count; j++)
+      const [x, z] = line[0];
+      for (let j = 0; j < pos.count; j++) {
+        const run = Math.hypot(pos.getX(j) - x, pos.getZ(j) - z);
+        lip.geometry.attributes.uv.setXY(j, run / 1.45, (pos.getY(j) + 0.09) / 0.088);
         pos.setY(j, pos.getY(j) + treads[i](pos.getX(j), pos.getZ(j)));
+      }
       lip.geometry.computeVertexNormals();
     }
     const stations = Array.from({ length: 52 }, (_, i) => i * 0.2);
@@ -401,7 +407,7 @@ export function southGarden(map: Skeleton, inland: Height) {
     add(
       "south-lawn",
       surfaceGeometry([[lawns[0], south.deck], [lawns[1]]], lawnY, 0, 4),
-      turf,
+      seatPaving(turf),
     );
     // The lawns stop short of the north row, and nothing was drawn between there and the lanes behind: the view fell
     // through to the far backdrop 3 m below. Fill it on the same survey ground, a little under the finished surfaces.
