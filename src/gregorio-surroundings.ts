@@ -256,7 +256,7 @@ function addLantern(parent: THREE.Object3D, x: number, y: number, z: number, iro
  *   the NE curved lawn island (with tall sandstone entrance pier & big tree), and the NE forecourt edge.
  * - Calle de la Luz asphalt, yellow-and-white kerb, and red-and-white barrier arm.
  */
-export function addGregorioSurroundings(scene: THREE.Scene): void {
+export function addGregorioSurroundings(scene: THREE.Scene, plant = addSprites): void {
   const group = new THREE.Group();
   group.name = data.id;
   group.userData.noDrape = true;
@@ -532,15 +532,15 @@ export function addGregorioSurroundings(scene: THREE.Scene): void {
     list.push({ x: t.at[0], y: ROAD + t.yOffset, z: t.at[1], scale: t.scale, clearance: 0.3 });
     treesByKind.set(kind, list);
   }
-  for (const [kind, places] of treesByKind) addSprites(scene, kind, places);
+  for (const [kind, places] of treesByKind) plant(scene, kind, places);
 
   const palmPlaces: SpritePlacement[] = data.planting.palms.map((p) => ({
     x: p.at[0], y: ROAD + p.yOffset, z: p.at[1], scale: p.scale, clearance: 0.3,
   }));
-  addSprites(scene, "palm", palmPlaces);
+  plant(scene, "palm", palmPlaces);
 
   const cycadPlaces: SpritePlacement[] = data.planting.cycads.map((c) => ({
     x: c.at[0], y: ROAD + c.yOffset, z: c.at[1], scale: c.scale, clearance: 0.3,
   }));
-  addSprites(scene, "cycad", cycadPlaces);
+  plant(scene, "cycad", cycadPlaces);
 }

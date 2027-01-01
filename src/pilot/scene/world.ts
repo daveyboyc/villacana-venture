@@ -2,6 +2,7 @@ import { elena25Cover, inElena25 } from "./elena25";
 import { alberto22Cover, alberto22FloorAbove, inAlberto22 } from "./alberto22";
 import { silviaMouth } from "../coverage/silvia";
 import { buildPassages, cervantesMouth } from "../coverage/passages";
+import { gregorioFloor } from "../coverage/gregorioFloor";
 import westPatios from "../../../data/juan_gris_west_patios.json";
 import { B0_OFFSET, x3Blocked } from "../areas/X3/plan";
 import { station } from "../areas/W1/plan";
@@ -192,7 +193,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     },
     {
       id: "north-lanes-outdoors", offsetY: B0_OFFSET, standardMaterials: true,
-      async build(...args) { await (await import("../coverage/northLanes")).buildNorthOutdoors(...args, x3, gmat); },
+      async build(...args) { await (await import("../coverage/northLanes")).buildNorthOutdoors(...args, x3, gmat, world.terrainY!); },
     },
     ...houseBlockFamilies(southeastRow, gmat),
     pergolaFamily(M, gmat),
@@ -433,6 +434,9 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
         (onPrivateGround(x, z) || bank.height(x, z) !== undefined || onPoolDeck(x, z))) ||
       obstacles.some(o => Math.hypot(x - o.x, z - o.z) < o.r + 0.2);
   };
-  const world: World = { group, base, sections, mats: M, arch, reserved, walkable, floorAbove: (x, z) => alberto22FloorAbove(x, z) ?? floorAbove(x, z), ownFloor: gardenFloor, slide: slidePastRing, groundY, surfaceAt, coverAt, airs, lights, emitters, motes };
+  const world: World = { group, base, sections, mats: M, arch, reserved, walkable,
+    floorAbove: (x, z) => alberto22FloorAbove(x, z) ?? floorAbove(x, z) ??
+      (base.has("north-lanes-outdoors") ? gregorioFloor(x, z) : undefined),
+    ownFloor: gardenFloor, slide: slidePastRing, groundY, surfaceAt, coverAt, airs, lights, emitters, motes };
   return world;
 }
