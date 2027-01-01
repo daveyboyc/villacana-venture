@@ -87,29 +87,42 @@
       #wall-guide-panel[hidden],#wall-guides-toggle[hidden] {display:none;}
       #wall-guide-panel summary {cursor:pointer;font-weight:bold;}#wall-guide-panel label {display:flex;align-items:center;min-height:44px;gap:8px;}#wall-guide-panel select {width:100%;min-height:44px;}#wall-guide-panel a {display:block;padding:8px 0;}
       @media(max-width:700px),(max-height:500px) {#wall-guide-panel {top:auto;bottom:12px;max-height:30dvh;}#inspection-jump {flex-wrap:wrap;}}
+
+      body.plain-map :is(#layout-details, #wall-guides-toggle, #mobile-views, #inspection-jump label, #inspection-jump span, .il-steps, .il-kicker) { display:none !important; }
+      body.plain-map #inspection-jump { left:12px; right:auto; padding:0; background:transparent; border:0; }
+      body.plain-map #inspection-area { width:min(300px, calc(100vw - 24px)); }
+      body.plain-map #overview-controls:not([hidden]) { display:flex !important; }
+      body.plain-map #overview-controls button[aria-pressed="true"] { background:#264c40; }
+      @media(max-width:480px) {
+        body.plain-map #overview-controls { gap:4px; }
+        body.plain-map #overview-controls :is(button, summary) { font-size:13px; padding:8px; }
+      }
     </style>
-    <script type="module" crossorigin src="./assets/slice-BWPfjzx5.js"></script>
+    <script type="module" crossorigin src="./assets/slice-7O6eBqyN.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-Dp1pzeXC.js">
+    <link rel="modulepreload" crossorigin href="./assets/three.module-PHyJqQFJ.js">
     <link rel="modulepreload" crossorigin href="./assets/asset-DmZE65Zp.js">
-    <link rel="modulepreload" crossorigin href="./assets/silvia-paving-CL6qpmW9.js">
+    <link rel="modulepreload" crossorigin href="./assets/candelabra-cactus-xwtXfkMo.js">
+    <link rel="modulepreload" crossorigin href="./assets/silvia-paving-CNhO-KA8.js">
     <link rel="modulepreload" crossorigin href="./assets/geom-BnLd-5pG.js">
-    <link rel="modulepreload" crossorigin href="./assets/middle-pool-vsrZxKA2.js">
+    <link rel="modulepreload" crossorigin href="./assets/barraka-boardwalk-zW2T8FOj.js">
     <link rel="modulepreload" crossorigin href="./assets/browser-DezR9bTg.js">
     <link rel="modulepreload" crossorigin href="./assets/play-notes-store-FfkYScc2.js">
     <link rel="modulepreload" crossorigin href="./assets/notes-export-CCdj0Sry.js">
-    <link rel="modulepreload" crossorigin href="./assets/catalog-CLCMfv0I.js">
-    <link rel="modulepreload" crossorigin href="./assets/seaside-N6aCy3DS.js">
+    <link rel="modulepreload" crossorigin href="./assets/catalog-D5dXJQcS.js">
+    <link rel="modulepreload" crossorigin href="./assets/seaside-Dcv5MDGX.js">
     <link rel="modulepreload" crossorigin href="./assets/analytics-x0MFx25W.js">
     <link rel="modulepreload" crossorigin href="./assets/backdrop-CKGIUW3w.js">
-    <link rel="modulepreload" crossorigin href="./assets/slice-ground-DtMheBSG.js">
-    <link rel="modulepreload" crossorigin href="./assets/water-CBd7H1Rc.js">
-    <link rel="modulepreload" crossorigin href="./assets/slice-buildings-C_SgfFyz.js">
-    <link rel="modulepreload" crossorigin href="./assets/paseo-details-B8B9TrPB.js">
-    <link rel="modulepreload" crossorigin href="./assets/seafront-CfaxDiqV.js">
-    <link rel="modulepreload" crossorigin href="./assets/beach-verge-D3cMT2XY.js">
-    <link rel="modulepreload" crossorigin href="./assets/RGBELoader-B5ttPr5G.js">
-    <link rel="modulepreload" crossorigin href="./assets/main-pool-BE6_j0SH.js">
-    <link rel="modulepreload" crossorigin href="./assets/references-B1Pmfwur.js">
+    <link rel="modulepreload" crossorigin href="./assets/slice-ground-DzBlVnte.js">
+    <link rel="modulepreload" crossorigin href="./assets/water-DMcja79-.js">
+    <link rel="modulepreload" crossorigin href="./assets/slice-buildings-CI6ZmHkT.js">
+    <link rel="modulepreload" crossorigin href="./assets/paseo-details-CkLt7Vrb.js">
+    <link rel="modulepreload" crossorigin href="./assets/seafront-BEtg9P7r.js">
+    <link rel="modulepreload" crossorigin href="./assets/beach-verge-ctVcP_T1.js">
+    <link rel="modulepreload" crossorigin href="./assets/RGBELoader-C9SBHXSU.js">
+    <link rel="modulepreload" crossorigin href="./assets/main-pool-4hdaKIA2.js">
+    <link rel="modulepreload" crossorigin href="./assets/references-BKX6U8qi.js">
     <link rel="stylesheet" crossorigin href="./assets/seaside-B00xVoHV.css">
     <link rel="stylesheet" crossorigin href="./assets/references-DZWDZrBJ.css">
     <link rel="stylesheet" crossorigin href="./assets/slice-D8s84tmD.css">
