@@ -250,7 +250,7 @@
     "Facades: 26 of 108 kit parts traced from photos.",
     "How sure: 32 photographed, 34 estimated, 2 inferred, 11 known gaps.",
     "Placement: 0 of 68 features verified, 9 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 10 still open; 13 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 10 still open; 14 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
@@ -442,6 +442,19 @@
       "state": "open"
      },
      {
+      "id": "photo-north-pool-side-patios-east",
+      "area": "north-pool",
+      "kind": "photo",
+      "ask": "From the east lawn path take both directions along the stone patios. Include the foot of the short light against the pruned tree, the table and lounger feet, the hedge ends and the pots by the end return.",
+      "why": "IMG_3168 gives one oblique view. Check the NP2 patio furniture, lamp setback and pot arrangement against the paving edge.",
+      "photoRequest": "north-pool-side-patios-east",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     },
+     {
       "id": "photo-north-pool-east-shower-foot",
       "area": "north-pool",
       "kind": "photo",
@@ -472,7 +485,7 @@
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 10 spots",
+    "headline": "Photos needed: 11 spots",
     "requests": [
      {
       "id": "north-pool-elena-gate-notice",
@@ -598,6 +611,22 @@
       ],
       "ask": "From the lawn, 3-5 m south of the north path, looking north at the north row patios (plinth wall, three white steps, hedges, house fronts and awnings); two or three positions from the alley arch to the iron gate.",
       "why": "discrepancy north-row-front-depth: a second camera station for the north patios and house fronts",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "north-pool-side-patios-east",
+      "at": [
+       -161.3,
+       16.8
+      ],
+      "look": [
+       -158.5,
+       14.7
+      ],
+      "ask": "From the east lawn path take both directions along the stone patios. Include the foot of the short light against the pruned tree, the table and lounger feet, the hedge ends and the pots by the end return.",
+      "why": "IMG_3168 gives one oblique view. Check the NP2 patio furniture, lamp setback and pot arrangement against the paving edge.",
       "priority": 2,
       "state": "open",
       "photos": []
@@ -5714,7 +5743,7 @@
     "Facades: 30 of 2482 kit parts traced from photos.",
     "How sure: 128 photographed, 383 estimated, 78 inferred, 61 known gaps.",
     "Placement: 0 of 821 features verified, 73 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 63 still open; 117 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 63 still open; 118 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
@@ -7153,6 +7182,19 @@
       "state": "open"
      },
      {
+      "id": "photo-north-pool-side-patios-east",
+      "area": "north-pool",
+      "kind": "photo",
+      "ask": "From the east lawn path take both directions along the stone patios. Include the foot of the short light against the pruned tree, the table and lounger feet, the hedge ends and the pots by the end return.",
+      "why": "IMG_3168 gives one oblique view. Check the NP2 patio furniture, lamp setback and pot arrangement against the paving edge.",
+      "photoRequest": "north-pool-side-patios-east",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     },
+     {
       "id": "photo-north-pool-east-shower-foot",
       "area": "north-pool",
       "kind": "photo",
@@ -7430,7 +7472,7 @@
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 102 spots",
+    "headline": "Photos needed: 103 spots",
     "requests": [
      {
       "id": "alberto",
@@ -8516,6 +8558,22 @@
       ],
       "ask": "From the lawn, 3-5 m south of the north path, looking north at the north row patios (plinth wall, three white steps, hedges, house fronts and awnings); two or three positions from the alley arch to the iron gate.",
       "why": "discrepancy north-row-front-depth: a second camera station for the north patios and house fronts",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "north-pool-side-patios-east",
+      "at": [
+       -161.3,
+       16.8
+      ],
+      "look": [
+       -158.5,
+       14.7
+      ],
+      "ask": "From the east lawn path take both directions along the stone patios. Include the foot of the short light against the pruned tree, the table and lounger feet, the hedge ends and the pots by the end return.",
+      "why": "IMG_3168 gives one oblique view. Check the NP2 patio furniture, lamp setback and pot arrangement against the paving edge.",
       "priority": 2,
       "state": "open",
       "photos": []
