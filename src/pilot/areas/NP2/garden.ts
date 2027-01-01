@@ -1,7 +1,9 @@
-import { Group, Mesh, MeshStandardMaterial, Vector3 } from "three";
+import { DoubleSide, Group, Mesh, MeshStandardMaterial, Vector3 } from "three";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { Planting } from "../../kit/planting";
 import type { P2 } from "../../util/geom";
-import type { MeshBuilder } from "../../util/mesh";
+import { MeshBuilder } from "../../util/mesh";
+import type { Mats } from "../../scene/materials";
 import { bindCoastMaterials } from "../P2/materials";
 import { rod } from "../W1/forms";
 import { furniture, patioWalls, trees } from "./plan";
@@ -22,51 +24,52 @@ const pots = [
   { at: offset(trees[1].at, .91, -1.04), r: .16, h: .285 },
 ];
 
-// The authored lawn does not consult the fallback mesh index. Cover each
-// seat and rail without boxing off the garden or the gaps between settings.
-export function patioStops() {
-  const stops: Stop[] = [];
-  const stop = ([x, z]: P2, r: number) => stops.push({ x, z, r });
-  stop(lamp, .12);
-  for (const p of pots) stop(p.at, p.r);
-  for (const { at, angle, kind, chairs } of furniture) {
-    const place = (u: number, v: number, r: number) => stop(offset(at, u, v, angle), r);
-    if (kind === "table") {
-      const long = chairs === 6;
-      for (const u of long ? [-.62, 0, .62] : [-.32, .32]) {
-        place(u, 0, .4);
-        for (const side of [-1, 1]) place(u, side * .72, .27);
-      }
-    } else if (kind === "lounger") {
-      for (const u of [-.68, -.22, .22, .66]) place(u, 0, .34);
-    } else if (kind === "bistro") {
-      place(0, 0, .4);
-      for (const side of [-1, 1]) place(side * .72, 0, .28);
-    } else if (kind === "parasol") stop(at, .22);
-  }
-  return stops;
-}
+// The scene copies the patio list for authored lawn. The mesh clearance
+// index alone only applies on fallback terrain. Keep #715 access at the
+// reviewed furniture and reserve only the three new free-standing objects.
+export const stops: Stop[] = [
+  { x: lamp[0], z: lamp[1], r: .12 },
+  ...pots.map(({ at: [x, z], r }) => ({ x, z, r })),
+];
 
-export function garden(group: Group, iron: MeshBuilder, white: MeshBuilder, clay: MeshBuilder) {
+export function garden(group: Group, M: Mats, iron: MeshBuilder, clay: MeshBuilder) {
+  // Each fixture owns its parts, including the post cap and planter lip.
+  const fixture = (name: string) => {
+    const root = new Group();
+    root.name = "NP2-patio-" + name;
+    group.add(root);
+    return (b: MeshBuilder, mat: keyof Mats) => {
+      const m = new Mesh(b.build(), M[mat]);
+      m.name = mat;
+      m.userData.walkSolid = true;
+      m.castShadow = m.receiveShadow = true;
+      root.add(m);
+    };
+  };
   const plants = new Planting(3168);
   const point = ([x, z]: P2, y: number) => new Vector3(x, y, z);
   const round = (b: MeshBuilder, at: P2, base: number, top: number, r: number, end = r) =>
     rod(b, point(at, base), point(at, top), r, end, 12);
 
   // Flange, dark post and rounded translucent-looking cap. No point light.
-  round(iron, lamp, -.05, .037, .12);
-  round(iron, lamp, .037, .065, .106, .087);
-  round(iron, lamp, .065, .335, .087);
-  round(iron, lamp, .324, .348, .093);
-  round(white, lamp, .348, .497, .081);
-  round(white, lamp, .497, .543, .081, .055);
-  round(white, lamp, .543, .558, .055, .013);
+  const post = new MeshBuilder(), cap = new MeshBuilder();
+  round(post, lamp, 0, .037, .12);
+  round(post, lamp, .037, .065, .106, .087);
+  round(post, lamp, .065, .335, .087);
+  round(post, lamp, .324, .348, .093);
+  round(cap, lamp, .348, .497, .081);
+  round(cap, lamp, .497, .543, .081, .055);
+  round(cap, lamp, .543, .558, .055, .013);
 
-  const pot = (at: P2, base: number, r: number, h: number) => {
+  const light = fixture("bollard");
+  light(post, "ironBlack");
+  light(cap, "painted");
+
+  const pot = (at: P2, base: number, r: number, h: number, vessel: MeshBuilder) => {
     const y = base + h;
-    round(clay, at, base, base + .035, r * .72);
-    round(clay, at, base + .035, y - .04, r * .69, r * .93);
-    round(clay, at, y - .04, y, r);
+    round(vessel, at, base, base + .035, r * .72);
+    round(vessel, at, base + .035, y - .04, r * .69, r * .93);
+    round(vessel, at, y - .04, y, r);
     round(iron, at, y, y + .004, r * .88);
     // Woody forks visibly join the soil and the kit's leaf sprays.
     for (const s of [-1, 0, 1]) {
@@ -75,7 +78,11 @@ export function garden(group: Group, iron: MeshBuilder, white: MeshBuilder, clay
       plants.cover(tip, new Vector3(r * .61, r * .64, r * .64));
     }
   };
-  for (const p of pots) pot(p.at, 0, p.r, p.h);
+  for (const p of pots) {
+    const vessel = new MeshBuilder();
+    pot(p.at, 0, p.r, p.h, vessel);
+    fixture("pot")(vessel, "pot");
+  }
 
   // IMG_2208. Hanging basket to the right when looking into the east
   // gate. A bent arm goes into the plaster and carries both sides.
@@ -87,7 +94,7 @@ export function garden(group: Group, iron: MeshBuilder, white: MeshBuilder, clay
   rod(iron, point(here(-.68, .075), 1.66), hook, .014);
   rod(iron, point(here(-.68, .09), 1.5), hook, .012);
   for (const u of [-.79, -.57]) rod(iron, hook, point(here(u, .26), 1.39), .005);
-  pot(basket, 1.265, .135, .135);
+  pot(basket, 1.265, .135, .135, clay);
 
   // Keep the gate path open. Layer the existing plumbago and the base of
   // the west climber, then break up the hard lower edges of the east screens.
@@ -98,14 +105,35 @@ export function garden(group: Group, iron: MeshBuilder, white: MeshBuilder, clay
   for (const [i, u] of [[0, -.83], [0, -.47], [1, -2.9], [1, -2.55]]) {
     plants.cover(point(offset(trees[i].at, u, -.27), .01), new Vector3(.25, .24, .23));
   }
-  const geometry = plants.takeGeometry();
-  const { color, position } = geometry.attributes;
-  for (let i = 0; i < position.count; i += 3) {
+  const cover = plants.takeGeometry();
+  const { color, position } = cover.attributes;
+  // Tint both triangles of a leaf, keeping the basket separate from
+  // the pale clusters on the plumbago at the two jambs.
+  for (let i = 0; i < position.count; i += 6) {
     const x = position.getX(i), y = position.getY(i);
-    const bloom = x < -180 && y > 1.4;
-    if (bloom && i % 5 < 2) for (let k = i; k < i + 3; k++) color.setXYZ(k, .6, .026, .089);
+    if (x > -180 || x < -184) continue;
+    if (y > 1.4 && i % 5 < 2) {
+      for (let k = i; k < i + 6; k++) color.setXYZ(k, .6, .026, .089);
+    } else if (y > .15 && y < .4 && i % 11 === 0) {
+      for (let k = i; k < i + 6; k++) color.setXYZ(k, .39, .46, .83);
+    }
   }
-  const leaves = new Mesh(geometry, new MeshStandardMaterial({ vertexColors: true, roughness: .86, side: 2 }));
+
+  // IMG_2206/08. Let the woody canes carry the existing high spray down
+  // the short return, with uneven growth above the gate's right jamb.
+  // The kit grows along +X from x=-.97, so turn the roots towards the lawn.
+  const vine = (at: P2, yaw: number, height: number) => {
+    plants.vine(0, 0);
+    return plants.takeGeometry().translate(.97, 0, 0).scale(1, height / 2.38, 1)
+      .rotateY(yaw).translate(at[0], 0, at[1]);
+  };
+  const greenery = mergeGeometries([
+    cover,
+    vine([-184.38, 29.57], Math.PI / 2, 1.71),
+    vine([-183.87, 29.61], Math.PI / 2, 2.04),
+    vine(here(-1.02, .19), Math.PI / 2 - turn, 1.82),
+  ]);
+  const leaves = new Mesh(greenery, new MeshStandardMaterial({ vertexColors: true, roughness: .86, side: DoubleSide }));
   leaves.name = "NP2-patio-planting";
   leaves.receiveShadow = true;
   const planting = new Group();

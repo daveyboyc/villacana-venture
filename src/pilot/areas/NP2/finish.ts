@@ -52,43 +52,34 @@ export function gateIronwork(at: WallPoint, c: number, h: number, height: number
   rod(brass, point(latch, .044, .819), point(latch, .055, .819), .012);
 }
 
-// Keep the MP1 seat spacing and the reviewed table and chair footprints.
-// IMG_3168 shows open diamond backs rather than horizontal timber rails.
-export function dining(f: import("./plan").Piece, iron: MeshBuilder, white: MeshBuilder) {
-  const [x, z] = f.at, ux = Math.cos(f.angle), uz = Math.sin(f.angle);
-  const at = (a: number, c: number, y: number) => new Vector3(x + ux * a - uz * c, y, z + uz * a + ux * c);
-  const box = (a: number, c: number, w: number, d: number, y: number, top: number) => {
-    const p = at(a, c, y);
-    iron.obox(p.x, p.z, ux, uz, w, d, y, top);
-  };
-  const chair = (a: number, c: number, s: number, across = false) => {
-    const p = (u: number, v: number, y: number) => across ? at(a + s * v, c + u, y) : at(a + u, c + s * v, y);
-    const line = (l: Vector3, r: Vector3, width = .015) => rod(iron, l, r, width, width, 5);
-    box(a, c, .44, .44, .42, .448);
-    for (const u of [-.208, .208]) {
-      line(p(u, -.19, 0), p(u, -.19, .62));
-      line(p(u, .2, 0), p(u, .2, .87));
-      line(p(u, -.19, .62), p(u, .2, .635));
-    }
-    for (const y of [.49, .87]) line(p(-.208, .2, y), p(.208, .2, y));
-    // Clip each diagonal at both stiles and the rails.
-    for (const dir of [-1, 1]) for (let i = -3; i <= 3; i++) {
-      const d = i * .1, l = Math.max(-.2, -.19 - d), r = Math.min(.2, .19 - d);
-      line(p(dir * l, .2, .68 + d + l), p(dir * r, .2, .68 + d + r), .009);
-    }
-  };
-  if (f.kind === "bistro") {
-    // IMG_2206. Round pale top and two dark seats beside the folded shade.
-    rod(white, at(0, 0, .71), at(0, 0, .745), .4, .4, 20);
-    rod(iron, at(0, 0, .03), at(0, 0, .71), .035);
-    rod(iron, at(0, 0, 0), at(0, 0, .034), .23, .18, 10);
-    for (const s of [-1, 1]) chair(s * .72, 0, s, true);
-    return;
+// Surface finish only. Keep the shared furniture outlines, frame, spacing
+// and collision. IMG_3168 shows a dark diamond weave. IMG_2206 shows a
+// light circular bistro top, here an inset on the existing square support.
+export function patioMetal() {
+  return pilotMaterial({
+    key: "np2-patio-metal",
+    surface: `
+PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
+  PS s = newPS();
+  float grain = vnoise(wp*95.);
+  s.albedo = vec3(.024,.023,.022)*(.86+.3*grain);
+  s.rough = .47+.18*grain;
+  vec2 diag = (uv.xy + vec2(uv.y,-uv.x)) / .085;
+  float fw = max(.01,pfwidth(diag));
+  if (vPSeed > .5 && wp.y > .547 && wp.y < .89 && abs(wn.y) < .2) {
+    vec2 cell = abs(fract(diag)-.5);
+    float band = 1.-smoothstep(.045,.13+fw,min(cell.x,cell.y));
+    float relief = mix(.32,band,1.-smoothstep(.18,.62,fw));
+    s.albedo *= .38+2.5*relief;
+    s.height = .002*relief;
   }
-  const long = f.chairs === 6, length = long ? 1.95 : 1.3;
-  box(0, 0, length, .8, .71, .745);
-  for (const s of [-1, 1]) {
-    for (const side of [-1, 1]) box(side * (length / 2 - .08), s * .33, .05, .05, 0, .71);
-    for (const a of long ? [-.62, 0, .62] : [-.32, .32]) chair(a, s * .72, s);
+  if (vPSeed > 1.5 && wp.y > .73 && wn.y > .8) {
+    float r = length(uv-.4);
+    float aa = max(.001,pfwidth(uv));
+    vec3 glaze = mix(vec3(.62,.56,.48),vec3(.2,.12,.07),smoothstep(.345-aa,.345+aa,r));
+    s.albedo = mix(glaze,s.albedo,smoothstep(.38-aa,.38+aa,r));
   }
+  return s;
+}`,
+  });
 }
