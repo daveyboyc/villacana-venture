@@ -210,8 +210,8 @@ export function buildWestFronts(M: Mats) {
       // With a panel the recess stops just in front of the wall behind it.
       const deep = o ? o - 0.012 : back;
       strip(plaster, rim.map(([u, y]) => w.at(u, y, o)), rim.map(([u, y]) => w.at(u, y, o - deep)));
-      // Return the patio finish into the lower reveals. No projecting step.
-      if (p.opening[2] === data.patio)
+      // Finish recessed thresholds only. The projecting panel already has a foot.
+      if (!o && p.opening[2] === data.patio)
         box(clay, w, p.opening[0], p.opening[1], o - deep, o, data.patio, data.patio + 0.009);
       fill({ len: w.len, at: (u, y, d) => w.at(u, y, d + o) }, p, deep);
     }

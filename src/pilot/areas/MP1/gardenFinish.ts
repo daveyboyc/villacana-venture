@@ -16,7 +16,7 @@ import { patioStone } from "./patios";
 
 // IMG_2331 and 2713. Dress only the existing tops. Polygon offset lets
 // the flags share the exact tread and landing heights with the old mesh.
-function stoneLanding(group: Group) {
+function stoneLanding(group: Group, white: MeshBuilder) {
   const flags = new MeshBuilder();
   const { risers, end, width, count } = north.steps;
   const strip = (start: number, stop: number, half: number, y: number) => {
@@ -28,6 +28,13 @@ function stoneLanding(group: Group) {
   // The white nosings and narrow white cheeks remain visible.
   risers.forEach((u, i) => strip(u + 0.065, risers[i + 1] ?? end, width / 2 - 0.02, rise * (i + 1) / count + 0.004));
   strip(end, landingEnd, width / 2, rise);
+  // Carry the two painted margins of the last riser along the landing.
+  // Both lie on the level bank, outside the 31 cm walking half-width.
+  for (const side of [-1, 1]) {
+    const offset = side * (width / 2 - 0.013);
+    const [x, z] = toWorld(SIDE_STAIR, (end + landingEnd) / 2, offset);
+    white.obox(x, z, SIDE_STAIR.ax, SIDE_STAIR.az, landingEnd - end, 0.026, rise - 0.01, rise + 0.003);
+  }
   const material = patioStone();
   material.polygonOffset = true;
   material.polygonOffsetFactor = material.polygonOffsetUnits = -1;
@@ -38,7 +45,7 @@ function stoneLanding(group: Group) {
 }
 
 export function gardenFinish(group: Group, white: MeshBuilder, clay: MeshBuilder, timber: MeshBuilder) {
-  stoneLanding(group);
+  stoneLanding(group, white);
 
   // The Base terrace specifies the thickness and overhang. Stop at the
   // photographed face ends, leaving the grass opening entirely clear.
@@ -54,11 +61,11 @@ export function gardenFinish(group: Group, white: MeshBuilder, clay: MeshBuilder
   const plants = new Planting(2505);
   for (const { from, to, depth, height } of northHedges) {
     const dx = to[0] - from[0], dz = to[1] - from[1], length = Math.hypot(dx, dz);
-    const samples = Math.ceil(length / 0.24);
+    const samples = Math.ceil(length / 0.34);
     for (let i = 0; i < samples; i++) {
       const t = (i + 0.5) / samples;
       const p = new Vector3(from[0] + t * dx, height - 0.12, from[1] + t * dz);
-      plants.cover(p, new Vector3(0.17, 0.105, 0.17));
+      if (i % 2 === 0) plants.cover(p, new Vector3(0.18, 0.105, 0.18));
       p.x -= dz / length * (depth / 2 - 0.14);
       p.z += dx / length * (depth / 2 - 0.14);
       p.y -= 0.08 + 0.07 * Math.sin(i * 1.7);
@@ -83,10 +90,12 @@ export function gardenFinish(group: Group, white: MeshBuilder, clay: MeshBuilder
 
   // Inferred ground cover on the excluded sloping shoulder beyond the
   // last riser. Use the bank plane beneath each tuft, never the patio level.
-  for (let i = 0; i < 11; i++) {
-    const [x, z] = toWorld(SIDE_STAIR, 2.72 + i * 0.173, 0.64 + 0.09 * Math.sin(i * 2));
-    const y = bank.height(x, z);
-    if (y !== undefined) tuft(new Vector3(x, y - 0.05, z), 0.21, 0.28);
+  for (const [start, offset, count] of [[2.75, 0.66, 9], [2.85, 0.99, 8], [1.44, -0.71, 8], [1.82, -1.09, 5]]) {
+    for (let i = 0; i < count; i++) {
+      const [x, z] = toWorld(SIDE_STAIR, start + i * 0.21, offset + 0.045 * Math.sin(i * 2));
+      const y = bank.height(x, z);
+      if (y !== undefined) tuft(new Vector3(x, y - 0.065, z), 0.245, 0.34 + 0.08 * Math.cos(3 * i));
+    }
   }
 
   // Inferred patio planting. Use the same frames as the existing furniture
@@ -114,7 +123,15 @@ export function gardenFinish(group: Group, white: MeshBuilder, clay: MeshBuilder
   for (const [station, height] of [[0.42, 2.9], [3.72, 3.4], [7.89, 2.55]]) {
     const [x, z] = toWorld(row, station, 0.39);
     plants.vine(0, 0);
-    batches.push(plants.takeGeometry().translate(0.97, 0, 0).scale(1, height / 2.53, 1)
+    const cane = plants.takeGeometry();
+    // Upper sprays of bougainvillea above the tables (IMG_2332, 2505).
+    const { position, color } = cane.attributes;
+    const pink = new Color(0xc32c72);
+    for (let j = 0; j < position.count; j += 6) {
+      if (color.getX(j) > color.getY(j) || position.getY(j) < 1.45 || Math.cos(j * 0.82) < 0.64) continue;
+      for (let k = j; k < j + 6; k++) color.setXYZ(k, pink.r, pink.g, pink.b);
+    }
+    batches.push(cane.translate(0.97, 0, 0).scale(1, height / 2.53, 1)
       .rotateY(-Math.atan2(row.cz, row.cx)).translate(x, 0.022, z));
   }
 
