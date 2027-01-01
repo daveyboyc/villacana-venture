@@ -1,23 +1,23 @@
 import * as T from "three";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { Details } from "../../gregorio-detail";
 import { Planting } from "../kit/planting";
 import { FrontKit, joinery } from "../kit/frontKit";
 import data from "../../../data/gregorio_surroundings.json";
 
-// Inferred trims live within the existing closed volumes. Keep them separate
-// from the meshes that define the monument and arrow's movement boundaries.
+// Inferred trims live within the existing closed volumes. Fit them after
+// the movement boundaries have been taken from the original sign and arrow.
 function fittings(group: T.Group) {
-  const kit = new FrontKit();
   for (const frame of group.getObjectsByProperty("name", "gregorio-ne-window")) {
-    kit.on(frame.matrixWorld);
+    const kit = new FrontKit();
     for (const edge of [-0.86, 0.54]) {
       joinery(kit, { s: [edge, edge + 0.32], foot: -0.66, spring: 0.66, crown: 0.66,
         leaves: 1, kind: "shutters" }, 0.21, 0.065);
     }
+    const shutters = kit.meshes("gregorio-shutters");
+    shutters.userData.confidence = "inferred";
+    frame.add(shutters);
   }
-  const shutters = kit.meshes("gregorio-shutters");
-  shutters.userData.confidence = "inferred";
-  group.add(shutters);
 
   const d = new Details(), sign = data.monumentSign;
   const h = sign.height, end = sign.width / 2 + 0.28;
@@ -33,7 +33,7 @@ function fittings(group: T.Group) {
     }
   }
   d.rod([-end, h + 0.34, 0], [end, h + 0.34, 0], 0.078, 0xd48a5d);
-  d.finish(group, "gregorio-sign-trim").applyMatrix4(group.getObjectByName(sign.id)!.matrixWorld);
+  d.finish(group.getObjectByName(sign.id)!, "gregorio-sign-trim");
 
   const { id, rest, pivot } = data.calleDeLaLuz.barrier;
   const arm = group.getObjectByName(id)!;
@@ -62,9 +62,10 @@ export function gardenAndFittings(group: T.Group, floors: T.Mesh[]) {
   }
   attach(group.getObjectByName("gregorio-architecture")!);
   for (const bush of group.getObjectsByProperty("name", "gregorio-luz-hedge")) {
-    leaves.cover(bush.position, bush.scale.clone().multiplyScalar(0.474));
+    leaves.hedge(new T.Vector3(), 0.76, true, true, true);
+    leaves.cover(new T.Vector3(), new T.Vector3(0.474, 0.474, 0.474));
+    attach(bush);
   }
-  attach(group);
   const front = group.getObjectByName("gregorio-se-facade")!;
   for (const at of [0.49, 11.02]) {
     leaves.vine(0, 0);
@@ -73,6 +74,7 @@ export function gardenAndFittings(group: T.Group, floors: T.Mesh[]) {
 
   // Fork the three inherited broadleaf stems below the crown. Seed the
   // branches at their existing lawn supports, never on the public apron.
+  const sprays: T.BufferGeometry[] = [];
   const d = new Details(), ray = new T.Raycaster();
   ray.ray.direction.set(0, -1, 0);
   for (const { kind, at: [x, z], scale } of data.planting.trees) {
@@ -93,10 +95,20 @@ export function gardenAndFittings(group: T.Group, floors: T.Mesh[]) {
         d.rod(fork, tip, 0.081, 0x574537, 0.026);
         d.put(new T.DodecahedronGeometry(1, 1).scale(0.94, 0.65, 0.92).translate(...tip),
           dir === 1 ? 0x435d2c : 0x506737);
-        leaves.cover(new T.Vector3(...tip), new T.Vector3(1.06, 0.77, 1.05));
+        // Turn the kit's ground cover outwards around each branch tip so
+        // that the crown also reads as foliage when viewed from below.
+        for (const side of [-1, 1]) {
+          leaves.cover(new T.Vector3(), new T.Vector3(0.5, 0.53, 0.48));
+          leaves.cover(new T.Vector3(), new T.Vector3(0.53, 0.49, 0.51));
+          sprays.push(leaves.takeGeometry().rotateX(side * Math.PI / 2)
+            .rotateY(a).scale(2.15, 1.56, 2.15).translate(...tip));
+        }
       }
     }
   }
-  d.finish(group, "gregorio-branches");
-  attach(group);
+  const boughs = new T.Group();
+  boughs.name = "gregorio-boughs";
+  d.finish(boughs, "gregorio-branches");
+  attach(boughs, mergeGeometries(sprays));
+  group.add(boughs);
 }

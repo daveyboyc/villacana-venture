@@ -82,6 +82,17 @@ export function matchAsphalt(group: T.Group, road: T.Mesh, terrain: T.Object3D[]
   bindCoastMaterials(group);
   const target = road.material as T.MeshStandardMaterial;
   target.copy(source.material as T.MeshStandardMaterial);
-  target.onBeforeCompile = source.material.onBeforeCompile;
-  target.customProgramCacheKey = source.material.customProgramCacheKey;
+  // The short, steep triangles along the transition distort screen-space
+  // height derivatives. Keep the X3 grain, wear and lighting but use the
+  // interpolated road normals directly on this side of the join.
+  target.onBeforeCompile = (shader, renderer) => {
+    source.material.onBeforeCompile(shader, renderer);
+    // Project the fine grit obliquely so it also covers the nearly
+    // vertical facets. The broad wear pattern still aligns with X3.
+    shader.fragmentShader = shader.fragmentShader
+      .replace("normal = pilotBump( normal, ps.height, ps.bump );", "")
+      .replace("wp.xz * 185.0", "(wp.xz + vec2(-0.83, 0.44) * wp.y) * 185.0")
+      .replace("wp.xz * 26.0", "(wp.xz + vec2(-0.83, 0.44) * wp.y) * 26.0");
+  };
+  target.customProgramCacheKey = () => "gregorio-x3-asphalt";
 }
