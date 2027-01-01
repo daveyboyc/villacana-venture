@@ -367,6 +367,9 @@ export const frontWalls = new Set(walls.map((w) => `${w.building}:${w.edge}`));
 // gives each face its actual direction, including the skew at 55 and 57.
 function courtFronts(kit: FrontKit, host: SkeletonBuilding, floor: (s: number) => number) {
   const { court } = passage.arcadeFinish, ring = host.holes![0];
+  // Keep the protected lawn-facing lamps intact. The new lanterns
+  // form a separate batch confined to the enclosed court.
+  const lights = new K.FrontKit();
   const tiles = streetTiles();
   const base = floor(10.2);
   function wall([i, j]: number[]) {
@@ -454,7 +457,7 @@ function courtFronts(kit: FrontKit, host: SkeletonBuilding, floor: (s: number) =
     const lower = shutters(window, 1.18, 0.86, 1.25, 2, 0.12);
     bars(lower, 0.69, 2.38, 0.265);
     K.hood(kit, lower, 2.36, 0.21, 0.12, 0.19);
-    K.lantern(kit, lamp, 2.12, 0.108, "black");
+    K.lantern(lights.on(frame), lamp, 2.12, 0.108, "black");
     shutters(4.72, 1.46, 3.11, 1.46, 3);
     kit.box("white", [1.85, 6.18], [-0.08, 0.18], [-0.03, 0.55]);
     kit.box("dark", [1.91, 6.12], [0.18, 0.185], [0, 0.49]);
@@ -468,7 +471,7 @@ function courtFronts(kit: FrontKit, host: SkeletonBuilding, floor: (s: number) =
   kit.box("white", [0.04, 3.76], [2.82, 5.21], [-0.02, 0.03]);
   shutters(1.9, 2.72, 3.16, 1.64, 6);
   K.tileRoof(kit, [0.06, 3.74], [0.45, 5.16], [-0.24, 5.48]);
-  K.lantern(kit, 1.9, 2.72, 0.478, "black");
+  K.lantern(lights.on(endFrame), 1.9, 2.72, 0.478, "black");
   K.band(kit, [0.34, 3.46], [2.97, 3.12], 0.04, 0.13);
 
   // IMG_2641. Right-hand wall, read from inside the passage.
@@ -478,7 +481,9 @@ function courtFronts(kit: FrontKit, host: SkeletonBuilding, floor: (s: number) =
   tiles.plate(plaque, "39", -0.115, 2.12, 0.015);
   ["CALLE", "DE", "JORGE"].forEach((label, i) => tiles.plate(plaque, label, 0, 1.94 - i * 0.18, 0.015));
   kit.on(plaque).box("white", [-0.18, 0.18], [-0.06, 0.61], [0, 0.027]);
-  return new T.Group().add(tiles.mesh(), courtPlanting(bedFrames, endFrame, kit));
+  const courtDetails = new T.Group();
+  courtDetails.name = "jorge-court";
+  return courtDetails.add(tiles.mesh(), courtPlanting(bedFrames, endFrame, kit), lights.meshes(`front:${host.id}`));
 }
 
 export function southFronts(map: Skeleton, floor: (s: number) => number): T.Group {
