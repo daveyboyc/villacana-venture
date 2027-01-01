@@ -72,20 +72,20 @@ async function check() {
     const scene = new T.Scene();
     const update = groundPatch(scene);
     const floors = new Set([find("gregorio-driveway-forecourt"), find("calle-de-la-luz-road"),
-      find("gregorio-luz-margin"), find("gregorio-luz-shoulder"), find("gregorio-ne-lawn-island"),
+      ...group.getObjectsByProperty("name","gregorio-luz-margin"), find("gregorio-luz-shoulder"), find("gregorio-ne-lawn-island"),
       find("gregorio-sw-raised-lawn"), find("north-lanes-ground"), find("ground")]);
     const drawn = [], x3 = find("X3");
     group.traverseVisible(m => {
       if (m.isMesh && (floors.has(m) || (m.parent === x3 && !m.castShadow))) drawn.push(m);
     });
     const visible = m => !m || (m.visible && visible(m.parent));
-    function probe(x, z) {
+    function probe(x, z, feet) {
       update(world, x, z);
       scene.updateMatrixWorld(true);
       const y = world.groundY(x,z);
       // X3 batches by material. Start below overhangs and include the
       // separately mounted aerial only when its ancestors are visible.
-      ray.ray.origin.set(x, y + .5, z);
+      ray.ray.origin.set(x, (feet ?? y) + .5, z);
       const meshes = drawn.filter(m => visible(m) && m.material.visible !== false);
       scene.traverseVisible(m => { if (m.isMesh) meshes.push(m); });
       const hit = ray.intersectObjects(meshes, false)[0];
@@ -143,6 +143,27 @@ async function check() {
         const p = probe(edge.x,edge.z);
         assert(remaining() < .000001 && Math.abs(edge.y-p.hit) < .01, "Luz edge " + [edge.x,edge.z,p.gap]);
       }
+    }
+    // Exact return timing matters. Two approaches to a decimal point
+    // on the entrance edge can settle on opposite sides in binary64.
+    const straight = [[-110.7,-73.1],[-109.39999,-71.275],[-109.631,-71.26325],
+      [-109.646,-71.2495],[-109.986845,-70.93712375],[-110.611845,-70.6640770833],
+      [-110.901845,-70.09824375],[-111.91764,-69.76716],[-111.93264,-69.75341],
+      [-111.93564,-69.75066],[-112.28088,-69.72855]];
+    const margins = [];
+    edge.teleport(...straight[0],0,0);
+    for (const [x,z] of [...straight.slice(1), ...straight.slice(0,-1).reverse()]) {
+      for (let i=0; i<280; i++) {
+        edge.yaw = Math.atan2(x-edge.x,edge.z-z);
+        input.move.y = Math.min(1,1.6*Math.hypot(x-edge.x,z-edge.z));
+        edge.update(1/30,input,0);
+      }
+      input.move.y = 0;
+      for (let i=0; i<40; i++) edge.update(1/30,input,0);
+      const p = probe(edge.x,edge.z,edge.y);
+      const mm = (p.hit-edge.y)*1000;
+      assert(Math.hypot(x-edge.x,z-edge.z)<1e-9 && Math.abs(mm)<40, "straight return " + [x,z,mm]);
+      margins.push({ x:edge.x, z:edge.z, mm, surface:p.surface });
     }
     // Aim for the same footprint as the review, then reverse out without
     // teleporting. A blocked waypoint alone would miss a walk-through.
@@ -210,7 +231,7 @@ async function check() {
       overlaps++;
     }
     assert(overlaps > 20000 && min > .01, "sett cover " + [overlaps,min]);
-    return { exact, worst, lowest, highest, samples, overlaps, min };
+    return { exact, margins, worst, lowest, highest, samples, overlaps, min };
   }
   const first = approach();
   base.leave();

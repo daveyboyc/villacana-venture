@@ -109,8 +109,8 @@ function localGrade(terrainY: (x: number, z: number) => number) {
 
 // terrainY samples the authored edge at discrete offsets. A coarse
 // triangle straddling one of those steps bridges up to 14 cm of height.
-// Locate each change along the shared edge, retaining common vertices on
-// both sides of a short bevel. Only the affected triangles are split.
+// The margin needs the actual translated entrance edges and vertical
+// risers. Keep the older bevel fitter for the other surfaces only.
 function fitTransitions(mesh: Mesh, grade: (x: number, z: number) => number) {
   const original = mesh.geometry;
   const points = Array.from(original.attributes.position.array);
@@ -139,30 +139,10 @@ function fitTransitions(mesh: Mesh, grade: (x: number, z: number) => number) {
     cuts.set(j + "," + i,[a+1,a]);
     return [a,a+1];
   }
-  // The curved Bolivia limit almost meets the straight X3 apron. An
-  // edge can cross the intervening grade twice, leaving BOTH endpoints
-  // at the same height. Split such edges before fitting the two cuts.
-  const midpoints = new Map<number, number>();
-  function hiddenBand(i: number, j: number) {
-    if (Math.abs(points[3*i+1]-points[3*j+1]) > .065) return -1;
-    const key = Math.min(i,j) * original.attributes.position.count + Math.max(i,j);
-    if (midpoints.has(key)) return midpoints.get(key)!;
-    const x = (points[3*i]+points[3*j])/2, z = (points[3*i+2]+points[3*j+2])/2;
-    const y = grade(x,z) - B0_OFFSET;
-    let mid = -1;
-    if (Math.abs(y-(points[3*i+1]+points[3*j+1])/2) > .065) {
-      mid = points.length/3;
-      points.push(x,y,z);
-    }
-    midpoints.set(key,mid);
-    return mid;
-  }
   const contourDepth = 5;
   const margin = mesh.name === "gregorio-luz-margin";
   const shoulder = mesh.name === "gregorio-luz-shoulder";
-  // The entrance has discontinuous grade boundaries. Anchor the margin
-  // and shoulder to the walking surface in world coordinates before contouring
-  // it. The oblique ribbon grid by itself cannot resolve a narrow return.
+  // Keep the existing refinement for the outer shoulder.
   function anchor(tri: number[], refine: number) {
     const [a,b,c] = tri.map(i => i*3);
     const x = points[a], z = points[a+2];
@@ -185,22 +165,11 @@ function fitTransitions(mesh: Mesh, grade: (x: number, z: number) => number) {
     return true;
   }
   function fit(tri: number[], refine = contourDepth, anchored = false) {
-    if (margin && !anchored) {
-      for (let k = 0; k < 3; k++) {
-        const i = tri[k], j = tri[(k+1)%3], other = tri[(k+2)%3];
-        if (Math.max(i,j) >= original.attributes.position.count) continue;
-        const mid = hiddenBand(i,j);
-        if (mid < 0) continue;
-        fit([i,mid,other],8);
-        fit([mid,j,other],8);
-        return;
-      }
-    }
     const high = tri.find(i => tri.every(j => i === j || Math.abs(points[3*i+1]-points[3*j+1]) > .065));
     // A curved band can enter and leave a child face whose three corners
     // share a datum. Complete all anchors in the original crossing.
     const crossing = high !== undefined && refine === contourDepth;
-    if ((margin || shoulder) && (anchored || crossing) && anchor(tri,refine)) return;
+    if (shoulder && (anchored || crossing) && anchor(tri,refine)) return;
     if (high === undefined) { indices.push(...tri); return; }
     const i = tri.indexOf(high), b = tri[(i+1)%3], c = tri[(i+2)%3];
     const [d,e] = cut(high,b), [f,g] = cut(high,c);
@@ -244,7 +213,9 @@ function fitTransitions(mesh: Mesh, grade: (x: number, z: number) => number) {
   // Bound the exposed arc in a triangular face. A complete disk of
   // radius reach around its centroid contains all three vertices.
   const [start,end] = NORTH_ENTRANCE_RING.slice(1,3);
-  const slope = (end[1]-start[1])/(end[0]-start[0]);
+  const run = end[0]-start[0], rise = end[1]-start[1];
+  const slope = rise/run;
+  const gap = (x: number, z: number) => end[1]+slope*(x-end[0])-z;
   function touchesEnd(x: number, z: number, reach: number, corner = false) {
     const dx = x-pole[0], dz = z-pole[1];
     const d = start[1]+slope*(x-start[0])-z;
@@ -280,7 +251,7 @@ function fitTransitions(mesh: Mesh, grade: (x: number, z: number) => number) {
     const flat = la === lb && la === lc;
     const x = (points[a*3]+points[b*3]+points[c*3])/3, z = (points[a*3+2]+points[b*3+2]+points[c*3+2])/3;
     const reach = Math.max(...[a,b,c].map(i=>Math.hypot(points[3*i]-x,points[3*i+2]-z)));
-    if (!depth && !touchesEnd(x,z,reach)) {
+    if (!margin && !depth && !touchesEnd(x,z,reach)) {
       if (!shoulder || flat) return false;
       const heights = [a,b,c].map(v=>points[3*v+1]);
       if (Math.max(...heights)-Math.min(...heights) < .065) return false;
@@ -292,29 +263,33 @@ function fitTransitions(mesh: Mesh, grade: (x: number, z: number) => number) {
     if (!flat) {
       const [i,j,k] = la === lb ? [c,a,b] : la === lc ? [b,c,a] : [a,b,c];
       const l = level(i);
+      const straight = margin && !touchesEnd(x,z,reach);
       function edge(t: number) {
         const x = points[i*3], z = points[i*3+2], u = points[t*3], v = points[t*3+2];
+        if (straight) {
+          const r = Math.min(l,level(t));
+          const blend = (r-gap(x,z))/(gap(u,v)-gap(x,z));
+          return [lerp(x,u,blend),lerp(z,v,blend)];
+        }
         let lo = 0, hi = 1;
-        for (let step=0; step<21; step++) {
+        for (let step=0; step<(margin ? 32 : 21); step++) {
           const m = (lo+hi)/2;
           if (band(lerp(x,u,m),lerp(z,v,m)) === l) lo=m; else hi=m;
         }
-        const pad = Math.min(.25,.0000008 / Math.hypot(x-u,z-v));
+        const pad = margin ? 0 : Math.min(.25,.0000008 / Math.hypot(x-u,z-v));
         const blend = Math.max(pad,Math.min(1-pad,(lo+hi)/2));
         return [lerp(x,u,blend),lerp(z,v,blend)];
       }
       const p = edge(j), q = edge(k);
       const mx = (p[0]+q[0])/2, mz = (p[1]+q[1])/2;
       const dx = points[3*i]-mx, dz = points[3*i+2]-mz;
-      if (margin && !touchesEnd(mx,mz,Math.hypot(p[0]-q[0],p[1]-q[1])/2)) {
-        fit([a,b,c]);
-        return true;
-      }
       const epsilon = .0000008 / Math.max(.0000008,Math.hypot(dx,dz));
       if (depth >= 15 || (band(mx+dx*epsilon,mz+dz*epsilon) === l && band(mx-dx*epsilon,mz-dz*epsilon) !== l)) {
         const d=points.length/3;
         for (const [px,pz,y] of [[...p,i],[...p,j],[...q,i],[...q,k]]) points.push(px,points[3*y+1],pz);
-        indices.push(i,d,d+2,d,d+1,d+2,d+1,d+3,d+2,d+1,j,k,d+1,k,d+3);
+        // Start both adjacent faces on the cut. At exact ties the edge
+        // test then uses a cross product directly on the shared line.
+        indices.push(d,d+2,i, d,d+1,d+2, d+1,d+3,d+2, d+1,j,k, d+1,k,d+3);
         return true;
       }
     }
@@ -327,25 +302,61 @@ function fitTransitions(mesh: Mesh, grade: (x: number, z: number) => number) {
     const a=idx.getX(k),b=idx.getX(k+1),c=idx.getX(k+2);
     if (!trace(a,b,c,0)) fit([a,b,c]);
   }
-  const geo = new BufferGeometry();
-  const local = new Float32Array(points);
-  for (let i=0; i<points.length; i+=3) {
-    local[i] = points[i]-Math.round(pole[0]);
-    local[i+2] = points[i+2]-Math.round(pole[1]);
+  // Keep a local origin on each translated entrance edge. In this reach
+  // the +Z probe gets to the entrance before +X (|slope| < 1). A cut
+  // has to survive Float32 storage as a line, not just two close points.
+  const pieces = new Map<number, number[]>();
+  if (margin) {
+    for (let i=0; i<indices.length; i+=3) {
+      const tri = indices.slice(i,i+3);
+      // Only faces with a vertex on a break need its reference frame.
+      const r = radii.find(r => tri.some(n => Math.abs(gap(points[3*n],points[3*n+2])-r)<1e-9)) ?? 0;
+      if (!pieces.has(r)) pieces.set(r,[]);
+      pieces.get(r)!.push(...tri);
+    }
+  } else pieces.set(0,indices);
+
+  for (const [r,faces] of pieces) {
+    const part = r === pieces.keys().next().value ? mesh : new Mesh(original,mesh.material);
+    if (part !== mesh) {
+      part.name = mesh.name;
+      part.userData = { ...mesh.userData };
+      part.receiveShadow = true;
+      mesh.parent!.add(part);
+    }
+    // pointInPoly compares X with the rounded intersection, equality
+    // included. Here X and Z have the same binary64 spacing. Translate
+    // (6,-6) units of that spacing to put the cut half a Z unit below
+    // the line (6 * 11/12 - 6 = -1/2).
+    const ulp = 2**(Math.floor(Math.log2(Math.abs(end[0])))-52);
+    const ox = r ? end[0]+run*ulp : Math.round(pole[0]);
+    const oz = r ? end[1]-r-run*ulp : Math.round(pole[1]);
+    part.position.set(ox,0,oz);
+    const local: number[] = [], normals: number[] = [];
+    const vertices = new Map<number, number>();
+    function vertex(i: number) {
+      if (vertices.has(i)) return vertices.get(i)!;
+      const n = local.length/3;
+      vertices.set(i,n);
+      const x = points[3*i], z = points[3*i+2];
+      let dx = x-ox, dz = z-oz;
+      if (r && Math.abs(dz-slope*dx) < 1e-9) {
+        // A shared binary parameter preserves the exact 12:-11 ratio.
+        const t = Math.round(dx/run * 2**21) / 2**21;
+        dx = run*t;
+        dz = rise*t;
+      }
+      local.push(dx,points[3*i+1],dz);
+      normals.push(siteY(x-.1,z)-siteY(x+.1,z),.2,siteY(x,z-.1)-siteY(x,z+.1));
+      return n;
+    }
+    const geo = new BufferGeometry();
+    geo.setIndex(faces.map(vertex));
+    geo.setAttribute("position",new Float32BufferAttribute(local,3));
+    geo.setAttribute("normal",new Float32BufferAttribute(normals,3));
+    geo.normalizeNormals();
+    part.geometry = geo;
   }
-  mesh.position.set(Math.round(pole[0]),0,Math.round(pole[1]));
-  geo.setAttribute("position",new Float32BufferAttribute(local,3));
-  geo.setIndex(indices);
-  geo.setAttribute("normal",new Float32BufferAttribute(new Float32Array(points.length),3));
-  // Sample lighting normals on the continuous Base terrain. The discrete
-  // fallback offsets are camera datums, not photographed kerbs or treads.
-  const normal = geo.attributes.normal;
-  for (let i = 0; i < normal.count; i++) {
-    const x = points[3*i], z = points[3*i+2];
-    normal.setXYZ(i,siteY(x-.1,z)-siteY(x+.1,z),.2,siteY(x,z-.1)-siteY(x,z+.1));
-  }
-  geo.normalizeNormals();
-  mesh.geometry = geo;
   original.dispose();
 }
 
