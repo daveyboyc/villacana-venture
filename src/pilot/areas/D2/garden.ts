@@ -3,15 +3,33 @@ import plan from "../../../../data/streets/dali.json";
 import { addStreetKit } from "../../kit/streets";
 import type { Mats } from "../../scene/materials";
 import { MeshBuilder, type V3 } from "../../util/mesh";
-import { lerp } from "../../util/geom";
+import { clamp, lerp } from "../../util/geom";
 import { slab } from "../../util/solid";
-import { lane, point } from "../W1/plan";
+import { lane, point, station } from "../W1/plan";
 import { rod } from "../W1/forms";
+import { axis, floor, locate } from "../W2/plan";
 import { paving } from "../W2/surfaces";
 import { local, stripSurface } from "./plan";
 import { climbers } from "./climbers";
 
 type Ground = (x: number, z: number) => number;
+
+// Only lower the interpolated 1 m backing under the two banks. Include
+// neighbouring grid vertices so a high corner cannot pierce the verge.
+// This is a render floor for groundPatch, never a Player height.
+export function gardenFloorAbove(x: number, z: number) {
+  const [u, c] = station(x, z);
+  if (u >= 9.1 && u <= 12.5 && c >= -2.3 && c <= 0) return 0.57;
+  if (u >= 7 && u <= 12.5 && c >= 0 && c <= 4.5) {
+    if (c < 1.9) return 0.57;
+    if (u < 10.1) return 0.7;
+    return 1.15;
+  }
+  if (c >= 40 && c <= 47) {
+    const [s, t] = locate(x, z);
+    if (s >= 2.5 && s <= 11.45 && t >= -6.4 && t <= 0) return floor(s);
+  }
+}
 
 // The access layer supplies the actual walking grade here. D2's road and
 // W1's apron use different datums from the ground behind the parked cars.
@@ -53,7 +71,11 @@ export function addDaliGarden(parent: Group, m: Mats, terrain: Ground) {
   const r0 = local(...point(0, 1))[1],
     dr = local(...point(1, 0))[1];
   function verge(x: number, t: number, margin = west): V3 {
-    const edge = -(8.15 - x * r0) / dr;
+    // At the short W1 return place the roll lower down the grass so
+    // the upper verge meets the same grade as the path. Even at the
+    // widest point it stays clear of the pad at r = 6.78.
+    const toe = lerp(7.28, 8.15, clamp((x - 5) / 2, 0, 1));
+    const edge = -(toe - x * r0) / dr;
     const z = lerp(edge, margin, t);
     const foot =
       x < 3.8
@@ -62,9 +84,7 @@ export function addDaliGarden(parent: Group, m: Mats, terrain: Ground) {
     const blend = Math.min(1, (edge - z) / 0.78);
     return [x, lerp(foot, ground(x, z), blend), z];
   }
-  const y = (x: number, z: number) =>
-    x < 2 ? lerp(0.57, ground(2, z), (x - 1.03) / 0.97) : ground(x, z);
-  const v = (x: number, z: number, lift = 0): V3 => [x, y(x, z) + lift, z];
+  const v = (x: number, z: number, lift = 0): V3 => [x, ground(x, z) + lift, z];
   // Four square tiles across with metric joints and a small margin. The
   // Eva grid turns to a different pitch at the steps, so use its lane end
   // throughout this strip, keeping the UV phase continuous across quads.
@@ -93,9 +113,31 @@ export function addDaliGarden(parent: Group, m: Mats, terrain: Ground) {
   }
   const doors = plan.pieces.filter((p) => p.kind === "door");
   const end = 40.92;
-  // Follow the W1 apron past its existing return before turning
-  // into the garden. Do not run across the white corner or its drain.
-  const cuts = [1.03, 2, 2.22];
+  // The drain apron and the house path are separated by a reservation
+  // and a 0.61 m rise. Continue W1's raised turf and white edge across
+  // the gap (inferred), leaving the grate and the low paving intact.
+  const innerTurn = -11.52;
+  lime.box(1.03, 0.5, innerTurn, 1.13, 0.98, turn);
+  for (let j = 0; j < 8; j++) {
+    const a = lerp(turn, innerTurn, j / 8),
+      b = lerp(turn, innerTurn, (j + 1) / 8);
+    lawn.quad([1.13, 0.938, a], v(1.89, a), v(1.89, b), [1.13, 0.938, b]);
+    lawn.quad(v(1.89, a), v(2.12, a), v(2.12, b), v(1.89, b));
+    lime.quad(v(2.12, a), v(2.22, a), v(2.22, b), v(2.12, b));
+  }
+  // Close the side and back of the bank against W1's lower turf.
+  for (let j = 0; j < 12; j++) {
+    const a = verge(2.22, j / 12, turn),
+      b = verge(2.22, (j + 1) / 12, turn);
+    lawn.quad(a, b, [2.22, 0.93, b[2]], [2.22, 0.93, a[2]]);
+  }
+  lawn.quad(
+    [1.13, 0.938, turn],
+    [2.22, 0.938, turn],
+    v(2.22, turn),
+    v(1.89, turn),
+  );
+  const cuts = [2.22];
   for (let x = 2.42; x < end - 0.01; x += 0.2) cuts.push(x);
   cuts.push(end);
   for (let i = 1; i < cuts.length; i++) {
@@ -104,24 +146,22 @@ export function addDaliGarden(parent: Group, m: Mats, terrain: Ground) {
     // Stay on the apron alignment until past the existing column of
     // foliage. A full-width landing turns towards the projecting bay.
     const outer = a < 14.8 ? turn : west;
-    const inner = a < 13.2 ? -11.52 : east;
+    const inner = a < 13.2 ? innerTurn : east;
     for (let j = 0; j < 8; j++)
       path(a, b, lerp(outer, inner, j / 8), lerp(outer, inner, (j + 1) / 8));
-    if (a >= 2.22) {
-      for (let j = 0; j < 12; j++)
-        lawn.quad(
-          verge(a, j / 12, outer),
-          verge(b, j / 12, outer),
-          verge(b, (j + 1) / 12, outer),
-          verge(a, (j + 1) / 12, outer),
-        );
-      rim(a, b, outer + 0.12, 0.12, 0.09);
-      rim(a, b, outer + 0.107, 0.094, 0.103);
-    }
+    for (let j = 0; j < 12; j++)
+      lawn.quad(
+        verge(a, j / 12, outer),
+        verge(b, j / 12, outer),
+        verge(b, (j + 1) / 12, outer),
+        verge(a, (j + 1) / 12, outer),
+      );
+    rim(a, b, outer + 0.12, 0.12, 0.09);
+    rim(a, b, outer + 0.107, 0.094, 0.103);
     // Keep the garden against the existing building line. An independent
     // screen would sever a reachable strip between the street and houses.
     if (a < 3.4) {
-      if (a >= 2) lawn.quad(v(a, inner), v(b, inner), v(b, -15.6), v(a, -15.6));
+      lawn.quad(v(a, inner), v(b, inner), v(b, -15.6), v(a, -15.6));
       continue;
     }
     const door = doors.find((p) => Math.abs((a + b) / 2 - p.x) < 0.75);
@@ -135,13 +175,18 @@ export function addDaliGarden(parent: Group, m: Mats, terrain: Ground) {
     if (!door) rim(a, b, inner, 0.09, 0.09);
   }
 
-  // Return towards W2's existing paved margin beside the Strelitzia.
-  // Stop at its kerb. Neither this surface nor the bank grants access.
+  // Close the tiles with a flush band before the Strelitzia. No paved
+  // link across the change of level to Eva is established here.
   for (let i = 0; i < 7; i++) {
     const a = end + i * 0.19,
       b = a + 0.19;
-    for (let j = 0; j < 9; j++)
-      path(a, b, lerp(turn, -13.1, j / 9), lerp(turn, -13.1, (j + 1) / 9));
+    for (let j = 0; j < 9; j++) {
+      const l = lerp(turn, east, j / 9),
+        r = lerp(turn, east, (j + 1) / 9);
+      if (i === 6) lime.quad(v(a, l), v(b, l), v(b, r), v(a, r));
+      else path(a, b, l, r);
+    }
+    lime.quad(v(a, east), v(b, east), [b, 0.82, east], [a, 0.82, east]);
     rim(a, b, turn + 0.12, 0.12, 0.09);
     for (let j = 0; j < 10; j++)
       lawn.quad(
@@ -151,11 +196,87 @@ export function addDaliGarden(parent: Group, m: Mats, terrain: Ground) {
         verge(a, (j + 1) / 10, turn),
       );
   }
+  // Inferred turf over the walking bank, ending at the existing W2
+  // lawn just inside its white border. Sample both sides of the grade
+  // breaks in Eva's frame. Leave the apron, lamp and covers exposed.
   const lip = end + 7 * 0.19;
+  // The first riser is the surveyed bank. The lower breaks occur
+  // where terrainY samples the 0.77 m Eva walking margin along world Z.
+  const riser = -3.6;
+  const edge = (r: number) => -0.77 - r * axis.cz;
+  // Duplicate sections make vertical faces. Read the two heights
+  // either side without extending the level change into a false ramp.
+  const rows = [
+    -4.4,
+    -4,
+    riser,
+    riser,
+    -3.2,
+    -2.8,
+    -2.4,
+    -2,
+    edge(1.2),
+    edge(1.2),
+    -1.67,
+    -1.65,
+    edge(0.9),
+    edge(0.9),
+    -1.5,
+    -1.12,
+  ];
+  function bank(z: number) {
+    const [, t] = locate(...point(-z, lip));
+    const scale = locate(...point(-z, lip + 1))[1] - t;
+    const row = [v(lip, z)];
+    const side = clamp((-z - 6.6) / 0.8, 0, 1);
+    for (const [i, offset] of rows.entries()) {
+      const x = lip + (offset - t) / scale;
+      const [a] = locate(...point(-z, x));
+      const grass = floor(a) + 0.07;
+      const lamp = offset >= -1.65 ? clamp((9.705 - a) / 0.02, 0, 1) : 1;
+      const sample =
+        offset === rows[i + 1]
+          ? x - 0.001
+          : offset === rows[i - 1]
+            ? x + 0.001
+            : x;
+      const weight = side * lamp;
+      row.push([
+        x,
+        lerp(grass, ground(sample, z), offset === -1.12 ? 0 : weight),
+        z,
+      ]);
+    }
+    return row;
+  }
+  // Close the short end of the pre-existing verge beside the return.
   for (let j = 0; j < 10; j++) {
-    const a = lerp(turn, -13.1, j / 10),
-      b = lerp(turn, -13.1, (j + 1) / 10);
-    lime.quad(v(lip, a), v(lip, a, -0.32), v(lip, b, -0.32), v(lip, b));
+    const a = verge(lip, j / 10, turn);
+    if (a[2] <= -6.6) break;
+    const b = verge(lip, (j + 1) / 10, turn);
+    const endPoint = b[2] < -6.6 ? v(lip, -6.6) : b;
+    lawn.quad(a, [lip, 0.81, a[2]], [lip, 0.81, endPoint[2]], endPoint);
+  }
+  let prev = bank(-6.6);
+  lawn.quad(prev[0], prev[1], [prev[1][0], 0.81, -6.6], [lip, 0.81, -6.6]);
+  // Narrow cutback around the existing 9.77 m W2 lamp base.
+  const sections = Array.from({ length: 38 }, (_, i) =>
+    lerp(-6.6, east, (i + 1) / 39),
+  );
+  sections.push(-13.02, -13.04, east);
+  for (const z of sections) {
+    const next = bank(z);
+    for (let i = 1; i < prev.length; i++) {
+      const face = rows[i - 1] === riser && rows[i - 2] === riser ? lime : lawn;
+      face.quad(prev[i - 1], prev[i], next[i], next[i - 1]);
+    }
+    prev = next;
+  }
+  // White return down to the lawn along the side of the W2 apron.
+  for (let i = 1; i < prev.length; i++) {
+    const a = prev[i - 1],
+      b = prev[i];
+    lime.quad(a, b, [b[0], 0.82, east], [a[0], 0.82, east]);
   }
 
   // IMG_2555 and 3085. Deep lintel caps and short coping courses

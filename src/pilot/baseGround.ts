@@ -150,8 +150,10 @@ export async function extendGround(id: RegionId, world: Build) {
   // Dalí's house path follows the fallback survey surface. Fit it before
   // indexing permanent solids so the same kit faces stop the Player.
   if (id === "elena" && world.mats) {
-    const { addDaliGarden } = await import("./areas/D2/garden");
+    const { addDaliGarden, gardenFloorAbove } = await import("./areas/D2/garden");
     addDaliGarden(world.group, world.mats, world.terrainY);
+    const floor = world.floorAbove;
+    world.floorAbove = (x, z) => gardenFloorAbove(x, z) ?? floor?.(x, z);
   }
   // Only permanent meshes belong in the static index. The region loader
   // owns its live solid rings across leave, remount and rollback.
