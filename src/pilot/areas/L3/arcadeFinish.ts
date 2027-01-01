@@ -46,7 +46,14 @@ export function arcadeFinish(
   const ring = host.ring.map(local);
   const mouth = axes(ring[4], ring[5], ring);
   kit.on(mouth.matrix(floor(0)));
-  for (const side of [-1, 1]) lantern(kit, mouth.length / 2 + side * 1.28, 2.02, -0.009, "black");
+  for (const side of [-1, 1]) {
+    const x = mouth.length / 2 + side * 1.28;
+    lantern(kit, x, 2.02, -0.009, "black");
+    // Short plaster shoulders from the lanterns up to the projecting sill.
+    kit.box("white", [x - 0.13, x + 0.13], [2.56, 3.12], [-0.01, 0.074]);
+    for (const y of [2.56, 3.08])
+      kit.box("white", [x - 0.17, x + 0.17], [y, y + 0.045], [-0.01, 0.105]);
+  }
 
   // Dress the three existing dark panels. Match their fixed datum and sill.
   kit.on(new T.Matrix4().makeRotationY(-Math.PI / 2).setPosition(0, block, 0));
@@ -92,13 +99,16 @@ export function arcadeFinish(
     paint(solids, new T.CylinderGeometry(0.02, 0.034, height, 7)
       .translate(root.x, root.y + height / 2, root.z), 0x756047);
     fountain(root.add(new V(0, height, 0)), 0.49, 0.45, 43);
-    if (number === "57") {
-      kit.on(frame);
-      kit.box("dark", [door - 0.105, door + 0.105], [1.26, 1.51], [0.06, 0.071]);
-      for (const t of [-0.074, 0, 0.074]) {
-        kit.box("iron", [door + t - 0.009, door + t + 0.009], [1.22, 1.55], [0.065, 0.09]);
-        kit.box("iron", [door - 0.14, door + 0.14], [1.376 + t, 1.394 + t], [0.071, 0.095]);
-      }
+    if (number === "57") grille(frame, door);
+  }
+
+  // IMG_2981 and 2640 show small barred lights on 57 and 63.
+  function grille(frame: T.Matrix4, door: number) {
+    kit.on(frame);
+    kit.box("dark", [door - 0.105, door + 0.105], [1.26, 1.51], [0.06, 0.071]);
+    for (const t of [-0.074, 0, 0.074]) {
+      kit.box("iron", [door + t - 0.009, door + t + 0.009], [1.22, 1.55], [0.065, 0.09]);
+      kit.box("iron", [door - 0.14, door + 0.14], [1.376 + t, 1.394 + t], [0.071, 0.095]);
     }
   }
 
@@ -109,6 +119,8 @@ export function arcadeFinish(
     const pot = (lo: number, hi: number, r: number, top: number, tint: number) =>
       paint(solids, new T.CylinderGeometry(top, r, hi - lo, 16).translate(s, y + (lo + hi) / 2, q), tint);
     pot(-0.004, h, h * 0.34, h * 0.51, 0xb65c39);
+    pot(0.002, 0.031, h * 0.367, h * 0.37, 0x904527);
+    pot(h - 0.081, h - 0.068, h * 0.487, h * 0.49, 0x934327);
     pot(h - 0.06, h - 0.011, h * 0.53, h * 0.55, 0xd27b53);
     pot(h - 0.01, h + 0.002, h * 0.46, h * 0.46, 0x4e3227);
     const root = new V(s, y + h, q);
@@ -155,6 +167,18 @@ export function arcadeFinish(
       }
     }
   }
+  // The existing Dalí and inner right canes are almost straight below
+  // the head. Follow them down to the spring with uneven lateral shoots.
+  for (const [s, side] of [[-0.13, -1], [-0.13, 1], [13.52, 1]]) {
+    const y = floor(s);
+    for (const [i, h] of [1.13, 1.48, 1.88, 2.12, 2.28].entries()) {
+      if (side > 0 && i === 1) continue;
+      const q = side * (1.09 - 0.08 * (h + 0.17) / 2.62);
+      const sprig = new V(s, y + h, q);
+      const spread = i === 3 ? 0.18 : 0.11;
+      (i === 2 && s > 0 ? flowers : plants).cover(sprig, new V(0.12, spread, spread));
+    }
+  }
   const tips = flowers.takeGeometry();
   const pink = new T.Color(0xd33687);
   const color = tips.attributes.color;
@@ -183,10 +207,17 @@ export function arcadeFinish(
     box(jamb, y + 1.385, 1.03, 0.066, 0.09, 0.009, 0xe6dfca);
     box(jamb, y + 1.322, 1.026, 0.027, 0.018, 0.015, 0xc39d5e);
   }
+  // Circular drain outlets at the ramp ends of the pale beds (2295).
+  for (const side of [-1, 1]) {
+    const x = beds[0].from, z = side * 0.93;
+    paint(solids, new T.CylinderGeometry(0.026, 0.026, 0.012, 10)
+      .rotateZ(Math.PI / 2).translate(x, floor(x) + 0.055, z), 0x51463d);
+  }
   const [i, j] = court.return;
   const opposite = axes(hole[i], hole[j], hole).matrix(courtY);
   opposite.scale(new V(1, 1, -1));
-  kit.on(opposite).box("dark", [2.84, 3.46], [0.09, 0.098], [0.08, 0.26]);
+  grille(opposite, 3.15);
+  kit.box("dark", [2.84, 3.46], [0.09, 0.098], [0.08, 0.26]);
   kit.box("timber", [2.86, 3.44], [0.098, 0.1], [0.097, 0.243]);
 
   // Low, white-on-white inspection cover between the final planting and street tiles.
