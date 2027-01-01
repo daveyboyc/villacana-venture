@@ -1,11 +1,11 @@
-import { BufferGeometry, Color, DoubleSide, Float32BufferAttribute, Group, Mesh, MeshStandardMaterial, Vector3 } from "three";
+import { BufferGeometry, Color, DoubleSide, Float32BufferAttribute, Group, Mesh, Vector3 } from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { Planting } from "../../kit/planting";
 import { toLocal, toWorld } from "../../util/geom";
 import type { MeshBuilder } from "../../util/mesh";
 import { wallPanel } from "../../util/solid";
 import { rod } from "../W1/forms";
-import { bindCoastMaterials } from "../P2/materials";
+import { pilotMaterial } from "../../render/materials/common";
 import { archBand, bar, lathe } from "./forms";
 import { bays, floor, skin } from "./plan";
 
@@ -47,18 +47,21 @@ export function dressPatio(group: Group, white: MeshBuilder, pieces: MeshBuilder
     lathe(pieces, centre, floor + h - .03, [[r * .78, 0], [0, 0]], 20);
 
     const root = new Vector3(centre[0], floor + h - .03, centre[1]);
-    leaves.cover(root, new Vector3(r, r * .8, r));
+    // The kit spreads individual blades beyond its mound. Start the
+    // lowest leaves above the rolled lip, with stems rooted in the soil.
+    const crown = root.clone().add(new Vector3(0, .11, 0));
+    leaves.cover(crown, new Vector3(r * .86, r * .7, r * .86));
     for (let j = 0; j < 5; j++) {
       const angle = j * 2.4 + along;
-      const tip = root.clone().add(new Vector3(
-        Math.sin(angle) * r * .69, h * (.52 + .39 * Math.cos(angle) ** 2), Math.cos(angle) * r * .69,
+      const tip = crown.clone().add(new Vector3(
+        Math.sin(angle) * r * .69, h * (.22 + .34 * Math.cos(angle) ** 2), Math.cos(angle) * r * .69,
       ));
       pieces.seed = 7; // dark green in the NP1 pieces palette
       rod(pieces, root, tip, .006, .003, 4);
-      leaves.cover(root.clone().lerp(tip, .5), new Vector3(r * .66, r * .74, r * .66));
+      if (j % 2 === 0) leaves.cover(crown.clone().lerp(tip, .5), new Vector3(r * .66, r * .64, r * .66));
       leaves.cover(tip, new Vector3(r * .61, r * .58, r * .61));
       if (flowering && j !== 2) {
-        const bud = tip.clone().add(new Vector3(.023 * Math.sin(angle), r * .75, .025 * Math.cos(angle)));
+        const bud = tip.clone().add(new Vector3(.023 * Math.sin(angle), r * .96, .025 * Math.cos(angle)));
         rod(pieces, tip, bud, .003, .002, 4);
         flower(bud, angle);
       }
@@ -73,14 +76,27 @@ export function dressPatio(group: Group, white: MeshBuilder, pieces: MeshBuilder
   blooms.setAttribute("color", new Float32BufferAttribute(colours, 3));
   blooms.computeVertexNormals();
   const foliage = mergeGeometries([leaves.takeGeometry(), blooms]);
-  const plants = new Group();
-  const mesh = new Mesh(foliage, new MeshStandardMaterial({ vertexColors: true, roughness: .85, side: DoubleSide }));
+  // Receive the same indirect sky light as the courtyard, including in
+  // deep shade beside the doors. Leaves and petals share one draw.
+  const count = foliage.attributes.position.count;
+  foliage.setAttribute("aSeed", new Float32BufferAttribute(new Float32Array(count), 1));
+  foliage.setAttribute("uv", new Float32BufferAttribute(new Float32Array(count * 2), 2));
+  const mesh = new Mesh(foliage, pilotMaterial({
+    key: "NP1-pot-leaves",
+    params: { vertexColors: true, side: DoubleSide },
+    translucency: true,
+    surface: `PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
+      PS s = newPS();
+      s.albedo = vec3(.96 + .22 * vnoise(wp * 55.));
+      s.rough = .74;
+      s.trans = .45;
+      return s;
+    }`,
+  }));
   mesh.name = "NP1-pot-leaves";
   mesh.userData = { walkSolid: false, confidence: "inferred" };
   mesh.castShadow = mesh.receiveShadow = true;
-  plants.add(mesh);
-  bindCoastMaterials(plants);
-  group.add(plants);
+  group.add(mesh);
 
   for (const { frame, door, windows } of bays) {
     if (!door) continue;
