@@ -3054,7 +3054,7 @@
    ]
   },
   {
-   "id": "middle_pool.json:middle-pool-south-east-garden",
+   "id": "middle_pool_garden.json:middle-pool-south-east-garden",
    "name": "Middle Pool · south garden fronts and east path fittings",
    "kind": "reference feature",
    "source": "IMG_2334, IMG_2671 and IMG_2666 show the white stepped hoods and iron eyes over the clay sills, climbing stems rooted alongside grilles, and a notice facing the street. Existing lane and gate frames set the anchors. The upstairs 2020 image and IMG_2193 show garden breaks, high trained growth and shrubs between patios. Use the existing south and east house axes and infer the less visible return bays from the adjoining garden. IMG_2679 places the cream bollard on the turf by the bin. IMG_2678 and IMG_2340 show a pair of dark and pale lids near the stone transition and a round cover at the eastern gate. Positions and sizes estimated from the paving pitch and relative distances to the trim and hedge.",
@@ -13176,7 +13176,7 @@
   },
   {
    "from": "photo:IMG_2193.jpg",
-   "to": "middle_pool.json:middle-pool-south-east-garden",
+   "to": "middle_pool_garden.json:middle-pool-south-east-garden",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -18737,7 +18737,7 @@
   },
   {
    "from": "photo:IMG_2334.jpg",
-   "to": "middle_pool.json:middle-pool-south-east-garden",
+   "to": "middle_pool_garden.json:middle-pool-south-east-garden",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -18914,7 +18914,7 @@
   },
   {
    "from": "photo:IMG_2340.jpg",
-   "to": "middle_pool.json:middle-pool-south-east-garden",
+   "to": "middle_pool_garden.json:middle-pool-south-east-garden",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -27068,7 +27068,7 @@
   },
   {
    "from": "photo:IMG_2666.jpg",
-   "to": "middle_pool.json:middle-pool-south-east-garden",
+   "to": "middle_pool_garden.json:middle-pool-south-east-garden",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -27165,7 +27165,7 @@
   },
   {
    "from": "photo:IMG_2671.jpg",
-   "to": "middle_pool.json:middle-pool-south-east-garden",
+   "to": "middle_pool_garden.json:middle-pool-south-east-garden",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -27332,7 +27332,7 @@
   },
   {
    "from": "photo:IMG_2678.jpg",
-   "to": "middle_pool.json:middle-pool-south-east-garden",
+   "to": "middle_pool_garden.json:middle-pool-south-east-garden",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -27358,7 +27358,7 @@
   },
   {
    "from": "photo:IMG_2679.jpg",
-   "to": "middle_pool.json:middle-pool-south-east-garden",
+   "to": "middle_pool_garden.json:middle-pool-south-east-garden",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -36654,7 +36654,7 @@
   },
   {
    "from": "ref:photos/02-pool-from-upper-floor-2020-12.png",
-   "to": "middle_pool.json:middle-pool-south-east-garden",
+   "to": "middle_pool_garden.json:middle-pool-south-east-garden",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },

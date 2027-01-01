@@ -570,7 +570,7 @@
     }
    ],
    "citedBy": [
-    "middle_pool.json:middle-pool-south-east-garden",
+    "middle_pool_garden.json:middle-pool-south-east-garden",
     "middle_pool.json:middle-pool-shower",
     "raised_terraces.json:middle-pool-north-terrace",
     "ground_plan_middle_pool.json:middle-pool-north-path",
@@ -5197,7 +5197,7 @@
     "middle_pool_lane_frontages.json:south-lane-right-far-bed",
     "middle_pool_lane_frontages.json:south-lane-right-near-grille",
     "middle_pool_lane_frontages.json:south-lane-right-far-grille",
-    "middle_pool.json:middle-pool-south-east-garden"
+    "middle_pool_garden.json:middle-pool-south-east-garden"
    ],
    "geometryReview": "observed; geometry comparison pending",
    "camera": {
@@ -5427,7 +5427,7 @@
    "inViewCandidates": [],
    "citedBy": [
     "middle_pool.json:middle-pool-east-gateway",
-    "middle_pool.json:middle-pool-south-east-garden",
+    "middle_pool_garden.json:middle-pool-south-east-garden",
     "eva_east_fronts.json:eva-east-gate-view"
    ],
    "geometryReview": "observed; geometry comparison pending",
@@ -15403,7 +15403,7 @@
     }
    ],
    "citedBy": [
-    "middle_pool.json:middle-pool-south-east-garden"
+    "middle_pool_garden.json:middle-pool-south-east-garden"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
@@ -15578,7 +15578,7 @@
    ],
    "inViewCandidates": [],
    "citedBy": [
-    "middle_pool.json:middle-pool-south-east-garden"
+    "middle_pool_garden.json:middle-pool-south-east-garden"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
@@ -15835,7 +15835,7 @@
    ],
    "inViewCandidates": [],
    "citedBy": [
-    "middle_pool.json:middle-pool-south-east-garden"
+    "middle_pool_garden.json:middle-pool-south-east-garden"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
@@ -15874,7 +15874,7 @@
     }
    ],
    "citedBy": [
-    "middle_pool.json:middle-pool-south-east-garden",
+    "middle_pool_garden.json:middle-pool-south-east-garden",
     "middle_pool.json:middle-pool-shower",
     "ground_plan_middle_pool.json:middle-pool-north-lawn",
     "ground_plan_middle_pool.json:middle-pool-north-path",
