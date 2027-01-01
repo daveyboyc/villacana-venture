@@ -22,6 +22,7 @@ export function gardenFloorAbove(x: number, z: number) {
   // Confine the low W1 backing to the drain. In particular, do not
   // depress any parking vertices. Their triangles reach past the toe.
   if (u >= 8.8 && u <= 12.3 && c >= -1 && c < 1.9) return 0.57;
+  if (u >= 9.1 && u <= 12.5 && c >= -2.3 && c < -1) return 0.57;
   if (c >= 41 && c <= 47) {
     const [s, t] = locate(x, z);
     if (s >= 1.7 && s <= 10.45 && t >= -4.45 && t <= -0.7) return floor(s);
@@ -133,6 +134,48 @@ export function addDaliGarden(parent: Group, m: Mats, terrain: Ground) {
         r = lerp(start, stop, (i + 1) / n);
       lawn.quad(v(1.89, l), v(2.22, l), v(2.22, r), v(1.89, r));
       lime.quad(v(1.89, l), v(1.89, r), [1.89, 0.9, r], [1.89, 0.9, l]);
+    }
+  }
+  // Close the two triangular ends of the roll above the W1 bed.
+  for (const z of [turn, innerTurn]) {
+    const foot: V3 = [1.13, 0.938, z];
+    const back: V3 = [1.89, 0.9, z];
+    const front: V3 = [1.13, 0.9, z];
+    const top = v(1.89, z);
+    if (z === turn) lime.quad(back, top, foot, front);
+    else lime.quad(back, front, foot, top);
+  }
+
+  // W1's smaller grate extends to -1.5. Clearing its backing also
+  // touches the far bank. Keep that bank at grade behind the slot,
+  // setting it back around the lamp pad and the existing wall.
+  const farEdge = (u: number) =>
+    -1.89 - 0.17 * clamp((0.26 - Math.abs(u - 9.58)) / 0.1, 0, 1);
+  for (const [start, stop] of [
+    [8.3, 9.32],
+    [9.32, 9.84],
+    [9.84, 10.1],
+    [10.1, 11.5],
+    [11.5, 13.9],
+  ]) {
+    const n = Math.ceil((stop - start) / 0.1);
+    for (let i = 0; i < n; i++) {
+      const a = lerp(start, stop, i / n),
+        b = lerp(start, stop, (i + 1) / n);
+      const l = start >= 11.5 ? -2.11 : farEdge(a);
+      const r = start >= 11.5 ? -2.11 : farEdge(b);
+      const row = (t: number) =>
+        [v(lerp(l, -3.7, t), -a), v(lerp(r, -3.7, t), -b)] as const;
+      const [left, right] = row(0);
+      for (let j = 0; j < 6; j++) {
+        const [p, q] = row(j / 6),
+          [s, t] = row((j + 1) / 6);
+        lawn.quad(s, p, q, t);
+      }
+      if (start === 10.1)
+        lawn.quad(left, [-1.5, 0.57, -a], [-1.5, 0.57, -b], right);
+      else if (start < 10.1)
+        lime.quad(left, [l, 1.01, -a], [r, 1.01, -b], right);
     }
   }
   const cuts = [2.22];
@@ -255,12 +298,24 @@ export function addDaliGarden(parent: Group, m: Mats, terrain: Ground) {
     for (let i = 0; i < n; i++) {
       const l = lerp(a, b, i / n),
         r = lerp(a, b, (i + 1) / n);
-      const ends = (s: number) => [-6, -5.7, -5.4, -5.15, -4.9, lipOffset(s)];
+      const ends = (s: number) => [
+        -6,
+        -5.7,
+        -5.4,
+        -5.25,
+        -5.15,
+        -4.9,
+        lipOffset(s),
+      ];
       const left = ends(l),
         right = ends(r);
       for (let j = 1; j < left.length; j++) {
         const surface =
-          material === tile && left[j - 1] < -5.15 ? soil : material;
+          material === tile && left[j - 1] < -5.15
+            ? left[j - 1] === -5.25
+              ? lime
+              : soil
+            : material;
         surface.quadUV(
           cheek(left[j - 1], l),
           cheek(left[j], l),
