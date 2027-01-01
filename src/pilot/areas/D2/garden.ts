@@ -46,6 +46,7 @@ export function addDaliGarden(parent: Group, m: Mats, terrain: Ground) {
 
   const tile = new MeshBuilder(),
     lawn = new MeshBuilder(),
+    turfSide = new MeshBuilder(),
     lime = new MeshBuilder();
   const soil = new MeshBuilder(),
     iron = new MeshBuilder(),
@@ -55,6 +56,7 @@ export function addDaliGarden(parent: Group, m: Mats, terrain: Ground) {
   const meshes = [
     ["tiles", tile, paving()],
     ["grass", lawn, m.lawn],
+    ["turf-side", turfSide, m.foliageCore],
     ["lime", lime, m.painted],
     ["earth", soil, m.soil],
     ["lamp", iron, m.ironGreen],
@@ -129,9 +131,9 @@ export function addDaliGarden(parent: Group, m: Mats, terrain: Ground) {
   for (let j = 0; j < 12; j++) {
     const a = verge(2.22, j / 12, turn),
       b = verge(2.22, (j + 1) / 12, turn);
-    lawn.quad(a, b, [2.22, 0.93, b[2]], [2.22, 0.93, a[2]]);
+    lime.quad(a, b, [2.22, 0.93, b[2]], [2.22, 0.93, a[2]]);
   }
-  lawn.quad(
+  lime.quad(
     [1.13, 0.938, turn],
     [2.22, 0.938, turn],
     v(2.22, turn),
@@ -209,6 +211,8 @@ export function addDaliGarden(parent: Group, m: Mats, terrain: Ground) {
   const rows = [
     -4.4,
     -4,
+    -3.8,
+    -3.7,
     riser,
     riser,
     -3.2,
@@ -255,10 +259,10 @@ export function addDaliGarden(parent: Group, m: Mats, terrain: Ground) {
     if (a[2] <= -6.6) break;
     const b = verge(lip, (j + 1) / 10, turn);
     const endPoint = b[2] < -6.6 ? v(lip, -6.6) : b;
-    lawn.quad(a, [lip, 0.81, a[2]], [lip, 0.81, endPoint[2]], endPoint);
+    lime.quad(a, [lip, 0.81, a[2]], [lip, 0.81, endPoint[2]], endPoint);
   }
   let prev = bank(-6.6);
-  lawn.quad(prev[0], prev[1], [prev[1][0], 0.81, -6.6], [lip, 0.81, -6.6]);
+  lime.quad(prev[0], prev[1], [prev[1][0], 0.81, -6.6], [lip, 0.81, -6.6]);
   // Narrow cutback around the existing 9.77 m W2 lamp base.
   const sections = Array.from({ length: 38 }, (_, i) =>
     lerp(-6.6, east, (i + 1) / 39),
@@ -267,7 +271,10 @@ export function addDaliGarden(parent: Group, m: Mats, terrain: Ground) {
   for (const z of sections) {
     const next = bank(z);
     for (let i = 1; i < prev.length; i++) {
-      const face = rows[i - 1] === riser && rows[i - 2] === riser ? lime : lawn;
+      // The lawn is sampled in XZ. Use the kit's volumetric green
+      // texture on vertical turf cuts so the grass grain cannot streak.
+      const vertical = i > 1 && rows[i - 1] === rows[i - 2];
+      const face = !vertical ? lawn : rows[i - 1] === riser ? lime : turfSide;
       face.quad(prev[i - 1], prev[i], next[i], next[i - 1]);
     }
     prev = next;
