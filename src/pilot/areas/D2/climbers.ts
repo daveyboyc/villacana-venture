@@ -32,14 +32,24 @@ export function climbers(
       const dx = Math.cos(a),
         dz = Math.sin(a);
       const flower = tint > 0.7;
-      const color = (flower ? red.clone().lerp(pink, rng()) : dark.clone().lerp(light, tint)).toArray();
+      const color = (
+        flower ? red.clone().lerp(pink, rng()) : dark.clone().lerp(light, tint)
+      ).toArray();
       const l = length * 1.44,
         w = width * 1.75;
       const tip = p.clone().add(new Vector3(dx * l, rise, dz * l));
       const mid = p.clone().lerp(tip, 0.5);
       mid.y += sag * 0.5;
       const wing = new Vector3(-dz * w, 0, dx * w);
-      leaves.quad(xyz(p), xyz(mid.clone().sub(wing)), xyz(tip), xyz(mid.add(wing)), 0, 0, { color });
+      leaves.quad(
+        xyz(p),
+        xyz(mid.clone().sub(wing)),
+        xyz(tip),
+        xyz(mid.add(wing)),
+        0,
+        0,
+        { color },
+      );
     },
   );
   for (const { x, z } of vines) {
@@ -47,7 +57,11 @@ export function climbers(
     const root = new Vector3(x, h - 0.04, z + 0.1);
     for (const side of [-1, 1]) {
       const fork = new Vector3(x + 0.18 * side, h + 1.8, z + 0.08);
-      const tip = new Vector3(x + side * (0.57 + rng() * 0.56), h + 2.12 + rng() * 0.24, z + 0.1);
+      const tip = new Vector3(
+        x + side * (0.57 + rng() * 0.56),
+        h + 2.12 + rng() * 0.24,
+        z + 0.1,
+      );
       climber(root, fork, tip, 1);
     }
   }
@@ -76,15 +90,21 @@ export function climbers(
     // ground cover sits in the narrow pockets, never across a door.
     for (let i = -1; i <= 1; i++) {
       const c = x + 0.44 * i;
-      mound(new Vector3(c, h + 1.89, z + 0.11), new Vector3(0.53, 0.36 + rng() * 0.4, 0.29));
+      mound(
+        new Vector3(c, h + 1.89, z + 0.11),
+        new Vector3(0.53, 0.36 + rng() * 0.4, 0.29),
+      );
       if (x > 5 && x < 39)
-        mound(new Vector3(x + 0.18 * i, h + 0.07, z + 0.13), new Vector3(0.22, 0.13 + rng() * 0.17, 0.15));
+        mound(
+          new Vector3(x + 0.18 * i, h + 0.07, z + 0.13),
+          new Vector3(0.22, 0.13 + rng() * 0.17, 0.15),
+        );
     }
   }
   // IMG_2269–70, 2554. The mapped wire turns outside this straight
   // stretch. Dress the existing hedge top, keeping the plinth and posts
   // visible and leaving the fence, hard boundary and tree screen intact.
-  for (let s = 0.5; s < 46; s += 0.56) {
+  for (let s = 2.5; s < 46; s += 0.56) {
     const [u, c] = station(...street(s, -3.21));
     const h = grade(s) + 1.14;
     mound(new Vector3(c, h, -u), new Vector3(0.52, 0.42 + 0.4 * rng(), 0.44));
@@ -99,6 +119,10 @@ export function climbers(
   const stems = new Mesh(wood.build(), mats.bark);
   flowers.name = "D2-bougainvillea";
   stems.name = "D2-canes";
-  flowers.castShadow = flowers.receiveShadow = stems.castShadow = stems.receiveShadow = true;
+  flowers.castShadow =
+    flowers.receiveShadow =
+    stems.castShadow =
+    stems.receiveShadow =
+      true;
   group.add(flowers, stems);
 }
