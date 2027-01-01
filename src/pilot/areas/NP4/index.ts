@@ -146,8 +146,12 @@ export function buildIsabelGate(M: Mats): Group {
       if (kind === "terrace" || kind === "gallery") {
         // These two wide bays put the 1.34 m threshold on the left in this frame.
         const middle = along - width * 0.24;
-        runs[0][1] = middle - 0.67;
-        runs.push([middle + 0.67, length]);
+        // On the gallery wall the terrain breaks through the paving at
+        // both exits and under the lamp. Keep the full projecting cap on
+        // stable stone, restarting under the window beyond the doorway.
+        const gallery = kind === "gallery";
+        runs[0] = [gallery ? 1.74 : 0, middle - 0.67];
+        runs.push(gallery ? [3.84, 5.36] : [middle + 0.67, length]);
       }
     }
     for (const run of runs) {
@@ -164,7 +168,7 @@ export function buildIsabelGate(M: Mats): Group {
   // End wall across the lane, 6265501UF1366N_part2 edge 0. Only
   // dress the stretch over NP4's paving. Both lateral exits stay clear.
   frontage([-132.97, -5.39], [-136.36, -11.13], 0.075, [
-    [1.82, "vine", 1.3], [3.56, "gallery", 3.8], [5.77, "vine", 1.1],
+    [1.82, "vine", 1.3], [3.56, "gallery", 3.8], [5.29, "vine", 0.66],
   ]);
   const detail = streetKit("NP4", pieces, () => FLOOR);
   for (const m of detail.children) m.userData.source = "NP4/index.ts · inferred Calle Isabel fronts";
