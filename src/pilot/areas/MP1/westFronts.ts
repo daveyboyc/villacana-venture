@@ -5,6 +5,7 @@ import { pilotMaterial } from "../../render/materials/common";
 import type { Mats } from "../../scene/materials";
 import type { P2 } from "../../util/geom";
 import { MeshBuilder, type V3 } from "../../util/mesh";
+import { gardenFinish } from "./gardenFinish";
 import { rod } from "../W1/forms";
 
 interface Opening { kind: string; opening: number[]; sag: number; leaves?: number; ajar?: boolean }
@@ -125,6 +126,17 @@ export function buildWestFronts(M: Mats) {
       if (p.ajar && n === 2 && k === 0) continue;
       const a = u0 + k * lw + 0.008, b = a + lw - 0.016, o = -back + 0.02, t = 0.04;
       const low = Math.min(top(a), top(b));
+      // Inferred strap ends on the stiles, with a pull on the inner pair.
+      // Keep the hardware inside the reveal, including on the ajar leaves.
+      const hinge = k % 2 === 0 ? a + 0.028 : b - 0.028;
+      for (const y of [y0 + 0.19, low - 0.2])
+        box(iron, w, hinge - 0.015, hinge + 0.015, o + t, o + t + 0.018, y, y + 0.084);
+      if (k === n / 2 - 1 && low - y0 > 1.6) {
+        const u = b - 0.033;
+        box(iron, w, u - 0.017, u + 0.017, o + t, o + t + 0.012, y0 + 0.89, y0 + 1.07);
+        box(iron, w, u - 0.012, u + 0.012, o + t + 0.012, o + t + 0.045, y0 + 0.96, y0 + 1);
+        box(iron, w, u - 0.13, u + 0.012, o + t + 0.04, o + t + 0.062, y0 + 0.966, y0 + 0.994);
+      }
       for (const u of [a, b - 0.06]) box(timber, w, u, u + 0.06, o, o + t, y0 + 0.01, Math.min(top(u), top(u + 0.06)));
       // the arched top rail follows the head
       const arch = Array.from({ length: 7 }, (_, i) => a + ((b - a) * i) / 6);
@@ -198,6 +210,9 @@ export function buildWestFronts(M: Mats) {
       // With a panel the recess stops just in front of the wall behind it.
       const deep = o ? o - 0.012 : back;
       strip(plaster, rim.map(([u, y]) => w.at(u, y, o)), rim.map(([u, y]) => w.at(u, y, o - deep)));
+      // Return the patio finish into the lower reveals. No projecting step.
+      if (p.opening[2] === data.patio)
+        box(clay, w, p.opening[0], p.opening[1], o - deep, o, data.patio, data.patio + 0.009);
       fill({ len: w.len, at: (u, y, d) => w.at(u, y, d + o) }, p, deep);
     }
     if (f.windowHood) {
@@ -216,6 +231,10 @@ export function buildWestFronts(M: Mats) {
       box(white, w, a, b, o, o + 0.12, y - 0.02, y + 0.08);
       const P = (c: number, d: number, h: number) => w.at(c, h, d);
       strip(cloth, [P(a, o + 0.04, y), P(b, o + 0.04, y)], [P(a, o + out, y - drop * 0.5), P(b, o + out, y - drop * 0.5)]);
+      // IMG_2245/2678. Hem roller and two arms on the awning housing.
+      box(white, w, a, b, o + out - 0.045, o + out, y - drop * 0.5 - 0.045, y - drop * 0.5);
+      for (const u of [a + 0.1, b - 0.1])
+        rod(white, new Vector3(...P(u, o + 0.06, y - 0.015)), new Vector3(...P(u, o + out - 0.025, y - drop * 0.5 - 0.025)), 0.017);
       const wave = Array.from({ length: 57 }, (_, i) => a + ((b - a) * i) / 56);
       strip(cloth, wave.map((c) => P(c, o + out, y - drop * 0.5)),
         wave.map((c, i) => P(c, o + out, y - drop * 0.82 - 0.07 * Math.abs(Math.sin((i * Math.PI) / 8)))));
@@ -260,7 +279,13 @@ export function buildWestFronts(M: Mats) {
     const inner = -0.68;
     box(white, w, u0, u1, inner, b.out + 0.06, b.deck[0], b.deck[1]);
     box(white, w, u0 - 0.02, u1 + 0.02, 0.02, b.out + 0.1, b.deck[1] - 0.06, b.deck[1] - 0.005);
-    for (const u of b.posts) {
+    // Timber shoes and tapered knees at the post/beam junctions.
+    for (const [i, u] of b.posts.entries()) {
+      box(timber, w, u - 0.067, u + 0.067, b.out - 0.118, b.out + 0.018, b.deck[1], b.deck[1] + 0.14);
+      for (const sign of [-1, 1]) {
+        if (i + sign < 0 || i + sign >= b.posts.length) continue;
+        rod(timber, p(u, b.beam - 0.34, b.out - 0.05), p(u + sign * 0.32, b.beam + 0.015, b.out - 0.05), 0.038, 0.044, 4);
+      }
       box(timber, w, u - 0.05, u + 0.05, b.out - 0.1, b.out, b.deck[1], b.beam);
       box(timber, w, u - 0.18, u + 0.18, b.out - 0.095, b.out - 0.005, b.beam - 0.09, b.beam);
       box(timber, w, u - 0.11, u + 0.11, b.out - 0.095, b.out - 0.005, b.beam - 0.17, b.beam - 0.09);
@@ -296,6 +321,8 @@ export function buildWestFronts(M: Mats) {
     for (const u of [a, c]) strip(white, [P(u, o1 - 0.02, low - 0.09), P(u, o0, low - 0.09)], [P(u, o1 - 0.02, low), P(u, o0, r.ridge)]);
     rod(roof, p(a, r.ridge + 0.03, o0 + 0.04), p(c, r.ridge + 0.03, o0 + 0.04), 0.1, 0.1, 10);
   }
+
+  gardenFinish(group, white, clay, timber);
 
   const canvas = pilotMaterial({
     key: "west-awning",
