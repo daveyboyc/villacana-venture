@@ -3,12 +3,91 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 import plan from "../../../../data/middle_pool_garden.json";
 import { middleGatewayFrame } from "../../../middle-pool";
 import { Planting } from "../../kit/planting";
-import { toWorld, type P2 } from "../../util/geom";
+import { frameFrom, toWorld, type P2 } from "../../util/geom";
 import { mulberry32 } from "../../util/rng";
 import { benchPlants } from "./gate";
 import type { MeshBuilder, V3 } from "../../util/mesh";
-import { axis, beds, sections } from "./plan";
-import { gardenFronts } from "./returns";
+import { axis, beds } from "./plan";
+import patios from "../MP1/patioPlan";
+import { border, gardenFronts } from "./returns";
+
+// Keep a continuous woody core behind the loose tips. Existing kit shrubs
+// are hemispheres, so use their actual radius at the height of each spray.
+function gardenLeaves() {
+  const plants = new Planting(2194),
+    rng = mulberry32(2195);
+  const houses = gardenFronts();
+  for (const { front, along, out, kind, height, width } of plan.gardens) {
+    if (kind !== "shrub") continue;
+    const { frame, side } = houses.find((h) => h.house.id === front)!;
+    const [x, z] = toWorld(frame, along, side * out);
+    for (let i = 0; i < 8; i++) {
+      const t = 0.18 + 0.7 * rng(),
+        a = i * 2.4;
+      const r = width * 0.38 * Math.sqrt(1 - t * t);
+      plants.cover(
+        new Vector3(
+          x + r * Math.cos(a),
+          0.06 + height * 0.84 * t,
+          z + r * Math.sin(a),
+        ),
+        new Vector3(0.14, 0.14 + rng() * 0.12, 0.14),
+      );
+    }
+  }
+  // Scatter over the two existing beds, well back from the private door.
+  for (const { planting: p, height } of beds) {
+    const [start, end] = p.along;
+    for (let a = start + 0.18; a < end - 0.17; a += 0.26 + rng() * 0.16) {
+      const [x, z] = toWorld(axis, a, p.across + 0.08 * rng() - 0.04);
+      plants.cover(
+        new Vector3(x, height - 0.05, z),
+        new Vector3(0.21, 0.19 + rng() * 0.25, 0.21),
+      );
+    }
+  }
+  const parts = [plants.takeGeometry()];
+  // IMG_2678 and IMG_2193. Only these two patio sides belong to MP2.
+  for (const side of patios.sides.filter((s) =>
+    /^middle-pool-(south|east)-/.test(s.id),
+  )) {
+    const [p, q] = side.front;
+    const f = frameFrom(p as P2, [q[0] - p[0], q[1] - p[1]]);
+    const world = ([a, c]: number[]) =>
+      toWorld(f, a, "mirror" in side && side.mirror ? -c : c);
+    for (const h of side.hedges) {
+      const [x, z] = world(h.from),
+        [u, v] = world(h.to);
+      const length = Math.hypot(u - x, v - z);
+      plants.hedge(new Vector3(), length, false, true, true);
+      parts.push(
+        plants
+          .takeGeometry()
+          .scale(1, 1, (h.depth - 0.085) / 0.46)
+          .rotateY(-Math.atan2(v - z, u - x))
+          .translate((x + u) / 2, h.height + side.level - 0.315, (z + v) / 2),
+      );
+    }
+  }
+  return parts;
+}
+
+// Low green bank beneath the opposite sills, not another run of tall
+// climbers. Compress the kit tufts across the lane to fit the wall joint.
+function verge() {
+  const plants = new Planting(2666),
+    rng = mulberry32(2335);
+  const { frame: f, length } = border;
+  for (let a = 0.16; a < length - 0.11; a += 0.18 + 0.1 * rng()) {
+    const h = 0.21 + 0.29 * rng() + 0.24 * Math.max(0, Math.sin(1.84 * a));
+    plants.cover(new Vector3(a, 0.067, 0), new Vector3(0.19, h, 0.16));
+  }
+  return plants
+    .takeGeometry()
+    .scale(1, 1, 0.5)
+    .rotateY(-Math.atan2(f.az, f.ax))
+    .translate(f.ox + f.cx * 0.063, 0, f.oz + f.cz * 0.063);
+}
 
 // Second leaders growing from the reviewed stems. Bend the entire kit
 // spray, including its twigs, so the leaves stay on the wood. Spread is
@@ -64,7 +143,44 @@ export function canopy(garden: Group) {
       i += 6;
     }
     g.computeVertexNormals();
+    // Gather small, overlapping flower heads around actual twig tips instead
+    // of colouring every branch alike. The paired leaves begin at vertex 0.
+    // The long canes stay visible below each crown.
     parts.push(g);
+    const blooms = new Planting(Math.floor(rng() * 1e6));
+    for (const t of [0.54, 0.72, 0.86, 0.96]) {
+      if (rng() < 0.15) continue;
+      let pick = 0,
+        best = Infinity;
+      for (let i = 0; i < p.count; i += 3) {
+        const err = Math.abs(p.getY(i) - (root + t * height));
+        if (err < best && color.getY(i) > color.getX(i)) {
+          best = err;
+          pick = i;
+        }
+      }
+      const centre = new Vector3().fromBufferAttribute(p, pick);
+      blooms.cover(
+        centre,
+        new Vector3(0.145 + rng() * 0.13, 0.11 + rng() * 0.135, 0.14),
+      );
+    }
+    const crown = blooms.takeGeometry();
+    const { position: v, color: c } = crown.attributes;
+    for (let i = 0; i < v.count; i += 6) {
+      const patch =
+        Math.sin(phase + v.getX(i) * 6) +
+        Math.sin(v.getZ(i) * 4 - v.getY(i) * 7);
+      if (
+        v.getY(i) < 1.94 ||
+        patch < -0.35 ||
+        rng() > flowers * (1 + 0.55 * patch)
+      )
+        continue;
+      const tint = rng() > 0.57 ? rose : pink;
+      for (let j = i; j < i + 6; j++) c.setXYZ(j, tint.r, tint.g, tint.b);
+    }
+    parts.push(crown);
   }
 
   const houses = gardenFronts();
@@ -110,51 +226,53 @@ export function canopy(garden: Group) {
       new Vector3(x, benchPlants.soil + radius * 0.53, z),
       new Vector3(radius, radius * 0.74, radius),
     );
+  const red = new Color(0xe03236);
   const tips = kit.takeGeometry();
   const { position, color } = tips.attributes;
   for (let i = 0; i < position.count; i += 6) {
-    if (
-      rng() > (position.getY(i) > 2 && position.getX(i) < -124 ? 0.24 : 0.045)
-    )
-      continue;
-    for (let j = i; j < i + 6; j++) color.setXYZ(j, pink.r, pink.g, pink.b);
+    const high = position.getY(i) > 2;
+    const cluster =
+      Math.cos(29 * position.getX(i)) + Math.cos(20 * position.getZ(i));
+    if (high ? rng() > 0.24 : cluster < 0.74 || rng() > 0.66) continue;
+    const flower = high ? pink : red;
+    for (let j = i; j < i + 6; j++)
+      color.setXYZ(j, flower.r, flower.g, flower.b);
   }
-  parts.push(tips);
+  parts.push(tips, verge(), ...gardenLeaves());
   // Same material, shadows and teardown as the garden's original leaves.
   leaves.geometry = mergeGeometries(parts);
   for (const g of parts) g.dispose();
 }
 
 // IMG_2334/2671/2666. The old bed was on the pool side of the arch.
-// Beyond it the wall meets the tiles. Infer only short fans of strap
-// leaves at the joint, skipping the two glazed bays and the doorway.
+// Keep strap leaves inside the inferred cream edge beyond the gate.
+// Alternate the heights and leave low stretches beneath the sills.
 // Even a bent tip stays within the existing 230 mm centre clearance.
 export function laneEdge(leaves: MeshBuilder) {
   const rng = mulberry32(2334);
   for (const [start, end] of [
-    [3.68, 4.02],
-    [5.6, 6.8],
-    [8.9, 9.72],
+    [3.91, 4.72],
+    [5.25, 7.18],
+    [8.18, 9.87],
     [10.38, 11.08],
   ]) {
     for (let along = start; along < end; along += 0.09 + rng() * 0.09) {
-      const s = sections.find((s) => along <= s.b)!;
-      const edge = s.l + ((s.r - s.l) * (along - s.a)) / (s.b - s.a);
+      const root = 0.038 + rng() * 0.026;
       const height = 0.22 + rng() * 0.27;
       for (let i = 0; i < 19; i++) {
         const angle = i * 2.4;
-        const reach = 0.035 + rng() * 0.15,
+        const reach = 0.042 + rng() * 0.11,
           bend = 0.22 * Math.cos(angle);
         const h = height * (0.57 + 0.43 * rng()),
           w = 0.009 + rng() * 0.009;
         leaves.seed = 0.18 + rng() * 0.62;
         const p = (t: number, width: number): V3 => {
           const [x, z] = toWorld(
-            axis,
-            along + bend * t + width,
-            edge + 0.009 + reach * t * t,
+            border.frame,
+            along - 3.8 + bend * t + width,
+            root + reach * t * t,
           );
-          return [x, h * t * (2.4 - 1.62 * t) - 0.003, z];
+          return [x, h * t * (2.4 - 1.62 * t) + 0.067, z];
         };
         leaves.quad(p(0, -0.002), p(0, 0.002), p(0.58, w), p(0.58, -w));
         leaves.quad(p(0.58, -w), p(0.58, w), p(1, 0.001), p(1, -0.001));
