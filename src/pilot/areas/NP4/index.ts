@@ -105,11 +105,7 @@ export function buildIsabelGate(M: Mats): Group {
   block(iron, gate, [0, 0.014], [-1.45, -1.05], [1.58, 1.78]); // the small dark plate; its lettering is not legible
 
   // Red tile threshold across the opening.
-  block(gravel, gate, [0, W], [-0.09, 0.09], [-0.02, 0.027]);
-  for (let i = 0; i < 5; i++) {
-    const s = W * i / 5;
-    block(clay, gate, [s + 0.003, s + W / 5 - 0.003], [-0.09, 0.09], [0.027, 0.034]);
-  }
+  block(clay, gate, [0, W], [-0.09, 0.09], [-0.02, 0.034]);
 
   // Both leaves: a square frame, close bars and scrolls at half height.
   for (const k of [0, 1]) {

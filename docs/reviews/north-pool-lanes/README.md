@@ -13,7 +13,7 @@ Scope runs from the pool-side edge of tun-005 through the alley gate to the ston
 | Category | NP3 alley | NP4 Isabel |
 | --- | --- | --- |
 | House fronts | Built. Four existing shuttered cages retained. Added white sill feet, joints and ringwork. The west steps ended at blank plaster. The new closed shuttered doorway above them is inferred. | Built. Kept #802's patio shutters and bays and the nearer generated windows. Inferred a terrace on the blank end of part4 and a gallery opposite the lane. The two closed doors, grilles, upper shutters and balcony are typical layouts. |
-| Ground | Built. Existing graded tiles, aggregate and apron retained. Added joint and cover detail. | Built. Stone and soil retained. Red threshold joints and low white edging inferred. The existing paving ends where the crossing returns to the wider terrain. |
+| Ground | Built. Existing graded tiles, aggregate and apron retained. Added joint and cover detail. | Built. Stone and soil retained. Stone closes the short return beside the unchanged red threshold. Low white edging inferred. The existing paving ends where the crossing returns to the wider terrain. |
 | Levels | Built. No change to the survey profile or steps. The new threshold sits on the upper tread. | Built. The same level lane and patio steps remain. The side passage keeps its own rise. |
 | Boundaries | Built. Green gate leaves stay open and the white head and notices remain in their reviewed locations. | Built. The new garden edging follows the hedge. White skirting follows the house setbacks and breaks at the passage and doors. Both iron leaves remain folded back. |
 | Covered passages | Built by adjacent work. The northern arch, drain and side landings are outside NP3. | Built by adjacent work. Kept tun-007 and its two returns clear. |
@@ -33,7 +33,7 @@ Start on X3C, then use the following local paths on main and on the branch. Thes
 | NP8 · `-183.551,7.561,294,-12` | 3165, west edge | Two tile slabs against blank plaster | Four tiles per course, shaded shuttered landing behind the branch |
 | NP8 · `-185.435,4.493,149,-42`, eye 0.68 m above grade | 3164 | Graded clay and aggregate | Low view of the same clay and margin beneath the new sill feet |
 | NP9 · `-182.498,8.890,149,-31` | 3166–67 | Plain burgundy covers | Framed lids, lifting slots and apron |
-| NP10 · `-164.312,9.532,59,-10` | 2205, elevated | Plain red threshold and hedge foot | Tile joints, creeper at left shoulder, white edge behind open leaves |
+| NP10 · `-164.312,9.532,59,-10` | 2205, elevated | Plain red threshold and hedge foot | Stone return, creeper at left shoulder, white edge behind open leaves |
 | NP10 · `-150.911,1.351,59,-10` | Not photographed | Blank crossing wall | Door, iron balcony and hooded grille in the distance, turn into tun-007 clear |
 | NP10 · `-138.109,-6.465,239,-10` | Not photographed | Blank left return and soil strip | Terrace and bracket lamp on the left, hedge foot on the right, open view to the gate |
 
