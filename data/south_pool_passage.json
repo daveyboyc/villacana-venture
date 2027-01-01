@@ -8,6 +8,18 @@
   "arch": { "pier": 0.22, "spring": 2.05, "crown": 2.48, "thickness": 0.32 },
   "arcadeFinish": {
     "note": "Estimated stations from the existing Dalí mouth toward the gate. IMG_2639 and IMG_2983 bracket the pale leaves and recessed timber door. IMG_2640 and IMG_2980 show the woody climber on the same side of both court arches with a low white bed and stepped pier bands. IMG_2641 and IMG_2979 show paired darker beds ending before the gate. IMG_2639 and IMG_2979 each show one narrow arched reveal and clay sill on opposite walls. Pendants hang on the centreline in the two covered bays. No surveyed dimensions or change of footprint.",
+    "court": {
+      "note": "IMG_2640 and IMG_2980 face opposite shutter galleries above the arches. IMG_2981 and IMG_2982 show the slotted strip, clipped returns, 57 on the left and 55 on the right looking down the side lane. IMG_2641 locates the stacked street tiles. Estimated on the existing registry courtyard edges, using metres along each edge from its first vertex. Receding bays and bedding rhythm inferred. No change to private access.",
+      "drain": [9.1, 11.3, -1.13],
+      "galleries": [[11, 12], [18, 17]],
+      "return": [14, 15],
+      "sideFronts": [
+        {"edge": [8, 7], "number": "57", "door": 1.18, "window": 2.77, "lamp": 3.73},
+        {"edge": [21, 0], "number": "55", "door": 1.08, "window": 2.65, "lamp": 3.54}
+      ],
+      "end": [4, 3],
+      "streetTile": 19.27
+    },
     "reveals": [{"station": 5.33, "side": 1, "sill": 1.04}, {"station": 15.94, "side": -1, "sill": 1.21}],
     "pendants": [3.4, 17],
     "beds": [
@@ -22,6 +34,8 @@
   "evidence": [
     "IMG_2979.jpg",
     "IMG_2980.jpg",
+    "IMG_2981.jpg",
+    "IMG_2982.jpg",
     "IMG_2983.jpg",
     "IMG_2283.jpg",
     "IMG_2294.jpg",

@@ -5,8 +5,7 @@ import { seeded } from "../../../clipped-plants";
 import type { Skeleton, Vec2 } from "../../../types";
 import { MeshBuilder } from "../../util/mesh";
 import { rod, xyz } from "../W1/forms";
-import { finishes } from "./frontKit";
-import { frontEdge } from "./fronts";
+import { finishes, frontEdge, type FrontKit } from "./frontKit";
 
 type Plant = {
   id: string; kind: string; building: string; edge: number; s: [number, number];
@@ -208,6 +207,58 @@ function vine(p: Plant, sign: number, slabs: Slab[], seed: number): T.Group {
   let i = 0;
   return group.add(leafy(null, spots.length, rng, () => spots[i++], p.flower, 0.42, 1.05));
 }
+// IMG_2640, 2980–2982. Clipped returns at the drain and clumps rising
+// along the window beds. One instanced coat for the whole private spur.
+export function courtPlanting(frames: T.Matrix4[], end: T.Matrix4, kit: FrontKit) {
+  const rng = seeded(2982), spots: Point[] = [];
+  for (const frame of frames) {
+    kit.on(frame);
+    // Each origin is the inner corner of the mapped return. Leave the
+    // door jamb and the slotted strip in front of the bed exposed.
+    kit.box("white", [-0.67, 0.39], [-0.065, 0.2], [-0.49, 0.74]);
+    kit.box("dark", [-0.61, 0.33], [0.2, 0.207], [-0.43, 0.68]);
+    function bush(x: number, z: number, a: number, b: number, h: number, square = false) {
+      const y = 0.19;
+      const core = square
+        ? new T.BoxGeometry(a * 1.76, h * 0.81, b * 1.76)
+        : new T.SphereGeometry(1, 10, 6).scale(a * 0.86, h * 0.48, b * 0.86);
+      core.translate(x, y + h * 0.49, z);
+      kit.put("dark", core);
+      const count = Math.round(540 * (a * b + h * (a + b)));
+      for (let i = 0; i < count; i++) {
+        const t = rng() * 2 * Math.PI, v = rng() * 1.92 - 0.92;
+        const r = Math.sqrt(1 - v * v);
+        const n = new T.Vector3(Math.cos(t) * r, v, Math.sin(t) * r);
+        const p = n.clone();
+        if (square) p.divideScalar(Math.max(Math.abs(p.x), Math.abs(p.y), Math.abs(p.z)));
+        p.set(x + p.x * a, y + (p.y + 1) * h / 2, z + p.z * b);
+        spots.push({ at: p.applyMatrix4(frame), n: n.transformDirection(frame) });
+      }
+    }
+    bush(-0.14, 0.11, 0.48, 0.56, 0.79, true);
+    for (let i = 0; i < 7; i++) bush(2.14 + i * 0.6, 0.29, 0.34, 0.26, [0.41, 0.62, 0.75, 1.83, 1.58, 1.04, 0.83][i]);
+  }
+  let i = 0;
+  const group = leafy(null, spots.length, rng, () => spots[i++], undefined, 0, 1.38, true);
+  // IMG_2982 has a flowering stem trained up the left of the far arch.
+  // The sparse branch and pink clusters stay on the closed end wall.
+  kit.on(end);
+  const stem = (t: number) => new T.Vector3(0.53 + 2.67 * t ** 3, 3.09 * (1 - (1 - t) ** 3), 0.59);
+  for (let j = 0; j < 12; j++) {
+    const a = stem(j / 12), b = stem((j + 1) / 12);
+    const branch = new T.CylinderGeometry(0.037, 0.042, a.distanceTo(b) + 0.012, 6);
+    branch.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), b.clone().sub(a).normalize()));
+    kit.put("timber", branch.translate(...a.lerp(b, 0.5).toArray()));
+  }
+  group.add(leafy(null, 1450, rng, () => {
+    const t = 0.36 + rng() * 0.64, n = new T.Vector3(rng() - 0.5, rng() - 0.5, rng() - 0.25).normalize();
+    const at = stem(t).addScaledVector(n, 0.13 + 0.11 * Math.sin(32 * t));
+    return { at: at.applyMatrix4(end), n: n.transformDirection(end) };
+  }, "#b53776", 0.24, 1.62));
+  group.name = "jorge-court-planting";
+  return group;
+}
+
 /** Clipped hedges, shrubs, climbers, the big candelabra cactus and the white planters against the fronts. */
 export function frontPlanting(map: Skeleton, ground: (x: number, z: number) => number): T.Group {
   const all = new T.Group();
@@ -230,8 +281,8 @@ export function frontPlanting(map: Skeleton, ground: (x: number, z: number) => n
       const [a, b] = p.out as [number, number], along = length >= b - a;
       out = (a + b) / 2;
       if (p.kind === "hedge") {
-        // Gate setbacks are in the data so the collision and leaf runs agree.
-        const depth = b - a, gate = p.id === "west-gate-hedge-sea" || p.id === "west-gate-hedge-north";
+        // Continue the gate leaf onto the terrace hedges in IMG_2645 and 3033.
+        const depth = b - a, gate = p.id.startsWith("west-");
         o = new T.Group().add(along ? clipped(length, depth, p.height, seed, gate) : clipped(depth, length, p.height, seed, gate));
         if (!along) o.children[0].rotation.y = Math.PI / 2;
       } else

@@ -2180,6 +2180,85 @@
      "IMG_2983.jpg": "Looking to parking, the pendant sits over the flower panel and pale leaves resume beyond the left door. The threshold mat, house markings and tree-filled distance remain underrepresented."
     }
    }
+  },
+  {
+   "id": "l3-625-west-court",
+   "feature": "south_pool_passage.json:south-pool-dali-passage",
+   "scope": "afterlight-detail",
+   "builderSession": "south-west-0103",
+   "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+   "status": "awaiting-field-correction",
+   "correctionRequest": "south-pool-arcade-margins",
+   "basis": "IMG_2640 and IMG_2980 face opposite shutter galleries above the arches. IMG_2981 and IMG_2982 show the slotted strip, clipped returns, 57 on the left and 55 on the right looking down the side lane. IMG_2641 locates the stacked street tiles. Estimated on the existing registry courtyard edges, using metres along each edge from its first vertex. Receding bays and bedding rhythm inferred. No change to private access.",
+   "comparison": "390×844 Performance at midday. In both directions the slotted red strip stays on the 55–57 side of the middle flower (IMG_2640/2980), and the brown louvres rise above each existing vine. The new view across the strip reads as tiled between clipped beds, lanterns and barred windows (IMG_2981/2982). The near side is wider than the photo suggests and the far arch is intentionally blind. The right return carries 63 above the arched door (IMG_2640). Inside the gate the stacked Jorge plate is on the right as in IMG_2641. The covered doors, light, inlays and low planting remain visible in reverse (IMG_2639, 2979 and 2983). The ramp and exterior openings in IMG_2283, 2294, 2295, 2642 and 2645 remain the existing context. These are appearance comparisons only.",
+   "limitations": "Unsolved court. Drain extent, shutter divisions, recess depths, plants and door stations estimated. Further shutter bays and planting intervals inferred from IMG_2982. The distant arch is a blind reveal. No claim about onward access, private interiors, grade or survey accuracy.",
+   "was": "40102960c3f5e7290b14a630f3a02dca73613c934c4cad11ece089ecfc6074ab",
+   "now": "ae705566b0152f1ab5b19c52857d76013abceb3a00f5f3ec0088deabe7035f49",
+   "modelDigest": "df9c904f4b303e1a44d3e9c5d9e1a7cfb23c3a6f24acca1e1aabe42e8ddf8997",
+   "sources": {
+    "IMG_2283.jpg": {
+     "pixels": "dbd9ff634fced54e00890f623fd23a9da1e129142855a67d07ea76a97b442a11"
+    },
+    "IMG_2294.jpg": {
+     "pixels": "317b028111e76ef28dd73b5227c4b9f1634f5ab08c8fc8314738c9d7eddaa58f"
+    },
+    "IMG_2295.jpg": {
+     "pixels": "18208365bf0412d5f42da05f6288c44ae261a6a497f02ac938362965a03bf21f"
+    },
+    "IMG_2639.jpg": {
+     "pixels": "9a2de44cc5b642eb770754db5fe44c113ef794df8ba8441d129923b5a3793c02"
+    },
+    "IMG_2640.jpg": {
+     "pixels": "84258df92e38372d794258b4784eb1040dde974266032d1e30277485de2d9bdc"
+    },
+    "IMG_2641.jpg": {
+     "pixels": "01f02b590ddb19784aaa2a3df3b8cc18d2a5aa17381d47cdc1a7f971c93cb2be"
+    },
+    "IMG_2642.jpg": {
+     "pixels": "e16093484f017742666ef21bfbe6c73a78e973d1a9a41d6e981e9cb47ff88a95"
+    },
+    "IMG_2645.jpg": {
+     "pixels": "b560cd216072326eca93757376926612ac3708a2a99ed52ff03477c3b5a8d6a6"
+    },
+    "IMG_2979.jpg": {
+     "pixels": "95e5ebe0e28cb72988bd2af4732675c633a5bd16056e5f50546ebf8629e44935"
+    },
+    "IMG_2980.jpg": {
+     "pixels": "8add059e829039c2ab5813c3e7213a2cb30b2313dbde3900889daaa323f62059"
+    },
+    "IMG_2981.jpg": {
+     "pixels": "18e1eb0a8895542f40c53c57444b5206ab73e00a2c50d287c8cd411267e6ef6f"
+    },
+    "IMG_2982.jpg": {
+     "pixels": "82b84882cdb8ed08bcd793a257f2917f82e25b5322b78f8e9b9709d2bf700079"
+    },
+    "IMG_2983.jpg": {
+     "pixels": "301a18852a7c8a27c5aa6ad9f2f7aeea47d5e41e017de7e01e72b11fdb9ae07e"
+    }
+   },
+   "openFindings": [],
+   "reviewer": {
+    "session": "6b350301-f4f4-83eb-90e9-fca1d8ea9153",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2027-01-01",
+    "packetDigest": "2cf300d484b2fdf3afe7984d43260911c4b45536284b23aabd4fe30fdadcf37e",
+    "checks": {
+     "IMG_2283.jpg": "The flared white kerbs and scored ramp foot lead to the same arch sequence. The exterior screen is plainer, with little of the deep planting and tree shade. The court widths are hidden.",
+     "IMG_2294.jpg": "The flags meet the clay floor at the shaded mouth, with the lawn visible through both bays. Paired exterior lanterns and mixed blue and pink border planting are missing here.",
+     "IMG_2295.jpg": "The dark upper band and arch line up over the approach. The outer roof tiles, stepped trim and trained vine are much less developed. This angle cannot fix the inner galleries.",
+     "IMG_2639.jpg": "The Dalí bay retains the right timber leaf, pendant, pale bed ends and pebble square before the court. The mat and small notices remain indistinct.",
+     "IMG_2640.jpg": "Lawnwards the drain runs left of the middle flower, opposite door 63 under the short balcony. The new louvres sit above the climbing branch. The actual vine spreads farther across the soffit.",
+     "IMG_2641.jpg": "I can read 67 then 39 over CALLE / DE / JORGE inside the right gate wall. The low planting and grille still frame the flags. Tile spacing and the small service hatch are approximate.",
+     "IMG_2642.jpg": "The grille, clipped sides and flag fan still open toward the cactus and lawn. The pool glass visible at left is missing. This view does not establish the court stations.",
+     "IMG_2645.jpg": "The padded seat now stands on paving beside the west return and the gate approach retains its hedge, lamps and notice. The photo crops the pad, so its full rectangle, red grid and border are inferred.",
+     "IMG_2979.jpg": "Returning through the grille I see the raised left door, right reveal, pendant and first inset before the court. The modeled clay has a stronger red and less reflected light.",
+     "IMG_2980.jpg": "In reverse the slot strip and clipped bed are on the right of the flower, below a vine rising at right. Shutters cover the upper wall. The photo only shows part of their height.",
+     "IMG_2981.jpg": "57 is left of the arched door with a barred window, lantern and low white edging beyond. The drain crosses the mouth. The planting lacks the striped, long leaves and the door lacks its small grille.",
+     "IMG_2982.jpg": "55 faces 57 across the patterned spur. The new end shutters, roof and flowering arch follow the sightline. The model is wider and sparser, with a blind arch where the photo shows light beyond. No onward access inferred.",
+     "IMG_2983.jpg": "The return keeps the pendant above the inlay, left door and pale plants at the ramp. The distant parking hedge, tree cover and wall markings are sparse or absent."
+    }
+   }
   }
  ]
 }
