@@ -1,3 +1,4 @@
+import { Details, pierLantern } from "./gregorio-detail";
 import * as THREE from "three";
 import data from "../data/gregorio_surroundings.json";
 import { barrierRings } from "./boundaries";
@@ -39,7 +40,7 @@ function greySettsTexture(): THREE.CanvasTexture {
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = size;
   const g = canvas.getContext("2d")!;
-  g.fillStyle = "#8a8a85";
+  g.fillStyle = "#696964";
   g.fillRect(0, 0, size, size);
   const rows = 16, cols = 8;
   const rh = size / rows, cw = size / cols;
@@ -48,9 +49,22 @@ function greySettsTexture(): THREE.CanvasTexture {
     const off = (r % 2) * (cw * 0.5);
     for (let c = -1; c <= cols; c++) {
       g.fillStyle = tones[Math.floor(hash(r * 13 + c, c * 7) * tones.length)];
-      g.fillRect(c * cw + off + 1.5, r * rh + 1.5, cw - 3, rh - 3);
+      const x = c * cw + off, y = r * rh;
+      g.beginPath();
+      g.roundRect(x + 1, y + 1, cw - 2, rh - 2, 3);
+      g.fill();
+      g.fillStyle = "rgba(255,255,239,.36)";
+      g.fillRect(x + 4, y + 1, cw - 8, 1.5);
+      g.fillStyle = "rgba(42,36,30,.24)";
+      g.fillRect(x + 3, y + rh - 3, cw - 6, 2);
     }
   }
+  const pixels = g.getImageData(0, 0, size, size);
+  for (let i = 0; i < pixels.data.length; i += 4) {
+    const noise = (hash(i, 19) - 0.5) * 34;
+    for (let j = 0; j < 3; j++) pixels.data[i + j] += noise;
+  }
+  g.putImageData(pixels, 0, 0);
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
@@ -108,7 +122,7 @@ function brickCopingTexture(): THREE.CanvasTexture {
   const g = canvas.getContext("2d")!;
   g.fillStyle = "#c9bca8";
   g.fillRect(0, 0, size, size);
-  const cols = 12;
+  const cols = 8;
   const cw = size / cols;
   const tones = ["#9d513b", "#ad5b42", "#8e4834", "#a4563e"];
   for (let c = 0; c < cols; c++) {
@@ -143,9 +157,9 @@ function monumentSignTexture(lines: string[]): THREE.CanvasTexture {
   g.font = "700 44px Georgia, serif";
   g.fillText(lines[0] ?? "BAR", 256, 108);
   g.font = "700 46px Georgia, serif";
-  g.fillText(lines[1] ?? "RESTAURANTE", 256, 192);
+  g.fillText(lines[1] ?? "RESTAURANTE", 256, 192, 407);
   g.font = "700 54px Georgia, serif";
-  g.fillText(lines[2] ?? "GREGORIO", 256, 276);
+  g.fillText(lines[2] ?? "GREGORIO", 256, 276, 408);
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 8;
@@ -192,6 +206,9 @@ function addRetainingWall(
   depthBelow = 0.75,
 ): void {
   const copingH = 0.10, copingOver = 0.03;
+  // Offset the two sides through the same mitre at every internal corner.
+  const edges = ribbon(points, 2);
+  let distance = 0;
   for (let i = 0; i < points.length - 1; i++) {
     const a = points[i], b = points[i + 1];
     const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
@@ -200,21 +217,24 @@ function addRetainingWall(
     const y0 = topY(i), y1 = topY(i + 1);
     const base0 = Math.min(siteY(a[0], a[1]), y0 - 0.5) - depthBelow;
     const base1 = Math.min(siteY(b[0], b[1]), y1 - 0.5) - depthBelow;
-    const start = i === 0 ? 0 : -thickness / 2;
-    const end = i === points.length - 2 ? len : len + thickness / 2;
-
     const makeRibbonGeo = (bottomA: number, bottomB: number, topA: number, topB: number, w: number) => {
       const s = new THREE.Shape();
-      s.moveTo(start, bottomA);
-      s.lineTo(end, bottomB);
-      s.lineTo(end, topB);
-      s.lineTo(start, topA);
+      s.moveTo(0, bottomA);
+      s.lineTo(len, bottomB);
+      s.lineTo(len, topB);
+      s.lineTo(0, topA);
       s.closePath();
       const geo = new THREE.ExtrudeGeometry(s, { depth: w, bevelEnabled: false });
-      const coords = geo.getAttribute("position");
-      for (let k = 0; k < coords.count; k++) {
-        const along = coords.getX(k), across = coords.getZ(k) - w / 2;
-        coords.setXYZ(k, a[0] + dx * along - dz * across, coords.getY(k), a[1] + dz * along + dx * across);
+      const { position, uv, normal } = geo.attributes;
+      for (let k = 0; k < position.count; k++) {
+        const along = position.getX(k), across = position.getZ(k) - w / 2;
+        const j = along < len / 2 ? i : i + 1;
+        const [x, z] = points[j], edge = edges[j];
+        // polylineRibbon can start on either side of the centreline.
+        const sign = Math.sign(dx * (edge[1] - z) - dz * (edge[0] - x));
+        position.setXYZ(k, x + sign * across * (edge[0] - x), position.getY(k), z + sign * across * (edge[1] - z));
+        const end = Math.abs(normal.getX(k)) > 0.8, top = Math.abs(normal.getY(k)) > 0.8;
+        uv.setXY(k, end ? across : distance + along, top ? across + 0.45 : position.getY(k));
       }
       geo.computeVertexNormals();
       return geo;
@@ -229,24 +249,27 @@ function addRetainingWall(
     coping.name = `${name}-coping`;
     coping.castShadow = coping.receiveShadow = true;
     parent.add(coping);
+    distance += len;
   }
 }
 
-function addLantern(parent: THREE.Object3D, x: number, y: number, z: number, ironMat: THREE.Material, glassMat: THREE.Material, name: string): void {
-  const g = new THREE.Group();
-  g.name = name;
-  g.position.set(x, y, z);
-  const put = (w: number, h: number, d: number, py: number, mat: THREE.Material) => {
-    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
-    m.position.y = py;
-    m.castShadow = true;
-    g.add(m);
-  };
-  put(0.14, 0.05, 0.14, 0.025, ironMat);
-  put(0.15, 0.22, 0.15, 0.16, glassMat);
-  put(0.22, 0.06, 0.22, 0.29, ironMat);
-  put(0.08, 0.07, 0.08, 0.35, ironMat);
-  parent.add(g);
+// Project the estimated lamp centre onto the surveyed run, using the
+// same linear top as the coping instead of a second sample of the DEM.
+function wallLamp(parent: THREE.Group, name: string, at: Vec2, points: Vec2[], height: (i: number) => number) {
+  const pos = new THREE.Vector2(...at);
+  let best = Infinity;
+  const foot = new THREE.Vector3();
+  for (let i = 1; i < points.length; i++) {
+    const a = new THREE.Vector2(...points[i - 1]);
+    const v = new THREE.Vector2(...points[i]).sub(a);
+    const t = THREE.MathUtils.clamp(pos.clone().sub(a).dot(v) / v.lengthSq(), 0, 1);
+    const q = a.addScaledVector(v, t);
+    if (q.distanceTo(pos) < best) {
+      best = q.distanceTo(pos);
+      foot.set(q.x, THREE.MathUtils.lerp(height(i - 1), height(i), t), q.y);
+    }
+  }
+  pierLantern(parent, name, foot.toArray());
 }
 
 /**
@@ -263,14 +286,13 @@ export function addGregorioSurroundings(scene: THREE.Scene, plant = addSprites):
   group.userData.structural = true;
   scene.add(group);
 
-  const settsMat = new THREE.MeshStandardMaterial({ map: greySettsTexture(), color: "#b4b2ad", roughness: 0.9 });
+  const settsMat = new THREE.MeshStandardMaterial({ map: greySettsTexture(), color: "#e4e4e2", roughness: 0.9 });
   const asphaltMat = new THREE.MeshStandardMaterial({ color: "#7f8384", roughness: 0.94 });
   const lawnMat = new THREE.MeshStandardMaterial({ color: "#6d834f", map: surfaceTexture("turf"), roughness: 0.96 });
   const stoneMat = new THREE.MeshStandardMaterial({ map: sandstoneTexture(), roughness: 0.93 });
   const copingMat = new THREE.MeshStandardMaterial({ map: brickCopingTexture(), roughness: 0.88 });
   const whiteWallMat = plasterMaterial("#f4f2ec");
   const ironMat = new THREE.MeshStandardMaterial({ color: "#262523", roughness: 0.55 });
-  const lampGlassMat = new THREE.MeshStandardMaterial({ color: "#f6ecd2", roughness: 0.3 });
 
   const tileMap = photoTexture("roof-tiles").clone();
   const tileNorm = photoTexture("roof-tiles", true).clone();
@@ -305,7 +327,7 @@ export function addGregorioSurroundings(scene: THREE.Scene, plant = addSprites):
     for (let s = 0; s < steps; s++) {
       const t = (s + 0.5) / steps;
       const kx = a[0] + (b[0] - a[0]) * t, kz = a[1] + (b[1] - a[1]) * t;
-      const kerb = new THREE.Mesh(new THREE.BoxGeometry(stepLen - 0.02, 0.14, 0.16), blockIdx++ % 2 ? kerbWhiteMat : yellowMat);
+      const kerb = new THREE.Mesh(new THREE.BoxGeometry(stepLen - 0.006, 0.30, 0.16).translate(0, -0.08, 0), blockIdx++ % 2 ? kerbWhiteMat : yellowMat);
       kerb.position.set(kx, siteY(kx, kz) + ROAD + 0.05, kz);
       kerb.rotation.y = yaw;
       kerb.castShadow = kerb.receiveShadow = true;
@@ -334,10 +356,11 @@ export function addGregorioSurroundings(scene: THREE.Scene, plant = addSprites):
   // SW stone-and-brick retaining wall along Calle Loira curving up the SW side of the driveway.
   const swPts = data.swRetainingWall.points as Vec2[];
   const swClear = data.swRetainingWall.topClearance;
+  const swTop = (i: number) => Math.max(siteY(swPts[i][0], swPts[i][1]) + ROAD + swClear[i], swMinY + 0.16);
   addRetainingWall(
     group,
     swPts,
-    (i) => Math.max(siteY(swPts[i][0], swPts[i][1]) + ROAD + swClear[i], swMinY + 0.16),
+    swTop,
     data.swRetainingWall.thickness,
     stoneMat,
     copingMat,
@@ -427,6 +450,17 @@ export function addGregorioSurroundings(scene: THREE.Scene, plant = addSprites):
   const elecBox = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.48, 0.12), whiteWallMat);
   elecBox.position.set(0, epH - 0.36, ep.size / 2 + 0.04);
   pierGroup.add(elecBox);
+  const fittings = new Details();
+  const front = ep.size / 2, panelY = epH - 0.36;
+  fittings.box([0.385, 0.445, 0.012], [0, panelY, front + 0.105], 0x827f74);
+  fittings.box([0.372, 0.432, 0.015], [0, panelY, front + 0.115], 0xf8f7f2);
+  fittings.box([0.055, 0.09, 0.02], [0.138, panelY, front + 0.127], 0x555558);
+  for (const y of [-0.145, 0.145])
+    fittings.box([0.025, 0.05, 0.025], [-0.191, panelY + y, front + 0.105], 0x999a99);
+  // Blue and white service plate on the side. Text unreadable in the gallery.
+  fittings.box([0.02, 0.245, 0.33], [-front, panelY, 0], 0x2d5889);
+  fittings.box([0.02, 0.19, 0.275], [-front - 0.006, panelY, 0], 0xfffdf2);
+  fittings.finish(pierGroup, "gregorio-pier-fittings");
 
   // Stepped lower sandstone-and-brick return wall toward Calle de la Luz + white concrete drainage kerb.
   const retPts: Vec2[] = [ep.at as Vec2, ep.returnTo as Vec2];
@@ -443,10 +477,11 @@ export function addGregorioSurroundings(scene: THREE.Scene, plant = addSprites):
 
   // Curved sandstone-and-brick retaining wall along the driveway side of the NE lawn island.
   const neDwPts = data.neLawnIsland.drivewayWall.points as Vec2[];
+  const neTop = (i: number) => siteY(...neDwPts[i]) + ROAD + data.neLawnIsland.drivewayWall.height;
   addRetainingWall(
     group,
     neDwPts,
-    (i) => siteY(neDwPts[i][0], neDwPts[i][1]) + ROAD + data.neLawnIsland.drivewayWall.height,
+    neTop,
     data.neLawnIsland.drivewayWall.thickness,
     stoneMat,
     copingMat,
@@ -499,13 +534,13 @@ export function addGregorioSurroundings(scene: THREE.Scene, plant = addSprites):
   if (scene.userData.layoutOnly) return;
 
   for (const [lx, lz] of data.swRetainingWall.lanternAt as Vec2[]) {
-    addLantern(group, lx, Math.max(siteY(lx, lz) + ROAD + 0.92, swMinY + 0.16), lz, ironMat, lampGlassMat, "gregorio-sw-wall-lantern");
+    wallLamp(group, "gregorio-sw-wall-lantern", [lx, lz], swPts, swTop);
   }
   for (const [lx, lz] of data.neLawnIsland.drivewayWall.lanterns as Vec2[]) {
-    addLantern(group, lx, siteY(lx, lz) + ROAD + data.neLawnIsland.drivewayWall.height, lz, ironMat, lampGlassMat, "gregorio-ne-island-lantern");
+    wallLamp(group, "gregorio-ne-island-lantern", [lx, lz], neDwPts, neTop);
   }
   for (const [px, pz] of data.neForecourtWall.piers as Vec2[]) {
-    addLantern(group, px, siteY(px, pz) + ROAD + data.neForecourtWall.heightAboveForecourt + 0.18, pz, ironMat, lampGlassMat, "gregorio-ne-wall-lantern");
+    pierLantern(group, "gregorio-ne-wall-lantern", [px, siteY(px, pz) + ROAD + data.neForecourtWall.heightAboveForecourt + 0.175, pz]);
   }
 
   // Lush green border shrubs along the C. de la Luz white wall of the NE island (Street View d6974e13).
@@ -517,6 +552,7 @@ export function addGregorioSurroundings(scene: THREE.Scene, plant = addSprites):
       const t = (k + 0.5) / strip.count;
       const bx = x0 + (x1 - x0) * t, bz = z0 + (z1 - z0) * t;
       const bush = new THREE.Mesh(bushGeo, foliageMat);
+      bush.name = "gregorio-luz-hedge";
       bush.position.set(bx, siteY(bx, bz) + ROAD + strip.yOffset + 0.22, bz);
       bush.scale.set(1.1 + hash(k, bx) * 0.3, 0.72 + hash(bz, k) * 0.25, 1.05);
       bush.castShadow = bush.receiveShadow = true;

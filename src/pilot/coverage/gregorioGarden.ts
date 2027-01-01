@@ -1,0 +1,102 @@
+import * as T from "three";
+import { Details } from "../../gregorio-detail";
+import { Planting } from "../kit/planting";
+import { FrontKit, joinery } from "../kit/frontKit";
+import data from "../../../data/gregorio_surroundings.json";
+
+// Inferred trims live within the existing closed volumes. Keep them separate
+// from the meshes that define the monument and arrow's movement boundaries.
+function fittings(group: T.Group) {
+  const kit = new FrontKit();
+  for (const frame of group.getObjectsByProperty("name", "gregorio-ne-window")) {
+    kit.on(frame.matrixWorld);
+    for (const edge of [-0.86, 0.54]) {
+      joinery(kit, { s: [edge, edge + 0.32], foot: -0.66, spring: 0.66, crown: 0.66,
+        leaves: 1, kind: "shutters" }, 0.21, 0.065);
+    }
+  }
+  const shutters = kit.meshes("gregorio-shutters");
+  shutters.userData.confidence = "inferred";
+  group.add(shutters);
+
+  const d = new Details(), sign = data.monumentSign;
+  const h = sign.height, end = sign.width / 2 + 0.28;
+  for (const side of [-1, 1]) {
+    for (let i = 0; i <= 17; i++) {
+      const x = (end - 0.066) * (i / 8.5 - 1);
+      d.rod([x, h, side * 0.43], [x, h + 0.34, 0], 0.059, [0xb76a45, 0xce8557, 0xa9593b][i % 3]);
+    }
+    d.box([1.97, 0.032, 0.04], [0, h / 2 + 0.02 + side * 0.7, 0.225], 0xa86549);
+    for (const dy of [-0.11, 0.11]) {
+      const x = -sign.width / 2 - 0.58 + side * 0.25;
+      d.rod([x, 0.86 + dy, 0.238], [x, 0.86 + dy, 0.246], 0.012, 0x726b62);
+    }
+  }
+  d.rod([-end, h + 0.34, 0], [end, h + 0.34, 0], 0.078, 0xd48a5d);
+  d.finish(group, "gregorio-sign-trim").applyMatrix4(group.getObjectByName(sign.id)!.matrixWorld);
+
+  const { id, rest, pivot } = data.calleDeLaLuz.barrier;
+  const arm = group.getObjectByName(id)!;
+  const length = Math.hypot(rest[0] - pivot[0], rest[1] - pivot[1]);
+  for (const dx of [-0.077, 0.077]) for (const dz of [-0.077, 0.077])
+    d.rod([length + dx, 0, dz], [length + dx, 0.023, dz], 0.014, 0x635d58);
+  d.box([0.287, 0.69, 0.01], [-0.19, 0.46, -0.05], 0x736f66);
+  d.box([0.276, 0.679, 0.012], [-0.19, 0.46, -0.044], 0xedece7);
+  d.box([0.019, 0.091, 0.017], [-0.086, 0.52, -0.035], 0x454341);
+  d.finish(arm, "gregorio-barrier-fittings");
+}
+
+export function gardenAndFittings(group: T.Group, floors: T.Mesh[]) {
+  fittings(group);
+  const leaves = new Planting(640);
+  const leafMat = new T.MeshStandardMaterial({ vertexColors: true, side: T.DoubleSide });
+  function attach(parent: T.Object3D, geometry = leaves.takeGeometry()) {
+    const mesh = new T.Mesh(geometry, leafMat);
+    mesh.name = "gregorio-leaves";
+    mesh.userData.confidence = "inferred";
+    mesh.castShadow = mesh.receiveShadow = true;
+    parent.add(mesh);
+  }
+  for (const bush of group.getObjectsByProperty("name", "gregorio-front-bed")) {
+    leaves.cover(bush.position, bush.scale.clone().multiplyScalar(0.404));
+  }
+  attach(group.getObjectByName("gregorio-architecture")!);
+  for (const bush of group.getObjectsByProperty("name", "gregorio-luz-hedge")) {
+    leaves.cover(bush.position, bush.scale.clone().multiplyScalar(0.474));
+  }
+  attach(group);
+  const front = group.getObjectByName("gregorio-se-facade")!;
+  for (const at of [0.49, 11.02]) {
+    leaves.vine(0, 0);
+    attach(front, leaves.takeGeometry().rotateY(-Math.PI / 2).translate(at, 0, 1.25));
+  }
+
+  // Fork the three inherited broadleaf stems below the crown. Seed the
+  // branches at their existing lawn supports, never on the public apron.
+  const d = new Details(), ray = new T.Raycaster();
+  ray.ray.direction.set(0, -1, 0);
+  for (const { kind, at: [x, z], scale } of data.planting.trees) {
+    if (kind !== "tree") continue;
+    ray.ray.origin.set(x, 40, z);
+    const base = ray.intersectObjects(floors, false)[0];
+    if (!base) continue;
+    const y = base.point.y;
+    for (let i = 0; i < 5; i++) {
+      const a = i * 2.4 + x, dx = Math.cos(a) * scale, dz = Math.sin(a) * scale;
+      const point = (reach: number, height: number, bend = 0): [number, number, number] =>
+        [x + reach * dx - bend * dz, y + height * scale, z + reach * dz + bend * dx];
+      const knee = point(0.37, 1.14 + i * 0.1), fork = point(0.81, 1.96 + i * 0.12, 0.19);
+      d.rod(point(0.035, 0.09), knee, 0.15, 0x615042, 0.109);
+      d.rod(knee, fork, 0.113, 0x655243, 0.084);
+      for (const dir of [-1, 1]) {
+        const tip = point(1.39, 2.76 + i * 0.19, dir * 0.56);
+        d.rod(fork, tip, 0.081, 0x574537, 0.026);
+        d.put(new T.DodecahedronGeometry(1, 1).scale(0.94, 0.65, 0.92).translate(...tip),
+          dir === 1 ? 0x435d2c : 0x506737);
+        leaves.cover(new T.Vector3(...tip), new T.Vector3(1.06, 0.77, 1.05));
+      }
+    }
+  }
+  d.finish(group, "gregorio-branches");
+  attach(group);
+}
