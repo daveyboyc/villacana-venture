@@ -245,6 +245,10 @@ export function addDaliGarden(parent: Group, m: Mats, terrain: Ground) {
   const riser = -3.6;
   const rows = [
     -4.4,
+    -4.2,
+    // Resolve the shallow change of slope at the back of the apron.
+    -4.1,
+    -4.05,
     -4,
     -3.8,
     -3.7,
