@@ -20951,7 +20951,9 @@
    "altitude": 5.0,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "south_pool_passage.json:south-pool-dali-passage"
+  ],
   "looksAt": [
    -100.0,
    192.5
@@ -20994,7 +20996,9 @@
    "altitude": 5.1,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "south_pool_passage.json:south-pool-dali-passage"
+  ],
   "looksAt": [
    -103.6,
    185.9
