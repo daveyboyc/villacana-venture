@@ -752,6 +752,48 @@
  ],
  "photoEstimates": [
   {
+   "id": "mp2-857-south-east",
+   "feature": "middle_pool_garden.json:middle-pool-south-east-garden",
+   "scope": "afterlight-detail",
+   "builderSession": "MP2-Jan01",
+   "decision": "https://github.com/daveyboyc/villacana-venture/pull/805#issuecomment-8213330420",
+   "status": "awaiting-field-correction",
+   "correctionRequest": "mp2-garden-finish",
+   "basis": "IMG_2334, IMG_2671 and IMG_2666 show the white stepped hoods and iron eyes over the clay sills, climbing stems rooted alongside grilles, and a notice facing the street. Existing lane and gate frames set the anchors. The upstairs 2020 image and IMG_2193 show garden breaks, high trained growth and shrubs between patios. Use the existing south and east house axes and infer the less visible return bays from the adjoining garden. IMG_2679 places the cream bollard on the turf by the bin. IMG_2678 and IMG_2340 show a pair of dark and pale lids near the stone transition and a round cover at the eastern gate. Positions and sizes estimated from the paving pitch and relative distances to the trim and hedge.",
+   "comparison": "At MP2 the opening, two leaves, grate and red cover keep the IMG_2334 order. Seen from the lane the plaster steps cap the straight bars and the dark eyes read over the brown shutters as in IMG_2671 and IMG_2666. A low look across the gap shows bare cane rising from the bed and a clear break. The return is sparser on the opposite side and the corner obscures the little notice. Across the shower link the balcony, clipped shrubs and covered table keep their places from the upstairs 2020 view. Pink growth now breaks the wall between bays, thinner and more regular than IMG_2193. The bend shows the inferred grouping short of the path. Looking in over the eastern tiles, the pale lid follows the dark one on the stone, with small covers on the other side as in IMG_2678. Looking out shows the round iron cover under the arched trim in IMG_2340. The cream light is mostly hidden by the bin from the gate, closer to it than in IMG_2679. All comparisons use 390 by 844 Performance at midday. These are visual estimates, with no change to the grades, openings or walking limits.",
+   "limitations": "Plant spread, cane spacing, profile sizes and offsets are estimates. The east return and continuation beyond the fourth south door are inferred. No claim about hidden doors, levels or access. Keep the left border gap and existing placement uncertainties open.",
+   "was": "new",
+   "now": "a6b56bdc56bea1a404c53bf060cdeeafce3d259e82218a11228710ae65d27a7d",
+   "modelDigest": "c9c8d41b934ba0a70ad2544fc9b8e3eda1552132fa1c02e802566e320f931ad6",
+   "sources": {
+    "IMG_2193.jpg": {
+     "pixels": "addaa865e5c773fa0e5ea837d77d369364e6679d30840a721684eec393ec1e47"
+    },
+    "IMG_2334.jpg": {
+     "pixels": "d56e71bb47cd9ee5bff5cf49da84bcd57f91d2e0b26597c47373b1fa80049efd"
+    },
+    "IMG_2340.jpg": {
+     "pixels": "7401dd45a949aaf546d4c3124221d3452cb3e58cafd38d654297a9ce355cdb4b"
+    },
+    "IMG_2666.jpg": {
+     "pixels": "69a47042e44f5d7a2510da2b74c68f103347feeafd990f5a9e4a9fe3f01aac94"
+    },
+    "IMG_2671.jpg": {
+     "pixels": "da74d7021c4daf33131e55d2e66dca567c5df4b9acb38579e5ce5aa4f65d7f93"
+    },
+    "IMG_2678.jpg": {
+     "pixels": "b3e10d5074a4fa77b894a6a1daa6e42e2323487226f6e935b3c9688db3fd5ae7"
+    },
+    "IMG_2679.jpg": {
+     "pixels": "293560ec211c641d58afe6ddc340185d3a226e8f9c1b320552c67d50f8ffc1be"
+    },
+    "ref:photos/02-pool-from-upper-floor-2020-12.png": {
+     "revision": "fa69c134a8809327e92faf797651edb13e0bfa2d"
+    }
+   },
+   "openFindings": []
+  },
+  {
    "id": "l3-805-south-pool-arcade-bed",
    "feature": "south_pool.json:south-pool-arcade-bed",
    "scope": "afterlight-detail",
