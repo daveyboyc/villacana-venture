@@ -2,7 +2,7 @@
   "street": "dali",
   "scene": "D2",
   "confidence": "inferred",
-  "basis": "From the W1 apron towards Eva, x is the south offset and z the negative Cervantes station in metres. IMG_2268, 2473, 3082–85 show white garden walls beside square tiles, capped private leaves and flowering climbers. IMG_2555 and 2525 show dark upper joinery, ironwork and a sheltered balcony. Fit between the existing W1 and W2 returns, retain their own openings and the two giant plants. Door count, heights, intervals, vine spread, beds, lamp and assignment of upper fittings to registry bays are typical estimates. No new access.",
+  "basis": "From the W1 apron towards Eva, x is the south offset and z the negative Cervantes station in metres. IMG_2268, 2473, 3082–85 show white garden walls beside square tiles, capped private leaves and flowering climbers. IMG_2555 and 2525 show dark upper joinery, ironwork and a sheltered balcony. Fit between the existing W1 and W2 returns, retain their own openings and the two giant plants. Door count, heights, intervals, vine spread, beds, lamp and assignment of upper fittings to registry bays are typical estimates. The grass return and green path light follow IMG_2473 and 3083. IMG_2269 and 2554 inform leaf cover on the wire. No new access.",
   "fronts": [],
   "pieces": [
     {"kind":"wall","x":10.03,"z":-11.62,"width":13.54,"height":1.91},
@@ -34,20 +34,20 @@
     {"kind":"vine","x":40.38,"z":-11.49,"width":1.54,"height":2.24},
 
     {"kind":"shrub","x":7.29,"z":-11.32,"width":0.54,"height":0.55},
-    {"kind":"shrub","x":10.67,"z":-11.34,"width":0.45,"height":0.38},
-    {"kind":"shrub","x":15.95,"z":-11.33,"width":0.5,"height":0.42},
+    {"kind":"shrub","x":10.67,"z":-11.34,"width":0.45,"height":0.54},
+    {"kind":"shrub","x":15.95,"z":-11.33,"width":0.5,"height":0.54},
     {"kind":"shrub","x":16.54,"z":-11.31,"width":0.61,"height":0.63},
-    {"kind":"shrub","x":23.66,"z":-11.36,"width":0.47,"height":0.45},
-    {"kind":"shrub","x":29.95,"z":-11.34,"width":0.5,"height":0.48},
+    {"kind":"shrub","x":23.66,"z":-11.36,"width":0.47,"height":0.55},
+    {"kind":"shrub","x":29.95,"z":-11.34,"width":0.5,"height":0.56},
     {"kind":"shrub","x":30.5,"z":-11.3,"width":0.59,"height":0.59},
-    {"kind":"shrub","x":36.56,"z":-11.35,"width":0.47,"height":0.34},
+    {"kind":"shrub","x":36.56,"z":-11.35,"width":0.47,"height":0.52},
 
-    {"kind":"balcony","x":7.6,"z":-15.07,"width":1.77,"height":2.18},
-    {"kind":"window","x":11.78,"z":-14.29,"width":1.13,"lift":1.64},
-    {"kind":"balcony","x":16.62,"z":-15.17,"width":1.54,"height":2.22},
-    {"kind":"window","x":22.59,"z":-15.15,"width":0.86,"lift":1.58},
-    {"kind":"balcony","x":29.26,"z":-15.14,"width":1.66,"height":2.21},
-    {"kind":"balcony","x":34.08,"z":-14.25,"width":1.94,"height":2.16},
-    {"kind":"window","x":36.89,"z":-15.22,"yaw":1.5,"width":0.82,"lift":1.68}
+    {"kind":"balcony","x":7.6,"z":-15.12,"width":1.77,"height":2.18},
+    {"kind":"window","x":11.78,"z":-14.34,"width":1.13,"lift":1.64},
+    {"kind":"balcony","x":16.62,"z":-15.21,"width":1.54,"height":2.22},
+    {"kind":"window","x":22.59,"z":-15.20,"width":0.86,"lift":1.58},
+    {"kind":"balcony","x":29.26,"z":-15.19,"width":1.66,"height":2.21},
+    {"kind":"balcony","x":34.08,"z":-14.28,"width":1.94,"height":2.16},
+    {"kind":"window","x":36.89,"z":-15.30,"yaw":1.5,"width":0.82,"lift":1.68}
   ]
 }
