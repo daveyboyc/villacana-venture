@@ -61,10 +61,29 @@ export function gardenAndFittings(group: T.Group, floors: T.Mesh[]) {
     leaves.cover(bush.position, bush.scale.clone().multiplyScalar(0.404));
   }
   attach(group.getObjectByName("gregorio-architecture")!);
-  for (const bush of group.getObjectsByProperty("name", "gregorio-luz-hedge")) {
+  const verge = group.getObjectsByProperty("name", "gregorio-luz-hedge");
+  // Clip the added sprays on the diagonal between successive stems. The
+  // scaled mounds already fill almost the entire interval along the wall.
+  for (const [i, bush] of verge.entries()) {
     leaves.hedge(new T.Vector3(), 0.76, true, true, true);
     leaves.cover(new T.Vector3(), new T.Vector3(0.474, 0.474, 0.474));
-    attach(bush);
+    const foliage = leaves.takeGeometry(), p = foliage.getAttribute("position");
+    for (const neighbour of [verge[i - 1], verge[i + 1]]) {
+      if (!neighbour) continue;
+      const axis = neighbour.position.clone().sub(bush.position).setY(0);
+      const reach = axis.length() * 0.42;
+      axis.normalize();
+      const point = new T.Vector3();
+      for (let k = 0; k < p.count; k++) {
+        point.fromBufferAttribute(p, k).multiply(bush.scale);
+        const excess = point.dot(axis) - reach;
+        if (excess <= 0) continue;
+        point.addScaledVector(axis, -excess).divide(bush.scale);
+        p.setXYZ(k, point.x, point.y, point.z);
+      }
+    }
+    foliage.computeVertexNormals();
+    attach(bush, foliage);
   }
   const front = group.getObjectByName("gregorio-se-facade")!;
   for (const at of [0.49, 11.02]) {
