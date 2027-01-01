@@ -1,3 +1,7 @@
+import passage from "../../../../data/south_pool_passage.json";
+import { passageAt } from "../../../south-pool-passage";
+import { courtPlanting } from "./frontPlanting";
+import { streetTiles } from "./westFinish";
 import * as T from "three";
 import clipping from "polygon-clipping";
 import { shutters } from "../../../../data/south_pool_garden.json";
@@ -6,7 +10,7 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 import { pointInRing } from "../../../geom";
 import type { Skeleton, SkeletonBuilding, Vec2 } from "../../../types";
 import * as K from "./frontKit";
-import type { FrontKit, Opening, Range } from "./frontKit";
+import { axes, edge, type Axes, type FrontKit, type Opening, type Range } from "./frontKit";
 
 /**
  * The houses round the south pool as photographed (data/south_pool_fronts.json): walls with real
@@ -43,18 +47,6 @@ const FIRST = 2.85; // first floor above the ground outside
 const DEPTH = 5; // how far back a block of roof runs from its wall: estimated, no photo from above
 const FOOT = -0.75; // walls run on below the lawn
 
-type Axes = { at: (s: number, out: number) => Vec2; length: number; matrix: (y: number) => T.Matrix4 };
-function axes(a: Vec2, b: Vec2, inside: Vec2[]): Axes {
-  const length = Math.hypot(b[0] - a[0], b[1] - a[1]), t: Vec2 = [(b[0] - a[0]) / length, (b[1] - a[1]) / length];
-  let n: Vec2 = [t[1], -t[0]];
-  if (pointInRing((a[0] + b[0]) / 2 + n[0] * 0.3, (a[1] + b[1]) / 2 + n[1] * 0.3, inside)) n = [-n[0], -n[1]];
-  return {
-    length,
-    at: (s, out) => [a[0] + t[0] * s + n[0] * out, a[1] + t[1] * s + n[1] * out],
-    matrix: (y) => new T.Matrix4().makeBasis(new T.Vector3(t[0], 0, t[1]), new T.Vector3(0, 1, 0), new T.Vector3(n[0], 0, n[1])).setPosition(a[0], y, a[1]),
-  };
-}
-const edge = (b: SkeletonBuilding, i: number) => axes(b.ring[i], b.ring[(i + 1) % b.ring.length], b.ring);
 const rect = (f: Axes, s: Range, out: Range): Vec2[] => [f.at(s[0], out[0]), f.at(s[1], out[0]), f.at(s[1], out[1]), f.at(s[0], out[1])];
 const span = (w: Wall, f: Axes): Range => [w.from ?? 0, w.to ?? f.length];
 
@@ -369,9 +361,112 @@ export function frontObstacles(map: Skeleton): Vec2[][] {
   });
 }
 export const frontWalls = new Set(walls.map((w) => `${w.building}:${w.edge}`));
-export const frontEdge = (map: Skeleton, building: string, i: number) => edge(map.buildings.find((b) => b.id === building)!, i);
 
-export function southFronts(map: Skeleton): T.Group {
+
+// Facing skins only. The first courtyard hole in the retained west block
+// gives each face its actual direction, including the skew at 55 and 57.
+function courtFronts(kit: FrontKit, host: SkeletonBuilding, floor: (s: number) => number) {
+  const { court } = passage.arcadeFinish, ring = host.holes![0];
+  const tiles = streetTiles();
+  const base = floor(10.2);
+  function wall([i, j]: number[]) {
+    const a = ring[i], b = ring[j], mid = axes(a, b, host.ring);
+    // In a courtyard the normal faces into the hole. Test against that
+    // polygon, independent of which end the estimate is measured from.
+    const [x, z] = mid.at(mid.length / 2, 0.1);
+    const frame = mid.matrix(base);
+    if (!pointInRing(x, z, ring)) frame.scale(new T.Vector3(1, 1, -1));
+    kit.on(frame);
+    return frame;
+  }
+  function shutters(x: number, w: number, y: number, h: number, leaves: number, arch = 0) {
+    const s: Range = [x - w / 2, x + w / 2];
+    K.joinery(kit, { s, foot: y, spring: y + h, crown: y + h + arch, leaves, kind: "shutters" }, 0.17, 0.09);
+    kit.box("timber", [s[0] - 0.04, s[1] + 0.04], [y - 0.03, y + 0.01], [0, 0.15]);
+    return s;
+  }
+  function bars(s: Range, low: number, high: number, depth: number) {
+    const [a, b] = s;
+    K.railing(kit, "iron", [[a, 0], [a, depth], [b, depth], [b, 0]], [low, high], { knops: false });
+  }
+  function doorway(x: number) {
+    const s: Range = [x - 0.45, x + 0.45];
+    const o: Opening = { s, foot: 0.09, spring: 2.04, crown: 2.18, kind: "open", leaves: 1 };
+    K.panel(kit, [x - 0.63, x + 0.63], [-0.08, 2.34], 0.19, 0.205, [o]);
+    kit.box("timber", s, [0.04, 2.2], [0.008, 0.036]);
+    for (const [a, b] of [[0.24, 0.8], [0.96, 1.96]]) {
+      kit.box("dark", [x - 0.35, x + 0.35], [a, b], [0.036, 0.045]);
+      kit.box("timber", [x - 0.34, x + 0.34], [a + 0.01, b - 0.01], [0.045, 0.063]);
+    }
+    kit.box("iron", [x + 0.36, x + 0.4], [0.88, 1.05], [0.036, 0.099]);
+    kit.box("white", s, [-0.045, 0.075], [0, 0.28]);
+    kit.box("timber", s, [0.075, 0.09], [0, 0.28]);
+    K.band(kit, [x - 0.6, x + 0.6], [2.31, 2.43], 0.19, 0.087);
+  }
+
+  // IMG_2640/2980. Broad rows of louvres and a stepped sill above
+  // the flowering lintels. The two arch returns have different widths.
+  for (const edge of court.galleries) {
+    wall(edge);
+    const width = axes(ring[edge[0]], ring[edge[1]], ring).length;
+    const s = shutters(width / 2, width - 0.4, 3.39, 1.24, 6);
+    K.band(kit, s, [3.21, 3.36], 0.09, 0.105);
+    K.hood(kit, s, 4.65, 0.19, 0.02);
+  }
+  // Door on the right looking lawnwards, with a short balcony above.
+  const opposite = wall(court.return);
+  doorway(3.15);
+  tiles.plate(opposite, "63", 3.15, 2.248, 0.198);
+  kit.box("iron", [3.618, 3.706], [1.24, 1.47], [0.19, 0.219]);
+  kit.box("canvas", [3.629, 3.695], [1.25, 1.408], [0.219, 0.223]);
+  const bay = shutters(1.98, 1.04, 0.87, 1.18, 2, 0.09);
+  bars(bay, 0.79, 2.21, 0.22);
+  kit.box("white", [0.1, 1.02], [-0.09, 0.19], [0, 0.39]);
+  kit.box("white", [1.29, 3.98], [2.58, 2.79], [-0.02, 0.52]);
+  shutters(2.99, 1.09, 2.8, 1.94, 2, 0.13);
+  bars([1.36, 3.93], 2.79, 3.68, 0.48);
+
+  // IMG_2981 and 2982. Paired house fronts flank the private side lane.
+  // The quieter second pair of upper leaves is inferred from the returns.
+  const bedFrames: T.Matrix4[] = [];
+  for (const { edge, door, window, lamp, number } of court.sideFronts) {
+    const frame = wall(edge);
+    bedFrames.push(frame);
+    doorway(door);
+    tiles.plate(frame, number, door - 0.745, 1.93, 0.018);
+    const upper = shutters(door, 1.0, 2.78, 1.91, 2, 0.12);
+    bars(upper, 2.75, 3.58, 0.25);
+    K.band(kit, upper, [2.58, 2.74], 0.09, 0.2);
+    const lower = shutters(window, 1.18, 0.86, 1.25, 2, 0.12);
+    bars(lower, 0.69, 2.38, 0.265);
+    K.hood(kit, lower, 2.36, 0.21, 0.12, 0.19);
+    K.lantern(kit, lamp, 2.12, 0.012, "black");
+    shutters(4.72, 1.46, 3.11, 1.46, 3);
+    kit.box("white", [1.85, 6.18], [-0.08, 0.18], [-0.03, 0.55]);
+    kit.box("dark", [1.91, 6.12], [0.18, 0.185], [0, 0.49]);
+  }
+  // The far arch is visible in 2982, but its continuation is unknown.
+  // Keep the registry wall behind the reveal, with no new opening.
+  const endFrame = wall(court.end);
+  const arch: Opening = { s: [1.04, 2.76], foot: -0.03, spring: 1.76, crown: 2.58, kind: "open", leaves: 1 };
+  K.panel(kit, [0, 3.8], [-0.12, 2.85], 0.48, 0.5, [arch]);
+  K.archHood(kit, [0.94, 2.86], 1.76, 2.72, 0.47);
+  shutters(1.9, 2.72, 3.16, 1.64, 6);
+  K.tileRoof(kit, [0.06, 3.74], [0.45, 5.16], [-0.24, 5.48]);
+  K.lantern(kit, 1.9, 2.72, 0.49, "black");
+  K.band(kit, [0.34, 3.46], [2.97, 3.12], 0.04, 0.13);
+
+  // IMG_2641. Right-hand wall, read from inside the passage.
+  const s = court.streetTile, q = passage.halfWidth;
+  const plaque = axes(passageAt(s, q), passageAt(s + 1, q), []).matrix(floor(s));
+  tiles.plate(plaque, "67", 0.115, 2.12, 0.015);
+  tiles.plate(plaque, "39", -0.115, 2.12, 0.015);
+  ["CALLE", "DE", "JORGE"].forEach((label, i) => tiles.plate(plaque, label, 0, 1.94 - i * 0.18, 0.015));
+  kit.on(plaque).box("white", [-0.18, 0.18], [0.36, 0.61], [0, 0.027]);
+  return new T.Group().add(tiles.mesh(), courtPlanting(bedFrames, endFrame, kit));
+}
+
+export function southFronts(map: Skeleton, floor: (s: number) => number): T.Group {
   const all = new T.Group();
   all.name = "south-pool-fronts";
   for (const id of FRONT_BUILDINGS) {
@@ -380,6 +475,7 @@ export function southFronts(map: Skeleton): T.Group {
       const f = edge(b, w.edge);
       buildWall(kit.on(f.matrix(ground)), w, f);
     }
+    if (id === passage.hostBuilding) all.add(courtFronts(kit, b, floor));
     if (id === terrace.building) buildTerrace(kit, b, ground);
     if (id === turret.building) buildTurret(kit, ground);
     all.add(kit.meshes(`front:${id}`));

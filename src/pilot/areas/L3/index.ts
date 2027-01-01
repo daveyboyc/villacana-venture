@@ -281,7 +281,7 @@ export function southGarden(map: Skeleton, inland: Height) {
     }
     // Upper floors at the photographed heights, one block of roof behind each front.
     add("arcade-upper", massingGeometry(massing.solids.slice(1), frontGround(host.id)), plaster).castShadow = true;
-    stage.add(southFronts(map), frontPlanting(map, inland));
+    stage.add(southFronts(map, arcade), frontPlanting(map, inland));
     stage.userData.layoutOnly = true;
     addSouthPoolPassage(stage);
     const arcadeGroup = stage.getObjectByName(SOUTH_POOL_PASSAGE.id)!;
@@ -297,11 +297,14 @@ export function southGarden(map: Skeleton, inland: Height) {
     };
     // Continue the same tile grid into the open court, under the side reveals.
     const panels = arcadePanels(ground, local);
+    const [start, end, offset] = SOUTH_POOL_PASSAGE.arcadeFinish.court.drain;
+    const sideLane = clipping.intersection([host.holes![0]], [passageRect(8, 13, -17, -3.35)]) as Vec2[][][];
     const tiles = surfaceGeometry(
       [
         [passageRect(0, L, -H, H), ...panels.holes],
         [passageRect(6.8, 13.6, -3.35, -H)],
         [passageRect(6.8, 13.6, H, 2.35)],
+        ...sideLane,
       ],
       ground,
       0,
@@ -313,7 +316,7 @@ export function southGarden(map: Skeleton, inland: Height) {
     });
     // Keep a single continuous floor for walk rays, with two material groups.
     add("arcade-tiles", mergeGeometries([tiles, panels.geometry], true)!,
-      [courtDrain(arcadePaving(), passageAt(9.1, -1.13), passageAt(11.3, -1.13)), panels.material]);
+      [courtDrain(arcadePaving(), passageAt(start, offset), passageAt(end, offset)), panels.material]);
     const throat = [passageAt(L - 0.008, -1.2), passageAt(L + 3.45, -1.2),
       fan[0][0], walls[wall][0], passageAt(L + 3.45, 1.2), passageAt(L - 0.008, 1.2)];
     const flags = [surfaceGeometry([[throat]], ground, 0, 3),

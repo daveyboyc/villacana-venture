@@ -1,4 +1,5 @@
 import * as T from "three";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { garden } from "../../../../data/south_pool_garden.json";
 import { draw, hash, plainTileCanvas } from "../../../elena-walkway-canvas";
 import type { Vec2 } from "../../../types";
@@ -101,4 +102,42 @@ export function stoneNose() {
   }));
   map.wrapS = T.RepeatWrapping;
   return new T.MeshStandardMaterial({ map, roughness: 0.94 });
+}
+
+// One ceramic sheet for the gate lettering and the small house plates.
+// A separate quad per line leaves the plaster visible between the tiles.
+export function streetTiles() {
+  const labels = ["67", "39", "CALLE", "DE", "JORGE", "57", "55", "63"];
+  const map = finishMap(draw(384, 1024, g => {
+    g.fillStyle = "#152542";
+    g.fillRect(0, 0, 384, 1024);
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    g.fillStyle = g.strokeStyle = "#fff7e6";
+    g.lineWidth = 5;
+    labels.forEach((label, i) => {
+      g.font = "bold 91px serif";
+      g.strokeRect(9, i * 128 + 9, 366, 110);
+      g.save();
+      g.translate(192, i * 128 + 69);
+      g.scale(310 / g.measureText(label).width, 1);
+      g.fillText(label, 0, 0);
+      g.restore();
+    });
+  }));
+  const faces: T.BufferGeometry[] = [];
+  function plate(frame: T.Matrix4, label: string, x: number, y: number, z: number) {
+    const i = labels.indexOf(label);
+    const face = new T.PlaneGeometry(label.length * 0.078, 0.142);
+    const uv = face.attributes.uv, flip = frame.determinant() < 0;
+    for (let j = 0; j < uv.count; j++)
+      uv.setXY(j, flip ? 1 - uv.getX(j) : uv.getX(j), 1 - (i + 1 - uv.getY(j)) / labels.length);
+    faces.push(face.translate(x, y, z).applyMatrix4(frame));
+  }
+  return { plate, mesh() {
+    const mesh = new T.Mesh(mergeGeometries(faces)!, new T.MeshStandardMaterial({ map, side: T.DoubleSide }));
+    mesh.name = "jorge-ceramics";
+    mesh.receiveShadow = true;
+    return mesh;
+  }};
 }
