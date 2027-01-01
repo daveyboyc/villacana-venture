@@ -1,5 +1,7 @@
 import * as T from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { arcadePlaster } from "./arcadePlaster";
+import fronts from "../../../../data/south_pool_fronts.json";
 import passage from "../../../../data/south_pool_passage.json";
 import { passageLocal } from "../../../south-pool-passage";
 import type { SkeletonBuilding, Vec2 } from "../../../types";
@@ -216,6 +218,13 @@ export function arcadeFinish(
   const [i, j] = court.return;
   const opposite = axes(hole[i], hole[j], hole).matrix(courtY);
   opposite.scale(new V(1, 1, -1));
+  const [a, b] = court.end;
+  const lane = axes(hole[a], hole[b], hole).matrix(courtY);
+  lane.scale(new V(1, 1, -1));
+  const edge = fronts.walls.find(w => w.id === "west-arcade")!.edge;
+  const levels: Record<string, number> = fronts.ground;
+  const lawn = axes(ring[edge], ring[edge + 1], ring).matrix(levels[host.id]);
+  paint(solids, arcadePlaster(datum, floor, lawn, lane, opposite), 0xffffff);
   grille(opposite, 3.15);
   kit.box("dark", [2.84, 3.46], [0.09, 0.098], [0.08, 0.26]);
   kit.box("timber", [2.86, 3.44], [0.098, 0.1], [0.097, 0.243]);
