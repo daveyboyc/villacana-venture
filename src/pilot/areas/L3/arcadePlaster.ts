@@ -57,26 +57,37 @@ export function arcadePlaster(
 
   // Repeat the kit panel's chord spacing on each face, including the
   // wide grille head in 2978 and the private lane's last arch in 2982.
-  function head(frame: T.Matrix4, opening: Opening, section: Profile, jamb = 0) {
-    const [a, b] = opening.s;
-    const count = Math.ceil((b - a) / 0.09);
-    sweep(count + 2 * jamb, section, (i, r, d) => {
-      const t = Math.max(0, Math.min(1, (i - jamb) / count));
-      const x = a + (b - a) * t;
-      const foot = jamb && (i === 0 || i === count + 2);
-      const y = foot ? opening.foot : headAt(opening, x) + r * Math.sqrt(4 * t * (1 - t));
-      return new T.Vector3(x + (2 * t - 1) * r, y, d).applyMatrix4(frame).toArray();
-    });
-  }
   const front = fronts.walls.find(w => w.id === "west-arcade")!;
   const gate = front.openings.find(o => o.kind === "open")! as Opening;
   const face = front.bays![0].out;
-  head(lawn, gate, [[0, face, 1], [0, face + 0.054, 0.74], [0.014, face + 0.068, 0.94],
-    [0.092, face + 0.068, 1], [0.11, face + 0.05, 0.96], [0.11, face, 0.85]]);
-  // Step back inside the existing blind recess. Keep clear of its
-  // projecting hood and the black bracket fixed over the crown.
-  head(lane, { kind: "open", leaves: 1, foot: -0.03, s: [1.04, 2.76], spring: 1.76, crown: 2.58 },
-    [[0, 0.19, 1], [-0.065, 0.19, 0.72], [-0.065, 0.34, 0.67], [-0.046, 0.36, 0.88], [0, 0.36, 0.94]], 1);
+  const [left, right] = gate.s;
+  const chords = Math.ceil((right - left) / 0.09);
+  // Terminate at the two chord joints above the open leaves. The lower
+  // quadrants already contain the existing spring blocks and top rails.
+  const skip = 4;
+  const edge = chords - 2 * skip;
+  sweep(edge, [[0, face, 1], [0, face + 0.054, 0.74], [0.014, face + 0.068, 0.94],
+    [0.092, face + 0.068, 1], [0.11, face + 0.05, 0.96], [0.11, face, 0.85]],
+    (i, r, d) => {
+      const t = (i + skip) / chords;
+      const x = left + t * (right - left);
+      const depth = i === 0 || i === edge ? face : d;
+      return new T.Vector3(x + (2 * t - 1) * r, headAt(gate, x) + r * Math.sqrt(4 * t * (1 - t)),
+        depth).applyMatrix4(lawn).toArray();
+    });
+
+  // A secondary lining set against the blind back wall, clear of the
+  // existing arch, its hood and the lantern bracket on the front face.
+  const count = 20;
+  sweep(count + 2, [[0.035, 0, 1], [0.035, 0.21, 0.81], [0.052, 0.234, 0.97],
+    [0.113, 0.234, 0.94], [0.127, 0.21, 0.85], [0.127, 0, 0.71]], (i, inset, d) => {
+    const angle = Math.PI * (Math.max(1, Math.min(count + 1, i)) - 1) / count;
+    const x = 1.9 + (0.86 - inset) * Math.cos(angle);
+    const y = 1.76 + (0.82 - inset) * Math.sin(angle);
+    const p = new T.Vector3(x, y, d).applyMatrix4(lane);
+    if (i === 0 || i === count + 2) p.y = floor(p.x) - 0.002;
+    return p.toArray();
+  });
 
   // IMG_2640. A narrow drip and recessed bed moulding on the balcony
   // over 63. Return both ends to the wall instead of an open strip.

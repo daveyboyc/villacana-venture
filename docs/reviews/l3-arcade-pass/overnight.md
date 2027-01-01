@@ -20,3 +20,21 @@ Use IMG_2295, 2639, 2640, 2641 and 2978–2984 for the two directions and both r
 ## Checkpoint A · plaster · 1 January 2027 23:42 UTC
 
 Estimated finish in the existing `L3-arcade-finish` group, under `south-pool-dali-passage`. At the three 18-chord arches the lining projects 102 mm into the covered bay. The existing 0.83 m half span stays clear. The coves at the two flat ceilings, narrow lip on both clay-sill reveals, balcony moulding at 63 and rim above the gate are inferred profiles, using the existing heights, widths and kit openings as anchors. The lane end has a stepped inset inside the blind opening, behind the existing hood and bracket. IMG_2639, 2640, 2641, 2978–83 and 2645 support the junctions and flat ceilings. The profiles and thicknesses are not measured. No change to the Dalí lantern shoulders, water, gate, levels, sightline permissions or reachability. Keep the open arcade margins request for straight-on, low oblique and underside views.
+
+## Checkpoint B · returns, planting and fittings · 1 January 2027 23:58 UTC
+
+The first structure checkpoint `7ab69b4d` passed the build, placement and South Pool views. Its fault check found the lane lining crossing the old reveal and the lawn rim running into the two spring blocks in Coast and Jorge. The revised lane lining is set back against the blind wall, standing on the inclined tiles. The lawn head tapers out at the two joints above the open leaves. Neither changes the path. The 63 balcony and niche profiles stay on their original supports.
+
+All additions remain in the same renderer estimate group. No new inventory IDs, collision planes or data changes.
+
+| Source and anchor | Added or revised | Limit and correction |
+| --- | --- | --- |
+| IMG_2295, 2640, 2980, 2982 · existing woody stems | Forks above the Dalí brackets, uneven shoots from each courtyard cane, taller left spray over the far arch | Species, branching and seasonal flowers estimated. Low Dalí branches tested and discarded because they met off-centre body rays |
+| IMG_2639, 2641, 2981–82 · bed soil | Staggered pale blades and different clipped tops, upright narrow sprays at the lane edges | Leaf count, reach and height estimated. No change to bed outlines |
+| IMG_2640, 2980 · 63 floor and balcony | Two inferred hand-thrown profiles, rolled clay lip and banded smaller vessel. A third inferred 244 mm pot on the inside of the balcony at 1.69 m along the slab and 0.24 m out | The original glimpses do not confirm these containers. Based on sheltered kit planting and visible greenery above the arch. Check a straight-on view of 63 including slab and floor. Remove if contradicted |
+| IMG_2639, 2979, 2983 · pendant axes, doors and blind reveals | Mount plates, links and end collars, casing pins and finger plates, speaker slots, paired small coloured notices, shaded recess inserts, divided dark frame and clay joints | Notices unlettered. Hardware shapes and both backing finishes inferred from visible contrasts. No private openings |
+| IMG_2978, 2982 · transom and 55 return | Riveted transom straps on the front of the header. Inferred kit lantern at 5.89 m along the deep 55 wall, using the existing bracket style | Keep leaf swing, face and old lights. Verify the far bracket with a view down the lane. Discarded low hinge concept near moving leaves |
+
+A 390 × 844 Performance midday comparison showed better edge definition looking up in both roofed bays. The silhouettes at the end of the side lane and the far lawn were still flatter than the archive. Keep the through view in 2982 unresolved. Opening that end would require evidence and a separate change to the closed boundary. No alteration to the frozen files is proposed here.
+
+The revised contact probe compared added components to the existing front using the fault checker's welded triangles. Zero remaining detected overlaps. Player walked and ran from four offset starts at each of 75 targets, five vertical rays per update (centre and ±0.16 m on each axis). No rigid contact in 30,000 updates. Tested the upper mounts from below. The new balcony foot and slab coincided on all five rays. The new lamp meets the existing 55 wall. Both green straps sit flush on the transom. Walking, supports and render comparisons remain separate from placement approval.

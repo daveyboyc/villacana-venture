@@ -1,3 +1,5 @@
+import { arcadeHardware } from "./arcadeHardware";
+import { arcadeVines } from "./arcadeVines";
 import * as T from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { arcadePlaster } from "./arcadePlaster";
@@ -101,7 +103,13 @@ export function arcadeFinish(
     paint(solids, new T.CylinderGeometry(0.02, 0.034, height, 7)
       .translate(root.x, root.y + height / 2, root.z), 0x756047);
     fountain(root.add(new V(0, height, 0)), 0.49, 0.45, 43);
+    // The narrow sprays break through the clipped edges, especially
+    // on the left in 2981. Keep the leaves behind the slotted drain.
+    for (const s of number === "57" ? [2.28, 3.43, 5.37] : [2.08, 3.05, 5.62])
+      fountain(at(s, 0.18, 0.475), 0.73 + random() * 0.29, 0.35, 34);
     if (number === "57") grille(frame, door);
+    // Inferred along the more distant, shaded return in IMG_2982.
+    if (number === "55") lantern(kit.on(frame), 5.89, 2.16, 0, "black");
   }
 
   // IMG_2981 and 2640 show small barred lights on 57 and 63.
@@ -114,25 +122,55 @@ export function arcadeFinish(
     }
   }
 
+  // Wheel-thrown profiles. Lips turn back to the soil, with no filled
+  // cylinder covering the plant bases. All colours share the solid batch.
+  function planter(base: T.Vector3, h: number, small: boolean, sink: number) {
+    const centre = base.clone().add(new V(0, h - sink, 0));
+    const scale = (r: number) => r * h;
+    const clay = small ? 0xc37850 : 0xb65c39;
+    const band = (points: number[][], tint: number) => {
+      const outline = points.map(([r, y]) => new T.Vector2(scale(r), scale(y)));
+      const body = new T.LatheGeometry(outline, 24);
+      paint(solids, body.translate(base.x, base.y - sink, base.z), tint);
+    };
+    band([[0, 0], [0.34, 0], [0.36, 0.035], [0.36, 0.085], [0.335, 0.11]], 0x96502e);
+    if (small) {
+      band([[0.335, 0.11], [0.47, 0.26], [0.54, 0.44], [0.56, 0.63]], clay);
+      band([[0.56, 0.63], [0.558, 0.675]], 0x2e6469);
+      band([[0.558, 0.675], [0.54, 0.76]], 0xffedc7);
+      band([[0.54, 0.76], [0.52, 0.8]], 0x2e6469);
+      band([[0.52, 0.8], [0.48, 0.87]], clay);
+    } else {
+      band([[0.335, 0.11], [0.472, 0.70], [0.49, 0.72], [0.493, 0.75],
+        [0.48, 0.76], [0.49, 0.855], [0.48, 0.87]], clay);
+    }
+    band([[0.48, 0.87], [0.54, 0.88], [0.56, 0.92], [0.56, 0.97],
+      [0.54, 1], [0.47, 1], [0.452, 0.96], [0.452, 0.88]], 0xd48354);
+    band([[0.452, 0.88], [0, 0.88]], 0x492d21);
+    centre.y -= 0.12 * h;
+    return centre;
+  }
+
   // Inferred pair on the tiled return under the grille, between the white
   // ledge and the door of 63. Follow the local slope at each foot.
   for (const [s, q, h] of [[9.36, 1.68, 0.36], [9.94, 1.61, 0.275]]) {
-    const y = floor(s);
-    const pot = (lo: number, hi: number, r: number, top: number, tint: number) =>
-      paint(solids, new T.CylinderGeometry(top, r, hi - lo, 16).translate(s, y + (lo + hi) / 2, q), tint);
-    pot(-0.004, h, h * 0.34, h * 0.51, 0xb65c39);
-    pot(0.002, 0.031, h * 0.367, h * 0.37, 0x904527);
-    pot(h - 0.081, h - 0.068, h * 0.487, h * 0.49, 0x934327);
-    pot(h - 0.06, h - 0.011, h * 0.53, h * 0.55, 0xd27b53);
-    pot(h - 0.01, h + 0.002, h * 0.46, h * 0.46, 0x4e3227);
-    const root = new V(s, y + h, q);
+    const root = planter(new V(s, floor(s), q), h, h < 0.3, 0.004);
     if (h < 0.3) fountain(root, 0.38, 0.26, 42);
     else {
       paint(leaves, new T.SphereGeometry(0.165, 10, 6).scale(1, 1.25, 1)
-        .translate(s, y + h + 0.14, q), 0x344924);
+        .translate(s, root.y + 0.14, q), 0x344924);
       plants.cover(root, new V(0.21, 0.42, 0.21));
     }
   }
+
+  const [i, j] = court.return;
+  const opposite = axes(hole[i], hole[j], hole).matrix(courtY);
+  opposite.scale(new V(1, 1, -1));
+  // Inferred behind the railing on the existing balcony slab at 63.
+  // Set back from both the shutter opening and the railing corner.
+  const balconyPot = planter(new V(1.69, 2.79, 0.24).applyMatrix4(opposite), 0.244, false, 0);
+  plants.cover(balconyPot, new V(0.16, 0.24, 0.16));
+  fountain(balconyPot, 0.4, 0.21, 23);
 
   // The pale beds at Dalí and the low dark plants at the gate share
   // the level soil of the reviewed boxes, not the incline of the tiles.
@@ -144,6 +182,20 @@ export function arcadeFinish(
         const root = new V(s, y, side * 0.94);
         if (plant === "strap") fountain(root, 0.36 + random() * 0.09, 0.22, 13);
         else plants.cover(root, new V(0.14, 0.17 + random() * 0.06, 0.109));
+      }
+    }
+  }
+
+  // A second row spills over the lips in 2639. Stagger the tips
+  // at the gate rather than repeating the same clipped silhouette.
+  for (const { from, to, sides, plant } of beds) {
+    if (plant === "vine") continue;
+    for (const side of sides) {
+      const start = from + (side > 0 ? 0.1 : 0.19);
+      for (let s = start; s < to - 0.065; s += 0.25 + random() * 0.16) {
+        const root = new V(s, floor((from + to) / 2) + 0.14, side * (0.91 + random() * 0.04));
+        if (plant === "strap") fountain(root, 0.27 + random() * 0.21, 0.31, 24);
+        else plants.cover(root, new V(0.13, 0.24 + 0.09 * random(), 0.14));
       }
     }
   }
@@ -215,9 +267,6 @@ export function arcadeFinish(
     paint(solids, new T.CylinderGeometry(0.026, 0.026, 0.012, 10)
       .rotateZ(Math.PI / 2).translate(x, floor(x) + 0.055, z), 0x51463d);
   }
-  const [i, j] = court.return;
-  const opposite = axes(hole[i], hole[j], hole).matrix(courtY);
-  opposite.scale(new V(1, 1, -1));
   const [a, b] = court.end;
   const lane = axes(hole[a], hole[b], hole).matrix(courtY);
   lane.scale(new V(1, 1, -1));
@@ -225,6 +274,10 @@ export function arcadeFinish(
   const levels: Record<string, number> = fronts.ground;
   const lawn = axes(ring[edge], ring[edge + 1], ring).matrix(levels[host.id]);
   paint(solids, arcadePlaster(datum, floor, lawn, lane, opposite), 0xffffff);
+  solids.push(arcadeHardware(floor, datum, lawn));
+  const vines = arcadeVines(floor, datum, lane);
+  paint(solids, vines.wood, 0x61422b);
+  paint(leaves, vines.tips, 0xffffff);
   grille(opposite, 3.15);
   kit.box("dark", [2.84, 3.46], [0.09, 0.098], [0.08, 0.26]);
   kit.box("timber", [2.86, 3.44], [0.098, 0.1], [0.097, 0.243]);
