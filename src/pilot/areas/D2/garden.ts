@@ -7,7 +7,7 @@ import { clamp, lerp } from "../../util/geom";
 import { slab } from "../../util/solid";
 import { lane, point, station } from "../W1/plan";
 import { rod } from "../W1/forms";
-import { axis, floor, locate } from "../W2/plan";
+import { at, axis, floor, locate } from "../W2/plan";
 import { paving } from "../W2/surfaces";
 import { local, stripSurface } from "./plan";
 import { climbers } from "./climbers";
@@ -19,15 +19,12 @@ type Ground = (x: number, z: number) => number;
 // This is a render floor for groundPatch, never a Player height.
 export function gardenFloorAbove(x: number, z: number) {
   const [u, c] = station(x, z);
-  if (u >= 9.1 && u <= 12.5 && c >= -2.3 && c <= 0) return 0.57;
-  if (u >= 7 && u <= 12.5 && c >= 0 && c <= 4.5) {
-    if (c < 1.9) return 0.57;
-    if (u < 10.1) return 0.7;
-    return 1.15;
-  }
-  if (c >= 40 && c <= 47) {
+  // Confine the low W1 backing to the drain. In particular, do not
+  // depress any parking vertices. Their triangles reach past the toe.
+  if (u >= 8.8 && u <= 12.3 && c >= -1 && c < 1.9) return 0.57;
+  if (c >= 41 && c <= 47) {
     const [s, t] = locate(x, z);
-    if (s >= 2.5 && s <= 11.45 && t >= -6.4 && t <= 0) return floor(s);
+    if (s >= 1.7 && s <= 10.45 && t >= -4.45 && t <= -0.7) return floor(s);
   }
 }
 
@@ -73,18 +70,14 @@ export function addDaliGarden(parent: Group, m: Mats, terrain: Ground) {
   const r0 = local(...point(0, 1))[1],
     dr = local(...point(1, 0))[1];
   function verge(x: number, t: number, margin = west): V3 {
-    // At the short W1 return place the roll lower down the grass so
-    // the upper verge meets the same grade as the path. Even at the
-    // widest point it stays clear of the pad at r = 6.78.
-    const toe = lerp(7.28, 8.15, clamp((x - 5) / 2, 0, 1));
+    // Match the full upper verge through both junctions. Roll down
+    // only on the long side between them, away from the affected cells.
+    const roll = clamp(Math.min((x - 6.3) / 2, (39 - x) / 3), 0, 1);
+    const toe = lerp(x < 20 ? 5.8 : 6.98, 8.15, roll);
     const edge = -(toe - x * r0) / dr;
     const z = lerp(edge, margin, t);
-    const foot =
-      x < 3.8
-        ? lerp(0.938, stripSurface(...point(-z, x)), (x - 2.22) / 1.58)
-        : stripSurface(...point(-z, x));
-    const blend = Math.min(1, (edge - z) / 0.78);
-    return [x, lerp(foot, ground(x, z), blend), z];
+    const blend = roll * clamp(1 - (edge - z) / 0.78, 0, 1);
+    return [x, lerp(ground(x, z), stripSurface(...point(-z, x)), blend), z];
   }
   const v = (x: number, z: number, lift = 0): V3 => [x, ground(x, z) + lift, z];
   // Four square tiles across with metric joints and a small margin. The
@@ -127,18 +120,21 @@ export function addDaliGarden(parent: Group, m: Mats, terrain: Ground) {
     lawn.quad(v(1.89, a), v(2.12, a), v(2.12, b), v(1.89, b));
     lime.quad(v(2.12, a), v(2.22, a), v(2.22, b), v(2.12, b));
   }
-  // Close the side and back of the bank against W1's lower turf.
-  for (let j = 0; j < 12; j++) {
-    const a = verge(2.22, j / 12, turn),
-      b = verge(2.22, (j + 1) / 12, turn);
-    lime.quad(a, b, [2.22, 0.93, b[2]], [2.22, 0.93, a[2]]);
+  // The W1 bed ends at 2.22, but the public bank begins at 1.90.
+  // Carry the turf over its last 33 cm and return the fascia to the
+  // bed on the reserved side. The drain remains on the low side.
+  for (const [start, stop] of [
+    [-5.5, turn],
+    [innerTurn, -14],
+  ]) {
+    const n = Math.ceil((start - stop) / 0.16);
+    for (let i = 0; i < n; i++) {
+      const l = lerp(start, stop, i / n),
+        r = lerp(start, stop, (i + 1) / n);
+      lawn.quad(v(1.89, l), v(2.22, l), v(2.22, r), v(1.89, r));
+      lime.quad(v(1.89, l), v(1.89, r), [1.89, 0.9, r], [1.89, 0.9, l]);
+    }
   }
-  lime.quad(
-    [1.13, 0.938, turn],
-    [2.22, 0.938, turn],
-    v(2.22, turn),
-    v(1.89, turn),
-  );
   const cuts = [2.22];
   for (let x = 2.42; x < end - 0.01; x += 0.2) cuts.push(x);
   cuts.push(end);
@@ -188,7 +184,7 @@ export function addDaliGarden(parent: Group, m: Mats, terrain: Ground) {
       if (i === 6) lime.quad(v(a, l), v(b, l), v(b, r), v(a, r));
       else path(a, b, l, r);
     }
-    lime.quad(v(a, east), v(b, east), [b, 0.82, east], [a, 0.82, east]);
+
     rim(a, b, turn + 0.12, 0.12, 0.09);
     for (let j = 0; j < 10; j++)
       lawn.quad(
@@ -198,16 +194,12 @@ export function addDaliGarden(parent: Group, m: Mats, terrain: Ground) {
         verge(a, (j + 1) / 10, turn),
       );
   }
-  // Inferred turf over the walking bank, ending at the existing W2
-  // lawn just inside its white border. Sample both sides of the grade
-  // breaks in Eva's frame. Leave the apron, lamp and covers exposed.
+  // The raised Eva island is a constant offset in W2's frame, not
+  // Dalí's. Match its full width, including the two strips next to the
+  // lamps. Only drop to W2's lower edging inside the closed margin.
   const lip = end + 7 * 0.19;
-  // The first riser is the surveyed bank. The lower breaks occur
-  // where terrainY samples the 0.77 m Eva walking margin along world Z.
-  const riser = -3.6;
   const edge = (r: number) => -0.77 - r * axis.cz;
-  // Duplicate sections make vertical faces. Read the two heights
-  // either side without extending the level change into a false ramp.
+  const riser = -3.6;
   const rows = [
     -4.4,
     -4,
@@ -221,69 +213,104 @@ export function addDaliGarden(parent: Group, m: Mats, terrain: Ground) {
     -2,
     edge(1.2),
     edge(1.2),
-    -1.67,
-    -1.65,
+    -1.7, // Eva garden clip outside the raised island
+    -1.7,
     edge(0.9),
     edge(0.9),
     -1.5,
     -1.12,
   ];
-  function bank(z: number) {
-    const [, t] = locate(...point(-z, lip));
-    const scale = locate(...point(-z, lip + 1))[1] - t;
-    const row = [v(lip, z)];
-    const side = clamp((-z - 6.6) / 0.8, 0, 1);
-    for (const [i, offset] of rows.entries()) {
-      const x = lip + (offset - t) / scale;
-      const [a] = locate(...point(-z, x));
-      const grass = floor(a) + 0.07;
-      const lamp = offset >= -1.65 ? clamp((9.705 - a) / 0.02, 0, 1) : 1;
-      const sample =
-        offset === rows[i + 1]
-          ? x - 0.001
-          : offset === rows[i - 1]
-            ? x + 0.001
-            : x;
-      const weight = side * lamp;
-      row.push([
-        x,
-        lerp(grass, ground(sample, z), offset === -1.12 ? 0 : weight),
-        z,
-      ]);
+  // Keep both sides of each discontinuity at the same station. The
+  // duplicated vertices make vertical reveals between the two grades.
+  const sections = [0.1, 1.4, 1.4, 9.79, 9.9, 11.43, 11.43, 11.45, 12];
+  const scale = station(...at(0, 1))[1] - station(...at(0, 0))[1];
+  const lipOffset = (s: number) => (lip - station(...at(s, 0))[1]) / scale;
+  function bank(s: number, sampleS: number) {
+    const apron = s >= 9.79;
+    const offsets = [lipOffset(s), ...rows];
+    return offsets.map((t, i) => {
+      const [u, x] = station(...at(s, t));
+      const dt =
+        t === offsets[i + 1] ? -0.001 : t === offsets[i - 1] ? 0.001 : 0;
+      const h =
+        t === -1.12
+          ? floor(s) + (apron ? 0 : 0.07)
+          : terrain(...at(sampleS, t + dt));
+      return { p: [x, h, -u] as V3, uv: [s, t] as [number, number] };
+    });
+  }
+  // From the back of the apron to the tile end, finish the narrow
+  // side strip between the frames. Preserve the 9.79–9.90 kerb
+  // and start the apron clay on its existing t = -5.15 line.
+  function cheek(t: number, s: number) {
+    const [u, x] = station(...at(s, t));
+    return [x, ground(x, -u), -u] as V3;
+  }
+  for (const [a, b, material] of [
+    [9.79, 9.9, lime],
+    [9.9, 11.45, tile],
+    [11.45, 12, lawn],
+  ] as const) {
+    const n = Math.ceil((b - a) / 0.16);
+    for (let i = 0; i < n; i++) {
+      const l = lerp(a, b, i / n),
+        r = lerp(a, b, (i + 1) / n);
+      const ends = (s: number) => [-6, -5.7, -5.4, -5.15, -4.9, lipOffset(s)];
+      const left = ends(l),
+        right = ends(r);
+      for (let j = 1; j < left.length; j++) {
+        const surface =
+          material === tile && left[j - 1] < -5.15 ? soil : material;
+        surface.quadUV(
+          cheek(left[j - 1], l),
+          cheek(left[j], l),
+          cheek(right[j], r),
+          cheek(right[j - 1], r),
+          [l, left[j - 1]],
+          [l, left[j]],
+          [r, right[j]],
+          [r, right[j - 1]],
+        );
+      }
     }
-    return row;
   }
-  // Close the short end of the pre-existing verge beside the return.
-  for (let j = 0; j < 10; j++) {
-    const a = verge(lip, j / 10, turn);
-    if (a[2] <= -6.6) break;
-    const b = verge(lip, (j + 1) / 10, turn);
-    const endPoint = b[2] < -6.6 ? v(lip, -6.6) : b;
-    lime.quad(a, [lip, 0.81, a[2]], [lip, 0.81, endPoint[2]], endPoint);
-  }
-  let prev = bank(-6.6);
-  lime.quad(prev[0], prev[1], [prev[1][0], 0.81, -6.6], [lip, 0.81, -6.6]);
-  // Narrow cutback around the existing 9.77 m W2 lamp base.
-  const sections = Array.from({ length: 38 }, (_, i) =>
-    lerp(-6.6, east, (i + 1) / 39),
-  );
-  sections.push(-13.02, -13.04, east);
-  for (const z of sections) {
-    const next = bank(z);
-    for (let i = 1; i < prev.length; i++) {
-      // The lawn is sampled in XZ. Use the kit's volumetric green
-      // texture on vertical turf cuts so the grass grain cannot streak.
-      const vertical = i > 1 && rows[i - 1] === rows[i - 2];
-      const face = !vertical ? lawn : rows[i - 1] === riser ? lime : turfSide;
-      face.quad(prev[i - 1], prev[i], next[i], next[i - 1]);
+  let prev = bank(sections[0], sections[0]);
+  for (let j = 1; j < sections.length; j++) {
+    const a = sections[j - 1],
+      b = sections[j];
+    const n = Math.max(1, Math.ceil((b - a) / 0.16));
+    for (let k = 1; k <= n; k++) {
+      const s = lerp(a, b, k / n);
+      const next = bank(
+        s,
+        a === b ? s + 0.001 : k === n && b === sections[j + 1] ? s - 0.001 : s,
+      );
+      for (let i = 1; i < next.length; i++) {
+        const l = prev[i - 1],
+          r = prev[i],
+          q = next[i],
+          p = next[i - 1];
+        const vertical = i > 1 && rows[i - 2] === rows[i - 1];
+        if (vertical || a === b) {
+          if (a === b && vertical) continue;
+          // The island and the garden clip are active on different spans.
+          if (
+            Math.abs(l.p[1] - (vertical ? r : p).p[1]) < 0.005 &&
+            Math.abs(q.p[1] - (vertical ? p : r).p[1]) < 0.005
+          )
+            continue;
+          const side = a === b || rows[i - 1] === riser ? lime : turfSide;
+          side.quad(l.p, r.p, q.p, p.p);
+        } else if (a === 9.9 || a === 11.43) {
+          // Same footprint and metric UVs as the W2 apron. Its original
+          // low surface remains exposed at the Eva end of the reservation.
+          tile.quadUV(l.p, r.p, q.p, p.p, l.uv, r.uv, q.uv, p.uv);
+        } else {
+          (a === 9.79 ? lime : lawn).quad(l.p, r.p, q.p, p.p);
+        }
+      }
+      prev = next;
     }
-    prev = next;
-  }
-  // White return down to the lawn along the side of the W2 apron.
-  for (let i = 1; i < prev.length; i++) {
-    const a = prev[i - 1],
-      b = prev[i];
-    lime.quad(a, b, [b[0], 0.82, east], [a[0], 0.82, east]);
   }
 
   // IMG_2555 and 3085. Deep lintel caps and short coping courses
