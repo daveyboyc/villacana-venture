@@ -717,6 +717,19 @@
      "state": "open"
     },
     {
+     "id": "photo-mp2-garden-finish",
+     "area": "middle-pool",
+     "kind": "photo",
+     "ask": "From the south path bend, frame both last patios and the planting between the end walls. Continue to the east gate looking down over the covers and lamp, then back to the south lane looking squarely at the grilles and their planting.",
+     "why": "Correct the inferred garden breaks and estimate the service fitting offsets and grille profiles against the paving.",
+     "photoRequest": "mp2-garden-finish",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
      "id": "photo-middle-pool-north-path-ends",
      "area": "middle-pool",
      "kind": "photo",
@@ -1069,7 +1082,7 @@
      "id": "photo-south-pool-arcade-margins",
      "area": "south-pool",
      "kind": "photo",
-     "ask": "Photograph both court arch returns, the low planters beside each timber door and the end of each bed at the gate with a scale. Measure bed width, stations from the Dalí threshold and the drop of both pendant lanterns.",
+     "ask": "Photograph both court arch returns, the low planters beside each timber door and the end of each bed at the gate with a scale. Measure bed width, stations from the Dalí threshold and the drop of both pendant lanterns. Include the ends of the 55–57 drain, both upper galleries and a square view of the door opposite the lane.",
      "why": "IMG_2639, IMG_2641, IMG_2979 and IMG_2980 leave return lengths, sill depths and lamp heights uncertain.",
      "photoRequest": "south-pool-arcade-margins",
      "status": "open",
@@ -11291,6 +11304,19 @@
      "state": "open"
     },
     {
+     "id": "photo-mp2-garden-finish",
+     "area": "middle-pool",
+     "kind": "photo",
+     "ask": "From the south path bend, frame both last patios and the planting between the end walls. Continue to the east gate looking down over the covers and lamp, then back to the south lane looking squarely at the grilles and their planting.",
+     "why": "Correct the inferred garden breaks and estimate the service fitting offsets and grille profiles against the paving.",
+     "photoRequest": "mp2-garden-finish",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
      "id": "photo-middle-pool-north-path-ends",
      "area": "middle-pool",
      "kind": "photo",
@@ -11359,7 +11385,7 @@
      "id": "photo-south-pool-arcade-margins",
      "area": "south-pool",
      "kind": "photo",
-     "ask": "Photograph both court arch returns, the low planters beside each timber door and the end of each bed at the gate with a scale. Measure bed width, stations from the Dalí threshold and the drop of both pendant lanterns.",
+     "ask": "Photograph both court arch returns, the low planters beside each timber door and the end of each bed at the gate with a scale. Measure bed width, stations from the Dalí threshold and the drop of both pendant lanterns. Include the ends of the 55–57 drain, both upper galleries and a square view of the door opposite the lane.",
      "why": "IMG_2639, IMG_2641, IMG_2979 and IMG_2980 leave return lengths, sill depths and lamp heights uncertain.",
      "photoRequest": "south-pool-arcade-margins",
      "status": "open",

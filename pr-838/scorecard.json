@@ -701,7 +701,7 @@
     "generated": 40
    },
    "placement": {
-    "features": 32,
+    "features": 33,
     "verified": 0,
     "disputed": 6
    },
@@ -738,7 +738,7 @@
    },
    "confidence": {
     "photographed": 9,
-    "estimated": 20,
+    "estimated": 21,
     "inferred": 1,
     "registry": 0,
     "gaps": 2
@@ -748,9 +748,9 @@
     "Footprints: 96% stand on surveyed roof; best fit moves them 1.3 m.",
     "Photos: 42, 35 placed; 3 cameras solved, 2 stations holding.",
     "Facades: 0 of 40 kit parts traced from photos.",
-    "How sure: 9 photographed, 20 estimated, 1 inferred, 2 known gaps.",
-    "Placement: 0 of 32 features verified, 5 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 3 still open; 3 evidence requests. This is not whole-area acceptance."
+    "How sure: 9 photographed, 21 estimated, 1 inferred, 2 known gaps.",
+    "Placement: 0 of 33 features verified, 5 open discrepancies.",
+    "Model loop: 0 tracked findings accepted, 3 still open; 4 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
@@ -768,6 +768,19 @@
       "ask": "Stand about 2 m outside the middle pool's north-west gate and look in through it, with both gate posts, the hedge wall on the right, the white steps and the pool in one frame. Then one from the pool deck looking straight back at the gate with both posts in view.",
       "why": "The gate, steps and hedge walls are placed from two photos and the aerial, good to about 0.7 m; a square-on pair would fix them to about 0.3 m.",
       "photoRequest": "middle-pool-nw-gate-square",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     },
+     {
+      "id": "photo-mp2-garden-finish",
+      "area": "middle-pool",
+      "kind": "photo",
+      "ask": "From the south path bend, frame both last patios and the planting between the end walls. Continue to the east gate looking down over the covers and lamp, then back to the south lane looking squarely at the grilles and their planting.",
+      "why": "Correct the inferred garden breaks and estimate the service fitting offsets and grille profiles against the paving.",
+      "photoRequest": "mp2-garden-finish",
       "status": "open",
       "sources": [],
       "features": [],
@@ -805,7 +818,7 @@
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 3 spots",
+    "headline": "Photos needed: 4 spots",
     "requests": [
      {
       "id": "south-gate-position",
@@ -851,6 +864,22 @@
       ],
       "ask": "Stand about 2 m outside the middle pool's north-west gate and look in through it, with both gate posts, the hedge wall on the right, the white steps and the pool in one frame. Then one from the pool deck looking straight back at the gate with both posts in view.",
       "why": "The gate, steps and hedge walls are placed from two photos and the aerial, good to about 0.7 m; a square-on pair would fix them to about 0.3 m.",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "mp2-garden-finish",
+      "at": [
+       -117.3,
+       95.55
+      ],
+      "look": [
+       -109.5,
+       93.2
+      ],
+      "ask": "From the south path bend, frame both last patios and the planting between the end walls. Continue to the east gate looking down over the covers and lamp, then back to the south lane looking squarely at the grilles and their planting.",
+      "why": "Correct the inferred garden breaks and estimate the service fitting offsets and grille profiles against the paving.",
       "priority": 2,
       "state": "open",
       "photos": []
@@ -975,7 +1004,7 @@
       "id": "photo-south-pool-arcade-margins",
       "area": "south-pool",
       "kind": "photo",
-      "ask": "Photograph both court arch returns, the low planters beside each timber door and the end of each bed at the gate with a scale. Measure bed width, stations from the Dalí threshold and the drop of both pendant lanterns.",
+      "ask": "Photograph both court arch returns, the low planters beside each timber door and the end of each bed at the gate with a scale. Measure bed width, stations from the Dalí threshold and the drop of both pendant lanterns. Include the ends of the 55–57 drain, both upper galleries and a square view of the door opposite the lane.",
       "why": "IMG_2639, IMG_2641, IMG_2979 and IMG_2980 leave return lengths, sill depths and lamp heights uncertain.",
       "photoRequest": "south-pool-arcade-margins",
       "status": "open",
@@ -1163,7 +1192,7 @@
        -98.92,
        202.86
       ],
-      "ask": "Photograph both court arch returns, the low planters beside each timber door and the end of each bed at the gate with a scale. Measure bed width, stations from the Dalí threshold and the drop of both pendant lanterns.",
+      "ask": "Photograph both court arch returns, the low planters beside each timber door and the end of each bed at the gate with a scale. Measure bed width, stations from the Dalí threshold and the drop of both pendant lanterns. Include the ends of the 55–57 drain, both upper galleries and a square view of the door opposite the lane.",
       "why": "IMG_2639, IMG_2641, IMG_2979 and IMG_2980 leave return lengths, sill depths and lamp heights uncertain.",
       "priority": 2,
       "state": "open",
@@ -5364,7 +5393,7 @@
     "generated": 2452
    },
    "placement": {
-    "features": 820,
+    "features": 821,
     "verified": 0,
     "disputed": 87
    },
@@ -5673,7 +5702,7 @@
    },
    "confidence": {
     "photographed": 128,
-    "estimated": 382,
+    "estimated": 383,
     "inferred": 78,
     "registry": 228,
     "gaps": 61
@@ -5683,9 +5712,9 @@
     "Footprints: 82% stand on surveyed roof; best fit moves them 1.3 m.",
     "Photos: 662, 642 placed; 29 cameras solved, 17 stations holding.",
     "Facades: 30 of 2482 kit parts traced from photos.",
-    "How sure: 128 photographed, 382 estimated, 78 inferred, 61 known gaps.",
-    "Placement: 0 of 820 features verified, 73 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 63 still open; 116 evidence requests. This is not whole-area acceptance."
+    "How sure: 128 photographed, 383 estimated, 78 inferred, 61 known gaps.",
+    "Placement: 0 of 821 features verified, 73 open discrepancies.",
+    "Model loop: 0 tracked findings accepted, 63 still open; 117 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
@@ -7059,6 +7088,19 @@
       "state": "open"
      },
      {
+      "id": "photo-mp2-garden-finish",
+      "area": "middle-pool",
+      "kind": "photo",
+      "ask": "From the south path bend, frame both last patios and the planting between the end walls. Continue to the east gate looking down over the covers and lamp, then back to the south lane looking squarely at the grilles and their planting.",
+      "why": "Correct the inferred garden breaks and estimate the service fitting offsets and grille profiles against the paving.",
+      "photoRequest": "mp2-garden-finish",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     },
+     {
       "id": "photo-middle-pool-north-path-ends",
       "area": "middle-pool",
       "kind": "photo",
@@ -7127,7 +7169,7 @@
       "id": "photo-south-pool-arcade-margins",
       "area": "south-pool",
       "kind": "photo",
-      "ask": "Photograph both court arch returns, the low planters beside each timber door and the end of each bed at the gate with a scale. Measure bed width, stations from the Dalí threshold and the drop of both pendant lanterns.",
+      "ask": "Photograph both court arch returns, the low planters beside each timber door and the end of each bed at the gate with a scale. Measure bed width, stations from the Dalí threshold and the drop of both pendant lanterns. Include the ends of the 55–57 drain, both upper galleries and a square view of the door opposite the lane.",
       "why": "IMG_2639, IMG_2641, IMG_2979 and IMG_2980 leave return lengths, sill depths and lamp heights uncertain.",
       "photoRequest": "south-pool-arcade-margins",
       "status": "open",
@@ -7388,7 +7430,7 @@
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 101 spots",
+    "headline": "Photos needed: 102 spots",
     "requests": [
      {
       "id": "alberto",
@@ -8367,6 +8409,22 @@
       "photos": []
      },
      {
+      "id": "mp2-garden-finish",
+      "at": [
+       -117.3,
+       95.55
+      ],
+      "look": [
+       -109.5,
+       93.2
+      ],
+      "ask": "From the south path bend, frame both last patios and the planting between the end walls. Continue to the east gate looking down over the covers and lamp, then back to the south lane looking squarely at the grilles and their planting.",
+      "why": "Correct the inferred garden breaks and estimate the service fitting offsets and grille profiles against the paving.",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
       "id": "north-alley-walls",
       "at": [
        -185.9,
@@ -8744,7 +8802,7 @@
        -98.92,
        202.86
       ],
-      "ask": "Photograph both court arch returns, the low planters beside each timber door and the end of each bed at the gate with a scale. Measure bed width, stations from the Dalí threshold and the drop of both pendant lanterns.",
+      "ask": "Photograph both court arch returns, the low planters beside each timber door and the end of each bed at the gate with a scale. Measure bed width, stations from the Dalí threshold and the drop of both pendant lanterns. Include the ends of the 55–57 drain, both upper galleries and a square view of the door opposite the lane.",
       "why": "IMG_2639, IMG_2641, IMG_2979 and IMG_2980 leave return lengths, sill depths and lamp heights uncertain.",
       "priority": 2,
       "state": "open",
