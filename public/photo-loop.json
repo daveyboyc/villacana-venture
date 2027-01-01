@@ -419,6 +419,19 @@
      "state": "open"
     },
     {
+     "id": "photo-north-pool-side-patios-east",
+     "area": "north-pool",
+     "kind": "photo",
+     "ask": "From the east lawn path take both directions along the stone patios. Include the foot of the short light against the pruned tree, the table and lounger feet, the hedge ends and the pots by the end return.",
+     "why": "IMG_3168 gives one oblique view. Check the NP2 patio furniture, lamp setback and pot arrangement against the paving edge.",
+     "photoRequest": "north-pool-side-patios-east",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
      "id": "photo-north-pool-east-shower-foot",
      "area": "north-pool",
      "kind": "photo",
@@ -710,6 +723,19 @@
      "ask": "Stand about 2 m outside the middle pool's north-west gate and look in through it, with both gate posts, the hedge wall on the right, the white steps and the pool in one frame. Then one from the pool deck looking straight back at the gate with both posts in view.",
      "why": "The gate, steps and hedge walls are placed from two photos and the aerial, good to about 0.7 m; a square-on pair would fix them to about 0.3 m.",
      "photoRequest": "middle-pool-nw-gate-square",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-mp2-garden-finish",
+     "area": "middle-pool",
+     "kind": "photo",
+     "ask": "From the south path bend, frame both last patios and the planting between the end walls. Continue to the east gate looking down over the covers and lamp, then back to the south lane looking squarely at the grilles and their planting.",
+     "why": "Correct the inferred garden breaks and estimate the service fitting offsets and grille profiles against the paving.",
+     "photoRequest": "mp2-garden-finish",
      "status": "open",
      "sources": [],
      "features": [],
@@ -11291,6 +11317,19 @@
      "state": "open"
     },
     {
+     "id": "photo-mp2-garden-finish",
+     "area": "middle-pool",
+     "kind": "photo",
+     "ask": "From the south path bend, frame both last patios and the planting between the end walls. Continue to the east gate looking down over the covers and lamp, then back to the south lane looking squarely at the grilles and their planting.",
+     "why": "Correct the inferred garden breaks and estimate the service fitting offsets and grille profiles against the paving.",
+     "photoRequest": "mp2-garden-finish",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
      "id": "photo-middle-pool-north-path-ends",
      "area": "middle-pool",
      "kind": "photo",
@@ -11336,6 +11375,19 @@
      "ask": "At the curved white planter beside the North Pool gate, photograph the bottom of the clipped hedge at knee height from the path. Include the soil, white lip, trunk bases and first forks. Repeat from the stair looking along the same stems toward the gate.",
      "why": "IMG_3170 shows short forks from the lawn. The path-side bark, branch angles and depth behind the rim are obscured. Two proposed openings exposed straight stems inconsistent with that view.",
      "photoRequest": "north-pool-gate-hedge-forks",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-north-pool-side-patios-east",
+     "area": "north-pool",
+     "kind": "photo",
+     "ask": "From the east lawn path take both directions along the stone patios. Include the foot of the short light against the pruned tree, the table and lounger feet, the hedge ends and the pots by the end return.",
+     "why": "IMG_3168 gives one oblique view. Check the NP2 patio furniture, lamp setback and pot arrangement against the paving edge.",
+     "photoRequest": "north-pool-side-patios-east",
      "status": "open",
      "sources": [],
      "features": [],

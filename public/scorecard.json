@@ -250,7 +250,7 @@
     "Facades: 26 of 108 kit parts traced from photos.",
     "How sure: 32 photographed, 34 estimated, 2 inferred, 11 known gaps.",
     "Placement: 0 of 68 features verified, 9 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 10 still open; 13 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 10 still open; 14 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
@@ -442,6 +442,19 @@
       "state": "open"
      },
      {
+      "id": "photo-north-pool-side-patios-east",
+      "area": "north-pool",
+      "kind": "photo",
+      "ask": "From the east lawn path take both directions along the stone patios. Include the foot of the short light against the pruned tree, the table and lounger feet, the hedge ends and the pots by the end return.",
+      "why": "IMG_3168 gives one oblique view. Check the NP2 patio furniture, lamp setback and pot arrangement against the paving edge.",
+      "photoRequest": "north-pool-side-patios-east",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     },
+     {
       "id": "photo-north-pool-east-shower-foot",
       "area": "north-pool",
       "kind": "photo",
@@ -472,7 +485,7 @@
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 10 spots",
+    "headline": "Photos needed: 11 spots",
     "requests": [
      {
       "id": "north-pool-elena-gate-notice",
@@ -603,6 +616,22 @@
       "photos": []
      },
      {
+      "id": "north-pool-side-patios-east",
+      "at": [
+       -161.3,
+       16.8
+      ],
+      "look": [
+       -158.5,
+       14.7
+      ],
+      "ask": "From the east lawn path take both directions along the stone patios. Include the foot of the short light against the pruned tree, the table and lounger feet, the hedge ends and the pots by the end return.",
+      "why": "IMG_3168 gives one oblique view. Check the NP2 patio furniture, lamp setback and pot arrangement against the paving edge.",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
       "id": "north-pool-west-stair",
       "at": [
        -187.0,
@@ -701,7 +730,7 @@
     "generated": 40
    },
    "placement": {
-    "features": 32,
+    "features": 33,
     "verified": 0,
     "disputed": 6
    },
@@ -738,7 +767,7 @@
    },
    "confidence": {
     "photographed": 9,
-    "estimated": 20,
+    "estimated": 21,
     "inferred": 1,
     "registry": 0,
     "gaps": 2
@@ -748,9 +777,9 @@
     "Footprints: 96% stand on surveyed roof; best fit moves them 1.3 m.",
     "Photos: 42, 35 placed; 3 cameras solved, 2 stations holding.",
     "Facades: 0 of 40 kit parts traced from photos.",
-    "How sure: 9 photographed, 20 estimated, 1 inferred, 2 known gaps.",
-    "Placement: 0 of 32 features verified, 5 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 3 still open; 3 evidence requests. This is not whole-area acceptance."
+    "How sure: 9 photographed, 21 estimated, 1 inferred, 2 known gaps.",
+    "Placement: 0 of 33 features verified, 5 open discrepancies.",
+    "Model loop: 0 tracked findings accepted, 3 still open; 4 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
@@ -768,6 +797,19 @@
       "ask": "Stand about 2 m outside the middle pool's north-west gate and look in through it, with both gate posts, the hedge wall on the right, the white steps and the pool in one frame. Then one from the pool deck looking straight back at the gate with both posts in view.",
       "why": "The gate, steps and hedge walls are placed from two photos and the aerial, good to about 0.7 m; a square-on pair would fix them to about 0.3 m.",
       "photoRequest": "middle-pool-nw-gate-square",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     },
+     {
+      "id": "photo-mp2-garden-finish",
+      "area": "middle-pool",
+      "kind": "photo",
+      "ask": "From the south path bend, frame both last patios and the planting between the end walls. Continue to the east gate looking down over the covers and lamp, then back to the south lane looking squarely at the grilles and their planting.",
+      "why": "Correct the inferred garden breaks and estimate the service fitting offsets and grille profiles against the paving.",
+      "photoRequest": "mp2-garden-finish",
       "status": "open",
       "sources": [],
       "features": [],
@@ -805,7 +847,7 @@
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 3 spots",
+    "headline": "Photos needed: 4 spots",
     "requests": [
      {
       "id": "south-gate-position",
@@ -851,6 +893,22 @@
       ],
       "ask": "Stand about 2 m outside the middle pool's north-west gate and look in through it, with both gate posts, the hedge wall on the right, the white steps and the pool in one frame. Then one from the pool deck looking straight back at the gate with both posts in view.",
       "why": "The gate, steps and hedge walls are placed from two photos and the aerial, good to about 0.7 m; a square-on pair would fix them to about 0.3 m.",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "mp2-garden-finish",
+      "at": [
+       -117.3,
+       95.55
+      ],
+      "look": [
+       -109.5,
+       93.2
+      ],
+      "ask": "From the south path bend, frame both last patios and the planting between the end walls. Continue to the east gate looking down over the covers and lamp, then back to the south lane looking squarely at the grilles and their planting.",
+      "why": "Correct the inferred garden breaks and estimate the service fitting offsets and grille profiles against the paving.",
       "priority": 2,
       "state": "open",
       "photos": []
@@ -5364,7 +5422,7 @@
     "generated": 2452
    },
    "placement": {
-    "features": 820,
+    "features": 821,
     "verified": 0,
     "disputed": 87
    },
@@ -5673,7 +5731,7 @@
    },
    "confidence": {
     "photographed": 128,
-    "estimated": 382,
+    "estimated": 383,
     "inferred": 78,
     "registry": 228,
     "gaps": 61
@@ -5683,9 +5741,9 @@
     "Footprints: 82% stand on surveyed roof; best fit moves them 1.3 m.",
     "Photos: 662, 642 placed; 29 cameras solved, 17 stations holding.",
     "Facades: 30 of 2482 kit parts traced from photos.",
-    "How sure: 128 photographed, 382 estimated, 78 inferred, 61 known gaps.",
-    "Placement: 0 of 820 features verified, 73 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 63 still open; 116 evidence requests. This is not whole-area acceptance."
+    "How sure: 128 photographed, 383 estimated, 78 inferred, 61 known gaps.",
+    "Placement: 0 of 821 features verified, 73 open discrepancies.",
+    "Model loop: 0 tracked findings accepted, 63 still open; 118 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
@@ -7059,6 +7117,19 @@
       "state": "open"
      },
      {
+      "id": "photo-mp2-garden-finish",
+      "area": "middle-pool",
+      "kind": "photo",
+      "ask": "From the south path bend, frame both last patios and the planting between the end walls. Continue to the east gate looking down over the covers and lamp, then back to the south lane looking squarely at the grilles and their planting.",
+      "why": "Correct the inferred garden breaks and estimate the service fitting offsets and grille profiles against the paving.",
+      "photoRequest": "mp2-garden-finish",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     },
+     {
       "id": "photo-middle-pool-north-path-ends",
       "area": "middle-pool",
       "kind": "photo",
@@ -7104,6 +7175,19 @@
       "ask": "At the curved white planter beside the North Pool gate, photograph the bottom of the clipped hedge at knee height from the path. Include the soil, white lip, trunk bases and first forks. Repeat from the stair looking along the same stems toward the gate.",
       "why": "IMG_3170 shows short forks from the lawn. The path-side bark, branch angles and depth behind the rim are obscured. Two proposed openings exposed straight stems inconsistent with that view.",
       "photoRequest": "north-pool-gate-hedge-forks",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     },
+     {
+      "id": "photo-north-pool-side-patios-east",
+      "area": "north-pool",
+      "kind": "photo",
+      "ask": "From the east lawn path take both directions along the stone patios. Include the foot of the short light against the pruned tree, the table and lounger feet, the hedge ends and the pots by the end return.",
+      "why": "IMG_3168 gives one oblique view. Check the NP2 patio furniture, lamp setback and pot arrangement against the paving edge.",
+      "photoRequest": "north-pool-side-patios-east",
       "status": "open",
       "sources": [],
       "features": [],
@@ -7388,7 +7472,7 @@
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 101 spots",
+    "headline": "Photos needed: 103 spots",
     "requests": [
      {
       "id": "alberto",
@@ -8367,6 +8451,22 @@
       "photos": []
      },
      {
+      "id": "mp2-garden-finish",
+      "at": [
+       -117.3,
+       95.55
+      ],
+      "look": [
+       -109.5,
+       93.2
+      ],
+      "ask": "From the south path bend, frame both last patios and the planting between the end walls. Continue to the east gate looking down over the covers and lamp, then back to the south lane looking squarely at the grilles and their planting.",
+      "why": "Correct the inferred garden breaks and estimate the service fitting offsets and grille profiles against the paving.",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
       "id": "north-alley-walls",
       "at": [
        -185.9,
@@ -8458,6 +8558,22 @@
       ],
       "ask": "From the lawn, 3-5 m south of the north path, looking north at the north row patios (plinth wall, three white steps, hedges, house fronts and awnings); two or three positions from the alley arch to the iron gate.",
       "why": "discrepancy north-row-front-depth: a second camera station for the north patios and house fronts",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "north-pool-side-patios-east",
+      "at": [
+       -161.3,
+       16.8
+      ],
+      "look": [
+       -158.5,
+       14.7
+      ],
+      "ask": "From the east lawn path take both directions along the stone patios. Include the foot of the short light against the pruned tree, the table and lounger feet, the hedge ends and the pots by the end return.",
+      "why": "IMG_3168 gives one oblique view. Check the NP2 patio furniture, lamp setback and pot arrangement against the paving edge.",
       "priority": 2,
       "state": "open",
       "photos": []

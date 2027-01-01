@@ -267,7 +267,7 @@ function putBox(parent: THREE.Object3D, w: number, h: number, d: number, x: numb
  * Visible in Inspect (Layout and Show details); outdoor furniture, pier lanterns, flower beds
  * and front palms appear with Show details.
  */
-export function addGregorioRestaurant(scene: THREE.Scene): void {
+export function addGregorioRestaurant(scene: THREE.Scene, plant = addSprites): void {
   const group = new THREE.Group();
   group.name = data.id;
   group.userData.noDrape = true;
@@ -668,5 +668,5 @@ export function addGregorioRestaurant(scene: THREE.Scene): void {
     const [x, z] = frame.toWorld(p.u, p.v);
     return { x, y: 0.26, z, scale: p.scale, clearance: 0.3 };
   });
-  addSprites(scene, "palm", palmPlaces);
+  plant(scene, "palm", palmPlaces);
 }

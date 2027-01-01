@@ -4,9 +4,7 @@ import { preview } from "vite";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-for (const [name, page] of [["afterlight", "pilot"], ["base", "index"]]) {
-  assert.equal(readFileSync(`dist/${name}.html`, "utf8"), readFileSync(`dist/${page}.html`, "utf8"), name + " is not the current page");
-}
+assert.equal(readFileSync("dist/afterlight.html", "utf8"), readFileSync("dist/pilot.html", "utf8"));
 const server = await preview({ preview: { host: "127.0.0.1", port: 0, strictPort: false }, logLevel: "error" });
 const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE,
   args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
@@ -41,9 +39,19 @@ try {
   near(returned.searchParams.get("pose").split(",").map(Number), asked, 0.01, "Afterlight would open elsewhere");
   assert.equal(new URL(page.url()).pathname, "/base");
 
-  // Base opens in 3D with details; the plain Layout only when asked for.
+  // The default map and inspection links share the same renderer.
   const details = () => page.waitForFunction(() => document.querySelector("#resort-scene").src).then(() => page.evaluate(() => new URL(document.querySelector("#resort-scene").src).searchParams.get("details")));
+  assert.equal(await details(), "0");
+  // A camera outside the short bookmark list must round-trip too.
+  await page.goto(site + "base?view=overview&inspect=-105.6,207.1,28,65,-328&roam=L3W&tilt=-10");
+  await page.waitForFunction(() => document.querySelector("#view-roam")?.search.includes("L3W"));
+  const resumed = new URL(await back.evaluate(a => a.href));
+  assert.equal(resumed.searchParams.get("cam"), "L3W");
+  near(resumed.searchParams.get("pose").split(",").map(Number), [-105.6, 207.1, 328, -10], 0.01, "Lost L3W pose");
   await page.goto(site + "base");
+  assert.equal(await details(), "0");
+  assert.equal(await page.locator("#resort-scene").evaluate(el => new URL(el.src).searchParams.get("plainMap")), "1");
+  await page.goto(site + "base?details=1");
   assert.equal(await details(), "1");
   await page.goto(site + "base?view=overview&details=0");
   assert.equal(await details(), "0");
@@ -58,10 +66,16 @@ try {
   await visitor.route(live + "**", async r => {
     const { pathname } = new URL(r.request().url());
     if (/\/(base|afterlight)$/.test(pathname)) return r.fulfill({ contentType: "text/html", body: "" });
-    return r.fulfill({ response: await fetchLocal(pathname.replace("/villacana-venture/", "")) });
+    return r.fulfill({ response: await fetchLocal(pathname.replace(/^\/villacana-venture\/(?:pr-123\/)?/, "")) });
   });
   const fetchLocal = path => visitor.request.get(site + path);
+  const pose = "?cam=L3W&pose=-105.6,207.1,328,-10&t=midday&q=performance&zoom=1#spot";
   for (const [old, now] of [
+    ["", "afterlight"], [pose, "afterlight" + pose], ["?zoom=1", "afterlight?zoom=1"],
+    ["?area=north-pool#spot", "base?area=north-pool#spot"], ["?wallGuides=0", "base?wallGuides=0"],
+    ["index.html", "base"], ["index.html?inspect=-150,60", "base?inspect=-150,60"],
+    ["pr-123/", "pr-123/afterlight"], ["pr-123/" + pose, "pr-123/afterlight" + pose],
+    ["pr-123/?view=map#test", "pr-123/base?view=map#test"],
     ["pilot.html?cam=H1", "afterlight?cam=H1"], ["pilot.html", "afterlight"], ["roam.html?cam=H8&compare=1&mode=model", "afterlight?cam=H8"],
     ["shared.html?cam=E2A&compare=1", "afterlight?cam=E2A"], ["slice.html", "base?view=overview"],
     ["slice.html?pool=north&view=overview&inspect=-150,60,30,50,0", "base?view=overview&inspect=-150%2C60%2C30%2C50%2C0"],
