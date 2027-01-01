@@ -2,7 +2,7 @@
   "street": "silvia",
   "scene": "J2",
   "confidence": "inferred",
-  "basis": "South Silvia on the existing J2 shells. Keep the five reviewed bays. IMG_2572, 2651 and 2653 suggest clipped garden margins and climbers. IMG_2575, 2659, 2665 and 2671 inform low white beds, grille planting and a bracket lamp. All positions and sizes are typical, including the kerb beside the short tiled branch. No ramp, fork or gate located here. Preserve MP2, its reviewed tunnel and the Patricia hold (#644).",
+  "basis": "South Silvia on the existing J2 shells. Keep the five reviewed bays. IMG_2572, 2651 and 2653 suggest clipped garden margins and climbers. IMG_2575, 2659, 2665 and 2671 inform low white beds, grille planting and a bracket lamp. All positions and sizes are typical, including the garden kerb beyond the first gallery. No ramp, fork or gate located here. Preserve MP2, its reviewed tunnel and the Patricia hold (#644).",
   "fronts": [
     {"building": "6264601UF1366S_part1", "edge": 6, "bays": ["terrace"]},
     {"building": "6264601UF1366S_part1", "edge": 7, "bays": ["terrace", "gallery"], "mirror": true},
@@ -10,12 +10,12 @@
     {"building": "6364201UF1366S_part4", "edge": 2, "bays": ["gallery"], "mirror": true}
   ],
   "pieces": [
-    {"kind": "wall", "x": -96.7699, "z": 165.6759, "yaw": 120.073, "width": 2.15, "height": 0.208, "lift": -0.056},
-    {"kind": "hedge", "x": -97.0642, "z": 165.8463, "yaw": 120.073, "width": 2.02, "height": 0.75, "lift": -0.09},
     {"kind": "lamp", "x": -94.7374, "z": 165.145, "yaw": -59.48, "height": 2.01},
     {"kind": "planter", "x": -95.5703, "z": 164.4209, "yaw": -59.48, "width": 1.18, "height": 0.337, "lift": -0.165},
     {"kind": "vine", "x": -94.943, "z": 164.8758, "yaw": -59.48, "width": 0.54, "height": 2.87, "lift": -0.228},
     {"kind": "vine", "x": -98.0953, "z": 159.5274, "yaw": -59.48, "width": 1.06, "height": 3.18, "lift": -0.16},
+    {"kind": "hedge", "x": -98.4054, "z": 159.5048, "yaw": -59.48, "width": 0.89, "height": 0.708, "lift": -0.148},
+    {"kind": "wall", "x": -99.1676, "z": 157.4559, "yaw": -59.93, "width": 2.56, "height": 0.284, "lift": -0.142},
     {"kind": "hedge", "x": -98.8708, "z": 157.2841, "yaw": -59.93, "width": 2.45, "height": 0.91, "lift": -0.129},
     {"kind": "vine", "x": -101.1358, "z": 158.7805, "yaw": 120.68, "width": 0.74, "height": 2.64, "lift": -0.142},
     {"kind": "planter", "x": -100.8254, "z": 154.2675, "yaw": -59.93, "width": 2.78, "height": 0.42, "lift": -0.15},
