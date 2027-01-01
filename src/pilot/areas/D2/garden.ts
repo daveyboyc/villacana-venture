@@ -44,7 +44,8 @@ export function addDaliGarden(parent: Group, m: Mats, terrain: Ground) {
     ["balcony", timber, m.timberDark],
     ["canopy", tiles, m.terracotta],
   ] as const;
-  const west = -11.67,
+  const turn = -10.09,
+    west = -11.67,
     east = -13.1;
   // Roll the grass down onto the existing D2 bank, clear of the three
   // post pads. Behind the rolled edge match the walking surface so that
@@ -100,8 +101,10 @@ export function addDaliGarden(parent: Group, m: Mats, terrain: Ground) {
   for (let i = 1; i < cuts.length; i++) {
     const a = cuts[i - 1],
       b = cuts[i];
-    const outer = a < 4.8 ? -10.09 : west;
-    const inner = a < 3.4 ? -11.52 : east;
+    // Stay on the apron alignment until past the existing column of
+    // foliage. A full-width landing turns towards the projecting bay.
+    const outer = a < 14.8 ? turn : west;
+    const inner = a < 13.2 ? -11.52 : east;
     for (let j = 0; j < 8; j++)
       path(a, b, lerp(outer, inner, j / 8), lerp(outer, inner, (j + 1) / 8));
     if (a >= 2.22) {
@@ -117,7 +120,10 @@ export function addDaliGarden(parent: Group, m: Mats, terrain: Ground) {
     }
     // Keep the garden against the existing building line. An independent
     // screen would sever a reachable strip between the street and houses.
-    if (a < 3.4) continue;
+    if (a < 3.4) {
+      if (a >= 2) lawn.quad(v(a, inner), v(b, inner), v(b, -15.6), v(a, -15.6));
+      continue;
+    }
     const door = doors.find((p) => Math.abs((a + b) / 2 - p.x) < 0.75);
     const back = door?.z ?? -15.6;
     for (let j = 0; j < 8; j++) {
@@ -131,7 +137,6 @@ export function addDaliGarden(parent: Group, m: Mats, terrain: Ground) {
 
   // Return towards W2's existing paved margin beside the Strelitzia.
   // Stop at its kerb. Neither this surface nor the bank grants access.
-  const turn = -10.09;
   for (let i = 0; i < 7; i++) {
     const a = end + i * 0.19,
       b = a + 0.19;
@@ -224,7 +229,7 @@ export function addDaliGarden(parent: Group, m: Mats, terrain: Ground) {
   // IMG_3083. A single low, ribbed green light on a flared base beside
   // the kerb. Run the foot into the bank, below both visible ground skins.
   const x = 10.6,
-    z = west + 0.3,
+    z = turn + 0.3,
     h = ground(x, z);
   const p = (dy: number) => new Vector3(x, h + dy, z);
   // Join each ring edge to edge so the pedestal bears the lens.
