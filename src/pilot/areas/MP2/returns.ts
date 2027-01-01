@@ -179,8 +179,28 @@ export function returnDetails(batch: Batch) {
         );
       }
     }
-    for (const { u, width, top, y, rail } of house.openings) {
+    for (const { u, width, top, y, rail, kind } of house.openings) {
       const frame = face(house, planFrame, u);
+      // Shallow pointed apron just under the glazed casement in #24.
+      // It meets the existing sill. Do not repeat it on the shutter bays.
+      if (house.balcony && kind === "window") {
+        const relief = (a: number, h: number) => {
+          const [x, z] = toWorld(frame, a, side * 0.016);
+          return new Vector3(x, h, z);
+        };
+        for (const sign of [-1, 1]) {
+          const elbow = relief(u + sign * 0.32, y - 0.16);
+          rod(
+            plaster,
+            relief(u + sign * 0.32, y - 0.044),
+            elbow,
+            0.041,
+            0.041,
+            6,
+          );
+          rod(plaster, elbow, relief(u, y - 0.45), 0.041, 0.041, 6);
+        }
+      }
       if (y > 0.3) {
         if (!house.balcony) {
           mount(kit, frame, side, toWorld(frame, u, 0));
@@ -233,6 +253,29 @@ export function returnDetails(batch: Batch) {
           y,
           spring + 0.095,
         );
+        // The wide blank ends of the south row have a narrow white
+        // base course in #24. Stop at the pier on the projecting bay.
+        if (side < 0) {
+          const length = bay ? 0.335 : house.balcony && u > 9 ? 0.266 : 0.73;
+          block(
+            plaster,
+            w + 0.12 + length / 2,
+            bay + 0.008,
+            length,
+            0.042,
+            0,
+            0.225,
+          );
+          block(
+            plaster,
+            w + 0.12 + length / 2,
+            bay + 0.017,
+            length,
+            0.057,
+            0.225,
+            0.26,
+          );
+        }
         block(plaster, w + 0.06, bay + 0.032, 0.12, 0.102, 0, 0.29);
         block(plaster, w + 0.062, bay + 0.034, 0.124, 0.114, 0.29, 0.328);
         block(

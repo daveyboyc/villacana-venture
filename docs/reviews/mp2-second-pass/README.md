@@ -35,3 +35,11 @@ Compare the existing draft with the six controls and originals in both light set
 ### Structure checkpoint · 22:56 UTC, 1 January
 
 Codex MP2-Pass2-Jan01 remains active, transfer on hold. The new plaster follows the two segments at the balcony cut and the shallow proud bay. Added low jamb blocks, shared kit hoods above the return windows, balcony joists and post shoes. The three left shutters face the cages in the reverse lane view. A slim soil strip and cream edging follow their wall on the tiled side, from 3.80 to 11.22 m along the lane, finishing before Silvia. Keep the old pool-side strip retired. The inferred bracket lamp between the first two shutters and 167 mm outer limit of the new edging come from the available wall and route clearances, not from a depth measurement. No opening, step, gate, threshold or access edit. Include these details in the single garden comparison below the checklist when checking the whole head.
+
+### Planting and fittings checkpoint · 23:09 UTC, 1 January
+
+Codex MP2-Pass2-Jan01 · same claim and draft · no transfer. After structure at 44414d5a, f366b708 layers kit sprays across the existing beds, shrubs and hedge returns, with uneven lateral tips, flower clusters and red seat-side blooms. The visible base of each climber stays in the existing pot or soil. The tile-side strip is lower than a planter in the photos and much narrower, so it fits behind the unchanged route margin.
+
+The small pointed apron below the south upper casement and a short base course follow the upstairs view. Added lower trim and stitching on the two covered pieces, fittings at both low lights, iron hoops and a foot within the east bin, a vented access panel on the existing meter box, joints through the two clay ledges, and flush cast centres on the three largest lids. The larger central marks are inferred. No invented text, number, private door or additional light source.
+
+Player check at the structure checkpoint, with Base mounted, absent and remounted, found no walkable samples among 474,183 projected points per state. It stopped outside the edging in 620 attempts per state, nearest centre 63 mm beyond the face. All 225 downward checks per state found support. The final run also includes the six fitted patio pieces and the existing garden light.

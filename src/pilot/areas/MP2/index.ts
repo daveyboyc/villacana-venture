@@ -10,6 +10,7 @@ import { rod, xyz } from "../W1/forms";
 import { gardenDetails } from "./finish";
 import { canopy, laneEdge } from "./canopy";
 import { returnDetails } from "./returns";
+import { fittings, lidInserts } from "./fittings";
 import { southNotice } from "./notice";
 import { bindCoastMaterials } from "../P2/materials";
 import { eastCovers } from "./covers";
@@ -174,10 +175,12 @@ export function buildMP2(M: Mats, density: number) {
   for (const o of fronts) grille(o, batch("timberDark"), batch("ironBlack"), batch("terracotta"), batch("painted"));
   const garden = gardenDetails(batch);
   returnDetails(batch);
+  fittings(batch);
   canopy(garden);
   laneEdge(leaves);
   garden.add(southNotice());
   bindCoastMaterials(garden);
+  garden.add(lidInserts());
   const covers = eastCovers();
   const mat = pilotMaterial({
     key: "MP2-leaf",
