@@ -1,6 +1,6 @@
 import "./app.css";
 import starts from "./roam-starts.json";
-import "./blueprint";
+
 import { detectDeviceType, initAnalytics, trackEvent } from "./analytics";
 import { asset } from "./asset";
 import type { AssetsGallery } from "./assets-gallery";
@@ -14,6 +14,7 @@ bootstrapRelayFromUrl();
   const url = new URL(location.href);
   if (url.searchParams.get("view") === "fps") {
     url.searchParams.set("view", "overview");
+    if (!url.searchParams.has("details")) url.searchParams.set("details", "1");
     for (const key of ["mode", "roamPose", "camera", "lod"]) url.searchParams.delete(key);
     history.replaceState(null, "", url);
   }
@@ -35,7 +36,7 @@ void fetch(asset("/map/skeleton.json")).then(r=>r.json()).then(s=>{frameRotation
 const roamLink = document.querySelector<HTMLAnchorElement>("#view-roam")!;
 function updateRoamLink(url: URL, live = false) {
   const area = url.searchParams.get("area");
-  let start = starts.find(s => s.area === area);
+  let cameraId = starts.find(s => s.area === area)?.cam;
   const inspect = url.searchParams.get("inspect")?.split(",").map(Number);
   const scene = live && currentView === "overview" ? frame.contentDocument : null;
   const camera = scene?.querySelector<HTMLElement>('#scene[data-camera-view="overview"]')?.dataset;
@@ -51,10 +52,11 @@ function updateRoamLink(url: URL, live = false) {
     const distance = (s: typeof starts[number]) => Math.hypot(x-s.x,z-s.z);
     const nearest = starts.reduce((a,b) => distance(a) < distance(b) ? a : b);
     // Keep the selected reset point on a round trip. Panning away can select a nearer start.
-    const source = starts.find(s => s.cam === url.searchParams.get("roam"));
+    // The bookmark menu only lists a subset of Afterlight cameras.
+    const source = url.searchParams.get("roam");
     const returning = source && inspect && Math.hypot(x-inspect[0],z-inspect[1]) < 2;
-    if (returning) start = source;
-    else if (distance(nearest) < 30) start = nearest;
+    if (returning) cameraId = source;
+    else if (distance(nearest) < 30) cameraId = nearest.cam;
     if (url.searchParams.get("view") === "overview" && (returning || distance(nearest) < 30)) {
       const yaw = camera?.yaw ? Number(camera.yaw)*180/Math.PI : -(inspect?.[4] ?? 0);
       const tilt = returning ? Number(url.searchParams.get("tilt")) : 0;
@@ -63,8 +65,8 @@ function updateRoamLink(url: URL, live = false) {
       }
     }
   }
-  roamLink.href = start ? "./afterlight?cam=" + start.cam + pose : "./afterlight";
-  roamLink.title = "See " + (start ?? starts[0]).name + " in Afterlight";
+  roamLink.href = cameraId ? "./afterlight?cam=" + encodeURIComponent(cameraId) + pose : "./afterlight";
+  roamLink.title = "See " + (starts.find(s => s.cam === cameraId)?.name ?? cameraId ?? starts[0].name) + " in Afterlight";
 }
 
 // Sample the current orbit centre and bearing at activation, including open-in-new-tab.
@@ -75,6 +77,12 @@ for (const event of ["pointerdown","contextmenu","click"]) {
 function mapPoint(x:number,z:number) {
   const r = frameRotation * Math.PI / 180;
   return [x*Math.cos(r)-z*Math.sin(r), x*Math.sin(r)+z*Math.cos(r)].join(",");
+}
+
+function plainMap(view: View, params: URLSearchParams) {
+  return view === "overview" && !params.has("details") && !params.has("photo")
+    && !params.has("finish") && !params.has("wall") && params.get("wallGuides") !== "1"
+    && params.get("scorecard") !== "1" && !params.has("study");
 }
 
 function setView(view: View, history = true): void {
@@ -91,6 +99,9 @@ function setView(view: View, history = true): void {
   updateRoamLink(url);
   currentView = view;
   frame.contentWindow?.postMessage({type:"villacana-controls-reset"},location.origin);
+  const plain = plainMap(view, url.searchParams);
+  document.body.classList.toggle("plain-map", plain);
+  if (!plain) void import("./blueprint");
   document.body.dataset.appView = view;
   mapPage.hidden = view !== "map";
   scenePage.hidden = view === "map" || view === "assets";
@@ -112,8 +123,8 @@ function setView(view: View, history = true): void {
     scene.searchParams.set("embedded", "1");
     if(url.searchParams.has("photo"))scene.searchParams.set("photo",url.searchParams.get("photo")!);
     scene.searchParams.set("view", view === "overview" ? "overview" : "walk");
-    // Base opens with details unless the address asks for the plain Layout (Dave, 2026-12-26).
-    if(view==="overview")scene.searchParams.set("details","1");
+    if (view === "overview") scene.searchParams.set("details", plain ? "0" : "1");
+    if (plain) scene.searchParams.set("plainMap", "1");
     // Preserve old bookmarked scene focus/coordinates when opening the canonical app.
     for (const key of ["details", "at", "look", "study", "place", "camera", "area", "scorecard", "wallGuides", "wall", "finish"]) if (url.searchParams.has(key)) scene.searchParams.set(key, url.searchParams.get(key)!);
     if (view === "overview" && url.searchParams.has("inspect") && !url.searchParams.has("area")) {

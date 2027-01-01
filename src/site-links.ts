@@ -10,7 +10,7 @@ export type Standing = { x: number; z: number; yaw: number; pitch: number };
 export function baseHref({ x, z, yaw, pitch }: Standing, cam: string | null): string {
   const heading = -((yaw * DEGREES) % 360);
   const back = cam ? "&roam=" + encodeURIComponent(cam) + "&tilt=" + (pitch * DEGREES).toFixed(3) : "";
-  return "./base?view=overview&details=1&inspect=" + [x.toFixed(6), z.toFixed(6), ...BASE_VIEW, heading.toFixed(3)].join(",") + back;
+  return "./base?view=overview&inspect=" + [x.toFixed(6), z.toFixed(6), ...BASE_VIEW, heading.toFixed(3)].join(",") + back;
 }
 
 /** Afterlight, standing at this spot. "cam" picks which part of the resort it builds. */
