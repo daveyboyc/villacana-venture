@@ -791,7 +791,24 @@
      "revision": "fa69c134a8809327e92faf797651edb13e0bfa2d"
     }
    },
-   "openFindings": []
+   "openFindings": [],
+   "reviewer": {
+    "session": "Codex-2a54c36e29388191a1deb5096136c772-MP2-d16ed494",
+    "independent": true,
+    "decision": "accept-estimate",
+    "checked": "2027-01-01",
+    "packetDigest": "e2fd14faa4c9cc7149b05f870e3bef115f39003a94ff52497d59a79334c8c648",
+    "checks": {
+     "IMG_2193.jpg": "The pink climbers now interrupt the white bays across the water. The photographed growth spreads farther sideways and mingles with the canopy more irregularly.",
+     "IMG_2334.jpg": "The two open leaves, grate and small red hatch keep their order. The planter beside the gate has a sharper edge and less overhanging growth than in the photo.",
+     "IMG_2340.jpg": "Looking back to the lane, the single leaf and curved white head frame the round cover in the tiled run. The moulding and brown metal finish are simplified. Depth along the tiles is estimated.",
+     "IMG_2666.jpg": "The added iron eyes sit above clay sills with canes emerging beside the bars. The opposite border remains incomplete. The corner screens the notice earlier than in this view.",
+     "IMG_2671.jpg": "The stepped plaster hoods, dark grille loops and woody stems read in reverse. I could see the blue and white notice obliquely on the pier up close. I cannot verify its lettering or exact width.",
+     "IMG_2678.jpg": "From the east tiles the pale separator leads to a dark lid then a lighter one on the flags. The smaller inserts simplify the photographed centres. Their offsets are approximate.",
+     "IMG_2679.jpg": "The dark flared light with cream top stands beyond the bin on a separate patch of turf. The model uses horizontal bands for the fine vertical ribbing. The photo supports separation but cannot fix the offset to the box.",
+     "ref:photos/02-pool-from-upper-floor-2020-12.png": "The view from above supports breaks between tiled patios, shrubs between brown doors, paired lights and hedge turns. It does not resolve the individual pots or screen positions around the east return."
+    }
+   }
   },
   {
    "id": "l3-805-south-pool-arcade-bed",
