@@ -25,7 +25,11 @@ export function gardenFloorAbove(x: number, z: number) {
   if (u >= 9.1 && u <= 12.5 && c >= -2.3 && c < -1) return 0.57;
   if (c >= 41 && c <= 47) {
     const [s, t] = locate(x, z);
-    if (s >= 1.7 && s <= 10.45 && t >= -4.45 && t <= -0.7) return floor(s);
+    // Keep the low clay visible at the mouth of the apron. Only
+    // the narrow reserved edge needs the last backing vertex.
+    const apronMouth = s > 10.45 && s <= 11.45 && t >= -1.5;
+    if (s >= 1.7 && (s <= 10.45 || apronMouth) && t >= -4.45 && t <= -0.7)
+      return floor(s);
   }
 }
 
@@ -258,6 +262,7 @@ export function addDaliGarden(parent: Group, m: Mats, terrain: Ground) {
     -2.8,
     -2.4,
     -2,
+    -1.82, // W2 clay alongside the sign beyond the apron
     edge(1.2),
     edge(1.2),
     -1.7, // Eva garden clip outside the raised island
@@ -360,7 +365,11 @@ export function addDaliGarden(parent: Group, m: Mats, terrain: Ground) {
             continue;
           const side = a === b || rows[i - 1] === riser ? lime : turfSide;
           side.quad(l.p, r.p, q.p, p.p);
-        } else if (a === 9.9 || a === 11.43) {
+        } else if (
+          a === 9.9 ||
+          a === 11.43 ||
+          (a === 11.45 && l.uv[1] >= -1.82)
+        ) {
           // Same footprint and metric UVs as the W2 apron. Its original
           // low surface remains exposed at the Eva end of the reservation.
           tile.quadUV(l.p, r.p, q.p, p.p, l.uv, r.uv, q.uv, p.uv);
