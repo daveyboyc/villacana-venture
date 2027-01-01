@@ -1,4 +1,4 @@
-import { Group, Mesh, Vector3 } from "three";
+import { Color, Group, Mesh, Vector3 } from "three";
 import plan from "../../../../data/streets/dali.json";
 import { addStreetKit } from "../../kit/streets";
 import type { Mats } from "../../scene/materials";
@@ -8,6 +8,7 @@ import { slab } from "../../util/solid";
 import { lane, point, station } from "../W1/plan";
 import { rod } from "../W1/forms";
 import { at, axis, floor, locate } from "../W2/plan";
+import { iron as agedIron } from "../../render/materials/surfaces";
 import { paving } from "../W2/surfaces";
 import { local, stripSurface } from "./plan";
 import { climbers } from "./climbers";
@@ -25,8 +26,10 @@ export function gardenFloorAbove(x: number, z: number) {
   if (u >= 9.1 && u <= 12.5 && c >= -2.3 && c < -1) return 0.57;
   if (c >= 41 && c <= 47) {
     const [s, t] = locate(x, z);
-    // Keep the low clay visible at the mouth of the apron. Only
-    // the narrow reserved edge needs the last backing vertex.
+    // Keep the low clay visible at the mouth of the apron. One extra
+    // grid corner (-160,112) straddles the 26 cm step. Its triangle
+    // otherwise clips the upper apron on the low side of t = -3.60.
+    if (s > 11 && s < 11.43 && t > -3.7 && t < -3.5) return floor(s);
     const apronMouth = s > 10.45 && s <= 11.45 && t >= -1.5;
     if (s >= 1.7 && (s <= 10.45 || apronMouth) && t >= -4.45 && t <= -0.7)
       return floor(s);
@@ -48,7 +51,8 @@ export function addDaliGarden(parent: Group, m: Mats, terrain: Ground) {
 
   const tile = new MeshBuilder(),
     lawn = new MeshBuilder(),
-    turfSide = new MeshBuilder(),
+    black = new MeshBuilder(),
+    lids = new MeshBuilder(),
     lime = new MeshBuilder();
   const soil = new MeshBuilder(),
     iron = new MeshBuilder(),
@@ -58,7 +62,8 @@ export function addDaliGarden(parent: Group, m: Mats, terrain: Ground) {
   const meshes = [
     ["tiles", tile, paving()],
     ["grass", lawn, m.lawn],
-    ["turf-side", turfSide, m.foliageCore],
+    ["ironwork", black, m.ironBlack],
+    ["covers", lids, agedIron(new Color(0.19, 0.082, 0.054), "eva-oxide")],
     ["lime", lime, m.painted],
     ["earth", soil, m.soil],
     ["lamp", iron, m.ironGreen],
@@ -338,6 +343,73 @@ export function addDaliGarden(parent: Group, m: Mats, terrain: Ground) {
       }
     }
   }
+  // IMG_2551/55. Resurface the W2 castings on the intact bank at the
+  // original centres and sizes. The nearer lid spans a change of pitch,
+  // so fit each strip to the same two triangles as its lawn cell.
+  type Corner = ReturnType<typeof bank>[number];
+  function covers(l: Corner, r: Corner, q: Corner, p: Corner) {
+    const [s0, t0] = l.uv,
+      [s1, t1] = q.uv;
+    if (s0 > 3 || s1 < 1.9 || t1 < -3 || t0 > -1.6) return;
+    function surface(s: number, t: number, lift: number): V3 {
+      const a = (s - s0) / (s1 - s0),
+        b = (t - t0) / (t1 - t0);
+      const y =
+        (1 - Math.max(a, b)) * l.p[1] +
+        Math.min(a, b) * q.p[1] +
+        Math.abs(a - b) * (a > b ? p : r).p[1];
+      const [u, x] = station(...at(s, t));
+      return [x, y + lift, -u];
+    }
+    for (const [s, t, w] of [
+      [2.6, -1.9, 0.63],
+      [2.2, -2.7, 0.57],
+    ]) {
+      function layer(
+        mesh: MeshBuilder,
+        x: number,
+        half: number,
+        depth: number,
+        lift: number,
+      ) {
+        const a = Math.max(s0, x - half),
+          b = Math.min(s1, x + half);
+        const c = Math.max(t0, t - depth),
+          d = Math.min(t1, t + depth);
+        if (a >= b || c >= d) return;
+        mesh.quad(
+          surface(a, c, lift),
+          surface(a, d, lift),
+          surface(b, d, lift),
+          surface(b, c, lift),
+        );
+      }
+      layer(black, s, w * 0.5, w * 0.42, 0.002);
+      layer(lids, s, w * 0.46, w * 0.38, 0.004);
+      for (let i = -5; i <= 5; i++)
+        layer(black, s + i * w * 0.075, 0.004, w * 0.34, 0.006);
+    }
+  }
+  // W2's buried lantern cap is now the plinth. Seat a matching square
+  // post on it, leaving the second fitting at the sign untouched.
+  const [uLight, xLight] = station(...at(2.2, -3.35));
+  const yLight = ground(xLight, -uLight);
+  const post = (b: MeshBuilder, width: number, lo: number, hi: number) =>
+    b.obox(
+      xLight,
+      -uLight,
+      station(...at(1, 0))[1] - station(...at(0, 0))[1],
+      -scale,
+      width,
+      width,
+      yLight + lo,
+      yLight + hi,
+    );
+  post(iron, 0.278, -0.08, 0.055);
+  post(iron, 0.13, 0.055, 0.45);
+  post(globe, 0.22, 0.45, 0.652);
+  post(black, 0.266, 0.652, 0.696);
+
   let prev = bank(sections[0], sections[0]);
   for (let j = 1; j < sections.length; j++) {
     const a = sections[j - 1],
@@ -363,8 +435,8 @@ export function addDaliGarden(parent: Group, m: Mats, terrain: Ground) {
             Math.abs(q.p[1] - (vertical ? p : r).p[1]) < 0.005
           )
             continue;
-          const side = a === b || rows[i - 1] === riser ? lime : turfSide;
-          side.quad(l.p, r.p, q.p, p.p);
+          // White rendered edging on the cheek and clay step returns.
+          lime.quad(l.p, r.p, q.p, p.p);
         } else if (
           a === 9.9 ||
           a === 11.43 ||
@@ -374,6 +446,7 @@ export function addDaliGarden(parent: Group, m: Mats, terrain: Ground) {
           // low surface remains exposed at the Eva end of the reservation.
           tile.quadUV(l.p, r.p, q.p, p.p, l.uv, r.uv, q.uv, p.uv);
         } else {
+          if (a < 9.79) covers(l, r, q, p);
           (a === 9.79 ? lime : lawn).quad(l.p, r.p, q.p, p.p);
         }
       }
