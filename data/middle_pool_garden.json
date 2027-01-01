@@ -1,0 +1,36 @@
+{
+  "id": "middle-pool-south-east-garden",
+  "name": "Middle Pool · south garden fronts and east path fittings",
+  "points": [[-121.27,112.38],[-124.98,106.68],[-127.5,102.05],[-121.2,98.15],[-117.3,95.55],[-116.6,93.2],[-117.8,88.8],[-118.05,84.87],[-114.56,82.83]],
+  "trust": "IMG_2334, IMG_2671 and IMG_2666 show the white stepped hoods and iron eyes over the clay sills, climbing stems rooted alongside grilles, and a notice facing the street. Existing lane and gate frames set the anchors. The upstairs 2020 image and IMG_2193 show garden breaks, high trained growth and shrubs between patios. Use the existing south and east house axes and infer the less visible return bays from the adjoining garden. IMG_2679 places the cream bollard on the turf by the bin. IMG_2678 and IMG_2340 show a pair of dark and pale lids near the stone transition and a round cover at the eastern gate. Positions and sizes estimated from the paving pitch and relative distances to the trim and hedge.",
+  "evidence": ["IMG_2334.jpg","IMG_2671.jpg","IMG_2666.jpg","IMG_2193.jpg","ref:photos/02-pool-from-upper-floor-2020-12.png","IMG_2679.jpg","IMG_2678.jpg","IMG_2340.jpg"],
+  "lane": [
+   {"bed":"south-lane-right-near-bed","along":4.32,"across":2.18,"width":1.6,"height":3.05},
+   {"bed":"south-lane-right-near-bed","along":6.98,"across":2.18,"width":1.7,"height":3.36},
+   {"bed":"south-lane-right-far-bed","along":9.35,"across":1.92,"width":1.3,"height":2.85}
+  ],
+  "gardens": [
+   {"kind":"vine","front":"middle-pool-south-west-fronts","along":4.62,"out":0.11,"width":1.7,"height":3.15},
+   {"kind":"vine","front":"middle-pool-south-west-fronts","along":8.96,"out":1.27,"width":1.45,"height":4.25},
+   {"kind":"vine","front":"middle-pool-south-east-front","along":0.66,"out":0.1,"width":2.05,"height":3.7},
+   {"kind":"shrub","front":"middle-pool-south-east-front","along":0.55,"out":1.34,"width":1.1,"height":1.23},
+   {"kind":"lamp","front":"middle-pool-south-east-front","along":1.66,"out":0,"width":0.4,"height":1.82,"inferred":true},
+   {"kind":"lamp","front":"middle-pool-south-east-front","along":5.24,"out":0,"width":0.4,"height":1.82,"inferred":true},
+   {"kind":"shrub","front":"middle-pool-south-east-front","along":4.4,"out":3.72,"width":1.1,"height":1.04,"inferred":true},
+   {"kind":"vine","front":"middle-pool-south-east-front","along":4.35,"out":0.09,"width":1.38,"height":2.95,"inferred":true},
+   {"kind":"vine","front":"middle-pool-east-front-first-bay","along":2.39,"out":0.1,"width":1.58,"height":3.16,"inferred":true},
+   {"kind":"shrub","front":"middle-pool-east-front-second-bay","along":-0.57,"out":3.46,"width":0.93,"height":0.99,"inferred":true},
+   {"kind":"shrub","front":"middle-pool-east-front-second-bay","along":4.33,"out":2.86,"width":1.43,"height":1.67,"inferred":true},
+   {"kind":"shrub","front":"middle-pool-east-front-second-bay","along":4.07,"out":3.55,"width":0.97,"height":0.8,"inferred":true},
+   {"kind":"shrub","front":"middle-pool-east-front-second-bay","along":4.16,"out":1.97,"width":1.17,"height":1.18,"inferred":true},
+   {"kind":"shrub","front":"middle-pool-east-front-second-bay","along":-0.99,"out":3.53,"width":0.74,"height":0.65,"inferred":true}
+  ],
+  "light": [-120.57,84.99],
+  "eastCovers": [
+   {"a":4.18,"c":-0.11,"width":0.56,"kind":"round"},
+   {"a":0.72,"c":0.49,"width":0.135,"kind":"square"},
+   {"a":-0.02,"c":-0.21,"width":0.49,"kind":"square"},
+   {"a":-0.58,"c":-0.21,"width":0.49,"kind":"stone"},
+   {"a":-0.32,"c":0.52,"width":0.17,"kind":"round"}
+  ]
+ }

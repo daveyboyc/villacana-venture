@@ -1,5 +1,6 @@
 import { Mesh } from "three";
-import { gardenFinish as plan, lane } from "../../../../data/middle_pool.json";
+import plan from "../../../../data/middle_pool_garden.json";
+import { lane } from "../../../../data/middle_pool.json";
 import { pilotMaterial } from "../../render/materials/common";
 import { MeshBuilder } from "../../util/mesh";
 import { frameFrom, toWorld, type P2 } from "../../util/geom";

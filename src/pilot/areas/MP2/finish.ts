@@ -1,9 +1,7 @@
 import { Mesh, Vector3 } from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import {
-  gardenFinish as plan,
-  gateway,
-} from "../../../../data/middle_pool.json";
+import plan from "../../../../data/middle_pool_garden.json";
+import { gateway } from "../../../../data/middle_pool.json";
 import { middleGatewayFrame } from "../../../middle-pool";
 import { streetKit, type Placement } from "../../kit";
 import { Planting } from "../../kit/planting";
@@ -22,7 +20,7 @@ type Batch = (material: keyof Mats) => MeshBuilder;
 // slightly so that the twigs start inside the crown, clear of the path.
 function clippedTips() {
   const plants = new Planting(2678);
-  return gateHedges.map(({ from: [x, z], to: [u, v], height, depth }) => {
+  const strips = gateHedges.map(({ from: [x, z], to: [u, v], height, depth }) => {
     const length = Math.hypot(u - x, v - z);
     plants.hedge(new Vector3(), length, false, true, true);
     return plants
@@ -31,6 +29,15 @@ function clippedTips() {
       .rotateY(-Math.atan2(v - z, u - x))
       .translate((x + u) / 2, height - 0.36, (z + v) / 2);
   });
+  // The seat returns are close to the geraniums in IMG_2334. Add the
+  // kit's leaf tips to their existing stems without a second solid core.
+  for (const { at: [x, z], radius } of benchPlants.geraniums) {
+    plants.cover(
+      new Vector3(x, benchPlants.soil + 0.04, z),
+      new Vector3(radius * 0.74, radius, radius * 0.74),
+    );
+  }
+  return [...strips, plants.takeGeometry()];
 }
 
 // Projecting curved profile above the east gate's existing straight lintel.
@@ -92,19 +99,6 @@ export function gardenDetails(batch: Batch) {
       lift: soil,
     });
   }
-  for (const {
-    at: [x, z],
-    radius,
-  } of benchPlants.geraniums)
-    placements.push({
-      kind: "shrub",
-      x,
-      z,
-      width: radius * 1.55,
-      height: radius,
-      lift: benchPlants.soil,
-    });
-
   // Infer only the less visible continuation from the next patio.
   // Keep stems off the tiles by giving them clay pots with a rolled lip.
   for (const { front, along, out, width, height, kind } of plan.gardens) {
@@ -160,7 +154,7 @@ export function gardenDetails(batch: Batch) {
 
   const garden = streetKit(plan.id, placements, () => 0);
   for (const mesh of garden.children) {
-    mesh.userData.source = "data/middle_pool.json#" + plan.id;
+    mesh.userData.source = "data/middle_pool_garden.json#" + plan.id;
     mesh.userData.confidence = "estimated";
     if (!(mesh instanceof Mesh) || mesh.userData.walkSolid) continue;
     // Small clusters of pink bracts above the foliage line (IMG_2193,
