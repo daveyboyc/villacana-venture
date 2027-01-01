@@ -1,4 +1,5 @@
 import { Color, Group, InstancedMesh, Matrix4, Mesh, Object3D, PlaneGeometry, Vector3, type BufferGeometry, type Material } from "three";
+import { streetKit } from "../../kit";
 import { canvasTexture } from "../../../materials";
 import { ceramic, cloth } from "../../render/materials/surfaces";
 import { pilotMaterial } from "../../render/materials/common";
@@ -111,6 +112,13 @@ export function buildAlleyGate(M: Mats): Group {
     const c = wallSide(s, west, deep), under = wallSide(s, west, deep - 0.09), up = cageLift(s), sill = 0.95 + up, open = sill + window, head = 2.36 + up;
     block(white, s, under, [foot(s), sill - 0.05]);
     block(clay, [s[0] - 0.04, s[1] + 0.04], wallSide(s, west, deep + 0.03), [sill - 0.05, sill]);
+    // IMG_3164–65: a second white ledge at the foot of each sill support.
+    block(white, s, wallSide(s, west, deep - 0.045), [foot(s), sill - 0.3]);
+    const joints = Math.ceil((s[1] - s[0]) / 0.28);
+    for (let i = 1; i < joints; i++) {
+      const e = s[0] + (s[1] - s[0]) * i / joints;
+      block(gravel, [e - 0.003, e + 0.003], wallSide(s, west, deep + 0.031), [sill - 0.047, sill + 0.001]);
+    }
     // Dark shutters fill the opening behind the bars. They stand clear of the generated window beneath.
     const wall = walls((s[0] + s[1]) / 2)[west ? 1 : 0], back = wall + (west ? -0.17 : 0.18), sides: P2 = west ? [back, wall] : [wall, back];
     block(white, [s[0] + 0.02, s[1] - 0.02], sides, [open, open + 0.03]);
@@ -132,6 +140,17 @@ export function buildAlleyGate(M: Mats): Group {
     }
     const n = Math.round((s[1] - s[0]) / 0.115);
     for (let i = 0; i <= n; i++) { const e = s[0] + ((s[1] - s[0]) * i) / n; block(iron, [e - 0.008, e + 0.008], [out - 0.008, out + 0.008], [sill - 0.004, hi + 0.02]); }
+    // Ringwork between the uprights, on the two faces visible in IMG_3164/65.
+    if (!west) {
+      const gap = (s[1] - s[0]) / n;
+      for (let i = 0; i < n; i++) {
+        const ring = (k: number) => new Vector3(...at(
+          s[0] + gap * (i + 0.5) + (gap / 2 - 0.01) * Math.cos(k * Math.PI / 5),
+          out, 1.87 + up + 0.067 * Math.sin(k * Math.PI / 5),
+        ));
+        for (let k = 0; k < 10; k++) rod(iron, ring(k), ring(k + 1), 0.006, 0.006, 4);
+      }
+    }
     for (const d of [0.33, 0.66]) for (const e of s) { const m = out + (inner - out) * d; block(iron, [e - 0.008, e + 0.008], [m - 0.008, m + 0.008], [sill - 0.004, hi]); }
   }
 
@@ -140,7 +159,21 @@ export function buildAlleyGate(M: Mats): Group {
     const y = sy + doorSteps.rise * n + 0.04;
     block(white, doorSteps.s, wallSide(doorSteps.s, true, deep - 0.012), [foot(doorSteps.s), y - 0.03]);
     block(clay, doorSteps.s, wallSide(doorSteps.s, true, deep), [y - 0.03, y]);
+    for (let i = 1; i < 4; i++) {
+      const e = doorSteps.s[0] + i * 0.32;
+      block(gravel, [e - 0.004, e + 0.004], wallSide(doorSteps.s, true, deep + 0.001), [y - 0.028, y + 0.001]);
+    }
   }
+
+  // The steps are visible in IMG_3165, their destination is cropped. Infer a
+  // closed shuttered door on the mapped west face, entirely over the top tread.
+  const [x, z] = toWorld(alley, (doorSteps.s[0] + doorSteps.s[1]) / 2, 2.78);
+  const threshold = sy + doorSteps.rise * 2 + 0.04;
+  const entry = streetKit("NP3", [{
+    kind: "door", x, z, yaw: Math.atan2(-alley.cx, -alley.cz) * 180 / Math.PI, width: 0.86,
+  }], () => threshold);
+  for (const m of entry.children) m.userData.source = "NP3/index.ts · IMG_3165 steps, inferred door";
+  group.add(entry);
 
   const round = (s: P2, c: P2, r: number): P2[] => ([[s[1] - r, c[1] - r, 0], [s[0] + r, c[1] - r, 1], [s[0] + r, c[0] + r, 2], [s[1] - r, c[0] + r, 3]] as const).flatMap(([a, b, q]) =>
     Array.from({ length: 6 }, (_, i): P2 => { const t = ((q + i / 5) * Math.PI) / 2; return toWorld(alley, a + r * Math.cos(t), b + r * Math.sin(t)); }));
@@ -207,6 +240,9 @@ export function buildAlleyGate(M: Mats): Group {
       const over = limb(fork, -1.7, 2.42, 2.85, 0.028, 0.05);
       limb(over, -0.95, 2.36, 2.9, 0.018, 0.05);
       limb(limb(over, -0.6, 2.02, 2.86, 0.018, 0.03), -0.2, 1.45, 2.82, 0.01, 0.1); // the spray over the crown
+      // The fine trailing fork hangs down beside the grille, above the bed.
+      const trailing = limb(fork, -2.23, 2.41, 1.88, 0.012, 0.02);
+      limb(trailing, -2.32, 2.42, 1.28, 0.009, 0);
       limb(head, -2.9, 2.58, 3.3, 0.024, 0.14); limb(head, -2.0, 2.56, 3.45, 0.024, 0.14); limb(head, -2.4, 2.5, 3.75, 0.022, 0.18);
     }
   });
@@ -230,6 +266,11 @@ export function buildAlleyGate(M: Mats): Group {
       face(b, [at(a - p / 2, z - q / 2, lift(a - p / 2, y)), at(a + p / 2, z - q / 2, lift(a + p / 2, y)), at(a + p / 2, z + q / 2, lift(a + p / 2, y)), at(a - p / 2, z + q / 2, lift(a - p / 2, y))], [0, 1, 0]);
     pad(gravel, s, c, l + 0.03, w + 0.03, 0.002);
     pad(lids, s, c, l, w, 0.005);
+    // Recessed borders of the burgundy lids in IMG_3167.
+    for (const k of [-1, 1]) {
+      pad(iron, s + k * (l / 2 - 0.012), c, 0.005, w - 0.02, 0.006);
+      pad(iron, s, c + k * (w / 2 - 0.012), l - 0.02, 0.005, 0.006);
+    }
     for (const k of [-1, 1]) pad(iron, s, c + k * 0.025, 0.035, 0.022, 0.007);
   }
 

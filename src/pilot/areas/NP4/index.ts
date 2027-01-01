@@ -1,4 +1,5 @@
 import { Color, Group, InstancedMesh, Matrix4, Mesh, Object3D, PlaneGeometry, Vector3, type BufferGeometry, type Material } from "three";
+import { streetKit, type Placement } from "../../kit";
 import { cloth } from "../../render/materials/surfaces";
 import type { Mats } from "../../scene/materials";
 import { northPatioStone } from "../../scene/northPatios";
@@ -8,7 +9,7 @@ import { mulberry32 } from "../../util/rng";
 import { patioStone } from "../MP1/patios";
 import { lathe } from "../NP1/forms";
 import { rod } from "../W1/forms";
-import { LANE, bed, cover, door, gate, low, margin, opening, patio, patioY, paving, plinthEnd, steps, wall, wallEnd, wallTop } from "./plan";
+import { LANE, bed, cover, door, gate, low, margin, opening, passage, patio, patioY, paving, plinthEnd, steps, wall, wallEnd, wallTop } from "./plan";
 
 const FLOOR = 0.012;
 
@@ -106,6 +107,11 @@ export function buildIsabelGate(M: Mats): Group {
   // Red tile threshold across the opening.
   block(clay, gate, [0, W], [-0.09, 0.09], [-0.02, 0.034]);
 
+  for (let i = 1; i < 5; i++) {
+    const s = W * i / 5;
+    block(gravel, gate, [s - 0.004, s + 0.004], [-0.09, 0.09], [0.031, 0.035]);
+  }
+
   // Both leaves: a square frame, close bars and scrolls at half height.
   for (const k of [0, 1]) {
     const s = k ? W - 0.04 : 0.04, L = opening.leaf, y0 = 0.055, y1 = opening.high, h = 0.09 + (y1 - y0) * 0.5;
@@ -121,6 +127,46 @@ export function buildIsabelGate(M: Mats): Group {
     }
     block(iron, gate, [s - 0.026, s + 0.026], [-L + 0.02, -L + 0.07], [0.98, 1.12]);
   }
+
+  // Inferred beyond IMG_2205. Follow the photographed garden's white
+  // kerb treatment, ending inside the hedge before the open crossing.
+  const end = passage.near + 0.23;
+  block(white, gate, [-0.19, -0.015], [end, -LANE.wall], [-0.04, 0.17]);
+  block(white, gate, [-0.205, 0], [end, -LANE.wall], [0.17, 0.205]);
+  block(white, gate, [-0.76, -0.19], [end, end + 0.14], [-0.04, 0.205]);
+
+  // The registry wall steps in twice. Leave the whole tun-007 mouth
+  // between the second and third runs, and the turn at the last corner.
+  const pieces: Placement[] = [];
+  const frontage = (a: P2, b: P2, depth: number, details: [number, Placement["kind"], number][], opening?: P2) => {
+    const f = frame(a, b), length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const yaw = Math.atan2(-f.cx, -f.cz) * 180 / Math.PI;
+    for (const [along, kind, width] of details) {
+      // Set the reveals slightly into the render. The closed shutters
+      // and the projecting sill remain on the lane side of the shell.
+      const [x, z] = toWorld(f, along, kind === "vine" ? 0.045 : 0.04);
+      pieces.push({ kind, x, z, yaw, width, lift: kind === "vine" ? 0.21 : 0 });
+    }
+    const runs: P2[] = opening ? [[0, opening[0]], [opening[1], length]] : [[0, length]];
+    for (const run of runs) {
+      block(white, f, run, [-depth, 0.018], [-0.045, 0.19]);
+      block(white, f, run, [-depth - 0.012, 0.018], [0.19, 0.225]);
+    }
+  };
+  // 6265401UF1366N_part3 edges 8 and 10, part4 edges 12–13 and 15.
+  // Existing green shutters, arched windows and their upper floors stay.
+  frontage([-160.33, 8.53], [-156.64, 6.31], 0.07, [[3.62, "vine", 1.1]]);
+  frontage([-156.86, 5.97], [-152.6, 3.41], 0.07, [[0.58, "vine", 1.22]]);
+  frontage([-149.83, 1.57], [-145.41, -0.9], 0.075, [[0.92, "vine", 1.4]]);
+  frontage([-145.25, -0.59], [-141.35, -2.94], 0.15, [[2.3, "terrace", 4.1]], [0.67, 1.96]);
+  // End wall across the lane, 6265501UF1366N_part2 edge 0. Only
+  // dress the stretch over NP4's paving. Both lateral exits stay clear.
+  frontage([-132.97, -5.39], [-136.36, -11.13], 0.075, [
+    [1.94, "vine", 1.3], [3.56, "gallery", 3.8], [5.77, "vine", 1.1],
+  ], [2.0, 3.3]);
+  const detail = streetKit("NP4", pieces, () => FLOOR);
+  for (const m of detail.children) m.userData.source = "NP4/index.ts · inferred Calle Isabel fronts";
+  group.add(detail);
 
   // Ground: crazy paving with the round cover set flush.
   for (const ring of paving) stone.horizontal(ring, FLOOR);
@@ -167,6 +213,10 @@ export function buildIsabelGate(M: Mats): Group {
     along = next;
   }
   limb(v(3.82, 0.09, 2.3), v(4.3, 0.05, 2.5), 0.014, 0.14);
+  // IMG_2205 loses the left shoulder of the arch in the creeper.
+  // Carry one stem over it from the wall, leaving the ironwork clear.
+  const shoulder = limb(v(3.82, 0.09, 2.3), new Vector3(...at(gate, 0.12, 0.12, 2.42)), 0.015, 0.09);
+  limb(shoulder, new Vector3(...at(gate, 0.64, 0.09, 2.57)), 0.009, 0.11);
   // A small pale shrub at the gate end of the bed.
   for (let k = 0; k < 11; k++) {
     const a = k * 2.4, root = v(3.78, 0.22, dirt - 0.03), tip = root.clone().add(new Vector3(Math.cos(a) * 0.17, 0.2 + 0.035 * (k % 5), Math.sin(a) * 0.17));
