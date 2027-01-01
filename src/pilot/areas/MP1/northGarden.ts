@@ -62,6 +62,7 @@ export const northBed = {
   wall: terrace.outline.slice(0, terrace.planting!.edges.length + 1) as P2[],
   wallHeight: terrace.face.height!,
   wallThickness: terrace.face.thickness,
+  coping: terrace.face.coping,
 };
 
 function span(line: P2[], from: number, to: number): P2[] {

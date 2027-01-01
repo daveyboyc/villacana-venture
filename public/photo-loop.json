@@ -717,6 +717,19 @@
      "state": "open"
     },
     {
+     "id": "photo-mp2-garden-finish",
+     "area": "middle-pool",
+     "kind": "photo",
+     "ask": "From the south path bend, frame both last patios and the planting between the end walls. Continue to the east gate looking down over the covers and lamp, then back to the south lane looking squarely at the grilles and their planting.",
+     "why": "Correct the inferred garden breaks and estimate the service fitting offsets and grille profiles against the paving.",
+     "photoRequest": "mp2-garden-finish",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
      "id": "photo-middle-pool-north-path-ends",
      "area": "middle-pool",
      "kind": "photo",
@@ -11284,6 +11297,19 @@
      "ask": "Stand about 2 m outside the middle pool's north-west gate and look in through it, with both gate posts, the hedge wall on the right, the white steps and the pool in one frame. Then one from the pool deck looking straight back at the gate with both posts in view.",
      "why": "The gate, steps and hedge walls are placed from two photos and the aerial, good to about 0.7 m; a square-on pair would fix them to about 0.3 m.",
      "photoRequest": "middle-pool-nw-gate-square",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-mp2-garden-finish",
+     "area": "middle-pool",
+     "kind": "photo",
+     "ask": "From the south path bend, frame both last patios and the planting between the end walls. Continue to the east gate looking down over the covers and lamp, then back to the south lane looking squarely at the grilles and their planting.",
+     "why": "Correct the inferred garden breaks and estimate the service fitting offsets and grille profiles against the paving.",
+     "photoRequest": "mp2-garden-finish",
      "status": "open",
      "sources": [],
      "features": [],
