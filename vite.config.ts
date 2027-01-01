@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { defineConfig, type Plugin } from "vite";
 
 /** The two addresses people use, /afterlight and /base, and the page each one opens. The old page names keep working. */
-const ADDRESSES: Record<string, string> = { afterlight: "pilot.html", base: "index.html" };
+const ADDRESSES: Record<string, string> = { afterlight: "pilot.html", base: "base.html" };
 
 function addresses(): Plugin {
   let out = "dist";
@@ -19,7 +19,7 @@ function addresses(): Plugin {
       });
     },
     // GitHub Pages serves afterlight.html at /afterlight. A copy beside the original keeps every relative link right.
-    writeBundle() { for (const [name, page] of Object.entries(ADDRESSES)) copyFileSync(join(out, page), join(out, name + ".html")); },
+    writeBundle() { copyFileSync(join(out, ADDRESSES.afterlight), join(out, "afterlight.html")); },
   };
 }
 
@@ -50,7 +50,7 @@ export default defineConfig({
   },
   base: "./",
   plugins: [addresses(), coverageGeometry()],
-  build: { rollupOptions: { input: ["coverage.html", "index.html", "blueprint.html", "slice.html", "roam.html", "shared.html", "photos.html", "silvia-ramp.html", "pilot.html", "notes-export.html"] } },
+  build: { rollupOptions: { input: ["coverage.html", "index.html", "base.html", "blueprint.html", "slice.html", "roam.html", "shared.html", "photos.html", "silvia-ramp.html", "pilot.html", "notes-export.html"] } },
   server: { port: 4731, host: "0.0.0.0", strictPort: true },
   preview: { port: 4731, host: "0.0.0.0", strictPort: true },
 });

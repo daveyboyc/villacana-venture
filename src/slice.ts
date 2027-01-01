@@ -71,6 +71,8 @@ if (phoneInspect) document.body.classList.add("mobile-inspect");
 
 const cfg = parseSliceConfig(location.search, phoneInspect);
 const { embedded, layoutOnly, isAutomated } = cfg;
+const plainMap = embedded && layoutOnly && new URLSearchParams(location.search).get("plainMap") === "1";
+if (plainMap) document.body.classList.add("plain-map");
 if (embedded) {
   document.body.classList.add("embedded");
   const style = document.createElement("style");
@@ -394,7 +396,7 @@ async function boot(): Promise<void> {
   const props = skeleton.props.filter((p) => Math.hypot(p.x - centre.x, p.z - centre.z) < RADIUS && !isExcludedFromGeneratedProps(p.x, p.z) && canPlaceDecoration(p.x, p.z, p.canopyOverhangs ? TRUNK_CLEARANCE : propRadius(p.kind)));
   const inLayout = (p: Skeleton["props"][number]) => p.kind === "pool_steps" || p.kind === "pool_ladder";
   const propOpts = { groundY, trunkClearance: TRUNK_CLEARANCE };
-  addProps(scene, poolRings, props.filter(inLayout), propOpts);
+  if (!plainMap) addProps(scene, poolRings, props.filter(inLayout), propOpts);
   if (!layoutOnly) detailSteps.push({ label: "poolside & courtyard props", spatial: true, build: (into, keep) => addProps(into, poolRings, props.filter((p) => !inLayout(p) && keep(p.x, p.z)), propOpts) });
 
   const player = new Player();
@@ -411,7 +413,7 @@ async function boot(): Promise<void> {
   addRegisteredAreas({ scene, skeleton, layoutOnly, seaside, liveGroundY, canPlaceDecoration }, detailSteps);
 
   const gate = addCoastalGate(scene, liveGroundY);
-  if (layoutOnly && skeleton.boundaryReference) addLayoutRoutes(scene, routes, skeleton.boundaryReference, liveGroundY);
+  if (layoutOnly && !plainMap && skeleton.boundaryReference) addLayoutRoutes(scene, routes, skeleton.boundaryReference, liveGroundY);
 
   const start = centroid(pool.ring);
   const spawn = findSpawn(start, pool.ring, buildings, poolRings);
@@ -567,7 +569,7 @@ async function boot(): Promise<void> {
     }
   };
 
-  const references = referenceEditor({
+  const references = plainMap ? null : referenceEditor({
     surface: canvas,
     labels: mapLabels(skeleton),
     allowEditing: false,
@@ -624,6 +626,7 @@ async function boot(): Promise<void> {
   document.querySelector("#overview")!.textContent = overview ? "Walk" : "Inspect";
 
   const areaSelect = document.querySelector<HTMLSelectElement>("#inspection-area")!;
+  if (plainMap) areaSelect.setAttribute("aria-label", "Go to area");
   const resortWide = POOL_IDS.filter((id) => id !== "toddler").length > 1;
   const targets = inspectionTargets(skeleton).filter((t) => resortWide || t.id === "whole-resort" || t.points.some(([x, z]) => Math.hypot(x - centre.x, z - centre.z) < RADIUS - 20));
   if (seaside) targets.push({ id: "coastal-gate", name: "Coastal gate", group: "Coast", points: coastalAccess.points });
@@ -673,7 +676,7 @@ async function boot(): Promise<void> {
   photoLabels.className = "reference-layer photo-overview-labels";
   document.body.append(photoLabels);
   const photoButtons: { button: HTMLButtonElement; x: number; z: number; selected: boolean }[] = [];
-  void fetch(asset("/reference-index.json")).then((r) => r.json()).then((index: { references: { id: string; label: string; camera?: { x: number; z: number } }[] }) => {
+  if (!plainMap) void fetch(asset("/reference-index.json")).then((r) => r.json()).then((index: { references: { id: string; label: string; camera?: { x: number; z: number } }[] }) => {
     for (const r of index.references) {
       if (!r.camera) continue;
       const button = document.createElement("button");
@@ -695,7 +698,7 @@ async function boot(): Promise<void> {
   const photoToggle = document.createElement("button");
   photoToggle.id = "overview-photo-labels";
   photoToggle.textContent = "Photo labels";
-  document.querySelector("#overview-advanced")!.append(photoToggle);
+  if (!plainMap) document.querySelector("#overview-advanced")!.append(photoToggle);
   let showPhotoLabels = !!cfg.selectedPhoto;
   const mobilePhotos = document.querySelector<HTMLButtonElement>("#mobile-photos")!;
   const setPhotoLabels = (on: boolean) => {
@@ -764,7 +767,7 @@ async function boot(): Promise<void> {
   const cameraBlockers: THREE.Object3D[] = [];
   scene.traverse((o) => { if ((o as THREE.Mesh).isMesh && (o.userData.structural || /^(T01-|T02-|T03-|T04-)/.test(o.name))) cameraBlockers.push(o); });
   const walkCameraRay = new THREE.Raycaster(), walkCameraDirection = new THREE.Vector3();
-  const notes = isAutomated ? null : mountNotes({
+  const notes = isAutomated || plainMap ? null : mountNotes({
     source: "base",
     scene,
     camera,
@@ -792,7 +795,7 @@ async function boot(): Promise<void> {
     inspectLoader?.set(98, "Rendering first frame…", "drape");
   }
 
-  const patioGuides = wallGuides(scene, liveGroundY, (points) => {
+  const patioGuides = plainMap ? null : wallGuides(scene, liveGroundY, (points) => {
     const c = centroid(points);
     overviewCentre.set(c.x, liveGroundY(c.x, c.z) + 0.5, c.z);
     const span = Math.max(...points.map((p) => Math.hypot(p[0] - c.x, p[1] - c.z)));
@@ -806,8 +809,8 @@ async function boot(): Promise<void> {
   });
   window.addEventListener("pagehide", () => stroll.flush("pagehide", overview));
   // Layout / Details / Afterlight: the switch, and a look over the finished scene; no geometry is read or changed.
-  finishSwitch(scene);
-  const scorecard = areaScorecard(scene, liveGroundY, (id) => stroll.visitArea(id));
+  if (!plainMap) finishSwitch(scene);
+  const scorecard = plainMap ? null : areaScorecard(scene, liveGroundY, (id) => stroll.visitArea(id));
   const gateButton = document.querySelector<HTMLButtonElement>("#gate-control")!;
   gateButton.addEventListener("click", () => {
     gate.setOpen(!gate.open);
@@ -839,10 +842,10 @@ async function boot(): Promise<void> {
     const routeNames = [...new Set(nearbyNames.map((r) => r.name))].slice(0, 2);
     currentRoute.hidden = overview || !routeNames.length;
     currentRoute.textContent = routeNames.join(" · ");
-    gateButton.hidden = overview ? Math.hypot(overviewCentre.x - gate.at[0], overviewCentre.z - gate.at[1]) > 12 : Math.hypot(player.x - gate.at[0], player.z - gate.at[1]) > 6;
+    if (!plainMap) gateButton.hidden = overview ? Math.hypot(overviewCentre.x - gate.at[0], overviewCentre.z - gate.at[1]) > 12 : Math.hypot(player.x - gate.at[0], player.z - gate.at[1]) > 6;
 
-    if (!overview && !references.active()) player.update(dt, input, world, camYaw);
-    scorecard.update(overview ? overviewCentre.x : player.x, overview ? overviewCentre.z : player.z);
+    if (!overview && !references?.active()) player.update(dt, input, world, camYaw);
+    scorecard?.update(overview ? overviewCentre.x : player.x, overview ? overviewCentre.z : player.z);
     stroll.sample(performance.now(), overview, player.x, player.z, overviewCentre.x, overviewCentre.z);
 
     const inCloseSpace = !!host && (silviaCloseCamera(player.x, player.z) || (host.holes ?? []).some((r) => pointInRing(player.x, player.z, r)));
@@ -944,8 +947,8 @@ async function boot(): Promise<void> {
     pools.update(clock.elapsedTime);
     if (sea) sea.material.uniforms.time.value = clock.elapsedTime * 0.35;
     camera.updateMatrixWorld();
-    document.querySelector<HTMLElement>(".reference-tools")!.style.bottom = `calc(${controls.offsetHeight + 24}px + env(safe-area-inset-bottom))`;
-    patioGuides.update(overview && !photoView);
+    if (references) document.querySelector<HTMLElement>(".reference-tools")!.style.bottom = `calc(${controls.offsetHeight + 24}px + env(safe-area-inset-bottom))`;
+    patioGuides?.update(overview && !photoView);
     const bearing = ((Math.round((-camYaw * 180) / Math.PI) % 360) + 360) % 360;
     rotation.value = String(bearing);
     document.querySelector("#overview-bearing")!.textContent = `${bearing}°`;
@@ -956,7 +959,7 @@ async function boot(): Promise<void> {
     controls.dataset.distance = distance.toFixed(2);
     controls.dataset.bearing = String(bearing);
     controls.dataset.centre = `${target.x.toFixed(2)},${target.z.toFixed(2)}`;
-    references.update();
+    references?.update();
     updatePhotoLabels();
     finish.render();
 
