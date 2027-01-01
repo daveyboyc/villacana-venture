@@ -1,6 +1,7 @@
 import { coursedBox, glazing, grain, stoneFinish } from "./gregorio-finishes";
 import { Details, chairFrame, pierLantern, roofTrim } from "./gregorio-detail";
 import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import data from "../data/gregorio_restaurant.json";
 import { centroid } from "./geom";
 import { photoMetres, photoTexture, plasterMaterial, standardMaterial } from "./materials";
@@ -195,7 +196,7 @@ function archedWindow(
   brickMesh.castShadow = brickMesh.receiveShadow = true;
   g.add(brickMesh);
 
-  const sill = new THREE.Mesh(new THREE.BoxGeometry(width + border * 2 + 0.08, 0.085, 0.37), brickMat);
+  const sill = new THREE.Mesh(coursedBox(width + border * 2 + 0.08, 0.085, 0.37), brickMat);
   sill.position.set(0, 0.02, 0.135);
   sill.castShadow = sill.receiveShadow = true;
   g.add(sill);
@@ -649,14 +650,23 @@ export function addGregorioRestaurant(scene: THREE.Scene, plant = addSprites): v
 
   // Outdoor terrace dining tables and cream chairs (site_terraza.jpg, aerial_raw.png).
   const tableMat = standardMaterial({ color: "#f5f1e6", roughness: 0.72 });
-  const chairMat = standardMaterial({ color: "#e6d9be", roughness: 0.78 });
+  const tableTop = new RoundedBoxGeometry(0.92, 0.034, 0.92, 1, 0.014);
   const legMat = standardMaterial({ color: "#3c3935", roughness: 0.5, metalness: 0.35 });
   for (const [tu, tv] of data.details.tables as Vec2[]) {
     const tg = new THREE.Group();
     tg.name = "gregorio-terrace-table";
     tg.position.set(tu, 0, -tv);
     local.add(tg);
-    putBox(tg, 0.92, 0.034, 0.92, 0, 0.75, 0, tableMat);
+    const top = new THREE.Mesh(tableTop, tableMat);
+    top.position.y = 0.75;
+    top.castShadow = top.receiveShadow = true;
+    tg.add(top);
+    const rim = new Details();
+    for (const side of [-1, 1]) {
+      rim.box([0.89, 0.022, 0.022], [0, 0.729, side * 0.436], 0xc9bda9);
+      rim.box([0.022, 0.022, 0.85], [side * 0.436, 0.729, 0], 0xc9bda9);
+    }
+    rim.finish(tg, "gregorio-rim");
     putBox(tg, 0.86, 0.052, 0.86, 0, 0.71, 0, legMat);
     for (const [lx, lz] of [[-0.36, -0.36], [0.36, -0.36], [-0.36, 0.36], [0.36, 0.36]] as const) {
       putBox(tg, 0.04, 0.72, 0.04, lx, 0.36, lz, legMat);
@@ -666,7 +676,6 @@ export function addGregorioRestaurant(scene: THREE.Scene, plant = addSprites): v
       cg.position.set(cx, 0, cz);
       cg.rotation.y = rot;
       tg.add(cg);
-      putBox(cg, 0.44, 0.05, 0.44, 0, 0.45, 0, chairMat);
       chairFrame(cg);
     }
   }
@@ -675,11 +684,9 @@ export function addGregorioRestaurant(scene: THREE.Scene, plant = addSprites): v
   const foliageMat = standardMaterial({ color: "#3d6634", roughness: 0.92 });
   const foliageLightMat = standardMaterial({ color: "#4f7c40", roughness: 0.9 });
   const rockMat = standardMaterial({ color: "#bdb29d", roughness: 0.94 });
-  const bloomYellowMat = standardMaterial({ color: "#e5b832", roughness: 0.85 });
-  const bloomRedMat = standardMaterial({ color: "#c43838", roughness: 0.85 });
+  const flowers = new Details();
   const shrubGeo = new THREE.DodecahedronGeometry(0.36, 1);
   const rockGeo = new THREE.DodecahedronGeometry(0.16, 0);
-  const bloomGeo = new THREE.DodecahedronGeometry(0.049, 0);
   const bedSpans: [number, number][] = [
     [0.2, rampA.from - 0.25],
     [rampA.to + 0.25, rampB.from - 0.25],
@@ -698,17 +705,28 @@ export function addGregorioRestaurant(scene: THREE.Scene, plant = addSprites): v
       bush.scale.set(1.0 + hash(k, u) * 0.35, 0.78 + hash(u, k + 3) * 0.35, 0.92);
       bush.castShadow = bush.receiveShadow = true;
       local.add(bush);
-      for (let j = 0; j < 9; j++) {
-        const bloom = new THREE.Mesh(bloomGeo, k % 3 ? bloomRedMat : bloomYellowMat);
-        const a = j * 2.4, r = Math.sqrt(j) * 0.083;
-        bloom.position.set(u + r * Math.cos(a), bush.position.y + 0.33 * bush.scale.y - r * r * 1.6,
-          bush.position.z + 0.12 + r * Math.sin(a));
-        bloom.scale.y = 0.72;
-        local.add(bloom);
+      // Small yellow and crimson sprays at different heights. Each
+      // stem begins inside its mound. The five petals share a throat.
+      const palette = k % 3 ? [0xc33437, 0xeb4747, 0xb8243a] : [0xeaa328, 0xffd24c, 0xfbbb22];
+      const countFlowers = 10 + Math.floor(8 * hash(u, 4));
+      for (let j = 0; j < countFlowers; j++) {
+        const a = j * 2.4 + u, r = 0.26 * Math.sqrt((j + 0.5) / countFlowers);
+        const x = u + r * Math.cos(a), z = bush.position.z + 0.082 + r * Math.sin(a);
+        const y = bush.position.y + (0.436 - 1.53 * r * r + 0.095 * hash(j, u)) * bush.scale.y;
+        flowers.rod([u, bush.position.y, bush.position.z], [x, y, z], 0.009, 0x567535, 0.005);
+        const tilt = 0.3 + hash(j + 8, u);
+        for (let n = 0; n < 5; n++) {
+          const petal = new THREE.CircleGeometry(0.023, 5).scale(0.78, 1.3, 1);
+          petal.rotateX(-1.23).translate(0, 0.006, -0.024).rotateY(n * 2 * Math.PI / 5);
+          petal.rotateX(tilt).rotateY(Math.cos(a)).translate(x, y, z);
+          flowers.put(petal, palette[(n + j) % 3]);
+        }
+        flowers.put(new THREE.IcosahedronGeometry(0.014).translate(x, y, z), 0xffca4d);
       }
       const rock = new THREE.Mesh(rockGeo, rockMat);
       rock.position.set(u, y0 + 0.08, 0.88 + (hash(u + 2, k) - 0.5) * 0.08);
-      rock.scale.set(1.21, 0.8, 0.95);
+      rock.scale.set(1.13 + hash(k, u) * 0.22, 0.74 + hash(u, k) * 0.4, 0.93);
+      rock.rotation.set(0.24 * Math.sin(u), 0.55 * k, hash(k + 9, u) * 0.36);
       if (k > 0) {
         const inset = rock.clone();
         inset.position.x -= bw / count / 2;
@@ -720,6 +738,8 @@ export function addGregorioRestaurant(scene: THREE.Scene, plant = addSprites): v
       local.add(rock);
     }
   }
+
+  flowers.finish(local, "gregorio-blooms");
 
   // Four queen palms immediately in front of the SE terrace edge (site_banner.jpg, LiDAR).
   // Added directly to `scene` at y = 0.26 so `drapeScene` lifts them onto the forecourt paving.

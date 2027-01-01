@@ -111,3 +111,36 @@ export function glazing() {
     g.fillRect(0, 0, 256, 256);
   });
 }
+
+// Queen palm leaf scars. Use the local height in the unscaled GLB so
+// the rings follow each trunk through instancing without editing the cache.
+export function palmBark(mesh: T.InstancedMesh) {
+  const geometry = mesh.geometry.clone(), position = geometry.attributes.position;
+  const uv = new T.BufferAttribute(new Float32Array(position.count * 2), 2);
+  for (let i = 0; i < position.count; i++) {
+    const x = position.getX(i), z = position.getZ(i);
+    uv.setXY(i, x + 0.7 * z, position.getY(i) + 0.04 * z);
+  }
+  geometry.setAttribute("uv", uv);
+  mesh.geometry = geometry;
+  const bark = surface(256, 1, g => {
+    g.fillStyle = "#957357";
+    g.fillRect(0, 0, 256, 256);
+    for (let j = 0; j < 8; j++) {
+      const y = j * 32 + 5 * hash(j, 15);
+      const strip = g.createLinearGradient(0, y, 0, y + 28);
+      strip.addColorStop(0, "#483a2d");
+      strip.addColorStop(0.14, "#6b5944");
+      strip.addColorStop(0.21, "#b6a384");
+      strip.addColorStop(1, "#8d745a");
+      g.fillStyle = strip;
+      g.fillRect(0, y, 256, 28);
+      for (let k = 0; k < 23; k++) {
+        g.fillStyle = k % 2 ? "#40201047" : "#ffe1b338";
+        g.fillRect(256 * hash(k, j), y + hash(j, k) * 13, 2, hash(k, j + 9) * 18);
+      }
+    }
+    grain(g, 61);
+  });
+  mesh.material = new T.MeshStandardMaterial({ name: "palm-trunk", map: bark, roughness: 0.94 });
+}

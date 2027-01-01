@@ -21,7 +21,14 @@ function fittings(group: T.Group) {
 
   const d = new Details(), sign = data.monumentSign;
   const h = sign.height, end = sign.width / 2 + 0.28;
+  const face = sign.depth / 2;
+  const arrowX = -sign.width / 2 - 0.58;
+  // Return the painted face to the wall and frame the existing board.
+  d.box([sign.width - 0.16, h - 0.24, 0.016], [0, h / 2 + 0.02, face + 0.006], 0xeae1d1);
   for (const side of [-1, 1]) {
+    d.box([0.031, h - 0.22, 0.04], [side * (sign.width / 2 - 0.08), h / 2 + 0.02, face + 0.015], 0xa86549);
+    d.box([0.56, 0.012, 0.04], [arrowX, 0.86 + side * 0.134, 0.222], 0x35332f);
+    d.box([0.012, 0.26, 0.04], [arrowX + side * 0.274, 0.86, 0.222], 0x35332f);
     for (let i = 0; i <= 17; i++) {
       const x = (end - 0.066) * (i / 8.5 - 1);
       d.rod([x, h, side * 0.43], [x, h + 0.34, 0], 0.059, [0xb76a45, 0xce8557, 0xa9593b][i % 3]);
@@ -57,10 +64,17 @@ export function gardenAndFittings(group: T.Group, floors: T.Mesh[]) {
     mesh.castShadow = mesh.receiveShadow = true;
     parent.add(mesh);
   }
+  const undergrowth = new Planting(656);
   for (const bush of group.getObjectsByProperty("name", "gregorio-front-bed")) {
-    leaves.cover(bush.position, bush.scale.clone().multiplyScalar(0.404));
+    leaves.cover(bush.position, bush.scale.clone().multiplyScalar(0.392));
+    // Lower sprays facing the rocks break up the straight edge below
+    // the flowers. Anchor each fan inside the existing planted strip.
+    for (const side of [-1, 1]) {
+      const root = bush.position.clone().add(new T.Vector3(side * 0.14, -0.126, 0.164));
+      undergrowth.cover(root, new T.Vector3(0.19, 0.226 + 0.09 * Math.sin(4 * root.x), 0.216));
+    }
   }
-  attach(group.getObjectByName("gregorio-architecture")!);
+  attach(group.getObjectByName("gregorio-architecture")!, mergeGeometries([leaves.takeGeometry(), undergrowth.takeGeometry()]));
   const verge = group.getObjectsByProperty("name", "gregorio-luz-hedge");
   // Clip the added sprays on the diagonal between successive stems. The
   // scaled mounds already fill almost the entire interval along the wall.
@@ -112,8 +126,14 @@ export function gardenAndFittings(group: T.Group, floors: T.Mesh[]) {
       for (const dir of [-1, 1]) {
         const tip = point(1.39, 2.76 + i * 0.19, dir * 0.56);
         d.rod(fork, tip, 0.081, 0x574537, 0.026);
-        d.put(new T.DodecahedronGeometry(1, 1).scale(0.94, 0.65, 0.92).translate(...tip),
+        const crown = new T.DodecahedronGeometry(1, 1).scale(0.94, 0.65, 0.92);
+        d.put(crown.rotateY(a).translate(...tip),
           dir === 1 ? 0x435d2c : 0x506737);
+        // Tilt the lower layer down to dress the visible underside of
+        // the forks. Use the live branch tip, including the site datum.
+        leaves.cover(new T.Vector3(), new T.Vector3(0.45, 0.385, 0.48));
+        sprays.push(leaves.takeGeometry().rotateX(Math.PI - 0.34).rotateY(a + dir)
+          .scale(2.16, 1.82, 2.1).translate(...tip));
         // Turn the kit's ground cover outwards around each branch tip so
         // that the crown also reads as foliage when viewed from below.
         for (const side of [-1, 1]) {

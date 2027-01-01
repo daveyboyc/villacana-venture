@@ -1,5 +1,6 @@
 import { BufferGeometry, Float32BufferAttribute, BoxGeometry, DoubleSide, EdgesGeometry, Group, MeshStandardMaterial, type Material, PlaneGeometry, InstancedMesh, Line, Matrix4, Mesh, Raycaster, Scene, Texture, Vector3, type Object3D } from "three";
 import { paving, matchAsphalt } from "./gregorioPaving";
+import { palmBark } from "../../gregorio-finishes";
 import { gardenAndFittings } from "./gregorioGarden";
 import { addGregorioRestaurant } from "../../gregorio-restaurant";
 import { addGregorioSurroundings } from "../../gregorio-surroundings";
@@ -516,6 +517,7 @@ export async function addGregorio(stage: Scene, shared: Set<object>, terrain: Ob
       if (!(o instanceof Mesh)) return;
       shared.add(o.geometry);
       const mesh = new InstancedMesh(o.geometry, o.material, rows.length);
+      if (kind === "palm" && o.material.name === "palm-trunk") palmBark(mesh);
       mesh.name = "plant:" + kind;
       mesh.userData.confidence = "estimated";
       poses.forEach((m,j) => mesh.setMatrixAt(j, new Matrix4().multiplyMatrices(m,o.matrixWorld)));
