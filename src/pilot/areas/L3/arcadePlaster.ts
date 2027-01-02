@@ -79,7 +79,7 @@ export function arcadePlaster(
   // A secondary lining set against the blind back wall, clear of the
   // existing arch, its hood and the lantern bracket on the front face.
   const count = 20;
-  sweep(count + 2, [[0.035, 0, 1], [0.035, 0.21, 0.81], [0.052, 0.234, 0.97],
+  sweep(count + 2, [[0.11, 0, 1], [0.035, 0.21, 0.58], [0.052, 0.234, 0.97],
     [0.113, 0.234, 0.94], [0.127, 0.21, 0.85], [0.127, 0, 0.71]], (i, inset, d) => {
     const angle = Math.PI * (Math.max(1, Math.min(count + 1, i)) - 1) / count;
     const x = 1.9 + (0.86 - inset) * Math.cos(angle);

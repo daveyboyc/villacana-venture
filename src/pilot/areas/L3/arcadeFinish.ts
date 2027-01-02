@@ -9,7 +9,7 @@ import { passageLocal } from "../../../south-pool-passage";
 import type { SkeletonBuilding, Vec2 } from "../../../types";
 import { Planting } from "../../kit/planting";
 import { mulberry32 } from "../../util/rng";
-import { axes, FrontKit, joinery, lantern, tileRoof } from "./frontKit";
+import { axes, FrontKit, joinery, lantern, tileRoof, turretLeaf } from "./frontKit";
 
 const V = T.Vector3;
 const { court, beds } = passage.arcadeFinish;
@@ -98,7 +98,7 @@ export function arcadeFinish(
     const at = (s: number, y: number, d: number) => new V(s, y, d).applyMatrix4(frame);
     for (const s of [2.04, 2.42, 3.18, 4.86])
       fountain(at(s, 0.18, 0.45), 0.54, 0.26, 18);
-    const root = at(number === "57" ? 2.95 : 3.14, 0.18, 0.42);
+    const root = at(number === "57" ? 3.04 : 3.64, 0.185, 0.45);
     const height = number === "57" ? 1.16 : 1.38;
     paint(solids, new T.CylinderGeometry(0.02, 0.034, height, 7)
       .translate(root.x, root.y + height / 2, root.z), 0x756047);
@@ -107,7 +107,17 @@ export function arcadeFinish(
     // on the left in 2981. Keep the leaves behind the slotted drain.
     for (const s of number === "57" ? [2.28, 3.43, 5.37] : [2.08, 3.05, 5.62])
       fountain(at(s, 0.18, 0.475), 0.73 + random() * 0.29, 0.35, 34);
-    if (number === "57") grille(frame, door);
+    if (number === "57") {
+      grille(frame, door);
+      // IMG_2982. One louvred leaf projects above the left bed. Its
+      // swing and hinge positions are inferred on the existing jamb.
+      const hinge = frame.clone().multiply(new T.Matrix4().makeTranslation(4.01, 0, 0.16));
+      for (const h of [3.29, 4.39])
+        kit.box("iron", [3.975, 4.026], [h - 0.035, h + 0.035], [0.125, 0.17]);
+      hinge.multiply(new T.Matrix4().makeRotationY(-2.05));
+      turretLeaf(kit.on(hinge), { kind: "shutters", s: [0, 0.46], leaves: 1,
+        foot: 3.11, spring: 4.57, crown: 4.57 }, 0, 0.46, true);
+    }
     // Inferred along the more distant, shaded return in IMG_2982.
     if (number === "55") lantern(kit.on(frame), 5.89, 2.16, 0, "black");
   }
@@ -274,13 +284,13 @@ export function arcadeFinish(
   const levels: Record<string, number> = fronts.ground;
   const lawn = axes(ring[edge], ring[edge + 1], ring).matrix(levels[host.id]);
   paint(solids, arcadePlaster(datum, floor, lawn, lane, opposite), 0xffffff);
-  solids.push(arcadeHardware(floor, datum, lawn));
+  arcadeHardware(floor, datum, lawn, (g, tint) => paint(solids, g, tint));
   const vines = arcadeVines(floor, datum, lane);
   paint(solids, vines.wood, 0x61422b);
   paint(leaves, vines.tips, 0xffffff);
   grille(opposite, 3.15);
-  kit.box("dark", [2.84, 3.46], [0.09, 0.098], [0.08, 0.26]);
-  kit.box("timber", [2.86, 3.44], [0.098, 0.1], [0.097, 0.243]);
+  kit.box("dark", [2.84, 3.46], [0.09, 0.098], [0.19, 0.273]);
+  kit.box("timber", [2.86, 3.44], [0.098, 0.1], [0.199, 0.264]);
 
   // Low, white-on-white inspection cover between the final planting and street tiles.
   box(18.67, floor(18.67) + 0.53, 1.047, 0.27, 0.29, 0.018, 0xbcbab0);

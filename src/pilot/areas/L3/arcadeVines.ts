@@ -75,7 +75,13 @@ export function arcadeVines(floor: (s: number) => number, datum: number, lane: T
   }
   // Local left fork over the remote arch in 2982. Leave the backing closed.
   const at = (x: number, y: number, d: number) => new V(x, y, d).applyMatrix4(lane);
-  fork([at(0.864, 2.704, 0.59), at(0.63, 2.98, 0.61), at(0.55, 3.32, 0.66),
+  // Seat the shoots on the outer skin of the existing trained stem
+  // midway along segments 6 and 11, and clear the timber before turning upwards.
+  fork([at(0.79345, 2.5902, 0.63), at(0.79345, 2.5902, 0.75), at(0.63, 2.98, 0.78),
+    at(0.55, 3.32, 0.72),
     at(0.78, 3.7, 0.6), at(0.63, 3.99, 0.55), at(0.94, 4.18, 0.54)], 0.022, 0.63);
+  fork([at(2.3309, 3.082, 0.63), at(2.3309, 3.082, 0.75), at(2.68, 3.28, 0.76),
+    at(3.08, 3.48, 0.69), at(3.24, 3.86, 0.64), at(3.15, 4.08, 0.62),
+    at(3.39, 4.47, 0.64)], 0.021, 0.81);
   return { wood: wood.build().deleteAttribute("aSeed"), tips: tips.build().deleteAttribute("aSeed") };
 }

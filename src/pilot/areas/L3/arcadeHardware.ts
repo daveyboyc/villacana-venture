@@ -1,22 +1,14 @@
 import * as T from "three";
 import passage from "../../../../data/south_pool_passage.json";
 import fronts from "../../../../data/south_pool_fronts.json";
-import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
 // Small metal, glazed and ceramic parts share the arcade fittings batch.
 // Dimensions inferred from the existing kit mounts and thresholds.
-export function arcadeHardware(floor: (s: number) => number, datum: number, lawn: T.Matrix4) {
-  const parts: T.BufferGeometry[] = [];
+export function arcadeHardware(
+  floor: (s: number) => number, datum: number, lawn: T.Matrix4,
+  put: (geometry: T.BufferGeometry, tint: number) => void,
+) {
   const iron = 0x222020, bronze = 0x986d3b;
-  function put(g: T.BufferGeometry, tint: number) {
-    const geo = g.index ? g.toNonIndexed() : g;
-    geo.deleteAttribute("uv");
-    const rgb = new T.Color(tint);
-    const colours = new Float32Array(geo.attributes.position.count * 3);
-    for (let i = 0; i < colours.length; i += 3) rgb.toArray(colours, i);
-    geo.setAttribute("color", new T.BufferAttribute(colours, 3));
-    parts.push(geo);
-  }
   const box = (x: number, y: number, z: number, w: number, h: number, d: number, tint: number) =>
     put(new T.BoxGeometry(w, h, d).translate(x, y, z), tint);
 
@@ -86,5 +78,4 @@ export function arcadeHardware(floor: (s: number) => number, datum: number, lawn
       put(new T.SphereGeometry(0.008, 8, 5).translate(x + offset, gate.top + 0.025, 0.082)
         .applyMatrix4(lawn), 0x415743);
   }
-  return mergeGeometries(parts);
 }
