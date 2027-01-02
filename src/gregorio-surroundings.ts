@@ -1,3 +1,4 @@
+import { coursedBox, grain, stoneFinish } from "./gregorio-finishes";
 import { Details, pierLantern } from "./gregorio-detail";
 import * as THREE from "three";
 import data from "../data/gregorio_surroundings.json";
@@ -73,47 +74,6 @@ function greySettsTexture(): THREE.CanvasTexture {
   return tex;
 }
 
-/** Warm irregular sandstone retaining-wall texture (Street View Oct 2024 at 2 C. Loira). */
-function sandstoneTexture(): THREE.CanvasTexture {
-  const size = 512;
-  const canvas = document.createElement("canvas");
-  canvas.width = canvas.height = size;
-  const g = canvas.getContext("2d")!;
-  g.fillStyle = "#cfc7b7";
-  g.fillRect(0, 0, size, size);
-  const tones = ["#c8b38c", "#d8c6a3", "#b19b78", "#cab592", "#9e988a", "#d2be98"];
-  const rows = 8;
-  const rowH = size / rows;
-  for (let r = 0; r < rows; r++) {
-    let x = -((r * 37) % 64), col = 0;
-    while (x < size + 24) {
-      const w = 54 + hash(r, col) * 56;
-      const h = rowH * (0.74 + hash(col + 9, r) * 0.24);
-      const y = r * rowH + (rowH - h) * 0.5;
-      g.fillStyle = tones[Math.floor(hash(r * 5 + col, col * 11) * tones.length)];
-      g.beginPath();
-      const j = (k: number) => (hash(r * 17 + col * 3, k) - 0.5) * 10;
-      g.moveTo(x + 4 + j(1), y + 3 + j(2));
-      g.lineTo(x + w - 4 + j(3), y + 3 + j(4));
-      g.lineTo(x + w - 3 + j(5), y + h - 3 + j(6));
-      g.lineTo(x + 3 + j(7), y + h - 3 + j(8));
-      g.closePath();
-      g.fill();
-      g.strokeStyle = "rgba(85,74,58,0.28)";
-      g.lineWidth = 2;
-      g.stroke();
-      x += w + 3;
-      col++;
-    }
-  }
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.setScalar(1 / 2.2);
-  tex.anisotropy = 8;
-  return tex;
-}
-
 /** Red-brick soldier-course coping texture along the retaining walls. */
 function brickCopingTexture(): THREE.CanvasTexture {
   const size = 256;
@@ -129,6 +89,7 @@ function brickCopingTexture(): THREE.CanvasTexture {
     g.fillStyle = tones[Math.floor(hash(c, 3) * tones.length)];
     g.fillRect(c * cw + 2, 3, cw - 4, size - 6);
   }
+  grain(g, 32);
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
@@ -289,8 +250,11 @@ export function addGregorioSurroundings(scene: THREE.Scene, plant = addSprites):
   const settsMat = new THREE.MeshStandardMaterial({ map: greySettsTexture(), color: "#e4e4e2", roughness: 0.9 });
   const asphaltMat = new THREE.MeshStandardMaterial({ color: "#7f8384", roughness: 0.94 });
   const lawnMat = new THREE.MeshStandardMaterial({ color: "#6d834f", map: surfaceTexture("turf"), roughness: 0.96 });
-  const stoneMat = new THREE.MeshStandardMaterial({ map: sandstoneTexture(), roughness: 0.93 });
+  const stoneMat = new THREE.MeshStandardMaterial({ map: stoneFinish(false), roughness: 0.93 });
   const copingMat = new THREE.MeshStandardMaterial({ map: brickCopingTexture(), roughness: 0.88 });
+  const pierMap = brickCopingTexture();
+  pierMap.rotation = Math.PI / 2;
+  const pierMat = new THREE.MeshStandardMaterial({ map: pierMap, roughness: 0.88 });
   const whiteWallMat = plasterMaterial("#f4f2ec");
   const ironMat = new THREE.MeshStandardMaterial({ color: "#262523", roughness: 0.55 });
 
@@ -384,7 +348,7 @@ export function addGregorioSurroundings(scene: THREE.Scene, plant = addSprites):
   signGroup.add(body);
   // Rustic brick side pillars framing the monument sign.
   for (const side of [-1, 1]) {
-    const pil = new THREE.Mesh(new THREE.BoxGeometry(0.24, ms.height + 0.04, ms.depth + 0.06), copingMat);
+    const pil = new THREE.Mesh(coursedBox(0.24, ms.height + 0.04, ms.depth + 0.06), pierMat);
     pil.position.set(side * (ms.width / 2 + 0.06), ms.height / 2, 0);
     pil.castShadow = pil.receiveShadow = true;
     signGroup.add(pil);
@@ -438,11 +402,11 @@ export function addGregorioSurroundings(scene: THREE.Scene, plant = addSprites):
   pierGroup.rotation.y = epYaw;
   group.add(pierGroup);
 
-  const pierBody = new THREE.Mesh(new THREE.BoxGeometry(ep.size, epH, ep.size), stoneMat);
+  const pierBody = new THREE.Mesh(coursedBox(ep.size, epH, ep.size), stoneMat);
   pierBody.position.y = epH / 2;
   pierBody.castShadow = pierBody.receiveShadow = true;
   pierGroup.add(pierBody);
-  const pierCap = new THREE.Mesh(new THREE.BoxGeometry(ep.size + 0.12, 0.09, ep.size + 0.12), copingMat);
+  const pierCap = new THREE.Mesh(coursedBox(ep.size + 0.12, 0.09, ep.size + 0.12), copingMat);
   pierCap.position.y = epH + 0.045;
   pierCap.castShadow = true;
   pierGroup.add(pierCap);
@@ -524,7 +488,7 @@ export function addGregorioSurroundings(scene: THREE.Scene, plant = addSprites):
   );
   for (const [px, pz] of data.neForecourtWall.piers as Vec2[]) {
     const py = siteY(px, pz) + ROAD + data.neForecourtWall.heightAboveForecourt;
-    const pier = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.95, 0.46), copingMat);
+    const pier = new THREE.Mesh(coursedBox(0.46, 0.95, 0.46), pierMat);
     pier.position.set(px, py - 0.30, pz);
     pier.castShadow = pier.receiveShadow = true;
     group.add(pier);

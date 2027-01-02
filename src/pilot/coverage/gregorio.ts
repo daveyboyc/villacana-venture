@@ -1,7 +1,8 @@
 import { BufferGeometry, Float32BufferAttribute, BoxGeometry, DoubleSide, EdgesGeometry, Group, MeshStandardMaterial, type Material, PlaneGeometry, InstancedMesh, Line, Matrix4, Mesh, Raycaster, Scene, Texture, Vector3, type Object3D } from "three";
 import { indexGregorio } from "./gregorioAccess";
 import { paving, matchAsphalt } from "./gregorioPaving";
-import { gardenAndFittings } from "./gregorioGarden";
+import { palmBark } from "../../gregorio-finishes";
+import { dressCrowns, gardenAndFittings } from "./gregorioGarden";
 import { addGregorioRestaurant } from "../../gregorio-restaurant";
 import { addGregorioSurroundings } from "../../gregorio-surroundings";
 import { plantModel, plantYaw, type SpriteKind, type SpritePlacement } from "../../sprites";
@@ -396,7 +397,7 @@ function closeEdges(floors: Mesh[]) {
 // The two painted planes stand 25 mm proud of the white frieze. Fill
 // behind them and return the lower edge, keeping Base's exact face planes.
 // These sections and the hardware brackets are inferred, not surveyed.
-function mounts(group: Group) {
+function mounts(group: Group, terrainY: (x: number, z: number) => number) {
   const white = new MeshStandardMaterial({ color: "#f4f2ec" });
   for (const name of ["gregorio-sign-se", "gregorio-sign-ne"]) {
     const face = group.getObjectByName(name) as Mesh<PlaneGeometry>;
@@ -411,6 +412,28 @@ function mounts(group: Group) {
       face.parent!.add(part);
     }
   }
+
+  // Gallery entrance. The white drainage facing belongs to the existing
+  // stone return, inside its coping. The Loira backing covers much of the
+  // first course here. Follow the visible grade along the toe in Base metres.
+  const ep = data.entrancePier;
+  const pier = group.getObjectByName(ep.id)!;
+  const run = Math.hypot(ep.returnTo[0] - ep.at[0], ep.returnTo[1] - ep.at[1]);
+  const start = ep.size / 2;
+  const shoe = new BoxGeometry(run - start, 0.32, 0.029);
+  const vertices = shoe.attributes.position;
+  for (let i = 0; i < vertices.count; i++) {
+    const x = vertices.getX(i) + (run + start) / 2;
+    const foot = new Vector3(x, 0, 0.181).applyMatrix4(pier.matrixWorld);
+    const y = terrainY(foot.x, foot.z) - B0_OFFSET - foot.y;
+    vertices.setXYZ(i, x, y + vertices.getY(i), 0.181 + vertices.getZ(i));
+  }
+  shoe.computeVertexNormals();
+  const facing = new Mesh(shoe, white);
+  facing.name = "gregorio-drain-return";
+  facing.userData.confidence = "inferred";
+  facing.receiveShadow = true;
+  pier.add(facing);
 
   const { id, pivot, rest } = data.calleDeLaLuz.barrier;
   const arm = group.getObjectByName(id)!;
@@ -443,7 +466,7 @@ export async function addGregorio(stage: Scene, shared: Set<object>, terrain: Ob
   group.name = "gregorio-exterior";
   group.add(...site.children);
   group.updateMatrixWorld(true);
-  mounts(group);
+  mounts(group, terrainY);
   // The sign's small camper arrow projects past the plinth on the Loira
   // side. Block the actual oriented parts, leaving the space between free.
   const sign = group.getObjectByName(data.monumentSign.id)!;
@@ -518,12 +541,15 @@ export async function addGregorio(stage: Scene, shared: Set<object>, terrain: Ob
       if (!(o instanceof Mesh)) return;
       shared.add(o.geometry);
       const mesh = new InstancedMesh(o.geometry, o.material, rows.length);
+      if (kind === "palm" && o.material.name === "palm-trunk") palmBark(mesh);
       mesh.name = "plant:" + kind;
       mesh.userData.confidence = "estimated";
       poses.forEach((m,j) => mesh.setMatrixAt(j, new Matrix4().multiplyMatrices(m,o.matrixWorld)));
       group.add(mesh);
     });
   }
+
+  dressCrowns(group, stage);
 
   // Skip the Inspect outline. Preserve extrusion groups intact (a partial
   // material batch would double-draw shared stone walls alongside the roofs).
