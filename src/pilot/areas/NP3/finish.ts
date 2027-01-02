@@ -1,0 +1,135 @@
+import { Group, Matrix4, Mesh, Vector3 } from "three";
+import { FrontKit, hood } from "../../kit/frontKit";
+import type { Mats } from "../../scene/materials";
+import { toWorld, type Frame, type P2 } from "../../util/geom";
+import type { MeshBuilder, V3 } from "../../util/mesh";
+import { rod } from "../W1/forms";
+import { alley, cageLift, cages, doorSteps, gate, level, NORTH, STEP_IN, walls } from "./plan";
+
+type Block = (batch: MeshBuilder, s: P2, c: P2, y: P2, frame?: Frame) => void;
+type Batches = { white: MeshBuilder; clay: MeshBuilder; iron: MeshBuilder; wood: MeshBuilder };
+const point = (s: number, c: number, y: number): V3 => {
+  const [x, z] = toWorld(alley, s, c);
+  return [x, y, z];
+};
+const span = (centre: number, radius: number): P2 => [centre - radius, centre + radius];
+
+/** IMG_3159/3164. Return the projecting heads, sill lips and wall bands
+ * into the four existing bays. The west heads are inferred from the east. */
+export function finishAlley(group: Group, M: Mats, batches: Batches, block: Block) {
+  const { white, clay, iron, wood } = batches;
+  const heads = new FrontKit();
+  for (const { s, deep, west, window = 0 } of cages) {
+    const [a, b] = s, mid = (a + b) / 2, sign = west ? -1 : 1;
+    const wall = walls(mid)[west ? 1 : 0];
+    const out = (d: number) => wall + sign * d;
+    const reach = (d: number, e: number): P2 => west ? [out(e), out(d)] : [out(d), out(e)];
+    const sill = cageLift(s) + 0.95, head = sill + 1.55;
+    const { ax, az, cx, cz } = alley;
+    heads.on(new Matrix4().makeBasis(new Vector3(ax, 0, az), new Vector3(0, 1, 0),
+      new Vector3(sign * cx, 0, sign * cz)).setPosition(...point(0, wall, 0)));
+    hood(heads, [a - 0.08, b + 0.08], head + 0.012, 0.19, deep, 0.095);
+    block(white, [a - 0.02, b + 0.02], reach(-0.025, deep + 0.012), [head - 0.04, head + 0.12]);
+    block(white, [a - 0.035, b + 0.035], reach(0, deep + 0.018), [sill - 0.1, sill - 0.049]);
+    block(white, s, reach(0, deep - 0.035), [sill - 0.34, sill - 0.295]);
+
+    // The shutter sits back from the outer ironwork. A dark timber liner
+    // closes each reveal, with narrow straps and a catch across the meeting rail.
+    const back = west ? 0.2 : 0.21, foot = sill + window + 0.03;
+    for (const side of [-1, 1]) {
+      const stile = side < 0 ? a + 0.108 : b - 0.108;
+      block(wood, span(stile, 0.014), reach(back - 0.04, back + 0.009), [foot, head - 0.19]);
+      for (const y of [foot + 0.07, head - 0.28])
+        block(iron, span(stile - side * 0.052, 0.06), reach(back - 0.01, back + 0.013), span(y, 0.012));
+    }
+    const latch = window ? foot + 0.075 : 1.6;
+    block(iron, span(mid, 0.055), reach(back - 0.012, back + 0.016), span(latch, 0.014));
+    block(iron, span(mid, 0.009), reach(back + 0.008, back + 0.032), span(latch - 0.016, 0.034));
+    for (const e of s) for (const y of [sill + 0.06, head - 0.01])
+      block(iron, span(e, 0.023), reach(deep - 0.021, deep + 0.02), span(y, 0.021));
+  }
+  const trim = heads.meshes("NP3-heads");
+  for (const mesh of trim.children) if (mesh instanceof Mesh) mesh.material = M.painted;
+  group.add(trim);
+
+  // The white horizontal break between the grilles in 3164, interrupted
+  // by the landing and the jog where the alley widens.
+  for (const [a, b, c, y] of [
+    [NORTH, -6.72, 0.53, 1.32], [-5.12, STEP_IN, 0.53, 1.32],
+    [STEP_IN, -2.96, 0, 1.12], [-1.62, -gate.half, 0, 1.12],
+    [-6.4, -4.9, 2.2, 1.42], [doorSteps.s[1], -2.06, 2.75, 1.13],
+  ]) {
+    const dir = c < 1 ? 1 : -1;
+    // The east wall recedes up to 50 mm behind the nominal line. Bed the
+    // lower coat into it. Stop short of the west corner trim and its foot iron.
+    const foot = Math.min(level(a), level(b)) - 0.04;
+    block(white, [a, b], span(c - dir * 0.021, 0.044), [foot, y - 0.023]);
+    block(white, [a, b], span(c - dir * 0.012, 0.053), span(y, 0.024));
+  }
+
+  const landing = level((doorSteps.s[0] + doorSteps.s[1]) / 2) + 2 * doorSteps.rise + 0.04;
+  for (const i of [0, 1]) {
+    const y = landing - i * doorSteps.rise;
+    const c = 2.75 - (i + 1) * doorSteps.tread;
+    block(clay, doorSteps.s, [c - 0.006, c + 0.008], [y - 0.033, y - 0.005]);
+  }
+  gateTrim(white, iron, block);
+  tileEdges(clay);
+}
+
+/** Shallow curved fascia under the existing hood, with an open soffit
+ * above the straight steel lintel. Keep the full gate aperture. */
+function gateTrim(white: MeshBuilder, iron: MeshBuilder, block: Block) {
+  const y = level(0), h = y + gate.head;
+  const [a, b] = gate.crown;
+  const top = (c: number) => h + 0.12 + gate.rise * Math.max(0, 1 - ((2 * c - a - b) / (b - a)) ** 2);
+  const front = -gate.half - gate.hood + 0.024, back = -gate.half + 0.005;
+  const end = 2.56;
+  for (let i = 0; i < 28; i++) {
+    const c = 0.02 + (end - 0.02) * i / 28, d = 0.02 + (end - 0.02) * (i + 1) / 28;
+    const p = (s: number, x: number, offset = 0.075) => point(s, x, top(x) - offset);
+    white.quad(p(front, c), p(front, d), p(front, d, 0), p(front, c, 0));
+    white.quad(p(front, c), p(back, c), p(back, d), p(front, d));
+  }
+  for (const c of [0.02, end]) {
+    const [s, t] = c === end ? [front, back] : [back, front];
+    white.quad(point(s,c,top(c)-0.075), point(t,c,top(c)-0.075), point(t,c,top(c)), point(s,c,top(c)));
+  }
+  for (const dir of [-1, 1]) {
+    const c = dir < 0 ? gate.east + 0.02 : gate.west - 0.02;
+    for (const lift of [0.25, 1.72]) {
+      const hinge = (z: number) => new Vector3(...point(0.032, c, y + z));
+      rod(iron, hinge(lift), hinge(lift + 0.11), 0.023, 0.023, 8);
+      block(iron, [0.04, 0.15], span(c, 0.019), span(y + lift + 0.05, 0.016));
+    }
+    // Collars and latch on the two open leaves, IMG_3166.
+    for (let i = 1; i < 6; i++) {
+      const s = 0.05 + (gate.leaf - 0.05) * i / 6;
+      for (const lift of [0.79, 1.34]) block(iron, span(s, 0.014), span(c, 0.016), span(y + lift, 0.022));
+    }
+    block(iron, span(gate.leaf - 0.048, 0.012), span(c, 0.041), span(y + 1.067, 0.012));
+    block(iron, [gate.leaf - 0.14, gate.leaf - 0.04], span(c - dir * 0.038, 0.009), span(y + 1.067, 0.009));
+  }
+}
+
+/** Close only the exposed 12 mm tile edges. Follow each actual tile chord
+ * at grade breaks. No second floor or changes to the walking datum. */
+function tileEdges(clay: MeshBuilder) {
+  const pitch = 0.42;
+  const edge = (s: number, c: number, t: number, d: number) =>
+    clay.quad(point(s,c,level(s)-0.004), point(t,d,level(t)-0.004),
+      point(t,d,level(t)+0.012), point(s,c,level(s)+0.012));
+  let previous: P2 | undefined;
+  for (let row = 0; -gate.half - (row + 1) * pitch > NORTH; row++) {
+    const t = -gate.half - row * pitch, s = t - pitch;
+    const a = t < STEP_IN ? 0.74 : 0.32, b = row > 0 && row < 6 ? 2 : 1.58;
+    edge(t, a, s, a);
+    edge(s, b, t, b);
+    if (previous) {
+      if (a > previous[0]) edge(t, previous[0], t, a);
+      if (b !== previous[1]) edge(t, b, t, previous[1]);
+    }
+    if (s - pitch <= NORTH) edge(s, a, s, b);
+    previous = [a, b];
+  }
+}

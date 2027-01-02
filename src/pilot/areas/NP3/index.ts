@@ -12,6 +12,7 @@ import { clay as tileClay } from "../E2/materials";
 import { patioStone } from "../MP1/patios";
 import { louvres, plasterPier } from "../NP1/forms";
 import { rod } from "../W1/forms";
+import { finishAlley } from "./finish";
 import { APRON_END, NORTH, STEP_IN, alley, beds, box as endBox, cageLift, cages, covers, doorSteps, gate, level, plinthAt, step, terraceAt, terraceWall, walls } from "./plan";
 
 const FLOOR = 0.012;
@@ -280,6 +281,8 @@ export function buildAlleyGate(M: Mats): Group {
     }
     for (const k of [-1, 1]) pad(iron, s, c + k * 0.025, 0.035, 0.022, 0.007);
   }
+
+  finishAlley(group, M, { white, clay, iron, wood }, block);
 
   const add = (name: string, b: MeshBuilder, m: Material, solid = false, casts = true) => {
     const mesh = new Mesh(b.build(), m);
