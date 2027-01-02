@@ -118,3 +118,8 @@ body[data-app-view="map"]>.reference-tools {right:378px;bottom:68px;}
 @media(max-width:760px) {#patio-walls {top:auto;left:8px;right:8px;bottom:66px;width:auto;max-height:53dvh;} #patio-wall-results {max-height:16dvh;}}
 
 .patio-walls-open #photo-library {visibility:hidden;}
+
+/* The map only needs the site name and a way back to the walk. */
+.plain-map #app-nav button, .plain-map #app-selected { display:none; }
+.plain-map #app-nav .app-brand { display:block; margin-right:auto; padding-left:6px; }
+.plain-map #app-nav #view-roam { padding-inline:16px; background:#264c40; color:white; font-size:15px; }

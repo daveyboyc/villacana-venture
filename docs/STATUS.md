@@ -247,6 +247,7 @@ The [earlier handover branch](https://github.com/daveyboyc/villacana-venture/com
 
 - 26 December: build in Afterlight first; correct Base only where the area being built needs it (AGENTS.md, Current focus).
 - 25 December · **Superseded.** The placement-only exception has been removed. The placement check must pass under the [current merge rules](../AGENTS.md#merging).
+- 1 January 2027 · Afterlight opens at the site root. Base opens as a plain 3D map. Use `/base?details=1` for detailed inspection.
 - 26 December: people use two pages, Base and Afterlight, and Base opens with details by default (#514).
 
 ## Notes

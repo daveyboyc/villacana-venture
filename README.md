@@ -4,6 +4,12 @@
 
 **Working on [Afterlight](https://daveyboyc.github.io/villacana-venture/afterlight)?** Start with the [Codex handover](docs/START_HERE.md) and [current claims](docs/STATUS.md). Build one area at a time in Afterlight using the shapes and levels from [Base](https://daveyboyc.github.io/villacana-venture/base).
 
+## Start in Afterlight
+
+[Open Villacana](https://daveyboyc.github.io/villacana-venture/) for Afterlight. Choose **Base** for a north-up 3D map. Drag to pan, orbit to turn and tilt, and scroll or pinch to zoom.
+
+At the site root, camera links (`cam` or `pose`) open Afterlight. Base parameters such as `view`, `area`, `inspect`, `details`, `photo` or `wallGuides` open Base. Other links, including light, quality and zoom settings, open Afterlight. The redirect keeps the query and fragment in the same site or PR preview. Explicit `index.html` links keep opening Base.
+
 ## Base and Inspect
 
 A 3D model of the resort, matched to the map and the reference photos, and
@@ -16,8 +22,9 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:4731/`. **Inspect** opens the 3D resort without a character.
-Use **Jump to inspect** to start at any pool, named lane, the coastal gate,
+Open `http://localhost:4731/` for Afterlight or `/base` for the map.
+For the inspection tools use `/base?details=0` (Layout) or `/base?details=1` (Details).
+Use the area menu to start at any pool, named lane, the coastal gate,
 Barraka or the west paseo. **Calle Jorge · east detail** frames the photographed
 fittings on that lane. [Start at the west paseo](https://daveyboyc.github.io/villacana-venture/?view=overview&area=paseo-west)
 to review the recent stamped-paving section. Area links survive refresh.
@@ -43,22 +50,22 @@ renders and exports are not merged; `?batch=0` turns merging off to compare.
 
 ## Afterlight and Base
 
-The site has two addresses. Both always show the latest merged version:
+The two permanent addresses follow the latest deployment from main.
 
 | Address | Shows |
 |---|---|
 | [Afterlight](https://daveyboyc.github.io/villacana-venture/afterlight) | The photorealistic walkthrough, the version being finished |
-| [Base](https://daveyboyc.github.io/villacana-venture/base) | The 3D model it is built on, with the map and photos |
+| [Base](https://daveyboyc.github.io/villacana-venture/base) | The 3D map. Use [/base?view=map](https://daveyboyc.github.io/villacana-venture/base?view=map) for photos |
 
 Each has a link to the other that opens the same spot. [Calle Elena in Afterlight is the standard for the whole map](docs/ELENA_STANDARD.md).
 
-`vite.config.ts` serves them as copies of `pilot.html` and `index.html`, so older links keep working. A `pr-<number>/` address is one pull request's own copy, labelled as a preview. `roam.html?cam=H1&compare=1` keeps the earlier page that shows both from one position, for developers.
+Vite serves `pilot.html` at `/afterlight` and `base.html` at `/base`. A `pr-<number>/` address is one pull request's own copy, labelled as a preview. `roam.html?cam=H1&compare=1` keeps the earlier page that shows both from one position, for developers.
 
 Run `npm run test:afterlight` with Playwright Chromium installed to check the live walkthrough code. The [earlier patrol guide](docs/AFTERLIGHT_PATROL_PRD.md) and `npm run audit:shared` cover the older local shared page.
 
 ## Notes
 
-Both views have a **Note** button (or press N). It takes a picture of what you see, lets you mark it and asks what is wrong. The note keeps the position, the objects under your marks, which view it was taken in and the commit that view was built from. **Save picture** keeps the picture on your device without a note.
+Afterlight and Base Inspect have a **Note** button (or press N). It takes a picture of what you see, lets you mark it and asks what is wrong. The note keeps the position, the objects under your marks, which view it was taken in and the commit that view was built from. **Save picture** keeps the picture on your device without a note.
 
 On the live site, **Save** keeps a browser copy and automatically publishes both screenshots, the comment and game location to the [public agent inbox](feedback/play-notes/README.md). Avoid private information. **Uploaded** means GitHub confirmed delivery. Reopen the game online in the same browser profile to resume after going offline. Open the drawer for review issues.
 
