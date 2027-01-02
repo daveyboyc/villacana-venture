@@ -203,13 +203,13 @@ export function gardenFinish(map: Skeleton, grade: Grade, clay: T.Material) {
   hatch(face(north, 0), 0.29, 0.22, 0.39, 0.44);
   hatch(face(west, 15), 4.47, 0.19, 0.31, 0.36);
   hatch(face(bend, 3), 0.46, 0.15, 0.45, 0.38);
-  downpipe(face(west, 15), 0.61, 5.88, grade(-1.12, 32.41));
+  downpipe(face(west, 15), 4.12, 5.88, grade(-1.14, 28.9));
   downpipe(face("6364201UF1366S_part8", 1), 3.5, 5.93, grade(-0.93, 73.54));
   downpipe(face(west, 24), -1.92, 5.86, grade(-22.62, 38.08));
   downpipe(face(south, 4), -3.07, 2.91, grade(17.52, 45.77));
   for (const z of [31.485, 31.695, 31.905, 32.115]) {
     k.on(new T.Matrix4().makeRotationY(Math.PI / 2).setPosition(-0.736, grade(-0.89, z), z));
-    k.put("iron", new T.TorusGeometry(0.047, 0.009, 4, 12).scale(1, 1.52, 1).translate(0, 1.48, 0));
+    k.put("iron", new T.TorusGeometry(0.047, 0.009, 4, 12).scale(1, 1.52, 1).translate(0, 1.61, 0));
   }
 
   // White-faced hedge returns beside the octagons and the inland square
@@ -250,7 +250,7 @@ export function gardenFinish(map: Skeleton, grade: Grade, clay: T.Material) {
   ]) garden.mound(s, d, height, radius, gold);
 
   // Teodoro. Train flowers over existing vine and tub centres. Tall leaves
-  // sit behind the tile margins with their stems inside the beds.
+  // sit behind the tile margins, in the beds or in the gaps at their ends.
   garden.climber(-1.02, 15.19, 2.54, 1.03, rose, true);
   garden.climber(-1.02, 20.01, 2.47, 1.32, cream, true);
   garden.climber(-1.01, 28.41, 2.48, 0.97, plum, true);
@@ -259,8 +259,8 @@ export function gardenFinish(map: Skeleton, grade: Grade, clay: T.Material) {
   garden.climber(-0.85, 53.75, 2.58, 1.27, rose, true);
   garden.yucca(-0.97, 6.46, 2.03, 0.55);
   garden.yucca(0.99, 18.76, 2.47, 0.54);
-  garden.yucca(1.12, 50.85, 2.77, 0.69);
-  garden.yucca(-1.13, 64.72, 2.51, 0.61);
+  garden.yucca(1.04, 46.49, 2.77, 0.58);
+  garden.yucca(-1.04, 58.85, 2.51, 0.58);
   garden.yucca(1.06, 72.48, 2.33, 0.55);
   for (const [s, d, height] of [
     [-0.94, 3.31, 0.83], [-0.97, 5.42, 0.76], [-0.99, 9.72, 0.78],
