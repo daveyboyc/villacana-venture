@@ -1,4 +1,5 @@
 import { IcosahedronGeometry, Color, Group, Mesh, Vector3 } from "three";
+import fronts from "../../../../data/dali_frontages.json";
 import { Planting } from "../../kit/planting";
 import { grade, street } from "./plan";
 import { station } from "../W1/plan";
@@ -67,7 +68,7 @@ export function climbers(
   }
   const cover = new Planting(2473);
   const core = new IcosahedronGeometry(1, 1);
-  function mound(p: Vector3, size: Vector3) {
+  function mound(p: Vector3, size: Vector3, bloom = false) {
     cover.cover(p, size);
     const positions = core.attributes.position;
     const first = leaves.vertexCount;
@@ -79,36 +80,189 @@ export function climbers(
     for (let i = 0; i < positions.count; i++) {
       const n = new Vector3().fromBufferAttribute(positions, i);
       const v = n.clone().multiply(size).multiplyScalar(0.9);
-      v.y = Math.max(v.y, -0.12);
+      v.y *= 0.8;
       leaves.vertex(xyz(v.add(p)), xyz(n), 0, 0, { color });
       if (i % 3 === 2) leaves.tri(first + i - 2, first + i - 1, first + i);
+    }
+    if (!bloom) return;
+    // Loose umbels along the sunny face. Group bracts of the same
+    // colour along a spray, with a few brighter tips.
+    const tint = red.clone().lerp(pink, rng() * 0.68);
+    for (let j = 0; j < 7; j++) {
+      const a = rng() * Math.PI,
+        b = rng() * 1.65 - 0.58;
+      const bud = new Vector3(
+        Math.cos(a) * Math.cos(b),
+        Math.sin(b),
+        Math.sin(a) * Math.cos(b),
+      )
+        .multiply(size)
+        .multiplyScalar(0.9)
+        .add(p);
+      for (let i = 0; i < 11; i++) {
+        const t = i * 2.4,
+          radius = 0.046 + 0.06 * rng();
+        const mid = bud
+          .clone()
+          .add(
+            new Vector3(
+              radius * Math.cos(t),
+              radius * Math.sin(t),
+              rng() * 0.065,
+            ),
+          );
+        const u = new Vector3(0.027 * Math.cos(t), 0.027 * Math.sin(t), 0.012);
+        const v = new Vector3(-u.y, u.x, 0.014);
+        leaves.quad(
+          xyz(mid.clone().sub(u)),
+          xyz(mid.clone().sub(v)),
+          xyz(mid.clone().add(u)),
+          xyz(mid.add(v)),
+          0,
+          0,
+          {
+            color: tint
+              .clone()
+              .multiplyScalar(0.65 + rng() * 0.55)
+              .toArray(),
+          },
+        );
+      }
     }
   }
   for (const { x, z } of vines) {
     const h = ground(x, z);
-    // Denser growth where the canes spill over the coping. Leafy
-    // ground cover sits in the narrow pockets, never across a door.
-    for (let i = -1; i <= 1; i++) {
-      const c = x + 0.44 * i;
+    const crown = 1.93 + rng() * 0.32;
+    for (let i = -2; i <= 2; i++) {
+      const c = x + 0.395 * i;
       mound(
-        new Vector3(c, h + 1.89, z + 0.11),
-        new Vector3(0.53, 0.36 + rng() * 0.4, 0.29),
+        new Vector3(
+          c,
+          h + crown + 0.21 * Math.cos(i * 1.6) + rng() * 0.18,
+          z + 0.16,
+        ),
+        new Vector3(
+          0.39 + rng() * 0.23,
+          0.34 + rng() * 0.24,
+          0.24 + rng() * 0.22,
+        ),
+        true,
       );
-      if (x > 5 && x < 39)
-        mound(
-          new Vector3(x + 0.18 * i, h + 0.07, z + 0.13),
-          new Vector3(0.22, 0.13 + rng() * 0.17, 0.15),
-        );
+    }
+    // Weave the lower growth around the original canes. Keep each
+    // cascade on its own wall, clear of the door and wall light.
+    const side = x < 11 || x > 34 ? 1 : -1;
+    for (let i = 0; i < 5; i++) {
+      mound(
+        new Vector3(
+          x + side * (0.08 + 0.12 * Math.sin(i * 1.75)),
+          h + 0.45 + i * 0.34,
+          z + 0.17,
+        ),
+        new Vector3(0.225 + rng() * 0.13, 0.34, 0.19),
+        i === 2 || i === 4,
+      );
+    }
+    for (let i = -1; i <= 1; i++) {
+      const c = x + 0.24 * i;
+      mound(
+        new Vector3(c, ground(c, z) + 0.16, z + 0.32),
+        new Vector3(0.29, 0.2 + rng() * 0.22, 0.225),
+      );
     }
   }
-  // IMG_2269–70, 2554. The mapped wire turns outside this straight
-  // stretch. Dress the existing hedge top, keeping the plinth and posts
-  // visible and leaving the fence, hard boundary and tree screen intact.
-  for (let s = 2.5; s < 46; s += 0.56) {
-    const [u, c] = station(...street(s, -3.21));
-    const h = grade(s) + 1.14;
-    mound(new Vector3(c, h, -u), new Vector3(0.52, 0.42 + 0.4 * rng(), 0.44));
+
+  // IMG_2269–70, 2554. The straight part of the mapped wire is at
+  // r = -2.40. Train a deep hedge through it down to the plinth.
+  for (let s = 0.8; s < 47; s += 0.49) {
+    const [u, c] = station(...street(s, -2.67));
+    const y = grade(s);
+    for (let i = 0; i < 3; i++)
+      mound(
+        new Vector3(c, y + 0.64 + i * 0.48 + rng() * 0.11, -u),
+        new Vector3(0.568, 0.55 + rng() * 0.22, 0.568),
+      );
   }
+
+  // IMG_2473 and 3082–84. At the two inherited roots, continue the
+  // peeling leaf bases up through the bank into a fan of folded blades.
+  // Only the woody core obstructs movement. Batch the soft sheaths,
+  // midribs and leaves with the rest of the colour geometry.
+  const trunks = new MeshBuilder();
+  for (const site of fronts.details.strelitzia) {
+    const [u, x] = station(site.at[0], site.at[1]),
+      z = -u;
+    const base = ground(x, z),
+      root = new Vector3(x, base - 0.12, z);
+    const axis = new Vector3(Math.cos(site.yaw), 0, Math.sin(site.yaw));
+    const cross = new Vector3(-axis.z, 0, axis.x);
+    const origin = root.clone().add(new Vector3(0, 1.13 * site.scale, 0));
+    rod(trunks, root, origin, 0.144, 0.109, 10);
+    for (let i = 0; i < 24; i++) {
+      const a = i * 2.4,
+        dir = new Vector3(Math.cos(a), 0, Math.sin(a));
+      const start = root.clone().addScaledVector(dir, 0.093);
+      start.y += i * 0.039;
+      const end = start.clone().addScaledVector(dir, 0.107 + rng() * 0.16);
+      end.y += 0.53 + rng() * 0.49;
+      const w = new Vector3(-dir.z, 0, dir.x).multiplyScalar(0.112);
+      const mid = start.clone().lerp(end, 0.54).addScaledVector(dir, 0.055);
+      const color = new Color(i < 15 ? 0xa1784c : 0xb8b35c)
+        .multiplyScalar(0.53 + 0.7 * rng())
+        .toArray();
+      leaves.quad(
+        xyz(start),
+        xyz(mid.clone().add(w)),
+        xyz(end),
+        xyz(mid.sub(w)),
+        0,
+        0,
+        { color },
+      );
+    }
+    for (let i = -6; i <= 6; i++) {
+      const side = i % 2 === 0 ? 0.24 : -0.24;
+      const a = i * 0.175;
+      const reach = new Vector3(0, Math.cos(a), 0)
+        .addScaledVector(axis, Math.sin(a))
+        .addScaledVector(cross, side);
+      const blade = origin.clone().addScaledVector(reach, 0.86 * site.scale);
+      rod(wood, origin, blade, 0.051, 0.025, 5);
+      const tint = dark.clone().lerp(light, rng() * 0.64);
+      const point = (j: number, k: number) => {
+        const t = j / 9,
+          w = 0.235 * Math.pow(Math.sin(Math.PI * t), 0.56);
+        const p = blade
+          .clone()
+          .addScaledVector(reach, t * 1.77 * site.scale)
+          .addScaledVector(cross, k * w);
+        p.y -= t * t * (0.32 + Math.abs(a) * 0.4) + Math.abs(k) * w * 0.34;
+        return xyz(p);
+      };
+      for (let j = 0; j < 9; j++)
+        for (const k of [-1, 1]) {
+          leaves.quad(
+            point(j, 0),
+            point(j, k),
+            point(j + 1, k),
+            point(j + 1, 0),
+            0,
+            0,
+            {
+              color: tint
+                .clone()
+                .multiplyScalar(k < 0 ? 0.73 : 1)
+                .toArray(),
+            },
+          );
+        }
+    }
+  }
+  const stemsBase = new Mesh(trunks.build(), mats.bark);
+  stemsBase.name = "D2-strelitzia-bases";
+  stemsBase.userData.walkSolid = true;
+  stemsBase.castShadow = stemsBase.receiveShadow = true;
+  group.add(stemsBase);
   core.dispose();
   const foliage = group.getObjectByName("street-kit:dali:plant") as Mesh;
   const foliageTips = new Mesh(cover.takeGeometry(), foliage.material);

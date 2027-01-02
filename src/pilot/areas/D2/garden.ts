@@ -11,6 +11,8 @@ import { at, axis, floor, locate } from "../W2/plan";
 import { iron as agedIron } from "../../render/materials/surfaces";
 import { paving } from "../W2/surfaces";
 import { local, stripSurface } from "./plan";
+import { finishFronts } from "./fronts";
+import { streetLanterns } from "../../../../data/street_lanterns";
 import { climbers } from "./climbers";
 
 type Ground = (x: number, z: number) => number;
@@ -279,7 +281,9 @@ export function addDaliGarden(parent: Group, m: Mats, terrain: Ground) {
   ];
   // Keep both sides of each discontinuity at the same station. The
   // duplicated vertices make vertical reveals between the two grades.
-  const sections = [0.1, 1.4, 1.4, 9.79, 9.9, 11.43, 11.43, 11.45, 12];
+  const sections = [
+    0.1, 1.4, 1.4, 2.285, 2.915, 9.79, 9.9, 11.43, 11.43, 11.45, 12,
+  ];
   const scale = station(...at(0, 1))[1] - station(...at(0, 0))[1];
   const lipOffset = (s: number) => (lip - station(...at(s, 0))[1]) / scale;
   function bank(s: number, sampleS: number) {
@@ -436,7 +440,9 @@ export function addDaliGarden(parent: Group, m: Mats, terrain: Ground) {
           )
             continue;
           // White rendered edging on the cheek and clay step returns.
-          lime.quad(l.p, r.p, q.p, p.p);
+          // Carry the nearer cover down its short change of pitch.
+          const casting = a === 2.285 && rows[i - 1] === edge(1.2);
+          (casting ? lids : lime).quad(l.p, r.p, q.p, p.p);
         } else if (
           a === 9.9 ||
           a === 11.43 ||
@@ -454,6 +460,21 @@ export function addDaliGarden(parent: Group, m: Mats, terrain: Ground) {
     }
   }
 
+  finishFronts(lime, black, tiles, ground);
+  // IMG_2551. Bring the foot of the existing Eva post through the
+  // raised turf. Keep the shaft, lantern and camera where they are.
+  function foot(x: number, z: number) {
+    const h = ground(x, z);
+    const p = (dy: number) => new Vector3(x, h + dy, z);
+    rod(iron, p(-0.09), p(0.045), 0.115, 0.106, 12);
+    rod(iron, p(0.045), p(0.22), 0.092, 0.082, 12);
+    rod(iron, p(0.22), p(0.25), 0.089, 0.058, 12);
+  }
+  for (const post of streetLanterns.evaWest) {
+    if (post.id !== "eva-west-lantern") continue;
+    const [u, x] = station(...at(post.s, post.c));
+    foot(x, -u);
+  }
   // IMG_2555 and 3085. Deep lintel caps and short coping courses
   // pick out the garden screens between existing shuttered windows.
   for (const { x, z } of doors) {
