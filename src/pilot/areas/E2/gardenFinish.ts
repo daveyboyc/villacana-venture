@@ -272,5 +272,20 @@ export function gardenFinish(map: Skeleton, grade: Grade, clay: T.Material) {
     [0.94, 67.35, 0.77], [-1.07, 69.06, 1.08], [1, 73.61, 0.95],
   ]) garden.mound(s, d, height, 0.29, d % 3 > 1 ? cream : gold);
 
+  // The two distant ends read as planted private returns. Leave the
+  // centre clear and stop on the E2 side of Silvia and the east corner.
+  garden.succulent(-28.44, 44.99, 3.24);
+  garden.succulent(38.47, 39.4, 2.97);
+  garden.understorey(-33.9, 44.23, 2.19, 1.59, cream);
+  garden.understorey(-21.35, 45.71, 2.15, 1.03, rose);
+  garden.understorey(-9.75, 45.93, 1.64, 1.29, plum);
+  garden.understorey(14.2, 38.64, 2.5, 1.26, cream);
+  garden.understorey(30.44, 39.39, 2.87, 1.42, plum);
+  garden.understorey(38.32, 44.86, 2.11, 1.68, gold);
+  garden.tree(-34.67, 44.14, 3.52, 1.81);
+  garden.climber(-31.86, 38.38, 2.63, 1.08, rose);
+  garden.climber(17.48, 45.61, 2.58, 1.15, plum);
+  garden.climber(-0.85, 74.06, 2.81, 0.84, cream, true);
+
   return [masonry(k), privateAprons(map, grade, clay), ...garden.meshes()];
 }

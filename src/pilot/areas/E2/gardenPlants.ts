@@ -59,12 +59,12 @@ export class GardenPlants {
       const across = new V(-Math.sin(a), r() - 0.5, Math.cos(a)).multiplyScalar(radius * 0.23);
       const colour = greens[Math.floor(r() * greens.length)];
       for (const side of [-1, 1]) this.triangle(base, fold.clone().addScaledVector(across, side), tip, colour);
-      if (flower && i % 4 === 1) {
-        const size = Math.min(0.06, radius * 0.21);
+      if (flower && i % 3 === 1) {
+        const size = Math.min(0.079, radius * 0.27);
         for (let j = 0; j < 3; j++) {
           const t = a + 2.09 * j;
           const petal = tip.clone().add(new V(size * Math.cos(t), size * (0.4 + r()), size * Math.sin(t)));
-          this.triangle(tip, petal, petal.clone().addScaledVector(across, 0.78), tint);
+          this.triangle(tip, petal, petal.clone().addScaledVector(across, 0.96), tint);
         }
       }
     }
@@ -140,6 +140,38 @@ export class GardenPlants {
         const p = end.clone().add(new V(Math.cos(angle), this.random() - 0.5, Math.sin(angle)).multiplyScalar(spread * 0.36));
         this.spray(p, spread * (0.27 + 0.15 * this.random()));
       }
+    }
+  }
+
+  // IMG_2560. A candelabra succulent rises behind the lower garden shrubs.
+  // Branch from a woody foot and turn the individual green ribs skyward.
+  succulent(s: number, d: number, height: number) {
+    const root = new V(s, this.grade(s, d) - 0.14, d);
+    const fork = root.clone().add(new V(0.05, height * 0.35, 0));
+    this.branch(root, fork, 0.126, true, 0x8e7d5f);
+    for (let i = 0; i < 13; i++) {
+      const a = i * 2.4, width = 0.14 + (i % 5) * 0.097;
+      const elbow = fork.clone().add(new V(width * Math.cos(a), 0.31 + i * 0.024, width * Math.sin(a)));
+      const tip = new V(elbow.x, root.y + height * (1.06 - 0.43 * width + 0.2 * this.random()), elbow.z);
+      const green = [0x567130, 0x3b5b27, 0x718044][i % 3];
+      this.branch(fork, elbow, 0.068, true, green);
+      this.branch(elbow, tip, 0.079, true, green);
+      const spur = elbow.clone().lerp(tip, 0.37);
+      const bend = spur.clone().add(new V(0.19 * Math.cos(a), 0.14, 0.19 * Math.sin(a)));
+      this.branch(spur, bend, 0.048, true, green);
+      this.branch(bend, bend.clone().add(new V(0, 0.47, 0)), 0.056, true, green);
+    }
+  }
+
+  // Close gaps under the crowns with sprays on short stems.
+  understorey(s: number, d: number, width: number, height: number, flower: number) {
+    for (let i = 0; i < 8; i++) {
+      const x = s + width * (i / 7 - 0.5), z = d + 0.16 * Math.sin(i * 1.75);
+      const root = new V(x, this.grade(x, z) - 0.08, z);
+      const top = root.clone().add(new V(0.09, height * (0.72 + 0.26 * this.random()), 0.12));
+      this.branch(root, top, 0.029, true);
+      this.spray(root.clone().lerp(top, 0.48), 0.43);
+      this.spray(top, 0.44, i % 2 === 0 ? flower : 0);
     }
   }
 
