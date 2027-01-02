@@ -1,5 +1,7 @@
 # Villacana project direction
 
+For the day-to-day builder and reviewer workflow, test commands and environment setup, see the [agent playbook](docs/AGENT_PLAYBOOK.md).
+
 ## Goal · Finish Afterlight area by area (Dave, 30 December 2026)
 
 Every area in `/afterlight` should look as complete as **Calle Elena, its tunnel and the Cervantes junction in the original Afterlight**. Base reuse, geometry parity, passing walks and accepted PRs are milestones. Close an area only with current evidence for [all three decisions](docs/resort-coverage/WAVE_2.md#three-independent-decisions), including a separate independent whole-area Elena verdict.
