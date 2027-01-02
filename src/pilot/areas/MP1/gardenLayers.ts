@@ -89,11 +89,13 @@ export function gardenLayers(batches: BufferGeometry[], timber: MeshBuilder) {
   // IMG_2331, 2680. Follow the two exposed wedges between the side
   // flight and the flags. The retained NW bed is separate, uphill.
   for (const [from, to, offset, radius, h] of [
-    [1.03, 2.36, -0.87, 0.29, 0.43],
-    [1.31, 2.39, -1.37, 0.35, 0.53],
-    [1.59, 2.36, -1.88, 0.39, 0.64],
-    [1.98, 2.4, -2.53, 0.42, 0.59],
-    [2.19, 2.46, -3.16, 0.38, 0.52],
+    // The bank plane continues under the raised planter. Taper the
+    // exposed strip against its rear face, leaving the white rim clear.
+    [2, 2.4, -0.87, 0.17, 0.33],
+    [2.115, 2.45, -1.19, 0.14, 0.27],
+    [2.23, 2.47, -1.5, 0.105, 0.21],
+    [2.31, 2.46, -1.76, 0.1, 0.18],
+    [2.415, 2.46, -2, 0.105, 0.16],
     [3.14, 4.66, -0.59, 0.15, 0.19],
     [2.61, 4.73, 0.66, 0.19, 0.23],
     [3.45, 4.73, 0.98, 0.24, 0.34],
@@ -110,14 +112,14 @@ export function gardenLayers(batches: BufferGeometry[], timber: MeshBuilder) {
   for (const [u, offset] of [[2.9, 0.82], [4.22, 1.09], [4.57, 1.12], [2.27, -1.15]]) {
     const p = toWorld(SIDE_STAIR, u, offset);
     const y = bank.height(...p);
-    if (y !== undefined) fan(p, y, 0.34, 0.67);
+    if (y !== undefined) fan(p, y, offset < 0 ? 0.28 : 0.34, 0.67);
   }
 
   // Fill the bare crescent below the strelitzia, on the existing west
   // planter soil. Leave the white rolled edge visible from the steps.
   const soil = middle.planter.height - 0.025;
-  for (const p of [[-138.26, 90.04], [-137.98, 90.02], [-137.86, 90.28], [-138.33, 90.37]] as P2[]) {
-    mound(p, soil, 0.235, 0.28 + 0.21 * random());
+  for (const p of [[-138.26, 90.04], [-138.02, 90.055], [-137.92, 90.28], [-138.33, 90.37]] as P2[]) {
+    mound(p, soil, 0.195, 0.28 + 0.21 * random());
   }
 
   // Behind the two feathery trees, on the lawn side of the tiled patios.
