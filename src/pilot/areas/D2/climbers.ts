@@ -172,6 +172,72 @@ export function climbers(
     }
   }
 
+  // Shallow pockets along the inner kerb. Vary their widths and
+  // leave the full width of the tiled thresholds open (IMG_3085).
+  function tuft(x: number, z: number, height: number) {
+    const root = new Vector3(x, ground(x, z) - 0.018, z);
+    for (let i = 0; i < 17; i++) {
+      const a = i * 2.4,
+        v = new Vector3(Math.cos(a), 0, Math.sin(a));
+      const mid = root.clone().addScaledVector(v, 0.06 + 0.11 * rng());
+      mid.y += height * (0.5 + 0.4 * rng());
+      const tip = mid.clone().addScaledVector(v, 0.05 + 0.07 * rng());
+      tip.y += height * (rng() * 0.67 - 0.22);
+      const w = new Vector3(-v.z, 0, v.x).multiplyScalar(0.032);
+      const color = dark.clone().lerp(light, rng()).toArray();
+      leaves.quad(
+        xyz(root),
+        xyz(mid.clone().add(w)),
+        xyz(tip),
+        xyz(mid.sub(w)),
+        0,
+        0,
+        { color },
+      );
+    }
+  }
+  for (const [a, b, z] of [
+    [4.4, 7.8, -11.93],
+    [10.1, 12.64, -11.96],
+    [16.1, 16.92, -13.56],
+    [19.22, 21.3, -13.5],
+    [23.86, 25.95, -13.55],
+    [28.52, 31.2, -13.48],
+    [36.22, 38.48, -13.57],
+  ]) {
+    for (let x = a; x < b; x += 0.28) {
+      const t = z - 0.22 * Math.sin(((x - a) * Math.PI) / (b - a));
+      const h = ground(x, t);
+      mound(
+        new Vector3(x, h + 0.087, t),
+        new Vector3(0.26, 0.16 + rng() * 0.16, 0.226),
+        rng() < 0.23,
+      );
+      tuft(x, t - 0.21, 0.25 + rng() * 0.34);
+    }
+  }
+  // Broken drifts of soft planting on the broad bank. Keep the
+  // parking pads, drive aisle, fittings and junction sightlines clear.
+  for (const [a, b] of [
+    [4.2, 5.6],
+    [9, 11],
+    [14.3, 17.6],
+    [22, 24],
+    [29, 32.5],
+    [34, 36],
+    [38.4, 40.2],
+  ]) {
+    for (let s = a; s < b; s += 0.245) {
+      const r = 7.35 + 0.5 * Math.sin((Math.PI * (s - a)) / (b - a));
+      const [u, x] = station(...street(s, r));
+      const h = ground(x, -u);
+      mound(
+        new Vector3(x, h + 0.081, -u),
+        new Vector3(0.36, 0.15 + rng() * 0.18, 0.32),
+      );
+      tuft(x, -u - 0.17, 0.24 + rng() * 0.37);
+    }
+  }
   // IMG_2269–70, 2554. The straight part of the mapped wire is at
   // r = -2.40. Train a deep hedge through it down to the plinth.
   for (let s = 0.8; s < 47; s += 0.49) {

@@ -10,8 +10,9 @@ import { rod } from "../W1/forms";
 import { at, axis, floor, locate } from "../W2/plan";
 import { iron as agedIron } from "../../render/materials/surfaces";
 import { paving } from "../W2/surfaces";
-import { local, stripSurface } from "./plan";
+import { local } from "./plan";
 import { finishFronts } from "./fronts";
+import { daliSites } from "../../scene/streetLanterns";
 import { streetLanterns } from "../../../../data/street_lanterns";
 import { climbers } from "./climbers";
 
@@ -76,20 +77,16 @@ export function addDaliGarden(parent: Group, m: Mats, terrain: Ground) {
   const turn = -10.09,
     west = -11.67,
     east = -13.1;
-  // Roll the grass down onto the existing D2 bank, clear of the three
-  // post pads. Behind the rolled edge match the walking surface so that
-  // the coarse backing cannot show through when the Player leaves D2.
+  // Follow the accessible high side of the bank all the way to the
+  // parked row. The pads below are on the lower road datum. Keep the
+  // original W1 and W2 returns, easing into the straight kerb between.
   const r0 = local(...point(0, 1))[1],
     dr = local(...point(1, 0))[1];
   function verge(x: number, t: number, margin = west): V3 {
-    // Match the full upper verge through both junctions. Roll down
-    // only on the long side between them, away from the affected cells.
-    const roll = clamp(Math.min((x - 6.3) / 2, (39 - x) / 3), 0, 1);
-    const toe = lerp(x < 20 ? 5.8 : 6.98, 8.15, roll);
-    const edge = -(toe - x * r0) / dr;
-    const z = lerp(edge, margin, t);
-    const blend = roll * clamp(1 - (edge - z) / 0.78, 0, 1);
-    return [x, lerp(ground(x, z), stripSurface(...point(-z, x)), blend), z];
+    const k = clamp(Math.min((x - 6.3) / 2, (40.92 - x) / 3), 0, 1);
+    const toe = lerp(x < 20 ? 5.8 : 6.98, 6.59, k * k * (3 - 2 * k));
+    const z = lerp(-(toe - x * r0) / dr, margin, t);
+    return [x, ground(x, z), z];
   }
   const v = (x: number, z: number, lift = 0): V3 => [x, ground(x, z) + lift, z];
   // Four square tiles across with metric joints and a small margin. The
@@ -208,6 +205,33 @@ export function addDaliGarden(parent: Group, m: Mats, terrain: Ground) {
         verge(b, (j + 1) / 12, outer),
         verge(a, (j + 1) / 12, outer),
       );
+    // Whitewash the long cut face and turn a narrow rounded lip
+    // over the grass. Stop the face at the original parking shoulder.
+    const l = verge(a, 0),
+      r = verge(b, 0);
+    lime.quad(l, [a, 0.78, l[2]], [b, 0.78, r[2]], r);
+    if (a >= 6.22) {
+      slab(
+        lime,
+        [
+          v(a, l[2], 0.038),
+          v(b, r[2], 0.038),
+          v(b, r[2] - 0.095, 0.038),
+          v(a, l[2] - 0.095, 0.038),
+        ],
+        0.065,
+      );
+      slab(
+        lime,
+        [
+          v(a, l[2] - 0.014, 0.047),
+          v(b, r[2] - 0.014, 0.047),
+          v(b, r[2] - 0.081, 0.047),
+          v(a, l[2] - 0.081, 0.047),
+        ],
+        0.012,
+      );
+    }
     rim(a, b, outer + 0.12, 0.12, 0.09);
     rim(a, b, outer + 0.107, 0.094, 0.103);
     // Keep the garden against the existing building line. An independent
@@ -227,6 +251,33 @@ export function addDaliGarden(parent: Group, m: Mats, terrain: Ground) {
     if (!door) rim(a, b, inner, 0.09, 0.09);
   }
 
+  // Turn the edging around the clipped corners of the landing
+  // and the two tile ends, entirely on the grass side.
+  function arc(x: number, z: number, dx: number, dz: number, radius: number) {
+    const cut = (a: number, r: number) =>
+      v(x + dx * Math.cos(a) * r, z + dz * Math.sin(a) * r, 0.088);
+    for (let i = 0; i < 10; i++) {
+      const a = (i * Math.PI) / 20,
+        b = ((i + 1) * Math.PI) / 20;
+      const p = cut(a, radius),
+        q = cut(b, radius),
+        r = cut(b, radius + 0.09),
+        s = cut(a, radius + 0.09);
+      slab(lime, dx * dz > 0 ? [p, q, r, s] : [s, r, q, p], 0.13);
+    }
+  }
+  for (const [x, dx, z, t, dz] of [
+    [14.82, 1, west, turn, 1],
+    [13.22, -1, innerTurn, east, -1],
+    [end, -1, west, turn, 1],
+  ]) {
+    arc(x + dx * 0.36, z + dz * 0.36, -dx, -dz, 0.27);
+    const a = Math.min(x, x + dx * 0.09),
+      b = Math.max(x, x + dx * 0.09);
+    const l = z + dz * 0.36;
+    rim(a, b, Math.max(l, t), Math.abs(l - t), 0.088);
+    arc(x, t, dx, dz, 0.008);
+  }
   // Close the tiles with a flush band before the Strelitzia. No paved
   // link across the change of level to Eva is established here.
   for (let i = 0; i < 7; i++) {
@@ -466,9 +517,17 @@ export function addDaliGarden(parent: Group, m: Mats, terrain: Ground) {
   function foot(x: number, z: number) {
     const h = ground(x, z);
     const p = (dy: number) => new Vector3(x, h + dy, z);
+    lime.box(x - 0.128, h - 0.1, z - 0.128, x + 0.128, h + 0.033, z + 0.128);
     rod(iron, p(-0.09), p(0.045), 0.115, 0.106, 12);
     rod(iron, p(0.045), p(0.22), 0.092, 0.082, 12);
     rod(iron, p(0.22), p(0.25), 0.089, 0.058, 12);
+  }
+  // Preserve the three lower mounts. Return the foot around each
+  // shaft where it passes through the new high side (IMG_2554).
+  for (const post of daliSites) {
+    if (!post.pad) continue;
+    const [u, x] = station(post.at[0], post.at[1]);
+    foot(x, -u);
   }
   for (const post of streetLanterns.evaWest) {
     if (post.id !== "eva-west-lantern") continue;
