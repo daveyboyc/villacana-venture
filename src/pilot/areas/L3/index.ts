@@ -1,3 +1,4 @@
+import { arcadeFinish } from "./arcadeFinish";
 import { courtDrain, seatPaving, stoneNose } from "./westFinish";
 import { arcadeReturns } from "./arcadeReturns";
 import { gardenFootprints, gardenObjects } from "./garden";
@@ -466,7 +467,9 @@ export function southGarden(map: Skeleton, inland: Height) {
       box.rotation.y = Math.atan2(-approach.outward[0], -approach.outward[1]);
       box.castShadow = true;
     }
-    stage.add(arcadeReturns(arcade, arcadeGroup.position.y));
+    const returns = arcadeReturns(arcade, arcadeGroup.position.y);
+    returns.add(arcadeFinish(host, arcade, block, arcadeGroup.position.y, returns.scale.x));
+    stage.add(returns);
     fitting(-0.16, 0, 4.23, 3.18, 1.64, 0.24, plaster);
     for (const q of [-0.98, 0, 0.98])
       fitting(-0.3, q, 4.23, 0.95, 1.36, 0.09, dark);
