@@ -424,18 +424,6 @@ export function addGregorioSurroundings(scene: THREE.Scene, plant = addSprites):
   // Blue and white service plate on the side. Text unreadable in the gallery.
   fittings.box([0.02, 0.245, 0.33], [-front, panelY, 0], 0x2d5889);
   fittings.box([0.02, 0.19, 0.275], [-front - 0.006, panelY, 0], 0xfffdf2);
-  // White drainage return in the gallery. Face the foot of the
-  // existing masonry within the overhang of its cap, above the grade.
-  const run = Math.hypot(ep.returnTo[0] - epX, ep.returnTo[1] - epZ);
-  const fall = siteY(...ep.returnTo as Vec2) - siteY(epX, epZ);
-  const shoe = new THREE.BoxGeometry(run - front, 0.38, 0.029);
-  const vertices = shoe.attributes.position;
-  for (let i = 0; i < vertices.count; i++) {
-    const x = vertices.getX(i) + (run + front) / 2;
-    vertices.setXYZ(i, x, 0.37 + vertices.getY(i) + fall * x / run, 0.181 + vertices.getZ(i));
-  }
-  shoe.computeVertexNormals();
-  fittings.put(shoe, 0xf1eee2);
   fittings.finish(pierGroup, "gregorio-pier-fittings");
 
   // Stepped lower sandstone-and-brick return wall toward Calle de la Luz + white concrete drainage kerb.
