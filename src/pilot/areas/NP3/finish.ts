@@ -4,7 +4,7 @@ import type { Mats } from "../../scene/materials";
 import { toWorld, type Frame, type P2 } from "../../util/geom";
 import type { MeshBuilder, V3 } from "../../util/mesh";
 import { rod } from "../W1/forms";
-import { alley, cageLift, cages, doorSteps, gate, level, NORTH, STEP_IN, walls } from "./plan";
+import { alley, box, cageLift, cages, doorSteps, gate, level, NORTH, step, STEP_IN, terraceWall, walls } from "./plan";
 
 type Block = (batch: MeshBuilder, s: P2, c: P2, y: P2, frame?: Frame) => void;
 type Batches = { white: MeshBuilder; clay: MeshBuilder; iron: MeshBuilder; wood: MeshBuilder };
@@ -74,6 +74,7 @@ export function finishAlley(group: Group, M: Mats, batches: Batches, block: Bloc
     block(clay, doorSteps.s, [c - 0.006, c + 0.008], [y - 0.033, y - 0.005]);
   }
   gateTrim(white, iron, block);
+  fittings(batches, block);
   tileEdges(clay);
 }
 
@@ -131,5 +132,27 @@ function tileEdges(clay: MeshBuilder) {
     }
     if (s - pitch <= NORTH) edge(s, a, s, b);
     previous = [a, b];
+  }
+}
+
+/** IMG_3166–67. Attach the sheet to a solid back, close the box hatch,
+ * and carry the grooves around the clay tops without touching the apron. */
+function fittings({ white, iron, wood }: Batches, block: Block) {
+  const y = level(0) + 1.12, front = -gate.half - 0.011;
+  block(white, [front, -gate.half + 0.002], [1.844, 2.156], [y - 0.005, y + 0.605]);
+  const d = -box.out, [a,b] = box.a;
+  for (const e of [a + 0.14, b - 0.14])
+    block(white, span(e, 0.012), [d - 0.016, d + 0.01], [0.296, 0.747], terraceWall);
+  block(white, [a + 0.13, b - 0.13], [d - 0.018, d + 0.01], [0.735, 0.755], terraceWall);
+  block(white, [a + 0.16, b - 0.16], [d - 0.009, d + 0.01], [0.308, 0.73], terraceWall);
+  for (const h of [0.38, 0.66])
+    block(iron, span(a + 0.16, 0.012), [d - 0.022, d], span(h, 0.034), terraceWall);
+  block(iron, span(b - 0.2, 0.025), [d - 0.024, d], span(0.526, 0.013), terraceWall);
+
+  for (const end of [box, step]) {
+    const [u,v] = end.a, z = -end.out - (end === box ? 0.03 : 0.02);
+    for (let i = 1; i <= 6; i++)
+      block(wood, [u, v], span(z + 0.008 * i, 0.0015), [end.high + 0.032, end.high + 0.036], terraceWall);
+    for (const k of [1,2]) block(wood, span(u + (v-u)*k/3, 0.002), [z - 0.001, 0], [end.high + 0.002, end.high + 0.036], terraceWall);
   }
 }
