@@ -87,12 +87,20 @@ export function matchAsphalt(group: T.Group, road: T.Mesh, terrain: T.Object3D[]
   // interpolated road normals directly on this side of the join.
   target.onBeforeCompile = (shader, renderer) => {
     source.material.onBeforeCompile(shader, renderer);
-    // Project the fine grit obliquely so it also covers the nearly
-    // vertical facets. The broad wear pattern still aligns with X3.
+    // The lighting normals deliberately smooth over the grade breaks.
+    // Measure the actual face instead. XZ projection contracts one axis by
+    // |normal.y|, so fade to isotropic world-space noise before it collapses.
+    // Leave X3's flat grain, broad wear and leaf spots in their original frame.
     shader.fragmentShader = shader.fragmentShader
       .replace("normal = pilotBump( normal, ps.height, ps.bump );", "")
-      .replace("wp.xz * 185.0", "(wp.xz + vec2(-0.83, 0.44) * wp.y) * 185.0")
-      .replace("wp.xz * 26.0", "(wp.xz + vec2(-0.83, 0.44) * wp.y) * 26.0");
+      .replace("float med = vnoise2(wp.xz * 26.0);", `$&
+  vec3 face = cross(dFdx(wp), dFdy(wp));
+  float up = abs(face.y) / max(length(face), 1e-12);
+  if (up < 0.95) {
+    float flatWeight = smoothstep(0.75, 0.95, up);
+    grit = mix(vnoise(wp * 185.0), grit, flatWeight);
+    med = mix(vnoise(wp * 26.0), med, flatWeight);
+  }`);
   };
   target.customProgramCacheKey = () => "gregorio-x3-asphalt";
 }

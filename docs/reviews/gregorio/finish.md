@@ -6,6 +6,15 @@ Codex builder “Finish Gregorio to Elena standard” · `kit/gregorio-elena` ·
 
 The [seven subjects in the manifest](inventory.md#published-jpeg-manifest) are numbered in file order below. I opened 2–7 from the restaurant site and gallery, and the site's [1024 × 445 banner](https://gregoriobeach.com/wp-content/uploads/2023/05/Restaurante-Camper-park-Gregorio-Beach-1024x445.jpg) for 1. The original 1150 × 500 was unavailable. No byte comparison or solved camera. [Tables](https://gregoriobeach.com/wp-content/uploads/2023/05/mesas-restaurante.jpg) also shows the chair backs and dark feet.
 
+### Originals available in the repository
+
+* [Loira entrance](../../../reference/google-maps/03-street-view-loira-entry-barrier-2024-10.jpg) and [Bolivia exit](../../../reference/google-maps/04-street-view-bolivia-exit-barrier-2024-10.jpg) show the asphalt, kerbs and neighbouring car park barriers. Google Street View, October 2024. Imagery © Google 2026.
+* [IMG_3125](../../../public/photos-ref/IMG_3125.jpg), [IMG_3129](../../../public/photos-ref/IMG_3129.jpg), [IMG_3130](../../../public/photos-ref/IMG_3130.jpg) and [IMG_3131](../../../public/photos-ref/IMG_3131.jpg) cover the approach, distant roof and separate Picasso barrier.
+
+These views provide street context only. The seven restaurant and entrance JPEGs in the [manifest](inventory.md#published-jpeg-manifest) are external sources. No tracked JPEG matches their published hashes. Full-image verification of those subjects remains open.
+
+### Features by source
+
 * 1, 2, 4 · The existing hall has the five front bays, awnings, turret and terrace. Missing depth in the brick reveals, dark frames, white soffits, curved tile ends, shade and rails. The openings under the awnings are exterior only. No through passage or pool shown.
 * 1, 3, 4 · Two pale ramps interrupt the raised dining edge. Preserve both. The diamond insets, lower brick courses, rock rims, warm and yellow flowers, grouped slotted chairs, square pale tables, palms and climbers need clearer separation.
 * 5, 6 · Compare the rising grey setts, cap courses, clipped verge, branching trees, little lamps, control box, low white drainage return, square cover, transverse grate and contrasting kerb. Keep the newer barrier and sign from the inherited October 2024 interpretation. Their reverse and fittings are estimates.
