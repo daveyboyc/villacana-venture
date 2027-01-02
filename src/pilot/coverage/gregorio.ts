@@ -1,4 +1,6 @@
 import { BufferGeometry, Float32BufferAttribute, BoxGeometry, DoubleSide, EdgesGeometry, Group, MeshStandardMaterial, type Material, PlaneGeometry, InstancedMesh, Line, Matrix4, Mesh, Raycaster, Scene, Texture, Vector3, type Object3D } from "three";
+import { paving, matchAsphalt } from "./gregorioPaving";
+import { gardenAndFittings } from "./gregorioGarden";
 import { addGregorioRestaurant } from "../../gregorio-restaurant";
 import { addGregorioSurroundings } from "../../gregorio-surroundings";
 import { plantModel, plantYaw, type SpriteKind, type SpritePlacement } from "../../sprites";
@@ -493,9 +495,11 @@ export async function addGregorio(stage: Scene, shared: Set<object>, terrain: Ob
   const shoulder = luzShoulder(road, margin, grade);
   group.add(margin, shoulder, closeEdges([...floors, margin]));
   for (const surface of [road, margin, shoulder]) fitTransitions(surface, grade);
+  paving(group, floors[0], road);
+  gardenAndFittings(group, floors);
   const ray = new Raycaster();
   ray.ray.direction.set(0, -1, 0);
-  const models = await Promise.all([...plants.keys()].map(kind => plantModel(kind, kind !== "tree")));
+  const models = await Promise.all([...plants.keys()].map(kind => plantModel(kind)));
   let i = 0;
   for (const [kind, rows] of plants) {
     const model = models[i++];
@@ -541,5 +545,6 @@ export async function addGregorio(stage: Scene, shared: Set<object>, terrain: Ob
     });
     o.material = Array.isArray(o.material) ? materials : materials[0];
   });
+  matchAsphalt(group, road, terrain);
   stage.add(group);
 }
