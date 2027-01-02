@@ -19,6 +19,7 @@ import { gateway } from "../../../../data/middle_pool.json";
 import { middleGateSign } from "../../../middle-pool";
 import { clay } from "./materials";
 import { teodoroEdges } from "./teodoroEdges";
+import { gardenFinish } from "./gardenFinish";
 
 // Smoothed terrain samples. Keep the entire T level, then ease into the J2 datum.
 const ease = T.MathUtils.smoothstep;
@@ -459,6 +460,7 @@ export async function buildEva(
     fronts,
     new Set([...fronts, lanePorch]),
   );
+  group.add(gardenFinish(plan, grade));
   bindCoastMaterials(group);
   group.add(new T.HemisphereLight(0xfffaff, 0xe4caa8, 1.8));
   scene.add(group);
