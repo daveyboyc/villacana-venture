@@ -138,7 +138,7 @@ export function gardenFinish(group: Group, white: MeshBuilder, clay: MeshBuilder
   }
 
   gardenJoinery(group);
-  gardenLayers(batches);
+  gardenLayers(batches, timber);
   const geometry = mergeGeometries(batches);
   const count = geometry.attributes.position.count;
   geometry.setAttribute("aSeed", new Float32BufferAttribute(new Float32Array(count), 1));
