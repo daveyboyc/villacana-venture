@@ -145,7 +145,8 @@ function tileEdges(clay: MeshBuilder) {
       if (a > previous[0]) edge(t, previous[0], t, a);
       if (b !== previous[1]) edge(t, b, t, previous[1]);
     }
-    if (s - pitch <= NORTH) edge(s, a, s, b);
+    // Leave the end course flush to the original aggregate facing tun-005.
+    // A vertical cap here exposes a lip across the two-column approach.
     previous = [a, b];
   }
 }
