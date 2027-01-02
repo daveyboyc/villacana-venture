@@ -4,6 +4,7 @@ import { pointInRing } from "../../../geom";
 import type { Skeleton } from "../../../types";
 import { band, FrontKit, hood, joinery, panel, railing, tileRoof, type Opening } from "../../kit/frontKit";
 import { local } from "./views";
+import { GardenPlants } from "./gardenPlants";
 
 type Grade = (s: number, d: number) => number;
 const west = "6264501UF1366S_part1";
@@ -135,5 +136,58 @@ export function gardenFinish(map: Skeleton, grade: Grade) {
   bed(30.46, 40.34, 0, 4.33, 2.33, 0.57);
   bed(35.93, 44.55, Math.PI, 3.28, 1.8, 0.43);
 
-  return masonry(k);
+  const garden = new GardenPlants(grade);
+  const rose = 0xd32a79, plum = 0xb42f84, cream = 0xffedbc, gold = 0xf3b33e;
+
+  // West and east courts. Keep the centre lawn and the 13 approaches open.
+  garden.tree(-32.9, 45.03, 3.73, 2.06);
+  garden.tree(-22.91, 40.2, 4.19, 1.52);
+  garden.tree(-13.24, 45.57, 3.17, 1.52);
+  garden.tree(14.42, 39.13, 3.46, 1.62);
+  garden.tree(22.8, 45.27, 3.18, 1.46);
+  garden.tree(36.1, 45.51, 3.67, 1.94);
+  garden.yucca(-9.73, 45.55, 2.4, 0.78);
+  garden.yucca(-26.84, 40.14, 2.53, 0.75);
+  garden.yucca(7.4, 45.15, 2.68, 0.79);
+  garden.yucca(30.82, 39.92, 2.37, 0.72);
+  garden.climber(-5.58, 38.08, 2.44, 1.31, plum);
+  garden.climber(-18.51, 38.24, 2.46, 1.57, rose);
+  garden.climber(-27.74, 39.55, 2.66, 1.21, cream);
+  garden.climber(-1.53, 46.46, 2.68, 0.77, rose);
+  garden.climber(1.34, 38.72, 2.38, 1.33, plum);
+  garden.climber(11.52, 45.61, 2.48, 1.3, rose);
+  garden.climber(25.36, 45.47, 2.52, 1.45, cream);
+  garden.climber(34.69, 38.43, 2.46, 1.26, plum);
+  for (const [s, d, height, radius] of [
+    [-8.72, 38.84, 0.74, 0.37], [-11.46, 40.12, 0.78, 0.43], [-15.4, 38.85, 0.89, 0.36],
+    [-20.46, 45.32, 0.74, 0.44], [-28.97, 45.13, 0.66, 0.47], [-13.99, 45.25, 0.71, 0.44],
+    [7.16, 39.46, 0.91, 0.38], [8.11, 45.24, 0.76, 0.36], [10.99, 45, 0.83, 0.33],
+    [15.23, 39.21, 0.69, 0.38], [22.03, 39.55, 0.81, 0.43], [26.48, 44.81, 0.86, 0.42],
+    [30, 39.81, 0.81, 0.42], [35.34, 45.06, 0.69, 0.43],
+  ]) garden.mound(s, d, height, radius, gold);
+
+  // Teodoro. Train flowers over existing vine and tub centres. Tall leaves
+  // sit behind the tile margins with their stems inside the beds.
+  garden.climber(-1.02, 15.19, 2.54, 1.03, rose, true);
+  garden.climber(-1.02, 20.01, 2.47, 1.32, cream, true);
+  garden.climber(-1.01, 28.41, 2.48, 0.97, plum, true);
+  garden.climber(-0.99, 33.84, 2.56, 1.08, rose, true);
+  garden.climber(-0.97, 36.42, 2.49, 1, cream, true);
+  garden.climber(-0.85, 53.75, 2.58, 1.27, rose, true);
+  garden.yucca(-0.97, 6.46, 2.03, 0.55);
+  garden.yucca(0.99, 18.76, 2.47, 0.54);
+  garden.yucca(1.12, 50.85, 2.77, 0.69);
+  garden.yucca(-1.13, 64.72, 2.51, 0.61);
+  garden.yucca(1.06, 72.48, 2.33, 0.55);
+  for (const [s, d, height] of [
+    [-0.94, 3.31, 0.83], [-0.97, 5.42, 0.76], [-0.99, 9.72, 0.78],
+    [-0.95, 13.91, 0.89], [0.95, 15.38, 0.91], [0.93, 17.18, 0.94],
+    [1, 22.04, 0.93], [0.95, 26.1, 0.73], [0.96, 27.87, 0.77],
+    [-0.92, 39.85, 0.78], [0.98, 40.41, 0.64], [-1, 44.76, 0.78], [0.95, 45.22, 0.83],
+    [1.08, 48.52, 1.04], [1.07, 52.71, 1.05], [-0.95, 56.45, 0.8],
+    [1.05, 58.64, 1.07], [-1, 60.23, 0.85], [-1.08, 63.36, 1.04],
+    [0.94, 67.35, 0.77], [-1.07, 69.06, 1.08], [1, 73.61, 0.95],
+  ]) garden.mound(s, d, height, 0.29, d % 3 > 1 ? cream : gold);
+
+  return [masonry(k), ...garden.meshes()];
 }
