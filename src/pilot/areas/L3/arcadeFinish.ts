@@ -61,8 +61,11 @@ export function arcadeFinish(
 
   // Dress the three existing dark panels. Match their fixed datum and sill.
   kit.on(new T.Matrix4().makeRotationY(-Math.PI / 2).setPosition(0, block, 0));
+  // The old fitting centre follows the passage scale, but its 90 mm
+  // box depth is in world metres. Seat the rails on the front face.
+  const panelFace = 0.3 + 0.045 / scale;
   joinery(kit, { kind: "shutters", leaves: 6, s: [-1.46, 1.46],
-    foot: 3.55, spring: 4.91, crown: 4.91 }, 0.405, 0.05);
+    foot: 3.55, spring: 4.91, crown: 4.91 }, panelFace + 0.05, 0.05);
   tileRoof(kit, [-1.52, 1.52], [0.56, 5.23], [-0.01, 5.48]);
 
   // Split strap leaves along a raised midrib. A pale edge reads against
