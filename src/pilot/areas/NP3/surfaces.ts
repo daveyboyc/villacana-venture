@@ -31,17 +31,32 @@ function firedClay(lane: Surface) {
     g.strokeRect(-d / 2 + 3, -d / 2 + 3, d - 6, d - 6);
     g.fillStyle = r() < 0.48 ? "#edc6b425" : "#66362720";
     g.fillRect(-d / 2 + 4, -d / 2 + 4, d - 8, d - 8);
-    g.translate((r() - 0.5) * d * 0.3, (r() - 0.5) * d * 0.25);
-    g.rotate(r() * 3);
-    g.scale(0.62 + r() * 0.38, 0.55 + r() * 0.45);
-    const stain = g.createRadialGradient(0, 0, 2, 0, 0, d * 0.33);
-    stain.addColorStop(0, "#62332c19");
-    stain.addColorStop(0.78, "#54282043");
-    stain.addColorStop(0.92, "#f3ddd51f");
-    stain.addColorStop(1, "#f3ddd500");
-    g.fillStyle = stain;
-    g.globalAlpha = 0.28 + r() * 0.72;
-    g.fillRect(-d / 2, -d / 2, d, d);
+    // A few uneven darker patches like those in 3165. The clipped clay
+    // face leaves the joints visible even where a patch reaches a corner.
+    g.beginPath();
+    g.rect(-d / 2 + 4, -d / 2 + 4, d - 8, d - 8);
+    g.clip();
+    if (r() < 0.61) {
+      g.translate((r() - 0.5) * d * 0.65, (r() - 0.5) * d * 0.64);
+      g.rotate(r() * 3);
+      g.scale(0.64 + r() * 0.56, 0.32 + r() * 0.62);
+      g.beginPath();
+      const size = d * (0.12 + 0.22 * r());
+      for (let i = 0; i < 38; i++) {
+        const a = i * 2 * Math.PI / 38;
+        const radius = size * (0.8 + 0.17 * Math.sin(3 * a) + 0.22 * r());
+        g.lineTo(radius * Math.cos(a), radius * Math.sin(a));
+      }
+      g.closePath();
+      g.globalAlpha = 0.32 + r() * 0.63;
+      g.shadowColor = "#502d2026";
+      g.shadowBlur = 6;
+      g.fillStyle = "#53241b2e";
+      g.fill();
+      g.shadowBlur = 0;
+      g.strokeStyle = "#f6d7c229";
+      g.stroke();
+    }
     g.restore();
   }
   for (let i = 0; i < 7800; i++) {
@@ -59,8 +74,8 @@ function aggregate(...surfaces: Surface[]) {
     const metres = h / (Math.abs(NORTH) - gate.half);
     const y = (s: number) => (s - NORTH) * metres;
     for (let i = 0; i < 58000; i++) {
-      g.fillStyle = r() < 0.48 ? "#2a1b17a0" : "#cdbda984";
-      g.fillRect(r() * w, r() * h, r() * 1.8 + 0.5, r() * 1.8 + 0.5);
+      g.fillStyle = r() < 0.48 ? "#2a1b1770" : "#cdbda942";
+      g.fillRect(r() * w, r() * h, r() * 1.4 + 0.4, r() * 1.4 + 0.4);
     }
     const side = (a: number, b: number, c: number, dir: number) => {
       const x = c * w / 2.75;
@@ -70,7 +85,7 @@ function aggregate(...surfaces: Surface[]) {
       g.fillStyle = wash;
       g.fillRect(x, y(a), dir * 14, y(b) - y(a));
     };
-    const wide = -gate.half - 10 * 0.42;
+    const wide = -gate.half - 11 * 0.42;
     side(NORTH, wide, 0.74, -1);
     side(wide, -gate.half, 0.32, -1);
     side(NORTH, -gate.half - 6 * 0.42, 1.58, 1);
@@ -80,6 +95,9 @@ function aggregate(...surfaces: Surface[]) {
     side(NORTH, STEP_IN, 2.2, -1);
     side(STEP_IN, -gate.half, 0, 1);
     side(STEP_IN, -gate.half, 2.75, -1);
+    // The same batch contains the sill joints and cover beds past the gate.
+    g.clearRect(0, 0, w, 2);
+    g.clearRect(0, h - 2, w, 2);
   });
   for (const { geometry, material } of surfaces) {
     const p = geometry.getAttribute("position"), uv = geometry.getAttribute("uv");

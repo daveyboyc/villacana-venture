@@ -1,5 +1,5 @@
 import { Group, Matrix4, Mesh, Vector3 } from "three";
-import { FrontKit, hood } from "../../kit/frontKit";
+import { finishes, FrontKit, hood } from "../../kit/frontKit";
 import type { Mats } from "../../scene/materials";
 import { toWorld, type Frame, type P2 } from "../../util/geom";
 import type { MeshBuilder, V3 } from "../../util/mesh";
@@ -48,9 +48,7 @@ export function finishAlley(group: Group, M: Mats, batches: Batches, block: Bloc
     for (const e of s) for (const y of [sill + 0.06, head - 0.01])
       block(iron, span(e, 0.023), reach(deep - 0.021, deep + 0.02), span(y, 0.021));
   }
-  const trim = heads.meshes("NP3-heads");
-  for (const mesh of trim.children) if (mesh instanceof Mesh) mesh.material = M.painted;
-  group.add(trim);
+
 
   // The white horizontal break between the grilles in 3164, interrupted
   // by the landing and the jog where the alley widens.
@@ -73,6 +71,24 @@ export function finishAlley(group: Group, M: Mats, batches: Batches, block: Bloc
     const c = 2.75 - (i + 1) * doorSteps.tread;
     block(clay, doorSteps.s, [c - 0.006, c + 0.008], [y - 0.033, y - 0.005]);
   }
+  // The closed entrance above the two photographed treads is inferred.
+  // Use the kit door's own axes and rail depths for its recessed stop,
+  // hinges and knob plate. Everything sits behind the existing threshold.
+  const mid = (doorSteps.s[0] + doorSteps.s[1]) / 2;
+  const yaw = Math.atan2(-alley.cx, -alley.cz);
+  heads.on(new Matrix4().makeRotationY(yaw).setPosition(...point(mid, 2.78, landing)));
+  for (const side of [-1, 1]) {
+    heads.box("white", span(side * 0.476, 0.022), [0.059, 2.173], [0.17, 0.205]);
+    for (const y of [0.25, 1.02, 1.95])
+      heads.box("iron", span(side * 0.403, 0.017), span(y, 0.041), [0.118, 0.14]);
+  }
+  heads.box("white", [-0.498, 0.498], [2.17, 2.215], [0.17, 0.205]);
+  heads.box("iron", [0.017, 0.092], [0.91, 1.071], [0.119, 0.13]);
+  const trim = heads.meshes("NP3-heads");
+  for (const mesh of trim.children) if (mesh instanceof Mesh) {
+    mesh.material = mesh.material === finishes.white ? M.painted : M.brass;
+  }
+  group.add(trim);
   gateTrim(white, iron, block);
   fittings(batches, block);
   tileEdges(clay);

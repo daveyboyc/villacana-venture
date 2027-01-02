@@ -37,10 +37,10 @@ export function layerBeds(bark: MeshBuilder, blade: Put, leaf: Put, flower: Put)
     const count = plant === "vine" ? 2 : Math.floor((b - a) / 0.22);
     for (let i = 0; i < count; i++) {
       const s = a + (b - a) * (i + 0.5) / count;
-      const root = at(s, centre + dir * (0.015 + rand() * 0.04), dirt - 0.012);
+      const root = at(s, centre - dir * rand() * 0.028, dirt - 0.012);
       for (let j = 0; j < 13; j++) {
         const outer = j < 8;
-        const bend = outer ? 0.32 + 0.59 * rand() : rand() * 0.45 - 0.26;
+        const bend = outer ? 0.28 + 0.41 * rand() : rand() * 0.45 - 0.26;
         const size = (plant === "vine" ? 0.28 : 0.37) * (0.66 + rand() * 0.51);
         const colour = new Color(0.19, 0.32, 0.045).multiplyScalar(0.42 + rand() * 0.93);
         blade(root, bend, yaw + (rand() - 0.5) * 2.85, (rand() - 0.5) * 0.24, size, colour);
