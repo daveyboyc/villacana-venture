@@ -16,3 +16,7 @@ The Villacana Drive folder includes original HEICs for [3125](https://drive.goog
 | Pools | None on this frontage | No missing pool evidenced | Private grounds unassessed |
 
 The two existing estimated IDs are gregorio_restaurant.json:gregorio-restaurant and gregorio_surroundings.json:gregorio-surroundings. New trim, foliage, materials and clearances are inferred. No placement acceptance. Keep #640 and #656 open for an overlapping Loira sequence, both ramp feet and heads with a scale, the pier, drainage, mirror, side and rear elevations and a current permitted reverse under the awnings.
+
+### Follow-up
+
+See the [walk results and phone comparison](access.md#walk-results) for the work since this inventory, including visible limits and inference by category. Main's closed court in the initial inventory was superseded by David's 2 January decision. The hall, rear and boom remain closed.
