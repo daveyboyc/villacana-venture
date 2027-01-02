@@ -28,8 +28,8 @@ export function finishAlley(group: Group, M: Mats, batches: Batches, block: Bloc
     const { ax, az, cx, cz } = alley;
     heads.on(new Matrix4().makeBasis(new Vector3(ax, 0, az), new Vector3(0, 1, 0),
       new Vector3(sign * cx, 0, sign * cz)).setPosition(...point(0, wall, 0)));
-    hood(heads, [a - 0.08, b + 0.08], head + 0.012, 0.19, deep, 0.095);
-    block(white, [a - 0.02, b + 0.02], reach(-0.025, deep + 0.012), [head - 0.04, head + 0.12]);
+    hood(heads, [a - 0.08, b + 0.08], head + 0.045, 0.16, deep, 0.095);
+    block(white, [a - 0.02, b + 0.02], reach(-0.025, deep + 0.012), [head + 0.022, head + 0.045]);
     block(white, [a - 0.035, b + 0.035], reach(0, deep + 0.018), [sill - 0.1, sill - 0.049]);
     block(white, s, reach(0, deep - 0.035), [sill - 0.34, sill - 0.295]);
 
@@ -48,7 +48,6 @@ export function finishAlley(group: Group, M: Mats, batches: Batches, block: Bloc
     for (const e of s) for (const y of [sill + 0.06, head - 0.01])
       block(iron, span(e, 0.023), reach(deep - 0.021, deep + 0.02), span(y, 0.021));
   }
-
 
   // The white horizontal break between the grilles in 3164, interrupted
   // by the landing and the jog where the alley widens.
@@ -78,11 +77,11 @@ export function finishAlley(group: Group, M: Mats, batches: Batches, block: Bloc
   const yaw = Math.atan2(-alley.cx, -alley.cz);
   heads.on(new Matrix4().makeRotationY(yaw).setPosition(...point(mid, 2.78, landing)));
   for (const side of [-1, 1]) {
-    heads.box("white", span(side * 0.476, 0.022), [0.059, 2.173], [0.17, 0.205]);
+    heads.box("white", span(side * 0.476, 0.022), [0.06, 2.17], [0.18, 0.205]);
     for (const y of [0.25, 1.02, 1.95])
       heads.box("iron", span(side * 0.403, 0.017), span(y, 0.041), [0.118, 0.14]);
   }
-  heads.box("white", [-0.498, 0.498], [2.17, 2.215], [0.17, 0.205]);
+  heads.box("white", [-0.498, 0.498], [2.17, 2.215], [0.18, 0.205]);
   heads.box("iron", [0.017, 0.092], [0.91, 1.071], [0.119, 0.13]);
   const trim = heads.meshes("NP3-heads");
   for (const mesh of trim.children) if (mesh instanceof Mesh) {
@@ -151,11 +150,15 @@ function tileEdges(clay: MeshBuilder) {
   }
 }
 
-/** IMG_3166–67. Attach the sheet to a solid back, close the box hatch,
+// Fractions up the sign face. Leave the pier visible between the two plates.
+export const plateBands = [[0, 0.375], [0.41, 1]] as const;
+
+/** IMG_3166–67. Seat the two plates against the pier, close the box hatch,
  * and carry the grooves around the clay tops without touching the apron. */
 function fittings({ white, iron, wood }: Batches, block: Block) {
   const y = level(0) + 1.12, front = -gate.half - 0.011;
-  block(white, [front, -gate.half + 0.002], [1.844, 2.156], [y - 0.005, y + 0.605]);
+  for (const [low, high] of plateBands)
+    block(white, [front, -gate.half], [1.844, 2.156], [y + low * 0.6 - 0.003, y + high * 0.6 + 0.003]);
   const d = -box.out, [a,b] = box.a;
   for (const e of [a + 0.14, b - 0.14])
     block(white, span(e, 0.012), [d - 0.016, d + 0.01], [0.296, 0.747], terraceWall);

@@ -1,8 +1,10 @@
 import { Group, Mesh, type MeshStandardMaterial } from "three";
 import { canvasTexture } from "../../../materials";
-import { toLocal } from "../../util/geom";
+import { MeshBuilder } from "../../util/mesh";
+import { plateBands } from "./finish";
+import { toLocal, toWorld } from "../../util/geom";
 import { mulberry32 } from "../../util/rng";
-import { alley, covers, gate, NORTH, STEP_IN } from "./plan";
+import { alley, covers, gate, level, NORTH, STEP_IN } from "./plan";
 
 type Surface = Mesh<Mesh["geometry"], MeshStandardMaterial>;
 
@@ -13,7 +15,17 @@ export function alleySurfaces(group: Group) {
   firedClay(mesh("lane"));
   aggregate(mesh("gravel"), mesh("dark-margin"));
   ironCovers(mesh("covers"));
-  mesh("notices").material.map = plates();
+  const signs = mesh("notices"), faces = new MeshBuilder();
+  const at = (c: number, t: number): [number, number, number] => {
+    const [x, z] = toWorld(alley, -gate.half - 0.012, c);
+    return [x, level(0) + 1.12 + t * 0.6, z];
+  };
+  for (const [a, b] of plateBands)
+    faces.quadUV(at(1.85, a), at(2.15, a), at(2.15, b), at(1.85, b), [0, a], [1, a], [1, b], [0, b]);
+  signs.geometry.dispose();
+  signs.geometry = faces.build();
+  signs.material.map?.dispose();
+  signs.material.map = plates();
 }
 
 // IMG_3164–66. Keep the original eight-cell kit canvas. The dark pools of
