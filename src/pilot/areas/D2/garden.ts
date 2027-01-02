@@ -70,7 +70,7 @@ export function addDaliGarden(parent: Group, m: Mats, terrain: Ground) {
     ["lime", lime, m.painted],
     ["earth", soil, m.soil],
     ["lamp", iron, m.ironGreen],
-    ["glass", globe, m.lanternPane],
+    ["lamp-glass", globe, m.lanternPane],
     ["balcony", timber, m.timberDark],
     ["canopy", tiles, m.terracotta],
   ] as const;
@@ -516,11 +516,29 @@ export function addDaliGarden(parent: Group, m: Mats, terrain: Ground) {
   // raised turf. Keep the shaft, lantern and camera where they are.
   function foot(x: number, z: number) {
     const h = ground(x, z);
-    const p = (dy: number) => new Vector3(x, h + dy, z);
-    lime.box(x - 0.128, h - 0.1, z - 0.128, x + 0.128, h + 0.033, z + 0.128);
-    rod(iron, p(-0.09), p(0.045), 0.115, 0.106, 12);
-    rod(iron, p(0.045), p(0.22), 0.092, 0.082, 12);
-    rod(iron, p(0.22), p(0.25), 0.089, 0.058, 12);
+    // The steel post tapers and has a 49 mm collar. Sweep an annular
+    // boot with a clear bore, so no cap crosses the existing shaft.
+    const rings = [
+      [0.057, -0.08],
+      [0.115, -0.08],
+      [0.115, 0.046],
+      [0.092, 0.054],
+      [0.082, 0.219],
+      [0.089, 0.224],
+      [0.089, 0.236],
+      [0.065, 0.25],
+      [0.057, 0.25],
+      [0.057, -0.08],
+    ];
+    for (let i = 0; i < 12; i++) {
+      const v = (j: number, k: number): V3 => {
+        const a = (j * Math.PI) / 6,
+          [r, y] = rings[k];
+        return [x + r * Math.cos(a), h + y, z + r * Math.sin(a)];
+      };
+      for (let k = 1; k < rings.length; k++)
+        iron.quad(v(i, k - 1), v(i, k), v(i + 1, k), v(i + 1, k - 1));
+    }
   }
   // Preserve the three lower mounts. Return the foot around each
   // shaft where it passes through the new high side (IMG_2554).

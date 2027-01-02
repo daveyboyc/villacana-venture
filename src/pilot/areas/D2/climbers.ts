@@ -240,14 +240,21 @@ export function climbers(
   }
   // IMG_2269–70, 2554. The straight part of the mapped wire is at
   // r = -2.40. Train a deep hedge through it down to the plinth.
-  for (let s = 0.8; s < 47; s += 0.49) {
-    const [u, c] = station(...street(s, -2.67));
+  for (let s = 0.8; s < 47; s += 0.46) {
+    const [u, c] = station(...street(s, -2.69 + 0.034 * Math.sin(s * 3.4)));
     const y = grade(s);
-    for (let i = 0; i < 3; i++)
-      mound(
-        new Vector3(c, y + 0.64 + i * 0.48 + rng() * 0.11, -u),
-        new Vector3(0.568, 0.55 + rng() * 0.22, 0.568),
-      );
+    // A single tall core keeps the side continuous. Stagger leading
+    // sprays and clip the crown above the line of the fence.
+    mound(
+      new Vector3(c, y + 1.01, -u),
+      new Vector3(0.596, 1.05 + 0.16 * rng(), 0.596),
+    );
+    const [a, b] = station(...street(s + 0.22, -2.52));
+    const t = 0.58 + 0.87 * rng();
+    mound(
+      new Vector3(b, y + t, -a),
+      new Vector3(0.338, 0.31 + 0.18 * rng(), 0.329),
+    );
   }
 
   // IMG_2473 and 3082–84. At the two inherited roots, continue the
@@ -326,6 +333,9 @@ export function climbers(
   }
   const stemsBase = new Mesh(trunks.build(), mats.bark);
   stemsBase.name = "D2-strelitzia-bases";
+  // The two woody footings share a batch. Each has its own 144 mm
+  // base radius, distinct from the soft leaf spread above it.
+  stemsBase.userData.footprintRadius = 0.144;
   stemsBase.userData.walkSolid = true;
   stemsBase.castShadow = stemsBase.receiveShadow = true;
   group.add(stemsBase);
