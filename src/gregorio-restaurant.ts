@@ -474,7 +474,7 @@ export function addGregorioRestaurant(scene: THREE.Scene, plant = addSprites): v
     pulls.finish(seWall, "gregorio-door-hardware");
   }
 
-  // Inferred coir runner on the tile, flush under the closed timber doors.
+  // Inferred coir runner on the tile in front of the closed timber doors.
   // Keep the sill itself clear. The weave, binding and proportions are
   // estimates, as in the Elena threshold references, without a house motif.
   const mat = document.createElement("canvas");
@@ -498,11 +498,14 @@ export function addGregorioRestaurant(scene: THREE.Scene, plant = addSprites): v
   const weave = new THREE.CanvasTexture(mat);
   weave.anisotropy = 8;
   weave.colorSpace = THREE.SRGBColorSpace;
-  const runner = new THREE.Mesh(new THREE.PlaneGeometry(1.77,0.665),
-    new THREE.MeshStandardMaterial({map:weave,roughness:1}));
+  // Show the binding on all four sides. The 14 mm pile rests directly
+  // on the slab and stays well below the existing 72 mm stone threshold.
+  const binding = standardMaterial({ color: 0x43362d, roughness: 1 });
+  const pile = new THREE.MeshStandardMaterial({ map: weave, roughness: 1 });
+  const runner = new THREE.Mesh(new THREE.BoxGeometry(1.77, 0.014, 0.665),
+    [binding, binding, pile, binding, binding, binding]);
   runner.name = "gregorio-door-mat";
-  runner.rotation.x = -Math.PI/2;
-  runner.position.set(door.u,0.005,0.755);
+  runner.position.set(door.u, 0.007, 0.755);
   runner.userData.confidence = "inferred";
   runner.receiveShadow = true;
   seWall.add(runner);
