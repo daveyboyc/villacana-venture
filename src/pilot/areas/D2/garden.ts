@@ -449,19 +449,23 @@ export function addDaliGarden(parent: Group, m: Mats, terrain: Ground) {
   // post on it, leaving the second fitting at the sign untouched.
   const [uLight, xLight] = station(...at(2.2, -3.35));
   const yLight = ground(xLight, -uLight);
-  const post = (b: MeshBuilder, width: number, lo: number, hi: number) =>
-    b.obox(
-      xLight,
-      -uLight,
-      station(...at(1, 0))[1] - station(...at(0, 0))[1],
-      -scale,
-      width,
-      width,
-      yLight + lo,
-      yLight + hi,
+  // Close the underside of each piece. The glass is wider than the
+  // shaft and needs a full seat under its four corners.
+  function post(b: MeshBuilder, width: number, lo: number, hi: number) {
+    const r = width / 2;
+    const corner = (ds: number, dt: number): V3 => {
+      const [u, x] = station(...at(2.2 + ds, -3.35 + dt));
+      return [x, yLight + hi, -u];
+    };
+    slab(
+      b,
+      [corner(-r, -r), corner(-r, r), corner(r, r), corner(r, -r)],
+      hi - lo,
     );
+  }
   post(iron, 0.278, -0.08, 0.055);
-  post(iron, 0.13, 0.055, 0.45);
+  post(iron, 0.13, 0.055, 0.43);
+  post(iron, 0.232, 0.43, 0.45);
   post(globe, 0.22, 0.45, 0.652);
   post(black, 0.266, 0.652, 0.696);
 
