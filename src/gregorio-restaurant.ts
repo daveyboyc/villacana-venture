@@ -590,9 +590,11 @@ export function addGregorioRestaurant(scene: THREE.Scene, plant = addSprites): v
   for (const r of data.terrace.frontRamps) {
     const rw = r.to - r.from - pW * 0.4;
     const rc = (r.from + r.to) / 2;
-    const [wx, wz] = frame.toWorld(rc, -1.7);
-    const drop = Math.max(0.28, mainDatumY - (siteY(wx, wz) + 0.275));
-    const run = 1.85;
+    // Start flush at the slab face. Starting behind it left a vertical
+    // lip at both heads. Keep the original toes and bed into the crossfall.
+    const run = 1.85 - vEdge;
+    const toe = (u: number) => siteY(...frame.toWorld(u, -run)) + 0.275;
+    const drop = mainDatumY - Math.min(toe(rc-rw/2), toe(rc), toe(rc+rw/2)) + 0.01;
     const rampShape = new THREE.Shape();
     rampShape.moveTo(0, 0);
     rampShape.lineTo(run, -drop);
@@ -604,18 +606,18 @@ export function addGregorioRestaurant(scene: THREE.Scene, plant = addSprites): v
     rGeo.rotateY(-Math.PI / 2);
     const rMesh = new THREE.Mesh(rGeo, rampMat);
     rMesh.name = "gregorio-terrace-ramp";
-    rMesh.position.set(rc, -0.01, -vEdge);
+    rMesh.position.set(rc, 0, 0);
     rMesh.castShadow = rMesh.receiveShadow = true;
     local.add(rMesh);
     const lips = new Details();
     const pitch = Math.atan2(drop, run);
     for (const side of [-1, 1]) {
       const x = rc + side * (rw / 2 - 0.055);
-      lips.box([0.11, 0.15, Math.hypot(run, drop)], [x, -drop / 2 - 0.012, run / 2 - vEdge], 0xf7eee0, pitch);
-      lips.box([0.12, 0.16, 0.14], [x, -drop - 0.04, run - vEdge], 0xe1d2bb);
+      lips.box([0.11, 0.15, Math.hypot(run, drop)], [x, -drop / 2 - 0.012, run / 2], 0xf7eee0, pitch);
+      lips.box([0.12, 0.16, 0.14], [x, -drop - 0.04, run], 0xe1d2bb);
     }
     for (let i = 1; i <= 8; i++)
-      lips.box([rw - 0.22, 0.009, 0.033], [rc, -drop * i / 9 - 0.007, run * i / 9 - vEdge], 0x938776, pitch);
+      lips.box([rw - 0.22, 0.009, 0.033], [rc, -drop * i / 9 + 0.002, run * i / 9], 0x938776, pitch);
     lips.box([rw - 0.22, 0.045, 0.12], [rc, -0.017, 0.035], 0xf2e4cf);
     lips.finish(local, "gregorio-ramp-nosing");
   }

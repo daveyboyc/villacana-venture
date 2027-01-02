@@ -1,4 +1,5 @@
 import { BufferGeometry, Float32BufferAttribute, BoxGeometry, DoubleSide, EdgesGeometry, Group, MeshStandardMaterial, type Material, PlaneGeometry, InstancedMesh, Line, Matrix4, Mesh, Raycaster, Scene, Texture, Vector3, type Object3D } from "three";
+import { indexGregorio } from "./gregorioAccess";
 import { paving, matchAsphalt } from "./gregorioPaving";
 import { gardenAndFittings } from "./gregorioGarden";
 import { addGregorioRestaurant } from "../../gregorio-restaurant";
@@ -427,7 +428,7 @@ function mounts(group: Group) {
 }
 
 // Exterior context across Loira. Stay in Base metres until north-lanes-outdoors
-// applies its offset. No new walking floor, entry point or access exception.
+// applies its offset. Index only the mounted public approach and dining floors.
 export async function addGregorio(stage: Scene, shared: Set<object>, terrain: Object3D[], existing: number[][], solids: P2[][], terrainY: (x: number, z: number) => number) {
   const site = new Scene();
   const plants = new Map<SpriteKind, SpritePlacement[]>();
@@ -495,6 +496,7 @@ export async function addGregorio(stage: Scene, shared: Set<object>, terrain: Ob
   const shoulder = luzShoulder(road, margin, grade);
   group.add(margin, shoulder, closeEdges([...floors, margin]));
   for (const surface of [road, margin, shoulder]) fitTransitions(surface, grade);
+  indexGregorio(group, terrainY);
   paving(group, floors[0], road);
   gardenAndFittings(group, floors);
   const ray = new Raycaster();

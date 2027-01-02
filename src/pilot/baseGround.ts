@@ -1,3 +1,4 @@
+import { gregorioAccess } from "./coverage/gregorioAccess";
 import { silviaProfile } from "./coverage/silvia";
 import { northLaneHeight } from "./coverage/northLane";
 import { passageGrade } from "./coverage/passages";
@@ -103,7 +104,12 @@ export async function extendGround(id: RegionId, world: Build) {
   // Only permanent meshes belong in the static index. The region loader
   // owns its live solid rings across leave, remount and rollback.
   const clearScene = drawnClearance(world.group, (x, z) => world.terrainY!(x, z));
-  const permitted = (x: number, z: number) => insideBoundary(x, z) && !world.base?.blocked(x, z);
+  // The December limit remains the drape datum. Only extend beyond it
+  // where the mounted Gregorio exterior supplies a public walking floor.
+  const gregorio = (x: number, z: number) => id === "elena" && x < -115 && z < -68 &&
+    world.base?.has("north-lanes-outdoors") && !insideBoundary(x,z) ? gregorioAccess(x,z,world.terrainY!) : undefined;
+  const permitted = (x: number, z: number) =>
+    (insideBoundary(x,z) || gregorio(x,z) !== undefined) && !world.base?.blocked(x,z);
   const own = world.walkable, originalY = world.groundY;
   const authored = (x: number, z: number) => own(x, z) || onJoin(id, x, z);
   // A rejected point on an authored floor is a collision, not missing ground.
@@ -150,7 +156,7 @@ export async function extendGround(id: RegionId, world: Build) {
     }
     return y;
   };
-  world.groundY = (x, z) => world.onBase!(x, z) ? world.terrainY!(x, z) : originalY(x, z);
+  world.groundY = (x, z) => world.onBase!(x, z) ? gregorio(x,z) ?? world.terrainY!(x, z) : originalY(x, z);
   // Bind terrain before mounting so inherited floors sample the same
   // levels on first entry and on every subsequent region transition.
   await world.base?.mount();
