@@ -1,3 +1,5 @@
+import restaurant from "../../../data/gregorio_restaurant.json";
+import { centroid } from "../../geom";
 import boundary from "../../../data/walkable_boundary.json";
 import data from "../../../data/gregorio_surroundings.json";
 import { siteY } from "../../terrain";
@@ -32,7 +34,12 @@ function covered(x: number, z: number) {
   return pointInPoly(x,z,cover) || pointInPoly(x,z,NORTH_ENTRANCE_RING);
 }
 
+const deck = restaurant.terrace.ring as P2[];
+const deckEdge = [...deck, deck[0]];
+const hall = centroid(restaurant.mainBuilding.ring as P2[]);
+const slabY = siteY(hall.x,hall.z) + restaurant.mainBuilding.floorOffset + B0_OFFSET;
 const rings = [
+  deck,
   data.drivewayForecourt.ring as P2[],
   data.swRaisedLawn.ring as P2[],
   data.neLawnIsland.ring as P2[],
@@ -66,5 +73,8 @@ export function gregorioFloor(x: number, z: number) {
   // groundPatch subtracts 120 mm before its normal 35 mm visual offset.
   // Start flush with the fallback grade. Never lower a public vertex.
   const cap = B0_OFFSET + 0.27;
-  return siteY(x,z) + cap + (0.06 + 0.12 - cap) * Math.max(0, 1 - distance / 2.5);
+  const backing = siteY(x,z) + cap + (0.06 + 0.12 - cap) * Math.max(0, 1 - distance / 2.5);
+  // The survey rises behind the terrace. A one-metre backing triangle
+  // can protrude through the flat slab even with every foot on the deck.
+  return pointInPoly(x,z,deck) || distToPolyline(x,z,deckEdge) <= guard ? Math.min(slabY,backing) : backing;
 }

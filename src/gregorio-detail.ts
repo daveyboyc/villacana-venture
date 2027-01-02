@@ -1,4 +1,5 @@
 import * as T from "three";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
 type XYZ = [number, number, number];
@@ -52,12 +53,17 @@ export function pierLantern(parent: T.Object3D, name: string, at: XYZ) {
   d.box([0.15, 0.022, 0.15], [0, 0.095, 0], iron);
   const square = (top: number, base: number, height: number, y: number) =>
     new T.CylinderGeometry(top, base, height, 4).rotateY(Math.PI / 4).translate(0, y, 0);
-  d.put(square(0.134, 0.093, 0.214, 0.21), 0xffefd0);
+  // Opaque, warm lower panes with a lighter bevel under the cap.
+  d.put(square(0.103, 0.093, 0.049, 0.127), 0xe0cca8);
+  d.put(square(0.134, 0.103, 0.166, 0.234), 0xffefd0);
+  d.put(square(0.109, 0.107, 0.009, 0.153), 0x71624c);
   for (const i of [-1, 1]) for (const j of [-1, 1])
     d.rod([i * 0.066, 0.1, j * 0.066], [i * 0.096, 0.32, j * 0.096], 0.012, iron);
   d.box([0.24, 0.023, 0.24], [0, 0.324, 0], iron);
   d.put(square(0.032, 0.17, 0.08, 0.375), iron);
-  d.put(new T.SphereGeometry(0.03, 8, 5).translate(0, 0.43, 0), iron);
+  d.rod([0, 0.41, 0], [0, 0.437, 0], 0.029, 0x524734);
+  d.rod([0, 0.428, 0], [0, 0.44, 0], 0.038, iron);
+  d.put(new T.SphereGeometry(0.023, 8, 5).translate(0, 0.449, 0), iron);
   d.finish(parent, name).position.set(...at);
 }
 
@@ -76,6 +82,9 @@ export function roofTrim(parent: T.Group, roof: T.BufferGeometry) {
       g.translate(s, h, z).rotateY(yaw).translate(a.x, a.y, a.z);
     d.put(at(new T.BoxGeometry(width, 0.075, 0.82), width / 2, -0.065, -0.425), 0xf8f3e6);
     d.put(at(new T.BoxGeometry(width, 0.038, 0.13), width / 2, -0.112, -0.078), 0xd9ceb5);
+    // Recess the drip line inside the fascia and bed the turned tile ends.
+    d.put(at(new T.BoxGeometry(width, 0.041, 0.115), width / 2, -0.016, -0.078), 0xb08669);
+    d.put(at(new T.BoxGeometry(width, 0.026, 0.042), width / 2, -0.111, -0.176), 0xa38e79);
     const n = Math.round(width / 0.202);
     for (let k = 0; k < n; k++) {
       const s = (k + 0.5) * width / n;
@@ -96,16 +105,19 @@ export function roofTrim(parent: T.Group, roof: T.BufferGeometry) {
 }
 
 export function chairFrame(parent: T.Group) {
-  const d = new Details(), tan = 0xc9b391;
+  const d = new Details(), tan = 0xdac6a5;
+  d.put(new RoundedBoxGeometry(0.44, 0.05, 0.44, 1, 0.016).translate(0, 0.45, 0), 0xe6d9be);
+  d.box([0.426, 0.037, 0.03], [0, 0.49, -0.184], tan, -0.12);
   for (const x of [-0.198, 0.198]) {
     for (const z of [-1, 1])
       d.rod([x, 0, z * 0.214], [x, 0.45, z * 0.17], 0.017, tan, 0.028);
-    d.box([0.042, 0.037, 0.43], [x, 0.634, 0], tan);
+    d.put(new RoundedBoxGeometry(0.042, 0.037, 0.43, 1, 0.012).translate(x, 0.634, 0), tan);
     d.box([0.036, 0.18, 0.042], [x, 0.545, 0.17], tan);
     d.box([0.042, 0.44, 0.042], [x, 0.665, -0.207], tan, -0.12);
   }
   for (let i = -3; i <= 3; i++)
     d.box([0.034, 0.36, 0.021], [i * 0.052, 0.656, -0.202], tan, -0.12);
-  d.box([0.434, 0.07, 0.04], [0, 0.86, -0.23], tan, -0.12);
+  d.put(new RoundedBoxGeometry(0.434, 0.07, 0.04, 1, 0.016)
+    .rotateX(-0.12).translate(0, 0.86, -0.23), tan);
   d.finish(parent, "gregorio-chair");
 }

@@ -1,6 +1,8 @@
 import { BufferGeometry, Float32BufferAttribute, BoxGeometry, DoubleSide, EdgesGeometry, Group, MeshStandardMaterial, type Material, PlaneGeometry, InstancedMesh, Line, Matrix4, Mesh, Raycaster, Scene, Texture, Vector3, type Object3D } from "three";
+import { indexGregorio } from "./gregorioAccess";
 import { paving, matchAsphalt } from "./gregorioPaving";
-import { gardenAndFittings } from "./gregorioGarden";
+import { palmBark } from "../../gregorio-finishes";
+import { dressCrowns, gardenAndFittings } from "./gregorioGarden";
 import { addGregorioRestaurant } from "../../gregorio-restaurant";
 import { addGregorioSurroundings } from "../../gregorio-surroundings";
 import { plantModel, plantYaw, type SpriteKind, type SpritePlacement } from "../../sprites";
@@ -362,6 +364,34 @@ function fitTransitions(mesh: Mesh, grade: (x: number, z: number) => number) {
   original.dispose();
 }
 
+// IMG_3130 and the Loira approach show asphalt beyond the sett header.
+// Limit the inferred apron to the width of this driveway. Follow the
+// walking datum, feathering the three free edges into the aerial backing.
+function loiraApron(road: Mesh, grade: (x: number, z: number) => number) {
+  const [a,b] = data.drivewayForecourt.ring;
+  const length = Math.hypot(b[0]-a[0], b[1]-a[1]);
+  const across = 48, rows = 18;
+  const grid = new PlaneGeometry(1,1,across,rows);
+  const { position, uv } = grid.attributes;
+  for (let i=0; i<position.count; i++) {
+    const u = (i % (across+1))/across;
+    const t = Math.floor(i/(across+1))/rows;
+    const depth = t * 2.7 - 0.03;
+    const x = lerp(a[0],b[0],u) - depth*(b[1]-a[1])/length;
+    const z = lerp(a[1],b[1],u) + depth*(b[0]-a[0])/length;
+    const rim = Math.min(u*length,(1-u)*length,(1-t)*2.7);
+    const inset = 0.012 + 0.043 * Math.max(0,1-rim/0.35);
+    position.setXYZ(i,x,grade(x,z)-B0_OFFSET-inset,z);
+    uv.setXY(i,x,z);
+  }
+  grid.computeVertexNormals();
+  const mesh = new Mesh(grid,road.material);
+  mesh.name = "gregorio-loira-apron";
+  mesh.userData = { confidence: "inferred", referenceSurface: true, noBatch: true };
+  mesh.receiveShadow = true;
+  return mesh;
+}
+
 // Base draws the driveway beside raised Loira asphalt. X3 drops its terrain
 // under roads. Close the exposed section along the actual draped edges
 // without extending the paving or moving the walking surface.
@@ -395,7 +425,7 @@ function closeEdges(floors: Mesh[]) {
 // The two painted planes stand 25 mm proud of the white frieze. Fill
 // behind them and return the lower edge, keeping Base's exact face planes.
 // These sections and the hardware brackets are inferred, not surveyed.
-function mounts(group: Group) {
+function mounts(group: Group, terrainY: (x: number, z: number) => number) {
   const white = new MeshStandardMaterial({ color: "#f4f2ec" });
   for (const name of ["gregorio-sign-se", "gregorio-sign-ne"]) {
     const face = group.getObjectByName(name) as Mesh<PlaneGeometry>;
@@ -410,6 +440,28 @@ function mounts(group: Group) {
       face.parent!.add(part);
     }
   }
+
+  // Gallery entrance. The white drainage facing belongs to the existing
+  // stone return, inside its coping. The Loira backing covers much of the
+  // first course here. Follow the visible grade along the toe in Base metres.
+  const ep = data.entrancePier;
+  const pier = group.getObjectByName(ep.id)!;
+  const run = Math.hypot(ep.returnTo[0] - ep.at[0], ep.returnTo[1] - ep.at[1]);
+  const start = ep.size / 2;
+  const shoe = new BoxGeometry(run - start, 0.32, 0.029);
+  const vertices = shoe.attributes.position;
+  for (let i = 0; i < vertices.count; i++) {
+    const x = vertices.getX(i) + (run + start) / 2;
+    const foot = new Vector3(x, 0, 0.181).applyMatrix4(pier.matrixWorld);
+    const y = terrainY(foot.x, foot.z) - B0_OFFSET - foot.y;
+    vertices.setXYZ(i, x, y + vertices.getY(i), 0.181 + vertices.getZ(i));
+  }
+  shoe.computeVertexNormals();
+  const facing = new Mesh(shoe, white);
+  facing.name = "gregorio-drain-return";
+  facing.userData.confidence = "inferred";
+  facing.receiveShadow = true;
+  pier.add(facing);
 
   const { id, pivot, rest } = data.calleDeLaLuz.barrier;
   const arm = group.getObjectByName(id)!;
@@ -427,7 +479,7 @@ function mounts(group: Group) {
 }
 
 // Exterior context across Loira. Stay in Base metres until north-lanes-outdoors
-// applies its offset. No new walking floor, entry point or access exception.
+// applies its offset. Index only the mounted public approach and dining floors.
 export async function addGregorio(stage: Scene, shared: Set<object>, terrain: Object3D[], existing: number[][], solids: P2[][], terrainY: (x: number, z: number) => number) {
   const site = new Scene();
   const plants = new Map<SpriteKind, SpritePlacement[]>();
@@ -442,7 +494,7 @@ export async function addGregorio(stage: Scene, shared: Set<object>, terrain: Ob
   group.name = "gregorio-exterior";
   group.add(...site.children);
   group.updateMatrixWorld(true);
-  mounts(group);
+  mounts(group, terrainY);
   // The sign's small camper arrow projects past the plinth on the Loira
   // side. Block the actual oriented parts, leaving the space between free.
   const sign = group.getObjectByName(data.monumentSign.id)!;
@@ -493,8 +545,10 @@ export async function addGregorio(stage: Scene, shared: Set<object>, terrain: Ob
   const road = floors[3] as Mesh<PlaneGeometry>;
   const margin = luzMargin(road, grade);
   const shoulder = luzShoulder(road, margin, grade);
-  group.add(margin, shoulder, closeEdges([...floors, margin]));
+  const apron = loiraApron(road, grade);
+  group.add(margin, shoulder, apron, closeEdges([...floors, margin, apron]));
   for (const surface of [road, margin, shoulder]) fitTransitions(surface, grade);
+  indexGregorio(group, terrainY);
   paving(group, floors[0], road);
   gardenAndFittings(group, floors);
   const ray = new Raycaster();
@@ -516,12 +570,15 @@ export async function addGregorio(stage: Scene, shared: Set<object>, terrain: Ob
       if (!(o instanceof Mesh)) return;
       shared.add(o.geometry);
       const mesh = new InstancedMesh(o.geometry, o.material, rows.length);
+      if (kind === "palm" && o.material.name === "palm-trunk") palmBark(mesh);
       mesh.name = "plant:" + kind;
       mesh.userData.confidence = "estimated";
       poses.forEach((m,j) => mesh.setMatrixAt(j, new Matrix4().multiplyMatrices(m,o.matrixWorld)));
       group.add(mesh);
     });
   }
+
+  dressCrowns(group, stage);
 
   // Skip the Inspect outline. Preserve extrusion groups intact (a partial
   // material batch would double-draw shared stone walls alongside the roofs).

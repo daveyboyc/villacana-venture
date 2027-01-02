@@ -1,5 +1,7 @@
+import { aggregate, coursedBox, glazing, grain, stoneFinish } from "./gregorio-finishes";
 import { Details, chairFrame, pierLantern, roofTrim } from "./gregorio-detail";
 import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import data from "../data/gregorio_restaurant.json";
 import { centroid } from "./geom";
 import { photoMetres, photoTexture, plasterMaterial, standardMaterial } from "./materials";
@@ -38,48 +40,6 @@ function buildingFrame() {
   return { origin, frontWidth, ux, uz, vx, vz, yaw, toWorld, toUV };
 }
 
-/** Warm irregular Andalusian fieldstone cladding (site_banner.jpg, site_secundaria.jpg). */
-function fieldstoneTexture(): THREE.CanvasTexture {
-  const size = 512;
-  const canvas = document.createElement("canvas");
-  canvas.width = canvas.height = size;
-  const g = canvas.getContext("2d")!;
-  g.fillStyle = data.colors.mortar;
-  g.fillRect(0, 0, size, size);
-  const tones = [data.colors.stoneBase, data.colors.stoneLight, data.colors.stoneDark, "#d4c3a4", "#bfa782", "#cbb48e"];
-  const rows = 9;
-  const rowH = size / rows;
-  for (let r = 0; r < rows; r++) {
-    let x = -((r * 41) % 70);
-    let col = 0;
-    while (x < size + 20) {
-      const w = 52 + hash(r, col) * 58;
-      const h = rowH * (0.76 + hash(col + 13, r) * 0.24);
-      const y = r * rowH + (rowH - h) * 0.5;
-      g.fillStyle = tones[Math.floor(hash(r * 7 + col, col * 3) * tones.length)];
-      g.beginPath();
-      const j = (k: number) => (hash(r * 19 + col * 5, k) - 0.5) * 9;
-      g.moveTo(x + 4 + j(1), y + 3 + j(2));
-      g.lineTo(x + w - 4 + j(3), y + 3 + j(4));
-      g.lineTo(x + w - 3 + j(5), y + h - 3 + j(6));
-      g.lineTo(x + 3 + j(7), y + h - 3 + j(8));
-      g.closePath();
-      g.fill();
-      g.strokeStyle = "rgba(92,76,56,0.22)";
-      g.lineWidth = 2;
-      g.stroke();
-      x += w + 3;
-      col++;
-    }
-  }
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.setScalar(1 / 2.6);
-  tex.anisotropy = 8;
-  return tex;
-}
-
 /** Rustic reddish-brown brick texture for pilasters, arch surrounds and terrace piers. */
 function brickTexture(): THREE.CanvasTexture {
   const size = 256;
@@ -98,6 +58,7 @@ function brickTexture(): THREE.CanvasTexture {
       g.fillRect(c * cw + off + 2, r * rh + 2, cw - 4, rh - 4);
     }
   }
+  grain(g, 28);
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
@@ -119,7 +80,11 @@ function terraceTileTexture(): THREE.CanvasTexture {
   for (let r = 0; r < 4; r++) {
     for (let c = 0; c < 4; c++) {
       g.fillStyle = tones[(r * 3 + c * 5) % tones.length];
-      g.fillRect(c * unit + 2, r * unit + 2, unit - 4, unit - 4);
+      g.fillRect(c * unit + 1, r * unit + 1, unit - 2, unit - 2);
+      g.fillStyle = "#ffe4bf48";
+      g.fillRect(c * unit + 2, r * unit + 1, unit - 4, 1);
+      g.fillStyle = "#481d183f";
+      g.fillRect(c * unit + 2, (r+1) * unit - 2, unit - 4, 1);
     }
   }
   // Small white square diamond insets at tile corners (site_terraza.jpg).
@@ -137,6 +102,7 @@ function terraceTileTexture(): THREE.CanvasTexture {
       g.fill();
     }
   }
+  grain(g, 28);
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
@@ -157,7 +123,7 @@ function signBandTexture(text: string): THREE.CanvasTexture {
   g.lineWidth = 6;
   g.strokeRect(8, 8, 1008, 112);
   g.fillStyle = data.colors.signText;
-  g.font = "700 62px Georgia, serif";
+  g.font = "700 82px Georgia, serif";
   g.textAlign = "center";
   g.textBaseline = "middle";
   g.fillText(text, 512, 66, 968);
@@ -234,7 +200,7 @@ function archedWindow(
   brickMesh.castShadow = brickMesh.receiveShadow = true;
   g.add(brickMesh);
 
-  const sill = new THREE.Mesh(new THREE.BoxGeometry(width + border * 2 + 0.08, 0.085, 0.37), brickMat);
+  const sill = new THREE.Mesh(coursedBox(width + border * 2 + 0.08, 0.085, 0.37), brickMat);
   sill.position.set(0, 0.02, 0.135);
   sill.castShadow = sill.receiveShadow = true;
   g.add(sill);
@@ -244,6 +210,9 @@ function archedWindow(
 
   const innerR = Math.max(0.12, radius - 0.07);
   const glassMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(archShape(innerR, innerR, 0.11), { depth: 0.02, bevelEnabled: false, curveSegments: 16 }), glassMat);
+  const { uv, position } = glassMesh.geometry.attributes;
+  for (let i = 0; i < uv.count; i++)
+    uv.setXY(i, 0.5 + position.getX(i) / (2 * innerR), (position.getY(i) - 0.11) / (straight + innerR - 0.11));
   glassMesh.position.z = 0.065;
   g.add(glassMesh);
 
@@ -270,7 +239,8 @@ function archedWindow(
 }
 
 function putBox(parent: THREE.Object3D, w: number, h: number, d: number, x: number, y: number, z: number, mat: THREE.Material, name?: string): THREE.Mesh {
-  const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+  const courses = mat instanceof THREE.MeshStandardMaterial && mat.map && mat.map.repeat.x < 1;
+  const mesh = new THREE.Mesh(courses ? coursedBox(w, h, d) : new THREE.BoxGeometry(w, h, d), mat);
   if (name) mesh.name = name;
   mesh.position.set(x, y, z);
   mesh.castShadow = mesh.receiveShadow = true;
@@ -300,7 +270,7 @@ export function addGregorioRestaurant(scene: THREE.Scene, plant = addSprites): v
   const mainDatumY = siteY(mainCenter.x, mainCenter.z) + data.mainBuilding.floorOffset;
 
   // Materials (all opaque, reusing src/materials.ts where appropriate).
-  const stoneTex = fieldstoneTexture();
+  const stoneTex = stoneFinish(true);
   const stoneWallMat = new THREE.MeshStandardMaterial({ map: stoneTex, roughness: 0.94 });
   const brickTex = brickTexture();
   const brickMat = new THREE.MeshStandardMaterial({ map: brickTex, roughness: 0.9 });
@@ -309,8 +279,10 @@ export function addGregorioRestaurant(scene: THREE.Scene, plant = addSprites): v
   const awningMat = standardMaterial({ color: data.colors.awning, roughness: 0.85 });
   const balustradeMat = plasterMaterial(data.colors.balustrade);
   const frameMat = standardMaterial({ color: data.colors.frame, roughness: 0.65 });
-  const glassMat = standardMaterial({ color: data.colors.glass, roughness: 0.14, metalness: 0.35 });
-  const rampMat = standardMaterial({ color: data.colors.ramp, roughness: 0.92 });
+  const glassMat = new THREE.MeshStandardMaterial({ map: glazing(), roughness: 0.24, metalness: 0.08 });
+  const rampMat = new THREE.MeshStandardMaterial({
+    color: data.colors.ramp, map: aggregate(), roughness: 0.92,
+  });
   const terraceTileMat = new THREE.MeshStandardMaterial({ map: terraceTileTexture(), roughness: 0.88 });
 
   const tileMap = photoTexture("roof-tiles").clone();
@@ -341,6 +313,14 @@ export function addGregorioRestaurant(scene: THREE.Scene, plant = addSprites): v
   // 2. Extruded open-air raised terrace slab on exact Catastro SE terraceRing, flush with mainDatumY.
   const terraceGeo = new THREE.ExtrudeGeometry(shapeOf(terraceRing), { depth: data.terrace.slabThickness, bevelEnabled: false });
   terraceGeo.rotateX(-Math.PI / 2);
+  // Align the tile grid to the straight dining edge. Never rotate the
+  // retaining face UVs or change the slab or its extrusion groups.
+  const { position: pos, normal, uv } = terraceGeo.attributes;
+  for (let i = 0; i < pos.count; i++) {
+    if (normal.getY(i) < 0.99) continue;
+    const [u, v] = frame.toUV([pos.getX(i), pos.getZ(i)]);
+    uv.setXY(i, u, v);
+  }
   const terraceMesh = new THREE.Mesh(terraceGeo, [terraceTileMat, stoneWallMat]);
   terraceMesh.name = "gregorio-terrace-slab";
   terraceMesh.position.y = mainDatumY - data.terrace.slabThickness;
@@ -465,12 +445,70 @@ export function addGregorioRestaurant(scene: THREE.Scene, plant = addSprites): v
   putBox(seWall, door.width + 0.32, 0.16, 0.32, door.u, door.height + 0.08, 0.15, brickMat, "gregorio-door-surround");
   putBox(seWall, door.width, door.height, 0.08, door.u, door.height / 2, 0.04, frameMat, "gregorio-door-frame");
   putBox(seWall, door.width, 0.072, 0.41, door.u, 0.036, 0.205, rampMat);
+  const tread = new Details();
+  tread.box([door.width, 0.018, 0.042], [door.u, 0.069, 0.391], 0xd9bd99);
+  for (const z of [0.275, 0.312, 0.349])
+    tread.box([door.width, 0.006, 0.014], [door.u, 0.073, z], 0x816951);
+  tread.finish(seWall, "gregorio-sill");
   for (const sign of [-1, 1]) {
     const x = door.u + sign * door.width / 4;
     putBox(seWall, door.width / 2 - 0.13, door.height - 0.35, 0.024, x, door.height / 2 + 0.09, 0.084, glassMat, "gregorio-door-glass");
     for (const y of [0.37, 1.93]) putBox(seWall, door.width / 2, 0.064, 0.055, x, y, 0.103, frameMat);
-    putBox(seWall, 0.036, 0.34, 0.072, door.u + sign * 0.085, 1.07, 0.128, brickCapMat);
+    const pulls = new Details(), stile = door.u + sign * 0.085;
+    for (const y of [0.925, 1.215]) {
+      pulls.box([0.052, 0.078, 0.02], [stile, y, 0.10], 0x644831);
+      pulls.rod([stile, y, 0.10], [stile, y, 0.19], 0.018, 0xc8a072);
+    }
+    pulls.rod([stile, 0.88, 0.19], [stile, 1.26, 0.19], 0.019, 0xc39a63);
+    pulls.box([door.width / 2 - 0.13, 0.21, 0.04], [x, 0.22, 0.096], 0x503628);
+    pulls.box([door.width / 2 - 0.20, 0.13, 0.02], [x, 0.22, 0.12], 0x674633);
+    // Small rebates, corner fixings and the bead between timber and glass.
+    for (const hand of [-1,1]) {
+      const edge = x + hand*(door.width/4-0.064);
+      pulls.box([0.017,1.51,0.019], [edge,1.15,0.101], 0x76573c);
+      for (const y of [0.925,1.215])
+        pulls.rod([stile,y+hand*0.029,0.108], [stile,y+hand*0.029,0.114], 0.005, 0xe4c380);
+    }
+    for (const y of [0.396,1.905])
+      pulls.box([door.width/2-0.12,0.015,0.014], [x,y,0.104], 0x806041);
+    pulls.finish(seWall, "gregorio-door-hardware");
   }
+
+  // Inferred coir runner on the tile in front of the closed timber doors.
+  // Keep the sill itself clear. The weave, binding and proportions are
+  // estimates, as in the Elena threshold references, without a house motif.
+  const mat = document.createElement("canvas");
+  mat.width = 512;
+  mat.height = 192;
+  const ctx = mat.getContext("2d")!;
+  ctx.fillStyle = "#43362d";
+  ctx.fillRect(0,0,512,192);
+  ctx.fillStyle = "#b38a5d";
+  ctx.fillRect(8,8,496,176);
+  for (let row = 0; row < 43; row++) {
+    for (let col = 0; col < 98; col++) {
+      ctx.fillStyle = hash(row,col) > 0.5 ? "#775438" : "#d3b383";
+      ctx.fillRect(10+col*5+(row%2)*2,10+row*4,3,2);
+    }
+  }
+  ctx.strokeStyle = "#553b29";
+  ctx.lineWidth = 5;
+  ctx.strokeRect(24,24,464,144);
+  grain(ctx,70);
+  const weave = new THREE.CanvasTexture(mat);
+  weave.anisotropy = 8;
+  weave.colorSpace = THREE.SRGBColorSpace;
+  // Show the binding on all four sides. The 14 mm pile rests directly
+  // on the slab and stays well below the existing 72 mm stone threshold.
+  const binding = standardMaterial({ color: 0x43362d, roughness: 1 });
+  const pile = new THREE.MeshStandardMaterial({ map: weave, roughness: 1 });
+  const runner = new THREE.Mesh(new THREE.BoxGeometry(1.77, 0.014, 0.665),
+    [binding, binding, pile, binding, binding, binding]);
+  runner.name = "gregorio-door-mat";
+  runner.position.set(door.u, 0.007, 0.755);
+  runner.userData.confidence = "inferred";
+  runner.receiveShadow = true;
+  seWall.add(runner);
 
   // Symmetrical flanking narrow and wide arched windows.
   for (const w of [...data.frontFacade.narrowArches, ...data.frontFacade.wideArches]) {
@@ -504,6 +542,21 @@ export function addGregorioRestaurant(scene: THREE.Scene, plant = addSprites): v
     }
     ribs.rod([-awW / 2, -0.32, 1.45], [awW / 2, -0.32, 1.45], 0.042, 0x9f978b);
     ribs.box([awW, 0.026, 0.05], [0, -0.54, 1.47], 0xc8b790);
+    // Continuous hem, roller ends, and pinned knee joints viewed from
+    // under the canvas. The metal fittings are an inferred mechanism.
+    ribs.rod([-awW / 2, -0.004, 0.09], [awW / 2, -0.004, 0.09], 0.079, 0xc8bfae);
+    for (const side of [-1, 1]) {
+      const elbow = side * (awW / 2 - 0.5);
+      ribs.rod([elbow, -0.263, 0.75], [elbow, -0.183, 0.75], 0.048, 0x6a6258);
+      ribs.box([0.054, 0.096, 0.079], [side * (awW / 2 - 0.12), -0.327, 1.45], 0x736655);
+      ribs.box([0.04, 0.072, data.terrace.awningDepth], [side * (awW / 2 - 0.02), -0.148, 0.765], 0xd8cbb4, 0.22);
+    }
+    // Stitched valance follows the five panels above. The projecting
+    // welt hides the joint between fabric and the lower roller.
+    for (const y of [-0.346,-0.51])
+      ribs.rod([-awW/2,y,1.49], [awW/2,y,1.49], 0.009, 0xb0956e);
+    for (let i=1; i<5; i++)
+      ribs.box([0.009,0.18,0.006], [awW*(i/5-0.5),-0.43,1.49], 0xd9cdb7);
     ribs.finish(ag, "gregorio-awning-arms");
     // Straight hanging front valance
     putBox(ag, awW, 0.26, 0.04, 0, -0.42, data.terrace.awningDepth + 0.02, awningMat);
@@ -577,22 +630,27 @@ export function addGregorioRestaurant(scene: THREE.Scene, plant = addSprites): v
   addBalustradeRun(rampA.to + pW / 2, vEdge, rampB.from - pW / 2, vEdge);
   addBalustradeRun(rampB.to + pW / 2, vEdge, fw - 0.22 - pW / 2, vEdge);
 
-  // SW terrace edge (u = 0.22, v = 0.22..vFront) & NE terrace edge (u = fw - 0.22, v = 0.22..vFront)
-  addPier(0.22, vFront * 0.52);
-  addBalustradeRun(0.22, vEdge + pW / 2, 0.22, vFront * 0.52 - pW / 2);
-  addBalustradeRun(0.22, vFront * 0.52 + pW / 2, 0.22, vFront - 0.2);
-
-  addPier(fw - 0.22, vFront * 0.52);
-  addBalustradeRun(fw - 0.22, vEdge + pW / 2, fw - 0.22, vFront * 0.52 - pW / 2);
-  addBalustradeRun(fw - 0.22, vFront * 0.52 + pW / 2, fw - 0.22, vFront - 0.2);
+  // The dining slab tapers towards the hall. Interpolate the two
+  // actual sides and return the handrails into the corner pilasters.
+  for (const [side, corner] of [[1, seA], [-1, seB]] as const) {
+    const [endU, endV] = corner, edgeU = side > 0 ? 0 : fw;
+    const offset = side * pW / 2;
+    const along = (v: number) => edgeU + (endU - edgeU) * v / endV + offset;
+    const mid = endV * 0.52;
+    addPier(along(mid), mid);
+    addBalustradeRun(edgeU + offset, vEdge + pW / 2, along(mid), mid - pW / 2);
+    addBalustradeRun(along(mid), mid + pW / 2, along(endV), endV - 0.14);
+  }
 
   // Two concrete/stone ramps leading up from the SE grey-sett forecourt (siteY + 0.275) to the terrace openings.
   for (const r of data.terrace.frontRamps) {
     const rw = r.to - r.from - pW * 0.4;
     const rc = (r.from + r.to) / 2;
-    const [wx, wz] = frame.toWorld(rc, -1.7);
-    const drop = Math.max(0.28, mainDatumY - (siteY(wx, wz) + 0.275));
-    const run = 1.85;
+    // Start flush at the slab face. Starting behind it left a vertical
+    // lip at both heads. Keep the original toes and bed into the crossfall.
+    const run = 1.85 - vEdge;
+    const toe = (u: number) => siteY(...frame.toWorld(u, -run)) + 0.275;
+    const drop = mainDatumY - Math.min(toe(rc-rw/2), toe(rc), toe(rc+rw/2)) + 0.01;
     const rampShape = new THREE.Shape();
     rampShape.moveTo(0, 0);
     rampShape.lineTo(run, -drop);
@@ -604,18 +662,18 @@ export function addGregorioRestaurant(scene: THREE.Scene, plant = addSprites): v
     rGeo.rotateY(-Math.PI / 2);
     const rMesh = new THREE.Mesh(rGeo, rampMat);
     rMesh.name = "gregorio-terrace-ramp";
-    rMesh.position.set(rc, -0.01, -vEdge);
+    rMesh.position.set(rc, 0, 0);
     rMesh.castShadow = rMesh.receiveShadow = true;
     local.add(rMesh);
     const lips = new Details();
     const pitch = Math.atan2(drop, run);
     for (const side of [-1, 1]) {
       const x = rc + side * (rw / 2 - 0.055);
-      lips.box([0.11, 0.15, Math.hypot(run, drop)], [x, -drop / 2 - 0.012, run / 2 - vEdge], 0xf7eee0, pitch);
-      lips.box([0.12, 0.16, 0.14], [x, -drop - 0.04, run - vEdge], 0xe1d2bb);
+      lips.box([0.11, 0.15, Math.hypot(run, drop)], [x, -drop / 2 - 0.012, run / 2], 0xf7eee0, pitch);
+      lips.box([0.12, 0.16, 0.14], [x, -drop - 0.04, run], 0xe1d2bb);
     }
     for (let i = 1; i <= 8; i++)
-      lips.box([rw - 0.22, 0.009, 0.033], [rc, -drop * i / 9 - 0.007, run * i / 9 - vEdge], 0x938776, pitch);
+      lips.box([rw - 0.22, 0.009, 0.033], [rc, -drop * i / 9 + 0.002, run * i / 9], 0x938776, pitch);
     lips.box([rw - 0.22, 0.045, 0.12], [rc, -0.017, 0.035], 0xf2e4cf);
     lips.finish(local, "gregorio-ramp-nosing");
   }
@@ -651,14 +709,23 @@ export function addGregorioRestaurant(scene: THREE.Scene, plant = addSprites): v
 
   // Outdoor terrace dining tables and cream chairs (site_terraza.jpg, aerial_raw.png).
   const tableMat = standardMaterial({ color: "#f5f1e6", roughness: 0.72 });
-  const chairMat = standardMaterial({ color: "#e6d9be", roughness: 0.78 });
+  const tableTop = new RoundedBoxGeometry(0.92, 0.034, 0.92, 1, 0.014);
   const legMat = standardMaterial({ color: "#3c3935", roughness: 0.5, metalness: 0.35 });
   for (const [tu, tv] of data.details.tables as Vec2[]) {
     const tg = new THREE.Group();
     tg.name = "gregorio-terrace-table";
     tg.position.set(tu, 0, -tv);
     local.add(tg);
-    putBox(tg, 0.92, 0.034, 0.92, 0, 0.75, 0, tableMat);
+    const top = new THREE.Mesh(tableTop, tableMat);
+    top.position.y = 0.75;
+    top.castShadow = top.receiveShadow = true;
+    tg.add(top);
+    const rim = new Details();
+    for (const side of [-1, 1]) {
+      rim.box([0.89, 0.022, 0.022], [0, 0.729, side * 0.436], 0xc9bda9);
+      rim.box([0.022, 0.022, 0.85], [side * 0.436, 0.729, 0], 0xc9bda9);
+    }
+    rim.finish(tg, "gregorio-rim");
     putBox(tg, 0.86, 0.052, 0.86, 0, 0.71, 0, legMat);
     for (const [lx, lz] of [[-0.36, -0.36], [0.36, -0.36], [-0.36, 0.36], [0.36, 0.36]] as const) {
       putBox(tg, 0.04, 0.72, 0.04, lx, 0.36, lz, legMat);
@@ -668,7 +735,6 @@ export function addGregorioRestaurant(scene: THREE.Scene, plant = addSprites): v
       cg.position.set(cx, 0, cz);
       cg.rotation.y = rot;
       tg.add(cg);
-      putBox(cg, 0.44, 0.05, 0.44, 0, 0.45, 0, chairMat);
       chairFrame(cg);
     }
   }
@@ -677,11 +743,9 @@ export function addGregorioRestaurant(scene: THREE.Scene, plant = addSprites): v
   const foliageMat = standardMaterial({ color: "#3d6634", roughness: 0.92 });
   const foliageLightMat = standardMaterial({ color: "#4f7c40", roughness: 0.9 });
   const rockMat = standardMaterial({ color: "#bdb29d", roughness: 0.94 });
-  const bloomYellowMat = standardMaterial({ color: "#e5b832", roughness: 0.85 });
-  const bloomRedMat = standardMaterial({ color: "#c43838", roughness: 0.85 });
+  const flowers = new Details();
   const shrubGeo = new THREE.DodecahedronGeometry(0.36, 1);
   const rockGeo = new THREE.DodecahedronGeometry(0.16, 0);
-  const bloomGeo = new THREE.DodecahedronGeometry(0.049, 0);
   const bedSpans: [number, number][] = [
     [0.2, rampA.from - 0.25],
     [rampA.to + 0.25, rampB.from - 0.25],
@@ -700,17 +764,28 @@ export function addGregorioRestaurant(scene: THREE.Scene, plant = addSprites): v
       bush.scale.set(1.0 + hash(k, u) * 0.35, 0.78 + hash(u, k + 3) * 0.35, 0.92);
       bush.castShadow = bush.receiveShadow = true;
       local.add(bush);
-      for (let j = 0; j < 9; j++) {
-        const bloom = new THREE.Mesh(bloomGeo, k % 3 ? bloomRedMat : bloomYellowMat);
-        const a = j * 2.4, r = Math.sqrt(j) * 0.083;
-        bloom.position.set(u + r * Math.cos(a), bush.position.y + 0.33 * bush.scale.y - r * r * 1.6,
-          bush.position.z + 0.12 + r * Math.sin(a));
-        bloom.scale.y = 0.72;
-        local.add(bloom);
+      // Small yellow and crimson sprays at different heights. Each
+      // stem begins inside its mound. The five petals share a throat.
+      const palette = k % 3 ? [0xc33437, 0xeb4747, 0xb8243a] : [0xeaa328, 0xffd24c, 0xfbbb22];
+      const countFlowers = 10 + Math.floor(8 * hash(u, 4));
+      for (let j = 0; j < countFlowers; j++) {
+        const a = j * 2.4 + u, r = 0.26 * Math.sqrt((j + 0.5) / countFlowers);
+        const x = u + r * Math.cos(a), z = bush.position.z + 0.082 + r * Math.sin(a);
+        const y = bush.position.y + (0.436 - 1.53 * r * r + 0.095 * hash(j, u)) * bush.scale.y;
+        flowers.rod([u, bush.position.y, bush.position.z], [x, y, z], 0.009, 0x567535, 0.005);
+        const tilt = 0.3 + hash(j + 8, u);
+        for (let n = 0; n < 5; n++) {
+          const petal = new THREE.CircleGeometry(0.023, 5).scale(0.78, 1.3, 1);
+          petal.rotateX(-1.23).translate(0, 0.006, -0.024).rotateY(n * 2 * Math.PI / 5);
+          petal.rotateX(tilt).rotateY(Math.cos(a)).translate(x, y, z);
+          flowers.put(petal, palette[(n + j) % 3]);
+        }
+        flowers.put(new THREE.IcosahedronGeometry(0.014).translate(x, y, z), 0xffca4d);
       }
       const rock = new THREE.Mesh(rockGeo, rockMat);
       rock.position.set(u, y0 + 0.08, 0.88 + (hash(u + 2, k) - 0.5) * 0.08);
-      rock.scale.set(1.21, 0.8, 0.95);
+      rock.scale.set(1.13 + hash(k, u) * 0.22, 0.74 + hash(u, k) * 0.4, 0.93);
+      rock.rotation.set(0.24 * Math.sin(u), 0.55 * k, hash(k + 9, u) * 0.36);
       if (k > 0) {
         const inset = rock.clone();
         inset.position.x -= bw / count / 2;
@@ -722,6 +797,8 @@ export function addGregorioRestaurant(scene: THREE.Scene, plant = addSprites): v
       local.add(rock);
     }
   }
+
+  flowers.finish(local, "gregorio-blooms");
 
   // Four queen palms immediately in front of the SE terrace edge (site_banner.jpg, LiDAR).
   // Added directly to `scene` at y = 0.26 so `drapeScene` lifts them onto the forecourt paving.
