@@ -86,6 +86,20 @@ export function stoneFinish(hall: boolean) {
   });
 }
 
+// Fine sand finish on the ramps and threshold, with larger chips
+// interspersed in the fine grain. Use metres from the extruded profile.
+export function aggregate() {
+  return surface(512, 1.25, g => {
+    g.fillStyle = "#f4f1e9";
+    g.fillRect(0,0,512,512);
+    for (let i=0; i<5400; i++) {
+      g.fillStyle = i%3 ? "#75675965" : "#ffffff";
+      g.fillRect(hash(i,2)*512, hash(i,7)*512, 0.6+hash(i,3)*1.6, 1.3);
+    }
+    grain(g,47);
+  });
+}
+
 // Opaque panes retain the closed shell. A diffuse sky/ground gradient
 // separates the transom and jambs in shade without inventing an interior.
 export function glazing() {
@@ -101,6 +115,15 @@ export function glazing() {
     for (let i = 0; i < 7; i++) {
       g.fillStyle = i % 2 ? "#c3cfce14" : "#111b260c";
       g.fillRect(31 * i, 0, i % 3 ? 12 : 4, 256);
+    }
+    // Muted silhouettes in reflected light, based on the line of palms
+    // across the railing. Break up the horizon under the cream shades.
+    g.fillStyle = "#20372e4d";
+    for (let i=0; i<96; i++) {
+      const x = hash(i,9)*256;
+      g.beginPath();
+      g.ellipse(x,144 + 6*Math.sin(x/33) - hash(i,2)*10,4,7,hash(i,4),0,2*Math.PI);
+      g.fill();
     }
     const rim = g.createLinearGradient(0, 0, 256, 0);
     rim.addColorStop(0, "#121a21aa");

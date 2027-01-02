@@ -30,9 +30,29 @@ async function walk() {
     const floors = site ? ["gregorio-driveway-forecourt","gregorio-terrace-slab","gregorio-terrace-ramp"]
       .flatMap(name => site.getObjectsByProperty("name",name)) : [];
     assert(Boolean(site) === mounted, "unexpected mount");
-    for (const point of [[-142,-94],[-112.9,-78.55],[-116.1,-74],[-125.785,-69.082],
+    for (const point of [[-142,-94],[-112.9,-78.55],[-152,-106],
       [-138,-80],[-134,-82],at(4.6,2.5),at(4.6,3.24),at(5.75,0.22),at(8,-1.3)]) {
       assert(!world.walkable(...point), "entered solid " + point);
+    }
+    // The inherited island tip and camper arrow are temporary family
+    // solids on the December side of the limit. Check both transitions.
+    for (const point of [[-116.1,-74],[-125.785,-69.082]]) {
+      assert(world.base.blocked(...point) === mounted, "stale or missing solid " + point);
+      assert(world.walkable(...point) === !mounted, "unexpected family clearance " + point);
+    }
+    if (site) {
+      const tables = site.getObjectsByProperty("name","gregorio-terrace-table");
+      assert(tables.length === 9, "dining groups");
+      for (const table of tables) {
+        const {x,y,z} = table.getWorldPosition(new T.Vector3());
+        ray.ray.origin.set(x,y+.25,z);
+        const hit = ray.intersectObjects(floors,false)[0];
+        assert(hit && Math.abs(hit.point.y-y)<.001 && !world.walkable(x,z), "table " + [x,z]);
+        for (const chair of table.children.filter(part => part.isGroup)) {
+          const q = chair.getWorldPosition(new T.Vector3());
+          assert(!world.walkable(q.x,q.z), "chair " + [q.x,q.z]);
+        }
+      }
     }
     const scene = new T.Scene(), update = groundPatch(scene);
     const stops = {};

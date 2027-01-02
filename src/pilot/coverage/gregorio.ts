@@ -364,6 +364,34 @@ function fitTransitions(mesh: Mesh, grade: (x: number, z: number) => number) {
   original.dispose();
 }
 
+// IMG_3130 and the Loira approach show asphalt beyond the sett header.
+// Limit the inferred apron to the width of this driveway. Follow the
+// walking datum, feathering the three free edges into the aerial backing.
+function loiraApron(road: Mesh, grade: (x: number, z: number) => number) {
+  const [a,b] = data.drivewayForecourt.ring;
+  const length = Math.hypot(b[0]-a[0], b[1]-a[1]);
+  const across = 48, rows = 18;
+  const grid = new PlaneGeometry(1,1,across,rows);
+  const { position, uv } = grid.attributes;
+  for (let i=0; i<position.count; i++) {
+    const u = (i % (across+1))/across;
+    const t = Math.floor(i/(across+1))/rows;
+    const depth = t * 2.7 - 0.03;
+    const x = lerp(a[0],b[0],u) - depth*(b[1]-a[1])/length;
+    const z = lerp(a[1],b[1],u) + depth*(b[0]-a[0])/length;
+    const rim = Math.min(u*length,(1-u)*length,(1-t)*2.7);
+    const inset = 0.012 + 0.043 * Math.max(0,1-rim/0.35);
+    position.setXYZ(i,x,grade(x,z)-B0_OFFSET-inset,z);
+    uv.setXY(i,x,z);
+  }
+  grid.computeVertexNormals();
+  const mesh = new Mesh(grid,road.material);
+  mesh.name = "gregorio-loira-apron";
+  mesh.userData = { confidence: "inferred", referenceSurface: true, noBatch: true };
+  mesh.receiveShadow = true;
+  return mesh;
+}
+
 // Base draws the driveway beside raised Loira asphalt. X3 drops its terrain
 // under roads. Close the exposed section along the actual draped edges
 // without extending the paving or moving the walking surface.
@@ -517,7 +545,8 @@ export async function addGregorio(stage: Scene, shared: Set<object>, terrain: Ob
   const road = floors[3] as Mesh<PlaneGeometry>;
   const margin = luzMargin(road, grade);
   const shoulder = luzShoulder(road, margin, grade);
-  group.add(margin, shoulder, closeEdges([...floors, margin]));
+  const apron = loiraApron(road, grade);
+  group.add(margin, shoulder, apron, closeEdges([...floors, margin, apron]));
   for (const surface of [road, margin, shoulder]) fitTransitions(surface, grade);
   indexGregorio(group, terrainY);
   paving(group, floors[0], road);

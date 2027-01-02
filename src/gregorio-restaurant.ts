@@ -1,4 +1,4 @@
-import { coursedBox, glazing, grain, stoneFinish } from "./gregorio-finishes";
+import { aggregate, coursedBox, glazing, grain, stoneFinish } from "./gregorio-finishes";
 import { Details, chairFrame, pierLantern, roofTrim } from "./gregorio-detail";
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
@@ -80,7 +80,11 @@ function terraceTileTexture(): THREE.CanvasTexture {
   for (let r = 0; r < 4; r++) {
     for (let c = 0; c < 4; c++) {
       g.fillStyle = tones[(r * 3 + c * 5) % tones.length];
-      g.fillRect(c * unit + 2, r * unit + 2, unit - 4, unit - 4);
+      g.fillRect(c * unit + 1, r * unit + 1, unit - 2, unit - 2);
+      g.fillStyle = "#ffe4bf48";
+      g.fillRect(c * unit + 2, r * unit + 1, unit - 4, 1);
+      g.fillStyle = "#481d183f";
+      g.fillRect(c * unit + 2, (r+1) * unit - 2, unit - 4, 1);
     }
   }
   // Small white square diamond insets at tile corners (site_terraza.jpg).
@@ -119,7 +123,7 @@ function signBandTexture(text: string): THREE.CanvasTexture {
   g.lineWidth = 6;
   g.strokeRect(8, 8, 1008, 112);
   g.fillStyle = data.colors.signText;
-  g.font = "700 62px Georgia, serif";
+  g.font = "700 82px Georgia, serif";
   g.textAlign = "center";
   g.textBaseline = "middle";
   g.fillText(text, 512, 66, 968);
@@ -276,7 +280,9 @@ export function addGregorioRestaurant(scene: THREE.Scene, plant = addSprites): v
   const balustradeMat = plasterMaterial(data.colors.balustrade);
   const frameMat = standardMaterial({ color: data.colors.frame, roughness: 0.65 });
   const glassMat = new THREE.MeshStandardMaterial({ map: glazing(), roughness: 0.24, metalness: 0.08 });
-  const rampMat = standardMaterial({ color: data.colors.ramp, roughness: 0.92 });
+  const rampMat = new THREE.MeshStandardMaterial({
+    color: data.colors.ramp, map: aggregate(), roughness: 0.92,
+  });
   const terraceTileMat = new THREE.MeshStandardMaterial({ map: terraceTileTexture(), roughness: 0.88 });
 
   const tileMap = photoTexture("roof-tiles").clone();
@@ -456,8 +462,50 @@ export function addGregorioRestaurant(scene: THREE.Scene, plant = addSprites): v
     pulls.rod([stile, 0.88, 0.19], [stile, 1.26, 0.19], 0.019, 0xc39a63);
     pulls.box([door.width / 2 - 0.13, 0.21, 0.04], [x, 0.22, 0.096], 0x503628);
     pulls.box([door.width / 2 - 0.20, 0.13, 0.02], [x, 0.22, 0.12], 0x674633);
+    // Small rebates, corner fixings and the bead between timber and glass.
+    for (const hand of [-1,1]) {
+      const edge = x + hand*(door.width/4-0.064);
+      pulls.box([0.017,1.51,0.019], [edge,1.15,0.101], 0x76573c);
+      for (const y of [0.925,1.215])
+        pulls.rod([stile,y+hand*0.029,0.108], [stile,y+hand*0.029,0.114], 0.005, 0xe4c380);
+    }
+    for (const y of [0.396,1.905])
+      pulls.box([door.width/2-0.12,0.015,0.014], [x,y,0.104], 0x806041);
     pulls.finish(seWall, "gregorio-door-hardware");
   }
+
+  // Inferred coir runner on the tile, flush under the closed timber doors.
+  // Keep the sill itself clear. The weave, binding and proportions are
+  // estimates, as in the Elena threshold references, without a house motif.
+  const mat = document.createElement("canvas");
+  mat.width = 512;
+  mat.height = 192;
+  const ctx = mat.getContext("2d")!;
+  ctx.fillStyle = "#43362d";
+  ctx.fillRect(0,0,512,192);
+  ctx.fillStyle = "#b38a5d";
+  ctx.fillRect(8,8,496,176);
+  for (let row = 0; row < 43; row++) {
+    for (let col = 0; col < 98; col++) {
+      ctx.fillStyle = hash(row,col) > 0.5 ? "#775438" : "#d3b383";
+      ctx.fillRect(10+col*5+(row%2)*2,10+row*4,3,2);
+    }
+  }
+  ctx.strokeStyle = "#553b29";
+  ctx.lineWidth = 5;
+  ctx.strokeRect(24,24,464,144);
+  grain(ctx,70);
+  const weave = new THREE.CanvasTexture(mat);
+  weave.anisotropy = 8;
+  weave.colorSpace = THREE.SRGBColorSpace;
+  const runner = new THREE.Mesh(new THREE.PlaneGeometry(1.77,0.665),
+    new THREE.MeshStandardMaterial({map:weave,roughness:1}));
+  runner.name = "gregorio-door-mat";
+  runner.rotation.x = -Math.PI/2;
+  runner.position.set(door.u,0.005,0.755);
+  runner.userData.confidence = "inferred";
+  runner.receiveShadow = true;
+  seWall.add(runner);
 
   // Symmetrical flanking narrow and wide arched windows.
   for (const w of [...data.frontFacade.narrowArches, ...data.frontFacade.wideArches]) {
@@ -500,6 +548,12 @@ export function addGregorioRestaurant(scene: THREE.Scene, plant = addSprites): v
       ribs.box([0.054, 0.096, 0.079], [side * (awW / 2 - 0.12), -0.327, 1.45], 0x736655);
       ribs.box([0.04, 0.072, data.terrace.awningDepth], [side * (awW / 2 - 0.02), -0.148, 0.765], 0xd8cbb4, 0.22);
     }
+    // Stitched valance follows the five panels above. The projecting
+    // welt hides the joint between fabric and the lower roller.
+    for (const y of [-0.346,-0.51])
+      ribs.rod([-awW/2,y,1.49], [awW/2,y,1.49], 0.009, 0xb0956e);
+    for (let i=1; i<5; i++)
+      ribs.box([0.009,0.18,0.006], [awW*(i/5-0.5),-0.43,1.49], 0xd9cdb7);
     ribs.finish(ag, "gregorio-awning-arms");
     // Straight hanging front valance
     putBox(ag, awW, 0.26, 0.04, 0, -0.42, data.terrace.awningDepth + 0.02, awningMat);
