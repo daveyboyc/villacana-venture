@@ -1,7 +1,7 @@
 import { BufferGeometry, Float32BufferAttribute, BoxGeometry, DoubleSide, EdgesGeometry, Group, MeshStandardMaterial, type Material, PlaneGeometry, InstancedMesh, Line, Matrix4, Mesh, Raycaster, Scene, Texture, Vector3, type Object3D } from "three";
 import { paving, matchAsphalt } from "./gregorioPaving";
 import { palmBark } from "../../gregorio-finishes";
-import { gardenAndFittings } from "./gregorioGarden";
+import { dressCrowns, gardenAndFittings } from "./gregorioGarden";
 import { addGregorioRestaurant } from "../../gregorio-restaurant";
 import { addGregorioSurroundings } from "../../gregorio-surroundings";
 import { plantModel, plantYaw, type SpriteKind, type SpritePlacement } from "../../sprites";
@@ -524,6 +524,8 @@ export async function addGregorio(stage: Scene, shared: Set<object>, terrain: Ob
       group.add(mesh);
     });
   }
+
+  dressCrowns(group, stage);
 
   // Skip the Inspect outline. Preserve extrusion groups intact (a partial
   // material batch would double-draw shared stone walls alongside the roofs).

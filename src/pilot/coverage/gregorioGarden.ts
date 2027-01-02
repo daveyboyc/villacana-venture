@@ -1,5 +1,7 @@
 import * as T from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { MeshSurfaceSampler } from "three/examples/jsm/math/MeshSurfaceSampler.js";
+import { mulberry32 } from "../util/rng";
 import { Details } from "../../gregorio-detail";
 import { Planting } from "../kit/planting";
 import { FrontKit, joinery } from "../kit/frontKit";
@@ -65,16 +67,23 @@ export function gardenAndFittings(group: T.Group, floors: T.Mesh[]) {
     parent.add(mesh);
   }
   const undergrowth = new Planting(656);
+  const facing: T.BufferGeometry[] = [];
   for (const bush of group.getObjectsByProperty("name", "gregorio-front-bed")) {
     leaves.cover(bush.position, bush.scale.clone().multiplyScalar(0.392));
+    // The upper hemisphere alone leaves the whole front of the mound
+    // bare at ramp height. Turn a second fan towards the low rock edge.
+    undergrowth.cover(new T.Vector3(), new T.Vector3(0.397, 0.394, 0.396));
+    facing.push(undergrowth.takeGeometry().rotateX(1.73)
+      .scale(bush.scale.x, bush.scale.y, bush.scale.z).translate(...bush.position.toArray()));
     // Lower sprays facing the rocks break up the straight edge below
     // the flowers. Anchor each fan inside the existing planted strip.
     for (const side of [-1, 1]) {
       const root = bush.position.clone().add(new T.Vector3(side * 0.14, -0.126, 0.164));
       undergrowth.cover(root, new T.Vector3(0.19, 0.226 + 0.09 * Math.sin(4 * root.x), 0.216));
     }
+    facing.push(undergrowth.takeGeometry());
   }
-  attach(group.getObjectByName("gregorio-architecture")!, mergeGeometries([leaves.takeGeometry(), undergrowth.takeGeometry()]));
+  attach(group.getObjectByName("gregorio-architecture")!, mergeGeometries([leaves.takeGeometry(), ...facing]));
   const verge = group.getObjectsByProperty("name", "gregorio-luz-hedge");
   // Clip the added sprays on the diagonal between successive stems. The
   // scaled mounds already fill almost the entire interval along the wall.
@@ -150,4 +159,64 @@ export function gardenAndFittings(group: T.Group, floors: T.Mesh[]) {
   d.finish(boughs, "gregorio-branches");
   attach(boughs, mergeGeometries(sprays));
   group.add(boughs);
+}
+
+// Kit leaf fans over the smooth, low-poly crown of the broadleaf model.
+// Source the three existing poses by identity, including the two supplied
+// by northLanes. Never modify its instances, materials or cached model.
+export function dressCrowns(group: T.Group, stage: T.Scene) {
+  const kit = new Planting(640);
+  const random = mulberry32(640);
+  const up = new T.Vector3(0, 1, 0);
+  const point = new T.Vector3(), normal = new T.Vector3(), v = new T.Vector3();
+  const turn = new T.Quaternion();
+  const poses: T.Matrix4[] = [];
+  let source: T.InstancedMesh | undefined;
+  for (const parent of [stage, group]) {
+    for (const mesh of parent.children) {
+      if (!(mesh instanceof T.InstancedMesh) || mesh.name !== "plant:tree" ||
+          mesh.material.name !== "broadleaf") continue;
+      for (let i = 0; i < mesh.count; i++) {
+        const matrix = new T.Matrix4();
+        mesh.getMatrixAt(i, matrix);
+        point.setFromMatrixPosition(matrix);
+        if (!data.planting.trees.some(({ kind, at }) => kind === "tree" &&
+          Math.hypot(point.x - at[0], point.z - at[1]) < 0.001)) continue;
+        poses.push(matrix);
+        source = mesh;
+      }
+    }
+  }
+  if (!source) return;
+  // The bundled Three implementation supports a seeded generator, though
+  // this version of its declaration file omits the setter.
+  const sampler = new MeshSurfaceSampler(source) as MeshSurfaceSampler & {
+    setRandomGenerator(fn: () => number): void;
+  };
+  sampler.setRandomGenerator(random);
+  sampler.build();
+  // Kit cover emits two triangles per leaf. Draw the kit at zero radius
+  // then seat each pair on a sampled face, including the lower canopy.
+  const origin = new T.Vector3();
+  for (let i = 0; i < 52; i++) kit.cover(origin, origin);
+  const foliage = kit.takeGeometry(), p = foliage.getAttribute("position");
+  for (let i = 0; i < p.count; i += 6) {
+    sampler.sample(point, normal);
+    turn.setFromUnitVectors(up, normal);
+    const size = 2.5 + random() * 1.6;
+    for (let j = i; j < i + 6; j++) {
+      v.fromBufferAttribute(p, j).multiplyScalar(size).applyQuaternion(turn).add(point);
+      p.setXYZ(j, v.x, v.y, v.z);
+    }
+  }
+  foliage.computeVertexNormals();
+  const material = new T.MeshStandardMaterial({ vertexColors: true, side: T.DoubleSide });
+  for (const matrix of poses) {
+    const leaves = new T.Mesh(foliage, material);
+    leaves.name = "gregorio-crown-sprays";
+    leaves.userData.confidence = "inferred";
+    leaves.receiveShadow = true;
+    leaves.applyMatrix4(matrix);
+    group.add(leaves);
+  }
 }
