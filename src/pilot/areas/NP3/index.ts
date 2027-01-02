@@ -12,6 +12,9 @@ import { clay as tileClay } from "../E2/materials";
 import { patioStone } from "../MP1/patios";
 import { louvres, plasterPier } from "../NP1/forms";
 import { rod } from "../W1/forms";
+import { finishAlley } from "./finish";
+import { layerBeds } from "./planting";
+import { alleySurfaces } from "./surfaces";
 import { APRON_END, NORTH, STEP_IN, alley, beds, box as endBox, cageLift, cages, covers, doorSteps, gate, level, plinthAt, step, terraceAt, terraceWall, walls } from "./plan";
 
 const FLOOR = 0.012;
@@ -281,6 +284,9 @@ export function buildAlleyGate(M: Mats): Group {
     for (const k of [-1, 1]) pad(iron, s, c + k * 0.025, 0.035, 0.022, 0.007);
   }
 
+  finishAlley(group, M, { white, clay, iron, wood }, block);
+  layerBeds(bark, put.bind(null, straps), put.bind(null, leaves), put.bind(null, petals));
+
   const add = (name: string, b: MeshBuilder, m: Material, solid = false, casts = true) => {
     const mesh = new Mesh(b.build(), m);
     mesh.name = "NP3-" + name;
@@ -303,6 +309,7 @@ export function buildAlleyGate(M: Mats): Group {
   add("shutter-backs", glass, M.timberDark);
   add("trunks", bark, M.bark);
   group.add(notices(at));
+  alleySurfaces(group);
 
   const scatter = (name: string, geo: BufferGeometry, m: Material, list: typeof leaves) => {
     const mesh = new InstancedMesh(geo, m, list.length);
