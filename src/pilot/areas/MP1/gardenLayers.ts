@@ -176,12 +176,12 @@ export function gardenLayers(batches: BufferGeometry[], timber: MeshBuilder) {
   }
   // Keep the woody forks continuous to the tile, even where the
   // original canes bend away from their axes.
-  for (const [u, h] of [[0.42, 2.58], [3.72, 2.84], [7.89, 2.31]]) {
+  for (const [u, h] of [[0.42, 2.58], [3.72, 3.43], [7.89, 2.31]]) {
     const [x, z] = toWorld(row, u, 0.39);
     rod(timber, new Vector3(x, 0.018, z), new Vector3(x, h, z), 0.033, 0.023, 6);
   }
   branch(0.42, 0.39, 2.58, 1.49, 0.36);
-  branch(3.72, 0.39, 2.84, -1.44, 0.18);
+  branch(3.72, 0.39, 3.43, -1.44, 0.18);
   branch(3.72, 0.39, 2.26, 0.94, 0.88);
   branch(7.89, 0.39, 2.31, -1.05, 0.67);
   branch(7.89, 0.39, 1.78, 1.76, 1.36);
