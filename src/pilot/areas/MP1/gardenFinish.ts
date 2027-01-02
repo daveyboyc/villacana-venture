@@ -10,6 +10,8 @@ import { MeshBuilder } from "../../util/mesh";
 import { wallRun } from "../../util/solid";
 import { rod } from "../W1/forms";
 import { landingEnd, rise } from "./grade";
+import { gardenJoinery } from "./gardenJoinery";
+import { gardenLayers } from "./gardenLayers";
 import { northBed, northHedges } from "./northGarden";
 import patios from "./patioPlan";
 import { patioStone } from "./patios";
@@ -135,6 +137,8 @@ export function gardenFinish(group: Group, white: MeshBuilder, clay: MeshBuilder
       .rotateY(-Math.atan2(row.cz, row.cx)).translate(x, 0.022, z));
   }
 
+  gardenJoinery(group);
+  gardenLayers(batches, timber);
   const geometry = mergeGeometries(batches);
   const count = geometry.attributes.position.count;
   geometry.setAttribute("aSeed", new Float32BufferAttribute(new Float32Array(count), 1));
