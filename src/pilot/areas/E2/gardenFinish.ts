@@ -1,5 +1,6 @@
 import * as T from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import patricia from "../../../../data/streets/patricia.json";
 import { pointInRing } from "../../../geom";
 import type { Skeleton } from "../../../types";
 import { band, FrontKit, hood, joinery, panel, railing, tileRoof, type Opening } from "../../kit/frontKit";
@@ -86,7 +87,67 @@ function grille(k: FrontKit, width: number, foot: number) {
   railing(k, "ironGreen", [[-r, 0.16], [r, 0.16]], [foot, foot + 0.5], { knops: false });
 }
 
-export function gardenFinish(map: Skeleton, grade: Grade) {
+// IMG_2491, 2559, 2661 and 2663. Short private aprons, never a path
+// through the lawn. Derive the centre from the same single bay as #831.
+function privateAprons(map: Skeleton, grade: Grade, clay: T.Material) {
+  const parts: T.BufferGeometry[] = [];
+  function pave(frame: T.Matrix4, width: number, depth: number) {
+    const g = new T.BoxGeometry(width, 0.09, depth, Math.ceil(width / 0.2), 1, Math.ceil(depth / 0.2));
+    const p = g.attributes.position, uv = g.attributes.uv;
+    for (let i = 0; i < p.count; i++) {
+      uv.setXY(i, (p.getX(i) + width / 2) / 3.2, (p.getZ(i) + depth / 2) / 3.2);
+    }
+    g.translate(0, -0.046, depth / 2).applyMatrix4(frame);
+    for (let i = 0; i < p.count; i++) p.setY(i, p.getY(i) + grade(p.getX(i), p.getZ(i)));
+    g.computeVertexNormals();
+    parts.push(g);
+  }
+  for (const row of patricia.fronts) {
+    const { ring } = map.buildings.find(b => b.id === row.building)!;
+    const [x, z] = ring[row.edge], [u, v] = ring[(row.edge + 1) % ring.length];
+    const w = Math.hypot(u - x, v - z) - 0.08;
+    const offset = (row.mirror ? -1 : 1) * (w < 3.35 ? 0 : w * 0.24);
+    const frame = wallFrame(map, row.building, row.edge);
+    frame.multiply(new T.Matrix4().makeTranslation(offset, 0, 0.24));
+    // Keep the survey-backed crossing clear. There, the visible turf
+    // and walking datum diverge and even a flush facing can worsen it.
+    if (Math.abs(frame.elements[12]) > 8) pave(frame, 1.6, w > 5 ? 1.6 : 1.2);
+  }
+  // A flush apron in front of the garden seat, between the two beds.
+  pave(new T.Matrix4().makeRotationY(Math.PI).setPosition(9.46, 0, 44.85), 1.6, 0.8);
+  const mesh = new T.Mesh(mergeGeometries(parts), clay);
+  mesh.name = "e2-private-aprons";
+  mesh.userData.confidence = "inferred";
+  mesh.receiveShadow = true;
+  return mesh;
+}
+
+// IMG_2493 and 2501. Plain recessed service panels with separate door,
+// frame and lock. Keep the plate inside the depth of adjacent sills.
+function hatch(k: FrontKit, x: number, y: number, w: number, h: number) {
+  const a = x - w / 2, b = x + w / 2;
+  k.box("white", [a, b], [y, y + h], [-0.008, 0.022]);
+  k.box("dark", [a + 0.023, b - 0.023], [y + 0.023, y + h - 0.023], [0.021, 0.024]);
+  k.box("white", [a + 0.03, b - 0.03], [y + 0.03, y + h - 0.03], [0.023, 0.029]);
+  k.put("iron", new T.CylinderGeometry(0.012, 0.012, 0.012, 8).rotateX(Math.PI / 2)
+    .translate(b - 0.057, y + h * 0.55, 0.033));
+}
+
+// IMG_2235. Pipe clips bridge the gap to the plaster. The foot turns out
+// onto the existing margin, never over the terracotta running surface.
+function downpipe(k: FrontKit, x: number, top: number, bottom: number) {
+  k.put("white", new T.CylinderGeometry(0.046, 0.046, top - bottom + 0.08, 10)
+    .translate(x, (top + bottom - 0.08) / 2, 0.056));
+  for (const y of [bottom + 0.28, top * 0.45, top - 0.18]) {
+    k.box("white", [x - 0.044, x + 0.044], [y - 0.024, y + 0.024], [-0.012, 0.053]);
+    k.put("white", new T.CylinderGeometry(0.055, 0.055, 0.042, 10).translate(x, y, 0.056));
+  }
+  k.put("white", new T.CylinderGeometry(0.047, 0.047, 0.106, 10)
+    .rotateX(Math.PI / 2).translate(x, bottom + 0.05, 0.101));
+  k.put("dark", new T.CircleGeometry(0.036, 10).translate(x, bottom + 0.05, 0.155));
+}
+
+export function gardenFinish(map: Skeleton, grade: Grade, clay: T.Material) {
   const k = new FrontKit();
   const face = (building: string, edge: number) => k.on(wallFrame(map, building, edge));
 
@@ -135,6 +196,28 @@ export function gardenFinish(map: Skeleton, grade: Grade) {
   bed(22.2, 44.48, Math.PI, 3.53, 2.67, 0.5);
   bed(30.46, 40.34, 0, 4.33, 2.33, 0.57);
   bed(35.93, 44.55, Math.PI, 3.28, 1.8, 0.43);
+
+  // Teodoro services on the two narrow margins, and the low window
+  // opposite the tubs. The grille at d 31.8 keeps its old depth.
+  hatch(face(north, 0), 2.78, 0.25, 0.45, 0.59);
+  hatch(face(north, 0), 0.29, 0.22, 0.39, 0.44);
+  hatch(face(west, 15), 4.47, 0.19, 0.31, 0.36);
+  hatch(face(bend, 3), 0.46, 0.15, 0.45, 0.38);
+  downpipe(face(west, 15), 0.61, 5.88, grade(-1.12, 32.41));
+  downpipe(face("6364201UF1366S_part8", 1), 3.5, 5.93, grade(-0.93, 73.54));
+  downpipe(face(west, 24), -1.92, 5.86, grade(-22.62, 38.08));
+  downpipe(face(south, 4), -3.07, 2.91, grade(17.52, 45.77));
+  for (const z of [31.485, 31.695, 31.905, 32.115]) {
+    k.on(new T.Matrix4().makeRotationY(Math.PI / 2).setPosition(-0.736, grade(-0.89, z), z));
+    k.put("iron", new T.TorusGeometry(0.047, 0.009, 4, 12).scale(1, 1.52, 1).translate(0, 1.48, 0));
+  }
+
+  // White-faced hedge returns beside the octagons and the inland square
+  // run. Inset the short end caps under the original foliage.
+  for (const [s, d, length, height] of [
+    [-0.99, 10.17, 2.42, 0.29], [1, 22.57, 3.34, 0.45],
+    [-0.99, 44.36, 2.06, 0.36], [-0.98, 60.62, 2.3, 0.57], [1, 73.06, 3.41, 0.39],
+  ]) bed(Math.sign(s) * 0.695, d, -Math.sign(s) * Math.PI / 2, length + 0.2, 0.56, height);
 
   const garden = new GardenPlants(grade);
   const rose = 0xd32a79, plum = 0xb42f84, cream = 0xffedbc, gold = 0xf3b33e;
@@ -189,5 +272,5 @@ export function gardenFinish(map: Skeleton, grade: Grade) {
     [0.94, 67.35, 0.77], [-1.07, 69.06, 1.08], [1, 73.61, 0.95],
   ]) garden.mound(s, d, height, 0.29, d % 3 > 1 ? cream : gold);
 
-  return [masonry(k), ...garden.meshes()];
+  return [masonry(k), privateAprons(map, grade, clay), ...garden.meshes()];
 }

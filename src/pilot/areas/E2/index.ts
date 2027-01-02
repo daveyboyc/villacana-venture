@@ -460,7 +460,7 @@ export async function buildEva(
     fronts,
     new Set([...fronts, lanePorch]),
   );
-  group.add(...gardenFinish(plan, grade));
+  group.add(...gardenFinish(plan, grade, square));
   bindCoastMaterials(group);
   group.add(new T.HemisphereLight(0xfffaff, 0xe4caa8, 1.8));
   scene.add(group);
