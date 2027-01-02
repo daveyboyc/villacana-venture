@@ -18,6 +18,7 @@ import { addFronts, authored, gateBlock } from "./fronts";
 import { gateway } from "../../../../data/middle_pool.json";
 import { middleGateSign } from "../../../middle-pool";
 import { clay } from "./materials";
+import { teodoroEdges } from "./teodoroEdges";
 
 // Smoothed terrain samples. Keep the entire T level, then ease into the J2 datum.
 const ease = T.MathUtils.smoothstep;
@@ -359,6 +360,7 @@ export async function buildEva(
   // enough to cut an opening in the registry.
   sheet(-1.17, -0.6, 27, 39, stone, 0.4);
   sheet(0.6, 0.94, 31.78, 38.52, stone, 0.4);
+  group.add(teodoroEdges(grade));
   sheet(30.5, 31.935, -0.72, -0.6, stone, 0.4);
   sheet(16.77, 18.45, 0.6, 1.12, stone, 0.4);
   for (const i of [0, 1]) {
