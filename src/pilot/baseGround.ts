@@ -81,7 +81,7 @@ function resort() {
 }
 
 let base: ReturnType<typeof resort> | undefined;
-type Build = Omit<World, "arch" | "mats">;
+type Build = Omit<World, "arch" | "mats"> & Partial<Pick<World, "mats">>;
 
 export async function extendGround(id: RegionId, world: Build) {
   const { allows, groundHeight } = base ??= resort();
@@ -100,9 +100,6 @@ export async function extendGround(id: RegionId, world: Build) {
     }
     return previousFloor?.(x,z);
   };
-  // Only permanent meshes belong in the static index. The region loader
-  // owns its live solid rings across leave, remount and rollback.
-  const clearScene = drawnClearance(world.group, (x, z) => world.terrainY!(x, z));
   const permitted = (x: number, z: number) => insideBoundary(x, z) && !world.base?.blocked(x, z);
   const own = world.walkable, originalY = world.groundY;
   const authored = (x: number, z: number) => own(x, z) || onJoin(id, x, z);
@@ -150,6 +147,17 @@ export async function extendGround(id: RegionId, world: Build) {
     }
     return y;
   };
+  // Dalí's house path follows the fallback survey surface. Fit it before
+  // indexing permanent solids so the same kit faces stop the Player.
+  if (id === "elena" && world.mats) {
+    const { addDaliGarden, gardenFloorAbove } = await import("./areas/D2/garden");
+    addDaliGarden(world.group, world.mats, world.terrainY);
+    const floor = world.floorAbove;
+    world.floorAbove = (x, z) => gardenFloorAbove(x, z) ?? floor?.(x, z);
+  }
+  // Only permanent meshes belong in the static index. The region loader
+  // owns its live solid rings across leave, remount and rollback.
+  const clearScene = drawnClearance(world.group, (x, z) => world.terrainY!(x, z));
   world.groundY = (x, z) => world.onBase!(x, z) ? world.terrainY!(x, z) : originalY(x, z);
   // Bind terrain before mounting so inherited floors sample the same
   // levels on first entry and on every subsequent region transition.
