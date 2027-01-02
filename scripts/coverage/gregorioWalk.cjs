@@ -43,15 +43,18 @@ async function walk() {
       // the other. Reverse the entire loop without a reset.
       const loop = [at(b,-2.6),at(b,.9),at(6,.97),at(6,7.95),at(6,.97),
         at(a,.97),at(a,-2.6),at(b,-2.6)];
-      const route = [...path,[-121,-73],[-125,-76],[-130,-76],at(10,-3),
+      const sides = i===0 ? [at(14,-2.7),at(14,10),at(14,-2.7),at(10,-3)] :
+        i===1 ? [at(-2,-2.7),at(-2,7.5),at(-2,-2.7),at(10,-3)] : [];
+      const route = [...path,[-121,-73],[-125,-76],[-130,-76],at(10,-3),...sides,
         ...(i%2 ? loop.reverse() : loop)];
       const p = new Player(world);
       p.teleport(...route[0],0,0);
       let samples = 0, worst = 0, jump = 0;
       for (const [x,z] of [...route.slice(1), ...route.slice(0,-1).reverse()]) {
         const distance = () => Math.hypot(x-p.x,z-p.z);
-        let last = world.groundY(p.x,p.z);
+
         for (let j=0; j<240 && distance()>.018; j++) {
+          const last = world.groundY(p.x,p.z);
           const yaw = Math.atan2(x-p.x,p.z-z);
           p.update(1/30,{move:{x:0,y:Math.min(1,1.6*distance())},lookDX:yaw-p.yaw,lookDY:0,crouch:false,run:false},0);
           if (!insideBoundary(p.x,p.z)) {
@@ -60,7 +63,6 @@ async function walk() {
             scene.updateMatrixWorld(true);
             const y = world.groundY(p.x,p.z);
             jump = Math.max(jump,Math.abs(y-last));
-            last = y;
             ray.ray.origin.set(p.x,y+.5,p.z);
             const hit = ray.intersectObjects(floors,false)[0];
             assert(hit, "unsupported " + [p.x,p.z]);
